@@ -1,4 +1,4 @@
-# Church Workers Academy (v3.4.3)
+# Church Workers Academy (v3.5.0)
 
 An online Bible school: apply, qualify, pay, study, graduate, join the alumni forum.
 Zero dependencies. Needs **Node 22.13 or newer**. Data lives in one SQLite file plus a `storage` folder.
