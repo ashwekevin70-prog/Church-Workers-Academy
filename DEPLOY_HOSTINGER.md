@@ -24,8 +24,8 @@ Open the repository on GitHub > **Settings > Secrets and variables > Actions**. 
 | `APP_SECRET` | a long random string of letters and numbers, 40 or more characters (a password manager can make one). Never change it later: it signs everyone's sign-ins. |
 | `ADMIN_PASSWORD` | the first admin password, 12 or more characters. Used only on the very first start. Change it after you sign in. |
 | `ADMIN_PATH` | your secret admin address word, 8 to 60 letters, numbers, `-` or `_`, for example `staff-door-7Hq2xP9w`. You sign in at `https://churchworkersacademy.com/<that word>`. |
-| `PAYSTACK_SECRET` | Paystack dashboard > Settings > API Keys & Webhooks > **live secret key** (`sk_live_...`) |
-| `BREVO_API_KEY` | Brevo > your name (top right) > **SMTP & API** > **API keys** > Generate |
+| `PAYSTACK_SECRET` | Paystack dashboard > Settings > API Keys & Webhooks > **live secret key** (`sk_live_...`). Can wait: without it the site runs but takes no payments. |
+| `BREVO_API_KEY` | Brevo > your name (top right) > **SMTP & API** > **API keys** > Generate. Can wait: without it the site runs but sends no emails. |
 
 Later, for off-site backups: `BACKUP_PASSPHRASE`, `BACKUP_S3_KEY`, `BACKUP_S3_SECRET` (and the variables `BACKUP_S3_ENDPOINT`, `BACKUP_S3_BUCKET`, `BACKUP_S3_REGION`). For the sign-up bot check: secret `TURNSTILE_SECRET` and variable `TURNSTILE_SITEKEY`.
 
@@ -47,7 +47,7 @@ The email address `admin@churchworkersacademy.com` and the domain `churchworkers
 ## A4. Paystack
 1. USD must be switched on for your business (you have asked Paystack).
 2. Settings > API Keys & Webhooks: webhook URL `https://churchworkersacademy.com/api/paystack/webhook`.
-3. The secret key goes in the GitHub secret `PAYSTACK_SECRET` (step A2). The deploy refuses to run without it, and warns if it is a test key.
+3. The secret key goes in the GitHub secret `PAYSTACK_SECRET` (step A2). Until it is added the site runs but nobody can pay online. The deploy warns when it is missing or is a test key.
 
 ## A5. Deploy
 - After `HOSTINGER_VM_ID` is added: GitHub > **Actions** > the latest "Test and deploy" run > **Re-run all jobs**. From then on every push to `main` deploys by itself.
