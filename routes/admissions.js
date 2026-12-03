@@ -1,0 +1,80 @@
+// The public application. No account and no password: the applicant applies, receives the prospectus,
+// is approved (by the admissions team, or at once when the admin has turned on automatic approval),
+// pays from a private link, and then receives the login details. See lib/admissions.js.
+import {get, run} from '../lib/db.js';
+import {bad, v, isEmail, setting, throttle, now, money} from '../lib/core.js';
+import {newPayment, initPay, paystackOn, devPay, hooks, programReady} from '../lib/domain.js';
+import {findRun, runsOn, runLabel} from '../lib/runs.js';
+import {logEvent} from '../lib/activity.js';
+import {autoApprove, approve, sendReceived, sendLoginDetails, offerOf} from '../lib/admissions.js';
+
+hooks.loginDetails = sendLoginDetails;
+
+async function humanCheck(c) {
+  if (!process.env.TURNSTILE_SECRET) return;
+  const tk = String(c.b['cf-turnstile-response'] || ''); if (!tk) bad('Please complete the human check');
+  let ok = false;
+  try { const x = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {method: 'POST', headers: {'content-type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams({secret: process.env.TURNSTILE_SECRET, response: tk, remoteip: c.ip}), signal: AbortSignal.timeout(10000)}); ok = (await x.json()).success === true; } catch {}
+  if (!ok) bad('The human check failed. Please try again.');
+}
+
+export default function (r) {
+  r('POST', 'admissions/apply', null, async c => {
+    const b = c.b; throttle('adm:' + c.ip, Number(process.env.REG_PER_IP_HOUR) || 150, 3600e3);
+    await humanCheck(c);
+    if (setting('intake_open', '1') !== '1') bad('Applications are closed right now');
+    const name = v(b.name, 100), email = v(b.email, 200).toLowerCase(); throttle('adme:' + email, 6, 3600e3);
+    if (name.length < 2) bad('Enter your full name');
+    if (!isEmail(email)) bad('Enter a valid email address');
+    const prog = get('SELECT * FROM programs WHERE id=? AND active=1', Number(b.program_id)); if (!prog) bad('Choose a programme');
+    if (prog.fee <= 0) bad('The free course needs no application. Create a free account to start it.');
+    const chosen = runsOn() ? findRun(b.run) : null; if (runsOn() && !chosen) bad('Choose the intake you want to join. The list shows the intakes that are still open.');
+    const phone = v(b.phone, 40); if (!phone) bad('Enter your phone or WhatsApp number');
+    const country = v(b.country, 60); if (!country) bad('Enter your country');
+    const church = v(b.church, 120); if (!church) bad('Enter your church');
+    const pastor = v(b.pastor_name, 100); if (pastor.length < 2) bad('Enter your pastor’s name');
+    if (!b.consent) bad('Please accept the Privacy Policy and Terms to continue');
+    if (!b.confirm) bad('Please confirm that the information you gave is true');
+    if (prog.fee > 0 && setting('require_signoff', '0') === '1' && !programReady(prog.id)) bad('This programme is still being finalised and is not open for applications yet. Please check again soon.', 403);
+
+    let u = get('SELECT id,name,email,pass,removed_at FROM users WHERE email=?', email);
+    if (u && u.removed_at) bad('This email belongs to a student whose account was closed. Please contact the school and we will reopen it with your earlier record.', 409);
+    if (u && u.pass) bad('This email already has a student account. Please sign in and apply from your portal.', 409);
+    if (u) {
+      if (get("SELECT 1 AS ok FROM applications WHERE user_id=? AND program_id=? AND status='submitted'", u.id, prog.id)) bad('Your application is already waiting for review. We will email you the decision.', 409);
+      if (get("SELECT 1 AS ok FROM enrollments WHERE user_id=? AND program_id=? AND status IN ('pending_payment','active','completed')", u.id, prog.id)) bad('You already have a place in this programme. Check your email for the payment link.', 409);
+      run('UPDATE users SET name=?,known_as=?,phone=?,country=?,church=? WHERE id=?', name, v(b.known_as, 40), phone, country, church, u.id);
+    } else {
+      u = {id: Number(run('INSERT INTO users(name,known_as,email,pass,email_verified,consent_at,phone,country,church) VALUES(?,?,?,NULL,0,?,?,?,?)', name, v(b.known_as, 40), email, now(), phone, country, church).lastInsertRowid)};
+    }
+    u = get('SELECT id,name,email,pass FROM users WHERE id=?', u.id);
+
+    const details = {country, state: v(b.state, 60), education: v(b.education, 60), years: v(b.years, 10), pastor_name: pastor, pastor_phone: v(b.pastor_phone, 40), heard: v(b.heard, 80), route: b.route === 'rpl' ? 'rpl' : 'prerequisite', rpl_portfolio: b.route === 'rpl' ? v(b.rpl_portfolio, 3000) : ''};
+    const reasons = [];
+    if (prog.prereq_id) reasons.push('Prerequisite to check: ' + get('SELECT title FROM programs WHERE id=?', prog.prereq_id).title);
+    if (details.route === 'rpl') reasons.push('Recognition of Prior Learning: credential review, pastor or overseer letter and placement assessment needed');
+    if (prog.require_docs) reasons.push('Credentials to collect from the applicant');
+    if (!prog.auto_admit) reasons.push('This programme needs staff approval');
+    if (!autoApprove()) reasons.push('Waiting for approval by the admissions team');
+    const appId = Number(run('INSERT INTO applications(user_id,program_id,intake,church,role_text,testimony,docs,reason,details) VALUES(?,?,?,?,?,?,?,?,?)', u.id, prog.id, chosen ? chosen.start : '', church, v(b.role_text, 120), v(b.testimony, 3000), '[]', reasons.join('; '), JSON.stringify(details)).lastInsertRowid);
+    logEvent(u, 'apply', prog.title + ' (public application)', {ref: 'programme:' + prog.id, ip: c.ip});
+    sendReceived(u, prog, reasons.length > 0);
+    if (reasons.length) return {status: 'submitted', programme: prog.title, needs_docs: !!prog.require_docs};
+    const enr = approve(get('SELECT * FROM applications WHERE id=?', appId));
+    return {status: 'approved', programme: prog.title, paid: enr.status === 'active'};
+  });
+
+  // The approved applicant's private payment page. The key in the link is the only thing that opens it.
+  const offer = c => { throttle('of:' + c.ip, 120, 600e3); const e = offerOf(v(c.p[0], 80)); if (!e) bad('This payment link is not valid. Use the newest link in your email, or contact the school.', 404); return e; };
+  r('GET', 'offer/:s', null, c => {
+    const e = offer(c), p = get('SELECT title,level,duration FROM programs WHERE id=?', e.program_id), u = get('SELECT name,known_as FROM users WHERE id=?', e.user_id);
+    return {title: p.title, level: p.level, duration: p.duration, name: u.known_as || u.name, status: e.status, due: Math.max(0, e.amount_due - e.amount_paid), fee: e.amount_due, intake: e.run_start ? runLabel(e.run_start, e.run_end) : '', paystack: paystackOn(), dev: !paystackOn() && devPay()};
+  });
+  r('POST', 'offer/:s/pay', null, async c => {
+    const e = offer(c); if (e.status !== 'pending_payment') bad('This place is already paid. Check your email for your login details.', 409);
+    if (!paystackOn() && !devPay()) bad('Online payment is not set up yet. Please contact the school.', 503);
+    const u = get('SELECT id,name,email FROM users WHERE id=?', e.user_id), due = e.amount_due - e.amount_paid;
+    const ref = newPayment({user_id: u.id, enrollment_id: e.id, kind: 'tuition', email: u.email, name: u.name, amount: due, provider: paystackOn() ? 'paystack' : 'dev'});
+    return paystackOn() ? {ref, url: await initPay(u.email, due, ref, {enrollment_id: e.id})} : {ref, dev: true, amount: money(due)};
+  });
+}

@@ -52,9 +52,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
 /* ---------- header and menu ---------- */
 header{position:sticky;top:0;z-index:20;background:var(--card);border-top:3px solid var(--pri);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
 .bar{max-width:var(--wide);margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{display:flex;flex-direction:column;font:600 18px/1.15 var(--serif);color:var(--pri);text-decoration:none;min-width:0}
+.logo{display:flex;flex-direction:column;font:600 25px/1.1 var(--serif);color:var(--pri);text-decoration:none;min-width:0}
 .logo small{font:500 13px/1.2 var(--sans);letter-spacing:.02em;color:var(--mute);margin-top:4px;padding-top:4px;border-top:1px solid var(--accent);align-self:flex-start}
-.logo span{color:inherit}.hlogo{height:34px;width:auto;vertical-align:middle;margin-right:6px}
+.logo span{color:inherit}.hlogo{height:40px;width:auto;vertical-align:middle;margin-right:6px}
 #hr{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}#hr .btn{white-space:nowrap}
 .menu{display:none;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);color:var(--ink);font:600 14px var(--sans);padding:0 12px;min-height:40px;border-radius:var(--r);cursor:pointer}
 .menu i{display:block;width:16px;height:2px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor;margin-right:4px}
@@ -137,7 +137,7 @@ dialog .hd{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;ju
 .front{display:grid;gap:28px;padding:22px 0 30px;align-items:center}
 .front h1{font-size:clamp(32px,6vw,52px);line-height:1.08;letter-spacing:-.015em;margin:0 0 14px;max-width:15ch}
 .front .sub{font:18px/1.6 var(--serif);color:var(--ink);max-width:34em;margin:0}
-.front .by{font-size:14px;color:var(--mute);margin:0 0 14px}
+.front .statement{font:700 clamp(19px,2.1vw,23px)/1.3 var(--serif);color:var(--burg);margin:0 0 18px;padding-bottom:14px;border-bottom:2px solid var(--accent);max-width:26ch;text-wrap:balance}
 .front figure{margin:0}.front figure img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:var(--r)}
 @media (min-width:860px){.front{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;padding:44px 0 40px}}
 /* the intake notice: the one ornamented thing on the site, set like a printed notice board card */
@@ -214,7 +214,7 @@ body.signed footer .fcols{display:none}body.signed footer .slim{display:flex}
 @media (min-width:760px){.notice.wide{grid-template-columns:1fr auto}.notice.wide>:not(.btn){grid-column:1;margin:0}.notice.wide .btn{grid-row:1/span 3;grid-column:2}}
 @media (min-width:760px){footer details>summary{pointer-events:none}}
 .hero{padding:26px 0}
-@media (max-width:459px){.logo small{display:none}.logo{font-size:17px;line-height:1.2}.bar{padding:8px 14px}} /* a sticky header must stay short on a phone */
+@media (max-width:459px){.logo small{display:none}.logo{font-size:20px;line-height:1.15}.bar{padding:8px 14px}} /* a sticky header must stay short on a phone */
 .meta::first-letter{text-transform:uppercase}
 .stat b{font:700 23px/1.2 var(--sans);letter-spacing:-.01em} /* figures are often money: the phone's font has the naira sign, Lora does not */
 #banner{max-width:var(--wide);margin:auto;padding:0 16px}#banner .note{margin:12px 0 0}
@@ -227,3 +227,12 @@ fieldset.pick{border:0;padding:0;margin:14px 0 4px}fieldset.pick legend{font-wei
 .notice .award-line{color:var(--accent);display:block;margin-bottom:4px}
 
 .plain{max-width:var(--measure)}
+/* admissions: the five steps from application to study */
+.journey{list-style:none;counter-reset:j;margin:16px 0 22px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.journey li{counter-increment:j;padding:10px 0 0;border-top:2px solid var(--line);font-size:14.5px;color:var(--mute)}
+.journey li::before{content:counter(j) ". ";color:var(--pri);font-weight:600}
+.journey li b{color:var(--ink)}.journey li span{display:block;margin-top:2px}
+.journey li.done{border-top-color:var(--accent)}.journey li.now{border-top-color:var(--burg)}
+.kv{width:100%;border-collapse:collapse;margin:6px 0 16px}.kv th,.kv td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.kv th{font-weight:400;color:var(--mute);width:40%}
+.kv th{border-bottom-color:var(--line);font-size:14.5px}

@@ -15,6 +15,7 @@ const {all, get, run} = await import('../lib/db.js');
 const {hashPw, checkPw, needsRehash, parseHash} = await import('../lib/core.js');
 const {recipients, scope} = await import('../lib/domain.js');
 const srv = await start(0), base = 'http://127.0.0.1:' + srv.address().port;
+(await import('../lib/core.js')).setSetting('admissions_auto', '1'); // these tests apply as signed-in students and expect the place at once
 
 const legacy = async pw => { const s = crypto.randomBytes(16).toString('hex'); const k = await new Promise((ok, no) => crypto.scrypt(pw, s, 32, {N: 16384, r: 8, p: 1}, (e, d) => (e ? no(e) : ok(d)))); return s + ':' + k.toString('hex'); };
 

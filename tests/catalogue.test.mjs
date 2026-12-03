@@ -10,6 +10,7 @@ delete process.env.SEED_SAMPLE;
 const {start} = await import('../server.js');
 const {all, get} = await import('../lib/db.js');
 const srv = await start(0);
+(await import('../lib/core.js')).setSetting('admissions_auto', '1'); // these tests apply as signed-in students and expect the place at once
 
 test('the real catalogue: 10 programmes, 42 courses, three tracks', () => {
   const progs = all('SELECT * FROM programs WHERE fee>0 ORDER BY pos,id');

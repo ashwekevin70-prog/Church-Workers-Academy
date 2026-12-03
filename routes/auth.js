@@ -99,7 +99,8 @@ export default function (r) {
   r('POST', 'resend-verification', 'any', c => { throttle('rv:' + c.u.id, 3, 3600e3); if (!c.u.email_verified) sendVerify(c.u); return {ok: true}; });
   r('POST', 'forgot', null, c => {
     throttle('fg:' + c.ip, 10, 3600e3);
-    const u = get("SELECT id,name,email FROM users WHERE email=? AND active=1", v(c.b.email, 200).toLowerCase());
+    // an applicant who has not paid has no password yet and no portal: the login details come when the place is paid
+    const u = get("SELECT id,name,email FROM users WHERE email=? AND active=1 AND (pass IS NOT NULL OR EXISTS(SELECT 1 FROM enrollments e WHERE e.user_id=users.id AND e.status IN ('active','completed')))", v(c.b.email, 200).toLowerCase());
     if (u) notify(u, 'Reset your password', 'Use the button below to choose a new password. The link works once and expires in 1 hour.', {text: 'Choose a new password', url: BASE + '/#reset/' + makeToken(u.id, 'reset', 3600e3)});
     return {ok: true};
   });
