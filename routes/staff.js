@@ -217,7 +217,8 @@ export default function (r) {
     run('UPDATE modules SET handout_file=? WHERE id=?', name, m.id); audit(c.u.id, 'handout-upload', 'mod:' + m.id);
     setImmediate(() => prerender(dest).catch(() => {}));
     // the system writes the exam from the new handout (a person's own exam is never replaced)
-    const exam = await generateExam(m.id);
+    // the handout is already saved; a problem making the exam is reported, it does not turn the whole upload into an error
+    let exam; try { exam = await generateExam(m.id); } catch (e) { console.error('exam generation failed for module', m.id, e.message); exam = {ok: false, note: 'The handout was saved, but the exam could not be made automatically: ' + e.message + '. Rebuild it or write it in Admin > Exams.'}; }
     return {ok: true, exam};
   }, {raw: true});
   r('DELETE', 'staff/modules/:id/handout', STAFF, c => { const m = modOr404(c); if (m.handout_file) fs.unlink(path.join(ROOT, 'storage', 'handouts', path.basename(m.handout_file)), () => {}); run("UPDATE modules SET handout_file='' WHERE id=?", m.id); return {ok: true}; });

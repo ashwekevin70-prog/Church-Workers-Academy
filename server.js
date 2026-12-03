@@ -6,9 +6,9 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {db, get, run, seed, ensureFreeCourse, ensurePastorTrack, ROOT} from './lib/db.js';
+import {db, get, run, seed, ensureFreeCourse, ensurePastorTrack, ROOT, snapshot} from './lib/db.js';
 import {closeEndedRuns} from './lib/domain.js';
-import {HttpError, Raw, PROD, SECURE, authUser, ipOf, hashPw, checkRoute} from './lib/core.js';
+import {HttpError, Raw, PROD, SECURE, authUser, ipOf, hashPw, checkPw, checkRoute} from './lib/core.js';
 import {startMailWorker} from './lib/mail.js';
 import authRoutes from './routes/auth.js';
 import studentRoutes from './routes/student.js';
@@ -58,8 +58,12 @@ async function send(req, res, out, extra = {}) {
   if (body.length > 1024 && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) { body = await gz(body); h['Content-Encoding'] = 'gzip'; }
   res.writeHead(extra.__status || 200, h); res.end(body);
 }
+// Collect raw bytes and decode once at the end: decoding each chunk on its own breaks a multi-byte letter (ẹ, ọ, ṣ, é) that is split
+// between two network packets, which corrupts names and makes the Paystack signature check fail. The limit counts bytes, not letters.
 const readBody = req => new Promise((ok, no) => {
-  let d = ''; req.on('data', x => { d += x; if (d.length > 1e6) { no(new HttpError(413, 'Request too large')); req.destroy(); } }); req.on('end', () => ok(d)); req.on('error', no);
+  const parts = []; let n = 0;
+  req.on('data', x => { n += x.length; if (n > 1e6) { no(new HttpError(413, 'Request too large')); req.destroy(); } else parts.push(x); });
+  req.on('end', () => ok(Buffer.concat(parts).toString('utf8'))); req.on('error', no);
 });
 
 async function api(req, res, url) {
@@ -198,21 +202,29 @@ const server = http.createServer(async (req, res) => {
 server.keepAliveTimeout = 65000; server.headersTimeout = 70000; server.requestTimeout = 120000;
 
 // ---------- backups: a consistent copy of the database every 6 hours, last 28 kept ----------
-function backup() {
+async function backup() {
   try {
     const d = new Date(), name = `academy-${d.toISOString().slice(0, 13).replace(/[-T]/g, '')}.db`, f = path.join(ROOT, 'backups', name);
-    if (!fs.existsSync(f)) db.exec(`VACUUM INTO '${f.replace(/'/g, "''")}'`);
+    if (!fs.existsSync(f)) { await snapshot(f + '.part'); fs.renameSync(f + '.part', f); } // a half-made copy is never left looking like a backup
     const all = fs.readdirSync(path.join(ROOT, 'backups')).filter(x => x.endsWith('.db')).sort();
     for (const old of all.slice(0, -28)) fs.unlinkSync(path.join(ROOT, 'backups', old));
-  } catch (e) { console.error('backup failed', e.message); }
+  } catch (e) { try { fs.unlinkSync(path.join(ROOT, 'backups', `academy-${new Date().toISOString().slice(0, 13).replace(/[-T]/g, '')}.db.part`)); } catch {} console.error('backup failed', e.message); }
 }
 // ---------- start ----------
 export async function start(port = PORT) {
   await seed(hashPw, PROD);
+  // An admin made with the built-in first-run password (for example from a copied test database) is an open door: refuse to go live with it.
+  const admins = all("SELECT email,pass FROM users WHERE role='admin' AND active=1");
+  for (const a of admins) if (await checkPw('ChangeMe123!', a.pass)) {
+    const msg = `The admin account ${a.email} still has the default password. Sign in and change it` + (PROD ? ' on a private copy before going live.' : '.');
+    if (PROD) { console.error(msg); process.exit(1); } else console.warn('WARNING: ' + msg);
+  }
+  const wanted = (process.env.ADMIN_EMAIL || '').toLowerCase();
+  if (wanted && !admins.some(a => a.email === wanted)) console.warn(`WARNING: ADMIN_EMAIL is ${wanted}, but this database already has a different admin (${admins.map(a => a.email).join(', ') || 'none active'}). ADMIN_EMAIL and ADMIN_PASSWORD are only used the first time, on an empty database. Check that DATA_DIR points at the right data.`);
   ensureFreeCourse(); ensurePastorTrack(); ensureStructure();
   startMailWorker(); startBackups();
   closeEndedRuns(); setInterval(() => { try { closeEndedRuns(); } catch (e) { console.error('closeEndedRuns', e.message); } }, 3600e3).unref();
-  backup(); setInterval(backup, 6 * 3600e3).unref(); startNudges(); pruneActivity(); setInterval(pruneActivity, 24 * 3600e3).unref();
+  backup(); setInterval(() => { backup(); }, 6 * 3600e3).unref(); startNudges(); pruneActivity(); setInterval(pruneActivity, 24 * 3600e3).unref();
   setInterval(() => { try { run('DELETE FROM tokens WHERE expires<?', Date.now() - 864e5); } catch {} }, 3600e3).unref();
   await new Promise(ok => server.listen(port, ok));
   console.log('Church Workers Academy on port ' + server.address().port);
@@ -220,6 +232,8 @@ export async function start(port = PORT) {
   return server;
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  start();
+  // Node stops the whole process on an unhandled promise error. A background job (mail, backups, reminders) must never take the school offline.
+  process.on('unhandledRejection', e => console.error(new Date().toISOString(), 'unhandled error in a background job', e));
+  start().catch(e => { console.error('The server could not start:', e); process.exit(1); });
   for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { server.close(() => { try { db.exec('PRAGMA wal_checkpoint(TRUNCATE)'); } catch {} process.exit(0); }); setTimeout(() => process.exit(0), 5000).unref(); });
 }

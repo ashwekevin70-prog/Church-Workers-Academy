@@ -61,7 +61,7 @@ test('who gets an announcement can only be narrowed by fixed branches, never by 
 const ALLOWED = new Set([
   "lib/backup.js :: okOnly ? 'AND ok=1' : ''",
   "lib/backup.js :: t",
-  "lib/backup.js :: tmp.replace(/'/g, \"''\")",
+  "lib/db.js :: String(dest).replace(/'/g, \"''\")",
   "lib/core.js :: COLS",
   "lib/db.js :: i + 1",
   "lib/db.js :: path.join(ROOT, 'backups', 'pre-migration-' + Date.now() + '.db').replace(/'/g, \"''\")",
@@ -82,7 +82,6 @@ const ALLOWED = new Set([
   "routes/staff.js :: scope(u, 'e.program_id')",
   "routes/store.js :: where",
   "routes/student.js :: boardWhere",
-  "server.js :: f.replace(/'/g, \"''\")",
 ]);
 const files = [...fs.readdirSync(path.join(ROOT, 'lib')).filter(f => f.endsWith('.js')).map(f => 'lib/' + f), ...fs.readdirSync(path.join(ROOT, 'routes')).filter(f => f.endsWith('.js')).map(f => 'routes/' + f), 'server.js'];
 const SQL = /^\s*(SELECT|INSERT|UPDATE|DELETE|WITH|PRAGMA|VACUUM|ATTACH|CREATE|ALTER|DROP)\b/; // a template that starts like a statement

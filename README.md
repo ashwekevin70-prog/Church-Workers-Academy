@@ -1,4 +1,4 @@
-# Church Workers Academy (v3.4)
+# Church Workers Academy (v3.4.3)
 
 An online Bible school: apply, qualify, pay, study, graduate, join the alumni forum.
 Zero dependencies. Needs **Node 22.13 or newer**. Data lives in one SQLite file plus a `storage` folder.
@@ -8,8 +8,9 @@ Zero dependencies. Needs **Node 22.13 or newer**. Data lives in one SQLite file 
 Open http://localhost:3000. The server prints your **secret admin sign-in address** when it starts (see below). Without a Paystack or email key emails are logged, not sent. To try simulated payments on your own computer, also set `DEV_PAY=1` (it is ignored when `NODE_ENV=production`, and it must never be set on a public server). Without it, and without a Paystack key, payment is simply unavailable.
 
 ## Go live checklist
+0. Start from a clean copy: never deploy a folder that holds an `academy.db` or `backups/` from testing. `ADMIN_EMAIL` and `ADMIN_PASSWORD` are used only on an empty database, and in production the server refuses to start while any admin still has the built-in first-run password. Build the zip you share with `npm run pack`.
 1. Copy `.env.example`, fill it in (APP_SECRET, BASE_URL, ADMIN_*, PAYSTACK_SECRET, RESEND_API_KEY or BREVO_API_KEY, MAIL_FROM) and set NODE_ENV=production.
-2. Put it behind HTTPS. Easiest: Caddy (`academy.yourdomain.org { reverse_proxy localhost:3000 }`) or Cloudflare. Set TRUST_PROXY=1.
+2. Put it behind HTTPS. Easiest: Caddy (`academy.yourdomain.org { reverse_proxy localhost:3000 }`) or Cloudflare. Set TRUST_PROXY=1 behind Caddy or nginx (use 2 if there are two proxies), or TRUST_PROXY=cloudflare behind Cloudflare with the server firewalled to Cloudflare only.
 3. Paystack dashboard: set the webhook URL to `https://YOUR-DOMAIN/api/paystack/webhook`.
 4. Email: verify your sending domain with Resend or Brevo (SPF/DKIM) so mail reaches inboxes.
 5. Mount a persistent disk for DATA_DIR (database, uploaded PDFs, nightly backups). Docker: `docker build -t cwa . && docker run -p 3000:3000 -v cwa-data:/data --env-file .env cwa`.
@@ -60,7 +61,7 @@ Every programme (Certificate, Diploma, Advanced Diploma, Executive Diploma) last
 - One server comfortably serves thousands of active students. **Run one copy of the app.** It keeps three things in memory: the login rate limits, a 10-second cache of signed-in users, and short response caches. With several copies, rate limits would be counted per copy, and a student you suspend or remove could stay signed in on another copy for up to 10 seconds. The scheduled jobs (closing ended intakes, intake reminders, weekly nudges) record what they did in the database, so running one twice does not send duplicates. The database is one SQLite file with automatic backups. If you ever outgrow this, move the database to Postgres and keep the rate limits and caches in a shared store before running several copies.
 
 ## Protecting course materials
-Students can read and watch, but they are never given a file to download. Handouts are shown as pictures of the pages, with the student's name faintly across them, and the PDF itself is never sent to the phone. Audio is streamed through the school, so its real address is never shown. Videos are embedded streams. Only enrolled students can open any of it.
+Students can read and watch, but they are never given a file to download. Handouts are shown as pictures of the pages, and the PDF itself is never sent to the phone. The reader shows the student's name faintly across the page; this name is drawn by the browser on top of the pictures, not printed into them, so a page picture saved through the browser's developer tools has no name on it. Audio is streamed through the school, so its real address is never shown. Videos are embedded streams. Only enrolled students can open any of it.
 No website can stop a screenshot, a screen recording or a photo of a screen, so this removes every download button and link and makes copying inconvenient. It does not make copying impossible. On Vimeo choose "Hide from Vimeo", restrict playback to your domain and turn downloads off.
 Page pictures need the `poppler-utils` tools. The Docker image installs them. On a plain server run `apt install poppler-utils`. Without them the handout opens as a PDF inside the page instead (some phones will not show that).
 

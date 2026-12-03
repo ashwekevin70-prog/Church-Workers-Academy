@@ -23,6 +23,9 @@ export function meOf(id) {
   const unread = staff ? 0 : get(`SELECT COUNT(*) AS n FROM announcements a WHERE a.id>? AND ${boardWhere}`, u.board_seen, +student, +alumni, id).n;
   return {...u, alumni, student, unread};
 }
+// a real hash of a random password, made once at start-up: checking against it takes as long as checking a real account
+let DUMMY = 's1$32768$8$3$00$' + '0'.repeat(64); hashPw(crypto.randomBytes(16).toString('hex')).then(h => { DUMMY = h; }).catch(() => {});
+const pwOk = pw => pw.length >= 8 && pw.length <= 200;
 function login(c, id) { const u = get('SELECT id,token_ver,role FROM users WHERE id=?', id); c.headers['Set-Cookie'] = cookieFor(sign(u), u.role); }
 function sendVerify(u) { const t = makeToken(u.id, 'verify', 48 * 3600e3); notify(u, 'Confirm your email', 'Please confirm your email address to finish setting up your account.', {text: 'Confirm my email', url: BASE + '/#verify-email/' + t}); }
 
@@ -68,7 +71,9 @@ export default function (r) {
     };
     // a student the school has removed: only someone who knows the password is told, so nobody can probe which emails exist
     if (row && row.removed_at && roles.includes(row.role) && await checkPw(String(c.b.password || ''), row.pass)) bad('This account has been closed. Please contact the school and we will reopen it.', 403);
-    if (!(mine && await checkPw(String(c.b.password || ''), row.pass))) fail('password');
+    // an unknown email still costs one full password check, so the response time does not reveal which emails have accounts
+    if (!mine) { await checkPw(String(c.b.password || ''), DUMMY); fail('password'); }
+    if (!(await checkPw(String(c.b.password || ''), row.pass))) fail('password');
     if (row.totp_on) { if (!c.b.code) return {need_code: true}; if (!totpOk(row.totp_secret, c.b.code)) fail('code'); }
     run('UPDATE users SET fail_count=0,locked_until=0 WHERE id=?', row.id);
     if (needsRehash(row.pass)) { try { run('UPDATE users SET pass=? WHERE id=?', await hashPw(String(c.b.password || '')), row.id); } catch {} } // an older, lighter hash is upgraded now that the password is known
@@ -99,7 +104,7 @@ export default function (r) {
     return {ok: true};
   });
   r('POST', 'reset', null, async c => {
-    const pw = String(c.b.password || ''); if (pw.length < 8) bad('Choose a password of 8 or more characters');
+    const pw = String(c.b.password || ''); if (!pwOk(pw)) bad('Choose a password of 8 to 200 characters');
     const id = useToken(c.b.token, 'reset');
     run('UPDATE users SET pass=?,token_ver=token_ver+1,email_verified=1 WHERE id=?', await hashPw(pw), id); dropUser(id); return {ok: true};
   });
@@ -107,13 +112,16 @@ export default function (r) {
     throttle('cp:' + c.u.id, 8, 3600e3);
     const row = get('SELECT pass FROM users WHERE id=?', c.u.id), next = String(c.b.next || '');
     if (!(await checkPw(String(c.b.current || ''), row.pass))) bad('Your current password is wrong', 401);
-    if (next.length < 8) bad('Choose a new password of 8 or more characters');
+    if (!pwOk(next)) bad('Choose a new password of 8 to 200 characters');
     run('UPDATE users SET pass=?,token_ver=token_ver+1 WHERE id=?', await hashPw(next), c.u.id); dropUser(c.u.id);
     const u = get('SELECT id,token_ver,role FROM users WHERE id=?', c.u.id); c.headers['Set-Cookie'] = cookieFor(sign(u), u.role); return {ok: true};
   });
 
   // two-step login
-  r('POST', '2fa/setup', 'any', c => { const s = enc(crypto.randomBytes(20)); run('UPDATE users SET totp_secret=?,totp_on=0 WHERE id=?', s, c.u.id); dropUser(c.u.id); return {secret: s, uri: `otpauth://totp/Church%20Workers%20Academy:${encodeURIComponent(c.u.email)}?secret=${s}&issuer=Church%20Workers%20Academy`}; });
+  r('POST', '2fa/setup', 'any', c => {
+    // setting up again would switch the current protection off with no password and no code; turning it off has its own checked route
+    if (c.u.totp_on) bad('2-step login is already on. Turn it off first (that needs your password and a code), then set it up again.', 409);
+    const s = enc(crypto.randomBytes(20)); run('UPDATE users SET totp_secret=?,totp_on=0 WHERE id=?', s, c.u.id); dropUser(c.u.id); return {secret: s, uri: `otpauth://totp/Church%20Workers%20Academy:${encodeURIComponent(c.u.email)}?secret=${s}&issuer=Church%20Workers%20Academy`}; });
   r('POST', '2fa/enable', 'any', c => { const row = get('SELECT totp_secret FROM users WHERE id=?', c.u.id); if (!row.totp_secret || !totpOk(row.totp_secret, c.b.code)) bad('That code is not right. Check your authenticator app.'); run('UPDATE users SET totp_on=1 WHERE id=?', c.u.id); dropUser(c.u.id); return {ok: true}; });
   r('POST', '2fa/disable', 'any', async c => {
     const row = get('SELECT pass,totp_secret FROM users WHERE id=?', c.u.id);

@@ -198,14 +198,14 @@ export default function (r) {
   r('GET', 'files/handout/:id/info', 'any', async c => {
     let m, f; try { ({m, f} = await handoutFile(c)); } catch (e) { if (c.u.role === 'student' || !(e instanceof HttpError) || e.code !== 502) throw e; m = get('SELECT * FROM modules WHERE id=?', Number(c.p[0])); f = ''; }
     if (!m.handout_file && !m.handout_url) bad('No handout for this module', 404);
-    const i = f ? pageInfo(f) : null; if (i) return {mode: 'images', pages: i.pages};
+    const i = f ? await pageInfo(f) : null; if (i) return {mode: 'images', pages: i.pages};
     // a student is never given the PDF as a fallback; only staff may preview it that way
     if (c.u.role === 'student') bad('The reader is not available for this handout right now. Please try again later or tell the school.', 503);
     return {mode: 'pdf'};
   });
   r('GET', 'files/handout/:id/page/:id', 'any', async c => {
     const {m, f} = await handoutFile(c), n = Number(c.p[1]); if (!f || !n || n < 1) bad('Not found', 404);
-    const i = pageInfo(f); if (!i || n > i.pages) bad('Not found', 404);
+    const i = await pageInfo(f); if (!i || n > i.pages) bad('Not found', 404);
     if (c.u.role === 'student' && n === 1) logOnce(c.u, 'handout_view', m.title, 'module:' + m.id, 600, {ip: c.ip});
     let out; try { out = await renderPage(f, n); } catch { bad('The page could not be prepared. Please try again.', 502); }
     return new Raw({type: 'image/jpeg', stream: fs.createReadStream(out), headers: {'Cache-Control': 'private, no-store', 'Content-Disposition': 'inline', 'X-Content-Type-Options': 'nosniff'}});

@@ -1,5 +1,20 @@
 # Changelog
 
+## v3.4.3: fixes from a full code review
+- **Shipped test database.** The v3.4.2 zip contained `academy.db` and `backups/` from testing, with an admin `admin@example.org` whose password is the built-in `ChangeMe123!`, the "secret" admin address and the push-notification private key. Run with a plain `node server.js` from that folder, the server used it and silently ignored `ADMIN_EMAIL` and `ADMIN_PASSWORD`. In production the server now refuses to start while any admin has that password, and warns when `ADMIN_EMAIL` does not match the admin in the database. Build shared zips with `npm run pack`.
+- **Names with accented letters were corrupted** (for example Adéṣọlá saved as Adé���ọlá) when a request arrived in more than one network packet. Request bodies are now decoded once, as bytes. The same fault could make a genuine Paystack webhook fail its signature check.
+- **Rate limits could be bypassed** behind a proxy by sending a made-up `X-Forwarded-For`. The address is now read from the right end, which only your own proxy writes. `TRUST_PROXY=cloudflare` reads Cloudflare's header (opt-in).
+- **Login revealed which emails have accounts** through its timing (about 0.27 s for a real account, 0.004 s for an unknown email). An unknown email now costs the same password check.
+- **2-step login could be switched off without a password or code** by calling set-up again. Set-up now refuses while 2-step login is on.
+- **The handout reader froze the server**: every page a student turned ran `pdfinfo` synchronously. It now runs in the background once per handout and is remembered. With 60 page views the worst delay for other visitors fell from 827 ms to under 60 ms.
+- **Uploading a long handout failed with an error** when the handout repeats a sentence (the exam writer made the same question twice and the check rejected it). Repeated sentences are skipped, a machine-written exam drops any repeat, and an exam problem no longer turns a saved upload into an error.
+- **Backups held everything in memory.** The weekly restore test and the off-site upload and download loaded the whole archive, which runs a 1 GB server out of memory once uploads add up. They now stream through disk. The page-picture cache (`storage/pages`, rebuilt on demand) is no longer backed up. Database snapshots use SQLite's online backup, so the school stays online while they are taken (Node 22.16 or newer; older Node falls back to the previous method).
+- **A background error could stop the server.** The mail worker had no error handler, and Node ends the process on an unhandled promise error. Both are now caught and logged.
+- **Interrupted uploads** no longer leave a request waiting forever and a half-written file on disk.
+- **The email outbox is pruned**: sent emails after 90 days, failed ones after a year. It kept the full text of every email forever.
+- Passwords longer than 200 characters are refused on reset and change, as they already were at sign-up.
+- New `tests/review.test.mjs` covers each fix; 8 of its 9 checks fail on v3.4.2.
+
 ## v3.4.2: ready for an ad-driven launch
 - **Per-IP limits raised and configurable.** Sign-ups were capped at 15 per IP per hour and student logins at 40 per 15 minutes. Mobile carriers and shared church Wi-Fi put many real students behind one address, so they could be blocked. Defaults are now 150 and 200; set `REG_PER_IP_HOUR` and `LOGIN_PER_IP` to change them. Per-email limits and lockouts are unchanged.
 - `.env.example` documents these, Turnstile and a higher `MAIL_PER_SEC` for launch.
