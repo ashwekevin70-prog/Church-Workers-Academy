@@ -58,7 +58,7 @@ function donateInfo() {
   const bank = {name: setting('bank_name', ''), account_name: setting('bank_account_name', ''), account_number: setting('bank_account_number', '')};
   const raised = get("SELECT COALESCE(SUM(amount),0) AS n,COUNT(DISTINCT lower(email)) AS donors FROM payments WHERE kind='gift' AND status='paid' AND purpose=?", donatePurposes()[0]);
   const all_ = get("SELECT COALESCE(SUM(amount),0) AS n,COUNT(DISTINCT lower(email)) AS donors FROM payments WHERE kind='gift' AND status='paid'");
-  const places = get("SELECT COUNT(*) AS n FROM vouchers WHERE label='Scholarship' AND status IN ('used','unused')").n;
+  const places = get("SELECT COUNT(*) AS n FROM vouchers WHERE label='Scholarship' AND status IN ('used','unused')").n + get('SELECT COUNT(*) AS n FROM intake_award_uses').n;
   return {intro: setting('donate_intro', 'Your gift helps a church worker who cannot afford tuition to train, and keeps our teaching free of charge for those who need it most. Every dollar is accounted for.'), thanks: setting('donate_thanks', 'Thank you. Your gift is already at work.'), purposes: donatePurposes(), amounts: donateAmounts(), bank: bank.account_number ? bank : null, impact: {scholarship_raised: raised.n, total_raised: all_.n, donors: all_.donors, places_funded: places}};
 }
 export function siteInfo() {

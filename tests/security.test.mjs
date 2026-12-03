@@ -73,6 +73,8 @@ const ALLOWED = new Set([
   "routes/extras.js :: f.replace(/'/g, \"''\")",
   "routes/extras.js :: scope(c.u, 'p.id')",
   "routes/growth.js :: c.u.role === 'admin' ? '' : ' AND (e.mentor_id=? OR e.program_id IN (SELECT program_id FROM staff_programs WHERE user_id=?))'",
+  "routes/staff.js :: ids.map(() => '?').join(',')", // intake scholarship for chosen students: placeholders only
+  "routes/staff.js :: prog ? ' AND program_id=?' : ''", // a fixed condition with a placeholder
   "routes/staff.js :: done ? 'DESC' : 'ASC'",
   "routes/staff.js :: done ? 'NOT ' : ''",
   "routes/staff.js :: sc",

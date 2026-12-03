@@ -30,7 +30,8 @@ export function overview() {
   // scholarship fund: what donors gave to the first donation purpose minus the value of the places awarded
   const fundPurpose = donatePurposes()[0];
   const raised = get("SELECT COALESCE(SUM(amount),0) AS n FROM payments WHERE kind='gift' AND status='paid' AND purpose=?", fundPurpose).n;
-  const award = get("SELECT COALESCE(SUM((p.fee*v.percent+99)/100),0) AS n FROM vouchers v JOIN programs p ON p.id=v.program_id WHERE v.label='Scholarship' AND v.status IN ('used','unused')").n;
+  const award = get("SELECT COALESCE(SUM((p.fee*v.percent+99)/100),0) AS n FROM vouchers v JOIN programs p ON p.id=v.program_id WHERE v.label='Scholarship' AND v.status IN ('used','unused')").n
+    + get('SELECT COALESCE(SUM(covered),0) AS n FROM intake_award_uses').n; // intake scholarships given
   const out_ = get("SELECT COALESCE(SUM((p.fee*v.percent+99)/100),0) AS n FROM vouchers v JOIN programs p ON p.id=v.program_id WHERE v.status='unused'").n;
   const fund = {purpose: fundPurpose, raised, awarded: award, balance: raised - award, codes_outstanding: out_, requests_waiting: get("SELECT COUNT(*) AS n FROM scholarship_requests WHERE status='pending'").n};
   const ms = months(12), by = (sql, key = 'm') => Object.fromEntries(all(sql).map(r => [r[key], r]));

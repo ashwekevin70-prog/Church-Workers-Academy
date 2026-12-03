@@ -2,6 +2,19 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Intake scholarships
+- Admin > Intakes > **Give a scholarship** next to any intake that has not finished. Choose the programme (or all), the share of tuition (1 to 100%) and who gets it: everyone in the intake, a number of students (the first to join or already waiting), or students you tick.
+- Students already waiting to pay get it at once and are emailed. A full scholarship confirms their place and opens their classes. Students who already paid are listed, not refunded.
+- New students who join the intake get it automatically while places last. "Stop giving it" ends it for new students; those who have it keep it.
+- One discount per place: a code cannot be added on top of an intake scholarship, and the other way round.
+- The home page notice and the application form say when an intake has a whole-school scholarship. The Director's scholarship fund and the public impact figures count these places.
+
+### Fees
+- Certificate $25, Diploma $45, Advanced Diploma $70. The Executive Diploma stays at $90 until you set it.
+
+### GitHub
+- `.github/workflows/test.yml` runs every test on each push.
+
 ### Money
 - Prices are in US dollars everywhere: fees, store, gifts, sponsorship, emails, receipts and the search-engine pages. Paystack charges in USD and the student's bank converts from their own currency. The pay page, Fees, Terms and Refunds say so.
 - The starting programme fees are dollar placeholders ($15 to $90). Set the real ones in Admin > Programmes.

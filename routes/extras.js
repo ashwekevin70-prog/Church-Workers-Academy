@@ -101,6 +101,7 @@ export default function (r) {
     if (!vc || vc.status !== 'unused') bad('That code is not valid or was already used');
     if (vc.program_id !== e.program_id) bad('That code is for a different programme');
     if (get("SELECT 1 AS ok FROM vouchers WHERE enrollment_id=? AND status='used'", e.id)) bad('A code has already been used on this place. Only one code can be applied.');
+    if (get('SELECT 1 AS ok FROM intake_award_uses WHERE enrollment_id=?', e.id)) bad('This place already has an intake scholarship. Only one discount can be applied.');
     if (vc.email && vc.email.toLowerCase() !== c.u.email.toLowerCase()) bad('That code was issued to a different email address');
     const due = e.amount_due - e.amount_paid, covered = Math.min(due, Math.ceil(due * vc.percent / 100)); let active = false;
     tx(() => {

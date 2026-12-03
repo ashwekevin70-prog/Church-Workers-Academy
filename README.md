@@ -48,6 +48,9 @@ Open http://localhost:3000. The server prints your **secret admin sign-in addres
 - **Staff safety**: optional 2-step login (Profile), activity log, CSV exports, suspend accounts.
 - **Removing a student (v3.3)**: Admin > Students > the student > *Remove from school* (a reason is required). Nothing is deleted: the account is blocked, emails stop, active studies are put on hold, and grades, payments and certificates are kept. Use the *Removed students* filter to find them and *Restore student* to reopen the account and the studies. Suspending an account is different: it blocks login only and does not hide the student.
 
+## Intake scholarships (v3.5)
+Admin > Intakes > **Give a scholarship**: a share of tuition (1 to 100%) for everyone in an intake, the first N students, or students you tick. It applies at once to students waiting to pay (a full one opens their classes), and to new students while places last. One discount per place.
+
 ## 30-day intakes (v3.3)
 Every programme (Certificate, Diploma, Advanced Diploma, Executive Diploma) lasts 30 days, and the school opens six intakes a year. The default dates are Feb 1 to Mar 2, Apr 1 to 30, Jun 1 to 30, Aug 1 to 30, Oct 1 to 30 and Dec 1 to 30. Change them in **Admin > Academics > Intakes** (written month-day, for example 04-01). A student chooses an intake when applying (and may still join up to 7 days after it starts, a setting on the same page). Lessons, assignments and exams are open only from the first to the last day of the student's run; a graduate keeps their materials; the free course has no run. When an intake ends and the programme is unfinished, the student moves to *repeat* (the repeat fee applies) and an administrator can instead use **Move to another intake** on the student file to keep their progress. Runs can be switched off in the same page, which returns the school to open, self-paced study. Dates are Nigerian dates (UTC+1). Each programme has its own fee.
 

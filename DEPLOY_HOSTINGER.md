@@ -20,17 +20,24 @@ Cloudflare makes the site faster far from the USA, hides the server, and blocks 
 6. **Security > WAF > Custom rules:** add a rule named "Paystack webhook": *URI Path equals* `/api/paystack/webhook`, action **Skip** (all remaining custom rules, Bot Fight Mode and Super Bot Fight Mode). Without it Cloudflare may block Paystack's payment messages and students' classes would not open after paying.
 7. Leave caching on the defaults. The Academy marks what may be cached, and nothing under `/api/` is cached.
 
-## 3. Put the code on the server
-On your computer, in the folder that holds the zip:
+## 3. Put the code on the server (from GitHub)
+The code lives in your private GitHub repository `ashwekevin70-prog/church-workers-academy`. The server gets its own read-only key, so it can download the code but never change it.
+
+On the server:
 ```
-scp church-workers-academy-v3.5.0.zip root@YOUR-VPS-IP:/root/
+apt-get install -y git
+ssh-keygen -t ed25519 -f ~/.ssh/cwa_deploy -N "" -C "hostinger-vps"
+cat ~/.ssh/cwa_deploy.pub
 ```
-Then on the server:
+Copy the line it prints. On GitHub open the repository > **Settings > Deploy keys > Add deploy key**, paste it, name it "Hostinger VPS" and leave **Allow write access** off. Then on the server:
 ```
-cd /root && apt-get install -y unzip && unzip church-workers-academy-v3.5.0.zip
-cd church-workers-academy
+printf 'Host github.com\n  IdentityFile ~/.ssh/cwa_deploy\n  IdentitiesOnly yes\n' >> ~/.ssh/config
+git clone git@github.com:ashwekevin70-prog/church-workers-academy.git /root/cwa-src
+cd /root/cwa-src
 sudo bash deploy/hostinger-setup.sh academy.yourdomain.org cloudflare
 ```
+(Answer `yes` the first time git asks whether to trust github.com.)
+
 The script installs Node.js 22, Caddy (HTTPS), poppler and the firewall, creates the `cwa` service and writes your settings file. The firewall lets only Cloudflare reach the web ports.
 
 (Not using Cloudflare? Leave off the word `cloudflare`. Caddy then gets a free certificate by itself.)
@@ -72,9 +79,9 @@ Make an account at Resend or Brevo, add your domain there, and copy the DNS reco
 The server also keeps a plain copy of the database for each of the last 7 days in `/var/backups/cwa/`.
 
 ## 9. Installing a new version
-Upload the new zip, unzip it, and from inside the new folder:
+Every change goes to GitHub first, where the tests run by themselves (the **Actions** tab shows a green tick when they pass). When the tick is green, on the server:
 ```
-sudo bash deploy/update.sh
+cd /root/cwa-src && git pull && sudo bash deploy/update.sh
 ```
 It saves a copy of the database, starts the new version, checks that it answers, and goes back to the old version by itself if it does not.
 

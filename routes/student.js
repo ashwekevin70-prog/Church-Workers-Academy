@@ -9,9 +9,9 @@ import {paceOf} from './growth.js';
 import {donatePurposes} from './site.js';
 import {pageInfo, renderPage} from '../lib/pages.js';
 import {logEvent, logOnce} from '../lib/activity.js';
-import {examLive, instalmentsOn, firstPart, gradeOf, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, embedUrl, quizForStudent, gradeQuiz, moduleBlock, courseScore, assignmentsOf, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
+import {examLive, instalmentsOn, firstPart, gradeOf, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, moduleBlock, courseScore, assignmentsOf, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
 
-import {runsOn, upcomingRuns, findRun, runState, runLabel, todayISO} from '../lib/runs.js';
+import {runsOn, upcomingRuns, findRun, runState, runLabel, todayISO, classesLine} from '../lib/runs.js';
 const pg = q => { const l = intOr(q.limit, 30, 1, 100); return {limit: l, offset: intOr(q.page, 0, 0, 1e6) * l}; };
 
 export default function (r) {
@@ -69,11 +69,12 @@ export default function (r) {
     }
     const enr = newEnrollment(u.id, prog, false, '', chosen); logEvent(u, 'apply', prog.title + (enr.status === 'active' ? ' (admitted)' : ' (admitted, to pay)'), {ref: 'programme:' + prog.id, ip: c.ip});
     run("UPDATE applications SET status='approved',enrollment_id=? WHERE id=?", enr.id, appId);
-    if (enr.status === 'pending_payment') notify(u, 'You qualify. Pay to start', `You qualify for ${prog.title}. Pay the tuition of ${money(enr.amount_due)} to confirm your place. Your classes open on the first day of your intake.`, {text: 'Pay and start', url: BASE + '/#pay/' + enr.id});
-    return {status: 'approved', enrollment_id: enr.id, pay: enr.status === 'pending_payment', amount: enr.amount_due, active: enr.status === 'active'};
+    if (enr.status === 'pending_payment') notify(u, 'You qualify. Pay to start', `You qualify for ${prog.title}.${enr.award ? ' ' + awardLine(enr.award) : ''} Pay the tuition of ${money(enr.amount_due - enr.amount_paid)} to confirm your place. Your classes open on the first day of your intake.`, {text: 'Pay and start', url: BASE + '/#pay/' + enr.id});
+    else if (enr.award) notify(u, 'You are admitted, with a scholarship', `You are admitted to ${prog.title}. ${awardLine(enr.award)} ${classesLine(enr)}`, {text: 'Open my classes', url: BASE + '/#dashboard'});
+    return {status: 'approved', enrollment_id: enr.id, pay: enr.status === 'pending_payment', amount: enr.amount_due - enr.amount_paid, active: enr.status === 'active', scholarship: enr.award ? {percent: enr.award.percent, covered: enr.award.covered} : null};
   });
   // the intakes a person can still join (public: shown on the programme pages, the admissions page and the application form)
-  r('GET', 'runs', null, () => ({on: runsOn(), today: todayISO(), runs: upcomingRuns(todayISO(), 6).map(x => ({...x, label: runLabel(x.start, x.end)}))}));
+  r('GET', 'runs', null, () => ({on: runsOn(), today: todayISO(), runs: publicRuns()}));
   r('GET', 'applications/mine', 'any', c => all(`SELECT a.id,a.status,a.reason,a.created,p.title,e.id AS enrollment_id,e.status AS enr_status,e.amount_due,e.amount_paid,e.attempt FROM applications a JOIN programs p ON p.id=a.program_id LEFT JOIN enrollments e ON e.id=a.enrollment_id WHERE a.user_id=? ORDER BY a.id DESC`, c.u.id));
   r('GET', 'pay/info/:id', 'any', c => {
     const e = get("SELECT e.id,e.status,e.amount_due,e.amount_paid,e.attempt,p.title FROM enrollments e JOIN programs p ON p.id=e.program_id WHERE e.id=? AND e.user_id=?", Number(c.p[0]), c.u.id); if (!e) bad('Not found', 404); return {...e, instalments: instalmentsOn(), min_pay: Math.max(1, Math.min(e.amount_due - e.amount_paid, e.status === 'pending_payment' ? firstPart(e.amount_due) - e.amount_paid : 1))};

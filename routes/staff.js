@@ -4,7 +4,7 @@ import {get, all, run, tx, ROOT} from '../lib/db.js';
 import {bad, v, isEmail, isUrl, setting, setSetting, hashPw, makeToken, saveStream, sniff, rid, now, Raw, intOr, BASE, audit, toCsv, dropUser, money, callName} from '../lib/core.js';
 import {notify, notifyMany, mailEnabled} from '../lib/mail.js';
 import {pushTo} from '../lib/push.js';
-import {scope, canProg, staffIds, newEnrollment, validQuiz, validAssignments, assignmentsOf, progressOf, tryIssue, newPayment, settle, recipients, pushIds, feeFor, firstPart} from '../lib/domain.js';
+import {scope, canProg, staffIds, newEnrollment, awardLine, giveAward, applyIntakeAward, awardUsed, validQuiz, validAssignments, assignmentsOf, progressOf, tryIssue, newPayment, settle, recipients, pushIds, feeFor, firstPart} from '../lib/domain.js';
 import {classesLine, runsOn, upcomingRuns, findRun, anyRun, runState, runLabel, runPattern, validPattern, joinDays, todayISO} from '../lib/runs.js';
 import {bust} from './auth.js';
 import {paceOf} from './growth.js';
@@ -56,8 +56,8 @@ export default function (r) {
     } else if (c.b.status === 'approved') {
       const pick = prog.fee > 0 && runsOn() ? (findRun(a.intake) || upcomingRuns(todayISO(), 1)[0]) : null, enr = newEnrollment(a.user_id, prog, !!c.b.waive && c.u.role === 'admin', note, pick);
       run("UPDATE applications SET status='approved',enrollment_id=?,reason=? WHERE id=?", enr.id, note, a.id);
-      if (enr.status === 'active') notify(user, 'You are admitted', `You have been admitted to ${prog.title}. ${classesLine(enr)}`, {text: 'Start learning', url: BASE + '/#course/' + enr.id});
-      else notify(user, 'You are admitted. Pay to start', `You have been admitted to ${prog.title}. Pay the tuition of ${money(enr.amount_due)} to confirm your place. Your classes open on the first day of your intake.`, {text: 'Pay and start', url: BASE + '/#pay/' + enr.id});
+      if (enr.status === 'active') notify(user, 'You are admitted', `You have been admitted to ${prog.title}.${enr.award ? ' ' + awardLine(enr.award) : ''} ${classesLine(enr)}`, {text: 'Start learning', url: BASE + '/#course/' + enr.id});
+      else notify(user, 'You are admitted. Pay to start', `You have been admitted to ${prog.title}.${enr.award ? ' ' + awardLine(enr.award) : ''} Pay the tuition of ${money(enr.amount_due - enr.amount_paid)} to confirm your place. Your classes open on the first day of your intake.`, {text: 'Pay and start', url: BASE + '/#pay/' + enr.id});
     } else bad('Choose approve or reject');
     audit(c.u.id, 'application-' + c.b.status, 'app:' + a.id, note); return {ok: true};
   });
@@ -260,6 +260,7 @@ export default function (r) {
     if (!['active', 'repeat', 'pending_payment'].includes(e.status)) bad('Only a student who is still studying can be moved', 409);
     const to = anyRun(c.b.run_start); if (!to) bad('Choose an intake that has not finished');
     tx(() => { run('UPDATE enrollments SET run_start=?,run_end=? WHERE id=?', to.start, to.end, e.id); if (e.status === 'repeat') run("UPDATE enrollments SET status='active' WHERE id=?", e.id); });
+    applyIntakeAward(get('SELECT * FROM enrollments WHERE id=?', e.id));
     const u = get('SELECT id,name,email FROM users WHERE id=?', e.user_id); notify(u, 'Your intake has changed', `You have been moved to the intake of ${e.title} from ${runLabel(to.start, to.end)}. Your earlier progress is kept.`, {text: 'Open my classes', url: BASE + '/#dashboard'});
     audit(c.u.id, 'move-run', 'enr:' + e.id, to.start); return {ok: true};
   });
@@ -275,6 +276,42 @@ export default function (r) {
     const by = {}; for (const x of rows) { const k = x.run_start; (by[k] = by[k] || {start: x.run_start, end: x.run_end, active: 0, to_pay: 0, programmes: {}}); by[k][x.status === 'active' ? 'active' : 'to_pay']++; by[k].programmes[x.title] = (by[k].programmes[x.title] || 0) + 1; }
     return {on: runsOn(), today: todayISO(), runs: upcomingRuns(todayISO(), 6).map(x => ({...x, label: runLabel(x.start, x.end), active: 0, to_pay: 0, programmes: {}, ...(by[x.start] || {})})), other: Object.values(by).filter(x => !upcomingRuns(todayISO(), 6).some(u => u.start === x.start)).map(x => ({...x, label: runLabel(x.start, x.end)}))};
   });
+  // ---- intake scholarships ----
+  const awardOut = a => ({...a, used: awardUsed(a), run_label: a.run_start ? runLabel(a.run_start, (anyRun(a.run_start, a.run_start) || {end: a.run_start}).end) : '', programme: a.program_id ? (get('SELECT title FROM programs WHERE id=?', a.program_id) || {}).title : 'All programmes',
+    given: all('SELECT x.covered,x.at,u.name,u.email,p.title,e.status FROM intake_award_uses x JOIN enrollments e ON e.id=x.enrollment_id JOIN users u ON u.id=e.user_id JOIN programs p ON p.id=e.program_id WHERE x.award_id=? ORDER BY x.id', a.id)});
+  r('GET', 'admin/awards', ADMIN, () => all('SELECT * FROM intake_awards ORDER BY id DESC LIMIT 100').map(awardOut));
+  // everyone in an intake, so the admin can choose who gets a scholarship
+  r('GET', 'admin/runs/:s/students', ADMIN, c => all(`SELECT e.id,e.status,e.amount_due,e.amount_paid,u.name,u.email,p.title,p.id AS program_id,
+      (SELECT a.percent FROM intake_award_uses x JOIN intake_awards a ON a.id=x.award_id WHERE x.enrollment_id=e.id) AS award,
+      (SELECT v.percent FROM vouchers v WHERE v.enrollment_id=e.id AND v.status='used') AS code
+    FROM enrollments e JOIN users u ON u.id=e.user_id JOIN programs p ON p.id=e.program_id WHERE e.run_start=? AND e.status IN ('pending_payment','active') ORDER BY p.pos,u.name`, String(c.p[0])));
+  r('POST', 'admin/awards', ADMIN, c => {
+    const b = c.b, to = anyRun(b.run_start); if (!to) bad('Choose an intake that has not finished');
+    const prog = b.program_id ? get('SELECT id,title FROM programs WHERE id=?', Number(b.program_id)) : null; if (b.program_id && !prog) bad('Choose a programme');
+    const pct = intOr(b.percent, 0, 0, 100); if (pct < 1) bad('Choose how much of the tuition the scholarship covers (1 to 100%)');
+    const mode = ['all', 'first', 'pick'].includes(b.mode) ? b.mode : bad('Choose who gets the scholarship');
+    const ids = mode === 'pick' ? [...new Set((Array.isArray(b.enrollment_ids) ? b.enrollment_ids : []).map(Number).filter(n => n > 0))] : [];
+    if (mode === 'pick' && !ids.length) bad('Tick at least one student');
+    const places = mode === 'all' ? null : mode === 'first' ? intOr(b.places, 0, 0, 100000) : ids.length; if (mode === 'first' && places < 1) bad('Enter how many students get the scholarship');
+    const label = v(b.label, 80) || 'Scholarship', note = v(b.note, 500);
+    const id = Number(run('INSERT INTO intake_awards(run_start,program_id,percent,places,mode,label,note,created_by) VALUES(?,?,?,?,?,?,?,?)', to.start, prog ? prog.id : null, pct, places, mode, label, note, c.u.id).lastInsertRowid);
+    const a = get('SELECT * FROM intake_awards WHERE id=?', id);
+    // students already in the intake and waiting to pay get it now (oldest first); students who already paid are listed, not refunded
+    const scope_ = mode === 'pick' ? all(`SELECT * FROM enrollments WHERE id IN (${ids.map(() => '?').join(',')}) AND run_start=? ORDER BY id`, ...ids, to.start)
+      : all(`SELECT * FROM enrollments WHERE run_start=? AND status IN ('pending_payment','active')${prog ? ' AND program_id=?' : ''} ORDER BY id`, to.start, ...(prog ? [prog.id] : []));
+    let given = 0, opened = 0; const paid = [], skipped = [];
+    for (const e of scope_) {
+      if (e.status === 'active') { paid.push(e.id); continue; }
+      const aw = giveAward(a, e); if (!aw) { skipped.push(e.id); continue; }
+      given++; if (aw.active) opened++;
+      const u = get('SELECT id,name,known_as,email FROM users WHERE id=?', e.user_id), t = get('SELECT title FROM programs WHERE id=?', e.program_id).title;
+      notify(u, 'You have a scholarship', `Peace, ${callName(u)}. ${label === 'Scholarship' ? 'The Academy' : label + ':'} has given you a scholarship for ${t} in the intake of ${runLabel(to.start, to.end)}. It covers ${pct}% of your tuition (${money(aw.covered)}).${aw.active ? ' Your place is confirmed and nothing is left to pay.' : ` Pay the remaining ${money(aw.remaining)} to confirm your place.`}${note ? '\n\n' + note : ''}`, aw.active ? {text: 'Open my classes', url: BASE + '/#dashboard'} : {text: 'Pay the rest', url: BASE + '/#pay/' + e.id});
+    }
+    if (mode === 'pick') run("UPDATE intake_awards SET places=? WHERE id=?", given, id); // a chosen-student award is only ever for the students ticked
+    audit(c.u.id, 'award-create', 'award:' + id, `${to.start} ${prog ? prog.title : 'all'} ${pct}% ${mode} ${places ?? 'everyone'}`);
+    return {id, given, opened, already_paid: paid.length, skipped: skipped.length};
+  });
+  r('POST', 'admin/awards/:id/stop', ADMIN, c => { const a = get('SELECT * FROM intake_awards WHERE id=?', Number(c.p[0])); if (!a) bad('Not found', 404); run("UPDATE intake_awards SET status='stopped' WHERE id=?", a.id); audit(c.u.id, 'award-stop', 'award:' + a.id); return {ok: true}; });
   r('GET', 'admin/settings', ADMIN, () => ({intake_open: setting('intake_open', '1'), repeat_percent: setting('repeat_percent', '75'), quiz_attempts: setting('quiz_attempts', '3'), whatsapp: setting('whatsapp', ''), whatsapp_group: setting('whatsapp_group', ''), contact_email: setting('contact_email', ''), cert_signer_name: setting('cert_signer_name', ''), cert_signer_title: setting('cert_signer_title', ''), require_tests: setting('require_tests', '1'), assignment_attempts: setting('assignment_attempts', '3'), next_intake_date: setting('next_intake_date', ''), next_intake_label: setting('next_intake_label', ''), pace_days: setting('pace_days', '14'), runs_on: setting('runs_on', '1'), run_join_days: String(joinDays()), runs: runPattern(), has_logo: !!setting('brand_logo'), has_sig: !!setting('brand_signature')}));
   r('PUT', 'admin/settings', ADMIN, c => {
     const b = c.b;

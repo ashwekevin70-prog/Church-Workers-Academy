@@ -3,7 +3,7 @@ import {get, all, run} from '../lib/db.js';
 import {bad, v, isEmail, esc, authUser, setting, hashPw, checkPw, needsRehash, sign, cookieFor, clearCookie, dropUser, makeToken, useToken, throttle, hit, safeEq, adminPath, totp, totpOk, b32enc, Raw, intOr, BASE, now, audit} from '../lib/core.js';
 import {mailEnabled, notify} from '../lib/mail.js';
 import {vapidPublic} from '../lib/push.js';
-import {paystackOn, devPay, isAlumni, boardWhere, isStudent, instalmentsOn, POLICY} from '../lib/domain.js';
+import {paystackOn, devPay, isAlumni, boardWhere, isStudent, instalmentsOn, POLICY, publicRuns} from '../lib/domain.js';
 import crypto from 'node:crypto';
 import {startSession, logEvent} from '../lib/activity.js';
 import {siteInfo} from './site.js';
@@ -33,7 +33,7 @@ export default function (r) {
   r('GET', 'config', null, () => ({
     whatsapp: setting('whatsapp', process.env.WHATSAPP || ''), email: setting('contact_email', process.env.CONTACT_EMAIL || ''),
     intake_open: setting('intake_open', '1') === '1', repeat_percent: Number(setting('repeat_percent', '75')),
-    whatsapp_group: setting('whatsapp_group', ''), instalments: instalmentsOn(), pace_days: Number(setting('pace_days', '14')), runs_on: runsOn(), runs: upcomingRuns(todayISO(), 6).map(x => ({...x, label: runLabel(x.start, x.end)})), next_intake: {date: setting('next_intake_date', ''), label: setting('next_intake_label', '')}, turnstile: process.env.TURNSTILE_SITEKEY || '',
+    whatsapp_group: setting('whatsapp_group', ''), instalments: instalmentsOn(), pace_days: Number(setting('pace_days', '14')), runs_on: runsOn(), runs: publicRuns(), next_intake: {date: setting('next_intake_date', ''), label: setting('next_intake_label', '')}, turnstile: process.env.TURNSTILE_SITEKEY || '',
     grading: POLICY, paystack: paystackOn(), dev_pay: devPay(), mail: mailEnabled(), vapid: vapidPublic(), site: siteInfo(), brand_ver: setting('brand_ver', '0'), has_logo: !!setting('brand_logo', ''), has_hero: !!setting('brand_hero', '')}));
 
   r('POST', 'register', null, async c => {

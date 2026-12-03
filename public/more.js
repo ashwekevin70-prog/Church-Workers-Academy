@@ -150,7 +150,8 @@ const daysTo = iso => Math.ceil((new Date(iso + 'T00:00:00') - new Date().setHou
 const noticeOf = (c, fee, wide) => {
   const r = c.runs_on && c.runs && c.runs[0], plural = n => `${n} day${n === 1 ? '' : 's'}`;
   let title, when, left, btn = '<a class="btn cta" href="#apply">Apply for this intake</a>';
-  if (r) { const d = daysTo(r.start); title = r.open ? 'The intake is open' : 'Next intake'; when = r.label; left = r.open ? `You can still join until ${fdate(r.join_until)}.` : d > 0 ? `Starts in ${plural(d)}. Apply now and your place is ready on day one.` : ''; }
+  if (r) { const d = daysTo(r.start); title = r.open ? 'The intake is open' : 'Next intake'; when = r.label; left = r.open ? `You can still join until ${fdate(r.join_until)}.` : d > 0 ? `Starts in ${plural(d)}. Apply now and your place is ready on day one.` : '';
+    if (r.scholarship) { const s = r.scholarship; left = `<b class="award-line">${s.percent === 100 ? 'Full scholarship' : s.percent + '% scholarship'} for this intake${s.places_left != null ? `: ${s.places_left} place${s.places_left === 1 ? '' : 's'} left` : ''}.</b> ` + left; } }
   else if (c.next_intake && c.next_intake.date && daysTo(c.next_intake.date) >= 0) { const d = daysTo(c.next_intake.date); title = esc(c.next_intake.label || 'Next intake'); when = fdate(c.next_intake.date); left = d ? `Starts in ${plural(d)}.` : 'Starts today.'; }
   else { title = 'Start when you are ready'; when = 'Study at your own pace'; left = 'Apply, pay and your classes open straight away.'; btn = '<a class="btn cta" href="#apply">Apply now</a>'; }
   const facts = `<dl><dt>Length</dt><dd>30 days per programme</dd>${fee ? `<dt>Tuition</dt><dd>From ${money(fee)}</dd>` : ''}<dt>Taught in</dt><dd>English, fully online</dd><dt>Free course</dt><dd><a href="#free">Start today, no fee</a></dd></dl>`;

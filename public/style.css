@@ -217,3 +217,10 @@ body.signed footer .fcols{display:none}body.signed footer .slim{display:flex}
 .meta::first-letter{text-transform:uppercase}
 .stat b{font:700 23px/1.2 var(--sans);letter-spacing:-.01em} /* figures are often money: the phone's font has the naira sign, Lora does not */
 #banner{max-width:var(--wide);margin:auto;padding:0 16px}#banner .note{margin:12px 0 0}
+
+/* intake scholarship form: show the part that matches the choice */
+.award .if-first,.award .if-pick{display:none}
+.award:has(input[value=first]:checked) .if-first,.award:has(input[value=pick]:checked) .if-pick{display:block}
+.award .if-pick{max-height:320px;overflow:auto;border:1px solid var(--line);padding:8px 12px;margin:8px 0}
+fieldset.pick{border:0;padding:0;margin:14px 0 4px}fieldset.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.notice .award-line{color:var(--accent);display:block;margin-bottom:4px}

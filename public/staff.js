@@ -171,16 +171,45 @@ F.readrule = async d => { await api('admin/readiness/rule', 'POST', {on: d.on ==
 A.signoff = async t => { try { await api('admin/signoff', 'POST', {module_id: +t.dataset.id, kind: t.dataset.kind, on: t.dataset.on === '1'}); render(); } catch (x) { toast(x.message, true); } };
 // ---------- runs: the six 30-day intakes a year, who is in each, and the dates ----------
 P.runs = async () => {
-  const [s, r] = await Promise.all([api('admin/settings'), api('admin/runs')]);
+  const [s, r, aw] = await Promise.all([api('admin/settings'), api('admin/runs'), api('admin/awards')]);
+  const awFor = start => aw.filter(a => a.run_start === start && a.status === 'active');
   const md = x => { const [m, d] = x.split('-'); return `${+d} ${['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m]}`; };
   view(`<h1>Intakes</h1><p class="muted">Every programme lasts 30 days. Students join one intake; their classes, assignments and exam are open only while it lasts.</p>
-<h2>Who is in each intake</h2>${table(['Intake', 'Studying', 'Waiting to pay', 'Programmes'], r.runs.map(x => [`<b>${esc(x.label)}</b>${x.open ? ' <span class="tag">open now</span>' : ''}`, x.active, x.to_pay, esc(Object.entries(x.programmes).map(([k, n]) => k + ' (' + n + ')').join(', ') || 'None yet')]))}
+<h2>Who is in each intake</h2>${table(['Intake', 'Studying', 'Waiting to pay', 'Programmes', 'Scholarship'], r.runs.map(x => [`<b>${esc(x.label)}</b>${x.open ? ' <span class="tag">open now</span>' : ''}`, x.active, x.to_pay, esc(Object.entries(x.programmes).map(([k, n]) => k + ' (' + n + ')').join(', ') || 'None yet'),
+  `${awFor(x.start).map(a => `<span class="tag green">${a.percent}% ${a.places == null ? 'everyone' : a.used + ' of ' + a.places}</span> `).join('')}<button class="btn alt sm" data-act="award" data-start="${esc(x.start)}" data-label="${esc(x.label)}">Give a scholarship</button>`]))}
+<h2>Intake scholarships</h2>${aw.length ? aw.map(a => `<div class="card"><div class="row sp"><h3 style="margin:0">${esc(a.label)}: ${a.percent}% of tuition</h3>${a.status === 'active' ? '<span class="tag green">Open</span>' : '<span class="tag">Stopped</span>'}</div>
+<p class="small muted">Intake ${esc(a.run_label)} | ${esc(a.programme)} | ${a.mode === 'all' ? 'everyone who joins' : a.mode === 'first' ? 'the first ' + a.places + ' students' : 'chosen students'} | given to ${a.used}${a.places == null ? '' : ' of ' + a.places}${a.note ? ' | ' + esc(a.note) : ''}</p>
+${a.given.length ? `<details><summary class="small">Who has it (${a.given.length})</summary>${table(['Student', 'Programme', 'Covered', 'Place'], a.given.map(g => [`<bdi>${esc(g.name)}</bdi><br><span class="small muted">${esc(g.email)}</span>`, esc(g.title), money(g.covered), g.status === 'active' ? 'Confirmed' : 'To pay the rest']))}</details>` : ''}
+${a.status === 'active' && a.mode !== 'pick' ? `<p><button class="btn alt sm" data-act="awstop" data-id="${a.id}">Stop giving it</button> <span class="small muted">Students who already have it keep it.</span></p>` : ''}</div>`).join('') : '<p class="muted">None yet. Use <b>Give a scholarship</b> next to an intake above.</p>'}
 ${r.other.length ? '<p class="small muted">Students in earlier intakes that are still open: ' + r.other.map(x => esc(x.label) + ' (' + x.active + ')').join(', ') + '</p>' : ''}
 <h2>Intake dates</h2><form class="card" data-form="runs">${sel('runs_on', 'Intakes', [['1', 'On: students must choose an intake'], ['0', 'Off: self-paced, no intake dates']], s.runs_on)}${fld('run_join_days', 'Days after an intake starts that a new student can still join', {type: 'number', val: s.run_join_days})}
 <p class="small muted">Write each date as month-day, for example 04-01 and 04-30. An intake is 30 days. These are the six intakes every year.</p>
 ${s.runs.map((x, i) => `<div class="row" style="gap:10px;flex-wrap:wrap">${fld('s' + i, 'Intake ' + (i + 1) + ' starts', {val: x[0], ph: '04-01'})}${fld('e' + i, 'Ends', {val: x[1], ph: '04-30'})}</div>`).join('')}
 <p><button class="btn">Save intake dates</button></p></form><p class="small muted">Today the intakes are: ${s.runs.map(x => md(x[0]) + ' to ' + md(x[1])).join(', ')}.</p>`);
 };
+A.award = async t => {
+  const start = t.dataset.start, [ps, st] = await Promise.all([api('staff/programs'), api(`admin/runs/${encodeURIComponent(start)}/students`)]);
+  const row = s => { const why = s.award ? `has a ${s.award}% scholarship` : s.code ? `used a ${s.code}% code` : s.status === 'active' ? 'already paid' : ''; return `<label class="chk"><input type="checkbox" value="${s.id}" ${why ? 'disabled' : ''}> <span><bdi>${esc(s.name)}</bdi> <span class="small muted">${esc(s.title)}${why ? ' | ' + why : ' | to pay ' + money(s.amount_due - s.amount_paid)}</span></span></label>`; };
+  modal('Give a scholarship', `<form data-form="award" class="award"><input type="hidden" name="run_start" value="${esc(start)}"><p class="muted">Intake ${esc(t.dataset.label)}</p>
+${sel('program_id', 'Programme', [['', 'All programmes'], ...ps.filter(p => p.fee > 0).map(p => [p.id, p.title])])}
+${fld('percent', 'Share of tuition covered (%)', {type: 'number', val: 100, req: 1, attrs: 'min="1" max="100"', hint: '100 is a full scholarship. 50 means the student pays half.'})}
+<fieldset class="pick"><legend>Who gets it</legend>
+<label class="chk"><input type="radio" name="mode" value="all" checked> <span>Everyone in this intake (and everyone who joins it later)</span></label>
+<label class="chk"><input type="radio" name="mode" value="first"> <span>A number of students: the first to join or already waiting to pay</span></label>
+<label class="chk"><input type="radio" name="mode" value="pick"> <span>Students I choose from this intake</span></label></fieldset>
+<div class="if-first">${fld('places', 'How many students', {type: 'number', val: 10, attrs: 'min="1"'})}</div>
+<div class="if-pick" data-multi>${st.length ? `<p class="small muted">Students in this intake. To give a scholarship to someone who has not applied yet, make them a code under Codes.</p>${st.map(row).join('')}` : '<p class="muted">Nobody is in this intake yet. Choose "A number of students" instead, or make codes under Codes.</p>'}</div>
+${fld('label', 'Name of the scholarship', {val: 'Scholarship', hint: 'Shown to the students, for example "Easter scholarship" or "Gift of Grace Chapel".'})}
+${fld('note', 'Message to the students (optional)', {area: 1, rows: 2})}
+<p class="small muted">Students already waiting to pay get it at once and are emailed. Students who already paid are not refunded; refund them under Payments if you wish.</p>
+<p><button class="btn">Give the scholarship</button></p></form>`);
+};
+F.award = async (d, f) => {
+  const ids = [...f.querySelectorAll('[data-multi] input[type=checkbox]:checked')].map(x => +x.value);
+  const r = await api('admin/awards', 'POST', {run_start: d.run_start, program_id: d.program_id ? +d.program_id : null, percent: +d.percent, mode: d.mode, places: +d.places, enrollment_ids: ids, label: d.label, note: d.note});
+  closeModal(); toast(`Done. Given to ${r.given} student${r.given === 1 ? '' : 's'} now${r.opened ? ` (${r.opened} with nothing left to pay)` : ''}.${r.already_paid ? ` ${r.already_paid === 1 ? '1 student had already paid and was' : r.already_paid + ' students had already paid and were'} not changed.` : ''}`); render();
+};
+A.awstop = async t => { if (!confirm('Stop giving this scholarship to new students? Students who already have it keep it.')) return; await api(`admin/awards/${t.dataset.id}/stop`, 'POST'); toast('Stopped.'); render(); };
 F.runs = async d => { const runs = []; for (let i = 0; i < 12; i++) if (d['s' + i] !== undefined) runs.push([String(d['s' + i]).trim(), String(d['e' + i]).trim()]); await api('admin/runs', 'PUT', {runs, runs_on: d.runs_on, run_join_days: d.run_join_days}); toast('Saved.'); await CWA.reloadConfig(); render(); };
 A.moverun = async t => { const sel_ = $('#moverun'); if (!sel_.value) return toast('Choose an intake first', true); try { await api(`admin/enrollments/${t.dataset.id}/run`, 'POST', {run_start: sel_.value}); toast('Student moved to the new run. Progress is kept.'); render(); } catch (x) { toast(x.message, true); } };
 P.settings = async () => {
