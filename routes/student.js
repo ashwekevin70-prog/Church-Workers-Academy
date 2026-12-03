@@ -9,6 +9,7 @@ import {paceOf} from './growth.js';
 import {donatePurposes} from './site.js';
 import {pageInfo, renderPage} from '../lib/pages.js';
 import {logEvent, logOnce} from '../lib/activity.js';
+import {autoApprove, sendReceived} from '../lib/admissions.js';
 import {examLive, instalmentsOn, firstPart, gradeOf, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, moduleBlock, courseScore, assignmentsOf, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
 
 import {runsOn, upcomingRuns, findRun, runState, runLabel, todayISO, classesLine} from '../lib/runs.js';
@@ -59,12 +60,13 @@ export default function (r) {
     if (prog.prereq_id && !get("SELECT 1 AS ok FROM enrollments WHERE user_id=? AND program_id=? AND status='completed'", u.id, prog.prereq_id)) reasons.push('Prerequisite not completed: ' + get('SELECT title FROM programs WHERE id=?', prog.prereq_id).title);
     if (get("SELECT 1 AS ok FROM enrollments WHERE user_id=? AND status='revoked'", u.id)) reasons.push('An earlier admission was revoked');
     if (!prog.auto_admit) reasons.push('This programme needs staff approval');
+    else if (prog.fee > 0 && !autoApprove()) reasons.push('Waiting for approval by the admissions team');
     const country = v(b.country, 60) || u.country, details = {country, state: v(b.state, 60), education: v(b.education, 60), years: v(b.years, 10), pastor_name: pastor, pastor_phone: v(b.pastor_phone, 40), heard: v(b.heard, 80), route: b.route === 'rpl' ? 'rpl' : 'prerequisite', rpl_portfolio: b.route === 'rpl' ? v(b.rpl_portfolio, 2000) : '', specialization: v(b.specialization, 60), group_code: v(b.group_code, 40), confirmed: now()};
     if (details.route === 'rpl') reasons.push('Recognition of Prior Learning: credential review, pastor or overseer letter and placement assessment needed');
     run('UPDATE users SET church=?,phone=?,country=? WHERE id=?', church, phone, country, u.id); dropUser(u.id);
     const appId = Number(run('INSERT INTO applications(user_id,program_id,intake,church,role_text,testimony,docs,reason,details) VALUES(?,?,?,?,?,?,?,?,?)', u.id, prog.id, chosen ? chosen.start : v(b.intake, 30), church, v(b.role_text, 120), v(b.testimony, 3000), JSON.stringify(ids), reasons.join('; '), JSON.stringify(details)).lastInsertRowid);
     if (reasons.length) {
-      notify(u, 'Application received', `We received your application for ${prog.title}. Our team will review it and email you the decision.`);
+      sendReceived(u, prog, true);
       return {status: 'submitted', reasons};
     }
     const enr = newEnrollment(u.id, prog, false, '', chosen); logEvent(u, 'apply', prog.title + (enr.status === 'active' ? ' (admitted)' : ' (admitted, to pay)'), {ref: 'programme:' + prog.id, ip: c.ip});

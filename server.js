@@ -21,6 +21,7 @@ import siteRoutes from './routes/site.js';
 import storeRoutes from './routes/store.js';
 import directorRoutes from './routes/director.js';
 import academicRoutes from './routes/academic.js';
+import admissionRoutes from './routes/admissions.js';
 import {ensureStructure} from './lib/academic.js';
 import {startBackups} from './lib/backup.js';
 import {pruneActivity} from './lib/activity.js';
@@ -36,7 +37,7 @@ const PUB = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 // ---------- routing ----------
 const R = [];
 const r = (method, pat, roles, h, opt = {}) => { checkRoute(method, pat, roles, h); R.push({method, re: new RegExp('^/api/' + pat.replace(/:id/g, '(\\d+)').replace(/:s/g, '([^/]+)') + '$'), roles, h, opt}); };
-authRoutes(r); studentRoutes(r); staffRoutes(r); extraRoutes(r); growthRoutes(r); examRoutes(r); activityRoutes(r); siteRoutes(r); storeRoutes(r); directorRoutes(r); academicRoutes(r);
+authRoutes(r); studentRoutes(r); staffRoutes(r); extraRoutes(r); growthRoutes(r); examRoutes(r); activityRoutes(r); siteRoutes(r); storeRoutes(r); directorRoutes(r); academicRoutes(r); admissionRoutes(r);
 
 const TS = process.env.TURNSTILE_SITEKEY ? ' https://challenges.cloudflare.com' : '';
 const SEC = {
@@ -100,7 +101,7 @@ for (const f of walkPub()) {
 const hashOf = p => STATIC.get(p).etag.slice(1, 11);
 const stamp = (p, from, to) => { const f = STATIC.get(p); if (!f) return; const t = f.buf.toString('utf8'); let out = t; for (const x of from) out = out.split(to(x, false)).join(to(x, true)); if (out !== t) { const buf = Buffer.from(out); STATIC.set(p, {...f, buf, gz: zlib.gzipSync(buf), etag: '"' + crypto.createHash('md5').update(buf).digest('hex') + '"'}); } };
 stamp('/app.js', ['/staff.js'], (x, v) => `'${x}${v ? '?v=' + hashOf(x) : ''}'`);
-stamp('/index.html', ['/style.css', '/app.js', '/more.js'], (x, v) => `="${x}${v ? '?v=' + hashOf(x) : ''}"`);
+stamp('/index.html', ['/style.css', '/app.js', '/more.js', '/admit.js'], (x, v) => `="${x}${v ? '?v=' + hashOf(x) : ''}"`);
 const assetUrl = p => STATIC.has(p) ? p + '?v=' + hashOf(p) : p;
 const LONG = /^\/(fonts|img)\/|\.(png|ico|webp|woff2)$/;
 function serveStatic(req, res, pathname) {
