@@ -1,0 +1,31 @@
+[Unit]
+Description=Church Workers Academy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cwa
+Group=cwa
+WorkingDirectory=/opt/cwa/current
+EnvironmentFile=/etc/cwa.env
+Environment=NODE_ENV=production TZ=UTC HOST=127.0.0.1 DATA_DIR=/var/lib/cwa
+ExecStart=/usr/bin/node --no-warnings server.js
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+# Give the database time to finish its last write on stop
+TimeoutStopSec=20
+
+# Hardening: the app can write only to its data folder
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/cwa
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target

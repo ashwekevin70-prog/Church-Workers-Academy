@@ -1,0 +1,103 @@
+// What the Academy can change without a developer: the name, the home page, social media links,
+// the donation page and the wording of the certificate. (Logo, signature and certificate background are uploaded in routes/extras.js.)
+import {get, all} from '../lib/db.js';
+import {bad, v, setting, setSetting, audit, intOr} from '../lib/core.js';
+
+const ADMIN = ['admin'];
+export const DEFAULT_HOME = {
+  badge: 'The School of the Local Church',
+  headline: 'Equipping those who serve the local church.',
+  sub: 'Practical biblical education and professional ministry training for church workers, ministry leaders and pastors.',
+  about: 'Church Workers Academy is the flagship online campus of The School of the Local Church. We exist because a church is only as well served as its workers, its leaders and its pastors are trained. Our students are the people who keep the local church running week after week, and we give them sound biblical teaching, practical skill and a recognised record of what they have learned. You study online, on your phone or computer, inside a 30-day intake, and every programme ends in assessed work and a certificate that can be verified.',
+  tracks: [
+    {level: 'Level 100', title: 'Church Workers', text: 'Training for faithful, productive and effective church workers. Certificate in Ministry Operations, Diploma in Specialized Ministry, Advanced Diploma in Ministry Practice.', who: 'For new converts, volunteers and department heads.'},
+    {level: 'Level 200', title: 'Church Leaders', text: 'Training for departmental, branch and ministry leaders. Certificate in Christian Leadership Foundations, Diploma in Strategic Ministry Leadership, Advanced Diploma in Organizational Leadership.', who: 'For cell leaders, elders, deacons, administrators and branch leaders.'},
+    {level: 'Level 300', title: 'Pastors', text: 'Training for pastoral leadership, governance and oversight. Certificate, Diploma, Advanced Diploma and Executive Diploma in Pastoral Governance.', who: 'For senior pastors, overseers, ordained clergy and church planters.'}
+  ],
+  steps: [
+    {t: 'Choose', d: 'Pick the programme for your level of service.'},
+    {t: 'Apply', d: 'Create your account and apply. If you qualify you are admitted at once.'},
+    {t: 'Pay', d: 'Pay your tuition securely online. Refunds are open for 24 hours after you register.'},
+    {t: 'Study', d: 'Your classes open on the first day of your 30-day intake. Take each exam when you are ready and see the result straight after it.'}
+  ],
+  features: [
+    {t: 'Lecture notes', d: 'Read every handout online, on any device. Handouts are view-only.'},
+    {t: 'Video and audio lectures', d: 'Stream lectures on any device. They play on the course page and are not offered for download.'},
+    {t: 'Announcements', d: 'Get notices on your phone, laptop and email.'},
+    {t: 'Alumni forum', d: 'After you graduate you keep your materials and join the alumni community.'}
+  ]
+};
+export const SOCIALS = [
+  ['facebook', 'Facebook', 'https://facebook.com/'], ['instagram', 'Instagram', 'https://instagram.com/'], ['youtube', 'YouTube', 'https://youtube.com/@'],
+  ['x', 'X (Twitter)', 'https://x.com/'], ['tiktok', 'TikTok', 'https://tiktok.com/@'], ['telegram', 'Telegram', 'https://t.me/'],
+  ['linkedin', 'LinkedIn', 'https://linkedin.com/company/'], ['whatsapp', 'WhatsApp channel or group', ''], ['website', 'Website', '']
+];
+const DEFAULT_PURPOSES = ['Scholarship fund', 'General support', 'Teaching materials'];
+const DEFAULT_AMOUNTS = [10, 25, 50, 100, 250];
+const clip = (s, n) => String(s ?? '').trim().slice(0, n);
+const json = (key, fallback) => { try { const j = JSON.parse(setting(key, '')); return j && typeof j === 'object' ? j : fallback; } catch { return fallback; } };
+
+export function homeContent() {
+  const saved = json('home_json', {}), out = {};
+  for (const k of ['badge', 'headline', 'sub', 'about']) out[k] = typeof saved[k] === 'string' && saved[k].trim() ? saved[k] : DEFAULT_HOME[k];
+  for (const k of ['tracks', 'steps', 'features']) out[k] = DEFAULT_HOME[k].map((d, i) => { const s = Array.isArray(saved[k]) && saved[k][i] && typeof saved[k][i] === 'object' ? saved[k][i] : {}; return Object.fromEntries(Object.keys(d).map(f => [f, typeof s[f] === 'string' && s[f].trim() ? s[f] : d[f]])); });
+  return out;
+}
+// a handle such as "@gracedale" or a full https address becomes a safe link; anything else is refused
+export function socialUrl(key, val) {
+  const s = String(val || '').trim(); if (!s) return '';
+  const def = SOCIALS.find(x => x[0] === key); if (!def) return '';
+  if (/^https:\/\//i.test(s)) { try { const u = new URL(s); if (u.protocol !== 'https:' || !u.hostname.includes('.')) return null; return u.toString(); } catch { return null; } }
+  if (!def[2]) return null;
+  const h = s.replace(/^@/, ''); return /^[A-Za-z0-9._-]{2,60}$/.test(h) ? def[2] + h : null;
+}
+export const socialsOut = () => { const saved = json('socials', {}); return SOCIALS.map(([k, label]) => ({key: k, label, url: socialUrl(k, saved[k]) || ''})).filter(x => x.url); };
+export const donatePurposes = () => { const l = setting('donate_purposes', '').split('\n').map(x => x.trim()).filter(Boolean).slice(0, 8); return l.length ? l : DEFAULT_PURPOSES; };
+export const donateAmounts = () => { const l = setting('donate_amounts', '').split(/[,\s]+/).map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 1e5).slice(0, 8); return l.length ? l : DEFAULT_AMOUNTS; };
+function donateInfo() {
+  const bank = {name: setting('bank_name', ''), account_name: setting('bank_account_name', ''), account_number: setting('bank_account_number', '')};
+  const raised = get("SELECT COALESCE(SUM(amount),0) AS n,COUNT(DISTINCT lower(email)) AS donors FROM payments WHERE kind='gift' AND status='paid' AND purpose=?", donatePurposes()[0]);
+  const all_ = get("SELECT COALESCE(SUM(amount),0) AS n,COUNT(DISTINCT lower(email)) AS donors FROM payments WHERE kind='gift' AND status='paid'");
+  const places = get("SELECT COUNT(*) AS n FROM vouchers WHERE label='Scholarship' AND status IN ('used','unused')").n + get('SELECT COUNT(*) AS n FROM intake_award_uses').n;
+  return {intro: setting('donate_intro', 'Your gift helps a church worker who cannot afford tuition to train, and keeps our teaching free of charge for those who need it most. Every dollar is accounted for.'), thanks: setting('donate_thanks', 'Thank you. Your gift is already at work.'), purposes: donatePurposes(), amounts: donateAmounts(), bank: bank.account_number ? bank : null, impact: {scholarship_raised: raised.n, total_raised: all_.n, donors: all_.donors, places_funded: places}};
+}
+export function siteInfo() {
+  const free = get('SELECT id,title,about,duration FROM programs WHERE active=1 AND fee=0 ORDER BY pos,id LIMIT 1') || null;
+  const shop = get('SELECT COUNT(*) AS n FROM products WHERE active=1').n;
+  return {name: setting('site_name', 'Church Workers Academy'), home: homeContent(), socials: socialsOut(), donate: donateInfo(), store: {enabled: shop > 0, shipping: intOr(setting('store_shipping', '0'), 0, 0, 1e4), intro: setting('store_intro', 'Books from the Academy and our director. Digital books download straight after payment. Printed books are posted to you.')}, free, cert: {title: setting('cert_title', ''), text: setting('cert_text', ''), footer: setting('cert_footer', '')}};
+}
+
+export default function (r, bust = () => {}) {
+  r('GET', 'admin/site', ADMIN, () => {
+    const saved = json('socials', {});
+    return {name: setting('site_name', 'Church Workers Academy'), home: homeContent(), defaults: DEFAULT_HOME, socials: Object.fromEntries(SOCIALS.map(([k]) => [k, saved[k] || ''])), social_labels: SOCIALS.map(([k, l, base]) => ({key: k, label: l, handle: !!base})),
+      donate: {intro: setting('donate_intro', ''), thanks: setting('donate_thanks', ''), purposes: donatePurposes().join('\n'), amounts: donateAmounts().join(', '), bank_name: setting('bank_name', ''), bank_account_name: setting('bank_account_name', ''), bank_account_number: setting('bank_account_number', '')},
+      store: {shipping: intOr(setting('store_shipping', '0'), 0, 0, 1e4), intro: setting('store_intro', '')}, cert: {title: setting('cert_title', ''), text: setting('cert_text', ''), footer: setting('cert_footer', '')},
+      uploads: {logo: !!setting('brand_logo', ''), signature: !!setting('brand_signature', ''), certbg: !!setting('brand_certbg', ''), hero: !!setting('brand_hero', '')}};
+  });
+  r('PUT', 'admin/site', ADMIN, c => {
+    const b = c.b || {};
+    // check everything first so a refused save changes nothing
+    const socials = {}; for (const [k, label] of SOCIALS) { const val = clip(b.socials && b.socials[k], 200), u = val ? socialUrl(k, val) : ''; if (val && u === null) bad(`${label}: enter a handle such as @gracedale or a full link starting with https://`); socials[k] = val; }
+    const home = {}, h = b.home || {};
+    for (const k of ['badge', 'headline', 'sub', 'about']) home[k] = clip(h[k], k === 'about' ? 900 : k === 'sub' ? 500 : 220);
+    const shape = {tracks: ['level', 'title', 'text', 'who'], steps: ['t', 'd'], features: ['t', 'd']};
+    for (const [k, fields] of Object.entries(shape)) home[k] = DEFAULT_HOME[k].map((_, i) => Object.fromEntries(fields.map(f => [f, clip(h[k] && h[k][i] && h[k][i][f], f === 'text' || f === 'd' ? 300 : 120)])));
+    const d = b.donate || {}, amounts = String(d.amounts || '').split(/[,\s]+/).filter(Boolean).map(Number);
+    if (amounts.some(n => !Number.isInteger(n) || n < 1 || n > 1e5)) bad('Suggested donation amounts must be whole dollars between 1 and 100,000');
+    const purposes = String(d.purposes || '').split('\n').map(x => x.trim()).filter(Boolean);
+    if (purposes.length > 8 || purposes.some(x => x.length > 60)) bad('Give up to 8 donation purposes, each under 60 characters');
+    const acct = clip(d.bank_account_number, 20); if (acct && !/^[0-9 -]{6,20}$/.test(acct)) bad('The account number should contain only digits');
+    const ship = Number(b.store && b.store.shipping || 0); if (!Number.isInteger(ship) || ship < 0 || ship > 1e4) bad('The delivery fee must be a whole number of dollars');
+    setSetting('site_name', clip(b.name, 60) || 'Church Workers Academy'); setSetting('home_json', JSON.stringify(home)); setSetting('socials', JSON.stringify(socials));
+    setSetting('donate_intro', clip(d.intro, 600)); setSetting('donate_thanks', clip(d.thanks, 300)); setSetting('donate_purposes', purposes.join('\n')); setSetting('donate_amounts', amounts.join(','));
+    setSetting('bank_name', clip(d.bank_name, 80)); setSetting('bank_account_name', clip(d.bank_account_name, 120)); setSetting('bank_account_number', acct);
+    setSetting('store_shipping', String(ship)); setSetting('store_intro', clip(b.store && b.store.intro, 400));
+    setSetting('cert_title', clip(b.cert && b.cert.title, 60)); setSetting('cert_text', clip(b.cert && b.cert.text, 120)); setSetting('cert_footer', clip(b.cert && b.cert.footer, 200));
+    bust(); audit(c.u.id, 'site-edit', ''); return {ok: true};
+  });
+  r('GET', 'admin/donations', ADMIN, () => ({
+    by_purpose: all("SELECT purpose,COUNT(*) AS gifts,SUM(amount) AS total FROM payments WHERE kind='gift' AND status='paid' GROUP BY purpose ORDER BY total DESC"),
+    recent: all("SELECT name,email,purpose,amount,note,paid_at,created FROM payments WHERE kind='gift' AND status='paid' ORDER BY id DESC LIMIT 100")
+  }));
+}
