@@ -97,7 +97,7 @@ It saves a copy of the database, starts the new version, checks that it answers,
 ## Last checks before you announce the site
 - [ ] An uptime monitor (UptimeRobot, free) on `https://academy.yourdomain.org/healthz`.
 - [ ] Sign in as admin, change the password, turn on 2-step login.
-- [ ] Admin > Programmes: check every **fee in US dollars**. The starting fees are placeholders.
+- [ ] Admin > Programmes: check the **fees in US dollars**: Certificate $25, Diploma $45, Advanced Diploma $70, Executive Diploma $120.
 - [ ] Admin > Site: upload the logo, signature and a real home page photograph.
 - [ ] Read Privacy, Terms and Refunds with a lawyer (see `LAUNCH.md`).
 - [ ] Submit `https://academy.yourdomain.org/sitemap.xml` to Google Search Console.

@@ -13,7 +13,7 @@ Do these before real students pay. Tick each one.
 
 ## Your content
 - [ ] Settings: WhatsApp number and group link, contact email, certificate signer, logo and signature.
-- [ ] Programmes: real fees in US dollars (the starting fees are placeholders), pass marks, prerequisites, credit units and terms for degrees.
+- [ ] Programmes: check the fees (Certificate $25, Diploma $45, Advanced Diploma $70, Executive Diploma $120), pass marks, prerequisites, credit units and terms for degrees.
 - [ ] Modules: PDF handouts, Vimeo or YouTube links, audio, quizzes, assignments.
 - [ ] Content pages: About, Admissions, FAQ, When you can start, scholarships, statement of faith, accreditation (say only what is true).
 - [ ] Have a lawyer review Privacy, Terms and Refunds. Students come from many countries and the server is in the USA. Ask them: must you register with Nigeria's NDPC and appoint a Data Protection Officer; do you need a representative in the EU or UK once you have many students there; and are standard contractual clauses needed with Hostinger and your other providers.

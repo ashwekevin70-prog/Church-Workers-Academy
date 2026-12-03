@@ -10,14 +10,14 @@
 - The home page notice and the application form say when an intake has a whole-school scholarship. The Director's scholarship fund and the public impact figures count these places.
 
 ### Fees
-- Certificate $25, Diploma $45, Advanced Diploma $70. The Executive Diploma stays at $90 until you set it.
+- Certificate $25, Diploma $45, Advanced Diploma $70, Executive Diploma $120.
 
 ### GitHub
 - `.github/workflows/test.yml` runs every test on each push.
 
 ### Money
 - Prices are in US dollars everywhere: fees, store, gifts, sponsorship, emails, receipts and the search-engine pages. Paystack charges in USD and the student's bank converts from their own currency. The pay page, Fees, Terms and Refunds say so.
-- The starting programme fees are dollar placeholders ($15 to $90). Set the real ones in Admin > Programmes.
+- Programme fees are set in US dollars (see Fees below). Change them any time in Admin > Programmes.
 - The server warns at start-up if a programme fee still looks like naira.
 
 ### Students in every country
