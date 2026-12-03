@@ -73,7 +73,7 @@ export default function (r, bust = () => {}) {
     return {name: setting('site_name', 'Church Workers Academy'), home: homeContent(), defaults: DEFAULT_HOME, socials: Object.fromEntries(SOCIALS.map(([k]) => [k, saved[k] || ''])), social_labels: SOCIALS.map(([k, l, base]) => ({key: k, label: l, handle: !!base})),
       donate: {intro: setting('donate_intro', ''), thanks: setting('donate_thanks', ''), purposes: donatePurposes().join('\n'), amounts: donateAmounts().join(', '), bank_name: setting('bank_name', ''), bank_account_name: setting('bank_account_name', ''), bank_account_number: setting('bank_account_number', '')},
       store: {shipping: intOr(setting('store_shipping', '0'), 0, 0, 1e6), intro: setting('store_intro', '')}, cert: {title: setting('cert_title', ''), text: setting('cert_text', ''), footer: setting('cert_footer', '')},
-      uploads: {logo: !!setting('brand_logo', ''), signature: !!setting('brand_signature', ''), certbg: !!setting('brand_certbg', '')}};
+      uploads: {logo: !!setting('brand_logo', ''), signature: !!setting('brand_signature', ''), certbg: !!setting('brand_certbg', ''), hero: !!setting('brand_hero', '')}};
   });
   r('PUT', 'admin/site', ADMIN, c => {
     const b = c.b || {};

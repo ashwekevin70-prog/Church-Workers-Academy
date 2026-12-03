@@ -1,5 +1,5 @@
 """Takes the portal pictures shown on the home page, from a throw-away demo student (no real data).
-Run: python3 tests/e2e/make_screenshots.py   -> writes public/img/portal-*.png"""
+Run: python3 tests/e2e/make_screenshots.py   -> writes public/img/portal-*.webp (small files: these load on every visitor's phone)"""
 import os, subprocess, tempfile, time, urllib.request, json, sys
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -39,7 +39,9 @@ mods.slice(0, 3).forEach((m, i) => {{
             pg.goto(f'{base}/#{route}'); pg.wait_for_timeout(1200)
             if name == 'portal-course':
                 d = pg.query_selector('details.mod'); d and d.evaluate('e => e.open = true'); pg.wait_for_timeout(400)
-            pg.screenshot(path=f'{ROOT}/public/img/{name}.png', clip={'x': 0, 'y': 0, 'width': 1180, 'height': h})
+            tmp = os.path.join(tempfile.gettempdir(), name + '.png'); pg.screenshot(path=tmp, clip={'x': 0, 'y': 0, 'width': 1180, 'height': h})
+            from PIL import Image  # pip install pillow
+            im = Image.open(tmp).convert('RGB'); im = im.resize((1100, round(im.height * 1100 / im.width)), Image.LANCZOS); im.save(f'{ROOT}/public/img/{name}.webp', 'WEBP', quality=78, method=6)
         b.close()
 finally:
     srv.terminate()

@@ -34,7 +34,7 @@ export default function (r) {
     whatsapp: setting('whatsapp', process.env.WHATSAPP || ''), email: setting('contact_email', process.env.CONTACT_EMAIL || ''),
     intake_open: setting('intake_open', '1') === '1', repeat_percent: Number(setting('repeat_percent', '75')),
     whatsapp_group: setting('whatsapp_group', ''), instalments: instalmentsOn(), pace_days: Number(setting('pace_days', '14')), runs_on: runsOn(), runs: upcomingRuns(todayISO(), 6).map(x => ({...x, label: runLabel(x.start, x.end)})), next_intake: {date: setting('next_intake_date', ''), label: setting('next_intake_label', '')}, turnstile: process.env.TURNSTILE_SITEKEY || '',
-    grading: POLICY, paystack: paystackOn(), dev_pay: devPay(), mail: mailEnabled(), vapid: vapidPublic(), site: siteInfo(), brand_ver: setting('brand_ver', '0'), has_logo: !!setting('brand_logo', '')}));
+    grading: POLICY, paystack: paystackOn(), dev_pay: devPay(), mail: mailEnabled(), vapid: vapidPublic(), site: siteInfo(), brand_ver: setting('brand_ver', '0'), has_logo: !!setting('brand_logo', ''), has_hero: !!setting('brand_hero', '')}));
 
   r('POST', 'register', null, async c => {
     throttle('reg:' + c.ip, Number(process.env.REG_PER_IP_HOUR) || 150, 3600e3); // many phones can share one carrier address; Turnstile is the bot guard

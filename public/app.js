@@ -60,7 +60,7 @@ function chrome(cur) {
     items = [['dashboard', 'Dashboard'], ['learn', 'My learning'], ['qna', 'Q&A'], ['board', 'Board' + (user.unread ? ` <span class="dot">${user.unread}</span>` : '')]];
     if (user.alumni) items.push(['forum', 'Alumni forum']);
     items.push(G('More', [['programmes', 'Programmes'], ['store', 'Store'], ['sponsor', 'Sponsor a worker'], ['policies', 'Policies'], ['donate', 'Donate'], ['help', 'Help']]), ['profile', 'Profile']);
-  } else items = [['home', 'Home'], ['about', 'About'], ['programmes', 'Programmes'], ['admissions', 'Admissions'], ['free', 'Free course'], ['contact', 'Contact'], ['login', 'Student Portal']];
+  } else items = [['home', 'Home'], ['about', 'About'], ['programmes', 'Programmes'], ['admissions', 'Admissions'], ['free', 'Free course'], ['contact', 'Contact'], ['login', 'Student portal']];
   // the public pages that belong under each menu item, so the right one is highlighted
   const AREA = {about: ['about', 'faculty', 'testimonies', 'academics', 'policies'], programmes: ['programmes', 'programme'], admissions: ['admissions', 'apply', 'scholarship', 'sponsor', 'finder', 'info'], free: ['free', 'store', 'donate', 'help', 'post', 'verify'], login: ['login', 'register', 'forgot', 'reset']};
   const slug = (location.hash.slice(1).split('/')[1] || '').split('?')[0];
@@ -71,7 +71,9 @@ function chrome(cur) {
   const so = $('#soc'); if (so) { const l = (cfg.site && cfg.site.socials) || []; const h = l.length ? '<span class="small muted">Follow us:</span> ' + l.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer me">${esc(x.label)}</a>`).join(' ') : ''; if (so.dataset.k !== h) { so.innerHTML = h; so.dataset.k = h; } }
   const nv = $('#nav'), nvh = items.map(i => i.list ? `<details class="dd ${i.list.some(x => isOn(x[0])) ? 'on' : ''}"><summary>${i.label}</summary><div>${i.list.map(x => `<a href="#${x[0]}" class="${isOn(x[0]) ? 'on' : ''}">${x[1]}</a>`).join('')}</div></details>` : `<a href="#${i[0]}" class="${isOn(i[0]) ? 'on' : ''}">${i[1]}</a>`).join('');
   nv.classList.toggle('hasdd', items.some(i => i.list)); nv.innerHTML = nvh;
-  $('#hr').innerHTML = user ? `<span class="small muted">${esc(user.name.split(' ')[0])}</span> <button class="btn alt sm" data-act="logout">Log out</button>` : '<a class="btn cta sm" href="#apply">Apply</a>';
+  $('#hr').innerHTML = user ? `<span class="small muted who">${esc(user.name.split(' ')[0])}</span> <button class="btn alt sm" data-act="logout">Log out</button>` : '<a class="btn cta sm" href="#apply">Apply</a>';
+  document.body.classList.toggle('signed', !!user); // signed-in people get a short footer instead of the whole prospectus
+  nv.classList.remove('open'); const mb = $('.menu'); if (mb) mb.setAttribute('aria-expanded', 'false');
   $('#banner').innerHTML = (user && !user.email_verified ? '<div class="note">Please confirm your email address. We sent you a link. <button class="btn sm" data-act="resend">Resend link</button></div>' : '') + (isStaff() && !user.totp_on ? '<div class="note">Protect your account: turn on 2-step login in <a href="#profile">your profile</a>.</div>' : '');
   const wa = $('#wa'); if (cfg.whatsapp) { wa.href = 'https://wa.me/' + cfg.whatsapp; wa.hidden = false; }
 }
@@ -96,6 +98,7 @@ document.addEventListener('click', async e => {
   e.preventDefault(); t.disabled = t.tagName === 'BUTTON' ? true : t.disabled;
   try { await fn(t, e); } catch (x) { toast(x.message, true); } finally { if (t.isConnected) t.disabled = false; }
 });
+A.menu = t => { const open = $('#nav').classList.toggle('open'); t.setAttribute('aria-expanded', String(open)); };
 document.addEventListener('submit', async e => {
   const f = e.target.closest('form[data-form]'); if (!f) return; e.preventDefault();
   const fn = F[f.dataset.form]; if (!fn) return;
@@ -135,7 +138,7 @@ P.programme = async id => {
 P.page = async slug => { const p = await api('pages/' + encodeURIComponent(slug || 'about')); view(`<h1>${esc(p.title)}</h1>${md(p.body)}${slug === 'about' ? '<h2>News</h2><div id="posts"></div>' : ''}`); if (slug === 'about') { const ps = await api('posts'); $('#posts').innerHTML = ps.map(x => `<div class="card"><h3>${esc(x.title)}</h3><p class="muted small">${fdate(x.created)}</p>${md(x.body)}</div>`).join(''); } };
 P.policies = async () => { const l = await api('policies'); view(`<h1>Policies</h1><p class="muted">The rules of the Academy, in one place. Every one of them applies to every student and member of staff.</p><div class="grid">${l.map(x => `<a class="card" style="display:block;text-decoration:none;color:inherit" href="#page/${esc(x.slug)}"><h3>${esc(x.title)}</h3><p class="muted small">${esc(x.summary)}</p></a>`).join('')}</div>`); };
 P.about = () => P.page('about');
-P.admissions = async () => { const p = await api('pages/admissions'); view(`<h1>${esc(p.title)}</h1>${md(p.body)}<p><a class="btn cta" href="#apply">Apply for Admission</a> <a class="btn alt" href="#programmes">See programmes</a> <a class="btn alt" href="#finder">Find my course</a></p>`); };
+P.admissions = async () => { const p = await api('pages/admissions'); view(`<h1>${esc(p.title)}</h1>${md(p.body)}<p><a class="btn cta" href="#apply">Apply for admission</a> <a class="btn alt" href="#programmes">See programmes</a> <a class="btn alt" href="#finder">Find my course</a></p>`); };
 P.contact = () => view(`<h1>Contact us</h1><form class="card" data-form="contact">${sel('topic', 'What is this about?', [['', 'General question'], ['Complaint', 'Complaint'], ['Appeal', 'Appeal'], ['Refund request', 'Refund request'], ['Data request', 'Data request (my personal information)']])}${fld('name', 'Your name', {val: user ? user.name : ''})}${fld('email', 'Email', {type: 'email', req: 1, val: user ? user.email : ''})}${fld('body', 'Message', {area: 1, req: 1})}<p><button class="btn">Send message</button></p></form>`);
 F.contact = async d => { const r = await api('contact', 'POST', d); toast(r.ref ? `Received. Your reference is ${r.ref}. We have emailed you.` : 'Message sent. We will reply by email.'); go('home'); };
 P.give = () => view(`<h1>Give</h1><p class="muted">Support the academy or fund a scholarship for a church worker.</p><form class="card" data-form="give">${fld('name', 'Name', {val: user ? user.name : ''})}${fld('email', 'Email', {type: 'email', req: 1, val: user ? user.email : ''})}${sel('purpose', 'Purpose', [['Scholarship fund', 'Scholarship fund'], ['General support', 'General support']])}${fld('amount', 'Amount (NGN)', {type: 'number', req: 1, attrs: 'min="100"'})}<p><button class="btn">Give now</button></p></form>`);
@@ -233,28 +236,35 @@ const runLine = p => {
 P.dashboard = async () => {
   if (!need()) return; if (user.role !== 'student') return go(user.role === 'director' ? 'director' : 'staff');
   const d = await api('learn/dashboard'); ST.dash = d;
-  const head = `<div class="card"><p class="small muted" style="margin:0">WELCOME TO YOUR STUDENT CAMPUS</p><h1 style="margin:4px 0">${esc(d.name)}</h1><p class="muted" style="margin:0">${d.student_no ? 'Student number <b>' + esc(d.student_no) + '</b>' : ''}${d.cgpa != null ? ' | Cumulative GPA <b>' + Number(d.cgpa).toFixed(2) + ' / 5.00</b>' : ''}</p></div>`;
+  // names are written as letter + accent mark so the book serif can draw Yoruba letters such as ṣ that it has no ready-made shape for
+  const first = String(d.name || '').split(' ')[0].normalize('NFD'), hr = new Date().getHours();
+  const facts = [d.student_no ? `Student number <b>${esc(d.student_no)}</b>` : '', d.cgpa != null ? `cumulative GPA <b>${Number(d.cgpa).toFixed(2)}</b> of 5.00` : ''].filter(Boolean).join(', ');
+  const head = `<div class="hello"><h1>Good ${hr < 12 ? 'morning' : hr < 17 ? 'afternoon' : 'evening'}, ${esc(first)}</h1>${facts ? `<p>${facts}.</p>` : ''}</div>`;
   const one = p => {
-    const g = p.graduation, pr = p.progress;
-    return `<div class="card"><div class="row sp"><h2 style="margin:0">${esc(p.title)}</h2>${tag(p.status)}</div>
-<p class="muted small" style="text-transform:capitalize">${esc(p.level)}${p.department ? ' | ' + esc(p.department) : ''}${p.faculty ? ' | ' + esc(p.faculty) : ''}${p.attempt > 1 ? ' | attempt ' + p.attempt : ''}</p>
+    const g = p.graduation, pr = p.progress, live = p.status === 'active' && !closed(p), go2 = `#course/${p.enrollment_id}`;
+    const nx = p.next_action, nextBox = live || p.balance ? `<div class="next"><p class="small muted">Your next step in ${esc(p.title)}</p><h2>${esc(nx ? nx.text : p.balance ? 'Pay your tuition to open your classes' : 'Continue your course')}</h2>${nx && nx.by ? `<p class="muted">Aim to finish this course by ${fdate(nx.by)}.</p>` : ''}<a class="btn cta" href="${p.balance && !live ? '#pay/' + p.enrollment_id : (nx && nx.href) || go2}">${p.balance && !live ? 'Pay ' + NGN(p.balance) : 'Continue'}</a></div>` : '';
+    return `${nextBox}<div class="card"><div class="row sp"><h2 style="margin:0">${esc(p.title)}</h2>${tag(p.status)}</div>
+<p class="muted small meta">${esc(p.level)}${p.department ? ', ' + esc(p.department) : ''}${p.faculty ? ', ' + esc(p.faculty) : ''}${p.attempt > 1 ? ', attempt ' + p.attempt : ''}</p>
 ${runLine(p)}
-${p.next_action ? `<div class="note" style="border-left:4px solid var(--burgundy,#7a1f2e)"><b>Your next action</b><br>${esc(p.next_action.text)}${p.next_action.by ? ` <span class="small muted">(aim to finish this course by ${fdate(p.next_action.by)})</span>` : ''}${p.next_action.href ? ` <a class="btn sm" href="${p.next_action.href}">Go</a>` : ''}</div>` : ''}
 ${p.probation ? `<p class="err"><b>You are on academic probation.</b> ${esc(p.probation_note)}</p>` : ''}
-<h3>Progress</h3>${bar(pr.pct, 'Programme progress')}<p class="small"><b>Completed ${pr.done} / Remaining ${pr.remaining}</b> of ${pr.total} courses (${pr.pct}%)${p.gpa != null ? ' | GPA ' + Number(p.gpa).toFixed(2) + ' / 5.00' : ''}${p.classification ? ' | ' + esc(p.classification) : ''}</p>
-${p.balance ? `<p>Tuition balance: <b>${NGN(p.balance)}</b> <a class="btn sm" href="#pay/${p.enrollment_id}">Pay</a></p>` : ''}
-<h3>Your courses (${p.courses.length})</h3>
+<div class="figures"><div><b>${pr.pct}%</b><span>complete</span></div><div><b>${pr.done} of ${pr.total}</b><span>courses done</span></div>${p.gpa != null ? `<div><b>${Number(p.gpa).toFixed(2)}</b><span>GPA of 5.00</span></div>` : ''}${p.classification ? `<div><b style="font-size:18px">${esc(p.classification)}</b><span>standing</span></div>` : ''}</div>
+${bar(pr.pct, 'Programme progress')}
+${p.balance && live ? `<p class="note act">Tuition balance: <b>${NGN(p.balance)}</b> <a class="btn cta sm" href="#pay/${p.enrollment_id}">Pay</a></p>` : ''}
+<h3 style="margin-top:20px">Your courses</h3>
 ${table(p.run_start && p.status === 'active' ? ['Course', 'Finish by', 'Status', 'Score', 'Grade'] : ['Course', 'Status', 'Score', 'Grade'], p.courses.map(c => [esc(c.title), ...(p.run_start && p.status === 'active' ? [c.target ? fdate(c.target) : ''] : []), c.done ? '<span class="tag green">Complete</span>' : '<span class="tag">Open</span>', c.score != null ? c.score + '%' : '', esc(c.grade || '')]))}
-${closed(p) ? '' : `<h3>Pending assignments (${p.assignments_pending.length ? p.assignments_todo + ' to do, ' + p.assignments_waiting + ' being marked' : 'none'})</h3>
-${p.assignments_pending.length ? `<ul>${p.assignments_pending.map(a => `<li>${esc(a.module)}: ${esc(a.title)} (${a.marks} marks) ${a.state === 'waiting' ? '<span class="tag">Waiting for marking</span>' : ''}</li>`).join('')}</ul>` : '<p class="muted small">Nothing pending.</p>'}
-<h3>Exams to take</h3>${p.exams_open.length ? `<ul>${p.exams_open.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="small muted">You get your result straight after each exam.</p>` : '<p class="muted small">No exams waiting.</p>'}
-<p><button class="btn alt sm" data-act="defer" data-id="${p.enrollment_id}">Ask for more time on an exam</button></p>`}
-${p.deferments.length ? `<p class="small muted">${p.deferments.map(x => esc(x.course) + ': ' + x.status + (x.new_date ? ' until ' + fdate(x.new_date) : '')).join(' | ')}</p>` : ''}
-<h3>Latest grades</h3>${p.latest_results.length ? table(['Course', 'Score', 'Grade'], p.latest_results.map(c => [esc(c.title), c.score != null ? c.score + '%' : '', esc(c.grade || '')])) : '<p class="muted small">No results yet.</p>'}
-${g ? `<h3>Graduation requirements</h3>${g.graduated ? '<p><span class="tag green">Graduated</span></p>' : `<p>${g.eligible ? '<span class="tag green">You are eligible to graduate</span>' : 'You still need to:'}</p>`}<ul>${g.requirements.map(r => `<li>${r.met ? '&#10003; ' : '&#9675; '}${esc(r.label)}</li>`).join('')}</ul>${g.remaining_courses.length ? `<p class="small muted">Courses remaining: ${g.remaining_courses.map(c => esc(c.title)).join('; ')}</p>` : ''}` : ''}
-<p class="row">${(p.status === 'active' && !closed(p)) || p.status === 'completed' ? `<a class="btn sm" href="#course/${p.enrollment_id}">${p.status === 'completed' ? 'Open materials' : 'Continue studying'}</a>` : ''}<a class="btn alt sm" href="#transcript">Transcript</a></p></div>`;
+${closed(p) ? '' : `<div class="grid" style="margin-top:18px"><div><h3>Assignments</h3>${p.assignments_pending.length ? `<p class="small muted">${p.assignments_todo} to do, ${p.assignments_waiting} being marked</p><ul>${p.assignments_pending.map(a => `<li>${esc(a.module)}: ${esc(a.title)} (${a.marks} marks) ${a.state === 'waiting' ? '<span class="tag">Waiting for marking</span>' : ''}</li>`).join('')}</ul>` : '<p class="muted small">Nothing pending.</p>'}</div>
+<div><h3>Exams to take</h3>${p.exams_open.length ? `<ul>${p.exams_open.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="small muted">You get your result straight after each exam.</p>` : '<p class="muted small">No exams waiting.</p>'}<p><button class="btn alt sm" data-act="defer" data-id="${p.enrollment_id}">Ask for more time on an exam</button></p></div></div>`}
+${p.deferments.length ? `<p class="small muted">${p.deferments.map(x => esc(x.course) + ': ' + x.status + (x.new_date ? ' until ' + fdate(x.new_date) : '')).join('; ')}</p>` : ''}
+${p.latest_results.length ? `<h3 style="margin-top:18px">Latest grades</h3>${table(['Course', 'Score', 'Grade'], p.latest_results.map(c => [esc(c.title), c.score != null ? c.score + '%' : '', esc(c.grade || '')]))}` : ''}
+${g ? `<h3 style="margin-top:18px">Graduation requirements</h3>${g.graduated ? '<p><span class="tag green">Graduated</span></p>' : `<p>${g.eligible ? '<span class="tag green">You are eligible to graduate</span>' : 'You still need to:'}</p>`}<ul>${g.requirements.map(r => `<li>${r.met ? '&#10003; ' : '&#9675; '}${esc(r.label)}</li>`).join('')}</ul>${g.remaining_courses.length ? `<p class="small muted">Courses remaining: ${g.remaining_courses.map(c => esc(c.title)).join('; ')}</p>` : ''}` : ''}
+<div class="actions">${live || p.status === 'completed' ? `<a class="btn" href="${go2}">${p.status === 'completed' ? 'Open materials' : 'Open the course'}</a>` : ''}<a class="btn alt" href="#transcript">Transcript</a></div></div>`;
   };
-  view(`${head}<p class="small muted"><a href="#academics">Academic structure</a> | <a href="#policies">Policies</a></p>${d.programmes.map(one).join('') || '<div class="card"><p>You are not enrolled yet.</p><a class="btn" href="#programmes">Choose a programme</a></div>'}`);
+  const free = (cfg.site && cfg.site.free) || null;
+  const empty = `<div class="next"><h2>Choose where to begin</h2><p>You have an account but no programme yet. Most students start with one of these.</p></div><div class="start">
+${free ? `<div class="card"><h3>Begin free</h3><p>${esc(free.title)}. No fee, and it opens at once.</p><p><a class="btn" href="#free">Start the free course</a></p></div>` : ''}
+<div class="card"><h3>Find my course</h3><p>Three questions and we point you to the right programme for your service.</p><p><a class="btn alt" href="#finder">Help me choose</a></p></div>
+<div class="card"><h3>Apply for a programme</h3><p>Certificates and diplomas for workers, leaders and pastors.</p><p><a class="btn cta" href="#programmes">See the programmes</a></p></div></div>`;
+  view(`${head}${d.programmes.map(one).join('') || empty}<p class="small muted" style="margin-top:24px">How the school works: <a href="#academics">academic structure</a> and <a href="#policies">policies</a>.</p>`);
 };
 A.defer = t => { const p = ST.dash.programmes.find(x => x.enrollment_id == t.dataset.id); modal('Ask to defer an exam', `<form data-form="defer"><input type="hidden" name="enrollment_id" value="${p.enrollment_id}">${sel('module_id', 'Course', p.courses.filter(c => !c.done).map(c => [c.id, c.title]))}${fld('reason', 'Why do you need to defer?', {area: 1, req: 1})}<p class="small muted">Read the Examination Policy first. We will reply by email.</p><p><button class="btn">Send request</button></p></form>`); };
 F.defer = async d => { await api('learn/deferment', 'POST', {enrollment_id: +d.enrollment_id, module_id: +d.module_id, reason: d.reason}); closeModal(); toast('Request sent.'); render(); };
@@ -443,6 +453,7 @@ F.tfoff = async d => { await api('2fa/disable', 'POST', d); closeModal(); toast(
 // ---------- start ----------
 (async () => {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  if (matchMedia('(max-width:759px)').matches) for (const d of document.querySelectorAll('footer details')) d.removeAttribute('open'); // folded on phones, open on wider screens
   try { cfg = await api('config'); } catch {}
   try { user = await api('me'); } catch {}
   setInterval(async () => { if (user && !isStaff() && !document.hidden) { try { const r = await api('board/unread'); if (r.unread !== user.unread) { user.unread = r.unread; chrome(); } } catch {} } }, 60000);

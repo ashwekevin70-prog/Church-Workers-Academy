@@ -15,7 +15,7 @@ const CH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const mkCode = () => 'SP-' + Array.from(crypto.randomBytes(8), b => CH[b % CH.length]).join('');
 const staffFor = pid => all("SELECT u.id,u.name,u.email FROM users u WHERE u.active=1 AND (u.role='admin' OR (u.role='lecturer' AND EXISTS(SELECT 1 FROM staff_programs sp WHERE sp.user_id=u.id AND sp.program_id=?)))", pid);
 
-const BRAND = ['logo', 'signature', 'certbg'];
+const BRAND = ['logo', 'signature', 'certbg', 'hero']; // hero: the photograph on the home page
 export default function (r) {
   // ----- questions and answers inside each module -----
   const access = (u, m) => (u.role === 'student' ? hasAccess(u.id, m.program_id) : canProg(u, m.program_id));
@@ -149,7 +149,7 @@ export default function (r) {
   // ----- certificate logo and signature -----
   r('PUT', 'admin/brand/:s', ADMIN, async c => {
     const k = c.p[0]; if (!BRAND.includes(k)) bad('Unknown image', 404);
-    const max = k === 'certbg' ? 3 : 1, dest = path.join(ROOT, 'storage', 'brand', k); await saveStream(c.req, dest, max * 1024 * 1024);
+    const max = k === 'certbg' || k === 'hero' ? 3 : 1, dest = path.join(ROOT, 'storage', 'brand', k); await saveStream(c.req, dest, max * 1024 * 1024);
     const t = sniff(dest); if (t !== 'png' && t !== 'jpg') { fs.unlinkSync(dest); bad(`Please upload a PNG or JPG image under ${max} MB`); }
     setSetting('brand_' + k, t === 'png' ? 'image/png' : 'image/jpeg'); setSetting('brand_ver', String(Date.now())); bust(); audit(c.u.id, 'brand-upload', k); return {ok: true};
   }, {raw: true});
@@ -162,7 +162,8 @@ export default function (r) {
   r('GET', 'brand/:s', null, c => {
     const k = c.p[0], f = path.join(ROOT, 'storage', 'brand', k), t = BRAND.includes(k) && setting('brand_' + k);
     if (!t || !fs.existsSync(f)) bad('Not found', 404);
-    return new Raw({type: t, stream: fs.createReadStream(f), headers: {'Cache-Control': 'public, max-age=300'}});
+    // a link carrying ?v= changes whenever the picture changes, so the browser may keep it for a year instead of asking again every 5 minutes
+    return new Raw({type: t, stream: fs.createReadStream(f), headers: {'Cache-Control': c.q.v ? 'public, max-age=31536000, immutable' : 'public, max-age=300'}});
   });
 
   // ----- backups you can take off the server -----

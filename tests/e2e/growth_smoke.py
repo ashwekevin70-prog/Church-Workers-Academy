@@ -12,7 +12,7 @@ try:
     b = p.chromium.launch(); pg = b.new_context(viewport={'width': 390, 'height': 800}).new_page()
     pg.on('pageerror', lambda e: errors.append(f'pageerror: {e}'))
     pg.on('console', lambda m: errors.append(f'console: {m.text}') if m.type == 'error' and 'Failed to load resource' not in m.text else None)
-    pg.goto(B + '/'); pg.wait_for_selector('.hero'); pg.wait_for_selector('text=Not sure where to start?'); step('home shows the finder prompt')
+    pg.goto(B + '/'); pg.wait_for_selector('.front'); pg.wait_for_selector('text=Help me choose'); step('home shows the finder prompt')
     pg.goto(B + '/#finder'); pg.wait_for_selector('h1:has-text("Find my course")'); pg.select_option('#f_who', 'leader'); pg.select_option('#f_exp', 'new'); pg.click('form[data-form=finder] button')
     pg.wait_for_selector('h1:has-text("Your recommendation")'); t = pg.inner_text('#app'); tl = t.lower(); assert 'leadership' in tl and 'best fit' in tl and 'start here' in tl, t[:300]  # tags are shown in capitals; step('finder recommends a leadership programme')
     pg.click('button[data-act=finderagain]'); pg.wait_for_selector('#f_who'); pg.select_option('#f_who', 'pastor'); pg.click('form[data-form=finder] button'); pg.wait_for_selector('h1:has-text("Your recommendation")'); assert 'pastoral' in pg.inner_text('#app').lower(); step('finder recommends the pastors programme')

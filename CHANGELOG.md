@@ -1,6 +1,17 @@
 # Changelog
 
-## v3.4.3: fixes from a full code review
+## v3.4.3: fixes from a full code review, and a new design
+
+### Design ("the prospectus")
+- **One stylesheet instead of three stacked layers.** Every button, tag and panel is now defined once. White paper, navy ink, a fine gold rule; burgundy is kept for the one step forward on each page (apply, pay, start, continue). No more ALL-CAPS labels or Title Case buttons.
+- **Home page as a title page**: the headline beside a printed-style notice of the current intake (dates, last day to join, starting fee, the free course). Upload a real photograph in Admin > Site > Home page photograph and it takes that place, with the notice running below it.
+- **Student dashboard as a "today" page**: a greeting, then the student's next step with one Continue button, then progress figures, courses, assignments, exams and graduation. A new student sees three ways to begin instead of an empty box.
+- **Phones**: a proper Menu button instead of a sideways-scrolling bar; a one-line header; footer groups fold away; signed-in people get a short footer. The phone home page is about a fifth shorter.
+- **Lighter**: a first visit to the home page on a phone downloads about 125 KB instead of 872 KB. The portal pictures are new WebP files (123 KB for all three instead of 690 KB) and a phone loads only one; fonts are woff2, split by alphabet, and the body text uses the phone's own font (Inter removed).
+- **Yoruba names and the naira sign**: Lora has no ṣ and no ₦. Names in headings are written as letter + accent mark, which Lora draws correctly, and money is set in the phone's own font.
+- Versioned site pictures (logo, photograph) are cached by browsers for a year. `tests/e2e/make_screenshots.py` now writes WebP.
+
+### Fixes
 - **Shipped test database.** The v3.4.2 zip contained `academy.db` and `backups/` from testing, with an admin `admin@example.org` whose password is the built-in `ChangeMe123!`, the "secret" admin address and the push-notification private key. Run with a plain `node server.js` from that folder, the server used it and silently ignored `ADMIN_EMAIL` and `ADMIN_PASSWORD`. In production the server now refuses to start while any admin has that password, and warns when `ADMIN_EMAIL` does not match the admin in the database. Build shared zips with `npm run pack`.
 - **Names with accented letters were corrupted** (for example Adéṣọlá saved as Adé���ọlá) when a request arrived in more than one network packet. Request bodies are now decoded once, as bytes. The same fault could make a genuine Paystack webhook fail its signature check.
 - **Rate limits could be bypassed** behind a proxy by sending a made-up `X-Forwarded-For`. The address is now read from the right end, which only your own proxy writes. `TRUST_PROXY=cloudflare` reads Cloudflare's header (opt-in).

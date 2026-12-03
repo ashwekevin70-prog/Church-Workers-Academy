@@ -17,8 +17,8 @@ try:
     # ---------- admin ----------
     ac = br.new_context(viewport={'width':1100,'height':800}); adm = ac.new_page(); watch(adm,'admin')
     # the public site must not reveal an admin door
-    pub = ac.new_page(); pub.goto(B+'/'); pub.wait_for_selector('.hero'); html=pub.content()
-    assert 'e2e-secret-door' not in html and 'Administrator sign in' not in html; pub.goto(B+'/admin'); pub.wait_for_selector('.hero'); assert pub.locator('#f').count()==0; step('no admin link or page on the public site')
+    pub = ac.new_page(); pub.goto(B+'/'); pub.wait_for_selector('.front'); html=pub.content()
+    assert 'e2e-secret-door' not in html and 'Administrator sign in' not in html; pub.goto(B+'/admin'); pub.wait_for_selector('.front'); assert pub.locator('#f').count()==0; step('no admin link or page on the public site')
     pub.goto(B+'/#login'); pub.fill('#f_email','admin@example.org'); pub.fill('#f_password','ChangeMe123!'); pub.click('form[data-form=login] button'); pub.wait_for_selector('#toast.bad'); assert 'Wrong email or password' in pub.inner_text('#toast'); step('student portal refuses admin credentials')
     pub.goto(B+'/#lecturer-login'); pub.wait_for_selector('h1:has-text("Lecturer portal")'); step('lecturer portal page')
     adm.goto(B+'/e2e-secret-door'); adm.wait_for_selector('h1:has-text("Administrator sign in")'); adm.fill('#e','admin@example.org'); adm.fill('#p','ChangeMe123!'); adm.click('#f button')
@@ -31,7 +31,7 @@ try:
     adm.click('dialog form[data-form=mod] button:has-text("Save module")'); adm.wait_for_selector('#toast.show'); step('admin edits module: PDF, video, quiz')
     # ---------- student ----------
     sc = br.new_context(viewport={'width':390,'height':800}, accept_downloads=True); st = sc.new_page(); watch(st,'student')
-    st.goto(B+'/'); st.wait_for_selector('.hero'); st.screenshot(path=os.path.join(tempfile.gettempdir(),'cwa-e2e-home.png')); step('home renders (mobile)')
+    st.goto(B+'/'); st.wait_for_selector('.front'); st.screenshot(path=os.path.join(tempfile.gettempdir(),'cwa-e2e-home.png')); step('home renders (mobile)')
     st.goto(B+'/#programmes'); st.wait_for_selector('.card h3'); st.screenshot(path=os.path.join(tempfile.gettempdir(),'cwa-e2e-programmes.png')); step('programmes list')
     st.goto(B+'/#apply/1'); st.wait_for_selector('#f_email')  # redirected to login/register
     st.goto(B+'/#register'); st.fill('#f_name','Grace Student'); st.fill('#f_email','grace@t.org'); st.fill('#f_password','password123'); st.check('input[name=consent]'); st.click('form[data-form=register] button')
