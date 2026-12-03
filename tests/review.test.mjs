@@ -122,4 +122,28 @@ test('more.js takes from app.js every shared helper it uses (the home page broke
   assert.deepEqual(missing, []);
 });
 
+test('students in every country: names are stored one way, greeted as they ask, and an intake runs on their own calendar', async () => {
+  assert.equal(core.v('Ade\u0301s\u0323o\u0323la\u0301'), 'Adéṣọlá', 'a name typed with separate accent marks is stored in the composed form');
+  assert.equal(core.callName({name: 'Nguyễn Thị Lan', known_as: 'Lan'}), 'Lan'); assert.equal(core.callName({name: 'Wanjiru  Kamau'}), 'Wanjiru'); assert.equal(core.callName({name: 'محمد عبدالله'}), 'محمد');
+  const s = client(), email = `known${Date.now()}@example.org`; await s('POST', 'register', {name: 'Zhang Wei', email, password: 'password123', consent: true});
+  assert.equal((await s('PUT', 'me', {name: 'Zhang Wei', known_as: 'Wei'})).j.known_as, 'Wei');
+  const R = await import('../lib/runs.js'), e = {run_start: '2027-04-01', run_end: '2027-04-30'};
+  assert.equal(R.runState(e, '2027-04-30').state, 'open'); assert.equal(R.runState(e, '2027-05-01').state, 'ended');
+  const real = Date.now;
+  try {
+    Date.now = () => Date.parse('2027-05-01T08:00:00Z'); // already 1 May in Lagos, still 30 April in Honolulu
+    assert.equal(R.runState(e).state, 'open', 'the last day is not cut short for students west of Nigeria');
+    Date.now = () => Date.parse('2027-05-01T12:30:00Z'); assert.equal(R.runState(e).state, 'ended');
+    Date.now = () => Date.parse('2027-03-31T11:00:00Z'); // 1 April has begun in Auckland
+    assert.equal(R.runState(e).state, 'open', 'students east of Nigeria start on their own first day');
+  } finally { Date.now = real; }
+});
+
+test('the Director dashboard is built once and shared for 5 minutes', async () => {
+  const D = await import('../routes/director.js'); D.forgetOverview();
+  const a = D.cachedOverview(), b = D.cachedOverview(); assert.equal(a, b, 'the second visit uses the kept copy');
+  assert.equal(D.cachedOverview(true), a, 'refresh is ignored within 15 seconds');
+  const real = Date.now; try { Date.now = () => real() + 20e3; assert.notEqual(D.cachedOverview(true), a, 'refresh builds a new copy'); } finally { Date.now = real; }
+});
+
 test('shutdown', () => { srv.close(); setTimeout(() => process.exit(0), 100); });

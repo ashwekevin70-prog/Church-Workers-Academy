@@ -17,7 +17,7 @@ export const cached = (k, ms, fn) => { const c = publicCache.get(k); if (c && Da
 export const bust = () => publicCache.clear();
 
 export function meOf(id) {
-  const u = get('SELECT id,name,email,role,email_verified,phone,country,church,bio,email_optin,board_seen,totp_on,student_no FROM users WHERE id=?', id);
+  const u = get('SELECT id,name,known_as,email,role,email_verified,phone,country,church,bio,email_optin,board_seen,totp_on,student_no FROM users WHERE id=?', id);
   const alumni = isAlumni(id), student = isStudent(id);
   const staff = u.role !== 'student';
   const unread = staff ? 0 : get(`SELECT COUNT(*) AS n FROM announcements a WHERE a.id>? AND ${boardWhere}`, u.board_seen, +student, +alumni, id).n;
@@ -92,7 +92,7 @@ export default function (r) {
   r('GET', 'me', 'any', c => meOf(c.u.id));
   r('PUT', 'me', 'any', c => {
     const b = c.b;
-    run('UPDATE users SET name=?,phone=?,country=?,church=?,bio=?,email_optin=? WHERE id=?', v(b.name, 100) || c.u.name, v(b.phone, 40), v(b.country, 60), v(b.church, 120), v(b.bio, 600), +!!b.email_optin, c.u.id);
+    run('UPDATE users SET name=?,known_as=?,phone=?,country=?,church=?,bio=?,email_optin=? WHERE id=?', v(b.name, 100) || c.u.name, v(b.known_as, 40), v(b.phone, 40), v(b.country, 60), v(b.church, 120), v(b.bio, 600), +!!b.email_optin, c.u.id);
     dropUser(c.u.id); return meOf(c.u.id);
   });
   r('POST', 'verify-email', null, c => { const id = useToken(c.b.token, 'verify'); run('UPDATE users SET email_verified=1 WHERE id=?', id); dropUser(id); return {ok: true}; });

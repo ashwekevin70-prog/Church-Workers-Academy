@@ -58,6 +58,16 @@ export function overview() {
   return {at: new Date().toISOString(), totals: t, money, fund, trend, programmes, pace, teaching, standards, engagement, store, recent};
 }
 
+// The overview reads the whole database (about half a second with 10,000 students), so it is kept for 5 minutes.
+// Every director and admin shares the one copy. "Refresh now" (?fresh=1) builds a new one, but not more than once in 15 seconds.
+const KEEP = 5 * 60e3, MIN_GAP = 15e3; let kept = null, keptAt = 0;
+export function cachedOverview(fresh = false) {
+  const age = Date.now() - keptAt;
+  if (kept && age < (fresh ? MIN_GAP : KEEP)) return kept;
+  kept = overview(); keptAt = Date.now(); return kept;
+}
+export function forgetOverview() { kept = null; keptAt = 0; }
+
 export default function (r) {
   // ---- quality control: is each course ready to teach? ----
   r('GET', 'admin/readiness', DIR, () => {
@@ -79,7 +89,7 @@ export default function (r) {
     audit(c.u.id, c.b.on ? 'signoff' : 'unsign', 'module:' + id, kind); return {ok: true};
   });
   r('POST', 'admin/readiness/rule', ADMIN, c => { setSetting('require_signoff', c.b.on ? '1' : '0'); audit(c.u.id, 'readiness-rule', 'settings', c.b.on ? 'on' : 'off'); return {ok: true}; });
-  r('GET', 'director/overview', DIR, () => overview());
+  r('GET', 'director/overview', DIR, c => cachedOverview(c.q.fresh === '1'));
   // inviting a director (admin only)
   r('GET', 'admin/directors', ADMIN, () => all("SELECT id,name,email,active FROM users WHERE role='director' ORDER BY name"));
   r('POST', 'admin/directors', ADMIN, async c => {

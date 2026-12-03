@@ -1,4 +1,4 @@
-const CACHE = 'cwa-v4';
+const CACHE = 'cwa-v5';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k); await clients.claim(); })()));
 self.addEventListener('fetch', e => {

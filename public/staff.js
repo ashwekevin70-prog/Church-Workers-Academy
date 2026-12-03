@@ -334,9 +334,10 @@ const stackChart = (trend, keys, colors, label) => {
 };
 const kpi = (n, l, sub) => `<div class="card stat"><b>${n}</b><span class="small muted">${esc(l)}</span>${sub ? `<span class="small">${sub}</span>` : ''}</div>`;
 const bar = (pct, ok) => `<div class="prog"><i style="width:${Math.max(0, Math.min(100, pct))}%;${ok === false ? 'background:var(--warn)' : ''}"></i></div>`;
-P.director = async () => {
-  const d = await api('director/overview'), t = d.totals, m = d.money, f = d.fund, e = d.engagement, sd = d.standards, tc = d.teaching, ps = d.pace;
-  view(`<div class="row sp"><h1>Director's dashboard</h1><span class="small muted">Updated ${new Date(d.at).toLocaleString()}</span></div>
+A.dirFresh = () => P.director(true);
+P.director = async (fresh) => {
+  const d = await api('director/overview' + (fresh === true ? '?fresh=1' : '')), t = d.totals, m = d.money, f = d.fund, e = d.engagement, sd = d.standards, tc = d.teaching, ps = d.pace;
+  view(`<div class="row sp"><h1>Director's dashboard</h1><span class="small muted">Figures from ${new Date(d.at).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})} <button class="alt small" data-act="dirFresh">Refresh now</button></span></div>
 <div class="grid">${kpi(t.students, 'Students', `${t.active} learning now`)}${kpi(t.graduates, 'Graduates', `${t.certificates} certificates issued`)}${kpi(NGN(m.tuition_30d + m.gifts_30d + m.store_30d), 'Received in 30 days', `tuition ${NGN(m.tuition_30d)} | gifts ${NGN(m.gifts_30d)} | store ${NGN(m.store_30d)}`)}${kpi(t.applications + t.awaiting_payment, 'Need attention', `${t.applications} applications | ${t.awaiting_payment} to pay`)}</div>
 <h2>Growth, last 12 months</h2><div class="card">${stackChart(d.trend, ['students', 'enrolments', 'graduates'], ['var(--pri)', 'var(--ok)', 'var(--warn)'], 'New students, enrolments and graduates by month')}</div>
 <h2>Money received, last 12 months</h2><div class="card">${stackChart(d.trend, ['tuition', 'gifts', 'store'], ['var(--pri)', 'var(--ok)', 'var(--warn)'], 'Tuition, gifts and store sales by month')}<p class="small">All time: tuition <b>${NGN(m.tuition)}</b> | gifts <b>${NGN(m.gifts)}</b> | store <b>${NGN(m.store)}</b></p></div>

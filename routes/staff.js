@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {get, all, run, tx, ROOT} from '../lib/db.js';
-import {bad, v, isEmail, isUrl, setting, setSetting, hashPw, makeToken, saveStream, sniff, rid, now, Raw, intOr, BASE, audit, toCsv, dropUser, ngn} from '../lib/core.js';
+import {bad, v, isEmail, isUrl, setting, setSetting, hashPw, makeToken, saveStream, sniff, rid, now, Raw, intOr, BASE, audit, toCsv, dropUser, ngn, callName} from '../lib/core.js';
 import {notify, notifyMany, mailEnabled} from '../lib/mail.js';
 import {pushTo} from '../lib/push.js';
 import {scope, canProg, staffIds, newEnrollment, validQuiz, validAssignments, assignmentsOf, progressOf, tryIssue, newPayment, settle, recipients, pushIds, feeFor, firstPart} from '../lib/domain.js';
@@ -147,14 +147,14 @@ export default function (r) {
     dropUser(id); bust(); audit(c.u.id, 'remove-student', 'user:' + id, reason); return {ok: true};
   });
   r('POST', 'admin/users/:id/restore', ADMIN, c => {
-    const id = Number(c.p[0]), u = get('SELECT id,name,email,removed_at FROM users WHERE id=?', id); if (!u) bad('Not found', 404);
+    const id = Number(c.p[0]), u = get('SELECT id,name,known_as,email,removed_at FROM users WHERE id=?', id); if (!u) bad('Not found', 404);
     if (!u.removed_at) bad('This student has not been removed', 409);
     tx(() => {
       run("UPDATE users SET active=1,token_ver=token_ver+1,removed_at=NULL,removed_reason='' WHERE id=?", id);
       run("UPDATE enrollments SET status='active' WHERE user_id=? AND status='removed'", id);
     });
     dropUser(id); bust(); audit(c.u.id, 'restore-student', 'user:' + id, v(c.b.note, 300));
-    notify(u, 'Your student account is open again', `Peace, ${u.name.split(' ')[0]}. Your account at Church Workers Academy has been reopened. Your earlier results and progress are still there.`, {text: 'Log in', url: BASE + '/#login'});
+    notify(u, 'Your student account is open again', `Peace, ${callName(u)}. Your account at Church Workers Academy has been reopened. Your earlier results and progress are still there.`, {text: 'Log in', url: BASE + '/#login'});
     return {ok: true};
   });
   r('POST', 'admin/users/:id/active', ADMIN, c => { const id = Number(c.p[0]); if (id === c.u.id) bad('You cannot suspend yourself'); if ((get('SELECT removed_at FROM users WHERE id=?', id) || {}).removed_at) bad('This student was removed. Use Restore student to reopen the account and the studies.', 409); run('UPDATE users SET active=?,token_ver=token_ver+1 WHERE id=?', +!!c.b.active, id); dropUser(id); audit(c.u.id, c.b.active ? 'unsuspend' : 'suspend', 'user:' + id); return {ok: true}; });

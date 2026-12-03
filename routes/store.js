@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {get, all, run, tx, ROOT} from '../lib/db.js';
-import {bad, v, isEmail, isUrl, intOr, now, ngn, BASE, throttle, saveStream, sniff, rid, Raw, setting, audit} from '../lib/core.js';
+import {bad, v, isEmail, isUrl, intOr, now, ngn, BASE, throttle, saveStream, sniff, rid, Raw, setting, audit, callName} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
 import {newPayment, initPay, paystackOn, devPay, hooks, settle} from '../lib/domain.js';
 import {logEvent} from '../lib/activity.js';
@@ -73,7 +73,7 @@ export default function (r) {
     const o = get('SELECT * FROM orders WHERE ref=?', ref); if (!o) return;
     const items = all('SELECT title,qty,price,kind FROM order_items WHERE order_id=?', o.id), digital = items.some(i => i.kind === 'digital'), physical = items.some(i => i.kind === 'physical');
     const lines = items.map(i => `${i.title} x ${i.qty}: ${ngn(i.price * i.qty)}`).join('\n');
-    notify({name: o.name, email: o.email}, 'Your book order is confirmed', `Thank you, ${o.name.split(' ')[0]}. We received your order.\n\n${lines}${o.shipping ? '\nDelivery: ' + ngn(o.shipping) : ''}\nTotal: ${ngn(o.total)}\n\n${digital ? 'Your digital books are ready to download from the link below. Keep this email, the link is your proof of purchase.\n' : ''}${physical ? 'Your printed books will be posted to: ' + o.address + '. We will email you when they are on the way.' : ''}`, {text: digital ? 'Download my books' : 'View my order', url: BASE + '/#order/' + o.token});
+    notify({name: o.name, email: o.email}, 'Your book order is confirmed', `Thank you, ${callName(o)}. We received your order.\n\n${lines}${o.shipping ? '\nDelivery: ' + ngn(o.shipping) : ''}\nTotal: ${ngn(o.total)}\n\n${digital ? 'Your digital books are ready to download from the link below. Keep this email, the link is your proof of purchase.\n' : ''}${physical ? 'Your printed books will be posted to: ' + o.address + '. We will email you when they are on the way.' : ''}`, {text: digital ? 'Download my books' : 'View my order', url: BASE + '/#order/' + o.token});
   };
 
   // ---- admin ----
@@ -113,7 +113,7 @@ export default function (r) {
   r('POST', 'admin/orders/:id/ship', ADMIN, c => {
     const o = get('SELECT * FROM orders WHERE id=?', Number(c.p[0])); if (!o || o.status !== 'paid') bad('Only a paid order can be marked as posted', 400);
     run("UPDATE orders SET status='shipped',shipped_at=? WHERE id=?", now(), o.id);
-    notify({name: o.name, email: o.email}, 'Your books are on the way', `Good news, ${o.name.split(' ')[0]}. Your printed books have been posted to ${o.address}.${c.b.note ? '\n\n' + v(c.b.note, 300) : ''}`, {text: 'View my order', url: BASE + '/#order/' + o.token});
+    notify({name: o.name, email: o.email}, 'Your books are on the way', `Good news, ${callName(o)}. Your printed books have been posted to ${o.address}.${c.b.note ? '\n\n' + v(c.b.note, 300) : ''}`, {text: 'View my order', url: BASE + '/#order/' + o.token});
     audit(c.u.id, 'order-shipped', 'order:' + o.id); return {ok: true};
   });
 }

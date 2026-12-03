@@ -2,6 +2,13 @@
 
 ## v3.4.3: fixes from a full code review, and a new design
 
+### For students in every country
+- The Director dashboard is kept for 5 minutes and shared by every director, with a "Refresh now" button.
+- Students can say what they want to be called (My profile). Greetings and emails use it, so family-name-first names are no longer greeted by the family name.
+- An intake now opens when its first day begins anywhere on earth and closes when its last day has ended everywhere. A student in America no longer loses the last afternoon, and one in Asia starts on their own first morning.
+- All typed text is stored in one Unicode form (NFC), so the same name typed on an iPhone and on Windows matches in search.
+- Names display correctly next to Arabic or Hebrew text, and Lora now covers Cyrillic letters.
+
 ### Design ("the prospectus")
 - **One stylesheet instead of three stacked layers.** Every button, tag and panel is now defined once. White paper, navy ink, a fine gold rule; burgundy is kept for the one step forward on each page (apply, pay, start, continue). No more ALL-CAPS labels or Title Case buttons.
 - **Home page as a title page**: the headline beside a printed-style notice of the current intake (dates, last day to join, starting fee, the free course). Upload a real photograph in Admin > Site > Home page photograph and it takes that place, with the notice running below it.

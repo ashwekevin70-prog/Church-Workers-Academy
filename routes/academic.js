@@ -2,7 +2,7 @@
 // graduation eligibility, lecturer workload, refunds and backups. The Academy is self-paced: there are no semesters or sessions,
 // students are registered for every course of their programme, and results appear straight after each exam.
 import {get, all, run, tx} from '../lib/db.js';
-import {bad, v, intOr, now, BASE, audit, setSetting, setting} from '../lib/core.js';
+import {bad, v, intOr, now, BASE, audit, setSetting, setting, callName} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
 import {courseScore, moduleBlock, progressOf, tryIssue, transcriptData, paystackOn, ps, examLive, assignmentsOf} from '../lib/domain.js';
 import {runState, runLabel} from '../lib/runs.js';
@@ -29,7 +29,7 @@ export function graduationStatus(e) {
 
 // ---------- the student dashboard ----------
 export function dashboardFor(uid) {
-  const u = get('SELECT id,name,student_no FROM users WHERE id=?', uid);
+  const u = get('SELECT id,name,known_as,student_no FROM users WHERE id=?', uid);
   const tr = transcriptData(uid), trBy = Object.fromEntries(tr.items.map(i => [i.id, i]));
   const enrs = all("SELECT e.*,p.title,p.level,p.pass_mark,p.grading,p.department_id FROM enrollments e JOIN programs p ON p.id=e.program_id WHERE e.user_id=? AND e.status IN ('active','completed','pending_payment') ORDER BY (e.status='active') DESC,e.id DESC", uid);
   const programmes = enrs.map(e => {
@@ -62,7 +62,7 @@ export function dashboardFor(uid) {
       graduation: open || e.status === 'completed' ? graduationStatus(e) : null, probation: !!e.probation, probation_note: e.probation ? e.probation_note : '',
       pace: open ? paceOf(e, pr.total, pr.done) : null, balance: Math.max(0, e.amount_due - e.amount_paid), deferments: all('SELECT d.id,d.status,d.new_date,d.note,m.title AS course FROM deferments d JOIN modules m ON m.id=d.module_id WHERE d.enrollment_id=? ORDER BY d.id DESC LIMIT 5', e.id)};
   });
-  return {name: u.name, student_no: u.student_no, cgpa: tr.cgpa, programmes};
+  return {name: u.name, call: callName(u), student_no: u.student_no, cgpa: tr.cgpa, programmes};
 }
 
 // ---------- the public academic structure ----------

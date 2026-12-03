@@ -1,7 +1,7 @@
 // Features learned from other online schools: preview lesson, faculty and testimonies pages,
 // request-info form, mentors and pace tracking, shareable badges and next-step suggestions.
 import {get, all, run} from '../lib/db.js';
-import {bad, v, isEmail, intOr, now, BASE, throttle, setting, audit, esc, Raw} from '../lib/core.js';
+import {bad, v, isEmail, intOr, now, BASE, throttle, setting, audit, esc, Raw, callName} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
 import {pushTo} from '../lib/push.js';
 import {progressOf} from '../lib/domain.js';
@@ -45,10 +45,10 @@ export function nudgeTick() {
   for (const e of rows) {
     const {total, done} = progressOf(e.id, e.program_id), p = paceOf(e, total, done);
     if (!p || p.state !== 'behind') continue;
-    const u = get('SELECT id,name,email,email_optin FROM users WHERE id=? AND active=1', e.user_id); if (!u) continue;
+    const u = get('SELECT id,name,known_as,email,email_optin FROM users WHERE id=? AND active=1', e.user_id); if (!u) continue;
     run('UPDATE enrollments SET nudged_at=? WHERE id=?', Date.now(), e.id);
     const intake = p.days_left != null ? ` Your intake ends on ${e.run_end} (${p.days_left} day${p.days_left === 1 ? '' : 's'} left), so each course you finish this week counts.` : ' Even one lesson this week keeps you moving.';
-    if (u.email_optin) notify(u, 'Your classes are waiting for you', `Peace, ${u.name.split(' ')[0]}. You have finished ${done} of ${total} courses in ${e.title}.${intake} If something is in the way, reply to this email or ask your class leader.`, {text: 'Continue learning', url: BASE + '/#learn'});
+    if (u.email_optin) notify(u, 'Your classes are waiting for you', `Peace, ${callName(u)}. You have finished ${done} of ${total} courses in ${e.title}.${intake} If something is in the way, reply to this email or ask your class leader.`, {text: 'Continue learning', url: BASE + '/#learn'});
     ids.push(u.id);
   }
   if (ids.length) pushTo(ids).catch(() => {});
@@ -61,9 +61,9 @@ export function intakeReminders() {
     const left = Math.round((Date.parse(e.run_end) - Date.parse(today)) / DAY), t = [1, 3, 7].find(x => left <= x); if (t === undefined || e.remind_at <= t) continue;
     const {total, done} = progressOf(e.id, e.program_id); run('UPDATE enrollments SET remind_at=? WHERE id=?', t, e.id);
     if (!total || done >= total) continue;
-    const u = get('SELECT id,name,email,email_optin FROM users WHERE id=? AND active=1', e.user_id); if (!u) continue;
+    const u = get('SELECT id,name,known_as,email,email_optin FROM users WHERE id=? AND active=1', e.user_id); if (!u) continue;
     const todo = all('SELECT m.title FROM modules m WHERE m.program_id=? AND m.id NOT IN (SELECT module_id FROM progress WHERE enrollment_id=?) ORDER BY m.pos', e.program_id, e.id).map(x => x.title);
-    if (u.email_optin) notify(u, left === 0 ? 'Your intake ends today' : `${left} day${left === 1 ? '' : 's'} left in your intake`, `Peace, ${u.name.split(' ')[0]}. Your intake of ${e.title} ends on ${e.run_end}. You have finished ${done} of ${total} courses. Still to finish: ${todo.slice(0, 6).join('; ')}. Your assignments and exams must be done before the intake ends, because the classes close after that. If you cannot finish, tell the school now.`, {text: 'Continue learning', url: BASE + '/#learn'});
+    if (u.email_optin) notify(u, left === 0 ? 'Your intake ends today' : `${left} day${left === 1 ? '' : 's'} left in your intake`, `Peace, ${callName(u)}. Your intake of ${e.title} ends on ${e.run_end}. You have finished ${done} of ${total} courses. Still to finish: ${todo.slice(0, 6).join('; ')}. Your assignments and exams must be done before the intake ends, because the classes close after that. If you cannot finish, tell the school now.`, {text: 'Continue learning', url: BASE + '/#learn'});
     ids.push(u.id);
   }
   if (ids.length) pushTo(ids).catch(() => {});
@@ -114,7 +114,7 @@ export default function (r) {
     const prog = c.b.program_id ? get('SELECT title FROM programs WHERE id=?', Number(c.b.program_id)) : null;
     const body = ['REQUEST FOR INFORMATION', `Programme: ${prog ? prog.title : 'not sure yet'}`, `Church: ${v(c.b.church, 120) || '-'}`, `Role: ${v(c.b.role_text, 120) || '-'}`, `Phone / WhatsApp: ${v(c.b.phone, 40) || '-'}`, `Question: ${v(c.b.question, 1500) || '-'}`].join('\n');
     run('INSERT INTO messages(name,email,body) VALUES(?,?,?)', name, email, body);
-    notify({name, email}, 'We received your request', `Peace, ${name.split(' ')[0]}. Thank you for your interest in Church Workers Academy. We have your request and will reply soon. You can also read the programmes and apply any time.`, {text: 'See programmes', url: BASE + '/#programmes'});
+    notify({name, email}, 'We received your request', `Peace, ${callName({name})}. Thank you for your interest in Church Workers Academy. We have your request and will reply soon. You can also read the programmes and apply any time.`, {text: 'See programmes', url: BASE + '/#programmes'});
     return {ok: true};
   });
 
