@@ -17,7 +17,6 @@ const {makeExamFromText} = await import('../lib/examgen.js');
 const {cleanExam} = await import('../lib/exams.js');
 const B = await import('../lib/backup.js');
 const srv = await start(0), port = srv.address().port, base = 'http://127.0.0.1:' + port;
-(await import('../lib/core.js')).setSetting('admissions_auto', '1'); // these tests apply as signed-in students and expect the place at once
 let ipn = 1;
 function client() {
   let cookie = ''; const addr = '10.77.' + (ipn >> 8) + '.' + (ipn++ & 255);

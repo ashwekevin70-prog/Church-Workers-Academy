@@ -9,7 +9,6 @@ import {classesLine, runsOn, upcomingRuns, findRun, anyRun, runState, runLabel, 
 import {bust} from './auth.js';
 import {paceOf} from './growth.js';
 import {logEvent} from '../lib/activity.js';
-import {approve} from '../lib/admissions.js';
 import {generateExam} from '../lib/exams.js';
 import {prerender, dropPages} from '../lib/pages.js';
 
@@ -54,8 +53,12 @@ export default function (r) {
     if (c.b.status === 'rejected') {
       run("UPDATE applications SET status='rejected',reason=? WHERE id=?", note, a.id);
       notify(user, 'About your application', `We are sorry. We could not admit you to ${prog.title} at this time.${note ? '\n\nNote from the school: ' + note : ''}`);
-    } else if (c.b.status === 'approved') approve(a, {note, waive: !!c.b.waive && c.u.role === 'admin'});
-    else bad('Choose approve or reject');
+    } else if (c.b.status === 'approved') {
+      const pick = prog.fee > 0 && runsOn() ? (findRun(a.intake) || upcomingRuns(todayISO(), 1)[0]) : null, enr = newEnrollment(a.user_id, prog, !!c.b.waive && c.u.role === 'admin', note, pick);
+      run("UPDATE applications SET status='approved',enrollment_id=?,reason=? WHERE id=?", enr.id, note, a.id);
+      if (enr.status === 'active') notify(user, 'You are admitted', `You have been admitted to ${prog.title}.${enr.award ? ' ' + awardLine(enr.award) : ''} ${classesLine(enr)}`, {text: 'Start learning', url: BASE + '/#course/' + enr.id});
+      else notify(user, 'You are admitted. Pay to start', `You have been admitted to ${prog.title}.${enr.award ? ' ' + awardLine(enr.award) : ''} Pay the tuition of ${money(enr.amount_due - enr.amount_paid)} to confirm your place. Your classes open on the first day of your intake.`, {text: 'Pay and start', url: BASE + '/#pay/' + enr.id});
+    } else bad('Choose approve or reject');
     audit(c.u.id, 'application-' + c.b.status, 'app:' + a.id, note); return {ok: true};
   });
   r('GET', 'staff/docs/:id', STAFF, c => {
@@ -309,13 +312,13 @@ export default function (r) {
     return {id, given, opened, already_paid: paid.length, skipped: skipped.length};
   });
   r('POST', 'admin/awards/:id/stop', ADMIN, c => { const a = get('SELECT * FROM intake_awards WHERE id=?', Number(c.p[0])); if (!a) bad('Not found', 404); run("UPDATE intake_awards SET status='stopped' WHERE id=?", a.id); audit(c.u.id, 'award-stop', 'award:' + a.id); return {ok: true}; });
-  r('GET', 'admin/settings', ADMIN, () => ({intake_open: setting('intake_open', '1'), admissions_auto: setting('admissions_auto', '0'), repeat_percent: setting('repeat_percent', '75'), quiz_attempts: setting('quiz_attempts', '3'), whatsapp: setting('whatsapp', ''), whatsapp_group: setting('whatsapp_group', ''), contact_email: setting('contact_email', ''), cert_signer_name: setting('cert_signer_name', ''), cert_signer_title: setting('cert_signer_title', ''), require_tests: setting('require_tests', '1'), assignment_attempts: setting('assignment_attempts', '3'), next_intake_date: setting('next_intake_date', ''), next_intake_label: setting('next_intake_label', ''), pace_days: setting('pace_days', '14'), runs_on: setting('runs_on', '1'), run_join_days: String(joinDays()), runs: runPattern(), has_logo: !!setting('brand_logo'), has_sig: !!setting('brand_signature')}));
+  r('GET', 'admin/settings', ADMIN, () => ({intake_open: setting('intake_open', '1'), repeat_percent: setting('repeat_percent', '75'), quiz_attempts: setting('quiz_attempts', '3'), whatsapp: setting('whatsapp', ''), whatsapp_group: setting('whatsapp_group', ''), contact_email: setting('contact_email', ''), cert_signer_name: setting('cert_signer_name', ''), cert_signer_title: setting('cert_signer_title', ''), require_tests: setting('require_tests', '1'), assignment_attempts: setting('assignment_attempts', '3'), next_intake_date: setting('next_intake_date', ''), next_intake_label: setting('next_intake_label', ''), pace_days: setting('pace_days', '14'), runs_on: setting('runs_on', '1'), run_join_days: String(joinDays()), runs: runPattern(), has_logo: !!setting('brand_logo'), has_sig: !!setting('brand_signature')}));
   r('PUT', 'admin/settings', ADMIN, c => {
     const b = c.b;
     // check everything first, so a refused save never leaves half the settings changed
     const nd = v(b.next_intake_date, 10); if (nd && !/^\d{4}-\d{2}-\d{2}$/.test(nd)) bad('Enter the intake date as year-month-day, for example 2027-01-20');
     if (b.whatsapp_group && !isUrl(b.whatsapp_group)) bad('The WhatsApp group link must start with https://');
-    setSetting('intake_open', b.intake_open === '1' || b.intake_open === true ? '1' : '0'); if (b.admissions_auto !== undefined) setSetting('admissions_auto', b.admissions_auto === '1' || b.admissions_auto === true ? '1' : '0'); setSetting('repeat_percent', intOr(b.repeat_percent, 75, 1, 100)); setSetting('quiz_attempts', intOr(b.quiz_attempts, 3, 1, 20));
+    setSetting('intake_open', b.intake_open === '1' || b.intake_open === true ? '1' : '0'); setSetting('repeat_percent', intOr(b.repeat_percent, 75, 1, 100)); setSetting('quiz_attempts', intOr(b.quiz_attempts, 3, 1, 20));
     setSetting('whatsapp', v(b.whatsapp, 20).replace(/\D/g, '')); setSetting('contact_email', v(b.contact_email, 200));
     setSetting('whatsapp_group', v(b.whatsapp_group, 300)); setSetting('cert_signer_name', v(b.cert_signer_name, 100)); setSetting('cert_signer_title', v(b.cert_signer_title, 100));
     setSetting('require_tests', b.require_tests === '0' || b.require_tests === false ? '0' : '1'); setSetting('assignment_attempts', intOr(b.assignment_attempts, 3, 1, 20)); setSetting('next_intake_date', nd); setSetting('next_intake_label', v(b.next_intake_label, 60)); setSetting('pace_days', intOr(b.pace_days, 14, 3, 60));

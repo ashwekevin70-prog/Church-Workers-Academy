@@ -11,7 +11,6 @@ const {start} = await import('../server.js');
 const {all, get} = await import('../lib/db.js');
 const {adminPath, setSetting} = await import('../lib/core.js');
 const srv = await start(0), base = 'http://127.0.0.1:' + srv.address().port;
-(await import('../lib/core.js')).setSetting('admissions_auto', '1'); // these tests apply as signed-in students and expect the place at once
 setSetting('require_tests', '0');
 let ipn = 1;
 function client() {

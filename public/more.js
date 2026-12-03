@@ -153,41 +153,28 @@ const noticeOf = (c, fee, wide) => {
   if (r) { const d = daysTo(r.start); title = r.open ? 'The intake is open' : 'Next intake'; when = r.label; left = r.open ? `You can still join until ${fdate(r.join_until)}.` : d > 0 ? `Starts in ${plural(d)}. Apply now and your place is ready on day one.` : '';
     if (r.scholarship) { const s = r.scholarship; left = `<b class="award-line">${s.percent === 100 ? 'Full scholarship' : s.percent + '% scholarship'} for this intake${s.places_left != null ? `: ${s.places_left} place${s.places_left === 1 ? '' : 's'} left` : ''}.</b> ` + left; } }
   else if (c.next_intake && c.next_intake.date && daysTo(c.next_intake.date) >= 0) { const d = daysTo(c.next_intake.date); title = esc(c.next_intake.label || 'Next intake'); when = fdate(c.next_intake.date); left = d ? `Starts in ${plural(d)}.` : 'Starts today.'; }
-  else { title = 'Admissions are open'; when = 'Study at your own pace'; left = 'Apply today. Our prospectus comes to your email at once.'; btn = '<a class="btn cta" href="#apply">Apply now</a>'; }
+  else { title = 'Start when you are ready'; when = 'Study at your own pace'; left = 'Apply, pay and your classes open straight away.'; btn = '<a class="btn cta" href="#apply">Apply now</a>'; }
   const facts = `<dl><dt>Length</dt><dd>30 days per programme</dd>${fee ? `<dt>Tuition</dt><dd>From ${money(fee)}</dd>` : ''}<dt>Taught in</dt><dd>English, fully online</dd><dt>Free course</dt><dd><a href="#free">Start today, no fee</a></dd></dl>`;
   return `<aside class="notice${wide ? ' wide' : ''}" aria-label="${title}"><h2>${title}</h2><p class="when">${esc(when)}</p>${left ? `<p class="left">${left}</p>` : ''}${btn}${wide ? '' : facts}</aside>`;
 };
 P.home = async () => {
   const h = SITE().home, free = SITE().free, c = C(); if (!h) return oldHome();
   const progs = await api('programs').catch(() => []), fees = progs.map(p => p.fee).filter(f => f > 0), fee = fees.length ? Math.min(...fees) : 0;
-  const photo = c.has_hero ? `<div class="arch"><img src="/api/brand/hero?v=${esc(c.brand_ver || 0)}" alt="Students of the Academy" width="800" height="1040" fetchpriority="high"></div>` : '';
-  const door = photo || `<div class="arch plain"><span class="cross" aria-hidden="true"></span>${noticeOf(c, fee)}</div>`;
+  const photo = c.has_hero ? `<figure><img src="/api/brand/hero?v=${esc(c.brand_ver || 0)}" alt="Students of the Academy" width="800" height="600" fetchpriority="high"></figure>` : '';
   const para = String(h.about || '').split(/\n+/).filter(Boolean).map(t => `<p class="lede">${esc(t)}</p>`).join('');
   const shot = (f, alt, cap) => `<figure><img src="/img/${f}.webp" alt="${alt}" width="1100" height="760" loading="lazy" decoding="async"><figcaption>${cap}</figcaption></figure>`;
-  const num = t => (String(t.level).match(/\d+/) || [''])[0];
-  view(`<section class="front"><div><h1>${esc(h.statement || h.headline)}</h1><span class="seal" aria-hidden="true"></span><p class="sub">${esc(h.sub)}</p>
-<div class="actions"><a class="btn cta" href="#apply">Apply for admission</a><a class="btn alt" href="#programmes">Explore the programmes</a></div>
-<ul class="facts"><li>Certificates and diplomas</li><li>Taught in English, fully online</li><li>Open to students in every nation</li></ul></div>
-<div class="door">${door}</div></section>
-${photo ? noticeOf(c, fee, true) : ''}
-<section class="sec intro"><h2 class="big">A college for those who serve</h2><div>${para}<p style="margin-top:18px">Read more <a href="#about">about the Academy</a>, <a href="#faculty">our faculty</a> and <a href="#page/accreditation">how our awards are recognised</a>.</p></div></section>
-<section class="sec"><h2 class="big">Three tracks, one pathway</h2><p class="lede">From the first Sunday of service to the oversight of a church: each track has its own certificates and diplomas, and each step builds on the last.</p>
-<div class="ledger">${h.tracks.map(t => `<div>${num(t) ? `<span class="num" aria-hidden="true">${num(t)}</span>` : ''}<span class="lv">${esc(t.level)}</span><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p><p class="muted small">${esc(t.who)}</p></div>`).join('')}</div>
-<div class="actions"><a class="btn" href="#programmes">View all programmes</a><a class="btn alt" href="#page/pathway">See the pathway</a><a class="btn alt" href="#finder">Help me choose</a></div></section>
-${free ? `<section class="band"><div class="free-band"><div><h2>Begin free: ${esc(free.title)}</h2><p class="lede">${esc(((a) => a.length > 240 ? a.slice(0, a.lastIndexOf(' ', 240)) + '...' : a)(free.about || ''))}</p></div><a class="btn cta" href="#free">Start the free course</a></div></section>` : ''}
-<section class="sec"><h2 class="big">How studying works</h2><ol class="steps">${h.steps.map(s => `<li><b>${esc(s.t)}</b>${esc(s.d)}</li>`).join('')}</ol>
+  view(`<section class="front"><div>${h.badge ? `<p class="by">${esc(h.badge)}</p>` : ''}<h1>${esc(h.headline)}</h1><p class="sub">${esc(h.sub)}</p><div class="actions"><a class="btn cta" href="#apply">Apply for admission</a><a class="btn alt" href="#programmes">See the programmes</a></div></div>${photo || noticeOf(c, fee)}</section>
+${photo ? noticeOf(c, fee, true) : ''}<hr class="rule">
+<section class="sec"><h2>A college for those who serve</h2>${para}<p>Read more <a href="#about">about the Academy</a> and <a href="#page/accreditation">how our awards are recognised</a>.</p></section>
+<section class="sec"><h2>Three tracks, one pathway</h2><div class="ledger">${h.tracks.map(t => `<div><span class="lv">${esc(t.level)}</span><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p><p class="muted small">${esc(t.who)}</p></div>`).join('')}</div><div class="actions"><a class="btn alt" href="#programmes">View all programmes</a><a class="btn alt" href="#page/pathway">See the pathway</a><a class="btn alt" href="#finder">Help me choose</a></div></section>
+${free ? `<section class="sec"><h2>Begin free: ${esc(free.title)}</h2><p class="lede">${esc(((a) => a.length > 260 ? a.slice(0, a.lastIndexOf(' ', 260)) + '...' : a)(free.about || ''))}</p><div class="actions"><a class="btn" href="#free">Start the free course</a></div></section>` : ''}
+<section class="sec"><h2>How studying works</h2><ol class="steps">${h.steps.map(s => `<li><b>${esc(s.t)}</b>${esc(s.d)}</li>`).join('')}</ol>
 <div class="shots">${shot('portal-dashboard', 'The student dashboard showing the next step, progress and courses', 'Your dashboard: your next step, your progress and every course.')}${shot('portal-course', 'A course page with lecture notes, audio and the exam', 'A course: lecture notes to read, audio, assignments and the exam.')}${shot('portal-transcript', 'A student transcript with grades and GPA', 'Your transcript, updated the moment each exam is marked.')}</div>
-<ul class="feats">${h.features.map(f => `<li><b>${esc(f.t)}</b>${esc(f.d)}</li>`).join('')}</ul></section>
+<ul class="plain">${h.features.map(f => `<li><b>${esc(f.t)}.</b> ${esc(f.d)}</li>`).join('')}</ul></section>
 <div id="tm"></div>
-<section class="band navy"><h2 class="big" style="margin-top:0">One classroom, every nation</h2><p class="lede">Wherever you serve, you study the same programmes, sit the same exams and earn the same awards.</p>
-<div class="world"><div><b>Taught in English</b><p>Every lecture, handout and exam is in English, written for readers who speak it as a second language too.</p></div><div><b>Pay from any country</b><p>Fees are in US dollars. Pay with a card from almost any country; your bank converts from your own currency.</p></div><div><b>Fair to every time zone</b><p>Intakes open and close by the calendar date wherever you live, so nobody loses a day.</p></div><div><b>Your data protected</b><p>Our privacy policy is written for students in every country. <a href="#page/privacy">Read it</a>.</p></div></div></section>
-<div id="fac"></div>
-<section class="sec closing"><h2 class="big">How to join</h2><p class="lede" style="margin:auto">Every programme lasts 30 days, and we open six intakes a year.</p>
-<ol class="journey" style="text-align:left"><li><b>Apply</b>One form, about ten minutes</li><li><b>Prospectus</b>Sent to your email at once</li><li><b>Admission</b>Our team reviews your application</li><li><b>Pay</b>From the private link we send</li><li><b>Study</b>Your login details arrive</li></ol>
-<div class="actions"><a class="btn cta" href="#apply">Apply for admission</a><a class="btn alt" href="#prospectus">Read the prospectus</a><a class="btn alt" href="#info">Ask us a question</a></div></section>`);
-  const [t, fac] = await Promise.all([api('testimonies').catch(() => []), api('faculty').catch(() => [])]);
-  if (t.length && $('#tm')) $('#tm').innerHTML = `<section class="sec"><h2 class="big">In their words</h2><div class="voices">${t.slice(0, 3).map(x => `<figure style="margin:0"><blockquote class="quote">${esc(x.quote)}</blockquote><figcaption><b>${esc(x.name)}</b>${x.role_text ? ', ' + esc(x.role_text) : ''}${x.church ? ', ' + esc(x.church) : ''}</figcaption></figure>`).join('')}</div><p style="margin-top:22px"><a href="#testimonies">Read more testimonies</a></p></section>`;
-  if (fac.length && $('#fac')) $('#fac').innerHTML = `<section class="sec"><h2 class="big">The faculty</h2><div class="ledger">${fac.slice(0, 3).map(x => `<div><h3>${esc(x.name)}</h3>${x.programmes.length ? `<p class="muted small">Teaches ${x.programmes.slice(0, 3).map(esc).join(', ')}</p>` : ''}</div>`).join('')}</div><p style="margin-top:18px"><a href="#faculty">Meet the faculty</a></p></section>`;
+<section class="sec"><h2>How to join</h2><p class="lede">Every programme lasts 30 days, and we open six intakes a year. Apply, choose your intake, and if you meet the entry requirements you are admitted at once. Your classes open on the first day of your intake, once your tuition is paid. Tuition is refunded in full if you ask within 24 hours of registering.</p><div class="actions"><a class="btn cta" href="#apply">Apply for admission</a><a class="btn alt" href="#admissions">Admission requirements</a><a class="btn alt" href="#info">Ask us a question</a></div></section>`);
+  const t = await api('testimonies').catch(() => []);
+  if (t.length && $('#tm')) $('#tm').innerHTML = `<section class="sec"><h2>What students say</h2><div class="grid">${t.slice(0, 3).map(x => `<figure style="margin:0"><blockquote class="quote">${esc(x.quote)}</blockquote><figcaption class="small muted" style="margin:8px 0 0 18px">${esc(x.name)}${x.role_text ? ', ' + esc(x.role_text) : ''}${x.church ? ', ' + esc(x.church) : ''}</figcaption></figure>`).join('')}</div><p><a href="#testimonies">Read more testimonies</a></p></section>`;
 };
 
 // ---------- the free public course ----------

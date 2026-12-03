@@ -17,7 +17,6 @@ if (!base) {
   Object.assign(process.env, {TRUST_PROXY: '1', DEV_PAY: '1', SEED_SAMPLE: '1'});
   const {start} = await import('../server.js');
   srv = await start(0); base = 'http://127.0.0.1:' + srv.address().port;
-(await import('../lib/core.js')).setSetting('admissions_auto', '1'); // these tests apply as signed-in students and expect the place at once
 }
 const REMOTE = !!process.env.BASE_URL;
 

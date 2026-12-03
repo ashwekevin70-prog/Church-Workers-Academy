@@ -5,7 +5,7 @@ import {bad, v, setting, setSetting, audit, intOr} from '../lib/core.js';
 
 const ADMIN = ['admin'];
 export const DEFAULT_HOME = {
-  statement: 'Equipping the people who build the Church.',
+  badge: 'The School of the Local Church',
   headline: 'Equipping those who serve the local church.',
   sub: 'Practical biblical education and professional ministry training for church workers, ministry leaders and pastors.',
   about: 'Church Workers Academy is the flagship online campus of The School of the Local Church. We exist because a church is only as well served as its workers, its leaders and its pastors are trained. Our students are the people who keep the local church running week after week, and we give them sound biblical teaching, practical skill and a recognised record of what they have learned. You study online, on your phone or computer, inside a 30-day intake, and every programme ends in assessed work and a certificate that can be verified.',
@@ -16,8 +16,8 @@ export const DEFAULT_HOME = {
   ],
   steps: [
     {t: 'Choose', d: 'Pick the programme for your level of service.'},
-    {t: 'Apply', d: 'Fill in one application form. Our prospectus comes to your email straight away.'},
-    {t: 'Be admitted and pay', d: 'When you are admitted, pay your tuition from the link we send you. Your login details follow at once.'},
+    {t: 'Apply', d: 'Create your account and apply. If you qualify you are admitted at once.'},
+    {t: 'Pay', d: 'Pay your tuition securely online. Refunds are open for 24 hours after you register.'},
     {t: 'Study', d: 'Your classes open on the first day of your 30-day intake. Take each exam when you are ready and see the result straight after it.'}
   ],
   features: [
@@ -39,7 +39,7 @@ const json = (key, fallback) => { try { const j = JSON.parse(setting(key, '')); 
 
 export function homeContent() {
   const saved = json('home_json', {}), out = {};
-  for (const k of ['statement', 'headline', 'sub', 'about']) out[k] = typeof saved[k] === 'string' && saved[k].trim() ? saved[k] : DEFAULT_HOME[k];
+  for (const k of ['badge', 'headline', 'sub', 'about']) out[k] = typeof saved[k] === 'string' && saved[k].trim() ? saved[k] : DEFAULT_HOME[k];
   for (const k of ['tracks', 'steps', 'features']) out[k] = DEFAULT_HOME[k].map((d, i) => { const s = Array.isArray(saved[k]) && saved[k][i] && typeof saved[k][i] === 'object' ? saved[k][i] : {}; return Object.fromEntries(Object.keys(d).map(f => [f, typeof s[f] === 'string' && s[f].trim() ? s[f] : d[f]])); });
   return out;
 }
@@ -80,7 +80,7 @@ export default function (r, bust = () => {}) {
     // check everything first so a refused save changes nothing
     const socials = {}; for (const [k, label] of SOCIALS) { const val = clip(b.socials && b.socials[k], 200), u = val ? socialUrl(k, val) : ''; if (val && u === null) bad(`${label}: enter a handle such as @gracedale or a full link starting with https://`); socials[k] = val; }
     const home = {}, h = b.home || {};
-    for (const k of ['statement', 'headline', 'sub', 'about']) home[k] = clip(h[k], k === 'about' ? 900 : k === 'sub' ? 500 : k === 'statement' ? 90 : 220);
+    for (const k of ['badge', 'headline', 'sub', 'about']) home[k] = clip(h[k], k === 'about' ? 900 : k === 'sub' ? 500 : 220);
     const shape = {tracks: ['level', 'title', 'text', 'who'], steps: ['t', 'd'], features: ['t', 'd']};
     for (const [k, fields] of Object.entries(shape)) home[k] = DEFAULT_HOME[k].map((_, i) => Object.fromEntries(fields.map(f => [f, clip(h[k] && h[k][i] && h[k][i][f], f === 'text' || f === 'd' ? 300 : 120)])));
     const d = b.donate || {}, amounts = String(d.amounts || '').split(/[,\s]+/).filter(Boolean).map(Number);
