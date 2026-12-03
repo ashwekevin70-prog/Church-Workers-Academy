@@ -13,6 +13,7 @@
 - **Interrupted uploads** no longer leave a request waiting forever and a half-written file on disk.
 - **The email outbox is pruned**: sent emails after 90 days, failed ones after a year. It kept the full text of every email forever.
 - Passwords longer than 200 characters are refused on reset and change, as they already were at sign-up.
+- **The home page, programme pages and admissions page showed "fdate is not defined" instead of the page** whenever intakes are switched on (the default). `more.js` used a date helper from `app.js` without importing it. A new test checks every shared helper is imported.
 - New `tests/review.test.mjs` covers each fix; 8 of its 9 checks fail on v3.4.2.
 
 ## v3.4.2: ready for an ad-driven launch

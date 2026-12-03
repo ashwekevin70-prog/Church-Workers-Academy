@@ -113,4 +113,13 @@ test('the handout page count is looked up in the background and remembered', asy
   const t0 = performance.now(); await P.pageInfo(f); assert.ok(performance.now() - t0 < 5, 'the second look-up comes from memory');
 });
 
+test('more.js takes from app.js every shared helper it uses (the home page broke on fdate when intakes are on)', () => {
+  const app = fs.readFileSync(new URL('../public/app.js', import.meta.url), 'utf8'), more = fs.readFileSync(new URL('../public/more.js', import.meta.url), 'utf8');
+  const shared = /window\.CWA = \{([^}]*)\}/.exec(app)[1].split(',').map(x => x.trim().split(':')[0]).filter(Boolean);
+  const taken = /const \{([^}]*)\} = window\.CWA/.exec(more)[1].split(',').map(x => x.trim()), body = more.replace(/const \{[^}]*\} = window\.CWA;/, '');
+  const local = new Set([...body.matchAll(/\b(?:const|let|function)\s+([A-Za-z_$][\w$]*)/g)].map(m => m[1]));
+  const missing = shared.filter(n => !taken.includes(n) && !local.has(n) && new RegExp('(^|[^.\\w$])' + n.replace('$', '\\$') + '\\s*\\(').test(body));
+  assert.deepEqual(missing, []);
+});
+
 test('shutdown', () => { srv.close(); setTimeout(() => process.exit(0), 100); });
