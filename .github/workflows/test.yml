@@ -1,7 +1,8 @@
-name: Tests
+name: Test and deploy
 on:
   push:
   pull_request:
+
 jobs:
   test:
     runs-on: ubuntu-24.04
@@ -17,3 +18,73 @@ jobs:
         run: node tests/check.mjs
       - name: Run the tests
         run: npm test
+
+  # Deploys to the Hostinger VPS after the tests pass on main.
+  # Switched on by adding the repository variable HOSTINGER_VM_ID (Settings > Secrets and variables > Actions > Variables).
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.HOSTINGER_VM_ID != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      DOMAIN: ${{ vars.DOMAIN || 'churchworkersacademy.com' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check the production secrets
+        env:
+          HOSTINGER_API_KEY: ${{ secrets.HOSTINGER_API_KEY }}
+          APP_SECRET: ${{ secrets.APP_SECRET }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          ADMIN_PATH: ${{ secrets.ADMIN_PATH }}
+          PAYSTACK_SECRET: ${{ secrets.PAYSTACK_SECRET }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+        run: |
+          missing=""; bad=""
+          for k in HOSTINGER_API_KEY APP_SECRET ADMIN_PASSWORD PAYSTACK_SECRET BREVO_API_KEY; do [ -n "${!k}" ] || missing="$missing $k"; done
+          if [ -n "$missing" ]; then echo "::error::Add these repository secrets (Settings > Secrets and variables > Actions):$missing"; exit 1; fi
+          # values are passed to the server as KEY=value lines, so they must not contain commas, spaces, quotes or dollar signs
+          for k in APP_SECRET ADMIN_PASSWORD ADMIN_PATH PAYSTACK_SECRET BREVO_API_KEY; do v="${!k}"; case "$v" in *[,\ \"\'\$\`]*) bad="$bad $k";; esac; done
+          if [ -n "$bad" ]; then echo "::error::These secrets contain a comma, space, quote or dollar sign. Use only letters, numbers and - _ . @ ! # % in them:$bad"; exit 1; fi
+          [ ${#APP_SECRET} -ge 32 ] || { echo "::error::APP_SECRET must be at least 32 characters"; exit 1; }
+          case "$PAYSTACK_SECRET" in sk_live_*) ;; sk_test_*) echo "::warning::PAYSTACK_SECRET is a TEST key. Real payments will not be taken until you use the live key.";; *) echo "::error::PAYSTACK_SECRET must start with sk_live_ (or sk_test_ for testing)"; exit 1;; esac
+
+      - name: Deploy to Hostinger
+        # hostinger/deploy-on-vps v2, pinned to its exact commit so the API key only ever goes to this reviewed code
+        uses: hostinger/deploy-on-vps@b0868cec74bfa63af6bfa7bdb0dfee2f9bef13ea
+        with:
+          api-key: ${{ secrets.HOSTINGER_API_KEY }}
+          virtual-machine: ${{ vars.HOSTINGER_VM_ID }}
+          project-name: church-workers-academy
+          docker-compose-path: docker-compose.yml
+          environment-variables: |
+            DOMAIN=${{ env.DOMAIN }}
+            APP_SECRET=${{ secrets.APP_SECRET }}
+            ADMIN_EMAIL=${{ vars.ADMIN_EMAIL || 'admin@churchworkersacademy.com' }}
+            ADMIN_PASSWORD=${{ secrets.ADMIN_PASSWORD }}
+            ADMIN_PATH=${{ secrets.ADMIN_PATH }}
+            CONTACT_EMAIL=${{ vars.CONTACT_EMAIL || 'admin@churchworkersacademy.com' }}
+            WHATSAPP=${{ vars.WHATSAPP }}
+            PAYSTACK_SECRET=${{ secrets.PAYSTACK_SECRET }}
+            BREVO_API_KEY=${{ secrets.BREVO_API_KEY }}
+            MAIL_PER_SEC=${{ vars.MAIL_PER_SEC || '2' }}
+            TURNSTILE_SITEKEY=${{ vars.TURNSTILE_SITEKEY }}
+            TURNSTILE_SECRET=${{ secrets.TURNSTILE_SECRET }}
+            BACKUP_PASSPHRASE=${{ secrets.BACKUP_PASSPHRASE }}
+            BACKUP_S3_ENDPOINT=${{ vars.BACKUP_S3_ENDPOINT }}
+            BACKUP_S3_BUCKET=${{ vars.BACKUP_S3_BUCKET }}
+            BACKUP_S3_REGION=${{ vars.BACKUP_S3_REGION }}
+            BACKUP_S3_KEY=${{ secrets.BACKUP_S3_KEY }}
+            BACKUP_S3_SECRET=${{ secrets.BACKUP_S3_SECRET }}
+
+      - name: Wait for the site to answer
+        run: |
+          # the server builds the new version after the request above, which takes a few minutes
+          for i in $(seq 1 60); do
+            if curl -fsS --max-time 10 "https://$DOMAIN/healthz" >/dev/null 2>&1; then echo "https://$DOMAIN is up."; exit 0; fi
+            sleep 10
+          done
+          echo "::error::https://$DOMAIN did not answer within 10 minutes. Check the project's logs in hPanel > VPS > Docker Manager."; exit 1

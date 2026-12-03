@@ -12,8 +12,11 @@
 ### Fees
 - Certificate $25, Diploma $45, Advanced Diploma $70, Executive Diploma $120.
 
-### GitHub
-- `.github/workflows/test.yml` runs every test on each push.
+### GitHub and automatic deploys
+- `.github/workflows/test.yml` runs every test on each push. On `main`, once the tests pass and the variable `HOSTINGER_VM_ID` is set, it deploys to the Hostinger VPS with Hostinger's own action (pinned to an exact commit).
+- Before deploying it checks the production secrets are present and safe, and that Paystack has a live key. After deploying it waits for https://churchworkersacademy.com to answer.
+- `docker-compose.yml`: the Academy plus Caddy for automatic HTTPS (www redirects to the main address). Data lives in the `cwa-data` volume and survives every deploy.
+- The Docker image runs as an unprivileged user and includes sqlite3 for manual database copies.
 
 ### Money
 - Prices are in US dollars everywhere: fees, store, gifts, sponsorship, emails, receipts and the search-engine pages. Paystack charges in USD and the student's bank converts from their own currency. The pay page, Fees, Terms and Refunds say so.

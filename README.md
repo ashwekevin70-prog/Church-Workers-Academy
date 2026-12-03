@@ -8,7 +8,7 @@ Zero dependencies. Needs **Node 22.13 or newer**. Data lives in one SQLite file 
 Open http://localhost:3000. The server prints your **secret admin sign-in address** when it starts (see below). Without a Paystack or email key emails are logged, not sent. To try simulated payments on your own computer, also set `DEV_PAY=1` (it is ignored when `NODE_ENV=production`, and it must never be set on a public server). Without it, and without a Paystack key, payment is simply unavailable.
 
 ## Go live checklist
-**On Hostinger:** follow `DEPLOY_HOSTINGER.md`. It sets up everything below with one script (`deploy/hostinger-setup.sh`) and updates with `deploy/update.sh`.
+**On Hostinger:** follow `DEPLOY_HOSTINGER.md`. Route A deploys automatically from GitHub with Docker after the tests pass; Route B is by hand. It sets up everything below with one script (`deploy/hostinger-setup.sh`) and updates with `deploy/update.sh`.
 
 0. Start from a clean copy: never deploy a folder that holds an `academy.db` or `backups/` from testing. `ADMIN_EMAIL` and `ADMIN_PASSWORD` are used only on an empty database, and in production the server refuses to start while any admin still has the built-in first-run password. Build the zip you share with `npm run pack`.
 1. Copy `.env.example`, fill it in (APP_SECRET, BASE_URL, ADMIN_*, PAYSTACK_SECRET, RESEND_API_KEY or BREVO_API_KEY, MAIL_FROM) and set NODE_ENV=production.

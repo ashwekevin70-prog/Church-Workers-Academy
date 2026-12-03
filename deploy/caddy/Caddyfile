@@ -1,0 +1,17 @@
+# HTTPS for the Academy. Caddy gets and renews the certificates by itself.
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+	# handouts and digital books can be up to 60 MB
+	request_body {
+		max_size 64MB
+	}
+	reverse_proxy app:3000
+}
+
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}

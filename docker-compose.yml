@@ -1,0 +1,64 @@
+# Church Workers Academy on a Hostinger VPS with Docker.
+# The values in ${...} come from the deploy workflow (.github/workflows/ci.yml), which reads them from the
+# repository's GitHub secrets and variables. Nothing secret is written in this file.
+name: church-workers-academy
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    expose:
+      - "3000"
+    volumes:
+      - cwa-data:/data
+    environment:
+      NODE_ENV: production
+      TRUST_PROXY: "1"
+      BASE_URL: https://${DOMAIN:-churchworkersacademy.com}
+      APP_SECRET: ${APP_SECRET:?APP_SECRET is missing}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?ADMIN_EMAIL is missing}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?ADMIN_PASSWORD is missing}
+      ADMIN_PATH: ${ADMIN_PATH:-}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+      WHATSAPP: ${WHATSAPP:-}
+      PAYSTACK_SECRET: ${PAYSTACK_SECRET:?PAYSTACK_SECRET is missing}
+      BREVO_API_KEY: ${BREVO_API_KEY:?BREVO_API_KEY is missing}
+      MAIL_FROM: ${MAIL_FROM:-Church Workers Academy <no-reply@churchworkersacademy.com>}
+      MAIL_PER_SEC: ${MAIL_PER_SEC:-2}
+      REQUIRE_2FA: "1"
+      TURNSTILE_SITEKEY: ${TURNSTILE_SITEKEY:-}
+      TURNSTILE_SECRET: ${TURNSTILE_SECRET:-}
+      BACKUP_PASSPHRASE: ${BACKUP_PASSPHRASE:-}
+      BACKUP_S3_ENDPOINT: ${BACKUP_S3_ENDPOINT:-}
+      BACKUP_S3_BUCKET: ${BACKUP_S3_BUCKET:-}
+      BACKUP_S3_REGION: ${BACKUP_S3_REGION:-}
+      BACKUP_S3_KEY: ${BACKUP_S3_KEY:-}
+      BACKUP_S3_SECRET: ${BACKUP_S3_SECRET:-}
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "5"}
+
+  caddy:
+    build: ./deploy/caddy
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:-churchworkersacademy.com}
+      ACME_EMAIL: ${CONTACT_EMAIL:-admin@churchworkersacademy.com}
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "5"}
+
+volumes:
+  # the database, uploaded handouts and backups live here and survive every redeploy
+  cwa-data:
+  caddy-data:
+  caddy-config:

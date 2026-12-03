@@ -1,5 +1,65 @@
 # Going live on Hostinger
 
+There are two ways. **Route A** is the one to use: every change pushed to GitHub is tested and then deployed to the VPS by itself. Route B (further down) is the manual way, kept as a fallback.
+
+# Route A: automatic deploys from GitHub (Docker)
+
+How it works: you (or Claude) push to `main` on GitHub. GitHub runs all the tests. If they pass, it asks Hostinger to build and start the new version on the VPS from `docker-compose.yml`. Caddy, inside the same project, gets the HTTPS certificate for churchworkersacademy.com by itself. Your database and uploads sit in a Docker volume (`cwa-data`) that every new version keeps.
+
+## A1. Prepare the VPS (once)
+- In hPanel open **VPS > Docker Manager** and let it install Docker if it asks.
+- Ports **80** and **443** must be free for this project. Do not add another web server or a Traefik template on the same VPS.
+- If hPanel has a firewall for the VPS, allow ports 80 and 443 (and keep 22 for SSH).
+- The repository is private. When Docker Manager asks for access to it, it shows a **deploy key**. Add that key on GitHub under the repository's **Settings > Deploy keys**, with **Allow write access** off. (The Hostinger Agent can do this step with you.)
+- In hPanel turn on the weekly **VPS backups**.
+
+## A2. The secrets on GitHub (once)
+Open the repository on GitHub > **Settings > Secrets and variables > Actions**. Type each value there, never in a chat. Use only letters, numbers and `- _ . @ ! # %` in them: no spaces, commas, quotes or dollar signs.
+
+**Secrets** (tab "Secrets", button "New repository secret"):
+
+| Name | What to put |
+|---|---|
+| `HOSTINGER_API_KEY` | hPanel > your profile > **API** (hpanel.hostinger.com/profile/api) > generate a key |
+| `APP_SECRET` | a long random string of letters and numbers, 40 or more characters (a password manager can make one). Never change it later: it signs everyone's sign-ins. |
+| `ADMIN_PASSWORD` | the first admin password, 12 or more characters. Used only on the very first start. Change it after you sign in. |
+| `ADMIN_PATH` | your secret admin address word, 8 to 60 letters, numbers, `-` or `_`, for example `staff-door-7Hq2xP9w`. You sign in at `https://churchworkersacademy.com/<that word>`. |
+| `PAYSTACK_SECRET` | Paystack dashboard > Settings > API Keys & Webhooks > **live secret key** (`sk_live_...`) |
+| `BREVO_API_KEY` | Brevo > your name (top right) > **SMTP & API** > **API keys** > Generate |
+
+Later, for off-site backups: `BACKUP_PASSPHRASE`, `BACKUP_S3_KEY`, `BACKUP_S3_SECRET` (and the variables `BACKUP_S3_ENDPOINT`, `BACKUP_S3_BUCKET`, `BACKUP_S3_REGION`). For the sign-up bot check: secret `TURNSTILE_SECRET` and variable `TURNSTILE_SITEKEY`.
+
+**Variables** (tab "Variables", button "New repository variable"):
+
+| Name | What to put |
+|---|---|
+| `WHATSAPP` | the school's WhatsApp number with country code, digits only (optional) |
+| `HOSTINGER_VM_ID` | **add this one last.** It switches deploys on. It is the number in the hPanel address of your VPS: `hpanel.hostinger.com/vps/123456/overview` means `123456`. |
+
+The email address `admin@churchworkersacademy.com` and the domain `churchworkersacademy.com` are already the defaults. Add the variables `ADMIN_EMAIL`, `CONTACT_EMAIL` or `DOMAIN` only to change them.
+
+## A3. Brevo (email)
+1. Brevo > **Senders, Domains & Dedicated IPs > Domains > Add a domain**: `churchworkersacademy.com`.
+2. Brevo shows a few DNS records (a `brevo-code` TXT, DKIM and DMARC). Add them in hPanel > **Domains > churchworkersacademy.com > DNS**. The Hostinger Agent can do this for you.
+3. Keep **one** SPF record. If one already exists for Hostinger Email, add Brevo to it instead of making a second one, for example: `v=spf1 include:_spf.mail.hostinger.com include:spf.brevo.com ~all`.
+4. Press **Authenticate** in Brevo. Emails go out from `no-reply@churchworkersacademy.com`. Your Hostinger mailbox `admin@churchworkersacademy.com` keeps working for replies.
+
+## A4. Paystack
+1. USD must be switched on for your business (you have asked Paystack).
+2. Settings > API Keys & Webhooks: webhook URL `https://churchworkersacademy.com/api/paystack/webhook`.
+3. The secret key goes in the GitHub secret `PAYSTACK_SECRET` (step A2). The deploy refuses to run without it, and warns if it is a test key.
+
+## A5. Deploy
+- After `HOSTINGER_VM_ID` is added: GitHub > **Actions** > the latest "Test and deploy" run > **Re-run all jobs**. From then on every push to `main` deploys by itself.
+- The run shows a green tick when the site answers at https://churchworkersacademy.com. The first deploy takes about 5 minutes.
+- If a secret is missing, the run stops before touching the server and names the missing secret.
+- Logs: hPanel > VPS > **Docker Manager** > church-workers-academy > `app` (the Academy) or `caddy` (HTTPS).
+
+## A6. First sign-in
+Open `https://churchworkersacademy.com/<your ADMIN_PATH>`, sign in with `admin@churchworkersacademy.com` and your `ADMIN_PASSWORD`, then **change the password and turn on 2-step login** (required for staff in production). Then work through the checklist at the end of this file.
+
+# Route B: by hand on the server (fallback)
+
 This puts the Academy on a Hostinger VPS in the USA, with Cloudflare (free plan) in front.
 Allow about 2 hours the first time. You type commands into the VPS terminal (hPanel > VPS > Browser terminal, or SSH).
 
@@ -94,7 +154,7 @@ It saves a copy of the database, starts the new version, checks that it answers,
 | Web server log | `tail -f /var/log/caddy/cwa.log` |
 | Disk space | `df -h /` |
 
-## Last checks before you announce the site
+## Last checks before you announce the site (both routes)
 - [ ] An uptime monitor (UptimeRobot, free) on `https://academy.yourdomain.org/healthz`.
 - [ ] Sign in as admin, change the password, turn on 2-step login.
 - [ ] Admin > Programmes: check the **fees in US dollars**: Certificate $25, Diploma $45, Advanced Diploma $70, Executive Diploma $120.
