@@ -1,0 +1,59 @@
+# Changelog
+
+## v3.4.2: ready for an ad-driven launch
+- **Per-IP limits raised and configurable.** Sign-ups were capped at 15 per IP per hour and student logins at 40 per 15 minutes. Mobile carriers and shared church Wi-Fi put many real students behind one address, so they could be blocked. Defaults are now 150 and 200; set `REG_PER_IP_HOUR` and `LOGIN_PER_IP` to change them. Per-email limits and lockouts are unchanged.
+- `.env.example` documents these, Turnstile and a higher `MAIL_PER_SEC` for launch.
+- New `LAUNCH_LOAD_TEST.md`: staging test steps and pass marks for a 2,000-student intake.
+
+## v3.4.1: hardening from a code review
+- **Password hashing raised** from scrypt N=2^14, p=1 to N=2^15, r=8, p=3 (OWASP lists this as equal in strength to N=2^17, p=1, with a quarter of the memory: 32 MB per login instead of 128 MB, which matters when hundreds log in on the first day of an intake). The settings are stored with each hash, so they can be raised again later. Old hashes keep working and are upgraded at the student's next successful login. Hashes with out-of-range settings are refused rather than run.
+- **SQL interpolation guard.** A new test lists all 24 places where the code builds SQL from a variable (each reviewed: fixed words, fixed column lists, numbers the code makes itself, or ids forced to whole numbers). Any new one fails the test until a person reviews it. The announcement audience query is also tested against hostile input. `scope()` now forces its ids to whole numbers itself.
+- Header comment of `server.js` no longer carries a stale version number.
+- README: the login-speed figure was wrong for the new hashing and is corrected, and the single-process design is now stated plainly (what is kept in memory, what that means, and what to change before running more than one copy).
+- Tests run slower (the `api` test about 30 seconds on one core) because hashing now costs more.
+
+## v3.4.0: an intensive school, measured and supported
+The school stays intensive: every programme still lasts 30 days. This version makes the software fit that, and acts on an outside review of v3.3.
+- **Pace follows the intake.** The old tracker expected one course every 14 days, which is wrong for a 30-day programme (it called students "on track" who could not possibly finish). Now a student's courses are spread evenly across their intake, and a student is *behind* when two courses behind the plan, one behind in the last 10 days, or unfinished in the last 3 days. Places with no intake keep the old rule.
+- **Your next action and a study plan.** The student dashboard now opens with one box (pay, wait for the start, or the next thing to do in the next course) and each course shows a *Finish by* date.
+- **Intake reminders.** Each student with unfinished courses is emailed (and notified) 7, 3 and 1 day before their intake ends, once each. The weekly "falling behind" email now names the intake end date.
+- **Church overview, with consent.** The Sponsor page shows places bought, not yet used, studying, graduated and behind. A worker who uses a sponsor's code now chooses whether the sponsor may see their progress (courses finished and whether on track, never marks or messages). Without that choice the sponsor sees only that the code was used. Codes used before v3.4 count as *not shared*.
+- **Course readiness (quality control).** Admin and Director: Academics > Readiness. A course is ready when it has teaching material, an approved exam, and a person has signed off an *academic*, a *biblical* and a *practical* review (name and date kept). An optional switch (off by default) holds applications for any programme until all its courses are ready.
+- **Exam question mix.** In the exam editor each question can be tagged *knowledge*, *understanding* or *application*; the exam page and the readiness page show the mix, so an exam can be checked for more than recall. Tagging is by a person; the generator does not tag.
+- **Accurate messages.** Every confirmation (payment, code, admission, enrolment, admissions page) now says classes open on the first day of the intake, instead of "right away".
+- **Docs corrected.** The README said v3.2, an old grading scheme (attendance, mid-term, final project) and downloadable handouts. It now describes 40 marks assignments + 60 marks exam, an 85% pass mark, and view-only handouts. The admissions page lists the seven steps.
+- Added `PILOT.md`, a checklist for a small real-world trial before public launch.
+- Not done, by decision or because only the school can supply it: a founder message and institutional history (must be written by the founder), external accreditation (none is claimed), an automatic exam theology review (a person must do it), and a church account separate from a student account.
+
+## v3.3.0: Pastors track, removing students, no Resource centre or Library
+- **Pastors track completed.** Level 300 now has the same steps as the other levels: Certificate in Pastoral Ministry Foundations (PAS 311-313), Diploma in Pastoral Leadership and Care (PAS 321-324), Advanced Diploma in Pastoral Administration (PAS 331-335), and the Executive Diploma in Pastoral Governance on top (the Advanced Diploma was named 'Pastoral Governance' first, which clashed with the Executive Diploma, so it was renamed; a database made earlier is renamed in place). The Executive Diploma keeps its six courses, renumbered PAS 341-346, and now requires the Advanced Diploma. A school made on an older version is upgraded in place when it starts (nothing is lost, an existing student keeps their place). The catalogue is now 10 programmes and 42 courses. The fees (40,000, 55,000, 75,000) and the new course wording are drafts for the director to review.
+- **Remove a student, keep the record.** Admin > Students > a student > Remove from school (with a reason) blocks the account and its emails, puts active studies on hold, and keeps every grade, payment and certificate. Removed students are hidden from the normal list (filter: Removed students, or Everyone). Restore student reopens the account and the studies exactly where they stopped. A removed student who logs in or registers again is told the account is closed and to contact the school. Finished programmes and certificates are untouched and still verify.
+- **30-day intakes, six a year** (the code, settings and API keep the internal name "runs"; every screen, email and policy says "intake"). Every programme is taught in a 30-day run (default dates: Feb 1 to Mar 2, Apr 1 to 30, Jun 1 to 30, Aug 1 to 30, Oct 1 to 30, Dec 1 to 30, editable in Admin > Academics > Intakes). A student chooses an intake on the application form and may join up to 7 days late. Classes, assignments and exams are open only inside the run; a graduate keeps their materials; the free course has no run. An unfinished student moves to *repeat* when the run ends, or an administrator moves them to a later run and keeps their progress. The new Intakes page shows who is in each intake. Runs can be switched off. The calendar page, FAQ, admission and examination policies, home page and academic regulations now describe runs instead of self-paced study (an unedited older page upgrades by itself).
+- **Resource centre and Digital library removed** (pages, menu items, footer links, admin form, API and database table). The Free course, Store, Donate and Help stay in the footer; the public menu now shows Free course in its place. News posts stay on the About page.
+
+## v3.2.0: decisions after the second review
+- **No semesters or sessions.** The Academy is self-paced. Semesters, academic sessions, exam timetable, registration periods and results publication are removed from the software, the policies and the screens (a safe migration drops the unused tables). Registration is automatic.
+- **Results straight after the exam.** Nothing is held back for publication.
+- **Pass mark 85%** (Credit 92, Distinction 95), with the 40/60 split unchanged. The programme descriptions now say the same thing, and a test checks every programme.
+- **Refund window: 24 hours after registration** (a setting under Admin > Academic).
+- **No downloads of lectures.** Handouts are view-only images; audio is stream-only for students; video is embedded from Vimeo or YouTube.
+- **Machine-written exams must be approved** by the admin or the director before students can take them.
+- **Course readiness list** in Admin > Academic shows what each course still needs.
+- **New identity:** navy, ivory, burgundy and gold; Lora headings (Merriweather if installed) and Inter body text, self-hosted; new icons; wordmark header.
+- **Simpler navigation:** Home, About, Programmes, Admissions, Resources, Contact, Student Portal; grouped menus in the student and staff portals; new Admissions and Resources pages; footer in five groups.
+- **New home page** with real portal screenshots; testimonials appear only when real ones are added in Admin.
+- **Release hygiene:** `npm run pack` builds a zip without the database, backups or uploads; production-catalogue test (7 programmes, 30 courses); version numbers agree.
+
+## v3.1: first audit recommendations
+- **One grading policy**: 40 marks assignments + 60 marks exam, pass 90, Credit 92, Distinction 95. The same numbers drive course grades, GPA, transcript, certificates and graduation class, and are filled into the policy pages automatically.
+- **Wording**: no degree wording; certificates say what they are (an institutional qualification of the Academy) and the accreditation page separates institutional from externally accredited awards.
+- **Student campus dashboard**: student number, programme, courses, progress "Completed x / Remaining y", pending assignments, upcoming exams, latest grades, GPA, graduation requirements.
+- **Academic structure and administration** (Admin > Academic): faculty, departments, programmes, graduation eligibility, academic probation, deferred exams, lecturer workload (semesters were removed again in v3.2).
+- **View-only handouts**: pages are shown as watermarked images; students cannot download the PDF.
+- **Certificate verification**: QR code on every certificate; verification page shows full name, qualification, date, serial and current status.
+- **12 institutional policies** on the public site and in the student portal.
+- **Backups**: daily encrypted archive, off-site copy to an S3-compatible bucket, weekly restore test, Admin > Backups, `DISASTER_RECOVERY.md`, `scripts/restore.mjs`.
+- **Refund procedure**: policy check, override with reason, Paystack refund or manual, student email, audit log.
+- **Privacy policy** reflects what the software really stores; data export includes activity.
+- **About page**: Church Workers Academy is a subsidiary of The School of the Local Church and its flagship online campus.
+- Migrations are append-only; existing databases upgrade automatically after an automatic backup. Edited pages are never overwritten.

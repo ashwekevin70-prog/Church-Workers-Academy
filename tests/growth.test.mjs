@@ -1,0 +1,126 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import crypto from 'node:crypto';
+
+process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'cwa-'));
+process.env.TRUST_PROXY = '1';
+const {start} = await import('../server.js');
+const {all, get, run} = await import('../lib/db.js');
+const {totp, adminPath} = await import('../lib/core.js');
+const srv = await start(0);
+(await import('../lib/core.js')).setSetting('require_tests', '0'); // these tests use courses without tests; the strict rule has its own tests (tests/standards.test.mjs)
+const base = 'http://127.0.0.1:' + srv.address().port;
+let ipn = 1;
+function client(ip) {
+  let cookie = ''; const addr = ip || '10.1.' + (ipn >> 8) + '.' + (ipn++ & 255);
+  const f = async (method, p, body, o = {}) => {
+    const h = {'x-cwa': '1', 'x-forwarded-for': addr}; if (cookie) h.cookie = cookie; let b;
+    if (o.raw) { b = o.raw; h['content-type'] = 'application/octet-stream'; } else if (body !== undefined) { h['content-type'] = 'application/json'; b = JSON.stringify(body); }
+    const r = await fetch(base + '/api/' + p, {method, headers: h, body: b});
+    const sc = r.headers.get('set-cookie'); if (sc) { const m = /cwa=([^;]*)/.exec(sc); cookie = m && m[1] ? 'cwa=' + m[1] : ''; }
+    const ct = r.headers.get('content-type') || '';
+    const j = o.buf ? Buffer.from(await r.arrayBuffer()) : ct.includes('json') ? await r.json() : await r.text();
+    return {s: r.status, j, h: r.headers};
+  };
+  return f;
+}
+const reg = async (name, email) => { const c = client(); const r = await c('POST', 'register', {name, email, password: 'password123', consent: true}); assert.equal(r.s, 200, JSON.stringify(r.j)); return c; };
+const login = async (email, password) => { const c = client(); const r = await c('POST', 'login', {email, password}); assert.equal(r.s, 200, JSON.stringify(r.j)); return c; };
+const apply = (c, program_id, extra = {}) => c('POST', 'applications', {program_id, church: 'Gracedale', phone: '0800', pastor_name: 'Pastor Sam', confirm: true, ...extra});
+const adminLogin = async () => { const c = client(); const r = await c('POST', `a/${adminPath()}/login`, {email: 'admin@example.org', password: 'ChangeMe123!'}); assert.equal(r.s, 200, JSON.stringify(r.j)); return c; };
+const lecLogin = async (email, password) => { const c = client(); const r = await c('POST', 'lecturer-login', {email, password}); assert.equal(r.s, 200, JSON.stringify(r.j)); return c; };
+async function enrollAndPay(c, pid) {
+  const a = await apply(c, pid); assert.equal(a.j.status, 'approved', JSON.stringify(a.j));
+  const p = await c('POST', 'pay/start', {enrollment_id: a.j.enrollment_id}); assert.ok(p.j.dev, JSON.stringify(p.j));
+  const d = await c('POST', 'pay/dev-confirm', {ref: p.j.ref}); assert.equal(d.j.status, 'paid');
+  return {enr: a.j.enrollment_id, amount: a.j.amount, ref: p.j.ref};
+}
+const adminC = await adminLogin();
+const progs = (await client()('GET', 'programs')).j, P1 = progs[0];
+
+test('config shows intake and pace once an admin sets them', async () => {
+  const s = await adminC('PUT', 'admin/settings', {intake_open: '1', repeat_percent: 75, quiz_attempts: 3, whatsapp: '', whatsapp_group: '', contact_email: '', cert_signer_name: '', cert_signer_title: '', next_intake_date: '2099-01-20', next_intake_label: 'January intake', pace_days: 10});
+  assert.equal(s.s, 200, JSON.stringify(s.j));
+  const c = (await client()('GET', 'config')).j;
+  assert.equal(c.next_intake.date, '2099-01-20'); assert.equal(c.next_intake.label, 'January intake'); assert.equal(c.pace_days, 10); assert.equal(c.instalments, false, 'tuition is paid in full');
+  const bad = await adminC('PUT', 'admin/settings', {next_intake_date: 'tomorrow'}); assert.equal(bad.s, 400);
+});
+
+test('free preview shows only flagged modules that have notes', async () => {
+  const mod = get('SELECT id FROM modules WHERE program_id=? ORDER BY pos', P1.id);
+  assert.equal((await client()('GET', 'preview/' + P1.id)).j.modules.length, 0, 'no notes yet');
+  run("UPDATE modules SET notes='Sample lesson text', preview=1 WHERE id=?", mod.id);
+  const r = (await client()('GET', 'preview/' + P1.id)).j; assert.equal(r.modules.length, 1); assert.equal(r.modules[0].notes, 'Sample lesson text');
+  assert.ok(!('handout_file' in r.modules[0]) && !('video_url' in r.modules[0]), 'nothing but the notes is public');
+  const off = await adminC('POST', `staff/modules/${mod.id}/preview`, {preview: false}); assert.equal(off.s, 200);
+  assert.equal((await client()('GET', 'preview/' + P1.id)).j.modules.length, 0);
+});
+
+test('request-info needs consent and lands in the inbox', async () => {
+  const c = client();
+  assert.equal((await c('POST', 'request-info', {name: 'Ada', email: 'ada@example.org'})).s, 400, 'consent is required');
+  const ok = await c('POST', 'request-info', {name: 'Ada', email: 'ada@example.org', program_id: P1.id, church: 'Gracedale', question: 'When do classes start?', consent: true}); assert.equal(ok.s, 200, JSON.stringify(ok.j));
+  const m = (await adminC('GET', 'admin/messages')).j; assert.ok(m.some(x => /REQUEST FOR INFORMATION/.test(x.body) && /When do classes start/.test(x.body)));
+  assert.equal((await c('POST', 'request-info', {name: 'X', email: 'not-an-email', consent: true})).s, 400);
+});
+
+test('testimonies wait for approval before they show', async () => {
+  const stranger = await reg('No Course', 'nocourse@example.org');
+  assert.equal((await stranger('POST', 'testimonies', {quote: 'This training changed how I serve in church.', consent: true})).s, 400, 'only students with an enrolment');
+  const s = await reg('Grace Writer', 'grace.writer@example.org'); await enrollAndPay(s, P1.id);
+  assert.equal((await s('POST', 'testimonies', {quote: 'This training changed how I serve in church.'})).s, 400, 'consent is required');
+  assert.equal((await s('POST', 'testimonies', {quote: 'This training changed how I serve in church.', consent: true, role_text: 'Usher'})).s, 200);
+  assert.equal((await client()('GET', 'testimonies')).j.length, 0, 'not public until approved');
+  const pend = (await adminC('GET', 'admin/testimonies')).j.find(t => t.status === 'pending'); assert.ok(pend);
+  assert.equal((await s('GET', 'admin/testimonies')).s, 403, 'students cannot moderate');
+  assert.equal((await adminC('POST', `admin/testimonies/${pend.id}/decide`, {status: 'approved'})).s, 200);
+  const pub = (await client()('GET', 'testimonies')).j; assert.equal(pub.length, 1); assert.equal(pub[0].role_text, 'Usher'); assert.ok(!('user_id' in pub[0]), 'no private fields');
+  assert.equal((await adminC('POST', 'admin/testimonies', {name: 'Pastor Sam', quote: 'My team now works with order and joy.'})).s, 200);
+  assert.equal((await client()('GET', 'testimonies')).j.length, 2);
+});
+
+test('pace tracker, class leader and the weekly nudge', async () => {
+  const {nudgeTick} = await import('../routes/growth.js');
+  const s = await reg('Slow Starter', 'slow@example.org'); const {enr} = await enrollAndPay(s, P1.id);
+  let c = (await s('GET', 'learn/courses')).j.find(x => x.id === enr); assert.equal(c.pace.state, 'on_track'); assert.equal(c.mentor, null);
+  run("UPDATE enrollments SET activated=datetime('now','-90 days') WHERE id=?", enr);
+  c = (await s('GET', 'learn/courses')).j.find(x => x.id === enr); assert.equal(c.pace.state, 'behind'); assert.ok(c.pace.gap >= 2);
+  assert.equal(nudgeTick(), 1, 'one kind reminder goes out'); assert.equal(nudgeTick(), 0, 'and not again within the week');
+  const sid = get('SELECT id FROM users WHERE email=?', 'slow@example.org').id;
+  const late = (await adminC('GET', 'staff/behind')).j; assert.ok(late.some(x => x.user_id === sid));
+  const me = (await adminC('GET', 'me')).j;
+  assert.equal((await s('POST', `admin/enrollments/${enr}/mentor`, {mentor_id: me.id})).s, 403, 'students cannot assign');
+  assert.equal((await adminC('POST', `admin/enrollments/${enr}/mentor`, {mentor_id: sid})).s, 400, 'a student cannot be a class leader');
+  assert.equal((await adminC('POST', `admin/enrollments/${enr}/mentor`, {mentor_id: me.id})).s, 200);
+  c = (await s('GET', 'learn/courses')).j.find(x => x.id === enr); assert.equal(c.mentor, me.name);
+  assert.ok((await adminC('GET', 'staff/mentees')).j.some(x => x.user_id === sid));
+  const st = (await adminC('GET', 'staff/students/' + sid)).j; assert.equal(st.enrollments[0].pace.state, 'behind'); assert.equal(st.enrollments[0].mentor, me.name);
+});
+
+test('badges are public for valid certificates only, and graduates see next steps', async () => {
+  assert.equal((await client()('GET', 'badge/CWA-0000-NOPE')).s, 404);
+  const s = await reg('Badge Holder', 'badge@example.org'); const {enr} = await enrollAndPay(s, P1.id);
+  const uid = get('SELECT id FROM users WHERE email=?', 'badge@example.org').id;
+  run("INSERT INTO certificates(enrollment_id,user_id,program_id,serial,issued,status) VALUES(?,?,?,?,?,'valid')", enr, uid, P1.id, 'CWA-2099-BADGE001', '2099-01-01');
+  const b = await client()('GET', 'badge/CWA-2099-BADGE001.svg'); assert.equal(b.s, 200); assert.match(b.h.get('content-type'), /svg/); assert.match(b.j, /Badge Holder/); assert.ok(!/<script/i.test(b.j));
+  run("UPDATE certificates SET status='revoked' WHERE serial='CWA-2099-BADGE001'");
+  assert.equal((await client()('GET', 'badge/CWA-2099-BADGE001')).s, 404, 'revoked certificates have no badge');
+  run("UPDATE enrollments SET status='completed' WHERE id=?", enr);
+  const next = (await s('GET', 'learn/next')).j; assert.ok(Array.isArray(next));
+  const stranger = await reg('New Person', 'newperson@example.org'); assert.deepEqual((await stranger('GET', 'learn/next')).j, []);
+});
+
+test('faculty lists only lecturers who wrote a bio, and posts have their own page', async () => {
+  const lec = await adminC('POST', 'admin/lecturers', {name: 'Dr Example', email: 'dr.example@example.org', programs: [P1.id]}); assert.equal(lec.s, 200, JSON.stringify(lec.j));
+  assert.ok(!(await client()('GET', 'faculty')).j.some(x => x.name === 'Dr Example'), 'no bio yet');
+  run("UPDATE users SET bio='Taught church leadership for twenty years.' WHERE email='dr.example@example.org'");
+  const f = (await client()('GET', 'faculty')).j.find(x => x.name === 'Dr Example'); assert.ok(f); assert.ok(!('email' in f), 'no email is shown');
+  assert.ok(!(await client()('GET', 'faculty')).j.some(x => x.name === 'Admin'), 'admins are not listed');
+  const post = (await client()('GET', 'posts')).j[0]; assert.equal((await client()('GET', 'posts/' + post.id)).j.title, post.title);
+  assert.equal((await client()('GET', 'posts/99999')).s, 404);
+});
+
+test('shutdown', () => srv.close());

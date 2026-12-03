@@ -1,0 +1,235 @@
+// Additions learned from other online schools: course finder, free preview, cost and time guide,
+// intake countdown, help search, request-info form, faculty, testimonies, pace tracker,
+// next steps, shareable badges and sponsor progress.
+(() => {
+'use strict';
+const {P, A, F, esc, NGN, md, api, view, toast, go, fld, sel, chk} = window.CWA;
+const $ = s => document.querySelector(s), U = () => window.CWA.user(), C = () => window.CWA.cfg() || {};
+const H = {items: []};
+const wrap = (name, fn) => { const old = P[name]; P[name] = async (...a) => { await old(...a); try { await fn(...a); } catch {} }; };
+const quote = t => `<div class="card"><p>\u201C${esc(t.quote)}\u201D</p><p class="small muted">${esc(t.name)}${t.role_text ? ', ' + esc(t.role_text) : ''}${t.church ? ', ' + esc(t.church) : ''}</p></div>`;
+const LEVELS = ['certificate', 'diploma', 'advanced diploma', 'executive diploma'];
+
+// ---------- next intake countdown ----------
+const intake = () => {
+  const c = C(), r = c.runs_on && c.runs && c.runs[0]; if (!r) { const n = c.next_intake; if (!n || !n.date) return ''; const d = new Date(n.date + 'T00:00:00'); if (isNaN(d)) return ''; const days = Math.ceil((d - new Date().setHours(0, 0, 0, 0)) / 864e5); if (days < 0) return ''; return `<div class="note"><b>${esc(n.label || 'Next intake')}</b> starts ${fdate(n.date)}${days === 0 ? ' (today)' : ` (${days} day${days === 1 ? '' : 's'} to go)`}. <a href="#programmes">Choose a programme</a></div>`; }
+  const days = Math.ceil((new Date(r.start + 'T00:00:00') - new Date().setHours(0, 0, 0, 0)) / 864e5);
+  return `<div class="note"><b>${r.open ? 'The current intake is open' : 'Next intake'}:</b> ${esc(r.label)}${r.open ? ` (you can still join until ${fdate(r.join_until)})` : days > 0 ? ` (${days} day${days === 1 ? '' : 's'} to go)` : ''}. <a href="#apply">Apply for this intake</a></div>`;
+};
+
+// ---------- home and programme list ----------
+wrap('home', async () => {
+  const app = $('#app'); app.insertAdjacentHTML('afterbegin', intake());
+  const t = await api('testimonies').catch(() => []);
+  app.insertAdjacentHTML('beforeend', `<h2>Not sure where to start?</h2><div class="card"><p>Answer three quick questions and we will point you to the right programme.</p><p><a class="btn" href="#finder">Find my course</a> <a class="btn alt" href="#info">Ask us a question</a></p></div>${t.length ? `<h2>What students say</h2><div class="grid">${t.slice(0, 3).map(quote).join('')}</div><p><a href="#testimonies">Read more testimonies</a></p>` : ''}`);
+});
+wrap('programmes', async () => {
+  const app = $('#app'), h = app.querySelector('h1'); if (!h) return;
+  h.insertAdjacentHTML('afterend', `${intake()}<p class="muted">Not sure which one fits you? <a href="#finder">Find my course</a> or <a href="#info">ask us</a>.</p>`);
+});
+
+// ---------- programme page: cost and time guide, free preview ----------
+wrap('page', async slug => {
+  if (slug !== 'calendar') return; const c = C(); if (!c.runs_on || !c.runs) return;
+  $('#app').insertAdjacentHTML('beforeend', `<div class="card"><h3>Intakes you can join</h3><ul>${c.runs.map(r => `<li><b>${esc(r.label)}</b>${r.open ? ' (open now, join by ' + window.CWA.fdate(r.join_until) + ')' : ''}</li>`).join('')}</ul><p><a class="btn" href="#apply">Apply and choose an intake</a></p></div>`);
+});
+wrap('programme', async id => {
+  const [p, pv] = await Promise.all([api('programs/' + id), api('preview/' + id).catch(() => ({modules: []}))]);
+  const c = C(), rep = Math.ceil(p.fee * (c.repeat_percent || 75) / 100), n = (p.modules || []).length;
+  const rows = p.fee >= 100 ? [['Tuition (paid in full to start)', NGN(p.fee)], ...(c.runs_on && c.runs && c.runs.length ? [['Next intakes you can join', c.runs.slice(0, 3).map(r => r.label).join('; ')]] : []), ['If you ever need to repeat', NGN(rep)]] : [['Tuition', 'No tuition']];
+  const html = `<h2>What it costs and how long it takes</h2><div class="card"><div class="scroll"><table>${rows.map(r => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td></tr>`).join('')}</table></div>${n ? `<p class="small muted">${n} course${n === 1 ? '' : 's'}. ${p.fee && c.runs_on ? 'The programme lasts 30 days, and your classes, assignments and exam are open only during your intake. A student who does not finish can join a later intake.' : 'Study faster or slower as your life allows.'}</p>` : ''}${p.fee >= 100 ? '<p class="small">Have a discount code? Enter it on the payment page after you apply. Need help with the fee? <a href="#scholarship">Ask for a scholarship</a>, or ask your church to <a href="#sponsor">sponsor you</a>.</p>' : ''}</div>`
+    + (pv.modules.length ? `<h2>Free preview</h2><p class="muted small">Read a sample from this programme. No sign-up needed.</p>${pv.modules.map((m, i) => `<details class="card" ${i === 0 ? 'open' : ''}><summary><b>${esc(m.title)}</b></summary>${md(m.notes)}</details>`).join('')}` : '')
+    + `<p>${p.fee ? `<a class="btn" href="#apply/${p.id}">Apply for this programme</a>` : '<a class="btn" href="#free">Start the free course</a>'} <a class="btn alt" href="#info/${p.id}">Ask a question about it</a> <a class="btn alt" href="#finder">Not sure? Find my course</a></p>`;
+  $('#app').insertAdjacentHTML('beforeend', html);
+});
+
+// ---------- course finder ----------
+P.finder = () => view(`<h1>Find my course</h1><p class="muted">Three quick questions. No sign-up needed.</p><form class="card" data-form="finder">${sel('who', 'Which describes your service best?', [['worker', 'I serve on a team (usher, choir, media, children, and so on)'], ['leader', 'I lead a team, cell, department or branch'], ['pastor', 'I am a pastor, or preparing for pastoral ministry']])}${sel('exp', 'How long have you served in church?', [['new', 'Less than 2 years'], ['some', '2 to 5 years'], ['long', 'More than 5 years']])}${sel('goal', 'What do you most want?', [['skill', 'Practical skills for my work'], ['lead', 'To lead people and build teams'], ['gov', 'To govern and shepherd a church']])}<p><button class="btn">Show my recommendation</button></p></form>`);
+F.finder = async d => {
+  const ps = (await api('programs')).filter(p => p.active !== 0);
+  const track = d.goal === 'gov' || d.who === 'pastor' ? 'pastor' : d.goal === 'lead' || d.who === 'leader' ? 'leader' : 'worker';
+  const re = {worker: /ministry (operations|practice)|specialized ministry|worker|usher|foundation/i, leader: /leadership|organizational|strategic/i, pastor: /pastoral|governance|executive/i}[track];
+  let list = ps.filter(p => p.fee > 0 && re.test(p.title) || (track === 'pastor' && p.level === 'executive diploma')); if (!list.length) list = ps.filter(p => p.fee > 0);
+  list.sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
+  const want = track === 'pastor' ? 3 : {new: 0, some: 1, long: 2}[d.exp];
+  const best = list.reduce((a, b) => Math.abs(LEVELS.indexOf(b.level) - want) < Math.abs(LEVELS.indexOf(a.level) - want) ? b : a, list[0]);
+  const byT = Object.fromEntries(ps.map(p => [p.title, p])), chain = [best];
+  while (chain[0].prereq && byT[chain[0].prereq] && chain.length < 8) chain.unshift(byT[chain[0].prereq]);
+  const after = list.filter(p => LEVELS.indexOf(p.level) > LEVELS.indexOf(best.level) && !chain.includes(p));
+  const card = (p, label, main) => `<div class="card"><span class="tag">${esc(p.level)}</span>${label ? `<span class="tag ${main ? 'green' : 'amber'}">${esc(label)}</span>` : ''}<h3>${esc(p.title)}</h3><p class="muted small">${esc(p.duration || '')}</p><p><b>${p.fee >= 100 ? NGN(p.fee) : 'No tuition'}</b></p><p>${p.fee ? `<a class="btn sm" href="#apply/${p.id}">Apply</a>` : '<a class="btn sm" href="#free">Start free</a>'} <a class="btn alt sm" href="#programme/${p.id}">Details and free preview</a></p></div>`;
+  view(`<h1>Your recommendation</h1><div class="card"><p>The best fit for you is <b>${esc(best.title)}</b>.${chain.length > 1 ? ` Each programme asks for the one before it, so you take them in this order:` : ''}</p></div>${chain.map((p, i) => card(p, i === chain.length - 1 ? 'Best fit' : i === 0 ? 'Start here' : 'Step ' + (i + 1), i === chain.length - 1)).join('')}${chain.length > 1 ? '<div class="note">Already trained or experienced? You can apply by <b>Recognition of Prior Learning</b> instead. Choose that entry route on the application form and the team will place you.</div>' : ''}${after.length ? `<h2>Then, if you want to go further</h2><div class="grid">${after.map(p => card(p)).join('')}</div>` : ''}<p class="row"><button class="btn alt sm" data-act="finderagain">Start again</button> <a class="btn alt sm" href="#info">Ask us a question</a></p>`);
+};
+A.finderagain = () => { P.finder(); window.scrollTo(0, 0); };
+
+// ---------- help (searchable FAQ) ----------
+const faqHtml = (items, q) => items.length ? items.map(i => `<details class="card" ${q ? 'open' : ''}><summary><b>${esc(i.q)}</b></summary>${md(i.a)}</details>`).join('') : '<p class="muted">No match. Ask us below and we will answer.</p>';
+P.help = async () => {
+  const pg = await api('pages/faq').catch(() => ({body: ''}));
+  H.items = String(pg.body).split(/\n(?=## )/).map(b => { const m = /^## (.+)\n?([\s\S]*)$/.exec(b.trim()); return m ? {q: m[1], a: m[2]} : null; }).filter(Boolean);
+  const wa = C().whatsapp ? `<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${esc(C().whatsapp)}">Chat on WhatsApp</a> ` : '';
+  view(`<h1>Help</h1><input id="faqq" type="search" placeholder="Search, for example: fees, certificate, repeat" aria-label="Search help"><div id="faqs" style="margin-top:12px">${faqHtml(H.items)}</div><h2>Still need help?</h2><div class="card"><p class="row">${wa}<a class="btn" href="#info">Ask us a question</a> <a class="btn alt" href="#contact">Send a message</a></p></div>`);
+};
+document.addEventListener('input', e => {
+  if (e.target.id !== 'faqq') return;
+  const q = e.target.value.toLowerCase().trim(), box = $('#faqs'); if (box) box.innerHTML = faqHtml(H.items.filter(i => !q || (i.q + ' ' + i.a).toLowerCase().includes(q)), q);
+});
+
+// ---------- request information ----------
+P.info = async id => {
+  const ps = await api('programs');
+  view(`<h1>Ask us a question</h1><p class="muted">Tell us a little about you and we will reply by email.</p><form class="card" data-form="info">${fld('name', 'Your name', {req: 1, val: U() ? U().name : ''})}${fld('email', 'Email', {type: 'email', req: 1, val: U() ? U().email : ''})}${fld('phone', 'Phone or WhatsApp (optional)')}${sel('program_id', 'Programme you are looking at', [['', 'Not sure yet'], ...ps.map(p => [p.id, p.title])], id || '')}${fld('church', 'Your church (optional)', {val: U() ? U().church : ''})}${fld('role_text', 'Your role in church (optional)', {ph: 'Usher, choir, department head, pastor'})}${fld('question', 'Your question', {area: 1, rows: 4})}${chk('consent', 'I agree that the Academy may reply to me about this enquiry.', false)}<p><button class="btn">Send</button></p></form>`);
+};
+F.info = async d => { await api('request-info', 'POST', {...d, program_id: d.program_id ? +d.program_id : null}); toast('Thank you. We will reply soon.'); go('home'); };
+
+// ---------- faculty, testimonies, news post ----------
+const pageOld = P.page;
+P.faculty = async () => {
+  const l = await api('faculty'); if (!l.length) return pageOld('faculty');
+  view(`<h1>Faculty</h1><p class="muted">Every lecturer teaches from the same syllabus, grading scheme and standards.</p><div class="grid">${l.map(x => `<div class="card"><h3>${esc(x.name)}</h3>${md(x.bio)}${x.programmes.length ? `<p class="small muted">Teaches: ${x.programmes.map(esc).join(', ')}</p>` : ''}</div>`).join('')}</div>`);
+};
+P.testimonies = async () => {
+  const l = await api('testimonies'), u = U();
+  view(`<h1>What students say</h1>${l.length ? `<div class="grid">${l.map(quote).join('')}</div>` : '<p class="muted">Testimonies from our students and graduates will appear here.</p>'}${u && u.role === 'student' ? `<h2>Share your testimony</h2><form class="card" data-form="testimony">${fld('name', 'Name to show', {val: u.name, req: 1})}${fld('role_text', 'Your role (optional)', {ph: 'Usher, teacher, pastor'})}${fld('church', 'Church (optional)', {val: u.church})}${fld('quote', 'Your testimony', {area: 1, rows: 4, req: 1, hint: 'A few sentences about how the training helped you.'})}${chk('consent', 'I allow the Academy to publish my words and name on its website.', false)}<p><button class="btn">Send for approval</button></p></form>` : ''}`);
+};
+F.testimony = async d => { await api('testimonies', 'POST', d); toast('Thank you. We will review it before it is shown.'); go('home'); };
+P.post = async id => { const x = await api('posts/' + encodeURIComponent(id)); view(`<p><a href="#about">&larr; About</a></p><h1>${esc(x.title)}</h1><p class="small muted">${window.CWA.fdate(x.created)}</p>${md(x.body)}<p><a class="btn" href="#programmes">See programmes</a> <a class="btn alt" href="#finder">Find my course</a></p>`); };
+
+// ---------- student learning: pace, class leader, next steps ----------
+const PACE = {behind: c => `<span class="tag amber">${c.pace.gap > 0 ? 'Behind by ' + c.pace.gap : 'Time is short'}</span> <span class="small muted">${c.pace.days_left != null ? c.pace.days_left + ' day' + (c.pace.days_left === 1 ? '' : 's') + ' left in your intake. Finish a course this week to catch up.' : 'No pressure. One lesson this week gets you moving.'}</span>`, on_track: () => '<span class="tag green">On track</span>', ahead: () => '<span class="tag green">Ahead of pace</span> <span class="small muted">Well done.</span>', done: () => ''};
+const owing = c => c.status === 'active' && c.amount_due > c.amount_paid;
+const balHtml = c => `<div class="note"><b>Balance to clear: ${NGN(c.amount_due - c.amount_paid)}.</b> ${c.done === c.total && c.total ? 'You have finished every course. Your certificate is issued the moment the balance is paid.' : 'Your classes are open. The balance must be cleared before your certificate is issued.'} <a class="btn sm" href="#pay/${c.id}">Pay balance</a></div>`;
+const paceHtml = c => `<p class="small">${PACE[c.pace.state](c)}${c.mentor ? ` <span class="muted">| Your class leader: ${esc(c.mentor)}</span>` : ''}</p>`;
+wrap('learn', async () => {
+  const cs = await api('learn/courses'), app = $('#app');
+  for (const c of cs) if (c.status === 'active') { const a = app.querySelector(`a[href="#course/${c.id}"]`), p = a && a.closest('p'); if (p) p.insertAdjacentHTML('beforebegin', (c.pace ? paceHtml(c) : '') + (owing(c) ? balHtml(c) : '')); }
+  if (cs.some(c => c.status === 'completed')) {
+    const nx = await api('learn/next').catch(() => []);
+    app.insertAdjacentHTML('beforeend', `${nx.length ? `<h2>Your next step</h2><div class="grid">${nx.map(p => `<div class="card"><span class="tag">${esc(p.level)}</span><h3>${esc(p.title)}</h3><p><b>${p.fee >= 100 ? NGN(p.fee) : 'No tuition'}</b></p><p><a class="btn sm" href="#apply/${p.id}">Apply</a> <a class="btn alt sm" href="#programme/${p.id}">Details</a></p></div>`).join('')}</div>` : ''}<div class="card"><p>Has the training helped you? <a href="#testimonies">Share your testimony</a>, and tell a fellow worker about the Academy.</p></div>`);
+  }
+});
+wrap('course', async id => {
+  const cs = await api('learn/courses'), c = cs.find(x => x.id == id); if (!c) return;
+  const app = $('#app'), p = app.querySelector('.prog + p');
+  if (owing(c)) { app.querySelectorAll('.note').forEach(n => { if (/All modules done/.test(n.textContent)) n.remove(); }); if (p) p.insertAdjacentHTML('afterend', balHtml(c)); }
+  if (c.pace && p) p.insertAdjacentHTML('afterend', paceHtml(c));
+});
+
+// ---------- certificate: share and badge ----------
+const shareHtml = (serial, name, title) => {
+  const url = location.origin + '/#verify/' + encodeURIComponent(serial), text = `I completed ${title} at Church Workers Academy. Verify it here: ${url}`;
+  return `<img src="/api/badge/${encodeURIComponent(serial)}" alt="Digital badge for ${esc(title)}" width="180" height="180" style="border-radius:50%"><p class="row"><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">Share on WhatsApp</a><a class="btn alt sm" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}">Share on LinkedIn</a><button class="btn alt sm" data-act="copylink" data-v="${esc(url)}">Copy verify link</button><a class="btn alt sm" href="/api/badge/${encodeURIComponent(serial)}" download="${esc(serial)}.svg">Download badge</a></p>`;
+};
+A.copylink = async t => { await navigator.clipboard.writeText(t.dataset.v); toast('Link copied.'); };
+wrap('certificate', async id => {
+  const cs = await api('learn/courses'), c = cs.find(x => x.id == id); if (!c || !c.cert || c.cert.status !== 'valid') return;
+  $('#app').insertAdjacentHTML('beforeend', `<div class="card noprint"><h3>Share your achievement</h3>${shareHtml(c.cert.serial, '', c.title)}<p class="small muted">Anyone can check this certificate at the verify page.</p></div>`);
+});
+wrap('verify', async s => {
+  const box = $('#vr'); if (!s || !box || !/Valid certificate/.test(box.textContent)) return;
+  box.insertAdjacentHTML('beforeend', `<div class="card"><img src="/api/badge/${encodeURIComponent(s)}" alt="Digital badge" width="160" height="160" style="border-radius:50%"></div>`);
+});
+
+// ---------- sponsor: how the workers are doing ----------
+wrap('sponsor', async () => {
+  const [all_, sm] = await Promise.all([api('sponsor/mine'), api('sponsor/summary')]); if (!sm.places) return;
+  const l = all_.filter(x => x.used_by_name || x.enr_status);
+  const state = {behind: '<span class="tag amber">Behind</span>', on_track: '<span class="tag green">On track</span>', ahead: '<span class="tag green">Ahead</span>'};
+  const tile = (n, t) => `<div class="card" style="min-width:110px;text-align:center"><div style="font-size:26px;font-weight:700">${n}</div><div class="small muted">${t}</div></div>`;
+  $('#app').insertAdjacentHTML('beforeend', `<h2>Your church training overview</h2><div class="row" style="gap:10px;flex-wrap:wrap">${tile(sm.places, 'Places bought')}${tile(sm.unused, 'Not used yet')}${tile(sm.studying, 'Studying')}${tile(sm.graduated, 'Graduated')}${tile(sm.behind, 'Behind')}</div>${sm.not_shared ? `<p class="small muted">${sm.not_shared} worker${sm.not_shared === 1 ? ' has' : 's have'} used a code without agreeing to share progress, so their progress is not shown. Ask them to tell you how they are doing.</p>` : ''}
+${l.length ? `<h2>How your sponsored workers are doing</h2><div class="scroll"><table><tr><th>Worker</th><th>Programme</th><th>Progress</th><th>Pace</th></tr>${l.map(x => `<tr><td>${esc(x.used_by_name || x.email || '')}</td><td>${esc(x.title)}</td><td>${x.progress_hidden ? '<span class="small muted">Not shared</span>' : x.total ? `${x.done}/${x.total}` : 'Not started'}</td><td>${x.progress_hidden ? '' : x.enr_status === 'completed' ? '<span class="tag green">Graduated</span>' : state[x.pace] || ''}</td></tr>`).join('')}</table></div>` : ''}`);
+});
+
+// ======================= home page you can edit, free course, donations, store =======================
+const SITE = () => (window.CWA.cfg() || {}).site || {};
+const clean = h => h;
+const oldHome = P.home;
+P.home = async () => {
+  const h = SITE().home, free = SITE().free; if (!h) return oldHome();
+  const para = String(h.about || '').split(/\n+/).filter(Boolean).map(t => `<p class="lede">${esc(t)}</p>`).join('');
+  view(`<div class="hero"><span class="tag">${esc(h.badge)}</span><h1>${esc(h.headline)}</h1><p style="font-size:17px">${esc(h.sub)}</p><p style="margin-top:22px"><a class="btn" href="#programmes">Explore Our Programmes</a> <a class="btn cta" href="#apply">Apply for Admission</a></p></div>
+<section class="sec"><p class="eyebrow">About the Academy</p><h2 style="margin-top:0">A college for those who serve</h2>${para}<p><a href="#about">Read more about us</a> &middot; <a href="#page/accreditation">How our awards are recognised</a></p></section>
+<section class="sec"><p class="eyebrow">Academic programmes</p><h2 style="margin-top:0">Three tracks, one pathway</h2><div class="ledger">${h.tracks.map(t => `<div><span class="lv">${esc(t.level)}</span><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p><p class="muted small">${esc(t.who)}</p></div>`).join('')}</div><p><a class="btn alt" href="#programmes">View all programmes</a> <a class="btn alt" href="#page/pathway">See the pathway</a></p></section>
+${free ? `<section class="sec"><p class="eyebrow">Free for everyone</p><h2 style="margin-top:0">${esc(free.title)}</h2><p class="lede">${esc(((a) => a.length > 260 ? a.slice(0, a.lastIndexOf(' ', 260)) + '...' : a)(free.about || ''))}</p><p><a class="btn" href="#free">Start the free course</a></p></section>` : ''}
+<section class="sec"><p class="eyebrow">The learning experience</p><h2 style="margin-top:0">How studying works</h2><ol class="steps">${h.steps.map(s => `<li><b>${esc(s.t)}</b>${esc(s.d)}</li>`).join('')}</ol>
+<div class="shots"><figure><img src="/img/portal-dashboard.png" alt="The student dashboard showing progress, courses and graduation requirements" loading="lazy"><figcaption>Your campus dashboard: progress, courses, assignments and graduation requirements.</figcaption></figure><figure><img src="/img/portal-course.png" alt="A course page with lecture notes, audio and an exam" loading="lazy"><figcaption>A course: view-only lecture notes, audio, assignments and the exam.</figcaption></figure><figure><img src="/img/portal-transcript.png" alt="A student transcript with grades and GPA" loading="lazy"><figcaption>Your transcript, updated the moment each exam is marked.</figcaption></figure></div>
+<ul class="plain">${h.features.map(f => `<li><b>${esc(f.t)}.</b> ${esc(f.d)}</li>`).join('')}</ul></section>
+<div id="tm"></div>
+<section class="sec"><p class="eyebrow">Admissions</p><h2 style="margin-top:0">How to join</h2><p class="lede">Every programme lasts 30 days, and we open six intakes a year. Apply, choose your intake, and if you meet the entry requirements you are admitted at once. Your classes open on the first day of your intake, once your tuition is paid. Tuition is refunded in full if you ask within 24 hours of registering.</p><p><a class="btn cta" href="#apply">Apply for Admission</a> <a class="btn alt" href="#admissions">Admission requirements</a> <a class="btn alt" href="#finder">Find my course</a></p></section>`);
+  const app = $('#app'); app.insertAdjacentHTML('afterbegin', intake());
+  const t = await api('testimonies').catch(() => []);
+  if (t.length) $('#tm').innerHTML = `<section class="sec"><p class="eyebrow">Student testimonies</p><h2 style="margin-top:0">What students say</h2><div class="grid">${t.slice(0, 3).map(quote).join('')}</div><p><a href="#testimonies">Read more testimonies</a></p></section>`;
+};
+
+// ---------- the free public course ----------
+P.free = async () => {
+  const fc = SITE().free; if (!fc) return view('<div class="card"><h1>Free course</h1><p>There is no free course open right now. See our <a href="#programmes">programmes</a>.</p></div>');
+  const p = await api('programs/' + fc.id), u = U();
+  view(`<h1>${esc(p.title)}</h1><p><span class="tag green">Free</span> <span class="tag">Certificate of attendance</span></p><p>${esc(p.about || '')}</p>
+<div class="card"><h3>What is inside</h3><ul>${(p.modules || []).map(m => `<li>${esc(m.title)}</li>`).join('')}</ul><p class="small muted">Read the notes online, then take a short digital exam. The system marks and grades it straight away. There are no written assignments.</p></div>
+${u && u.role === 'student' ? `<p><button class="btn" data-act="freestart">Start now</button></p>` : u ? '<p class="note">Staff accounts cannot take courses. Use a student account.</p>' : `<h2>Start in one minute</h2><form class="card" data-form="freereg"><p class="small muted">Create your free account and the course opens at once. Already have an account? <a href="#login">Log in</a> first, then come back. Please read our <a href="#page/privacy">Privacy Policy</a> and <a href="#page/terms">Terms</a>.</p>${fld('name', 'Your name', {req: 1})}${fld('email', 'Email', {type: 'email', req: 1})}${fld('password', 'Choose a password (8 or more characters)', {type: 'password', req: 1})}${chk('consent', 'I accept the Privacy Policy and Terms.', false)}<p><button class="btn">Create my account and start</button></p></form>`}`);
+};
+A.freestart = async () => { const r = await api('free/start', 'POST', {}); go('course/' + r.enrollment_id); };
+F.freereg = async d => {
+  if (!d.consent) throw new Error('Please accept the Privacy Policy and Terms to continue');
+  await api('register', 'POST', {name: d.name, email: d.email, password: d.password, consent: true}); await window.CWA.refreshMe();
+  const r = await api('free/start', 'POST', {}); toast('Welcome! Your free course is open.'); go('course/' + r.enrollment_id);
+};
+
+// ---------- donations ----------
+P.donate = () => {
+  const d = SITE().donate || {purposes: ['General support'], amounts: [5000], impact: {}}, u = U(), im = d.impact || {};
+  view(`<h1>Give to the work</h1><p>${esc(d.intro)}</p>
+${im.total_raised ? `<div class="grid"><div class="card stat"><b>${NGN(im.scholarship_raised || 0)}</b><span class="small muted">given to ${esc(d.purposes[0])}</span></div><div class="card stat"><b>${im.places_funded || 0}</b><span class="small muted">scholarship places funded</span></div><div class="card stat"><b>${im.donors || 0}</b><span class="small muted">generous givers</span></div></div>` : ''}
+<form class="card" data-form="give"><h3>Make a gift</h3>${sel('purpose', 'What would you like to support?', d.purposes.map(x => [x, x]))}
+<label>Amount (naira)</label><div class="chips">${d.amounts.map(a => `<button type="button" data-act="amt" data-v="${a}">${NGN(a)}</button>`).join('')}</div>${fld('amount', 'Or type another amount', {type: 'number', req: 1, ph: 'for example 5000'})}${fld('name', 'Your name', {req: 1, val: u ? u.name : ''})}${fld('email', 'Email (for your receipt)', {type: 'email', req: 1, val: u ? u.email : ''})}${fld('message', 'A short message (optional)', {area: 1, rows: 2})}<p><button class="btn">Give securely</button></p><p class="small muted">Payments are processed securely by Paystack. You will receive a receipt by email.</p></form>
+${d.bank ? `<div class="card"><h3>Prefer a bank transfer?</h3><p>${esc(d.bank.name)}<br>Account name: <b>${esc(d.bank.account_name)}</b><br>Account number: <b>${esc(d.bank.account_number)}</b></p><p class="small muted">After you transfer, please <a href="#contact">tell us</a> so we can thank you and record your gift.</p></div>` : ''}`);
+};
+P.give = P.donate;
+A.amt = t => { const i = $('#f_amount'); if (i) { i.value = t.dataset.v; document.querySelectorAll('.chips button[data-act=amt]').forEach(b => b.classList.toggle('on', b === t)); } };
+
+// ---------- the store ----------
+const cartGet = () => { try { return JSON.parse(localStorage.getItem('cwa_cart') || '[]').filter(x => x && x.id); } catch { return []; } };
+const cartSet = c => { try { localStorage.setItem('cwa_cart', JSON.stringify(c)); } catch {} };
+const cartCount = () => cartGet().reduce((t, x) => t + x.qty, 0);
+P.store = async () => {
+  const list = await api('store/products'), s = SITE().store || {}, n = cartCount();
+  view(`<div class="row sp"><h1>Store</h1><a class="btn ${n ? '' : 'alt'}" href="#cart">Basket (${n})</a></div><p class="muted">${esc(s.intro || '')}</p>${list.length ? `<div class="grid">${list.map(p => `<div class="card prod">${p.cover ? `<img class="cover" src="/api/store/cover/${p.id}" alt="Cover of ${esc(p.title)}" loading="lazy">` : '<div class="cover ph">Book</div>'}<h3>${esc(p.title)}</h3>${p.author ? `<p class="small muted">${esc(p.author)}</p>` : ''}<p><span class="tag">${p.kind === 'digital' ? 'Digital book' : p.kind === 'physical' ? 'Printed book' : 'Buy online'}</span></p><p class="small">${esc(p.description)}</p><p><b>${p.price ? NGN(p.price) : 'Free'}</b>${p.left != null ? ` <span class="tag amber">Only ${p.left} left</span>` : ''}</p>${p.kind === 'external' ? `<a class="btn sm" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">Buy this book</a>` : p.available ? `<button class="btn sm" data-act="addcart" data-id="${p.id}">Add to basket</button>` : '<span class="tag red">Out of stock</span>'}</div>`).join('')}</div>` : '<div class="card"><p>Our books will be here soon.</p></div>'}`);
+};
+A.addcart = t => { const c = cartGet(), id = +t.dataset.id, x = c.find(i => i.id === id); if (x) x.qty = Math.min(10, x.qty + 1); else c.push({id, qty: 1}); cartSet(c); toast('Added to your basket.'); P.store(); };
+P.cart = async () => {
+  const list = await api('store/products'), c = cartGet().filter(x => list.some(p => p.id === x.id)), s = SITE().store || {}, u = U();
+  cartSet(c);
+  if (!c.length) return view('<h1>Your basket</h1><div class="card"><p>Your basket is empty.</p><a class="btn" href="#store">Browse the store</a></div>');
+  const rows = c.map(x => ({x, p: list.find(p => p.id === x.id)})), physical = rows.some(r => r.p.kind === 'physical'), sub = rows.reduce((t, r) => t + r.p.price * (r.p.kind === 'digital' ? 1 : r.x.qty), 0), ship = physical ? s.shipping || 0 : 0;
+  view(`<h1>Your basket</h1><div class="card">${rows.map(({x, p}) => `<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${esc(p.title)}</b><br><span class="small muted">${p.kind === 'digital' ? 'Digital book' : 'Printed book'} | ${p.price ? NGN(p.price) : 'Free'}</span></div><div class="row">${p.kind === 'physical' ? `<button class="btn alt sm" data-act="cartqty" data-id="${p.id}" data-d="-1" aria-label="Fewer">-</button><b>${x.qty}</b><button class="btn alt sm" data-act="cartqty" data-id="${p.id}" data-d="1" aria-label="More">+</button>` : ''}<button class="btn alt sm" data-act="cartdel" data-id="${p.id}">Remove</button></div></div>`).join('')}<p style="margin-top:10px">Books: <b>${NGN(sub)}</b>${physical ? `<br>Delivery: <b>${NGN(ship)}</b>` : ''}<br>Total: <b>${NGN(sub + ship)}</b></p></div>
+<form class="card" data-form="checkout"><h3>Your details</h3>${fld('name', 'Your name', {req: 1, val: u ? u.name : ''})}${fld('email', 'Email (your receipt and download link are sent here)', {type: 'email', req: 1, val: u ? u.email : ''})}${physical ? `${fld('phone', 'Phone number', {req: 1})}${fld('address', 'Delivery address', {area: 1, rows: 3, req: 1})}` : ''}<p><button class="btn">${sub + ship ? 'Pay ' + NGN(sub + ship) : 'Get my free book'}</button></p><p class="small muted">${physical ? 'Printed books are posted to you and we email you when they are on the way. ' : ''}Digital books can be downloaded as soon as payment is confirmed.</p></form>`);
+};
+A.cartqty = t => { const c = cartGet(), x = c.find(i => i.id === +t.dataset.id); if (x) x.qty = Math.max(1, Math.min(10, x.qty + +t.dataset.d)); cartSet(c); P.cart(); };
+A.cartdel = t => { cartSet(cartGet().filter(i => i.id !== +t.dataset.id)); P.cart(); };
+F.checkout = async d => {
+  const r = await api('store/checkout', 'POST', {items: cartGet(), name: d.name, email: d.email, phone: d.phone, address: d.address});
+  if (r.url) { location.href = r.url; return; }
+  if (r.free) { cartSet([]); return go('order/' + r.token); }
+  view(`<h1>Test mode</h1><div class="note">No real payment is taken in test mode.</div><button class="btn" data-act="devstore" data-ref="${esc(r.ref)}" data-token="${esc(r.token)}">Confirm test payment</button>`);
+};
+A.devstore = async t => { await api('pay/dev-confirm', 'POST', {ref: t.dataset.ref}); cartSet([]); go('order/' + t.dataset.token); };
+P.order = async token => {
+  const o = await api('store/order/' + encodeURIComponent(token)), paid = o.status === 'paid' || o.status === 'shipped';
+  if (paid) cartSet([]);
+  view(`<h1>${paid ? 'Thank you for your order' : 'Order not paid yet'}</h1><div class="card"><p>${paid ? (o.status === 'shipped' ? '<span class="tag green">Posted</span>' : '<span class="tag green">Payment received</span>') : '<span class="tag amber">Waiting for payment</span>'} Order ${o.id} for ${esc(o.name)}</p>${o.items.map(i => `<div class="row sp" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(i.title)} x ${i.qty}</span>${i.download ? `<a class="btn sm" href="${esc(i.download)}">Download book</a>` : `<span class="small muted">${NGN(i.price * i.qty)}</span>`}</div>`).join('')}<p style="margin-top:10px">Total: <b>${NGN(o.total)}</b></p>${o.address ? `<p class="small">Delivery to: ${esc(o.address)}</p>` : ''}${paid && o.items.some(i => i.download) ? '<p class="small muted">Keep this page or the email we sent: the link is your proof of purchase.</p>' : ''}</div><p><a href="#store">Back to the store</a></p>`);
+};
+
+// ---------- the page tells the school when someone is really there, and a few actions ----------
+(() => {
+  let lastInput = Date.now();
+  for (const ev of ['click', 'keydown', 'scroll', 'touchstart', 'mousemove']) addEventListener(ev, () => { lastInput = Date.now(); }, {passive: true, capture: true});
+  setInterval(() => {
+    const u = U(); if (!u || document.visibilityState !== 'visible' || Date.now() - lastInput > 120000) return;
+    const open = document.querySelector('details.mod[open]'); api('activity/ping', 'POST', {module_id: open ? +open.dataset.id : 0}).catch(() => {});
+  }, 30000);
+  document.addEventListener('toggle', e => { const d = e.target; if (d && d.matches && d.matches('details.mod') && d.open && U()) api('activity/event', 'POST', {kind: 'module_open', module_id: +d.dataset.id}).catch(() => {}); }, true);
+  document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.viewer, audio, .video')) e.preventDefault(); });
+  const w = A.watch; A.watch = t => { const d = t.closest('details.mod'); if (d) api('activity/event', 'POST', {kind: 'video_open', module_id: +d.dataset.id}).catch(() => {}); w(t); };
+})();
+
+})();

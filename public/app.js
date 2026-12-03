@@ -1,0 +1,451 @@
+(() => {
+'use strict';
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const NGN = n => '\u20A6' + Number(n || 0).toLocaleString('en-NG');
+const fdate = s => { if (!s) return ''; const d = new Date(/[zZ+]|T/.test(s) ? s : s.replace(' ', 'T') + 'Z'); return isNaN(d) ? esc(s) : d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}); };
+const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const md = s => String(s || '').split(/\n{2,}/).map(b => { let o = '', ul = false; for (const l of b.split('\n')) { const li = l.startsWith('- '); if (li && !ul) { o += '<ul>'; ul = true; } else if (!li && ul) { o += '</ul>'; ul = false; } o += li ? `<li>${inl(l.slice(2))}</li>` : l.startsWith('## ') ? `<h2>${inl(l.slice(3))}</h2>` : `<p>${inl(l)}</p>`; } return o + (ul ? '</ul>' : ''); }).join('');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let user = null, cfg = {}, ST = {};
+const P = {}, A = {}, F = {};
+const CWA = window.CWA = {P, A, F, esc, NGN, fdate, md, api: null, view: null, toast: null, modal: null, closeModal: null, fld: null, sel: null, chk: null, go: null, render: null, user: () => user, cfg: () => cfg, tag: null, table: null, refreshMe: null};
+
+// every page load gets a number; if the person moves on before a page finishes loading, the old page's data is dropped instead of painted over the new page
+let navSeq = 0;
+async function api(p, m = 'GET', b) {
+  const tag = navSeq, o = {method: m, headers: {'x-cwa': '1'}};
+  if (b instanceof Blob) { o.body = b; o.headers['x-filename'] = encodeURIComponent(b.name || 'file'); }
+  else if (b !== undefined) { o.headers['content-type'] = 'application/json'; o.body = JSON.stringify(b); }
+  let r; try { r = await fetch('/api/' + p, o); } catch { throw new Error('No internet connection. Please try again.'); }
+  const j = (r.headers.get('content-type') || '').includes('json') ? await r.json() : await r.text();
+  if (m === 'GET' && tag !== navSeq) return new Promise(() => {});
+  if (!r.ok) { if (r.status === 401 && user) { user = null; chrome(); } throw Object.assign(new Error((j && j.error) || 'Something went wrong'), {status: r.status}); }
+  return j;
+}
+const view = h => { app.innerHTML = h; };
+let tt; const toast = (m, bad) => { const t = $('#toast'); t.textContent = m; t.className = 'show' + (bad ? ' bad' : ''); clearTimeout(tt); tt = setTimeout(() => t.className = '', 4200); };
+const closeModal = () => document.querySelectorAll('dialog').forEach(d => d.close());
+function modal(title, html) { closeModal(); const d = document.createElement('dialog'); d.innerHTML = `<div class="hd"><b>${esc(title)}</b><button class="btn alt sm" data-act="close">Close</button></div><div class="bd">${html}</div>`; document.body.appendChild(d); d.addEventListener('close', () => d.remove()); d.showModal(); return d; }
+const go = h => { if (location.hash === '#' + h) render(); else location.hash = h; };
+const fld = (n, label, o = {}) => `<label for="f_${n}">${esc(label)}</label>${o.area ? `<textarea id="f_${n}" name="${n}" rows="${o.rows || 4}" ${o.req ? 'required' : ''} ${o.attrs || ''}>${esc(o.val)}</textarea>` : `<input id="f_${n}" name="${n}" type="${o.type || 'text'}" value="${esc(o.val)}" ${o.req ? 'required' : ''} ${o.ph ? `placeholder="${esc(o.ph)}"` : ''} ${o.attrs || ''}>`}${o.hint ? `<p class="muted small">${esc(o.hint)}</p>` : ''}`;
+const sel = (n, label, opts, val) => `<label for="f_${n}">${esc(label)}</label><select id="f_${n}" name="${n}">${opts.map(o => `<option value="${esc(o[0])}" ${String(o[0]) === String(val) ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
+const chk = (n, label, on) => `<label class="chk"><input type="checkbox" name="${n}" ${on ? 'checked' : ''}> <span>${label}</span></label>`;
+const STAT = {pending_payment: ['Awaiting payment', 'amber'], active: ['Active', 'green'], completed: ['Graduated', 'green'], repeat: ['Repeat required', 'amber'], revoked: ['Admission revoked', 'red'], withdrawn: ['Withdrawn', ''], probation: ['Academic probation', 'amber'], submitted: ['Under review', 'amber'], approved: ['Approved', 'green'], rejected: ['Not admitted', 'red'], valid: ['Valid', 'green'], denied: ['Denied', 'red'], revoked_c: ['Revoked', 'red']};
+const tag = (s, txt) => { const x = STAT[s] || [s, '']; return `<span class="tag ${x[1]}">${esc(txt || x[0])}</span>`; };
+const table = (head, rows) => `<div class="scroll"><table><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${head.length}" class="muted">Nothing here yet.</td></tr>`}</table></div>`;
+Object.assign(CWA, {api, view, toast, modal, closeModal, fld, sel, chk, go, tag, table, STAT});
+
+const STAFFP = new Set(['staff', 'applications', 'students', 'student', 'grading', 'announce', 'manage', 'lecturers', 'academic', 'runs', 'readiness', 'backups', 'content', 'payments', 'settings', 'audit', 'inbox', 'questions', 'codes', 'scholarships', 'behind', 'tmadmin', 'director', 'exams', 'exam', 'site', 'shop', 'donations', 'studentact']);
+let staffReady = null;
+const loadStaff = () => staffReady || (staffReady = new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/staff.js'; s.onload = ok; s.onerror = () => no(new Error('Could not load the staff tools')); document.head.appendChild(s); }));
+async function refreshMe() { try { user = await api('me'); } catch { user = null; } chrome(); }
+CWA.refreshMe = refreshMe;
+CWA.reloadConfig = async () => { try { cfg = await api('config'); } catch {} chrome(); };
+const isStaff = () => user && user.role !== 'student';
+const need = () => { if (user) return true; try { sessionStorage.next = location.hash.slice(1); } catch {} location.hash = 'login'; return false; };
+
+function chrome(cur) {
+  cur = cur || (location.hash.slice(1) || 'home').split('/')[0];
+  let items;
+  const G = (label, list) => ({label, list});   // a drop-down group of links
+  if (user && user.role === 'director') {
+    items = [['director', 'Dashboard'], ['exams', 'Exams'], ['readiness', 'Readiness'], ['students', 'Students'], ['board', 'Board'], ['profile', 'Profile']];
+  } else if (isStaff()) {
+    items = [['staff', 'Dashboard'], ['students', 'Students'], ['grading', 'Grading'], ['questions', 'Questions']];
+    if (user.role === 'admin') items.push(['applications', 'Applications'], G('Academics', [['manage', 'Programmes'], ['runs', 'Intakes'], ['academic', 'Academic'], ['exams', 'Exams'], ['readiness', 'Readiness'], ['behind', 'Pace'], ['lecturers', 'Lecturers'], ['announce', 'Announce']]), G('Finance', [['payments', 'Payments'], ['scholarships', 'Scholarships'], ['codes', 'Codes'], ['donations', 'Donations'], ['shop', 'Store admin']]), G('Site', [['content', 'Content'], ['site', 'Site'], ['tmadmin', 'Testimonies'], ['inbox', 'Inbox'], ['settings', 'Settings'], ['backups', 'Backups'], ['audit', 'Audit'], ['director', 'Director view']]));
+    else items.push(G('Teaching', [['applications', 'Applications'], ['announce', 'Announce'], ['manage', 'Programmes'], ['behind', 'Pace']]));
+    items.push(['board', 'Board'], ['forum', 'Forum'], ['profile', 'Profile']);
+  } else if (user) {
+    items = [['dashboard', 'Dashboard'], ['learn', 'My learning'], ['qna', 'Q&A'], ['board', 'Board' + (user.unread ? ` <span class="dot">${user.unread}</span>` : '')]];
+    if (user.alumni) items.push(['forum', 'Alumni forum']);
+    items.push(G('More', [['programmes', 'Programmes'], ['store', 'Store'], ['sponsor', 'Sponsor a worker'], ['policies', 'Policies'], ['donate', 'Donate'], ['help', 'Help']]), ['profile', 'Profile']);
+  } else items = [['home', 'Home'], ['about', 'About'], ['programmes', 'Programmes'], ['admissions', 'Admissions'], ['free', 'Free course'], ['contact', 'Contact'], ['login', 'Student Portal']];
+  // the public pages that belong under each menu item, so the right one is highlighted
+  const AREA = {about: ['about', 'faculty', 'testimonies', 'academics', 'policies'], programmes: ['programmes', 'programme'], admissions: ['admissions', 'apply', 'scholarship', 'sponsor', 'finder', 'info'], free: ['free', 'store', 'donate', 'help', 'post', 'verify'], login: ['login', 'register', 'forgot', 'reset']};
+  const slug = (location.hash.slice(1).split('/')[1] || '').split('?')[0];
+  const pageArea = cur === 'page' ? (['faq', 'calendar', 'payments', 'study-groups'].includes(slug) ? 'admissions' : 'about') : null;
+  const isOn = r => { const k = r.split('/')[0]; return pageArea ? k === pageArea : k === cur || (AREA[k] || []).includes(cur); };
+  const sn = (cfg.site && cfg.site.name) || 'Church Workers Academy', lg = $('.logo'), lh = cfg.has_logo ? `<img src="/api/brand/logo?v=${esc(cfg.brand_ver || 0)}" alt="" class="hlogo"> ${esc(sn)}` : `${esc(sn)}<small>The School of the Local Church</small>`;
+  if (lg && lg.dataset.k !== lh) { lg.innerHTML = lh; lg.dataset.k = lh; document.title = sn + ' | Ministry training for the local church'; }
+  const so = $('#soc'); if (so) { const l = (cfg.site && cfg.site.socials) || []; const h = l.length ? '<span class="small muted">Follow us:</span> ' + l.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer me">${esc(x.label)}</a>`).join(' ') : ''; if (so.dataset.k !== h) { so.innerHTML = h; so.dataset.k = h; } }
+  const nv = $('#nav'), nvh = items.map(i => i.list ? `<details class="dd ${i.list.some(x => isOn(x[0])) ? 'on' : ''}"><summary>${i.label}</summary><div>${i.list.map(x => `<a href="#${x[0]}" class="${isOn(x[0]) ? 'on' : ''}">${x[1]}</a>`).join('')}</div></details>` : `<a href="#${i[0]}" class="${isOn(i[0]) ? 'on' : ''}">${i[1]}</a>`).join('');
+  nv.classList.toggle('hasdd', items.some(i => i.list)); nv.innerHTML = nvh;
+  $('#hr').innerHTML = user ? `<span class="small muted">${esc(user.name.split(' ')[0])}</span> <button class="btn alt sm" data-act="logout">Log out</button>` : '<a class="btn cta sm" href="#apply">Apply</a>';
+  $('#banner').innerHTML = (user && !user.email_verified ? '<div class="note">Please confirm your email address. We sent you a link. <button class="btn sm" data-act="resend">Resend link</button></div>' : '') + (isStaff() && !user.totp_on ? '<div class="note">Protect your account: turn on 2-step login in <a href="#profile">your profile</a>.</div>' : '');
+  const wa = $('#wa'); if (cfg.whatsapp) { wa.href = 'https://wa.me/' + cfg.whatsapp; wa.hidden = false; }
+}
+
+async function render(keep) {
+  navSeq++;
+  const opens = keep ? [...document.querySelectorAll('details.mod[open]')].map(d => d.dataset.id) : [], y = window.scrollY;
+  const [name, ...rest] = (location.hash.slice(1) || 'home').split('/'), arg = decodeURIComponent(rest.join('/'));
+  chrome(name);
+  try { if (STAFFP.has(name)) { if (!isStaff()) { if (need()) view('<div class="card"><p class="err">That page is for staff only.</p></div>'); return; } await loadStaff(); } await (P[name] || P.home)(arg); }
+  catch (x) { if (user && /2-step login/.test(x.message)) { toast(x.message, true); if (location.hash !== '#profile') location.hash = 'profile'; return; } view(`<div class="card"><p class="err">${esc(x.message)}</p></div>`); }
+  if (keep) { opens.forEach(id => { const d = document.querySelector(`details.mod[data-id="${id}"]`); if (d) d.open = true; }); window.scrollTo(0, y); } else window.scrollTo(0, 0);
+}
+CWA.render = render;
+
+// ---------- events ----------
+document.addEventListener('click', e => { for (const d of document.querySelectorAll('details.dd[open]')) if (!d.contains(e.target)) d.removeAttribute('open'); });
+window.addEventListener('hashchange', () => { for (const d of document.querySelectorAll('details.dd[open]')) d.removeAttribute('open'); });
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-act]'); if (!t) return;
+  const fn = A[t.dataset.act]; if (!fn) return;
+  e.preventDefault(); t.disabled = t.tagName === 'BUTTON' ? true : t.disabled;
+  try { await fn(t, e); } catch (x) { toast(x.message, true); } finally { if (t.isConnected) t.disabled = false; }
+});
+document.addEventListener('submit', async e => {
+  const f = e.target.closest('form[data-form]'); if (!f) return; e.preventDefault();
+  const fn = F[f.dataset.form]; if (!fn) return;
+  const btn = f.querySelector('button:not([type=button])'); if (btn) btn.disabled = true;
+  try { const d = Object.fromEntries(new FormData(f)); f.querySelectorAll('input[type=checkbox][name]').forEach(c => { if (!c.closest('[data-multi]')) d[c.name] = c.checked; }); await fn(d, f); }
+  catch (x) { toast(x.message, true); } finally { if (btn && btn.isConnected) btn.disabled = false; }
+});
+document.addEventListener('change', async e => {
+  const i = e.target.closest('input[data-upload]'); if (!i || !i.files[0]) return;
+  const out = i.dataset.upload, res = $('#' + out); res.textContent = 'Uploading...';
+  try { const r = await api('docs', 'PUT', i.files[0]); (ST.docs = ST.docs || []).push(r.id); res.innerHTML += `<p class="ok small">Uploaded: ${esc(r.orig)}</p>`; if (res.firstChild && res.firstChild.nodeType === 3) res.firstChild.remove(); i.value = ''; }
+  catch (x) { res.textContent = ''; toast(x.message, true); }
+});
+window.addEventListener('hashchange', () => render());
+
+// ---------- common actions ----------
+A.close = () => closeModal();
+A.logout = async () => { await api('logout', 'POST'); user = null; go('home'); };
+A.resend = async () => { await api('resend-verification', 'POST'); toast('Link sent. Check your inbox.'); };
+A.print = () => window.print();
+
+// ---------- public pages ----------
+P.home = () => view(`<div class="hero"><span class="tag">Online Bible school</span><h1>A trained worker in every department, a trained leader over every team, a trained shepherd in every pulpit.</h1><p>Seven programmes, 30 courses and three tracks that take you from new convert to senior pastor. Study online, on your phone, with lecture notes, video lectures and a forum in every session.</p><p><a class="btn" href="#programmes">See programmes</a> <a class="btn alt" href="#apply">Apply now</a></p></div>
+<h2>Three tracks, one pathway</h2><div class="grid">${[['Church Workers','Level 100','Certificate in Ministry Operations, Diploma in Specialized Ministry, Advanced Diploma in Ministry Practice.','For new converts, volunteers and department heads.'],['Church Leaders','Level 200','Certificate in Christian Leadership Foundations, Diploma in Strategic Ministry Leadership, Advanced Diploma in Organizational Leadership.','For cell leaders, elders, deacons, administrators and branch leaders.'],['Pastors','Level 300','Certificate in Pastoral Ministry Foundations, Diploma in Pastoral Leadership and Care, Advanced Diploma in Pastoral Administration, Executive Diploma in Pastoral Governance.','For senior pastors, overseers, ordained clergy and church planters.']].map(t => `<div class="card track"><span class="tag">${t[1]}</span><h3>${t[0]}</h3><p class="small">${t[2]}</p><p class="muted small">${t[3]}</p><p><a class="btn alt sm" href="#programmes">View programmes</a></p></div>`).join('')}</div>
+<h2>How it works</h2><div class="grid">${[['1. Choose', 'Pick the programme for your level of service.'], ['2. Apply', 'Create your account, choose your intake and apply. If you qualify you are approved at once.'], ['3. Pay', 'Pay your tuition securely online.'], ['4. Study', 'Your classes open on the first day of your intake. Finish before the intake ends.']].map(s => `<div class="card"><h3>${s[0]}</h3><p class="muted">${s[1]}</p></div>`).join('')}</div>
+<h2>What you get</h2><div class="grid"><div class="card"><h3>Lecture notes</h3><p class="muted">Read every handout online, on any device.</p></div><div class="card"><h3>Video and audio</h3><p class="muted">Stream lectures on any device. Audio uses very little data.</p></div><div class="card"><h3>Announcements</h3><p class="muted">Get notices on your phone, laptop and email.</p></div><div class="card"><h3>Alumni forum</h3><p class="muted">After you graduate you keep your materials and join the alumni community.</p></div></div>`);
+
+P.programmes = async () => {
+  const ps = await api('programs'), lv = ST.lv || 'all', f = lv === 'all' ? ps : ps.filter(p => p.level === lv);
+  view(`<h1>Programmes</h1><div class="chips">${['all', 'free', 'certificate', 'diploma', 'advanced diploma', 'executive diploma'].map(l => `<button class="${l === lv ? 'on' : ''}" data-act="level" data-v="${l}">${l === 'all' ? 'All' : l === 'free' ? 'Free' : l[0].toUpperCase() + l.slice(1) + 's'}</button>`).join('')}</div><div class="grid" style="margin-top:14px">${f.map(p => `<div class="card"><span class="tag">${esc(p.level)}</span>${p.auto_admit && !p.require_docs && !p.prereq ? '<span class="tag green">Instant admission</span>' : ''}<h3>${esc(p.title)}</h3><p class="muted">${esc(p.duration)}</p>${p.prereq ? `<p class="small muted">Requires: ${esc(p.prereq)}</p>` : ''}<p><b>${p.fee ? NGN(p.fee) : 'Free'}</b></p><p>${p.fee ? `<a class="btn sm" href="#apply/${p.id}">Apply</a>` : '<a class="btn sm" href="#free">Start free</a>'} <a class="btn alt sm" href="#programme/${p.id}">Details</a></p></div>`).join('')}</div>`);
+};
+A.level = t => { ST.lv = t.dataset.v; render(); };
+P.programme = async id => {
+  const p = await api('programs/' + id);
+  view(`<p><a href="#programmes">&larr; All programmes</a></p><h1>${esc(p.title)}</h1><p><span class="tag">${esc(p.level)}</span> <span class="tag">${esc(p.duration)}</span> <span class="tag green">${NGN(p.fee)}</span></p>${p.about ? md(p.about) : ''}<h2>Modules</h2>${table(['#', 'Module'], p.modules.map(m => [m.pos, esc(m.title)]))}<p class="muted small">Pass mark: ${p.pass_mark}%. ${p.require_docs ? 'Credentials are required with your application.' : ''}</p><p><a class="btn" href="#apply/${p.id}">Apply for this programme</a> <a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(p.title + ' at Church Workers Academy: ' + location.origin + '/p/' + p.id)}">Share on WhatsApp</a></p>`);
+};
+P.page = async slug => { const p = await api('pages/' + encodeURIComponent(slug || 'about')); view(`<h1>${esc(p.title)}</h1>${md(p.body)}${slug === 'about' ? '<h2>News</h2><div id="posts"></div>' : ''}`); if (slug === 'about') { const ps = await api('posts'); $('#posts').innerHTML = ps.map(x => `<div class="card"><h3>${esc(x.title)}</h3><p class="muted small">${fdate(x.created)}</p>${md(x.body)}</div>`).join(''); } };
+P.policies = async () => { const l = await api('policies'); view(`<h1>Policies</h1><p class="muted">The rules of the Academy, in one place. Every one of them applies to every student and member of staff.</p><div class="grid">${l.map(x => `<a class="card" style="display:block;text-decoration:none;color:inherit" href="#page/${esc(x.slug)}"><h3>${esc(x.title)}</h3><p class="muted small">${esc(x.summary)}</p></a>`).join('')}</div>`); };
+P.about = () => P.page('about');
+P.admissions = async () => { const p = await api('pages/admissions'); view(`<h1>${esc(p.title)}</h1>${md(p.body)}<p><a class="btn cta" href="#apply">Apply for Admission</a> <a class="btn alt" href="#programmes">See programmes</a> <a class="btn alt" href="#finder">Find my course</a></p>`); };
+P.contact = () => view(`<h1>Contact us</h1><form class="card" data-form="contact">${sel('topic', 'What is this about?', [['', 'General question'], ['Complaint', 'Complaint'], ['Appeal', 'Appeal'], ['Refund request', 'Refund request'], ['Data request', 'Data request (my personal information)']])}${fld('name', 'Your name', {val: user ? user.name : ''})}${fld('email', 'Email', {type: 'email', req: 1, val: user ? user.email : ''})}${fld('body', 'Message', {area: 1, req: 1})}<p><button class="btn">Send message</button></p></form>`);
+F.contact = async d => { const r = await api('contact', 'POST', d); toast(r.ref ? `Received. Your reference is ${r.ref}. We have emailed you.` : 'Message sent. We will reply by email.'); go('home'); };
+P.give = () => view(`<h1>Give</h1><p class="muted">Support the academy or fund a scholarship for a church worker.</p><form class="card" data-form="give">${fld('name', 'Name', {val: user ? user.name : ''})}${fld('email', 'Email', {type: 'email', req: 1, val: user ? user.email : ''})}${sel('purpose', 'Purpose', [['Scholarship fund', 'Scholarship fund'], ['General support', 'General support']])}${fld('amount', 'Amount (NGN)', {type: 'number', req: 1, attrs: 'min="100"'})}<p><button class="btn">Give now</button></p></form>`);
+F.give = async d => { const r = await api('give', 'POST', d); if (r.url) { location.href = r.url; return; } view(`<h1>Test mode</h1><div class="note">No real payment is taken in test mode.</div><button class="btn" data-act="devgift" data-ref="${esc(r.ref)}">Confirm test gift</button>`); };
+A.devgift = async t => { await api('pay/dev-confirm', 'POST', {ref: t.dataset.ref}); view('<div class="card"><h1>Thank you</h1><p>Your gift was received. God bless you.</p></div>'); };
+P.verify = async s => {
+  view(`<h1>Verify a certificate</h1><form class="card" data-form="verify">${fld('s', 'Serial number', {req: 1, val: s, ph: 'CWA-2026-XXXXXXXX'})}<p><button class="btn">Check</button></p></form><div id="vr"></div>`);
+  if (!s) return;
+  try { const c = await api('verify/' + encodeURIComponent(s)); $('#vr').innerHTML = `<div class="card"><p class="${c.valid ? 'ok' : 'err'}">${c.valid ? 'Valid certificate' : 'This certificate has been revoked'}</p><h3>${esc(c.name)}</h3><p>${esc(c.programme)} (${esc(c.level)})</p><table><tr><th>Holder</th><td>${esc(c.name)}</td></tr><tr><th>Qualification</th><td>${esc(c.programme)}</td></tr><tr><th>Date of issue</th><td>${esc(c.issued)}</td></tr><tr><th>Serial number</th><td>${esc(c.serial)}</td></tr><tr><th>Status</th><td><b>${c.valid ? 'Valid' : 'Revoked'}</b></td></tr></table></div>`; }
+  catch (x) { $('#vr').innerHTML = `<p class="err">${esc(x.message)}</p>`; }
+};
+F.verify = d => { go('verify/' + encodeURIComponent(d.s.trim())); };
+
+// ---------- accounts ----------
+const after = () => { let n = ''; try { n = sessionStorage.next || ''; sessionStorage.next = ''; } catch {} go(n && !/^(login|register)/.test(n) ? n : (user && user.role === 'director' ? 'director' : isStaff() ? 'staff' : 'dashboard')); };
+const loginForm = (title, intro, form, extra) => view(`<h1>${title}</h1><p class="muted">${intro}</p><form class="card" data-form="${form}">${fld('email', 'Email', {type: 'email', req: 1, attrs: 'autocomplete="username"'})}${fld('password', 'Password', {type: 'password', req: 1, attrs: 'autocomplete="current-password"'})}<div id="code"></div><p><button class="btn">Log in</button></p><p class="small"><a href="#forgot">Forgot your password?</a>${extra}</p></form>`);
+P.login = () => { if (user) return after(); loginForm('Student portal', 'Log in to continue your studies.', 'login', ' | New here? <a href="#register">Create an account</a> | <a href="#lecturer-login">Lecturer portal</a>'); };
+P['lecturer-login'] = () => { if (user) return after(); loginForm('Lecturer portal', 'For lecturers only. Students should use the <a href="#login">student portal</a>.', 'llogin', ''); };
+const signin = async (path, d) => {
+  const r = await api(path, 'POST', d);
+  if (r.need_code) { $('#code').innerHTML = fld('code', '6-digit code from your authenticator app', {req: 1, attrs: 'inputmode="numeric" autocomplete="one-time-code"'}); toast('Enter your 2-step code'); return; }
+  user = r; await refreshMe(); after();
+};
+F.login = d => signin('login', d); F.llogin = d => signin('lecturer-login', d);
+P.register = () => { if (user) return after(); view(`<h1>Create your account</h1><form class="card" data-form="register">${fld('name', 'Full name', {req: 1, attrs: 'autocomplete="name"'})}${fld('email', 'Email', {type: 'email', req: 1, attrs: 'autocomplete="email"'})}${fld('password', 'Password (8 or more characters)', {type: 'password', req: 1, attrs: 'minlength="8" autocomplete="new-password"'})}<p class="muted small">We record when you sign in, your IP address and device, the courses you open and your study time, so your teachers can support you. We keep it for 2 years. <a href="#page/privacy" target="_blank">See exactly what we record and who can see it</a>.</p>${chk('consent', 'I agree to the <a href="#page/privacy" target="_blank">Privacy Policy</a> and <a href="#page/terms" target="_blank">Terms</a>', false)}${cfg.turnstile ? `<div class="cf-turnstile" data-sitekey="${esc(cfg.turnstile)}" style="margin-top:10px"></div>` : ''}<p><button class="btn">Create account</button></p><p class="small">Already registered? <a href="#login">Log in</a></p></form>`); if (cfg.turnstile && !document.getElementById('ts-js')) { const s = document.createElement('script'); s.id = 'ts-js'; s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'; s.async = true; document.head.appendChild(s); } else if (cfg.turnstile && window.turnstile) window.turnstile.render('.cf-turnstile'); };
+F.register = async d => { if (!d.consent) throw new Error('Please accept the Privacy Policy and Terms'); await api('register', 'POST', d); await refreshMe(); toast('Welcome! Your account is ready.'); after(); };
+P.forgot = () => view(`<h1>Reset your password</h1><form class="card" data-form="forgot">${fld('email', 'Your email', {type: 'email', req: 1})}<p><button class="btn">Send reset link</button></p></form>`);
+F.forgot = async d => { await api('forgot', 'POST', d); view('<div class="card"><h3>Check your email</h3><p>If that address has an account, a reset link is on its way. It works for one hour.</p></div>'); };
+P.reset = t => view(`<h1>Choose a new password</h1><form class="card" data-form="reset"><input type="hidden" name="token" value="${esc(t)}">${fld('password', 'New password', {type: 'password', req: 1, attrs: 'minlength="8" autocomplete="new-password"'})}<p><button class="btn">Save password</button></p></form>`);
+F.reset = async d => { await api('reset', 'POST', d); toast('Password saved. Please log in.'); go('login'); };
+P['verify-email'] = async t => { await api('verify-email', 'POST', {token: t}); await refreshMe(); view('<div class="card"><h3 class="ok">Email confirmed</h3><p>Thank you. You can now apply to a programme.</p><a class="btn" href="#programmes">See programmes</a></div>'); };
+
+// ---------- apply and pay ----------
+P.apply = async pid => {
+  if (!need()) return; ST.docs = [];
+  const ps = await api('programs'), mine = await api('applications/mine'), first = pid || (ps[0] && ps[0].id);
+  const opt = l => l.map(x => [x, x]);
+  view(`<h1>Student application</h1><p class="muted">Fill in the form below. If you meet the requirements you are approved at once and can pay to start. Otherwise our team reviews it and emails you.</p><form class="card" data-form="apply">
+<h3>About you</h3>${fld('name_ro', 'Full name', {val: user.name, attrs: 'readonly'})}${fld('email_ro', 'Email', {val: user.email, attrs: 'readonly'})}${fld('phone', 'Phone / WhatsApp number', {req: 1, val: user.phone, type: 'tel'})}${fld('country', 'Country', {val: user.country || 'Nigeria'})}${fld('state', 'State or city')}
+<h3 style="margin-top:20px">Your church and ministry</h3>${fld('church', 'Your church', {req: 1, val: user.church})}${fld('pastor_name', 'Your pastor\u2019s name', {req: 1})}${fld('pastor_phone', 'Your pastor\u2019s phone (optional)', {type: 'tel'})}${fld('role_text', 'Your role in church', {ph: 'e.g. Usher, Cell leader, Pastor'})}${sel('years', 'Years serving in ministry', [['', 'Choose'], ...opt(['Less than 1', '1 to 2', '3 to 5', '6 to 10', 'More than 10'])])}
+<h3 style="margin-top:20px">Education</h3>${sel('education', 'Highest education', [['', 'Choose'], ...opt(['Secondary school', 'Diploma or OND', 'Bachelor\u2019s degree', 'Master\u2019s or higher', 'Other'])])}
+<h3 style="margin-top:20px">Programme</h3>${sel('program_id', 'Programme', ps.map(p => [p.id, `${p.title} (${NGN(p.fee)})`]), first)}${cfg.runs_on ? `${sel('run', 'Intake you want to join (each programme lasts 30 days)', cfg.runs.map(r => [r.start, r.label + (r.open ? ' (open now, join by ' + fdate(r.join_until) + ')' : '')]))}<p class="small muted">Your classes, assignments and exam are open only during your intake.</p>` : sel('intake', 'Intake', [['January', 'January'], ['May', 'May'], ['September', 'September']])}
+<h3 style="margin-top:20px">How you qualify</h3>${sel('route', 'Entry route', [['prerequisite', 'I completed the programme before this one (or this is the first one)'], ['rpl', 'Recognition of Prior Learning (experience, no certificate)']])}${fld('rpl_portfolio', 'Prior learning portfolio (Recognition of Prior Learning only)', {area: 1, rows: 3, ph: 'Summarise your service history and training. Upload your pastor or overseer letter below. You will sit a short placement assessment. Prerequisites may be waived, but every course is still required.'})}${fld('group_code', 'Study group or church code (optional)', {ph: 'Given by your church or facilitator'})}${sel('specialization', 'Specialization (Diploma in Specialized Ministry only)', [['', 'Not applicable'], ...opt(['Hospitality and Greeters', 'Music Ministry', 'Media Ministry', 'Evangelism and Soul Winning', 'New Timers and Follow-up', 'Visitation and Care'])])}
+<h3 style="margin-top:20px">Your story</h3>${fld('testimony', 'Why do you want to study? (optional)', {area: 1, rows: 3})}${sel('heard', 'How did you hear about us?', [['', 'Choose'], ...opt(['WhatsApp', 'My church', 'A friend', 'Facebook or Instagram', 'Google search', 'Other'])])}
+<h3 style="margin-top:20px">Credentials</h3><label for="up">Upload credentials (PDF, JPG or PNG, up to 5 MB each)</label><input id="up" type="file" data-upload="docs" accept=".pdf,.jpg,.jpeg,.png"><div id="docs" class="small"></div><p class="muted small">Upload your pastor or overseer recommendation letter and any certificate or transcript the programme requires.</p>
+${chk('confirm', 'I confirm that the information I have given is true.', false)}<p><button class="btn">Submit application</button></p></form>${mine.length ? `<h2>Your applications</h2>${mine.map(a => `<div class="card row sp"><span>${esc(a.title)} ${tag(a.status)}</span><span class="small muted">${fdate(a.created)}</span></div>`).join('')}` : ''}`);
+};
+F.apply = async d => {
+  d.doc_ids = ST.docs || []; const r = await api('applications', 'POST', d); await refreshMe();
+  if (r.status === 'approved') { toast('You qualify. Approved!'); go(r.pay ? 'pay/' + r.enrollment_id : 'course/' + r.enrollment_id); }
+  else view(`<div class="card"><h2>Application received</h2><p>Our team will review it and email you the decision.</p>${r.reasons && r.reasons.length ? `<p class="muted small">Why it needs a review: ${esc(r.reasons.join('; '))}</p>` : ''}<a class="btn" href="#learn">My learning</a></div>`);
+};
+P.pay = async id => {
+  if (!need()) return; const e = await api('pay/info/' + id);
+  if ((e.status === 'active' || e.status === 'completed') && e.amount_paid >= e.amount_due) return go('course/' + id);
+  const due = e.amount_due - e.amount_paid;
+  view(`<h1>Pay tuition</h1><div class="card"><h3>${esc(e.title)}</h3>${e.attempt > 1 ? `<p><span class="tag amber">Repeat fee: ${cfg.repeat_percent}% of the normal fee</span></p>` : ''}<p>Amount to pay: <b>${NGN(due)}</b></p><p class="muted small">Tuition is paid in full. Your place is confirmed when payment is received, and your classes open ${e.run_start ? 'on the first day of your intake (' + fdate(e.run_start) + ')' : 'at once'}.</p><button class="btn" data-act="pay" data-id="${e.id}">Pay now</button></div><form class="card" data-form="redeem"><h3>Have a discount, scholarship or sponsorship code?</h3><input type="hidden" name="enrollment_id" value="${e.id}">${fld('code', 'Your code', {req: 1, ph: 'SP-XXXXXXXX', attrs: 'autocapitalize="characters" autocomplete="off"'})}<p><button class="btn alt">Apply my code</button></p></form>${cfg.dev_pay ? '<div class="note">Test mode is on. No real money is taken. Add your Paystack key to go live.</div>' : ''}<div id="dev"></div>`);
+};
+A.pay = async t => {
+  const am = $('#payamt'), r = await api('pay/start', 'POST', {enrollment_id: +t.dataset.id, ...(am ? {amount: +am.value} : {})});
+  if (r.url) { location.href = r.url; return; }
+  $('#dev').innerHTML = `<div class="card"><p>Test payment ready.</p><button class="btn" data-act="devpay" data-ref="${esc(r.ref)}" data-id="${t.dataset.id}">Simulate successful payment</button></div>`;
+};
+A.devpay = async t => { await api('pay/dev-confirm', 'POST', {ref: t.dataset.ref}); await refreshMe(); toast('Payment received. Your place is confirmed.'); go('course/' + t.dataset.id); };
+P.paid = async ref => {
+  view('<div class="card"><p>Confirming your payment...</p></div>'); let r;
+  for (let i = 0; i < 4; i++) { r = await api('pay/verify', 'POST', {ref}); if (r.status === 'paid') break; await sleep(2500); }
+  if (r.status !== 'paid') return view(`<div class="card"><h3>Still confirming</h3><p>Your payment has not been confirmed yet. This can take a minute. If money left your account, do not pay again. Check back shortly.</p><a class="btn" href="#paid/${esc(ref)}">Check again</a></div>`);
+  if (user) await refreshMe();
+  if (r.kind === 'store' && r.order_token) return go('order/' + r.order_token);
+  view(r.kind === 'gift' ? '<div class="card"><h1>Thank you</h1><p>Your gift was received. God bless you.</p></div>' : r.kind === 'sponsor' ? '<div class="card"><h1>Thank you for sponsoring</h1><p>Your codes are ready and have been emailed to you.</p><a class="btn" href="#vouchers">See my codes</a></div>' : `<div class="card"><h1>Payment received</h1><p>Your classes are open.</p><a class="btn" href="#course/${r.enrollment_id}">Start learning</a></div>`);
+};
+
+// ---------- learning ----------
+P.learn = async () => {
+  if (!need()) return; const [cs, apps] = await Promise.all([api('learn/courses'), api('applications/mine')]);
+  ST.courses = cs; const review = apps.filter(a => a.status === 'submitted');
+  view(`<h1>My learning</h1>${cs.length || review.length ? '' : '<div class="card"><p>You are not enrolled yet.</p><a class="btn" href="#programmes">Choose a programme</a></div>'}
+${cs.map(c => `<div class="card"><div class="row sp"><h3>${esc(c.title)}</h3>${tag(c.status)}</div><p class="muted small">${esc(c.level)}${c.attempt > 1 ? ' | attempt ' + c.attempt : ''}</p>
+${c.status === 'active' || c.status === 'completed' ? `<div class="prog"><i style="width:${c.total ? Math.round(c.done / c.total * 100) : 0}%"></i></div><p class="small muted">${c.done} of ${c.total} modules complete</p><p><a class="btn sm" href="#course/${c.id}">${c.status === 'completed' ? 'Open materials' : 'Continue'}</a> ${c.cert && c.cert.status === 'valid' ? `<a class="btn alt sm" href="#certificate/${c.id}">Certificate</a>` : ''}</p>` : ''}
+${c.status === 'pending_payment' ? `<p>Tuition due: <b>${NGN(c.amount_due - c.amount_paid)}</b></p><a class="btn sm" href="#pay/${c.id}">Pay and start</a>` : ''}
+${c.status === 'repeat' ? `<p>You may repeat this programme at ${cfg.repeat_percent}% of the fee.</p>${c.cert && c.cert.reason ? `<p class="small muted">Reason given: ${esc(c.cert.reason)}</p>` : ''}<a class="btn sm" href="#apply/${c.program_id}">Apply to repeat</a>` : ''}
+${c.status === 'revoked' ? `<p class="err">Your admission was revoked.${c.note ? ' Reason: ' + esc(c.note) : ''} Please contact the school.</p>` : ''}</div>`).join('')}
+${review.length ? `<h2>Applications under review</h2>${review.map(a => `<div class="card"><b>${esc(a.title)}</b> ${tag('submitted')}<p class="small muted">${esc(a.reason)}</p></div>`).join('')}` : ''}
+<p><a href="#transcript">View my transcript</a></p>`);
+};
+// ---------- the student campus dashboard ----------
+const bar = (pct, label) => `<div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(label)}"><i style="width:${pct}%"></i></div>`;
+const closed = p => p.status === 'active' && p.run && (p.run.state === 'before' || p.run.state === 'ended');
+const runLine = p => {
+  const r = p.run || p.run_info; if (!p.run_start) return '';
+  const s = r && r.state, base = `<b>Your intake:</b> ${esc(p.run_label)}`;
+  return `<div class="note">${base}. ${s === 'before' ? `Classes open on ${fdate(p.run_start)} (${r.days_to_start} day${r.days_to_start === 1 ? '' : 's'} to go).` : s === 'open' ? `${r.days_left} day${r.days_left === 1 ? '' : 's'} left. Finish all your courses and exams before ${fdate(p.run_end)}.` : s === 'ended' ? '<span class="err">Your intake has ended.</span> Join a later intake or ask the school to move you.' : ''}</div>`;
+};
+P.dashboard = async () => {
+  if (!need()) return; if (user.role !== 'student') return go(user.role === 'director' ? 'director' : 'staff');
+  const d = await api('learn/dashboard'); ST.dash = d;
+  const head = `<div class="card"><p class="small muted" style="margin:0">WELCOME TO YOUR STUDENT CAMPUS</p><h1 style="margin:4px 0">${esc(d.name)}</h1><p class="muted" style="margin:0">${d.student_no ? 'Student number <b>' + esc(d.student_no) + '</b>' : ''}${d.cgpa != null ? ' | Cumulative GPA <b>' + Number(d.cgpa).toFixed(2) + ' / 5.00</b>' : ''}</p></div>`;
+  const one = p => {
+    const g = p.graduation, pr = p.progress;
+    return `<div class="card"><div class="row sp"><h2 style="margin:0">${esc(p.title)}</h2>${tag(p.status)}</div>
+<p class="muted small" style="text-transform:capitalize">${esc(p.level)}${p.department ? ' | ' + esc(p.department) : ''}${p.faculty ? ' | ' + esc(p.faculty) : ''}${p.attempt > 1 ? ' | attempt ' + p.attempt : ''}</p>
+${runLine(p)}
+${p.next_action ? `<div class="note" style="border-left:4px solid var(--burgundy,#7a1f2e)"><b>Your next action</b><br>${esc(p.next_action.text)}${p.next_action.by ? ` <span class="small muted">(aim to finish this course by ${fdate(p.next_action.by)})</span>` : ''}${p.next_action.href ? ` <a class="btn sm" href="${p.next_action.href}">Go</a>` : ''}</div>` : ''}
+${p.probation ? `<p class="err"><b>You are on academic probation.</b> ${esc(p.probation_note)}</p>` : ''}
+<h3>Progress</h3>${bar(pr.pct, 'Programme progress')}<p class="small"><b>Completed ${pr.done} / Remaining ${pr.remaining}</b> of ${pr.total} courses (${pr.pct}%)${p.gpa != null ? ' | GPA ' + Number(p.gpa).toFixed(2) + ' / 5.00' : ''}${p.classification ? ' | ' + esc(p.classification) : ''}</p>
+${p.balance ? `<p>Tuition balance: <b>${NGN(p.balance)}</b> <a class="btn sm" href="#pay/${p.enrollment_id}">Pay</a></p>` : ''}
+<h3>Your courses (${p.courses.length})</h3>
+${table(p.run_start && p.status === 'active' ? ['Course', 'Finish by', 'Status', 'Score', 'Grade'] : ['Course', 'Status', 'Score', 'Grade'], p.courses.map(c => [esc(c.title), ...(p.run_start && p.status === 'active' ? [c.target ? fdate(c.target) : ''] : []), c.done ? '<span class="tag green">Complete</span>' : '<span class="tag">Open</span>', c.score != null ? c.score + '%' : '', esc(c.grade || '')]))}
+${closed(p) ? '' : `<h3>Pending assignments (${p.assignments_pending.length ? p.assignments_todo + ' to do, ' + p.assignments_waiting + ' being marked' : 'none'})</h3>
+${p.assignments_pending.length ? `<ul>${p.assignments_pending.map(a => `<li>${esc(a.module)}: ${esc(a.title)} (${a.marks} marks) ${a.state === 'waiting' ? '<span class="tag">Waiting for marking</span>' : ''}</li>`).join('')}</ul>` : '<p class="muted small">Nothing pending.</p>'}
+<h3>Exams to take</h3>${p.exams_open.length ? `<ul>${p.exams_open.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="small muted">You get your result straight after each exam.</p>` : '<p class="muted small">No exams waiting.</p>'}
+<p><button class="btn alt sm" data-act="defer" data-id="${p.enrollment_id}">Ask for more time on an exam</button></p>`}
+${p.deferments.length ? `<p class="small muted">${p.deferments.map(x => esc(x.course) + ': ' + x.status + (x.new_date ? ' until ' + fdate(x.new_date) : '')).join(' | ')}</p>` : ''}
+<h3>Latest grades</h3>${p.latest_results.length ? table(['Course', 'Score', 'Grade'], p.latest_results.map(c => [esc(c.title), c.score != null ? c.score + '%' : '', esc(c.grade || '')])) : '<p class="muted small">No results yet.</p>'}
+${g ? `<h3>Graduation requirements</h3>${g.graduated ? '<p><span class="tag green">Graduated</span></p>' : `<p>${g.eligible ? '<span class="tag green">You are eligible to graduate</span>' : 'You still need to:'}</p>`}<ul>${g.requirements.map(r => `<li>${r.met ? '&#10003; ' : '&#9675; '}${esc(r.label)}</li>`).join('')}</ul>${g.remaining_courses.length ? `<p class="small muted">Courses remaining: ${g.remaining_courses.map(c => esc(c.title)).join('; ')}</p>` : ''}` : ''}
+<p class="row">${(p.status === 'active' && !closed(p)) || p.status === 'completed' ? `<a class="btn sm" href="#course/${p.enrollment_id}">${p.status === 'completed' ? 'Open materials' : 'Continue studying'}</a>` : ''}<a class="btn alt sm" href="#transcript">Transcript</a></p></div>`;
+  };
+  view(`${head}<p class="small muted"><a href="#academics">Academic structure</a> | <a href="#policies">Policies</a></p>${d.programmes.map(one).join('') || '<div class="card"><p>You are not enrolled yet.</p><a class="btn" href="#programmes">Choose a programme</a></div>'}`);
+};
+A.defer = t => { const p = ST.dash.programmes.find(x => x.enrollment_id == t.dataset.id); modal('Ask to defer an exam', `<form data-form="defer"><input type="hidden" name="enrollment_id" value="${p.enrollment_id}">${sel('module_id', 'Course', p.courses.filter(c => !c.done).map(c => [c.id, c.title]))}${fld('reason', 'Why do you need to defer?', {area: 1, req: 1})}<p class="small muted">Read the Examination Policy first. We will reply by email.</p><p><button class="btn">Send request</button></p></form>`); };
+F.defer = async d => { await api('learn/deferment', 'POST', {enrollment_id: +d.enrollment_id, module_id: +d.module_id, reason: d.reason}); closeModal(); toast('Request sent.'); render(); };
+// the public academic structure
+P.academics = async () => {
+  const s = await api('structure');
+  view(`<h1>Academic structure</h1><p class="muted">Every programme lasts 30 days, and we open six intakes a year. You join one intake, study inside it and see your result straight after each exam.</p>
+${s.faculties.map(f => `<div class="card"><h2>${esc(f.name)}</h2><p class="muted">${esc(f.description)}</p>${f.departments.map(d => `<h3>${esc(d.name)}</h3><p class="small muted">${esc(d.description)}</p>${d.programmes.length ? `<ul>${d.programmes.map(p => `<li><a href="#programme/${p.id}">${esc(p.title)}</a> <span class="muted small">(${esc(p.level)}, ${p.courses} courses)</span></li>`).join('')}</ul>` : ''}`).join('')}</div>`).join('')}`);
+};
+P.course = async id => {
+  if (!need()) return; const cs = await api('learn/courses'); ST.courses = cs; const c = cs.find(x => x.id == id);
+  if (!c) return view('<div class="card"><p class="err">Course not found.</p></div>');
+  if (!c.modules && c.locked) return view(`<p><a href="#learn">&larr; My learning</a></p><div class="card"><h1>${esc(c.title)}</h1>${runLine(c)}<p>${c.locked === 'before' ? 'Your classes open when your intake starts.' : 'Your intake is over, so the classes are closed.'}</p></div>`);
+  if (!c.modules) return view(`<div class="card"><p>This course is not open yet (${esc(c.status.replace('_', ' '))}).</p><a class="btn" href="#learn">Back</a></div>`);
+  view(`<p><a href="#learn">&larr; My learning</a></p><h1>${esc(c.title)}</h1><div class="prog"><i style="width:${c.total ? Math.round(c.done / c.total * 100) : 0}%"></i></div><p class="muted small">${c.done} of ${c.total} modules complete. Pass mark ${c.pass_mark}%.</p>
+${c.status === 'completed' ? `<div class="note">You have graduated. All your materials stay open to you. ${c.cert && c.cert.status === 'valid' ? `<a href="#certificate/${c.id}">View certificate</a>` : ''}</div>` : (c.done === c.total && c.total ? '<div class="note">All modules done. Your certificate will be issued after the school confirms your results.</div>' : '')}
+${c.cert && c.cert.status === 'denied' ? `<div class="note err">Certificate not issued: ${esc(c.cert.reason)}</div>` : ''}
+${c.modules.map((m, i) => `${m.term && (i === 0 || c.modules[i - 1].term !== m.term) ? `<h2>${esc(m.term)}</h2>` : ''}<details class="mod" data-id="${m.id}" ${!m.done && c.modules.find(x => !x.done) === m ? 'open' : ''}><summary><span>${m.pos}. ${esc(m.title)}${m.credits ? ` <span class="small muted">(${m.credits} credit${m.credits == 1 ? '' : 's'})</span>` : ''}</span>${m.done ? '<span class="tag green">Done</span>' : ''}</summary><div class="in">
+${m.notes ? md(m.notes) : ''}
+<div class="row">${m.has_pdf ? `<button class="btn sm" data-act="read" data-id="${m.id}">Read handout</button>` : ''}${m.video ? `<button class="btn alt sm" data-act="watch" data-src="${esc(m.video)}">Watch video</button>` : ''}${m.live ? `<a class="btn alt sm" href="${esc(m.live)}" target="_blank" rel="noopener">Join live class</a>` : ''}</div>
+<div class="vbox"></div>${m.audio ? `<audio controls controlsList="nodownload noplaybackrate" preload="none" src="/api/files/audio/${m.id}"></audio>` : ''}
+${examBlock(m, c)}
+<p><button class="btn alt sm" data-act="qa" data-id="${m.id}">Questions and answers</button></p><div class="qabox"></div>
+${c.status === 'active' ? `<p><button class="btn sm ${m.done ? 'alt' : ''}" data-act="done" data-id="${m.id}">${m.done ? 'Mark as not done' : 'Mark module complete'}</button></p>` : ''}
+</div></details>`).join('')}`);
+};
+A.watch = t => { t.closest('.in').querySelector('.vbox').innerHTML = `<div class="video"><iframe src="${esc(t.dataset.src)}" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Lecture video"></iframe></div>`; t.hidden = true; };
+const findMod = id => { for (const c of ST.courses || []) for (const m of c.modules || []) if (m.id == id) return m; };
+const gradeWord = p => p >= 80 ? 'Distinction' : p >= 70 ? 'Credit' : p >= 60 ? 'Pass' : 'Below pass';
+function examBlock(m, c) {
+  const open = c.status === 'active', exam = c.grading === 'exam_only';
+  if (!m.test_ready) return `<div class="note">The exam for this course is not ready yet. Your lecturer will add it.</div>`;
+  let h = `<div class="card" style="margin:10px 0"><h4>${exam ? 'Digital exam' : 'Exam and assignments'}</h4>`;
+  h += `<p class="small">Exam${exam ? '' : ' (60 marks)'}: ${m.quiz_best != null ? (exam ? `best score ${m.quiz_best}% (${gradeWord(m.quiz_best)})` : `best ${m.exam_marks} out of ${m.exam_max} (${m.quiz_best}%)`) + `, ${m.quiz_tries} attempt${m.quiz_tries == 1 ? '' : 's'}` : 'not taken yet'} <button class="btn alt sm" data-act="quiz" data-id="${m.id}" ${open ? '' : 'hidden'}>${m.quiz_tries ? 'Retake exam' : 'Take exam'}</button></p>`;
+  if (exam) h += `<p class="small muted">The system marks and grades this exam for you straight away. When you finish every course you receive a certificate of attendance.</p>`;
+  for (const a of m.assignments) h += `<details class="small" style="margin:6px 0"><summary><b>Assignment ${a.no}: ${esc(a.title)}</b> (${a.marks} marks) ${a.best != null ? `<span class="tag green">${a.best} / ${a.marks}</span>` : a.pending ? '<span class="tag amber">Waiting to be graded</span>' : '<span class="tag">Not submitted</span>'}</summary><div style="margin-top:6px">${md(a.brief)}<button class="btn alt sm" data-act="work" data-id="${m.id}" data-no="${a.no}" ${open && !a.pending ? '' : 'hidden'}>${a.tries ? 'Submit again' : 'Submit'} assignment ${a.no}</button></div></details>`;
+  if (!exam) h += `<p class="small"><b>Course score: ${m.score.total} out of ${m.score.max}</b> (${m.score.pct}%). You need ${m.pass_mark}% to pass.</p><div class="prog"><i style="width:${Math.min(100, m.score.pct)}%"></i></div>`;
+  return h + '</div>';
+}
+A.quiz = t => {
+  const m = findMod(t.dataset.id), shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  modal(m.title + ': exam', `<form data-form="quiz"><input type="hidden" name="module_id" value="${m.id}"><p class="small muted">Choose one answer for every question. You can retake the exam, and your best result counts.</p>${m.quiz.map((q, i) => `<fieldset style="border:0;padding:0;margin:12px 0"><legend><b>${i + 1}. ${esc(q.q)}</b></legend>${q.options ? shuffle(q.options).map(o => `<label class="chk"><input type="radio" name="q${i}" value="${esc(o)}"> <span>${esc(o)}</span></label>`).join('') : `<input name="q${i}" aria-label="Answer ${i + 1}">`}</fieldset>`).join('')}<p><button class="btn">Submit answers</button></p></form>`);
+};
+F.quiz = async (d, f) => {
+  const n = f.querySelectorAll('fieldset').length, answers = Array.from({length: n}, (_, i) => d['q' + i] || '');
+  if (answers.some(a => !a) && !confirm('Some questions have no answer. Submit anyway?')) return;
+  const r = await api('learn/quiz', 'POST', {module_id: +d.module_id, answers}), exam = r.max === 100; closeModal();
+  const msg = exam ? `You scored ${r.pct}% (${(r.grade && r.grade.letter) || gradeWord(r.pct)}). Your result is recorded.` : `You scored ${r.pct}%, which is ${r.marks} out of ${r.max} marks.${r.wrong && r.wrong.length ? ' Questions to review: ' + r.wrong.join(', ') + '.' : ''} ${r.left} attempt${r.left == 1 ? '' : 's'} left.`;
+  toast(msg, false); await render(true);
+};
+A.work = t => { const m = findMod(t.dataset.id), a = m.assignments.find(x => x.no == (t.dataset.no || 1)) || m.assignments[0]; modal(`${m.title}: assignment ${a.no}`, `<form data-form="work"><input type="hidden" name="module_id" value="${m.id}"><input type="hidden" name="assignment_no" value="${a.no}"><p><b>${esc(a.title)}</b> (${a.marks} marks)</p>${md(a.brief)}${fld('body', 'Your answer', {area: 1, rows: 9, req: 1})}<p><button class="btn">Submit</button></p></form>`); };
+F.work = async d => { await api('learn/submit', 'POST', {module_id: +d.module_id, assignment_no: +d.assignment_no || 1, body: d.body}); closeModal(); toast('Submitted. Your lecturer will grade it online.'); render(true); };
+// handouts open inside the page and cannot be downloaded; the student's name is printed faintly across the page
+A.read = async t => {
+  const who = esc((user && user.name) || ''), id = +t.dataset.id;
+  const w = document.createElement('div'); w.className = 'viewer';
+  w.innerHTML = `<div class="bar"><b>Handout</b><span class="small muted">View only. It cannot be downloaded or shared.</span><button class="btn alt sm" data-act="closeviewer">Close</button></div><div class="stage"><div class="pages" aria-live="polite"><p class="muted" style="padding:20px">Opening the handout...</p></div><div class="mark" aria-hidden="true">${Array(24).fill(`<span>${who}</span>`).join('')}</div></div>`;
+  document.body.appendChild(w); document.body.style.overflow = 'hidden';
+  // best-effort protection: no right-click menu, no dragging or copying of the page pictures (a screenshot can never be prevented)
+  for (const ev of ['contextmenu', 'dragstart', 'copy', 'cut']) w.addEventListener(ev, e => e.preventDefault());
+  api('activity/event', 'POST', {kind: 'handout_open', module_id: id}).catch(() => {});
+  try {
+    const info = await api(`files/handout/${id}/info`), box = w.querySelector('.pages');
+    if (info.mode === 'images') box.innerHTML = Array.from({length: info.pages}, (_, i) => `<img src="/api/files/handout/${id}/page/${i + 1}" alt="Page ${i + 1} of ${info.pages}" draggable="false" loading="${i < 2 ? 'eager' : 'lazy'}">`).join('');
+    else box.innerHTML = `<iframe src="/api/files/handout/${id}#toolbar=0&navpanes=0&view=FitH" title="Handout"></iframe>`;
+  } catch (e) { w.querySelector('.pages').innerHTML = `<p class="err" style="padding:20px">${esc(e.message)}</p>`; }
+};
+A.closeviewer = () => { const w = document.querySelector('.viewer'); if (w) w.remove(); document.body.style.overflow = ''; };
+A.done = async t => {
+  const r = await api('learn/progress', 'POST', {module_id: +t.dataset.id});
+  if (r.graduated) { await refreshMe(); toast('Congratulations! You have graduated.'); go('certificate/' + r.enrollment_id); } else render(true);
+};
+P.certificate = async id => {
+  if (!need()) return; const c = await api('learn/certificate/' + id), att = c.kind === 'attendance';
+  const title = c.title || (att ? 'Certificate of Attendance' : 'Certificate of Completion'), text = c.text || (att ? 'has attended the' : 'has successfully completed the');
+  const bg = c.has_bg ? `background-image:url('/api/brand/certbg?v=${esc(cfg.brand_ver || 0)}');background-size:100% 100%;background-repeat:no-repeat;` : '';
+  const logo = c.has_logo ? `/api/brand/logo?v=${esc(cfg.brand_ver || 0)}` : '/icon-192.png';
+  view(`<div class="cert" style="${bg}"><img src="${logo}" alt="" style="height:70px;width:auto"><p style="letter-spacing:3px;color:#14284b;font-weight:700;margin:6px 0">${esc((c.site_name || 'Church Workers Academy').toUpperCase())}</p><h1>${esc(title)}</h1><p>This is to certify that</p><div class="nm">${esc(c.name)}</div>${c.student_no ? `<p style="font-size:13px;color:#555">Student number ${esc(c.student_no)}</p>` : ''}<p>${esc(text)} ${esc(c.level)} programme</p><h2 style="color:#14284b">${esc(c.programme)}</h2><p>${c.modules_completed} ${att ? 'courses attended' : 'modules'} | Issued ${esc(c.date)}</p>${c.has_sig || c.signer_name ? `<div style="margin-top:22px">${c.has_sig ? `<img src="/api/brand/signature?v=${esc(cfg.brand_ver || 0)}" alt="Signature" style="height:60px;width:auto"><br>` : ''}<div style="border-top:1px solid #333;display:inline-block;padding:4px 30px;font-size:14px">${esc(c.signer_name)}<br><span style="font-size:12px;color:#555">${esc(c.signer_title)}</span></div></div>` : ''}${c.footer ? `<p style="font-size:12px;color:#444;margin-top:14px">${esc(c.footer)}</p>` : ''}<div style="margin-top:16px"><img src="/api/qr/${encodeURIComponent(c.serial)}" alt="QR code: scan to verify this certificate" width="112" height="112" style="background:#fff"></div><p style="font-size:13px;color:#555;margin-top:6px">Serial ${esc(c.serial)}<br>Scan the code, or verify at ${esc(location.origin)}/verify/${esc(c.serial)}</p></div><p class="noprint" style="text-align:center"><button class="btn" data-act="print">Print or save as PDF</button></p>`);
+};
+// the one official grading policy, worded from the numbers the server holds
+const gradingNote = () => { const g = cfg.grading || {assignments: 40, exam: 60, pass: 85, distinction: 95, credit: 92, attendance_bands: {distinction: 80, credit: 70, pass: 60}}, f = g.attendance_bands; return `Official grading policy: every course is marked out of 100, with ${g.assignments} marks for written assignments and ${g.exam} marks for the examination. The pass mark is ${g.pass}% unless the programme says otherwise. Grades: Distinction ${g.distinction}% and above (5 grade points), Credit ${g.credit}% and above (4), Pass from the pass mark (3). The GPA is the average of grade points weighted by credit units, and the cumulative GPA counts the qualifications you have completed. The free course is graded on its exam alone (Distinction ${f.distinction}%, Credit ${f.credit}%, Pass ${f.pass}%) and earns a certificate of attendance. <a href="#page/assessment-grading-policy">Read the full policy</a>.`; };
+P.transcript = async () => {
+  if (!need()) return; const t = await api('learn/transcript');
+  view(`<h1>Transcript</h1><p class="muted">${esc(t.name)}${t.student_no ? ' | Student number ' + esc(t.student_no) : ''}${t.cgpa != null ? ' | Cumulative GPA ' + t.cgpa + ' / 5.00' : ''}</p>${t.items.map(e => `<div class="card"><div class="row sp"><h3>${esc(e.title)}</h3>${tag(e.status)}</div>${e.certificate && e.certificate.serial ? `<p class="small">Certificate ${esc(e.certificate.serial)} (${esc(e.certificate.status)})</p>` : ''}${e.gpa != null ? `<p class="small"><b>GPA ${e.gpa}</b> from ${e.credits} credits${e.classification ? ' | ' + esc(e.classification) : ''}</p>` : ''}${table(['Term', 'Module', 'Credits', 'Score', 'Grade', 'Completed'], e.modules.map(m => [esc(m.term || ''), m.pos + '. ' + esc(m.title), m.credits || '-', m.score != null ? m.score + '%' : '-', m.grade || '-', m.done_at ? fdate(m.done_at) : '-']))}</div>`).join('') || '<p class="muted">No records yet.</p>'}<p class="muted small">${gradingNote()}</p><p class="noprint"><button class="btn alt" data-act="print">Print</button></p>`);
+};
+
+// ---------- questions and answers ----------
+const qaHtml = (list, mid, canDel) => `${list.map(q => `<div class="card"><p class="small muted">${esc(q.name)}${q.role !== 'student' ? ' <span class="tag">Staff</span>' : ''} | ${fdate(q.created)}</p>${md(q.body)}${canDel(q) ? `<button class="btn alt sm" data-act="qadel" data-id="${q.id}">Delete</button>` : ''}${q.replies.map(r => `<div style="margin:8px 0 0 14px;padding-left:10px;border-left:3px solid var(--sky)"><p class="small muted">${esc(r.name)}${r.role !== 'student' ? ' <span class="tag">Staff</span>' : ''} | ${fdate(r.created)}</p>${md(r.body)}${canDel(r) ? `<button class="btn alt sm" data-act="qadel" data-id="${r.id}">Delete</button>` : ''}</div>`).join('')}<form data-form="qareply" class="row" style="margin-top:8px"><input type="hidden" name="parent_id" value="${q.id}"><input name="body" required placeholder="Write a reply" style="flex:1;min-width:160px" aria-label="Reply"><button class="btn alt sm">Reply</button></form></div>`).join('') || '<p class="muted small">No questions yet. Be the first to ask.</p>'}<form data-form="qa"><input type="hidden" name="module_id" value="${mid}">${fld('body', 'Ask your lecturer a question', {area: 1, rows: 3, req: 1})}<p><button class="btn sm">Post question</button></p></form>`;
+A.qa = async t => {
+  const box = t.closest('.in').querySelector('.qabox'); if (box.innerHTML) { box.innerHTML = ''; return; }
+  const l = await api('qa/module/' + t.dataset.id); box.innerHTML = qaHtml(l, t.dataset.id, x => x.user_id === user.id || isStaff()); box.dataset.mid = t.dataset.id;
+};
+F.qa = async (d, f) => { await api('qa', 'POST', {module_id: +d.module_id, body: d.body}); toast('Posted. Your lecturer has been told.'); const box = f.closest('.qabox'); box.innerHTML = qaHtml(await api('qa/module/' + d.module_id), d.module_id, x => x.user_id === user.id || isStaff()); };
+F.qareply = async (d, f) => { await api('qa', 'POST', {parent_id: +d.parent_id, body: d.body}); toast('Reply posted.'); const box = f.closest('.qabox'); if (box) { const mid = box.dataset.mid; box.innerHTML = qaHtml(await api('qa/module/' + mid), mid, x => x.user_id === user.id || isStaff()); } else render(); };
+A.qadel = async t => { if (!confirm('Delete this?')) return; await api('qa/' + t.dataset.id, 'DELETE'); const box = t.closest('.qabox'); if (box) { const mid = box.dataset.mid; box.innerHTML = qaHtml(await api('qa/module/' + mid), mid, x => x.user_id === user.id || isStaff()); } else render(); };
+
+// ---------- the Q&A page ----------
+const qCard = q => `<div class="card"><p class="small muted"><span class="tag">${esc(q.program)}</span><span class="tag">${esc(q.module)}</span> ${q.name ? esc(q.name) + ' | ' : ''}${fdate(q.created)} ${q.replies.some(r => r.role !== 'student') ? '<span class="tag green">Answered</span>' : '<span class="tag amber">Waiting for an answer</span>'}</p>${md(q.body)}${q.replies.map(r => `<div style="margin:8px 0 0 14px;padding-left:10px;border-left:3px solid var(--sky)"><p class="small muted">${esc(r.name)}${r.role !== 'student' ? ' <span class="tag">Lecturer</span>' : ''} | ${fdate(r.created)}</p>${md(r.body)}</div>`).join('')}<form data-form="qareply" class="row" style="margin-top:8px"><input type="hidden" name="parent_id" value="${q.id}"><input name="body" required placeholder="Add a reply" style="flex:1;min-width:160px" aria-label="Reply"><button class="btn alt sm">Reply</button></form></div>`;
+P.qna = async () => {
+  if (!need()) return; const tab = ST.qt || 'ask', cs = (await api('learn/courses')).filter(c => c.modules && c.modules.length);
+  const tabsHtml = `<div class="chips" style="margin-bottom:12px">${[['ask', 'Ask a question'], ['mine', 'My questions'], ['all', 'Everyone\u2019s questions']].map(t => `<button class="${t[0] === tab ? 'on' : ''}" data-act="qtab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>`;
+  let body = '';
+  if (tab === 'ask') body = cs.length ? `<form class="card" data-form="qask"><label for="qm">Which module is it about?</label><select id="qm" name="module_id">${cs.map(c => `<optgroup label="${esc(c.title)}">${c.modules.map(m => `<option value="${m.id}">${m.pos}. ${esc(m.title)}</option>`).join('')}</optgroup>`).join('')}</select>${fld('body', 'Your question', {area: 1, rows: 4, req: 1, hint: 'Your lecturer is emailed. You are emailed when it is answered. Classmates can read the answer too.'})}<p><button class="btn">Send question</button></p></form><p class="muted small">Looking for general questions about fees or how the school works? See the <a href="#page/faq">FAQ</a>.</p>` : '<div class="card"><p>You can ask questions once you are enrolled in a programme.</p><a class="btn" href="#programmes">See programmes</a></div>';
+  else if (tab === 'mine') { const l = await api('qa/mine'); body = l.map(qCard).join('') || '<p class="muted">You have not asked anything yet.</p>'; }
+  else { const l = await api('qa/feed?q=' + encodeURIComponent(ST.qs || '')); body = `<form class="row" data-form="qsearch" style="margin-bottom:12px"><input name="q" value="${esc(ST.qs || '')}" placeholder="Search questions" style="flex:1;min-width:160px" aria-label="Search"><button class="btn">Search</button></form>${l.map(qCard).join('') || '<p class="muted">Nothing found.</p>'}`; }
+  view(`<h1>Questions and answers</h1>${tabsHtml}${body}`);
+};
+A.qtab = t => { ST.qt = t.dataset.v; render(); };
+F.qask = async d => { await api('qa', 'POST', {module_id: +d.module_id, body: d.body}); toast('Sent. We will email you when it is answered.'); ST.qt = 'mine'; render(); };
+F.qsearch = d => { ST.qs = d.q; render(); };
+
+// ---------- sponsorship, codes and scholarships ----------
+P.sponsor = async () => {
+  if (!need()) return; const ps = await api('programs');
+  view(`<h1>Sponsor a worker</h1><p class="muted">Pastors and churches can pay for several workers at once. You get a code for each place. Give a code to a worker, or enter their email and we send it for you. The worker applies and enters the code on the payment page to start. Your payment is secure and your codes appear in your account.</p><form class="card" data-form="sponsor">${sel('program_id', 'Programme', ps.filter(p => p.fee >= 100).map(p => [p.id, `${p.title} (${NGN(p.fee)} each)`]))}${fld('seats', 'How many places?', {type: 'number', val: 1, req: 1, attrs: 'min="1" max="200"'})}${fld('emails', 'Worker emails (optional, one per line)', {area: 1, rows: 3, hint: 'If you add emails, each code is locked to that email and sent to that worker.'})}${fld('label', 'Name of church or fund (optional)', {val: user.church})}<p><button class="btn">Continue to payment</button></p></form><p><a href="#vouchers">See my codes</a></p>`);
+};
+F.sponsor = async d => {
+  const r = await api('sponsor/start', 'POST', {program_id: +d.program_id, seats: +d.seats, emails: d.emails, label: d.label});
+  if (r.url) { location.href = r.url; return; }
+  view(`<h1>Test mode</h1><div class="note">No real payment is taken in test mode. Total: ${NGN(r.amount)}.</div><button class="btn" data-act="devsponsor" data-ref="${esc(r.ref)}">Confirm test payment</button>`);
+};
+A.devsponsor = async t => { await api('pay/dev-confirm', 'POST', {ref: t.dataset.ref}); go('vouchers'); };
+P.vouchers = async () => {
+  if (!need()) return; const l = await api('sponsor/mine');
+  view(`<h1>My sponsorship codes</h1><p><a class="btn sm" href="#sponsor">Sponsor more workers</a></p>${l.map(v => `<div class="card"><div class="row sp"><b style="font-size:18px;letter-spacing:1px">${esc(v.code)}</b>${tag(v.status === 'used' ? 'approved' : v.status === 'void' ? 'rejected' : 'submitted', v.status === 'unused' ? 'Not used yet' : v.status === 'used' ? 'Used' : 'Void')}</div><p class="small muted">${esc(v.title)} | ${v.percent}% of tuition${v.email ? ' | for ' + esc(v.email) : ''}${v.used_by_name ? ' | used by ' + esc(v.used_by_name) : ''}</p>${v.status === 'unused' ? `<a class="btn alt sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Your tuition at Church Workers Academy is paid for. Apply at ' + location.origin + ' and enter this code on the payment page: ' + v.code)}">Send on WhatsApp</a>` : ''}</div>`).join('') || '<p class="muted">No codes yet.</p>'}`);
+};
+F.redeem = async d => {
+  const r = await api('pay/redeem', 'POST', {enrollment_id: +d.enrollment_id, code: d.code, share: !!d.share}); await refreshMe();
+  if (r.active) { toast('Code accepted. Your place is confirmed.'); go('course/' + d.enrollment_id); } else { toast(`Code accepted. ${NGN(r.remaining)} left to pay.`); render(); }
+};
+P.scholarship = async () => {
+  const pageData = await api('pages/scholarship'), ps = await api('programs'); let mine = [];
+  if (user) mine = await api('scholarship/mine');
+  view(`<h1>${esc(pageData.title)}</h1>${md(pageData.body)}${user ? `<form class="card" data-form="scholar"><h3>Ask for a scholarship</h3>${sel('program_id', 'Programme', ps.filter(p => p.fee >= 100).map(p => [p.id, p.title]))}${fld('reason', 'Tell us about your need and your service', {area: 1, rows: 5, req: 1})}<p><button class="btn">Send request</button></p></form>${mine.length ? `<h2>Your requests</h2>${mine.map(m => `<div class="card row sp"><span>${esc(m.title)}</span>${tag(m.status === 'declined' ? 'rejected' : m.status === 'approved' ? 'approved' : 'submitted', m.status)}</div>`).join('')}` : ''}` : '<p><a class="btn" href="#register">Create an account to apply</a></p>'}`);
+};
+F.scholar = async d => { await api('scholarship', 'POST', {program_id: +d.program_id, reason: d.reason}); toast('Request sent. We will reply by email.'); render(); };
+
+// ---------- board, notifications, forum ----------
+const pushOK = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const b64 = s => { const p = '='.repeat((4 - s.length % 4) % 4), r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+A.push = async () => {
+  if (!pushOK()) throw new Error('This browser cannot show notifications. On iPhone, tap Share then Add to Home Screen first.');
+  if (await Notification.requestPermission() !== 'granted') throw new Error('Notifications were blocked. Allow them in your browser settings.');
+  const reg = await navigator.serviceWorker.ready; let sub = await reg.pushManager.getSubscription();
+  if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64(cfg.vapid)});
+  await api('push/subscribe', 'POST', sub.toJSON()); toast('Notifications are on for this device.'); render();
+};
+P.board = async () => {
+  if (!need()) return; const b = await api('board'); const on = pushOK() && Notification.permission === 'granted';
+  view(`<h1>Notice board</h1>${cfg.whatsapp_group ? `<div class="note">Join our WhatsApp group for quick updates. <a class="btn sm" href="${esc(cfg.whatsapp_group)}" target="_blank" rel="noopener">Join WhatsApp group</a></div>` : ''}${pushOK() && !on ? '<div class="note">Get a pop-up on this device when there is a new announcement. <button class="btn sm" data-act="push">Turn on notifications</button></div>' : ''}${b.items.map(a => `<div class="card ann ${a.pinned ? 'pin' : ''}"><div class="row sp"><h3>${esc(a.title)}</h3><span class="small muted">${fdate(a.created)}</span></div>${a.id > b.seen && !isStaff() ? '<span class="tag">New</span>' : ''}${a.program ? `<span class="tag">${esc(a.program)}</span>` : ''}${md(a.body)}<p class="small muted">${esc(a.author || '')}</p>${isStaff() ? `<button class="btn alt sm" data-act="delann" data-id="${a.id}">Delete</button>` : ''}</div>`).join('') || '<p class="muted">No announcements yet.</p>'}`);
+  if (!isStaff() && user.unread) { await api('board/seen', 'POST'); refreshMe(); }
+};
+A.delann = async t => { if (!confirm('Delete this announcement?')) return; await api('staff/announcements/' + t.dataset.id, 'DELETE'); render(); };
+P.forum = async () => {
+  if (!need()) return; const l = await api('forum');
+  view(`<h1>Alumni forum</h1><p class="muted">A place for graduates to share, ask and encourage one another.</p><form class="card" data-form="thread"><h3>Start a topic</h3>${fld('title', 'Title', {req: 1})}${fld('body', 'Message', {area: 1, req: 1})}<p><button class="btn">Post</button></p></form>${l.map(t => `<a class="card" style="display:block;text-decoration:none;color:inherit" href="#thread/${t.id}">${t.pinned ? '<span class="tag">Pinned</span>' : ''}<h3>${esc(t.title)}</h3><p class="small muted">${esc(t.name)} | ${t.replies} repl${t.replies == 1 ? 'y' : 'ies'} | ${fdate(t.last_activity)}</p></a>`).join('')}`);
+};
+F.thread = async d => { const r = await api('forum', 'POST', d); go('thread/' + r.id); };
+P.thread = async id => {
+  if (!need()) return; const t = await api('forum/' + id), mine = x => x === user.id || isStaff();
+  view(`<p><a href="#forum">&larr; Forum</a></p><div class="card"><h2>${esc(t.root.title)}</h2><p class="small muted">${esc(t.root.name)} | ${fdate(t.root.created)}</p>${md(t.root.body)}${mine(t.root.user_id) ? `<button class="btn alt sm" data-act="delpost" data-id="${t.root.id}" data-top="1">Delete</button>` : ''}${isStaff() ? ` <button class="btn alt sm" data-act="pin" data-id="${t.root.id}">Pin / unpin</button>` : ''}</div>${t.replies.map(r => `<div class="card"><p class="small muted">${esc(r.name)} | ${fdate(r.created)}</p>${md(r.body)}${mine(r.user_id) ? `<button class="btn alt sm" data-act="delpost" data-id="${r.id}">Delete</button>` : ''}</div>`).join('')}<form class="card" data-form="reply"><input type="hidden" name="parent_id" value="${t.root.id}">${fld('body', 'Reply', {area: 1, rows: 3, req: 1})}<p><button class="btn">Reply</button></p></form>`);
+};
+F.reply = async d => { await api('forum', 'POST', {parent_id: +d.parent_id, body: d.body}); render(); };
+A.delpost = async t => { if (!confirm('Delete this post?')) return; await api('forum/' + t.dataset.id, 'DELETE'); if (t.dataset.top) go('forum'); else render(); };
+A.pin = async t => { await api('forum/' + t.dataset.id + '/pin', 'POST'); render(); };
+
+// ---------- profile ----------
+P.profile = async () => {
+  if (!need()) return; await refreshMe(); const on = pushOK() && Notification.permission === 'granted';
+  view(`<h1>My profile</h1>${user.student_no ? `<p class="muted">Student number: <b>${esc(user.student_no)}</b></p>` : ''}<form class="card" data-form="profile">${fld('name', 'Full name', {req: 1, val: user.name})}${fld('phone', 'Phone / WhatsApp', {val: user.phone, type: 'tel'})}${fld('country', 'Country', {val: user.country})}${fld('church', 'Church', {val: user.church})}${fld('bio', 'About you (optional)', {area: 1, rows: 2, val: user.bio})}${chk('email_optin', 'Email me announcements', user.email_optin)}<p><button class="btn">Save</button></p></form>
+<div class="card"><h3>Notifications on this device</h3><p class="muted small">${on ? 'On. You will get a pop-up for new announcements.' : 'Get a pop-up on your phone or laptop for new announcements.'}</p>${pushOK() && !on ? '<button class="btn sm" data-act="push">Turn on notifications</button>' : ''}</div>
+<form class="card" data-form="password"><h3>Change password</h3>${fld('current', 'Current password', {type: 'password', req: 1})}${fld('next', 'New password', {type: 'password', req: 1, attrs: 'minlength="8"'})}<p><button class="btn">Change password</button></p></form>
+<div class="card"><h3>2-step login</h3><p class="muted small">${user.totp_on ? 'On. You need a code from your authenticator app to log in.' : 'Adds a second check when you log in. Recommended for staff.'}</p><div id="tf">${user.totp_on ? '<button class="btn alt sm" data-act="tf-off">Turn off</button>' : '<button class="btn sm" data-act="tf-on">Set up</button>'}</div></div>
+<div class="card"><h3>Your data</h3><p><a class="btn alt sm" href="/api/me/export" download>Download my data</a> <button class="btn alt sm" data-act="logoutall">Log out everywhere</button> <button class="btn alt sm" data-act="delreq">Request account deletion</button></p></div>`);
+};
+F.profile = async d => { user = await api('me', 'PUT', d); chrome(); toast('Saved.'); };
+F.password = async (d, f) => { await api('change-password', 'POST', d); f.reset(); toast('Password changed.'); };
+A.logoutall = async () => { await api('logout-all', 'POST'); user = null; go('login'); };
+A.delreq = () => modal('Request account deletion', `<form data-form="delreq"><p class="muted small">We will review your request and delete your account. Certificate records may be kept so certificates can still be verified.</p>${fld('password', 'Confirm your password', {type: 'password', req: 1})}<p><button class="btn red">Send request</button></p></form>`);
+F.delreq = async d => { await api('me/delete-request', 'POST', d); closeModal(); toast('Request sent. We will be in touch.'); };
+A['tf-on'] = async () => { const s = await api('2fa/setup', 'POST'); $('#tf').innerHTML = `<p class="small">In Google Authenticator, Microsoft Authenticator or Authy choose "Enter a setup key" and type this key:</p><p><b style="word-break:break-all">${esc(s.secret)}</b></p><form data-form="tf">${fld('code', 'Then enter the 6-digit code', {req: 1, attrs: 'inputmode="numeric"'})}<p><button class="btn sm">Turn on</button></p></form>`; };
+F.tf = async d => { await api('2fa/enable', 'POST', d); toast('2-step login is on.'); render(); };
+A['tf-off'] = () => modal('Turn off 2-step login', `<form data-form="tfoff">${fld('password', 'Password', {type: 'password', req: 1})}${fld('code', 'Current 6-digit code', {req: 1})}<p><button class="btn red">Turn off</button></p></form>`);
+F.tfoff = async d => { await api('2fa/disable', 'POST', d); closeModal(); toast('2-step login is off.'); render(); };
+
+// ---------- start ----------
+(async () => {
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  try { cfg = await api('config'); } catch {}
+  try { user = await api('me'); } catch {}
+  setInterval(async () => { if (user && !isStaff() && !document.hidden) { try { const r = await api('board/unread'); if (r.unread !== user.unread) { user.unread = r.unread; chrome(); } } catch {} } }, 60000);
+  render();
+})();
+})();

@@ -1,0 +1,184 @@
+import fs from 'node:fs';
+import {get, all, run} from '../lib/db.js';
+import {bad, v, isEmail, esc, authUser, setting, hashPw, checkPw, needsRehash, sign, cookieFor, clearCookie, dropUser, makeToken, useToken, throttle, hit, safeEq, adminPath, totp, totpOk, b32enc, Raw, intOr, BASE, now, audit} from '../lib/core.js';
+import {mailEnabled, notify} from '../lib/mail.js';
+import {vapidPublic} from '../lib/push.js';
+import {paystackOn, devPay, isAlumni, boardWhere, isStudent, instalmentsOn, POLICY} from '../lib/domain.js';
+import crypto from 'node:crypto';
+import {startSession, logEvent} from '../lib/activity.js';
+import {siteInfo} from './site.js';
+import {fill, POLICIES} from '../lib/content.js';
+import {qrSvg} from '../lib/qr.js';
+import {b32enc as enc} from '../lib/core.js';
+
+import {runsOn, upcomingRuns, runLabel, todayISO} from '../lib/runs.js';
+const publicCache = new Map();
+export const cached = (k, ms, fn) => { const c = publicCache.get(k); if (c && Date.now() - c.t < ms) return c.v; const val = fn(); publicCache.set(k, {v: val, t: Date.now()}); return val; };
+export const bust = () => publicCache.clear();
+
+export function meOf(id) {
+  const u = get('SELECT id,name,email,role,email_verified,phone,country,church,bio,email_optin,board_seen,totp_on,student_no FROM users WHERE id=?', id);
+  const alumni = isAlumni(id), student = isStudent(id);
+  const staff = u.role !== 'student';
+  const unread = staff ? 0 : get(`SELECT COUNT(*) AS n FROM announcements a WHERE a.id>? AND ${boardWhere}`, u.board_seen, +student, +alumni, id).n;
+  return {...u, alumni, student, unread};
+}
+function login(c, id) { const u = get('SELECT id,token_ver,role FROM users WHERE id=?', id); c.headers['Set-Cookie'] = cookieFor(sign(u), u.role); }
+function sendVerify(u) { const t = makeToken(u.id, 'verify', 48 * 3600e3); notify(u, 'Confirm your email', 'Please confirm your email address to finish setting up your account.', {text: 'Confirm my email', url: BASE + '/#verify-email/' + t}); }
+
+export default function (r) {
+  r('GET', 'config', null, () => ({
+    whatsapp: setting('whatsapp', process.env.WHATSAPP || ''), email: setting('contact_email', process.env.CONTACT_EMAIL || ''),
+    intake_open: setting('intake_open', '1') === '1', repeat_percent: Number(setting('repeat_percent', '75')),
+    whatsapp_group: setting('whatsapp_group', ''), instalments: instalmentsOn(), pace_days: Number(setting('pace_days', '14')), runs_on: runsOn(), runs: upcomingRuns(todayISO(), 6).map(x => ({...x, label: runLabel(x.start, x.end)})), next_intake: {date: setting('next_intake_date', ''), label: setting('next_intake_label', '')}, turnstile: process.env.TURNSTILE_SITEKEY || '',
+    grading: POLICY, paystack: paystackOn(), dev_pay: devPay(), mail: mailEnabled(), vapid: vapidPublic(), site: siteInfo(), brand_ver: setting('brand_ver', '0'), has_logo: !!setting('brand_logo', '')}));
+
+  r('POST', 'register', null, async c => {
+    throttle('reg:' + c.ip, Number(process.env.REG_PER_IP_HOUR) || 150, 3600e3); // many phones can share one carrier address; Turnstile is the bot guard
+    const name = v(c.b.name, 100), email = v(c.b.email, 200).toLowerCase(), pw = String(c.b.password || '');
+    if (process.env.TURNSTILE_SECRET) {
+      const tk = String(c.b['cf-turnstile-response'] || ''); if (!tk) bad('Please complete the human check');
+      let ok = false; try { const x = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {method: 'POST', headers: {'content-type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams({secret: process.env.TURNSTILE_SECRET, response: tk, remoteip: c.ip}), signal: AbortSignal.timeout(10000)}); ok = (await x.json()).success === true; } catch {}
+      if (!ok) bad('The human check failed. Please try again.');
+    }
+    if (name.length < 2) bad('Enter your full name');
+    if (!isEmail(email)) bad('Enter a valid email address');
+    if (pw.length < 8 || pw.length > 200) bad('Choose a password of 8 or more characters');
+    if (!c.b.consent) bad('Please accept the Privacy Policy and Terms to continue');
+    const had = get('SELECT id,removed_at FROM users WHERE email=?', email);
+    if (had && had.removed_at) bad('This email belongs to a student whose account was closed. Please contact the school and we will reopen it with your earlier record.', 409);
+    if (had) bad('That email is already registered. Try logging in.', 409);
+    const verified = mailEnabled() ? 0 : 1; let id;
+    try { id = Number(run('INSERT INTO users(name,email,pass,email_verified,consent_at) VALUES(?,?,?,?,?)', name, email, await hashPw(pw), verified, now()).lastInsertRowid); }
+    catch { bad('That email is already registered. Try logging in.', 409); }
+    if (!verified) sendVerify({id, name, email});
+    login(c, id); logEvent({id}, 'register', '', {ip: c.ip}); startSession({id}, c.ip, String(c.req.headers['user-agent'] || '')); return meOf(id);
+  });
+  // Three separate sign-in doors. Each accepts only its own kind of account, and a wrong door
+  // gives exactly the same answer as a wrong password, so nobody can tell which accounts exist.
+  async function doLogin(c, roles, o) {
+    const email = v(c.b.email, 200).toLowerCase(), admin = roles.includes('admin');
+    throttle(`li:${roles[0]}:${c.ip}`, o.ipMax, 15 * 60e3); throttle('le:' + email, o.emailMax, 15 * 60e3);
+    const row = get('SELECT * FROM users WHERE email=?', email), mine = row && row.active && roles.includes(row.role);
+    if (mine && row.locked_until > Date.now()) bad('Too many attempts. Please wait a few minutes and try again.', 429);
+    const fail = (why) => {
+      if (mine) { const n = (row.fail_count || 0) + 1; run('UPDATE users SET fail_count=?,locked_until=? WHERE id=?', n, n >= 8 ? Date.now() + o.lockMin * 60e3 : 0, row.id); }
+      if (admin) audit(0, 'admin-signin-failed', c.ip, why + ' ' + email);
+      bad(why === 'code' ? 'Wrong 2-step code' : 'Wrong email or password', 401);
+    };
+    // a student the school has removed: only someone who knows the password is told, so nobody can probe which emails exist
+    if (row && row.removed_at && roles.includes(row.role) && await checkPw(String(c.b.password || ''), row.pass)) bad('This account has been closed. Please contact the school and we will reopen it.', 403);
+    if (!(mine && await checkPw(String(c.b.password || ''), row.pass))) fail('password');
+    if (row.totp_on) { if (!c.b.code) return {need_code: true}; if (!totpOk(row.totp_secret, c.b.code)) fail('code'); }
+    run('UPDATE users SET fail_count=0,locked_until=0 WHERE id=?', row.id);
+    if (needsRehash(row.pass)) { try { run('UPDATE users SET pass=? WHERE id=?', await hashPw(String(c.b.password || '')), row.id); } catch {} } // an older, lighter hash is upgraded now that the password is known
+    login(c, row.id); startSession(row, c.ip, String(c.req.headers['user-agent'] || ''));
+    if (admin) { audit(row.id, 'admin-signin', c.ip); notify(row, 'New admin sign-in', `Your admin account was just signed in.\n\nTime: ${new Date().toUTCString()}\nAddress: ${c.ip}\nBrowser: ${v(c.req.headers['user-agent'], 120)}\n\nIf this was not you, change your password and log out everywhere from your profile now.`); }
+    return meOf(row.id);
+  }
+  r('POST', 'login', null, c => doLogin(c, ['student'], {ipMax: Number(process.env.LOGIN_PER_IP) || 200, emailMax: 8, lockMin: 15}));
+  r('POST', 'lecturer-login', null, c => doLogin(c, ['lecturer', 'director'], {ipMax: 20, emailMax: 8, lockMin: 15}));
+  r('POST', 'a/:s/login', null, async c => {
+    if (!hit('adm:' + c.ip, 30, 3600e3) || !safeEq(c.p[0], adminPath())) bad('Not found', 404);
+    return doLogin(c, ['admin'], {ipMax: 8, emailMax: 8, lockMin: 30});
+  });
+  r('POST', 'logout', null, c => { if (c.u) logEvent(c.u, 'logout', '', {ip: c.ip}); c.headers['Set-Cookie'] = clearCookie(); return {ok: true}; });
+  r('POST', 'logout-all', 'any', c => { run('UPDATE users SET token_ver=token_ver+1 WHERE id=?', c.u.id); dropUser(c.u.id); c.headers['Set-Cookie'] = clearCookie(); return {ok: true}; });
+  r('GET', 'me', 'any', c => meOf(c.u.id));
+  r('PUT', 'me', 'any', c => {
+    const b = c.b;
+    run('UPDATE users SET name=?,phone=?,country=?,church=?,bio=?,email_optin=? WHERE id=?', v(b.name, 100) || c.u.name, v(b.phone, 40), v(b.country, 60), v(b.church, 120), v(b.bio, 600), +!!b.email_optin, c.u.id);
+    dropUser(c.u.id); return meOf(c.u.id);
+  });
+  r('POST', 'verify-email', null, c => { const id = useToken(c.b.token, 'verify'); run('UPDATE users SET email_verified=1 WHERE id=?', id); dropUser(id); return {ok: true}; });
+  r('POST', 'resend-verification', 'any', c => { throttle('rv:' + c.u.id, 3, 3600e3); if (!c.u.email_verified) sendVerify(c.u); return {ok: true}; });
+  r('POST', 'forgot', null, c => {
+    throttle('fg:' + c.ip, 10, 3600e3);
+    const u = get("SELECT id,name,email FROM users WHERE email=? AND active=1", v(c.b.email, 200).toLowerCase());
+    if (u) notify(u, 'Reset your password', 'Use the button below to choose a new password. The link works once and expires in 1 hour.', {text: 'Choose a new password', url: BASE + '/#reset/' + makeToken(u.id, 'reset', 3600e3)});
+    return {ok: true};
+  });
+  r('POST', 'reset', null, async c => {
+    const pw = String(c.b.password || ''); if (pw.length < 8) bad('Choose a password of 8 or more characters');
+    const id = useToken(c.b.token, 'reset');
+    run('UPDATE users SET pass=?,token_ver=token_ver+1,email_verified=1 WHERE id=?', await hashPw(pw), id); dropUser(id); return {ok: true};
+  });
+  r('POST', 'change-password', 'any', async c => {
+    throttle('cp:' + c.u.id, 8, 3600e3);
+    const row = get('SELECT pass FROM users WHERE id=?', c.u.id), next = String(c.b.next || '');
+    if (!(await checkPw(String(c.b.current || ''), row.pass))) bad('Your current password is wrong', 401);
+    if (next.length < 8) bad('Choose a new password of 8 or more characters');
+    run('UPDATE users SET pass=?,token_ver=token_ver+1 WHERE id=?', await hashPw(next), c.u.id); dropUser(c.u.id);
+    const u = get('SELECT id,token_ver,role FROM users WHERE id=?', c.u.id); c.headers['Set-Cookie'] = cookieFor(sign(u), u.role); return {ok: true};
+  });
+
+  // two-step login
+  r('POST', '2fa/setup', 'any', c => { const s = enc(crypto.randomBytes(20)); run('UPDATE users SET totp_secret=?,totp_on=0 WHERE id=?', s, c.u.id); dropUser(c.u.id); return {secret: s, uri: `otpauth://totp/Church%20Workers%20Academy:${encodeURIComponent(c.u.email)}?secret=${s}&issuer=Church%20Workers%20Academy`}; });
+  r('POST', '2fa/enable', 'any', c => { const row = get('SELECT totp_secret FROM users WHERE id=?', c.u.id); if (!row.totp_secret || !totpOk(row.totp_secret, c.b.code)) bad('That code is not right. Check your authenticator app.'); run('UPDATE users SET totp_on=1 WHERE id=?', c.u.id); dropUser(c.u.id); return {ok: true}; });
+  r('POST', '2fa/disable', 'any', async c => {
+    const row = get('SELECT pass,totp_secret FROM users WHERE id=?', c.u.id);
+    if (!(await checkPw(String(c.b.password || ''), row.pass)) || !totpOk(row.totp_secret, c.b.code)) bad('Password or code is wrong', 401);
+    run("UPDATE users SET totp_on=0,totp_secret='' WHERE id=?", c.u.id); dropUser(c.u.id); return {ok: true};
+  });
+
+  // your data
+  r('GET', 'me/export', 'any', c => {
+    const id = c.u.id;
+    const data = {exported: now(), user: get('SELECT id,name,email,role,phone,country,church,bio,created FROM users WHERE id=?', id), enrollments: all('SELECT * FROM enrollments WHERE user_id=?', id), applications: all('SELECT * FROM applications WHERE user_id=?', id),
+      payments: all('SELECT kind,amount,ref,status,created,paid_at FROM payments WHERE user_id=?', id), certificates: all('SELECT serial,issued,status FROM certificates WHERE user_id=?', id),
+      submissions: all('SELECT s.* FROM submissions s JOIN enrollments e ON e.id=s.enrollment_id WHERE e.user_id=?', id), activity: all('SELECT at,kind,detail,ref,ip FROM activity WHERE user_id=? ORDER BY id DESC LIMIT 5000', id), sessions: all('SELECT started,last_seen,ip,ua FROM sessions WHERE user_id=? ORDER BY id DESC LIMIT 500', id), study_time: all('SELECT day,program_id,module_id,seconds FROM time_spent WHERE user_id=?', id), forum: all('SELECT id,title,body,created FROM forum WHERE user_id=?', id)};
+    return new Raw({type: 'application/json', headers: {'Content-Disposition': 'attachment; filename="my-data.json"'}, body: JSON.stringify(data, null, 2)});
+  });
+  r('POST', 'me/delete-request', 'any', async c => {
+    const row = get('SELECT pass FROM users WHERE id=?', c.u.id);
+    if (!(await checkPw(String(c.b.password || ''), row.pass))) bad('Password is wrong', 401);
+    run('INSERT INTO messages(name,email,body) VALUES(?,?,?)', c.u.name, c.u.email, 'ACCOUNT DELETION REQUEST for user #' + c.u.id);
+    audit(c.u.id, 'delete-request', 'user:' + c.u.id); return {ok: true};
+  });
+
+  // push
+  r('POST', 'push/subscribe', 'any', c => {
+    const s = c.b; if (!/^https:\/\//.test(s.endpoint || '') || s.endpoint.length > 600) bad('Bad subscription');
+    run('INSERT INTO push_subs(user_id,endpoint,p256dh,auth) VALUES(?,?,?,?) ON CONFLICT(endpoint) DO UPDATE SET user_id=excluded.user_id', c.u.id, s.endpoint, v(s.keys && s.keys.p256dh, 200), v(s.keys && s.keys.auth, 100)); return {ok: true};
+  });
+  r('POST', 'push/unsubscribe', 'any', c => { run('DELETE FROM push_subs WHERE endpoint=? AND user_id=?', v(c.b.endpoint, 600), c.u.id); return {ok: true}; });
+
+  // public content
+  r('GET', 'programs', null, () => cached('programs', 30000, () => all('SELECT p.id,p.level,p.title,p.duration,p.fee,p.about,p.auto_admit,p.require_docs,p.prereq_id,q.title AS prereq FROM programs p LEFT JOIN programs q ON q.id=p.prereq_id WHERE p.active=1 ORDER BY p.pos,p.id')));
+  r('GET', 'programs/:id', null, c => {
+    const p = get('SELECT id,level,title,duration,fee,about,auto_admit,require_docs,pass_mark FROM programs WHERE id=? AND active=1', Number(c.p[0])); if (!p) bad('Programme not found', 404);
+    return {...p, modules: all('SELECT pos,title FROM modules WHERE program_id=? ORDER BY pos', p.id)};
+  });
+  r('GET', 'posts', null, () => cached('posts', 30000, () => all('SELECT id,title,body,created FROM posts ORDER BY id DESC LIMIT 20')));
+  r('GET', 'pages/:s', null, c => {
+    const p = get('SELECT slug,title,body FROM pages WHERE slug=?', c.p[0]); if (!p) bad('Page not found', 404);
+    const u = c.q.raw === '1' ? authUser(c.req) : null; // the editor asks for the text with its {{tokens}} still in it
+    return u && u.role === 'admin' ? p : {...p, body: fill(p.body)};
+  });
+  r('GET', 'policies', null, () => POLICIES.map(([slug, title, summary]) => ({slug, title, summary})));
+  r('POST', 'contact', null, c => {
+    throttle('ct:' + c.ip, 5, 3600e3);
+    if (!isEmail(v(c.b.email, 200)) || !v(c.b.body, 3000)) bad('Email and message are required');
+    const topic = ['Complaint', 'Appeal', 'Refund request', 'Data request'].includes(c.b.topic) ? c.b.topic : '';
+    const id = Number(run('INSERT INTO messages(name,email,body) VALUES(?,?,?)', v(c.b.name, 100), v(c.b.email, 200), (topic ? `[${topic}] ` : '') + v(c.b.body, 3000)).lastInsertRowid);
+    if (!topic) return {ok: true};
+    // a complaint, appeal, refund request or data request is acknowledged at once with a reference number
+    const ref = 'CWA-' + topic.slice(0, 3).toUpperCase() + '-' + String(id).padStart(5, '0');
+    notify({name: v(c.b.name, 100), email: v(c.b.email, 200)}, `We received your ${topic.toLowerCase()}`, `Thank you. We received your ${topic.toLowerCase()}.\n\nYour reference: ${ref}\n\nPlease quote it if you write to us again. We will acknowledge and answer it as our Complaints and Appeals Policy and Refund Policy describe.`, {text: 'Read the policies', url: BASE + '/#policies'});
+    return {ok: true, ref};
+  });
+  // public certificate check: the holder's name, the qualification, the date of issue, the serial number and the current status
+  const certOf = serial => get("SELECT c.serial,c.issued,c.status,u.name,p.title,p.level,p.cert_kind AS kind FROM certificates c JOIN users u ON u.id=c.user_id JOIN programs p ON p.id=c.program_id WHERE c.serial=?", String(serial || '').toUpperCase());
+  r('GET', 'verify/:s', null, c => {
+    throttle('vf:' + c.ip, 60, 600e3);
+    const x = certOf(c.p[0]);
+    if (!x || x.status === 'denied') bad('No certificate with that serial number', 404);
+    const base = {name: x.name, programme: x.title, level: x.level, kind: x.kind, issued: x.issued, serial: x.serial};
+    return x.status === 'valid' ? {valid: true, status: 'valid', ...base} : {valid: false, revoked: true, status: 'revoked', ...base};
+  });
+  // the QR code printed on a certificate: it opens the verification page for that serial number
+  r('GET', 'qr/:s', null, c => {
+    const x = certOf(String(c.p[0]).replace(/\.svg$/i, '')); if (!x || x.status === 'denied') bad('Not found', 404);
+    return new Raw({type: 'image/svg+xml', body: qrSvg(BASE + '/verify/' + x.serial, {scale: 4}), headers: {'Cache-Control': 'public, max-age=86400'}});
+  });
+}
