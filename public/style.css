@@ -1,5 +1,5 @@
 /* Church Workers Academy: "the prospectus".
-   The look of a theological college's printed matter: white paper, navy ink, a gold rule, a book serif for reading.
+   The look of a theological college's printed matter: white paper, navy ink, a forest-green rule, a book serif for reading.
    Burgundy is kept for one thing only: the step forward on a page (apply, pay, start, continue).
    Reading text and headings use Lora; buttons, forms and tables use the phone's own font, which costs nothing to download
    and has every letter students need (ẹ, ọ, ṣ) and the naira sign. */
@@ -18,8 +18,8 @@
 
 :root{
   --paper:#ffffff;--band:#f4f2ed;--card:#ffffff;--ink:#1c2331;--mute:#596171;--line:#e1ddd3;
-  --pri:#14284b;--pri2:#0c1a33;--sky:#eef1f7;--gold:#a8842f;--burg:#7a1f2e;--burg2:#5e1622;--onpri:#ffffff;
-  --ok:#1f6b3a;--warn:#93520a;--err:#a61b1b;--focus:#c9a24a;
+  --pri:#14284b;--pri2:#0c1a33;--sky:#eef1f7;--accent:#2f6b4f;--burg:#7a1f2e;--burg2:#5e1622;--onpri:#ffffff;
+  --ok:#1f6b3a;--warn:#93520a;--err:#a61b1b;--focus:#3f8f6a;
   --serif:Lora,"Noto Serif",Georgia,"Times New Roman",serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
   --wide:1080px;--measure:40em;--r:3px;
@@ -27,8 +27,8 @@
 }
 @media (prefers-color-scheme:dark){:root{
   --paper:#0e1522;--band:#131c2c;--card:#152033;--ink:#e9ecf2;--mute:#a7b0c2;--line:#27324a;
-  --pri:#b4c7ec;--pri2:#d6e0f4;--sky:#18233a;--gold:#d2b169;--burg:#b13a4e;--burg2:#c94a5f;--onpri:#0c1a33;
-  --ok:#6fd398;--warn:#f0b54a;--err:#f28b8b;--focus:#d2b169}}
+  --pri:#b4c7ec;--pri2:#d6e0f4;--sky:#18233a;--accent:#7fbf9e;--burg:#b13a4e;--burg2:#c94a5f;--onpri:#0c1a33;
+  --ok:#6fd398;--warn:#f0b54a;--err:#f28b8b;--focus:#7fbf9e}}
 
 /* ---------- base ---------- */
 *{box-sizing:border-box}
@@ -52,7 +52,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
 header{position:sticky;top:0;z-index:20;background:var(--card);border-top:3px solid var(--pri);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
 .bar{max-width:var(--wide);margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{display:flex;flex-direction:column;font:600 18px/1.15 var(--serif);color:var(--pri);text-decoration:none;min-width:0}
-.logo small{font:500 11.5px/1.2 var(--sans);letter-spacing:.02em;color:var(--mute);margin-top:4px;padding-top:4px;border-top:1px solid var(--gold);align-self:flex-start}
+.logo small{font:500 11.5px/1.2 var(--sans);letter-spacing:.02em;color:var(--mute);margin-top:4px;padding-top:4px;border-top:1px solid var(--accent);align-self:flex-start}
 .logo span{color:inherit}.hlogo{height:34px;width:auto;vertical-align:middle;margin-right:6px}
 #hr{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}#hr .btn{white-space:nowrap}
 .menu{display:none;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);color:var(--ink);font:600 14px var(--sans);padding:0 12px;min-height:40px;border-radius:var(--r);cursor:pointer}
@@ -60,7 +60,7 @@ header{position:sticky;top:0;z-index:20;background:var(--card);border-top:3px so
 nav{max-width:var(--wide);margin:auto;display:flex;flex-wrap:wrap;gap:2px;padding:0 8px}
 nav a,.dd>summary{white-space:nowrap;padding:9px 10px 10px;font-size:14.5px;color:var(--mute);text-decoration:none;border-bottom:2px solid transparent;position:relative}
 nav a:hover,.dd>summary:hover{color:var(--pri)}
-nav a.on,.dd.on>summary{color:var(--pri);font-weight:600;border-bottom-color:var(--gold)}
+nav a.on,.dd.on>summary{color:var(--pri);font-weight:600;border-bottom-color:var(--accent)}
 .dot{background:var(--burg);color:#fff;border-radius:99px;font-size:11px;padding:1px 6px;margin-left:4px}
 .dd{position:relative}.dd>summary{list-style:none;cursor:pointer;display:block}.dd>summary::-webkit-details-marker{display:none}.dd>summary::after{content:" \25BE";font-size:11px}
 .dd>div{position:absolute;z-index:30;top:100%;left:0;min-width:200px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 24px rgba(12,26,51,.14);padding:6px 0}
@@ -71,7 +71,7 @@ nav.hasdd{overflow:visible}
   nav{display:none;flex-direction:column;padding:4px 0 10px;border-top:1px solid var(--line)}
   nav.open{display:flex}
   nav a,.dd>summary{padding:12px 18px;font-size:16px;border-bottom:0;border-left:3px solid transparent}
-  nav a.on,.dd.on>summary{border-left-color:var(--gold)}
+  nav a.on,.dd.on>summary{border-left-color:var(--accent)}
   .dd>div{position:static;box-shadow:none;border:0;padding:0 0 4px 14px;min-width:0}
   #hr .who{display:none}
 }
@@ -140,14 +140,14 @@ dialog .hd{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;ju
 .front figure{margin:0}.front figure img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:var(--r)}
 @media (min-width:860px){.front{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;padding:44px 0 40px}}
 /* the intake notice: the one ornamented thing on the site, set like a printed notice board card */
-.notice{background:var(--card);border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px;padding:22px 22px 18px;margin:5px}
+.notice{background:var(--card);border:1px solid var(--accent);outline:1px solid var(--accent);outline-offset:4px;padding:22px 22px 18px;margin:5px}
 .notice h2{margin:0 0 6px;font-size:22px}
 .notice .when{font:600 20px/1.3 var(--serif);color:var(--pri);margin:2px 0 4px}
 .notice .left{font-size:14.5px;color:var(--mute);margin:0 0 14px}
 .notice .btn{width:100%}
 .notice dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14.5px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 .notice dt{color:var(--mute)}.notice dd{margin:0;font-weight:600}
-.rule{border:0;height:4px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);margin:0}
+.rule{border:0;height:4px;border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);margin:0}
 .sec{padding:36px 0 8px;border-top:1px solid var(--line);margin-top:30px}
 .front+.rule+.sec,.rule+.sec{border-top:0;margin-top:0}
 .sec>h2:first-child{margin-top:0}
@@ -157,13 +157,13 @@ dialog .hd{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;ju
 @media (min-width:760px){.ledger{grid-template-columns:repeat(3,1fr)}.ledger>div{padding:4px 26px 10px;border-top:0;border-left:1px solid var(--line)}.ledger>div:first-child{padding-left:0;border-left:0}}
 .steps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));counter-reset:s}
 .steps li{counter-increment:s;padding-top:8px;border-top:1px solid var(--pri)}
-.steps li::before{content:counter(s);font:600 30px/1 var(--serif);font-variant-numeric:oldstyle-nums;color:var(--gold);display:block;margin-bottom:6px}
+.steps li::before{content:counter(s);font:600 30px/1 var(--serif);font-variant-numeric:oldstyle-nums;color:var(--accent);display:block;margin-bottom:6px}
 .steps b{display:block;font:600 18px var(--serif);color:var(--pri);margin:0 0 2px}
 .shots{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin:24px 0 8px}
 .shots figure{margin:0}.shots img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:var(--r)}
 .shots figcaption{font-size:13.5px;color:var(--mute);margin-top:8px}
 @media (max-width:699px){.shots figure+figure{display:none}} /* one picture is enough on a phone; the others are never downloaded */
-.quote{font:italic 18px/1.6 var(--serif);border-left:2px solid var(--gold);padding:2px 0 2px 16px;margin:0}
+.quote{font:italic 18px/1.6 var(--serif);border-left:2px solid var(--accent);padding:2px 0 2px 16px;margin:0}
 .hub{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.hub ul{list-style:none;padding:0;margin:0}.hub li{border-top:1px solid var(--line);padding:10px 0}.hub li a{font-weight:600}.hub li span{display:block;font-size:13.5px;color:var(--mute)}
 .eyebrow{font-size:14px;color:var(--mute);margin:0 0 4px} /* kept for older pages; no capitals */
 
@@ -206,7 +206,7 @@ body.signed footer .fcols{display:none}body.signed footer .slim{display:flex}
 .prod .cover{width:100%;max-height:220px;object-fit:contain;background:var(--sky);border-radius:var(--r);margin-bottom:8px}.prod .cover.ph{height:120px;display:flex;align-items:center;justify-content:center;color:var(--mute)}
 .cert{background:#fff;color:#14213d;border:10px double #14284b;padding:34px 22px;text-align:center;border-radius:2px;max-width:760px;margin:auto}
 .cert h1{font-family:Georgia,"Times New Roman",serif;font-size:34px;color:#14284b}
-.cert .nm{font:italic 30px Georgia,"Times New Roman",serif;border-bottom:2px solid #a8842f;display:inline-block;padding:0 20px;margin:10px 0}
+.cert .nm{font:italic 30px Georgia,"Times New Roman",serif;border-bottom:2px solid #2f6b4f;display:inline-block;padding:0 20px;margin:10px 0}
 
 @media print{header,footer,nav,.wa,#banner,.noprint,#toast,.viewer{display:none!important}body{background:#fff;color:#000}main{padding:0}.cert{border-color:#000}}
 .notice.wide{margin:0 5px 30px;display:grid;gap:4px 28px;align-items:center}.notice.wide .btn{width:auto}

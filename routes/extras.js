@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {get, all, run, tx, ROOT, db} from '../lib/db.js';
-import {bad, v, isEmail, intOr, now, ngn, BASE, throttle, saveStream, sniff, Raw, setting, setSetting, audit, toCsv, adminPath, adminPathLocked, rid} from '../lib/core.js';
+import {bad, v, isEmail, intOr, now, BASE, throttle, saveStream, sniff, Raw, setting, setSetting, audit, toCsv, adminPath, adminPathLocked, rid} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
 import {hasAccess, canProg, scope, paystackOn, devPay, initPay, newPayment, ensureStudentNo, progressOf} from '../lib/domain.js';
 import {paceOf} from './growth.js';
@@ -66,7 +66,7 @@ export default function (r) {
     throttle('sp:' + c.u.id, 10, 3600e3);
     if (!paystackOn() && !devPay()) bad('Online payment is not set up yet. Please contact the school.', 503);
     const prog = get('SELECT * FROM programs WHERE id=? AND active=1', Number(c.b.program_id)); if (!prog) bad('Choose a programme');
-    if (prog.fee < 100) bad('This programme has no fee to sponsor');
+    if (prog.fee <= 0) bad('This programme has no fee to sponsor');
     const emails = [...new Set(String(c.b.emails || '').split(/[\s,;]+/).map(x => x.trim().toLowerCase()).filter(Boolean))];
     if (emails.some(e => !isEmail(e))) bad('One of the email addresses is not valid');
     const seats = Math.max(intOr(c.b.seats, 0, 0, 200), emails.length); if (seats < 1 || seats > 200) bad('Choose between 1 and 200 places');

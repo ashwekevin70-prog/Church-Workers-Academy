@@ -189,7 +189,7 @@ test('paystack webhook is signed and idempotent', async () => {
   const p = await F('POST', 'pay/start', {enrollment_id: a.j.enrollment_id});
   process.env.PAYSTACK_SECRET = 'sk_test_x';
   try {
-    const body = JSON.stringify({event: 'charge.success', data: {reference: p.j.ref, amount: 1500000, currency: 'NGN'}});
+    const body = JSON.stringify({event: 'charge.success', data: {reference: p.j.ref, amount: 1500000, currency: 'USD'}});
     const hit = sig => fetch(base + '/api/paystack/webhook', {method: 'POST', headers: {'content-type': 'application/json', 'x-paystack-signature': sig}, body});
     assert.equal((await hit('bad')).status, 401);
     assert.equal((await F('GET', 'learn/courses')).j[0].status, 'pending_payment');

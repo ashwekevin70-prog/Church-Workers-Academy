@@ -235,7 +235,7 @@ test('donations: purposes, messages, receipts and the public impact figures', as
   const c = client(), r = await c('POST', 'give', {amount: 5000, purpose: 'Library', name: 'Ada Giver', email: 'ada.giver@example.org', message: 'God bless the work'}); assert.equal(r.s, 200, JSON.stringify(r.j)); assert.ok(r.j.ref);
   const row = get('SELECT * FROM payments WHERE ref=?', r.j.ref); assert.equal(row.purpose, 'Library'); assert.equal(row.note, 'God bless the work'); assert.equal(row.amount, 5000);
   const other = await c('POST', 'give', {amount: 2000, purpose: '<script>x</script>', name: 'Odd', email: 'odd@example.org'}); assert.equal(get('SELECT purpose FROM payments WHERE ref=?', other.j.ref).purpose, 'Scholarship fund', 'an unknown purpose becomes the first one');
-  assert.equal((await c('POST', 'give', {amount: 50, name: 'x', email: 'x@y.org'})).s, 400, 'too small'); assert.equal((await c('POST', 'give', {amount: 5000, name: 'x', email: 'bad'})).s, 400);
+  assert.equal((await c('POST', 'give', {amount: 0, name: 'x', email: 'x@y.org'})).s, 400, 'too small'); assert.equal((await c('POST', 'give', {amount: 5000, name: 'x', email: 'bad'})).s, 400);
   await c('POST', 'pay/dev-confirm', {ref: r.j.ref}); await c('POST', 'pay/dev-confirm', {ref: other.j.ref});
   assert.ok(all("SELECT 1 FROM mail_outbox WHERE to_email='ada.giver@example.org'").length, 'a receipt is emailed');
   const d = (await adminC('GET', 'admin/donations')).j; assert.ok(d.by_purpose.some(x => x.purpose === 'Library' && x.total === 5000)); assert.ok(d.recent.some(x => x.note === 'God bless the work'));
@@ -245,7 +245,7 @@ test('donations: purposes, messages, receipts and the public impact figures', as
 
 test('the store: digital, printed and outside books, checked totals, stock and downloads', async () => {
   const mk = async b => { const r = await adminC('POST', 'admin/products', b); assert.equal(r.s, 200, JSON.stringify(r.j)); return r.j.id; };
-  assert.equal((await adminC('POST', 'admin/products', {title: 'X', kind: 'digital', price: 50})).s, 400, 'prices under 100 naira are refused'); assert.equal((await adminC('POST', 'admin/products', {title: 'Bad link', kind: 'external', price: 0, link: 'javascript:alert(1)'})).s, 400);
+  assert.equal((await adminC('POST', 'admin/products', {title: 'X', kind: 'digital', price: 0.5})).s, 400, 'prices must be whole dollars'); assert.equal((await adminC('POST', 'admin/products', {title: 'Bad link', kind: 'external', price: 0, link: 'javascript:alert(1)'})).s, 400);
   const dig = await mk({title: 'Faithful Stewards', author: 'Kevin Ashwe', kind: 'digital', price: 3000, description: 'A short book.'}), phys = await mk({title: 'The Ministry of Helps', kind: 'physical', price: 5000, stock: 2}), ext = await mk({title: 'On Amazon', kind: 'external', price: 0, link: 'https://amazon.com/dp/123'});
   const pub = (await client()('GET', 'store/products')).j; assert.equal(pub.length, 3); assert.ok(pub.every(p => !('file' in p) && !('stock' in p)), 'no private fields'); assert.equal(pub.find(p => p.id === ext).link, 'https://amazon.com/dp/123'); assert.equal(pub.find(p => p.id === dig).link, '');
   const co = client(), body = {name: 'Buyer One', email: 'buyer@example.org', items: [{id: dig, qty: 5}, {id: phys, qty: 1}], phone: '08030000000', address: '12 Church Road, Bwari, Abuja'};

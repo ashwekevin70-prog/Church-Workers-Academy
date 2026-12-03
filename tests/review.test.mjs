@@ -133,6 +133,7 @@ test('students in every country: names are stored one way, greeted as they ask, 
   try {
     Date.now = () => Date.parse('2027-05-01T08:00:00Z'); // already 1 May in Lagos, still 30 April in Honolulu
     assert.equal(R.runState(e).state, 'open', 'the last day is not cut short for students west of Nigeria');
+    const {openUntil} = R; assert.equal(openUntil() < '2027-05-01', true, 'the hourly closing job waits for Honolulu too');
     Date.now = () => Date.parse('2027-05-01T12:30:00Z'); assert.equal(R.runState(e).state, 'ended');
     Date.now = () => Date.parse('2027-03-31T11:00:00Z'); // 1 April has begun in Auckland
     assert.equal(R.runState(e).state, 'open', 'students east of Nigeria start on their own first day');
@@ -144,6 +145,13 @@ test('the Director dashboard is built once and shared for 5 minutes', async () =
   const a = D.cachedOverview(), b = D.cachedOverview(); assert.equal(a, b, 'the second visit uses the kept copy');
   assert.equal(D.cachedOverview(true), a, 'refresh is ignored within 15 seconds');
   const real = Date.now; try { Date.now = () => real() + 20e3; assert.notEqual(D.cachedOverview(true), a, 'refresh builds a new copy'); } finally { Date.now = real; }
+});
+
+test('prices are in US dollars everywhere', async () => {
+  assert.equal(core.money(1250), '$1,250'); assert.equal(core.CURRENCY, 'USD');
+  const {PROGRAMS} = await import('../lib/catalog.js'); assert.ok(PROGRAMS.every(p => p.fee >= 0 && p.fee < 1000), 'catalogue fees are dollar amounts, not naira');
+  const src = ['lib/domain.js', 'routes/student.js', 'public/app.js', 'public/more.js', 'public/staff.js', 'server.js'].map(f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8')).join('\n').replace(/^.*look like naira.*$|^.*still holds naira.*$/gm, ''); // the start-up warning about old naira fees may say the word
+  assert.doesNotMatch(src, /'NGN'|\\u20A6|₦|naira/i, 'no naira left in the code');
 });
 
 test('shutdown', () => { srv.close(); setTimeout(() => process.exit(0), 100); });

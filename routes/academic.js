@@ -2,7 +2,7 @@
 // graduation eligibility, lecturer workload, refunds and backups. The Academy is self-paced: there are no semesters or sessions,
 // students are registered for every course of their programme, and results appear straight after each exam.
 import {get, all, run, tx} from '../lib/db.js';
-import {bad, v, intOr, now, BASE, audit, setSetting, setting, callName} from '../lib/core.js';
+import {bad, v, intOr, now, BASE, audit, setSetting, setting, callName, money} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
 import {courseScore, moduleBlock, progressOf, tryIssue, transcriptData, paystackOn, ps, examLive, assignmentsOf} from '../lib/domain.js';
 import {runState, runLabel} from '../lib/runs.js';
@@ -154,7 +154,7 @@ export default function (r) {
       run('UPDATE enrollments SET amount_paid=?,status=? WHERE id=?', paid, e.status === 'active' && paid < e.amount_due ? 'withdrawn' : e.status, e.id);
     });
     const u = get('SELECT id,name,email FROM users WHERE id=?', p.user_id);
-    if (u) notify(u, 'Your refund', `We have refunded ${p.amount} NGN for your tuition.${mode === 'paystack' ? ' It goes back to the card or bank account you paid with. Your bank may take a few days to show it.' : ' We will send it to you by bank transfer. Please reply to this email with your account details if we have not contacted you.'}\n\nYour place has been closed. You are welcome to apply again at any time.`);
+    if (u) notify(u, 'Your refund', `We have refunded ${money(p.amount)} for your tuition.${mode === 'paystack' ? ' It goes back to the card or bank account you paid with. Your bank may take a few days to show it.' : ' We will send it to you by bank transfer. Please reply to this email with your account details if we have not contacted you.'}\n\nYour place has been closed. You are welcome to apply again at any time.`);
     audit(c.u.id, 'refund', 'pay:' + p.id, `${p.amount} ${mode} ${reason}`); bust(); return {ok: true, mode};
   });
   r('GET', 'admin/refunds', ADMIN, () => all('SELECT f.id,f.amount,f.reason,f.mode,f.created,p.ref,u.name FROM refunds f JOIN payments p ON p.id=f.payment_id LEFT JOIN users u ON u.id=p.user_id ORDER BY f.id DESC LIMIT 100'));

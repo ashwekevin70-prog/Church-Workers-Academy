@@ -1,4 +1,4 @@
-{"name":"church-workers-academy","version": "3.4.3","type":"module","private":true,
+{"name":"church-workers-academy","version": "3.5.0","type":"module","private":true,
 "engines":{"node":">=22.13"},
 "scripts":{"start":"node server.js","test":"DEV_PAY=1 SEED_SAMPLE=1 node --test tests/api.test.mjs tests/features.test.mjs tests/portals.test.mjs tests/growth.test.mjs tests/flow.test.mjs tests/routes.test.mjs tests/standards.test.mjs tests/academic.test.mjs tests/payments.test.mjs tests/v33.test.mjs tests/runs.test.mjs tests/v34.test.mjs tests/security.test.mjs tests/review.test.mjs && DEV_PAY=1 node --test tests/catalogue.test.mjs","pack":"node scripts/pack.mjs","check":"node tests/check.mjs",
 "load":"node tests/load.mjs","lint":"eslint ."},

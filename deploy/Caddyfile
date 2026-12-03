@@ -1,0 +1,19 @@
+# Caddy serves HTTPS and passes visits to the app on 127.0.0.1:3000.
+# The setup script writes this to /etc/caddy/Caddyfile with your domain in place of DOMAIN.
+# With Cloudflare in front, the setup script adds a "tls" line that uses your Cloudflare Origin Certificate.
+
+DOMAIN {
+	encode zstd gzip
+	# handouts and digital books can be up to 60 MB
+	request_body {
+		max_size 64MB
+	}
+	reverse_proxy 127.0.0.1:3000
+	log {
+		output file /var/log/caddy/cwa.log {
+			roll_size 20MiB
+			roll_keep 5
+		}
+	}
+	#TLS#
+}

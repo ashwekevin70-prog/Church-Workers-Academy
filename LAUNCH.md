@@ -1,9 +1,11 @@
 # Launch checklist
 
+Putting the site on Hostinger: follow `DEPLOY_HOSTINGER.md` first, then this list.
+
 Do these before real students pay. Tick each one.
 
 ## Test with real keys (about an hour)
-- [ ] Add PAYSTACK_SECRET, set the webhook, then make one real small payment as a student. Check the classes open and the receipt email arrives.
+- [ ] Ask Paystack to switch on USD (prices are in US dollars). Add PAYSTACK_SECRET, set the webhook, then make one real small payment as a student. Check the classes open and the receipt email arrives.
 - [ ] Add RESEND_API_KEY or BREVO_API_KEY and verify your sending domain (SPF and DKIM). Register with a Gmail address and check the confirmation email is not in spam.
 - [ ] On your own phone: log in, Profile > turn on notifications, then post a test announcement. Confirm the pop-up appears. On iPhone, add the site to the Home Screen first.
 - [ ] Test the unsubscribe link in a received announcement.
@@ -11,10 +13,10 @@ Do these before real students pay. Tick each one.
 
 ## Your content
 - [ ] Settings: WhatsApp number and group link, contact email, certificate signer, logo and signature.
-- [ ] Programmes: real fees, pass marks, prerequisites, credit units and terms for degrees.
+- [ ] Programmes: real fees in US dollars (the starting fees are placeholders), pass marks, prerequisites, credit units and terms for degrees.
 - [ ] Modules: PDF handouts, Vimeo or YouTube links, audio, quizzes, assignments.
 - [ ] Content pages: About, Admissions, FAQ, When you can start, scholarships, statement of faith, accreditation (say only what is true).
-- [ ] Have a lawyer review Privacy, Terms and Refunds. Ask them whether you must register with Nigeria's data protection regulator (NDPC).
+- [ ] Have a lawyer review Privacy, Terms and Refunds. Students come from many countries and the server is in the USA. Ask them: must you register with Nigeria's NDPC and appoint a Data Protection Officer; do you need a representative in the EU or UK once you have many students there; and are standard contractual clauses needed with Hostinger and your other providers.
 
 ## Videos
 - [ ] On Vimeo choose "Hide from Vimeo", limit playback to your domain and turn downloads off. These domain controls need a paid Vimeo plan.
@@ -25,7 +27,7 @@ Do these before real students pay. Tick each one.
 - [ ] Change the admin password and turn on 2-step login for the admin and each lecturer (required in production).
 - [ ] Optional but strong: restrict the admin address to your own IP or put it behind Cloudflare Access.
 - [ ] Set up encrypted off-site backups (BACKUP_PASSPHRASE and BACKUP_S3_* in `.env.example`), then Admin > Backups > "Back up and test restore" must show OK twice. Store the passphrase in two safe places. Read `DISASTER_RECOVERY.md`.
-- [ ] Review all 12 policies under Admin > Content with your leadership (and a Nigerian lawyer for Privacy, Terms and Refund). Set the refund window under Admin > Academic.
+- [ ] Review all 12 policies under Admin > Content with your leadership (and a lawyer for Privacy, Terms and Refund). Set the refund window under Admin > Academic.
 - [ ] Open Admin > Academic and check the **Course readiness** list. Do not open a programme to students until its courses have a teaching handout, objectives, a practical assignment and an approved exam. Set the refund window (default 24 hours after registration).
 - [ ] Open Admin > Exams and read every machine-written exam question by question (biblical accuracy, the right answer, ambiguity, difficulty, coverage of the course objectives), then press **Approve**. Students cannot take an exam until it is approved.
 - [ ] Video lectures: host them on Vimeo or YouTube as private or unlisted, with downloads switched off and embedding limited to your site. Audio and videos are stream-only inside the Academy; handouts are view-only. Nothing can fully stop a determined person recording their own screen.

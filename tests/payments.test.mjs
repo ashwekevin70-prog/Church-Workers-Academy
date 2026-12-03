@@ -32,7 +32,7 @@ async function pay(c, pid) {
   const p = await c('POST', 'pay/start', {enrollment_id: a.j.enrollment_id}); await c('POST', 'pay/dev-confirm', {ref: p.j.ref}); return a.j;
 }
 const sign = body => crypto.createHmac('sha512', 'sk_test_x').update(body).digest('hex');
-const hook = (ref, amount) => { const body = JSON.stringify({event: 'charge.success', data: {reference: ref, amount, currency: 'NGN'}}); return fetch(base + '/api/paystack/webhook', {method: 'POST', headers: {'content-type': 'application/json', 'x-paystack-signature': sign(body)}, body}); };
+const hook = (ref, amount) => { const body = JSON.stringify({event: 'charge.success', data: {reference: ref, amount, currency: 'USD'}}); return fetch(base + '/api/paystack/webhook', {method: 'POST', headers: {'content-type': 'application/json', 'x-paystack-signature': sign(body)}, body}); };
 const status = async c => (await c('GET', 'learn/courses')).j[0];
 
 test('payment: success', async () => {

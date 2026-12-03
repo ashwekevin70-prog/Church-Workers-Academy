@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {get, all, run, tx, ROOT} from '../lib/db.js';
-import {bad, v, isEmail, isUrl, intOr, now, ngn, BASE, throttle, saveStream, sniff, rid, Raw, setting, audit, callName} from '../lib/core.js';
+import {bad, v, isEmail, isUrl, intOr, now, money, BASE, throttle, saveStream, sniff, rid, Raw, setting, audit, callName} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
 import {newPayment, initPay, paystackOn, devPay, hooks, settle} from '../lib/domain.js';
 import {logEvent} from '../lib/activity.js';
@@ -41,7 +41,7 @@ export default function (r) {
     }
     const address = v(b.address, 400), phone = v(b.phone, 40);
     if (physical && (address.length < 10 || phone.length < 6)) bad('Printed books need your delivery address and a phone number');
-    const subtotal = lines.reduce((t, l) => t + l.p.price * l.qty, 0), shipping = physical ? intOr(setting('store_shipping', '0'), 0, 0, 1e6) : 0, total = subtotal + shipping;
+    const subtotal = lines.reduce((t, l) => t + l.p.price * l.qty, 0), shipping = physical ? intOr(setting('store_shipping', '0'), 0, 0, 1e4) : 0, total = subtotal + shipping;
     const pay = total > 0, ref = pay ? newPayment({kind: 'store', user_id: c.u ? c.u.id : null, name, email, purpose: 'Book order', amount: total, provider: paystackOn() ? 'paystack' : 'dev'}) : 'FREE' + rid(7).toUpperCase(), token = rid(14);
     if (pay && !paystackOn() && !devPay()) bad('The store is not taking payment yet. Please contact the school.', 503);
     const orderId = tx(() => {
@@ -49,7 +49,7 @@ export default function (r) {
       for (const l of lines) run('INSERT INTO order_items(order_id,product_id,title,price,qty,kind) VALUES(?,?,?,?,?,?)', id, l.p.id, l.p.title, l.p.price, l.qty, l.p.kind);
       return id;
     });
-    if (c.u) logEvent(c.u, 'order_placed', `${ngn(total)} (${lines.length} item${lines.length > 1 ? 's' : ''})`, {ref, ip: c.ip});
+    if (c.u) logEvent(c.u, 'order_placed', `${money(total)} (${lines.length} item${lines.length > 1 ? 's' : ''})`, {ref, ip: c.ip});
     if (!pay) { run("UPDATE orders SET status='paid',paid_at=? WHERE id=?", now(), orderId); hooks.storePaid && hooks.storePaid(ref); return {ref, token, free: true}; }
     return paystackOn() ? {ref, token, url: await initPay(email, total, ref, {store: token})} : {ref, token, dev: true};
   });
@@ -72,17 +72,17 @@ export default function (r) {
   hooks.storePaid = ref => {
     const o = get('SELECT * FROM orders WHERE ref=?', ref); if (!o) return;
     const items = all('SELECT title,qty,price,kind FROM order_items WHERE order_id=?', o.id), digital = items.some(i => i.kind === 'digital'), physical = items.some(i => i.kind === 'physical');
-    const lines = items.map(i => `${i.title} x ${i.qty}: ${ngn(i.price * i.qty)}`).join('\n');
-    notify({name: o.name, email: o.email}, 'Your book order is confirmed', `Thank you, ${callName(o)}. We received your order.\n\n${lines}${o.shipping ? '\nDelivery: ' + ngn(o.shipping) : ''}\nTotal: ${ngn(o.total)}\n\n${digital ? 'Your digital books are ready to download from the link below. Keep this email, the link is your proof of purchase.\n' : ''}${physical ? 'Your printed books will be posted to: ' + o.address + '. We will email you when they are on the way.' : ''}`, {text: digital ? 'Download my books' : 'View my order', url: BASE + '/#order/' + o.token});
+    const lines = items.map(i => `${i.title} x ${i.qty}: ${money(i.price * i.qty)}`).join('\n');
+    notify({name: o.name, email: o.email}, 'Your book order is confirmed', `Thank you, ${callName(o)}. We received your order.\n\n${lines}${o.shipping ? '\nDelivery: ' + money(o.shipping) : ''}\nTotal: ${money(o.total)}\n\n${digital ? 'Your digital books are ready to download from the link below. Keep this email, the link is your proof of purchase.\n' : ''}${physical ? 'Your printed books will be posted to: ' + o.address + '. We will email you when they are on the way.' : ''}`, {text: digital ? 'Download my books' : 'View my order', url: BASE + '/#order/' + o.token});
   };
 
   // ---- admin ----
   const prod = c => { const p = get('SELECT * FROM products WHERE id=?', Number(c.p[0])); if (!p) bad('Not found', 404); return p; };
   const fields = b => {
     const kind = ['digital', 'physical', 'external'].includes(b.kind) ? b.kind : 'digital', title = v(b.title, 160); if (title.length < 2) bad('Give the book a title');
-    const price = Number(b.price); if (!Number.isInteger(price) || price < 0 || price > 1e7) bad('The price must be a whole number of naira');
+    const price = Number(b.price); if (!Number.isInteger(price) || price < 0 || price > 1e5) bad('The price must be a whole number of dollars');
     const link = v(b.link, 500); if (kind === 'external' && !isUrl(link)) bad('A link to buy the book must start with https://');
-    if (kind !== 'external' && price < 100 && price !== 0) bad('A price must be 100 naira or more, or 0 for a free book');
+    if (kind !== 'external' && price < 1 && price !== 0) bad('A price must be 1 dollar or more, or 0 for a free book');
     const stock = kind === 'physical' && b.stock !== '' && b.stock != null ? Number(b.stock) : -1; if (kind === 'physical' && stock !== -1 && (!Number.isInteger(stock) || stock < 0 || stock > 1e6)) bad('Stock must be a whole number, or empty for no limit');
     return {kind, title, author: v(b.author, 120), description: v(b.description, 2000), price: kind === 'external' && !price ? 0 : price, link: kind === 'external' ? link : '', stock, active: b.active === false || b.active === 0 ? 0 : 1};
   };

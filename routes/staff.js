@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {get, all, run, tx, ROOT} from '../lib/db.js';
-import {bad, v, isEmail, isUrl, setting, setSetting, hashPw, makeToken, saveStream, sniff, rid, now, Raw, intOr, BASE, audit, toCsv, dropUser, ngn, callName} from '../lib/core.js';
+import {bad, v, isEmail, isUrl, setting, setSetting, hashPw, makeToken, saveStream, sniff, rid, now, Raw, intOr, BASE, audit, toCsv, dropUser, money, callName} from '../lib/core.js';
 import {notify, notifyMany, mailEnabled} from '../lib/mail.js';
 import {pushTo} from '../lib/push.js';
 import {scope, canProg, staffIds, newEnrollment, validQuiz, validAssignments, assignmentsOf, progressOf, tryIssue, newPayment, settle, recipients, pushIds, feeFor, firstPart} from '../lib/domain.js';
@@ -57,7 +57,7 @@ export default function (r) {
       const pick = prog.fee > 0 && runsOn() ? (findRun(a.intake) || upcomingRuns(todayISO(), 1)[0]) : null, enr = newEnrollment(a.user_id, prog, !!c.b.waive && c.u.role === 'admin', note, pick);
       run("UPDATE applications SET status='approved',enrollment_id=?,reason=? WHERE id=?", enr.id, note, a.id);
       if (enr.status === 'active') notify(user, 'You are admitted', `You have been admitted to ${prog.title}. ${classesLine(enr)}`, {text: 'Start learning', url: BASE + '/#course/' + enr.id});
-      else notify(user, 'You are admitted. Pay to start', `You have been admitted to ${prog.title}. Pay the tuition of ${ngn(enr.amount_due)} to confirm your place. Your classes open on the first day of your intake.`, {text: 'Pay and start', url: BASE + '/#pay/' + enr.id});
+      else notify(user, 'You are admitted. Pay to start', `You have been admitted to ${prog.title}. Pay the tuition of ${money(enr.amount_due)} to confirm your place. Your classes open on the first day of your intake.`, {text: 'Pay and start', url: BASE + '/#pay/' + enr.id});
     } else bad('Choose approve or reject');
     audit(c.u.id, 'application-' + c.b.status, 'app:' + a.id, note); return {ok: true};
   });
@@ -79,7 +79,7 @@ export default function (r) {
     return {items, total: get(`SELECT COUNT(*) AS n FROM users u WHERE u.role='student' AND (u.name LIKE ? OR u.email LIKE ?)${sc}`, like, like).n};
   });
   r('GET', 'staff/students/:id', STAFFD, c => {
-    const id = Number(c.p[0]), u = get('SELECT id,name,email,student_no,phone,country,church,created,email_verified,active,removed_at,removed_reason FROM users WHERE id=?', id); if (!u) bad('Not found', 404);
+    const id = Number(c.p[0]), u = get('SELECT id,name,known_as,email,student_no,phone,country,church,created,email_verified,active,removed_at,removed_reason FROM users WHERE id=?', id); if (!u) bad('Not found', 404);
     const enr = all(`SELECT e.*,p.title,cert.serial,cert.status AS cert_status,cert.reason AS cert_reason FROM enrollments e JOIN programs p ON p.id=e.program_id LEFT JOIN certificates cert ON cert.enrollment_id=e.id WHERE e.user_id=?${scope(c.u, 'e.program_id')} ORDER BY e.id DESC`, id).map(e => { const pr = progressOf(e.id, e.program_id); return {...e, ...pr, pace: paceOf(e, pr.total, pr.done), mentor: e.mentor_id ? (get('SELECT name FROM users WHERE id=?', e.mentor_id) || {}).name || null : null}; });
     if (c.u.role !== 'admin' && !enr.length) bad('Not allowed', 403);
     return {user: u, enrollments: enr, docs: all('SELECT id,orig,mime FROM user_docs WHERE user_id=?', id),
@@ -104,7 +104,7 @@ export default function (r) {
     const repeat = !!c.b.repeat;
     tx(() => { run('DELETE FROM certificates WHERE enrollment_id=?', e.id); run("INSERT INTO certificates(enrollment_id,user_id,program_id,serial,status,reason,by_user) VALUES(?,?,?,NULL,'denied',?,?)", e.id, e.user_id, e.program_id, reason, c.u.id); if (repeat) run("UPDATE enrollments SET status='repeat' WHERE id=?", e.id); });
     const prog = get('SELECT * FROM programs WHERE id=?', e.program_id), fee = Math.ceil(prog.fee * Number(setting('repeat_percent', '75')) / 100);
-    notify(userOf(e.user_id), 'Certificate decision', `We could not issue your certificate for ${prog.title}.\n\nReason: ${reason}${repeat ? `\n\nYou may repeat the programme at ${setting('repeat_percent', '75')}% of the fee (${ngn(fee)}). Apply again from your account.` : ''}`);
+    notify(userOf(e.user_id), 'Certificate decision', `We could not issue your certificate for ${prog.title}.\n\nReason: ${reason}${repeat ? `\n\nYou may repeat the programme at ${setting('repeat_percent', '75')}% of the fee (${money(fee)}). Apply again from your account.` : ''}`);
     audit(c.u.id, 'deny-cert' + (repeat ? '+repeat' : ''), 'enr:' + e.id, reason); return {ok: true};
   });
   r('POST', 'admin/enrollments/:id/approve-cert', ADMIN, c => {
@@ -122,7 +122,7 @@ export default function (r) {
   r('POST', 'admin/enrollments/:id/mark-paid', ADMIN, c => {
     const e = enrOr404(c.p[0]), amt = intOr(c.b.amount, e.amount_due - e.amount_paid, 1, 1e9);
     const ref = newPayment({user_id: e.user_id, enrollment_id: e.id, kind: 'tuition', amount: amt, provider: 'manual', note: v(c.b.note, 200)});
-    settle(ref); audit(c.u.id, 'mark-paid', 'enr:' + e.id, ngn(amt)); return {ok: true};
+    settle(ref); audit(c.u.id, 'mark-paid', 'enr:' + e.id, money(amt)); return {ok: true};
   });
   r('POST', 'admin/enroll', ADMIN, c => {
     const u = get('SELECT id,name,email FROM users WHERE email=?', v(c.b.email, 200).toLowerCase()); if (!u) bad('No account with that email. Ask them to register first.', 404);

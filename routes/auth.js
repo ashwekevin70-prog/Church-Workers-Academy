@@ -52,7 +52,7 @@ export default function (r) {
     if (had && had.removed_at) bad('This email belongs to a student whose account was closed. Please contact the school and we will reopen it with your earlier record.', 409);
     if (had) bad('That email is already registered. Try logging in.', 409);
     const verified = mailEnabled() ? 0 : 1; let id;
-    try { id = Number(run('INSERT INTO users(name,email,pass,email_verified,consent_at) VALUES(?,?,?,?,?)', name, email, await hashPw(pw), verified, now()).lastInsertRowid); }
+    try { id = Number(run('INSERT INTO users(name,known_as,email,pass,email_verified,consent_at) VALUES(?,?,?,?,?,?)', name, v(c.b.known_as, 40), email, await hashPw(pw), verified, now()).lastInsertRowid); }
     catch { bad('That email is already registered. Try logging in.', 409); }
     if (!verified) sendVerify({id, name, email});
     login(c, id); logEvent({id}, 'register', '', {ip: c.ip}); startSession({id}, c.ip, String(c.req.headers['user-agent'] || '')); return meOf(id);

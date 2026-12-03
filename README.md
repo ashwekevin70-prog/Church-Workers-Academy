@@ -8,6 +8,8 @@ Zero dependencies. Needs **Node 22.13 or newer**. Data lives in one SQLite file 
 Open http://localhost:3000. The server prints your **secret admin sign-in address** when it starts (see below). Without a Paystack or email key emails are logged, not sent. To try simulated payments on your own computer, also set `DEV_PAY=1` (it is ignored when `NODE_ENV=production`, and it must never be set on a public server). Without it, and without a Paystack key, payment is simply unavailable.
 
 ## Go live checklist
+**On Hostinger:** follow `DEPLOY_HOSTINGER.md`. It sets up everything below with one script (`deploy/hostinger-setup.sh`) and updates with `deploy/update.sh`.
+
 0. Start from a clean copy: never deploy a folder that holds an `academy.db` or `backups/` from testing. `ADMIN_EMAIL` and `ADMIN_PASSWORD` are used only on an empty database, and in production the server refuses to start while any admin still has the built-in first-run password. Build the zip you share with `npm run pack`.
 1. Copy `.env.example`, fill it in (APP_SECRET, BASE_URL, ADMIN_*, PAYSTACK_SECRET, RESEND_API_KEY or BREVO_API_KEY, MAIL_FROM) and set NODE_ENV=production.
 2. Put it behind HTTPS. Easiest: Caddy (`academy.yourdomain.org { reverse_proxy localhost:3000 }`) or Cloudflare. Set TRUST_PROXY=1 behind Caddy or nginx (use 2 if there are two proxies), or TRUST_PROXY=cloudflare behind Cloudflare with the server firewalled to Cloudflare only.
@@ -15,7 +17,7 @@ Open http://localhost:3000. The server prints your **secret admin sign-in addres
 4. Email: verify your sending domain with Resend or Brevo (SPF/DKIM) so mail reaches inboxes.
 5. Mount a persistent disk for DATA_DIR (database, uploaded PDFs, nightly backups). Docker: `docker build -t cwa . && docker run -p 3000:3000 -v cwa-data:/data --env-file .env cwa`.
 6. In Admin > Content, replace the draft Privacy Policy and Terms (have a lawyer review), add your statement of faith and accreditation.
-7. In Admin > Programmes, set real tuition fees (the seeded fees are samples) and add your modules.
+7. In Admin > Programmes, set real tuition fees in US dollars (the seeded fees are samples) and add your modules. Paystack must have USD switched on for your business.
 
 ## Three sign-in doors
 - **Students**: `Student login` on the site. Students only.
@@ -60,7 +62,8 @@ Every programme (Certificate, Diploma, Advanced Diploma, Executive Diploma) last
 - Sign-ups and logins cost CPU on purpose (password hashing, scrypt N=2^15, r=8, p=3, about 0.2 second and 32 MB of memory each): roughly 5 per second per CPU core. When an intake opens and a few hundred students log in within minutes, they queue for a short time and then stay logged in; give the server at least 2 CPU cores and 1 GB of memory. Older, lighter hashes keep working and are upgraded at the student's next login.
 - One server comfortably serves thousands of active students. **Run one copy of the app.** It keeps three things in memory: the login rate limits, a 10-second cache of signed-in users, and short response caches. With several copies, rate limits would be counted per copy, and a student you suspend or remove could stay signed in on another copy for up to 10 seconds. The scheduled jobs (closing ended intakes, intake reminders, weekly nudges) record what they did in the database, so running one twice does not send duplicates. The database is one SQLite file with automatic backups. If you ever outgrow this, move the database to Postgres and keep the rate limits and caches in a shared store before running several copies.
 
-## Design notes (v3.4.3)
+## Design notes (v3.4.3, v3.5)
+- Colours: navy ink, burgundy for the step forward, and a forest-green rule (`--accent`) for frames and lines.
 - One stylesheet, `public/style.css`, with the colours and fonts as variables at the top. Burgundy (`.btn.cta`) is for the single step forward on a page; ordinary buttons are navy (`.btn`) or outlined (`.btn alt`).
 - Add a real photograph of your students in **Admin > Site > Home page photograph** (JPG, landscape, about 1600 pixels wide). It makes the biggest difference to how the school looks.
 - Refresh the portal pictures after a big change with `python3 tests/e2e/make_screenshots.py`.

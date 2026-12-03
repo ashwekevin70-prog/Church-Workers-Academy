@@ -33,7 +33,7 @@ export const SOCIALS = [
   ['linkedin', 'LinkedIn', 'https://linkedin.com/company/'], ['whatsapp', 'WhatsApp channel or group', ''], ['website', 'Website', '']
 ];
 const DEFAULT_PURPOSES = ['Scholarship fund', 'General support', 'Teaching materials'];
-const DEFAULT_AMOUNTS = [2000, 5000, 10000, 25000, 50000];
+const DEFAULT_AMOUNTS = [10, 25, 50, 100, 250];
 const clip = (s, n) => String(s ?? '').trim().slice(0, n);
 const json = (key, fallback) => { try { const j = JSON.parse(setting(key, '')); return j && typeof j === 'object' ? j : fallback; } catch { return fallback; } };
 
@@ -53,18 +53,18 @@ export function socialUrl(key, val) {
 }
 export const socialsOut = () => { const saved = json('socials', {}); return SOCIALS.map(([k, label]) => ({key: k, label, url: socialUrl(k, saved[k]) || ''})).filter(x => x.url); };
 export const donatePurposes = () => { const l = setting('donate_purposes', '').split('\n').map(x => x.trim()).filter(Boolean).slice(0, 8); return l.length ? l : DEFAULT_PURPOSES; };
-export const donateAmounts = () => { const l = setting('donate_amounts', '').split(/[,\s]+/).map(Number).filter(n => Number.isInteger(n) && n >= 100 && n <= 1e7).slice(0, 8); return l.length ? l : DEFAULT_AMOUNTS; };
+export const donateAmounts = () => { const l = setting('donate_amounts', '').split(/[,\s]+/).map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 1e5).slice(0, 8); return l.length ? l : DEFAULT_AMOUNTS; };
 function donateInfo() {
   const bank = {name: setting('bank_name', ''), account_name: setting('bank_account_name', ''), account_number: setting('bank_account_number', '')};
   const raised = get("SELECT COALESCE(SUM(amount),0) AS n,COUNT(DISTINCT lower(email)) AS donors FROM payments WHERE kind='gift' AND status='paid' AND purpose=?", donatePurposes()[0]);
   const all_ = get("SELECT COALESCE(SUM(amount),0) AS n,COUNT(DISTINCT lower(email)) AS donors FROM payments WHERE kind='gift' AND status='paid'");
   const places = get("SELECT COUNT(*) AS n FROM vouchers WHERE label='Scholarship' AND status IN ('used','unused')").n;
-  return {intro: setting('donate_intro', 'Your gift helps a church worker who cannot afford tuition to train, and keeps our teaching free of charge for those who need it most. Every naira is accounted for.'), thanks: setting('donate_thanks', 'Thank you. Your gift is already at work.'), purposes: donatePurposes(), amounts: donateAmounts(), bank: bank.account_number ? bank : null, impact: {scholarship_raised: raised.n, total_raised: all_.n, donors: all_.donors, places_funded: places}};
+  return {intro: setting('donate_intro', 'Your gift helps a church worker who cannot afford tuition to train, and keeps our teaching free of charge for those who need it most. Every dollar is accounted for.'), thanks: setting('donate_thanks', 'Thank you. Your gift is already at work.'), purposes: donatePurposes(), amounts: donateAmounts(), bank: bank.account_number ? bank : null, impact: {scholarship_raised: raised.n, total_raised: all_.n, donors: all_.donors, places_funded: places}};
 }
 export function siteInfo() {
   const free = get('SELECT id,title,about,duration FROM programs WHERE active=1 AND fee=0 ORDER BY pos,id LIMIT 1') || null;
   const shop = get('SELECT COUNT(*) AS n FROM products WHERE active=1').n;
-  return {name: setting('site_name', 'Church Workers Academy'), home: homeContent(), socials: socialsOut(), donate: donateInfo(), store: {enabled: shop > 0, shipping: intOr(setting('store_shipping', '0'), 0, 0, 1e6), intro: setting('store_intro', 'Books from the Academy and our director. Digital books download straight after payment. Printed books are posted to you.')}, free, cert: {title: setting('cert_title', ''), text: setting('cert_text', ''), footer: setting('cert_footer', '')}};
+  return {name: setting('site_name', 'Church Workers Academy'), home: homeContent(), socials: socialsOut(), donate: donateInfo(), store: {enabled: shop > 0, shipping: intOr(setting('store_shipping', '0'), 0, 0, 1e4), intro: setting('store_intro', 'Books from the Academy and our director. Digital books download straight after payment. Printed books are posted to you.')}, free, cert: {title: setting('cert_title', ''), text: setting('cert_text', ''), footer: setting('cert_footer', '')}};
 }
 
 export default function (r, bust = () => {}) {
@@ -72,7 +72,7 @@ export default function (r, bust = () => {}) {
     const saved = json('socials', {});
     return {name: setting('site_name', 'Church Workers Academy'), home: homeContent(), defaults: DEFAULT_HOME, socials: Object.fromEntries(SOCIALS.map(([k]) => [k, saved[k] || ''])), social_labels: SOCIALS.map(([k, l, base]) => ({key: k, label: l, handle: !!base})),
       donate: {intro: setting('donate_intro', ''), thanks: setting('donate_thanks', ''), purposes: donatePurposes().join('\n'), amounts: donateAmounts().join(', '), bank_name: setting('bank_name', ''), bank_account_name: setting('bank_account_name', ''), bank_account_number: setting('bank_account_number', '')},
-      store: {shipping: intOr(setting('store_shipping', '0'), 0, 0, 1e6), intro: setting('store_intro', '')}, cert: {title: setting('cert_title', ''), text: setting('cert_text', ''), footer: setting('cert_footer', '')},
+      store: {shipping: intOr(setting('store_shipping', '0'), 0, 0, 1e4), intro: setting('store_intro', '')}, cert: {title: setting('cert_title', ''), text: setting('cert_text', ''), footer: setting('cert_footer', '')},
       uploads: {logo: !!setting('brand_logo', ''), signature: !!setting('brand_signature', ''), certbg: !!setting('brand_certbg', ''), hero: !!setting('brand_hero', '')}};
   });
   r('PUT', 'admin/site', ADMIN, c => {
@@ -84,11 +84,11 @@ export default function (r, bust = () => {}) {
     const shape = {tracks: ['level', 'title', 'text', 'who'], steps: ['t', 'd'], features: ['t', 'd']};
     for (const [k, fields] of Object.entries(shape)) home[k] = DEFAULT_HOME[k].map((_, i) => Object.fromEntries(fields.map(f => [f, clip(h[k] && h[k][i] && h[k][i][f], f === 'text' || f === 'd' ? 300 : 120)])));
     const d = b.donate || {}, amounts = String(d.amounts || '').split(/[,\s]+/).filter(Boolean).map(Number);
-    if (amounts.some(n => !Number.isInteger(n) || n < 100 || n > 1e7)) bad('Suggested donation amounts must be whole naira between 100 and 10,000,000');
+    if (amounts.some(n => !Number.isInteger(n) || n < 1 || n > 1e5)) bad('Suggested donation amounts must be whole dollars between 1 and 100,000');
     const purposes = String(d.purposes || '').split('\n').map(x => x.trim()).filter(Boolean);
     if (purposes.length > 8 || purposes.some(x => x.length > 60)) bad('Give up to 8 donation purposes, each under 60 characters');
     const acct = clip(d.bank_account_number, 20); if (acct && !/^[0-9 -]{6,20}$/.test(acct)) bad('The account number should contain only digits');
-    const ship = Number(b.store && b.store.shipping || 0); if (!Number.isInteger(ship) || ship < 0 || ship > 1e6) bad('The delivery fee must be a whole number of naira');
+    const ship = Number(b.store && b.store.shipping || 0); if (!Number.isInteger(ship) || ship < 0 || ship > 1e4) bad('The delivery fee must be a whole number of dollars');
     setSetting('site_name', clip(b.name, 60) || 'Church Workers Academy'); setSetting('home_json', JSON.stringify(home)); setSetting('socials', JSON.stringify(socials));
     setSetting('donate_intro', clip(d.intro, 600)); setSetting('donate_thanks', clip(d.thanks, 300)); setSetting('donate_purposes', purposes.join('\n')); setSetting('donate_amounts', amounts.join(','));
     setSetting('bank_name', clip(d.bank_name, 80)); setSetting('bank_account_name', clip(d.bank_account_name, 120)); setSetting('bank_account_number', acct);

@@ -3,7 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {Readable} from 'node:stream';
 import {get, all, run, tx, ROOT} from '../lib/db.js';
-import {HttpError, bad, v, isEmail, setting, throttle, saveStream, sniff, rid, now, Raw, intOr, BASE, dropUser, ngn, safeEq, PROD} from '../lib/core.js';
+import {HttpError, bad, v, isEmail, setting, throttle, saveStream, sniff, rid, now, Raw, intOr, BASE, dropUser, money, CURRENCY, safeEq, PROD} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
 import {paceOf} from './growth.js';
 import {donatePurposes} from './site.js';
@@ -69,7 +69,7 @@ export default function (r) {
     }
     const enr = newEnrollment(u.id, prog, false, '', chosen); logEvent(u, 'apply', prog.title + (enr.status === 'active' ? ' (admitted)' : ' (admitted, to pay)'), {ref: 'programme:' + prog.id, ip: c.ip});
     run("UPDATE applications SET status='approved',enrollment_id=? WHERE id=?", enr.id, appId);
-    if (enr.status === 'pending_payment') notify(u, 'You qualify. Pay to start', `You qualify for ${prog.title}. Pay the tuition of ${ngn(enr.amount_due)} to confirm your place. Your classes open on the first day of your intake.`, {text: 'Pay and start', url: BASE + '/#pay/' + enr.id});
+    if (enr.status === 'pending_payment') notify(u, 'You qualify. Pay to start', `You qualify for ${prog.title}. Pay the tuition of ${money(enr.amount_due)} to confirm your place. Your classes open on the first day of your intake.`, {text: 'Pay and start', url: BASE + '/#pay/' + enr.id});
     return {status: 'approved', enrollment_id: enr.id, pay: enr.status === 'pending_payment', amount: enr.amount_due, active: enr.status === 'active'};
   });
   // the intakes a person can still join (public: shown on the programme pages, the admissions page and the application form)
@@ -85,7 +85,7 @@ export default function (r) {
     const e = get("SELECT * FROM enrollments WHERE id=? AND user_id=? AND status IN ('pending_payment','active') AND amount_paid<amount_due", Number(c.b.enrollment_id), c.u.id); if (!e) bad('There is nothing to pay for here', 404);
     if (!paystackOn() && !devPay()) bad('Online payment is not set up yet. Please contact the school.', 503);
     const left = e.amount_due - e.amount_paid, lo = Math.max(1, Math.min(left, e.status === 'pending_payment' ? firstPart(e.amount_due) - e.amount_paid : 1));
-    const due = left; if (c.b.amount != null && Math.round(Number(c.b.amount)) !== left) bad(`Tuition is paid in full: ${ngn(left)}. Use a discount code if you have one.`);
+    const due = left; if (c.b.amount != null && Math.round(Number(c.b.amount)) !== left) bad(`Tuition is paid in full: ${money(left)}. Use a discount code if you have one.`);
     const ref = newPayment({user_id: c.u.id, enrollment_id: e.id, kind: 'tuition', email: c.u.email, name: c.u.name, amount: due, provider: paystackOn() ? 'paystack' : 'dev'});
     return paystackOn() ? {ref, url: await initPay(c.u.email, due, ref, {enrollment_id: e.id})} : {ref, dev: true};
   });
@@ -103,12 +103,12 @@ export default function (r) {
   });
   r('POST', 'give', null, async c => {
     throttle('gv:' + c.ip, 10, 3600e3);
-    const amt = intOr(c.b.amount, 0, 0, 1e8), email = v(c.b.email, 200).toLowerCase();
-    if (!isEmail(email) || amt < 100) bad('Enter a valid email and an amount of 100 or more');
+    const amt = intOr(c.b.amount, 0, 0, 1e6), email = v(c.b.email, 200).toLowerCase();
+    if (!isEmail(email) || amt < 1) bad('Enter a valid email and an amount of at least 1 dollar');
     if (!paystackOn() && !devPay()) bad('Online giving is not set up yet. Please contact the school.', 503);
     const purposes = donatePurposes(), purpose = purposes.includes(v(c.b.purpose, 80)) ? v(c.b.purpose, 80) : purposes[0];
     const ref = newPayment({kind: 'gift', user_id: c.u ? c.u.id : null, name: v(c.b.name, 100), email, purpose, amount: amt, note: v(c.b.message, 300), provider: paystackOn() ? 'paystack' : 'dev'});
-    if (c.u) logEvent(c.u, 'donation_started', purpose + ' ' + ngn(amt), {ref});
+    if (c.u) logEvent(c.u, 'donation_started', purpose + ' ' + money(amt), {ref});
     return paystackOn() ? {ref, url: await initPay(email, amt, ref, {gift: true})} : {ref, dev: true};
   });
   r('POST', 'paystack/webhook', null, c => {
@@ -116,7 +116,7 @@ export default function (r) {
     const sig = crypto.createHmac('sha512', process.env.PAYSTACK_SECRET).update(c.rawBody || '').digest('hex');
     if (!safeEq(sig, c.req.headers['x-paystack-signature'] || '')) bad('Bad signature', 401);
     const d = c.b.data;
-    if (c.b.event === 'charge.success' && d && d.currency === 'NGN' && Number.isFinite(d.amount) && d.amount > 0) settle(String(d.reference), d.amount / 100);
+    if (c.b.event === 'charge.success' && d && d.currency === CURRENCY && Number.isFinite(d.amount) && d.amount > 0) settle(String(d.reference), d.amount / 100);
     return {ok: true};
   }, {noCsrf: true});
 

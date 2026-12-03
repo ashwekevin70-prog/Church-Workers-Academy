@@ -1,5 +1,26 @@
 # Changelog
 
+## v3.5.0: a school for every country, ready for Hostinger
+
+### Money
+- Prices are in US dollars everywhere: fees, store, gifts, sponsorship, emails, receipts and the search-engine pages. Paystack charges in USD and the student's bank converts from their own currency. The pay page, Fees, Terms and Refunds say so.
+- The starting programme fees are dollar placeholders ($15 to $90). Set the real ones in Admin > Programmes.
+- The server warns at start-up if a programme fee still looks like naira.
+
+### Students in every country
+- "What should we call you?" is asked at sign-up as well as on the profile, with an example for names written family name first. Lecturers see it on the student's page.
+- Intakes are fair in every time zone, including the hourly job that closes ended intakes.
+- English is stated as the language of study on the home page, programme pages, Admissions, FAQ and Terms.
+- The Privacy Policy is rewritten for an international school whose server is in the USA: legal bases, transfers abroad, rights under the NDPA, GDPR, POPIA, Kenya, Ghana, LGPD and US state law, the regulators to complain to, automated marking, children and breach notice. Sign-up asks students to confirm they are 18 or older (or have a parent's agreement).
+
+### Look and speed
+- Forest green (`--accent`) replaces gold.
+- Code and styles are served as `/app.js?v=<hash>` and kept by browsers and Cloudflare for a year; fonts and pictures for 30 days. A new version is picked up at once.
+
+### Deployment
+- `DEPLOY_HOSTINGER.md`, `deploy/hostinger-setup.sh`, `deploy/update.sh` (with automatic roll-back), `deploy/cwa.service` and `deploy/Caddyfile`.
+- `HOST=127.0.0.1` keeps the app behind Caddy.
+
 ## v3.4.3: fixes from a full code review, and a new design
 
 ### For students in every country
