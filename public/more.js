@@ -324,11 +324,11 @@ const REVIEW_MAX = 180, REVIEW_BYTES = 60 * 1024 * 1024; // HD (720p) at about 2
 const RV_POINTS = [
   ['Who you are', 'Your name, your church, and where you serve.', 'My name is Grace Okon. I serve as an usher at ...'],
   ['What you learned', 'One or two lessons that stayed with you.', 'The lesson that stayed with me was ...'],
-  ['What changed', 'One real example of how you serve differently now.', 'Before this programme I used to ... Now I ...'],
+  ['What changed', 'Your testimony: one real story of how you serve differently now.', 'Before this programme I used to ... Now I ...'],
   ['Would you recommend it', 'To whom, and why.', 'I would tell every church worker to take it, because ...']
 ];
 const rvGuide = () => `<div class="card"><h2 style="margin-top:0">What we need from you</h2>
-<p><b>1 to 3 minutes, in one take.</b> Speak to the camera in your own words. About 30 to 45 seconds for each of these four points, in this order:</p>
+<p><b>1 to 3 minutes, in one take.</b> Speak to the camera in your own words, as you would share a testimony in church. About 30 to 45 seconds for each of these four points, in this order:</p>
 <ol class="rvpts">${RV_POINTS.map(p => `<li><b>${p[0]}.</b> ${p[1]}<br><span class="small muted">You could start: “${p[2]}”</span></li>`).join('')}</ol>
 <div class="grid2"><div><h3>Please do not</h3><ul class="small"><li>Read a script word for word. A few notes are fine.</li><li>Add music, filters, stickers or effects.</li><li>Film other people without their permission.</li><li>Talk about things that are not about the programme. Ideas for improving it go in <a href="#suggest">Suggestions</a>.</li><li>Record while driving.</li></ul></div>
 <div><h3>Before you send, check</h3><ul class="small"><li>We can see your face clearly.</li><li>We can hear you clearly.</li><li>You covered all four points.</li><li>It is between 1 and 3 minutes long.</li></ul></div></div>
@@ -338,7 +338,7 @@ P.review = async id => {
   const r = await api('review/' + Number(id)), x = r.review;
   const state = x ? {submitted: '<span class="tag amber">Waiting to be accepted</span>', accepted: '<span class="tag green">Accepted</span>', redo: '<span class="tag red">Please record a new one</span>'}[x.status] : '';
   const canRecord = r.can_record && r.open && (!x || x.status !== 'accepted');
-  view(`<p><a href="#dashboard">&larr; Dashboard</a></p><h1>Your video review</h1><p class="lede">${esc(r.title)}</p>
+  view(`<p><a href="#dashboard">&larr; Dashboard</a></p><h1>Your video review</h1><p class="lede">${esc(r.title)}</p><p>Your review is also your testimony: the story of your training, in your own words. Testimonies like yours encourage other church workers to be trained.</p>
 ${!r.required ? '<p class="note">A video review is not needed for this programme.</p>' : ''}
 ${x ? `<div class="card"><div class="row sp"><h3 style="margin:0">Your review</h3>${state}</div>${x.status === 'redo' ? `<p class="err">${esc(x.note)}</p>` : ''}${x.has_file ? `<video controls playsinline preload="metadata" src="/api/review/${r.enrollment_id}/video" style="width:100%;max-height:360px;background:#000;border-radius:6px;margin-top:10px"></video><p><a class="btn alt sm" href="/api/review/${r.enrollment_id}/video?dl=1">Download my video</a></p>` : '<p class="small">The Academy has archived your video. Thank you for your review.</p>'}<p class="small muted">Sent ${fdate(x.created)}. ${x.consent ? 'You allowed the Academy to share it publicly.' : 'Only the Academy’s staff can see it.'}</p></div>` : ''}
 ${r.required && !r.open ? `<div class="card"><p>You can record your review once you have completed ${r.need} of your ${r.total} courses. You have completed ${r.done}.</p><p class="small muted">We ask you to wait so that your review speaks from real experience of the programme.</p></div>` : ''}
@@ -348,8 +348,8 @@ ${r.required && canRecord ? rvGuide() + `<div class="card"><h2 style="margin-top
 <div id="rv-pick"><p class="row"><button type="button" class="btn cta" data-act="rvcam">Record here</button><label class="btn alt" style="margin:0">Upload a video from my phone<input type="file" accept="video/*" data-rvfile hidden></label></p><p class="small muted">Uploads can be up to 60 MB and 3 minutes. If your video is larger, use Record here.</p></div>
 <div id="rv-done" hidden><video id="rv-play" controls playsinline style="width:100%;max-height:360px;background:#000;border-radius:6px"></video>
 <p class="small">Watch it through. Did you cover all four points, and can we see and hear you clearly?</p>
-<fieldset style="border:0;padding:0;margin:14px 0 0"><legend><b>May the Academy share your video publicly?</b> <span class="req" aria-hidden="true">*</span></legend>
-<label class="chk"><input type="radio" name="rvconsent" value="1"> Yes. The Academy may share it on its website and social media.</label>
+<fieldset style="border:0;padding:0;margin:14px 0 0"><legend><b>May the Academy share your testimony publicly?</b> <span class="req" aria-hidden="true">*</span></legend>
+<label class="chk"><input type="radio" name="rvconsent" value="1"> Yes. The Academy may share it on its website and social media to encourage other church workers.</label>
 <label class="chk"><input type="radio" name="rvconsent" value="0"> No. Only the Academy’s staff may see it.</label></fieldset>
 <p class="row"><button type="button" class="btn cta" data-act="rvsend">Send my review</button><button type="button" class="btn alt" data-act="rvagain">Record again</button></p><p class="small muted">You can download a copy of your video once it is sent.</p><div id="rv-st" class="small" aria-live="polite"></div></div></div>` : ''}`);
 };
