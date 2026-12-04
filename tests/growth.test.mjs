@@ -316,6 +316,16 @@ test('graduation waits for the Student Rules, good standing and an accepted vide
     assert.equal((await a('POST', 'admin/reviews/' + x.id, {action: 'accept'})).s, 200);
     assert.equal(all("SELECT id FROM certificates WHERE enrollment_id=? AND status='valid'", enr).length, 1, 'the certificate stays valid and is not issued twice');
     assert.equal((await s('GET', 'review/' + enr)).j.can_record, false);
+    // the admin picks accepted reviews to show on the public testimonies page, only with the student's consent
+    assert.equal((await a('POST', `admin/reviews/${x.id}/publish`, {on: true})).s, 400, 'the last video was sent as private');
+    run('UPDATE video_reviews SET consent=1 WHERE id=?', x.id);
+    assert.equal((await s('POST', `admin/reviews/${x.id}/publish`, {on: true})).s, 403);
+    assert.equal((await a('POST', `admin/reviews/${x.id}/publish`, {on: true})).s, 200);
+    const pub = (await client()('GET', 'testimony-videos')).j; assert.equal(pub.length, 1); assert.equal(pub[0].name, 'Review Student'); assert.equal(pub[0].email, undefined, 'no contact details in public');
+    assert.equal((await client()('GET', `testimony-videos/${x.id}/video`, undefined, {buf: true})).s, 200);
+    assert.equal((await a('POST', `admin/reviews/${x.id}/remove`, {})).s, 400, 'take it off the page before removing it');
+    assert.equal((await a('POST', `admin/reviews/${x.id}/publish`, {on: false})).s, 200);
+    assert.equal((await client()('GET', 'testimony-videos')).j.length, 0); assert.equal((await client()('GET', `testimony-videos/${x.id}/video`)).s, 404);
     // a new version of the rules must be accepted again
     const v = (await a('PUT', 'admin/reviews-settings', {new_rules_version: true})).j; assert.equal(v.rules_version, 2);
     assert.equal((await s('GET', 'rules')).j.accepted_at, null);

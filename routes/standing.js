@@ -39,7 +39,7 @@ const DETAILS = `SELECT r.*,(r.file<>'') AS has_file,u.id AS user_id,u.name,u.em
 const pj = s => { try { return JSON.parse(s || '{}') || {}; } catch { return {}; } };
 const detailsOf = x => {
   const d = pj(x.a_details);
-  return {id: x.id, status: x.status, note: x.note, consent: x.consent, size: x.size, created: x.created, reviewed_at: x.reviewed_at, has_file: x.has_file, enrollment_id: x.enrollment_id,
+  return {id: x.id, status: x.status, note: x.note, consent: x.consent, size: x.size, created: x.created, reviewed_at: x.reviewed_at, has_file: x.has_file, enrollment_id: x.enrollment_id, published: !!x.published_at,
     user_id: x.user_id, name: x.name, email: x.email, student_no: x.student_no || '', phone: x.phone || d.phone || '', country: x.country || d.country || '',
     church: x.u_church || x.a_church || d.church || '', role: x.role_text || d.role_text || '', pastor: d.pastor_name || '', title: x.title, level: x.level,
     intake: x.run_start ? `${x.run_start} to ${x.run_end}` : '', enr_status: x.enr_status, serial: x.serial || ''};
@@ -80,11 +80,16 @@ export default function (r) {
     if (old && old.file) fs.unlink(path.join(DIR, path.basename(old.file)), () => {});
     const consent = c.q.consent === '1' ? 1 : 0;
     run(`INSERT INTO video_reviews(enrollment_id,user_id,file,mime,size,consent,status,note,created,sends) VALUES(?,?,?,?,?,?,'submitted','',CURRENT_TIMESTAMP,1)
-      ON CONFLICT(enrollment_id) DO UPDATE SET sends=video_reviews.sends+1,file=excluded.file,mime=excluded.mime,size=excluded.size,consent=excluded.consent,status='submitted',note='',created=CURRENT_TIMESTAMP,reviewed_at=NULL,reviewed_by=NULL`, e.id, c.u.id, name, t[1], size, consent);
+      ON CONFLICT(enrollment_id) DO UPDATE SET sends=video_reviews.sends+1,published_at=NULL,file=excluded.file,mime=excluded.mime,size=excluded.size,consent=excluded.consent,status='submitted',note='',created=CURRENT_TIMESTAMP,reviewed_at=NULL,reviewed_by=NULL`, e.id, c.u.id, name, t[1], size, consent);
     for (const a of admins()) notify(a, 'A video review is waiting', `${c.u.name} has recorded a video review of ${e.title}. Watch it, then accept it or ask for a new one.`, {text: 'Watch it', url: BASE + '/#reviewsadmin'});
     audit(c.u.id, 'review-upload', 'enr:' + e.id, String(size)); return {ok: true, review: reviewOut(reviewOf(e.id))};
   }, {raw: true});
   r('GET', 'review/:id/video', 'any', c => { const e = ownEnr(c), x = reviewOf(e.id); if (!x) bad('Not found', 404); return stream(c, x, fileName(detailsOf(get(DETAILS + ' WHERE r.id=?', x.id)), path.extname(x.file || ''))); });
+
+  // video testimonies on the public testimonies page: accepted, shared with the student's consent, and picked by an admin
+  const PUB = DETAILS + " WHERE r.published_at IS NOT NULL AND r.status='accepted' AND r.consent=1 AND r.file<>''";
+  r('GET', 'testimony-videos', null, () => all(PUB + ' ORDER BY r.published_at DESC LIMIT 30').map(detailsOf).map(x => ({id: x.id, name: x.name, church: x.church, role: x.role, title: x.title})));
+  r('GET', 'testimony-videos/:id/video', null, c => { const x = get(PUB + ' AND r.id=?', Number(c.p[0])) || bad('Not found', 404); c.q.dl = ''; return stream(c, x); });
 
   // suggestions for improving the Academy, sent at any time
   r('GET', 'suggestions', 'any', c => all('SELECT id,body,status,created FROM suggestions WHERE user_id=? ORDER BY id DESC LIMIT 50', c.u.id));
@@ -138,7 +143,7 @@ export default function (r) {
       // an accepted review can be opened again, for example when the video turns out to be unusable. A certificate already issued stays valid.
       if (x.status !== 'accepted') bad('Only an accepted review can be reopened');
       const note = v(c.b.note, 600); if (note.length < 5) bad('Tell the student why, so they know what to record');
-      run("UPDATE video_reviews SET status='redo',note=?,sends=0,reviewed_at=CURRENT_TIMESTAMP,reviewed_by=? WHERE id=?", note, c.u.id, x.id);
+      run("UPDATE video_reviews SET status='redo',note=?,sends=0,published_at=NULL,reviewed_at=CURRENT_TIMESTAMP,reviewed_by=? WHERE id=?", note, c.u.id, x.id);
       notify(u, 'Please record a new video review', `Thank you for your review of ${x.title}. We have opened it again and ask you to record a new one, for this reason:\n\n${note}\n\nYour earlier video stays with us until you send the new one.`, {text: 'Record a new review', url: BASE + '/#review/' + x.enrollment_id});
     } else bad('Choose accept, ask for a new video, or reopen');
     audit(c.u.id, 'review-' + act, 'review:' + x.id); return {ok: true};
@@ -147,8 +152,17 @@ export default function (r) {
   r('POST', 'admin/reviews/:id/remove', ADMIN, c => {
     const x = get('SELECT * FROM video_reviews WHERE id=?', Number(c.p[0])) || bad('Not found', 404);
     if (x.status !== 'accepted') bad('Only an accepted review can be removed from the server');
+    if (x.published_at) bad('This video is on the testimonies page. Take it off the page first.');
     if (x.file) fs.unlink(path.join(DIR, path.basename(x.file)), () => {});
     run("UPDATE video_reviews SET file='' WHERE id=?", x.id); audit(c.u.id, 'review-remove', 'review:' + x.id, String(x.size)); return {ok: true};
+  });
+  r('POST', 'admin/reviews/:id/publish', ADMIN, c => {
+    const x = get('SELECT * FROM video_reviews WHERE id=?', Number(c.p[0])) || bad('Not found', 404), on = !!c.b.on;
+    if (on && x.status !== 'accepted') bad('Accept the review before you publish it');
+    if (on && !x.consent) bad('The student did not allow this video to be shared publicly');
+    if (on && !x.file) bad('This video has been removed from the server');
+    run('UPDATE video_reviews SET published_at=? WHERE id=?', on ? new Date().toISOString() : null, x.id);
+    audit(c.u.id, on ? 'review-publish' : 'review-unpublish', 'review:' + x.id); return {ok: true};
   });
   r('PUT', 'admin/reviews-settings', ADMIN, c => {
     if (c.b.require_video !== undefined) setSetting('require_video', c.b.require_video ? '1' : '0');
