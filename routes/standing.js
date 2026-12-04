@@ -88,7 +88,7 @@ export default function (r) {
 
   // video testimonies on the public testimonies page: accepted, shared with the student's consent, and picked by an admin
   const PUB = DETAILS + " WHERE r.published_at IS NOT NULL AND r.status='accepted' AND r.consent=1 AND r.file<>''";
-  r('GET', 'testimony-videos', null, () => all(PUB + ' ORDER BY r.published_at DESC LIMIT 30').map(detailsOf).map(x => ({id: x.id, name: x.name, church: x.church, role: x.role, title: x.title})));
+  r('GET', 'testimony-videos', null, () => all(PUB + ' ORDER BY r.published_at DESC LIMIT 30').map(detailsOf).map(x => ({id: x.id, name: x.name, country: x.country})));  // only the name and country are public
   r('GET', 'testimony-videos/:id/video', null, c => { const x = get(PUB + ' AND r.id=?', Number(c.p[0])) || bad('Not found', 404); c.q.dl = ''; return stream(c, x); });
 
   // suggestions for improving the Academy, sent at any time

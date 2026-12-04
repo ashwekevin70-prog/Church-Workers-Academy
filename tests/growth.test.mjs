@@ -321,7 +321,7 @@ test('graduation waits for the Student Rules, good standing and an accepted vide
     run('UPDATE video_reviews SET consent=1 WHERE id=?', x.id);
     assert.equal((await s('POST', `admin/reviews/${x.id}/publish`, {on: true})).s, 403);
     assert.equal((await a('POST', `admin/reviews/${x.id}/publish`, {on: true})).s, 200);
-    const pub = (await client()('GET', 'testimony-videos')).j; assert.equal(pub.length, 1); assert.equal(pub[0].name, 'Review Student'); assert.equal(pub[0].email, undefined, 'no contact details in public');
+    const pub = (await client()('GET', 'testimony-videos')).j; assert.equal(pub.length, 1); assert.equal(pub[0].name, 'Review Student'); assert.deepEqual(Object.keys(pub[0]).sort(), ['country', 'id', 'name'], 'only the name and country are public');
     assert.equal((await client()('GET', `testimony-videos/${x.id}/video`, undefined, {buf: true})).s, 200);
     assert.equal((await a('POST', `admin/reviews/${x.id}/remove`, {})).s, 400, 'take it off the page before removing it');
     assert.equal((await a('POST', `admin/reviews/${x.id}/publish`, {on: false})).s, 200);
