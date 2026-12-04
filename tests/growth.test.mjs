@@ -198,4 +198,17 @@ test('a programme can be closed: no applications, a notice and a waiting list; o
   assert.equal((await st('POST', 'free/start', {})).s, 200);
 });
 
+test('automatic approval is switched on or off per programme', async () => {
+  const a = await adminLogin(), p = get("SELECT * FROM programs WHERE fee>0 AND active=1 AND prereq_id IS NULL AND require_docs=0 AND admission<>'waitlist' ORDER BY pos,id LIMIT 1");
+  assert.ok(p, 'a simple programme to test with');
+  assert.equal((await client()('PUT', `admin/programs/${p.id}/approval`, {auto: false})).s, 401);
+  assert.equal((await a('PUT', `admin/programs/${p.id}/approval`, {auto: false})).s, 200);
+  assert.equal((await a('GET', 'admin/waitlist')).j.find(x => x.id === p.id).auto_admit, 0);
+  const s1 = await reg('Team Approved', 'teamappr@t.org'); run("UPDATE users SET email_verified=1 WHERE email='teamappr@t.org'");
+  const r1 = await apply(s1, p.id); assert.equal(r1.s, 200, JSON.stringify(r1.j)); assert.equal(r1.j.status, 'submitted', 'waits for the team');
+  assert.equal((await a('PUT', `admin/programs/${p.id}/approval`, {auto: true})).s, 200);
+  const s2 = await reg('Auto Approved', 'autoappr@t.org'); run("UPDATE users SET email_verified=1 WHERE email='autoappr@t.org'");
+  const r2 = await apply(s2, p.id); assert.equal(r2.s, 200, JSON.stringify(r2.j)); assert.equal(r2.j.status, 'approved', 'admitted at once');
+});
+
 test('shutdown', () => srv.close());

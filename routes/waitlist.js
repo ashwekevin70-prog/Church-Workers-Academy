@@ -1,7 +1,7 @@
 // Each programme is open for applications or closed. When it is closed, visitors see a short notice and can join its waiting list.
 // When the admin opens it again, one click emails everyone on the list that they can now apply (or start, for the free course).
 import {get, all, run} from '../lib/db.js';
-import {bad, v, isEmail, throttle, BASE, Raw, toCsv, audit} from '../lib/core.js';
+import {bad, v, isEmail, throttle, BASE, Raw, toCsv, audit, setSetting} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
 import {bust} from './auth.js';
 import {humanCheck} from './admissions.js';
@@ -36,7 +36,7 @@ export default function (r) {
   });
 
   // ---- the admin ----
-  r('GET', 'admin/waitlist', ADMIN, () => all(`SELECT p.id,p.title,p.level,p.fee,p.active,p.admission,p.closed_note,
+  r('GET', 'admin/waitlist', ADMIN, () => all(`SELECT p.id,p.title,p.level,p.fee,p.active,p.admission,p.closed_note,p.auto_admit,p.require_docs,p.prereq_id,
       (SELECT COUNT(*) FROM waitlist w WHERE w.program_id=p.id) AS total, (SELECT COUNT(*) FROM waitlist w WHERE w.program_id=p.id AND w.notified_at IS NULL) AS waiting
       FROM programs p ORDER BY p.pos,p.id`));
   r('GET', 'admin/waitlist/:id', ADMIN, c => all('SELECT id,name,email,phone,country,church,created,notified_at FROM waitlist WHERE program_id=? ORDER BY id DESC', Number(c.p[0])));
@@ -49,6 +49,12 @@ export default function (r) {
     const p = get('SELECT * FROM programs WHERE id=?', Number(c.p[0])) || bad('Not found', 404), admission = c.b.admission === 'waitlist' ? 'waitlist' : 'open';
     run('UPDATE programs SET admission=?,closed_note=? WHERE id=?', admission, c.b.closed_note !== undefined ? v(c.b.closed_note, 400) : p.closed_note, p.id);
     audit(c.u.id, 'program-admission', 'prog:' + p.id, admission); bust(); return {ok: true, admission};
+  });
+  // automatic approval, per programme. Applications that need a check (credentials, a prerequisite, prior learning) still wait for the team.
+  r('PUT', 'admin/programs/:id/approval', ADMIN, c => {
+    const p = get('SELECT * FROM programs WHERE id=?', Number(c.p[0])) || bad('Not found', 404), on = c.b.auto === true || c.b.auto === '1';
+    run('UPDATE programs SET auto_admit=? WHERE id=?', on ? 1 : 0, p.id); if (on) setSetting('admissions_auto', '1');
+    audit(c.u.id, 'program-approval', 'prog:' + p.id, on ? 'automatic' : 'team'); bust(); return {ok: true, auto: on};
   });
   // tell everyone on the list who has not been told yet that the programme is open
   r('POST', 'admin/waitlist/:id/notify', ADMIN, c => {
