@@ -35,23 +35,32 @@ const serve = name => {
 };
 const post = c => get('SELECT * FROM posts WHERE id=?', Number(c.p[0])) || bad('Post not found', 404);
 
-// The Academy's first article, published once when the school's site first runs this version.
-// If the admin later edits or deletes it, it is never put back.
+// The Academy's own articles, each published once when the school's site first runs a version that has it.
+// If the admin later edits or deletes one, it is never put back.
 const FIRST = {slug: 'a-church-is-only-as-strong-as-its-workers', title: 'A Church Is Only as Strong as Its Workers', author: 'The School of the Local Church',
-  excerpt: 'Most visitors meet your workers long before they meet your pastor. Here is why training the people who serve matters, and where to begin.'};
+  excerpt: 'Most visitors meet your workers long before they meet your pastor. Here is why training the people who serve matters, and where to begin.', flag: 'first_post_done'};
+const SEEDS = [FIRST,
+  {slug: 'from-volunteer-to-faithful-servant', title: 'From Volunteer to Faithful Servant: What God Looks For in a Church Worker', author: 'The School of the Local Church',
+    excerpt: 'Every church has volunteers. Fewer have servants. What Elisha, Joshua and Timothy teach us about faithful service, and how to grow from one to the other.', flag: 'post_seed_2'}];
+const postFile = slug => path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'lib', 'posts', slug + '.md');
 export function ensureFirstPost() {
   updateFirstPost();
-  if (process.env.SEED_SAMPLE === '1' || setting('first_post_done', '') === '1') return;
-  const f = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'lib', 'posts', FIRST.slug + '.md');
-  if (!get('SELECT id FROM posts WHERE slug=?', FIRST.slug) && fs.existsSync(f))
-    run("INSERT INTO posts(title,slug,excerpt,body,status,author,published_at) VALUES(?,?,?,?,'published',?,CURRENT_TIMESTAMP)", FIRST.title, FIRST.slug, FIRST.excerpt, fs.readFileSync(f, 'utf8').trim(), FIRST.author);
-  setSetting('first_post_done', '1'); bust();
+  if (process.env.SEED_SAMPLE === '1') return;
+  for (const x of SEEDS) {
+    if (setting(x.flag, '') === '1') continue;
+    const f = postFile(x.slug);
+    if (!get('SELECT id FROM posts WHERE slug=?', x.slug) && fs.existsSync(f)) {
+      run("INSERT INTO posts(title,slug,excerpt,body,status,author,published_at) VALUES(?,?,?,?,'published',?,CURRENT_TIMESTAMP)", x.title, x.slug, x.excerpt, fs.readFileSync(f, 'utf8').trim(), x.author);
+      announce(['/blog/' + x.slug, '/blog']);
+    }
+    setSetting(x.flag, '1'); bust();
+  }
 }
 // earlier versions of the first article: a copy still in one of these words is brought up to date; a copy the admin edited is left alone
 const FIRST_OLD = new Set(['37c52ef631a90ff3896e4a7bda0b4d719e31107bf82f791f7e4f569f44faf70a']);
 export function updateFirstPost() {
   if (process.env.SEED_SAMPLE === '1') return;
-  const x = get('SELECT id,body FROM posts WHERE slug=?', FIRST.slug), f = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'lib', 'posts', FIRST.slug + '.md');
+  const x = get('SELECT id,body FROM posts WHERE slug=?', FIRST.slug), f = postFile(FIRST.slug);
   if (!x || !fs.existsSync(f) || !FIRST_OLD.has(crypto.createHash('sha256').update(String(x.body)).digest('hex'))) return;
   run('UPDATE posts SET body=?,updated=CURRENT_TIMESTAMP WHERE id=?', fs.readFileSync(f, 'utf8').trim(), x.id); bust();
 }
