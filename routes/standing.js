@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {get, all, run, ROOT} from '../lib/db.js';
-import {bad, v, BASE, Raw, audit, setting, setSetting, saveStream, ipOf} from '../lib/core.js';
+import {bad, v, BASE, Raw, audit, setting, setSetting, saveStream, ipOf, toCsv} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
 import {fill} from '../lib/content.js';
 import {tryIssue, progressOf} from '../lib/domain.js';
@@ -23,16 +23,29 @@ function videoType(f) {
   return null;
 }
 // a video plays and seeks only when it is sent in parts (range requests)
-function stream(c, r) {
+function stream(c, r, name) {
   const f = path.join(DIR, path.basename(r.file || '')); if (!r.file || !fs.existsSync(f)) bad('This video has been archived and is no longer on the server', 404);
   const size = fs.statSync(f).size, m = /^bytes=(\d*)-(\d*)$/.exec(c.req.headers.range || ''), h = {'Accept-Ranges': 'bytes', 'Cache-Control': 'private, no-store'};
-  if (c.q.dl === '1') h['Content-Disposition'] = `attachment; filename="video-review-${r.enrollment_id}${path.extname(r.file)}"`;
+  if (c.q.dl === '1') { const n = name || `video-review-${r.enrollment_id}${path.extname(r.file)}`; h['Content-Disposition'] = `attachment; filename="${n.replace(/[^\x20-\x7e]/g, '_').replace(/"/g, '')}"; filename*=UTF-8''${encodeURIComponent(n)}`; }
   if (!m) return new Raw({type: r.mime, stream: fs.createReadStream(f), headers: {...h, 'Content-Length': String(size)}});
   let start = m[1] === '' ? Math.max(0, size - Number(m[2])) : Number(m[1]), end = m[1] !== '' && m[2] !== '' ? Math.min(Number(m[2]), size - 1) : size - 1;
   if (start >= size || start > end) return new Raw({status: 416, type: r.mime, headers: {...h, 'Content-Range': `bytes */${size}`}, body: ''});
   return new Raw({status: 206, type: r.mime, stream: fs.createReadStream(f, {start, end}), headers: {...h, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': String(end - start + 1)}});
 }
 const ownEnr = c => { const e = get('SELECT e.*,p.title,p.fee FROM enrollments e JOIN programs p ON p.id=e.program_id WHERE e.id=? AND e.user_id=?', Number(c.p[0]), c.u.id); if (!e) bad('Not found', 404); return e; };
+const DETAILS = `SELECT r.*,(r.file<>'') AS has_file,u.id AS user_id,u.name,u.email,u.student_no,u.phone,u.country,u.church AS u_church,p.title,p.level,e.status AS enr_status,e.run_start,e.run_end,
+  a.church AS a_church,a.role_text,a.details AS a_details,c.serial FROM video_reviews r JOIN enrollments e ON e.id=r.enrollment_id JOIN users u ON u.id=r.user_id JOIN programs p ON p.id=e.program_id
+  LEFT JOIN applications a ON a.id=(SELECT MAX(id) FROM applications WHERE enrollment_id=e.id) LEFT JOIN certificates c ON c.enrollment_id=e.id AND c.status='valid'`;
+const pj = s => { try { return JSON.parse(s || '{}') || {}; } catch { return {}; } };
+const detailsOf = x => {
+  const d = pj(x.a_details);
+  return {id: x.id, status: x.status, note: x.note, consent: x.consent, size: x.size, created: x.created, reviewed_at: x.reviewed_at, has_file: x.has_file, enrollment_id: x.enrollment_id,
+    user_id: x.user_id, name: x.name, email: x.email, student_no: x.student_no || '', phone: x.phone || d.phone || '', country: x.country || d.country || '',
+    church: x.u_church || x.a_church || d.church || '', role: x.role_text || d.role_text || '', pastor: d.pastor_name || '', title: x.title, level: x.level,
+    intake: x.run_start ? `${x.run_start} to ${x.run_end}` : '', enr_status: x.enr_status, serial: x.serial || ''};
+};
+// the downloaded file says whose review it is: "Grace Okon - CWA-2026-0012 - Certificate in Ministry Operations - 2026-12-04.mp4"
+const fileName = (x, ext) => [x.name, x.student_no, x.title, String(x.created || '').slice(0, 10)].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 150) + ext;
 const reviewOut = r => r ? {status: r.status, note: r.note, consent: !!r.consent, created: r.created, reviewed_at: r.reviewed_at, has_file: !!r.file} : null;
 
 export default function (r) {
@@ -68,7 +81,7 @@ export default function (r) {
     for (const a of admins()) notify(a, 'A video review is waiting', `${c.u.name} has recorded a video review of ${e.title}. Watch it, then accept it or ask for a new one.`, {text: 'Watch it', url: BASE + '/#reviewsadmin'});
     audit(c.u.id, 'review-upload', 'enr:' + e.id, String(size)); return {ok: true, review: reviewOut(reviewOf(e.id))};
   }, {raw: true});
-  r('GET', 'review/:id/video', 'any', c => { const e = ownEnr(c), x = reviewOf(e.id); if (!x) bad('Not found', 404); return stream(c, x); });
+  r('GET', 'review/:id/video', 'any', c => { const e = ownEnr(c), x = reviewOf(e.id); if (!x) bad('Not found', 404); return stream(c, x, fileName(detailsOf(get(DETAILS + ' WHERE r.id=?', x.id)), path.extname(x.file || ''))); });
 
   // ---- the admin ----
   r('GET', 'admin/reviews', ADMIN, c => {
@@ -76,9 +89,15 @@ export default function (r) {
     return {require_video: videoOn(), rules_version: rulesVersion(), rules_accepted: get('SELECT COUNT(*) n FROM rules_accept WHERE version=?', rulesVersion()).n,
       on_server: get("SELECT COUNT(*) n,COALESCE(SUM(size),0) bytes FROM video_reviews WHERE file<>''"),
       counts: Object.fromEntries(all('SELECT status,COUNT(*) n FROM video_reviews GROUP BY status').map(x => [x.status, x.n])),
-      reviews: all(`SELECT r.id,r.status,r.note,r.consent,r.size,r.created,r.reviewed_at,(r.file<>'') AS has_file,u.id AS user_id,u.name,u.email,p.title,e.status AS enr_status FROM video_reviews r JOIN enrollments e ON e.id=r.enrollment_id JOIN users u ON u.id=r.user_id JOIN programs p ON p.id=e.program_id WHERE (?='' OR r.status=?) ORDER BY (r.status='submitted') DESC,r.created DESC LIMIT 300`, st, st)};
+      reviews: all(DETAILS + " WHERE (?='' OR r.status=?) ORDER BY (r.status='submitted') DESC,r.created DESC LIMIT 300", st, st).map(detailsOf)};
   });
-  r('GET', 'admin/reviews/:id/video', ADMIN, c => stream(c, get('SELECT * FROM video_reviews WHERE id=?', Number(c.p[0])) || bad('Not found', 404)));
+  r('GET', 'admin/reviews/:id/video', ADMIN, c => { const x = get(DETAILS + ' WHERE r.id=?', Number(c.p[0])) || bad('Not found', 404); return stream(c, x, fileName(detailsOf(x), path.extname(x.file || ''))); });
+  // every review with the student's details, in one spreadsheet. The "Video file" column matches the downloaded file's name.
+  r('GET', 'admin/reviews.csv', ADMIN, () => {
+    const rows = all(DETAILS + ' ORDER BY r.created DESC').map(detailsOf).map(x => [x.name, x.student_no, x.email, x.phone, x.country, x.church, x.role, x.pastor, x.title, x.level, x.intake,
+      {submitted: 'Waiting', accepted: 'Accepted', redo: 'New one requested'}[x.status] || x.status, x.consent ? 'Yes' : 'No', x.created, x.reviewed_at || '', x.serial, x.has_file ? 'On the server' : 'Removed after download', fileName(x, path.extname(get('SELECT file FROM video_reviews WHERE id=?', x.id).file || '') || '.mp4')]);
+    return new Raw({type: 'text/csv; charset=utf-8', headers: {'Content-Disposition': 'attachment; filename="video-reviews.csv"'}, body: '\ufeff' + toCsv(['Name', 'Student number', 'Email', 'Phone', 'Country', 'Church', 'Role in church', 'Pastor', 'Programme', 'Level', 'Intake', 'Review status', 'May be shared publicly', 'Sent', 'Reviewed', 'Certificate', 'Video', 'Video file'], rows)});
+  });
   r('POST', 'admin/reviews/:id', ADMIN, c => {
     const x = get('SELECT r.*,p.title FROM video_reviews r JOIN enrollments e ON e.id=r.enrollment_id JOIN programs p ON p.id=e.program_id WHERE r.id=?', Number(c.p[0])) || bad('Not found', 404);
     const u = get('SELECT id,name,email FROM users WHERE id=?', x.user_id), act = c.b.action;

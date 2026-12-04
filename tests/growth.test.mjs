@@ -285,7 +285,11 @@ test('graduation waits for the Student Rules, good standing and an accepted vide
     assert.equal(get('SELECT status FROM enrollments WHERE id=?', enr).status, 'completed', 'the student graduates the moment the last requirement is met');
     assert.ok(get("SELECT serial FROM certificates WHERE enrollment_id=? AND status='valid'", enr));
     // the student keeps a copy; the admin can free space once the review is accepted
-    const dl = await s('GET', `review/${enr}/video?dl=1`, undefined, {buf: true}); assert.equal(dl.s, 200); assert.match(dl.h.get('content-disposition'), /attachment; filename="video-review-\d+\.mp4"/);
+    const dl = await s('GET', `review/${enr}/video?dl=1`, undefined, {buf: true}); assert.equal(dl.s, 200); assert.match(dl.h.get('content-disposition'), /attachment; filename="Review Student - [^"]+ - \d{4}-\d{2}-\d{2}\.mp4"/);
+    const ad = await a('GET', `admin/reviews/${x.id}/video?dl=1`, undefined, {buf: true}); assert.match(ad.h.get('content-disposition'), /filename="Review Student - /);
+    const det = (await a('GET', 'admin/reviews')).j.reviews.find(r => r.id === x.id); assert.equal(det.name, 'Review Student'); assert.equal(det.church, 'Gracedale'); assert.equal(det.role, 'Usher'); assert.equal(det.pastor, 'Pastor Sam');
+    const csv = await a('GET', 'admin/reviews.csv'); assert.equal(csv.s, 200); assert.match(csv.h.get('content-type'), /text\/csv/); assert.match(csv.j, /Student number/); assert.match(csv.j, /"Review Student"/); assert.match(csv.j, /"Gracedale"/);
+    assert.equal((await s('GET', 'admin/reviews.csv')).s, 403);
     assert.equal((await s('GET', 'review/' + enr)).j.review.has_file, true);
     assert.equal((await s('POST', `admin/reviews/${x.id}/remove`, {})).s, 403);
     assert.equal((await a('POST', `admin/reviews/${x.id}/remove`, {})).s, 200);
