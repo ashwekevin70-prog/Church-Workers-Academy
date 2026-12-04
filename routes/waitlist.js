@@ -10,7 +10,7 @@ const ADMIN = ['admin'];
 export const isOpen = p => !p || p.admission !== 'waitlist';
 // the notice a visitor sees, unless the admin wrote their own
 export const closedNote = p => p.closed_note || (p.fee > 0
-  ? 'Applications for this programme are not open yet. Join the waiting list and we will email you as soon as they open.'
+  ? 'This programme will soon be in session. Join the waiting list and we will email you as soon as applications open.'
   : 'This course is temporarily unavailable while we prepare the next session. Join the waiting list and we will email you as soon as it opens again.');
 export const closedError = p => bad(p.fee > 0 ? `Applications for ${p.title} are not open yet. You can join the waiting list on the programme page and we will email you when they open.` : `${p.title} is temporarily unavailable. You can join the waiting list and we will email you when it opens again.`, 403);
 const link = p => `${BASE}/#${p.fee > 0 ? 'apply/' + p.id : 'free'}`;
