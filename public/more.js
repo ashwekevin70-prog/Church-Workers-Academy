@@ -290,6 +290,16 @@ ${r.accepted_at || !U() || U().role !== 'student' ? '' : `<form class="card" dat
 };
 F.rulesok = async d => { await api('rules/accept', 'POST', {agree: !!d.agree}); toast('Thank you. Your acceptance is recorded.'); window.CWA.render(); };
 
+// ---------- suggestions for improving the Academy ----------
+P.suggest = async () => {
+  if (!U()) return go('login');
+  const l = await api('suggestions');
+  view(`<h1>Suggestions</h1><p class="lede">How can we make the Academy better? Tell us what to improve in the courses, the portal, the lecturers or anything else. We read every one.</p>
+<form class="card" data-form="suggest">${fld('body', 'Your suggestion', {area: 1, rows: 5, req: 1, hint: 'Be specific. For example: which course or page, what is hard, and what would help.'})}<p><button class="btn cta">Send my suggestion</button></p></form>
+${l.length ? `<h2>What you have sent</h2>${l.map(x => `<div class="card"><div class="row sp"><span class="small muted">${fdate(x.created)}</span>${x.status === 'read' ? '<span class="tag green">Read</span>' : '<span class="tag">Sent</span>'}</div><p style="white-space:pre-wrap;margin:6px 0 0">${esc(x.body)}</p></div>`).join('')}` : ''}`);
+};
+F.suggest = async d => { await api('suggestions', 'POST', {body: d.body}); toast('Thank you. Your suggestion has been sent.'); window.CWA.render(); };
+
 // ---------- the video review, recorded before graduation ----------
 let rec = null; // {stream, recorder, chunks, blob, timer, secs}
 const stopCam = () => { if (rec && rec.stream) rec.stream.getTracks().forEach(t => t.stop()); if (rec && rec.cs) rec.cs.getTracks().forEach(t => t.stop()); if (rec) { clearInterval(rec.timer); clearInterval(rec.draw); if (rec.ac) { rec.ac.close().catch(() => {}); rec.ac = null; } } };
@@ -315,30 +325,29 @@ const RV_POINTS = [
   ['Who you are', 'Your name, your church, and where you serve.', 'My name is Grace Okon. I serve as an usher at ...'],
   ['What you learned', 'One or two lessons that stayed with you.', 'The lesson that stayed with me was ...'],
   ['What changed', 'One real example of how you serve differently now.', 'Before this programme I used to ... Now I ...'],
-  ['What we can do better', 'Be honest. It helps the students after you.', 'One thing I would change is ...'],
   ['Would you recommend it', 'To whom, and why.', 'I would tell every church worker to take it, because ...']
 ];
 const rvGuide = () => `<div class="card"><h2 style="margin-top:0">What we need from you</h2>
-<p><b>1 to 3 minutes, in one take.</b> Speak to the camera in your own words. About 30 seconds for each of these five points, in this order:</p>
+<p><b>1 to 3 minutes, in one take.</b> Speak to the camera in your own words. About 30 to 45 seconds for each of these four points, in this order:</p>
 <ol class="rvpts">${RV_POINTS.map(p => `<li><b>${p[0]}.</b> ${p[1]}<br><span class="small muted">You could start: “${p[2]}”</span></li>`).join('')}</ol>
-<div class="grid2"><div><h3>Please do not</h3><ul class="small"><li>Read a script word for word. A few notes are fine.</li><li>Add music, filters, stickers or effects.</li><li>Film other people without their permission.</li><li>Talk about things that are not about the programme.</li><li>Record while driving.</li></ul></div>
-<div><h3>Before you send, check</h3><ul class="small"><li>We can see your face clearly.</li><li>We can hear you clearly.</li><li>You covered all five points.</li><li>It is between 1 and 3 minutes long.</li></ul></div></div>
+<div class="grid2"><div><h3>Please do not</h3><ul class="small"><li>Read a script word for word. A few notes are fine.</li><li>Add music, filters, stickers or effects.</li><li>Film other people without their permission.</li><li>Talk about things that are not about the programme. Ideas for improving it go in <a href="#suggest">Suggestions</a>.</li><li>Record while driving.</li></ul></div>
+<div><h3>Before you send, check</h3><ul class="small"><li>We can see your face clearly.</li><li>We can hear you clearly.</li><li>You covered all four points.</li><li>It is between 1 and 3 minutes long.</li></ul></div></div>
 <p class="small muted">For clear sound: find a quiet room, switch off fans, the TV and generators nearby if you can, and hold the phone about an arm's length from your face. For a clear picture: face the light, not a window behind you, and hold the phone upright and steady.</p></div>`;
 P.review = async id => {
   stopCam(); rec = null; if (!U()) return go('login');
   const r = await api('review/' + Number(id)), x = r.review;
   const state = x ? {submitted: '<span class="tag amber">Waiting to be accepted</span>', accepted: '<span class="tag green">Accepted</span>', redo: '<span class="tag red">Please record a new one</span>'}[x.status] : '';
-  const left = x ? x.sends_left : r.sends_max, canRecord = r.can_record && r.open && (!x || x.status !== 'accepted') && left > 0;
+  const canRecord = r.can_record && r.open && (!x || x.status !== 'accepted');
   view(`<p><a href="#dashboard">&larr; Dashboard</a></p><h1>Your video review</h1><p class="lede">${esc(r.title)}</p>
 ${!r.required ? '<p class="note">A video review is not needed for this programme.</p>' : ''}
-${x ? `<div class="card"><div class="row sp"><h3 style="margin:0">Your review</h3>${state}</div>${x.status === 'redo' ? `<p class="err">${esc(x.note)}</p>` : ''}${x.has_file ? `<video controls playsinline preload="metadata" src="/api/review/${r.enrollment_id}/video" style="width:100%;max-height:360px;background:#000;border-radius:6px;margin-top:10px"></video><p><a class="btn alt sm" href="/api/review/${r.enrollment_id}/video?dl=1">Download my video</a></p>` : '<p class="small">The Academy has archived your video. Thank you for your review.</p>'}<p class="small muted">Sent ${fdate(x.created)}. ${x.consent ? 'You allowed the Academy to share it publicly.' : 'Only the Academy’s staff can see it.'}</p>${x.status === 'submitted' && !left ? `<p class="note">You have sent ${r.sends_max} videos. The Academy will watch your latest one. If you need to send another, contact the Academy.</p>` : ''}</div>` : ''}
+${x ? `<div class="card"><div class="row sp"><h3 style="margin:0">Your review</h3>${state}</div>${x.status === 'redo' ? `<p class="err">${esc(x.note)}</p>` : ''}${x.has_file ? `<video controls playsinline preload="metadata" src="/api/review/${r.enrollment_id}/video" style="width:100%;max-height:360px;background:#000;border-radius:6px;margin-top:10px"></video><p><a class="btn alt sm" href="/api/review/${r.enrollment_id}/video?dl=1">Download my video</a></p>` : '<p class="small">The Academy has archived your video. Thank you for your review.</p>'}<p class="small muted">Sent ${fdate(x.created)}. ${x.consent ? 'You allowed the Academy to share it publicly.' : 'Only the Academy’s staff can see it.'}</p></div>` : ''}
 ${r.required && !r.open ? `<div class="card"><p>You can record your review once you have completed ${r.need} of your ${r.total} courses. You have completed ${r.done}.</p><p class="small muted">We ask you to wait so that your review speaks from real experience of the programme.</p></div>` : ''}
 ${r.required && canRecord ? rvGuide() + `<div class="card"><h2 style="margin-top:0">${x ? 'Record a new review' : 'Record your review'}</h2>${x ? `<p class="note">${x.status === 'redo' ? 'Record your new review below.' : 'Not happy with the one you sent? You can record a new one until the Academy accepts it.'} When you send it, it replaces your earlier video, which is deleted.</p>` : ''}
-<p class="small muted">This recorder is for your review of the programme only. Videos recorded here carry the Academy’s mark and your name. ${x ? `You can send ${left} more ${left === 1 ? 'video' : 'videos'}.` : `You can send up to ${left} videos.`}</p>
-<div id="rv-cam" hidden><div style="position:relative"><video id="rv-live" playsinline muted autoplay style="width:100%;max-height:360px;background:#000;border-radius:6px;transform:scaleX(-1)"></video><div id="rv-cue" class="cue" hidden aria-live="polite"></div></div><p class="small" style="margin:8px 0 4px">Say a few words before you start and watch the sound bar.</p><div class="row" style="align-items:center;gap:10px;flex-wrap:nowrap"><div class="meter" aria-hidden="true"><span id="rv-lvl"></span></div><span id="rv-lvlmsg" class="small" aria-live="polite"></span></div><p class="row" style="align-items:center"><button type="button" class="btn cta" data-act="rvstart" id="rv-start">Start recording</button><button type="button" class="btn alt" data-act="rvnext" id="rv-next" hidden>Next point</button><button type="button" class="btn alt" data-act="rvstop" id="rv-stop" hidden>Stop</button><b id="rv-time" aria-live="polite"></b></p></div>
+<p class="small muted">This recorder is for your review of the programme only. Videos recorded here carry the Academy’s mark.</p>
+<div id="rv-cam" hidden><div style="position:relative"><video id="rv-live" playsinline muted autoplay style="width:100%;max-height:360px;background:#000;border-radius:6px;transform:scaleX(-1)"></video><div id="rv-cue" class="cue" hidden aria-live="polite"></div></div><p class="small" style="margin:8px 0 4px">Say a few words before you start and watch the sound bar.</p><div class="row" style="align-items:center;gap:10px;flex-wrap:nowrap"><div class="meter" aria-hidden="true"><span id="rv-lvl"></span></div><span id="rv-lvlmsg" class="small" aria-live="polite"></span></div><p class="row" style="align-items:center"><button type="button" class="btn cta" data-act="rvstart" id="rv-start">Start recording</button><button type="button" class="btn alt" data-act="rvstop" id="rv-stop" hidden>Stop</button><b id="rv-time" aria-live="polite"></b></p></div>
 <div id="rv-pick"><p class="row"><button type="button" class="btn cta" data-act="rvcam">Record here</button><label class="btn alt" style="margin:0">Upload a video from my phone<input type="file" accept="video/*" data-rvfile hidden></label></p><p class="small muted">Uploads can be up to 60 MB and 3 minutes. If your video is larger, use Record here.</p></div>
 <div id="rv-done" hidden><video id="rv-play" controls playsinline style="width:100%;max-height:360px;background:#000;border-radius:6px"></video>
-<p class="small">Watch it through. Did you cover all five points, and can we see and hear you clearly?</p>
+<p class="small">Watch it through. Did you cover all four points, and can we see and hear you clearly?</p>
 <fieldset style="border:0;padding:0;margin:14px 0 0"><legend><b>May the Academy share your video publicly?</b> <span class="req" aria-hidden="true">*</span></legend>
 <label class="chk"><input type="radio" name="rvconsent" value="1"> Yes. The Academy may share it on its website and social media.</label>
 <label class="chk"><input type="radio" name="rvconsent" value="0"> No. Only the Academy’s staff may see it.</label></fieldset>
@@ -357,29 +366,28 @@ A.rvcam = async () => {
     rec = {stream}; $id('rv-live').srcObject = stream; $id('rv-cam').hidden = false; $id('rv-pick').hidden = true; meter(stream);
   } catch { toast('We could not open your camera. Allow camera and microphone for this site, or upload a video instead.', true); }
 };
-// the video is drawn onto a canvas with the Academy's mark and the student's name, so it is plainly a review and not a free video maker
+// the video is drawn onto a canvas with the Academy's mark, so it is plainly a review and not a free video maker
 function marked(stream) {
   const live = $id('rv-live'), cv = document.createElement('canvas');
   if (!cv.captureStream || !live.videoWidth) return stream;
   const W = cv.width = live.videoWidth, H = cv.height = live.videoHeight, g = cv.getContext('2d'), fs = Math.max(14, Math.round(Math.min(W, H) * 0.034));
-  const who = `${(U() && U().name) || ''} · ${new Date().toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'})}`;
   const draw = () => {
     g.drawImage(live, 0, 0, W, H);
     g.font = `600 ${fs}px system-ui, sans-serif`; g.textBaseline = 'middle';
     const top = 'Church Workers Academy', tw = g.measureText(top).width;
-    g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(fs * 0.6, fs * 0.6, tw + fs, fs * 1.7); g.fillRect(0, H - fs * 2.2, W, fs * 2.2);
-    g.fillStyle = '#fff'; g.fillText(top, fs * 1.1, fs * 1.45); g.fillText('Video review · ' + who, fs * 0.8, H - fs * 1.1);
+    g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(fs * 0.6, fs * 0.6, tw + fs, fs * 1.7);
+    g.fillStyle = '#fff'; g.fillText(top, fs * 1.1, fs * 1.45);
   };
   draw(); rec.draw = setInterval(draw, 1000 / 30);
   const cs = cv.captureStream(30); rec.cs = cs;
   return new MediaStream([...cs.getVideoTracks(), ...stream.getAudioTracks()]);
 }
-const cue = () => { const i = rec.point, p = RV_POINTS[i], el = $id('rv-cue'); el.hidden = false; el.innerHTML = `<span class="small">Point ${i + 1} of ${RV_POINTS.length}</span><b>${p[0]}</b><span class="small">${p[1]}</span>`; $id('rv-next').hidden = i >= RV_POINTS.length - 1; };
-A.rvnext = () => { if (rec && rec.point < RV_POINTS.length - 1) { rec.point++; cue(); } };
+// the four points stay on screen while recording, so the student can glance at them without tapping anything. They are not in the video.
+const cue = () => { const el = $id('rv-cue'); el.hidden = false; el.innerHTML = RV_POINTS.map((p, i) => `<span>${i + 1}. ${p[0]}</span>`).join(''); };
 A.rvstart = () => {
   const type = ['video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)) || '';
   const mr = new MediaRecorder(marked(rec.stream), {...(type ? {mimeType: type} : {}), videoBitsPerSecond: 2000000, audioBitsPerSecond: 128000});
-  rec.recorder = mr; rec.chunks = []; rec.secs = 0; rec.bytes = 0; rec.point = 0; cue();
+  rec.recorder = mr; rec.chunks = []; rec.secs = 0; rec.bytes = 0; cue();
   mr.ondataavailable = e => { if (e.data.size) { rec.chunks.push(e.data); rec.bytes = (rec.bytes || 0) + e.data.size; if (rec.bytes > REVIEW_BYTES * 0.97 && mr.state === 'recording') { toast('Your review has reached the size limit, so recording has stopped.'); A.rvstop(true); } } };
   mr.onstop = () => showDone(new Blob(rec.chunks, {type: mr.mimeType || type || 'video/webm'}));
   mr.start(1000); $id('rv-start').hidden = true; $id('rv-stop').hidden = false;

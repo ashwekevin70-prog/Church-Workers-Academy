@@ -10,7 +10,7 @@ import {tryIssue, progressOf} from '../lib/domain.js';
 import {rulesVersion, rulesAccepted, needsVideo, reviewOf, reviewOpen, videoOn, rulesOn} from '../lib/standing.js';
 import {bust} from './auth.js';
 
-const ADMIN = ['admin'], DIR = path.join(ROOT, 'storage', 'reviews'), MAX = 60 * 1024 * 1024, SENDS = 5;
+const ADMIN = ['admin'], DIR = path.join(ROOT, 'storage', 'reviews'), MAX = 60 * 1024 * 1024;
 fs.mkdirSync(DIR, {recursive: true});
 const admins = () => all("SELECT id,name,email FROM users WHERE role='admin' AND active=1");
 // graduate every programme that was only waiting for this
@@ -46,7 +46,7 @@ const detailsOf = x => {
 };
 // the downloaded file says whose review it is: "Grace Okon - CWA-2026-0012 - Certificate in Ministry Operations - 2026-12-04.mp4"
 const fileName = (x, ext) => [x.name, x.student_no, x.title, String(x.created || '').slice(0, 10)].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 150) + ext;
-const reviewOut = r => r ? {status: r.status, note: r.note, consent: !!r.consent, created: r.created, reviewed_at: r.reviewed_at, has_file: !!r.file, sends_left: Math.max(0, SENDS - (r.sends || 0))} : null;
+const reviewOut = r => r ? {status: r.status, note: r.note, consent: !!r.consent, created: r.created, reviewed_at: r.reviewed_at, has_file: !!r.file} : null;
 // a student records while the programme is active, or after graduating when the Academy has reopened an accepted review
 const mayRecord = (e, x) => e.status === 'active' || (e.status === 'completed' && !!x && x.status !== 'accepted');
 
@@ -66,14 +66,13 @@ export default function (r) {
   r('GET', 'review/:id', 'any', c => {
     const e = ownEnr(c), pr = progressOf(e.id, e.program_id);
     const x = reviewOf(e.id);
-    return {enrollment_id: e.id, title: e.title, status: e.status, can_record: mayRecord(e, x), sends_max: SENDS, required: needsVideo(e) || !!x, open: reviewOpen(pr.done, pr.total), done: pr.done, total: pr.total, need: Math.ceil(pr.total / 2), review: reviewOut(reviewOf(e.id))};
+    return {enrollment_id: e.id, title: e.title, status: e.status, can_record: mayRecord(e, x), required: needsVideo(e) || !!x, open: reviewOpen(pr.done, pr.total), done: pr.done, total: pr.total, need: Math.ceil(pr.total / 2), review: reviewOut(reviewOf(e.id))};
   });
   r('PUT', 'review/:id', 'any', async c => {
     const e = ownEnr(c), pr = progressOf(e.id, e.program_id), old = reviewOf(e.id);
     if (!mayRecord(e, old)) bad(e.status === 'completed' ? 'You have already graduated from this programme' : 'Your programme is not active');
     if (!reviewOpen(pr.done, pr.total)) bad(`You can record your review once you have completed ${Math.ceil(pr.total / 2)} of your ${pr.total} courses`);
     if (old && old.status === 'accepted') bad('Your video review has already been accepted');
-    if (old && (old.sends || 0) >= SENDS) bad(`You have sent ${SENDS} videos. The Academy will watch your latest one. If you need to send another, contact the Academy.`);
     const tmp = path.join(DIR, `up-${e.id}-${Date.now()}.tmp`); await saveStream(c.req, tmp, MAX);
     const t = videoType(tmp); if (!t) { fs.unlinkSync(tmp); bad('That file is not a video we can play. Record it here, or upload an MP4 or MOV video from your phone.'); }
     const size = fs.statSync(tmp).size; if (size < 20 * 1024) { fs.unlinkSync(tmp); bad('That video is too short. Please record your review again.'); }
@@ -87,7 +86,28 @@ export default function (r) {
   }, {raw: true});
   r('GET', 'review/:id/video', 'any', c => { const e = ownEnr(c), x = reviewOf(e.id); if (!x) bad('Not found', 404); return stream(c, x, fileName(detailsOf(get(DETAILS + ' WHERE r.id=?', x.id)), path.extname(x.file || ''))); });
 
+  // suggestions for improving the Academy, sent at any time
+  r('GET', 'suggestions', 'any', c => all('SELECT id,body,status,created FROM suggestions WHERE user_id=? ORDER BY id DESC LIMIT 50', c.u.id));
+  r('POST', 'suggestions', 'any', c => {
+    if (c.u.role !== 'student') bad('Only students send suggestions here', 403);
+    const body = v(c.b.body, 3000); if (body.length < 10) bad('Write your suggestion in a sentence or two');
+    if (get("SELECT COUNT(*) n FROM suggestions WHERE user_id=? AND created>datetime('now','-1 day')", c.u.id).n >= 10) bad('You have sent many suggestions today. Please send more tomorrow.', 429);
+    run('INSERT INTO suggestions(user_id,body) VALUES(?,?)', c.u.id, body);
+    for (const a of admins()) notify(a, 'A new suggestion from a student', `${c.u.name} wrote:\n\n${body}`, {text: 'Read suggestions', url: BASE + '/#suggestadmin'});
+    audit(c.u.id, 'suggestion', 'user:' + c.u.id); return {ok: true};
+  });
+
   // ---- the admin ----
+  r('GET', 'admin/suggestions', ADMIN, c => {
+    const st = ['new', 'read'].includes(c.q.status) ? c.q.status : '';
+    return {counts: Object.fromEntries(all('SELECT status,COUNT(*) n FROM suggestions GROUP BY status').map(x => [x.status, x.n])),
+      items: all(`SELECT s.id,s.body,s.status,s.created,u.name,u.email,u.student_no,(SELECT GROUP_CONCAT(p.title,', ') FROM enrollments e JOIN programs p ON p.id=e.program_id WHERE e.user_id=u.id) AS programmes
+        FROM suggestions s JOIN users u ON u.id=s.user_id WHERE (?='' OR s.status=?) ORDER BY (s.status='new') DESC,s.id DESC LIMIT 300`, st, st)};
+  });
+  r('POST', 'admin/suggestions/:id', ADMIN, c => {
+    const x = get('SELECT id FROM suggestions WHERE id=?', Number(c.p[0])) || bad('Not found', 404);
+    run('UPDATE suggestions SET status=? WHERE id=?', c.b.status === 'new' ? 'new' : 'read', x.id); return {ok: true};
+  });
   r('GET', 'admin/reviews', ADMIN, c => {
     const st = ['submitted', 'accepted', 'redo'].includes(c.q.status) ? c.q.status : '';
     return {require_video: videoOn(), rules_version: rulesVersion(), rules_accepted: get('SELECT COUNT(*) n FROM rules_accept WHERE version=?', rulesVersion()).n,

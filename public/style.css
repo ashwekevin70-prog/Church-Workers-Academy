@@ -277,6 +277,5 @@ fieldset.pick{border:0;padding:0;margin:14px 0 4px}fieldset.pick legend{font-wei
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 .grid2 h3{margin:8px 0 4px;font-size:1rem}
 @media (max-width:640px){.grid2{grid-template-columns:1fr}}
-.cue{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:6px;background:rgba(0,0,0,.65);color:#fff}
-.cue b{font-size:1.1rem}
+.cue{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:2px 14px;padding:6px 10px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff;font-size:.85rem}
 .cue[hidden]{display:none}
