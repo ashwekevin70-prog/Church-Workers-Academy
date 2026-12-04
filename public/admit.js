@@ -35,13 +35,32 @@ P.register = async () => {
   h.insertAdjacentHTML('afterend', '<p class="muted">A free account opens the free course at once. For a certificate or diploma programme, <a href="#apply">apply for admission</a> instead. You receive your login details after you are admitted and have paid.</p>');
 };
 
+// ---------- the waiting list of a programme that is closed for now ----------
+P.waitlist = async id => {
+  const p = await api('programs/' + Number(id)), u = U();
+  if (p.admission !== 'waitlist') return go(p.fee > 0 ? 'apply/' + p.id : 'free');
+  view(`<p><a href="#programmes">&larr; All programmes</a></p><h1>${esc(p.title)}</h1><p><span class="tag amber">Opening soon</span></p><div class="card"><p>${esc(window.CWA.closedNote(p))}</p></div>
+<h2>Join the waiting list</h2><form class="card" data-form="waitjoin" novalidate><input type="hidden" name="program_id" value="${p.id}">${fld('name', 'Full name', {req: 1, val: u ? u.name : '', attrs: 'autocomplete="name" maxlength="100"'})}${fld('email', 'Email', {type: 'email', req: 1, val: u ? u.email : '', attrs: 'autocomplete="email" autocapitalize="off" spellcheck="false"', hint: 'We email you here as soon as it opens.'})}${fld('phone', 'Phone or WhatsApp number (optional)', {type: 'tel', val: u ? u.phone || '' : ''})}${countrySel(u ? u.country || '' : '')}${fld('church', 'Your church (optional)', {val: u ? u.church || '' : ''})}${chk('consent', 'I agree to the <a href="#page/privacy" target="_blank">Privacy Policy</a>.', false)}${C().turnstile ? `<div class="cf-turnstile" data-sitekey="${esc(C().turnstile)}" style="margin-top:10px"></div>` : ''}<p><button class="btn">Join the waiting list</button></p></form>
+<p class="small">See the <a href="#programme/${p.id}">programme details</a> or <a href="#programmes">other programmes</a>.</p>`);
+  turnstile();
+};
+F.waitjoin = async (d, f) => {
+  const ts = f.querySelector('[name="cf-turnstile-response"]');
+  const r = await api('waitlist', 'POST', {...d, program_id: +d.program_id, consent: !!d.consent, 'cf-turnstile-response': ts ? ts.value : ''});
+  if (r.open) { toast('Good news: it is open now.'); return go('programme/' + d.program_id); }
+  view(`<h1>You are on the waiting list</h1><div class="card"><p>Thank you, ${esc(d.name)}. We have sent a confirmation to <b>${esc(d.email)}</b>. We will email you as soon as it opens. You do not need to do anything until then.</p><p><a class="btn alt" href="#programmes">See the programmes</a> <a class="btn alt" href="#blog">Read the blog</a></p></div>`);
+  scrollTo(0, 0);
+};
+
 // ---------- the public application ----------
 const oldApply = P.apply;
 P.apply = async pid => {
   if (U()) return oldApply(pid);
   const c = C();
   if (!c.intake_open) return view('<h1>Applications are closed right now</h1><div class="card"><p>We open applications again before the next intake. Read the <a href="#prospectus">prospectus</a> in the meantime, or <a href="#info">ask us to tell you</a> when they open.</p></div>');
-  const ps = (await api('programs')).filter(p => p.fee > 0), first = ps.some(p => p.id == pid) ? pid : '';
+  const paid = (await api('programs')).filter(p => p.fee > 0), shut = paid.find(p => p.id == pid && p.admission === 'waitlist'); if (shut) return go('waitlist/' + shut.id);
+  const ps = paid.filter(p => p.admission !== 'waitlist'), first = ps.some(p => p.id == pid) ? pid : '';
+  if (!ps.length) return view('<h1>Apply for admission</h1><div class="card"><p>No programme is open for applications right now. Choose a <a href="#programmes">programme</a> and join its waiting list. We will email you as soon as applications open.</p></div>');
   const runs = c.runs_on && c.runs && c.runs.length ? c.runs : null;
   view(`<h1>Apply for admission</h1><p class="lede">Fill in one form. Our prospectus comes to your email as soon as you send it. There is nothing to pay now.</p>${journey(0)}
 <form class="card" data-form="admit" novalidate>
@@ -53,7 +72,7 @@ P.apply = async pid => {
 <h3 style="margin-top:20px">Your story</h3>${fld('testimony', 'Why do you want to study?', {area: 1, rows: 3, req: 1})}${sel('heard', 'How did you hear about us?', [['', 'Choose'], ...opt(['WhatsApp', 'My church', 'A friend', 'Facebook or Instagram', 'YouTube', 'Google search', 'Other'])])}
 <div style="margin-top:20px">${chk('confirm', 'I confirm that the information I have given is true.', false)}${chk('consent', 'I agree to the <a href="#page/privacy" target="_blank">Privacy Policy</a> and <a href="#page/terms" target="_blank">Terms</a>.', false)}</div>${c.turnstile ? `<div class="cf-turnstile" data-sitekey="${esc(c.turnstile)}" style="margin-top:10px"></div>` : ''}
 <p><button class="btn cta">Send my application</button></p></form>
-<p class="small">Already a student? <a href="#login">Log in</a> and apply from your portal. Only want the free course? <a href="#free">Start it here</a>, no application needed.</p>`);
+${paid.length > ps.length ? `<p class="small">Only the programmes open for applications are listed. Others are opening soon: <a href="#programmes">see all programmes</a> and join a waiting list.</p>` : ''}<p class="small">Already a student? <a href="#login">Log in</a> and apply from your portal. Only want the free course? <a href="#free">Start it here</a>, no application needed.</p>`);
   const note = () => { const p = ps.find(x => x.id == $('#f_program_id').value), n = $('#pnote'); if (n) n.textContent = !p ? '' : [p.prereq ? `Comes after ${p.prereq}. We check this before admission.` : '', p.require_docs ? 'This programme asks for credentials. We will email you about them.' : ''].filter(Boolean).join(' '); };
   const pr = $('#f_program_id'); if (pr) { pr.addEventListener('change', note); note(); }
   $('#f_route').addEventListener('change', e => { $('#rpl').hidden = e.target.value !== 'rpl'; });

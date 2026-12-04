@@ -7,10 +7,11 @@ import {newPayment, initPay, paystackOn, devPay, hooks, programReady} from '../l
 import {findRun, runsOn, runLabel} from '../lib/runs.js';
 import {logEvent} from '../lib/activity.js';
 import {autoApprove, approve, sendReceived, sendLoginDetails, offerOf} from '../lib/admissions.js';
+import {isOpen, closedError} from './waitlist.js';
 
 hooks.loginDetails = sendLoginDetails;
 
-async function humanCheck(c) {
+export async function humanCheck(c) {
   if (!process.env.TURNSTILE_SECRET) return;
   const tk = String(c.b['cf-turnstile-response'] || ''); if (!tk) bad('Please complete the human check');
   let ok = false;
@@ -28,6 +29,7 @@ export default function (r) {
     if (!isEmail(email)) bad('Enter a valid email address');
     const prog = get('SELECT * FROM programs WHERE id=? AND active=1', Number(b.program_id)); if (!prog) bad('Choose a programme');
     if (prog.fee <= 0) bad('The free course needs no application. Create a free account to start it.');
+    if (!isOpen(prog)) closedError(prog);
     const chosen = runsOn() ? findRun(b.run) : null; if (runsOn() && !chosen) bad('Choose the intake you want to join. The list shows the intakes that are still open.');
     const phone = v(b.phone, 40); if (!phone) bad('Enter your phone or WhatsApp number');
     const country = v(b.country, 60); if (!country) bad('Enter your country');

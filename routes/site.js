@@ -64,7 +64,7 @@ function donateInfo() {
   return {intro: setting('donate_intro', 'Your gift helps a church worker who cannot afford tuition to train, and keeps our teaching free of charge for those who need it most. Every dollar is accounted for.'), thanks: setting('donate_thanks', 'Thank you. Your gift is already at work.'), purposes: donatePurposes(), amounts: donateAmounts(), bank: bank.account_number ? bank : null, impact: {scholarship_raised: raised.n, total_raised: all_.n, donors: all_.donors, places_funded: places}};
 }
 export function siteInfo() {
-  const free = get('SELECT id,title,about,duration FROM programs WHERE active=1 AND fee=0 ORDER BY pos,id LIMIT 1') || null;
+  const free = get('SELECT id,title,about,duration,fee,admission,closed_note FROM programs WHERE active=1 AND fee=0 ORDER BY pos,id LIMIT 1') || null;
   const shop = get('SELECT COUNT(*) AS n FROM products WHERE active=1').n;
   return {name: setting('site_name', 'Church Workers Academy'), home: homeContent(), socials: socialsOut(), donate: donateInfo(), store: {enabled: shop > 0, shipping: intOr(setting('store_shipping', '0'), 0, 0, 1e4), intro: setting('store_intro', 'Books from the Academy and our director. Digital books download straight after payment. Printed books are posted to you.')}, free, cert: {title: setting('cert_title', ''), text: setting('cert_text', ''), footer: setting('cert_footer', '')}};
 }

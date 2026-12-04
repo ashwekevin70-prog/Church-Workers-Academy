@@ -153,9 +153,9 @@ export default function (r) {
   r('POST', 'push/unsubscribe', 'any', c => { run('DELETE FROM push_subs WHERE endpoint=? AND user_id=?', v(c.b.endpoint, 600), c.u.id); return {ok: true}; });
 
   // public content
-  r('GET', 'programs', null, () => cached('programs', 30000, () => all('SELECT p.id,p.level,p.title,p.duration,p.fee,p.about,p.auto_admit,p.require_docs,p.prereq_id,q.title AS prereq FROM programs p LEFT JOIN programs q ON q.id=p.prereq_id WHERE p.active=1 ORDER BY p.pos,p.id')));
+  r('GET', 'programs', null, () => cached('programs', 30000, () => all('SELECT p.id,p.level,p.title,p.duration,p.fee,p.about,p.auto_admit,p.require_docs,p.prereq_id,p.admission,p.closed_note,q.title AS prereq FROM programs p LEFT JOIN programs q ON q.id=p.prereq_id WHERE p.active=1 ORDER BY p.pos,p.id')));
   r('GET', 'programs/:id', null, c => {
-    const p = get('SELECT id,level,title,duration,fee,about,auto_admit,require_docs,pass_mark FROM programs WHERE id=? AND active=1', Number(c.p[0])); if (!p) bad('Programme not found', 404);
+    const p = get('SELECT id,level,title,duration,fee,about,auto_admit,require_docs,pass_mark,admission,closed_note FROM programs WHERE id=? AND active=1', Number(c.p[0])); if (!p) bad('Programme not found', 404);
     return {...p, modules: all('SELECT pos,title FROM modules WHERE program_id=? ORDER BY pos', p.id)};
   });
   r('GET', 'pages/:s', null, c => {

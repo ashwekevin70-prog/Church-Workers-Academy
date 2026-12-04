@@ -13,6 +13,7 @@ import {autoApprove, sendReceived} from '../lib/admissions.js';
 import {examLive, instalmentsOn, firstPart, gradeOf, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, moduleBlock, courseScore, assignmentsOf, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
 
 import {runsOn, upcomingRuns, findRun, runState, runLabel, todayISO, classesLine} from '../lib/runs.js';
+import {isOpen, closedError} from './waitlist.js';
 const pg = q => { const l = intOr(q.limit, 30, 1, 100); return {limit: l, offset: intOr(q.page, 0, 0, 1e6) * l}; };
 
 export default function (r) {
@@ -35,6 +36,7 @@ export default function (r) {
     const prog = (c.b.program_id ? get('SELECT * FROM programs WHERE id=? AND active=1 AND fee=0', Number(c.b.program_id)) : get('SELECT * FROM programs WHERE active=1 AND fee=0 ORDER BY pos,id LIMIT 1')); if (!prog) bad('There is no free course open right now', 404);
     const have = get("SELECT id,status FROM enrollments WHERE user_id=? AND program_id=? AND status IN ('active','completed') ORDER BY id DESC LIMIT 1", c.u.id, prog.id);
     if (have) return {enrollment_id: have.id, status: have.status, existing: true};
+    if (!isOpen(prog)) closedError(prog);
     throttle('fs:' + c.u.id, 10, 3600e3);
     const enr = newEnrollment(c.u.id, prog); logEvent(c.u, 'apply', prog.title + ' (free course)', {ref: 'programme:' + prog.id, ip: c.ip});
     return {enrollment_id: enr.id, status: enr.status};
@@ -45,6 +47,7 @@ export default function (r) {
     if (!u.email_verified) bad('Please confirm your email first. Check your inbox for the link.', 403);
     if (setting('intake_open', '1') !== '1') bad('Applications are closed right now');
     const prog = get('SELECT * FROM programs WHERE id=? AND active=1', Number(b.program_id)); if (!prog) bad('Choose a programme');
+    if (!isOpen(prog)) closedError(prog);
     if (get("SELECT 1 AS ok FROM enrollments WHERE user_id=? AND program_id=? AND status IN ('pending_payment','active','completed')", u.id, prog.id)) bad('You already have a place in this programme', 409);
     if (get("SELECT 1 AS ok FROM applications WHERE user_id=? AND program_id=? AND status='submitted'", u.id, prog.id)) bad('Your application is already waiting for review', 409);
     if (prog.fee > 0 && setting('require_signoff', '0') === '1' && !programReady(prog.id)) bad('This programme is still being finalised and is not open for applications yet. Please check again soon.', 403);

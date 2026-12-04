@@ -161,4 +161,41 @@ test('blog: the admin writes a draft, publishes it with a cover and a picture, r
   assert.equal((await a('GET', 'admin/posts/' + d2.j.id)).s, 404);
 });
 
+test('a programme can be closed: no applications, a notice and a waiting list; opening it emails the list once', async () => {
+  const a = await adminLogin(), pub = client();
+  const paid = get('SELECT * FROM programs WHERE fee>0 AND active=1 ORDER BY pos,id LIMIT 1'), free = get('SELECT * FROM programs WHERE fee=0 AND active=1 ORDER BY pos,id LIMIT 1');
+  assert.equal((await pub('PUT', `admin/programs/${paid.id}/admission`, {admission: 'waitlist'})).s, 401);
+  assert.equal((await a('PUT', `admin/programs/${paid.id}/admission`, {admission: 'waitlist', closed_note: 'We open this in March.'})).s, 200);
+  const listed = (await pub('GET', 'programs')).j.find(x => x.id === paid.id); assert.equal(listed.admission, 'waitlist'); assert.equal(listed.closed_note, 'We open this in March.');
+  // nobody can apply, signed in or not
+  const ap = await pub('POST', 'admissions/apply', {name: 'Wait Person', email: 'wait1@t.org', program_id: paid.id});
+  assert.equal(ap.s, 403); assert.match(ap.j.error, /waiting list/);
+  const st = await reg('Closed Applicant', 'closedapp@t.org'); run("UPDATE users SET email_verified=1 WHERE email='closedapp@t.org'");
+  assert.equal((await apply(st, paid.id)).s, 403);
+  // the waiting list
+  assert.equal((await pub('POST', 'waitlist', {program_id: paid.id, name: 'Wait Person', email: 'wait1@t.org'})).s, 400, 'privacy consent is needed');
+  assert.equal((await pub('POST', 'waitlist', {program_id: paid.id, name: 'Wait Person', email: 'Wait1@t.org', phone: '0801', country: 'Ghana', consent: true})).s, 200);
+  assert.equal((await pub('POST', 'waitlist', {program_id: paid.id, name: 'Wait Person', email: 'wait1@t.org', consent: true})).s, 200, 'joining twice is fine');
+  assert.equal((await pub('POST', 'waitlist', {program_id: paid.id, name: 'Second', email: 'wait2@t.org', consent: true})).s, 200);
+  const row = (await a('GET', 'admin/waitlist')).j.find(x => x.id === paid.id); assert.equal(row.total, 2); assert.equal(row.waiting, 2);
+  assert.equal((await a('GET', 'admin/waitlist/' + paid.id)).j.length, 2);
+  const csv = await a('GET', `admin/waitlist/${paid.id}/csv`); assert.match(csv.j, /wait1@t\.org/); assert.match(csv.j, /Ghana/);
+  assert.ok(get("SELECT 1 AS ok FROM mail_outbox WHERE to_email='wait1@t.org' AND subject LIKE 'You are on the waiting list%'"), 'a confirmation email');
+  assert.equal((await a('POST', `admin/waitlist/${paid.id}/notify`, {})).s, 400, 'it must be open first');
+  // the search-friendly page points to the waiting list
+  assert.match(await (await fetch(base + '/p/' + paid.id)).text(), /Join the waiting list/);
+  // open it again: one click emails the list, once
+  await a('PUT', `admin/programs/${paid.id}/admission`, {admission: 'open'});
+  assert.equal((await a('POST', `admin/waitlist/${paid.id}/notify`, {})).j.sent, 2);
+  assert.equal((await a('POST', `admin/waitlist/${paid.id}/notify`, {})).j.sent, 0);
+  assert.ok(get("SELECT 1 AS ok FROM mail_outbox WHERE to_email='wait2@t.org' AND subject LIKE 'Applications are open%'"));
+  assert.deepEqual((await pub('POST', 'waitlist', {program_id: paid.id, name: 'Late', email: 'late@t.org', consent: true})).j, {open: true}, 'an open programme sends people to apply');
+  assert.equal((await apply(st, paid.id)).s, 200, 'applications work again');
+  // the free course can be paused the same way
+  await a('PUT', `admin/programs/${free.id}/admission`, {admission: 'waitlist'});
+  const fs1 = await st('POST', 'free/start', {}); assert.equal(fs1.s, 403); assert.match(fs1.j.error, /temporarily unavailable/);
+  await a('PUT', `admin/programs/${free.id}/admission`, {admission: 'open'});
+  assert.equal((await st('POST', 'free/start', {})).s, 200);
+});
+
 test('shutdown', () => srv.close());
