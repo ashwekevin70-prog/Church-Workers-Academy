@@ -248,8 +248,6 @@ export default function (r) {
   r('DELETE', 'staff/announcements/:id', STAFF, c => { const a = get('SELECT * FROM announcements WHERE id=?', Number(c.p[0])); if (!a) bad('Not found', 404); if (c.u.role !== 'admin' && a.author_id !== c.u.id) bad('Not allowed', 403); run('DELETE FROM announcements WHERE id=?', a.id); return {ok: true}; });
 
   // ----- site content and settings -----
-  r('POST', 'admin/posts', ADMIN, c => { if (v(c.b.title, 140).length < 2) bad('Give it a title'); run('INSERT INTO posts(title,body) VALUES(?,?)', v(c.b.title, 140), v(c.b.body, 10000)); bust(); return {ok: true}; });
-  r('DELETE', 'admin/posts/:id', ADMIN, c => { run('DELETE FROM posts WHERE id=?', Number(c.p[0])); bust(); return {ok: true}; });
   r('PUT', 'admin/pages/:s', ADMIN, c => { const slug = c.p[0]; if (!/^[a-z0-9-]{2,30}$/.test(slug)) bad('Bad page name'); run('INSERT INTO pages(slug,title,body) VALUES(?,?,?) ON CONFLICT(slug) DO UPDATE SET title=excluded.title,body=excluded.body', slug, v(c.b.title, 140) || slug, v(c.b.body, 20000)); audit(c.u.id, 'page-edit', slug); return {ok: true}; });
   // move a student to another intake: they keep all their progress. This is also how a student whose run ended is given another chance.
   r('POST', 'admin/enrollments/:id/run', ADMIN, c => {

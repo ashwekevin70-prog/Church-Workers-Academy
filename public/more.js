@@ -44,12 +44,14 @@ wrap('programme', async id => {
 });
 
 // ---------- course finder ----------
-P.finder = () => view(`<h1>Find my course</h1><p class="muted">Three quick questions. No sign-up needed.</p><form class="card" data-form="finder">${sel('who', 'Which describes your service best?', [['worker', 'I serve on a team (usher, choir, media, children, and so on)'], ['leader', 'I lead a team, cell, department or branch'], ['pastor', 'I am a pastor, or preparing for pastoral ministry']])}${sel('exp', 'How long have you served in church?', [['new', 'Less than 2 years'], ['some', '2 to 5 years'], ['long', 'More than 5 years']])}${sel('goal', 'What do you most want?', [['skill', 'Practical skills for my work'], ['lead', 'To lead people and build teams'], ['gov', 'To govern and shepherd a church']])}<p><button class="btn">Show my recommendation</button></p></form>`);
+P.finder = () => view(`<h1>Find my course</h1><p class="muted">Three quick questions. No sign-up needed.</p><form class="card" data-form="finder">${sel('who', 'Which describes your service best?', [['worker', 'I serve on a team (usher, choir, media, children, and so on)'], ['leader', 'I lead a team, cell, department or branch'], ['pastor', 'I am a pastor, or preparing for pastoral ministry']])}${sel('exp', 'How long have you served in church?', [['new', 'Less than 2 years'], ['some', '2 to 5 years'], ['long', 'More than 5 years']])}${sel('goal', 'What do you most want?', [['skill', 'Practical skills for my work'], ['lead', 'To lead people and build teams'], ['gov', 'To govern and shepherd a church'], ['grow', 'To win souls and grow my church']])}<p><button class="btn">Show my recommendation</button></p></form>`);
 F.finder = async d => {
   const ps = (await api('programs')).filter(p => p.active !== 0);
+  const growth = ps.find(p => /church growth/i.test(p.title) && p.fee > 0);
+  if (d.goal === 'grow' && growth) { const g = growth; view(`<h1>Your recommendation</h1><div class="card"><h2>${esc(g.title)}</h2><p>${esc(g.duration || '')}. Soul winning and the practical work of growing a healthy church.</p><p class="muted small">Open to holders of an Advanced Diploma from any level, and to serving pastors and senior leaders through Recognition of Prior Learning. New to ministry training? Start with the Certificate for your level of service.</p><p><a class="btn" href="#programme/${g.id}">See the programme</a> <a class="btn alt" href="#apply/${g.id}">Apply</a></p></div>`); return; }
   const track = d.goal === 'gov' || d.who === 'pastor' ? 'pastor' : d.goal === 'lead' || d.who === 'leader' ? 'leader' : 'worker';
   const re = {worker: /ministry (operations|practice)|specialized ministry|worker|usher|foundation/i, leader: /leadership|organizational|strategic/i, pastor: /pastoral|governance|executive/i}[track];
-  let list = ps.filter(p => p.fee > 0 && re.test(p.title) || (track === 'pastor' && p.level === 'executive diploma')); if (!list.length) list = ps.filter(p => p.fee > 0);
+  let list = ps.filter(p => !/church growth/i.test(p.title) && (p.fee > 0 && re.test(p.title) || (track === 'pastor' && p.level === 'executive diploma'))); if (!list.length) list = ps.filter(p => p.fee > 0);
   list.sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
   const want = track === 'pastor' ? 3 : {new: 0, some: 1, long: 2}[d.exp];
   const best = list.reduce((a, b) => Math.abs(LEVELS.indexOf(b.level) - want) < Math.abs(LEVELS.indexOf(a.level) - want) ? b : a, list[0]);
@@ -92,7 +94,21 @@ P.testimonies = async () => {
   view(`<h1>What students say</h1>${l.length ? `<div class="grid">${l.map(quote).join('')}</div>` : '<p class="muted">Testimonies from our students and graduates will appear here.</p>'}${u && u.role === 'student' ? `<h2>Share your testimony</h2><form class="card" data-form="testimony">${fld('name', 'Name to show', {val: u.name, req: 1})}${fld('role_text', 'Your role (optional)', {ph: 'Usher, teacher, pastor'})}${fld('church', 'Church (optional)', {val: u.church})}${fld('quote', 'Your testimony', {area: 1, rows: 4, req: 1, hint: 'A few sentences about how the training helped you.'})}${chk('consent', 'I allow the Academy to publish my words and name on its website.', false)}<p><button class="btn">Send for approval</button></p></form>` : ''}`);
 };
 F.testimony = async d => { await api('testimonies', 'POST', d); toast('Thank you. We will review it before it is shown.'); go('home'); };
-P.post = async id => { const x = await api('posts/' + encodeURIComponent(id)); view(`<p><a href="#about">&larr; About</a></p><h1>${esc(x.title)}</h1><p class="small muted">${window.CWA.fdate(x.created)}</p>${md(x.body)}<p><a class="btn" href="#programmes">See programmes</a> <a class="btn alt" href="#finder">Find my course</a></p>`); };
+// ---------- the blog ----------
+const postCard = x => `<a class="card post-card" href="#post/${esc(x.slug)}">${x.cover ? `<img src="${esc(x.cover)}" alt="" loading="lazy">` : ''}<span class="small muted">${window.CWA.fdate(x.published_at)}${x.author ? ' &middot; ' + esc(x.author) : ''}</span><h3>${esc(x.title)}</h3><p>${esc(x.excerpt)}</p><span class="small">Read more</span></a>`;
+let blogPage = 0;
+P.blog = async () => {
+  const pg = blogPage, r = await api('posts?page=' + pg);
+  view(`<h1>Blog</h1><p class="muted">Teaching, news and encouragement for those who serve.</p>${r.posts.length ? `<div class="grid posts">${r.posts.map(postCard).join('')}</div>` : '<p class="muted">No posts yet. Check back soon.</p>'}<p class="row">${pg > 0 ? '<button class="btn alt sm" data-act="blogpg" data-v="-1">Newer posts</button>' : ''}${r.more ? '<button class="btn alt sm" data-act="blogpg" data-v="1">Older posts</button>' : ''}</p>`);
+};
+A.blogpg = t => { blogPage = Math.max(0, blogPage + Number(t.dataset.v)); window.CWA.render(); scrollTo(0, 0); };
+P.post = async id => {
+  const x = await api('posts/' + encodeURIComponent(id)), link = location.origin + '/blog/' + x.slug, enc = encodeURIComponent;
+  view(`<article class="article"><p><a href="#blog">&larr; All posts</a></p><h1>${esc(x.title)}</h1><p class="small muted">${window.CWA.fdate(x.published_at)}${x.author ? ' &middot; ' + esc(x.author) : ''}</p>${x.cover ? `<img class="cover" src="${esc(x.cover)}" alt="">` : ''}${md(x.body)}
+<p class="share small">Share: <a href="https://wa.me/?text=${enc(x.title + ' ' + link)}" target="_blank" rel="noopener">WhatsApp</a> <a href="https://www.facebook.com/sharer/sharer.php?u=${enc(link)}" target="_blank" rel="noopener">Facebook</a> <a href="https://x.com/intent/post?text=${enc(x.title)}&url=${enc(link)}" target="_blank" rel="noopener">X</a> <a href="mailto:?subject=${enc(x.title)}&body=${enc(link)}">Email</a> <button class="btn alt sm" data-act="copylink" data-v="${esc(link)}">Copy link</button></p></article>
+${x.more.length ? `<h2>More from the blog</h2><div class="grid posts">${x.more.map(postCard).join('')}</div>` : ''}<p><a class="btn" href="#programmes">See programmes</a> <a class="btn alt" href="#apply">Apply for admission</a></p>`);
+};
+A.copylink = async t => { try { await navigator.clipboard.writeText(t.dataset.v); toast('Link copied.'); } catch { prompt('Copy this link', t.dataset.v); } };
 
 // ---------- student learning: pace, class leader, next steps ----------
 const PACE = {behind: c => `<span class="tag amber">${c.pace.gap > 0 ? 'Behind by ' + c.pace.gap : 'Time is short'}</span> <span class="small muted">${c.pace.days_left != null ? c.pace.days_left + ' day' + (c.pace.days_left === 1 ? '' : 's') + ' left in your intake. Finish a course this week to catch up.' : 'No pressure. One lesson this week gets you moving.'}</span>`, on_track: () => '<span class="tag green">On track</span>', ahead: () => '<span class="tag green">Ahead of pace</span> <span class="small muted">Well done.</span>', done: () => ''};
@@ -166,13 +182,14 @@ P.home = async () => {
   view(`<section class="front"><div>${h.statement ? `<p class="statement">${esc(h.statement)}</p>` : ''}<h1>${esc(h.headline)}</h1><p class="sub">${esc(h.sub)}</p><div class="actions"><a class="btn cta" href="#apply">Apply for admission</a><a class="btn alt" href="#programmes">See the programmes</a></div></div>${photo || noticeOf(c, fee)}</section>
 ${photo ? noticeOf(c, fee, true) : ''}<hr class="rule">
 <section class="sec"><h2>A college for those who serve</h2>${para}<p>Read more <a href="#about">about the Academy</a> and <a href="#page/accreditation">how our awards are recognised</a>.</p></section>
-<section class="sec"><h2>Three tracks, one pathway</h2><div class="ledger">${h.tracks.map(t => `<div><span class="lv">${esc(t.level)}</span><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p><p class="muted small">${esc(t.who)}</p></div>`).join('')}</div><div class="actions"><a class="btn alt" href="#programmes">View all programmes</a><a class="btn alt" href="#page/pathway">See the pathway</a><a class="btn alt" href="#finder">Help me choose</a></div></section>
+<section class="sec"><h2>Five levels, one pathway</h2><div class="ledger">${h.tracks.map(t => `<div><span class="lv">${esc(t.level)}</span><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p><p class="muted small">${esc(t.who)}</p></div>`).join('')}</div><div class="actions"><a class="btn alt" href="#programmes">View all programmes</a><a class="btn alt" href="#page/pathway">See the pathway</a><a class="btn alt" href="#finder">Help me choose</a></div></section>
 ${free ? `<section class="sec"><h2>Begin free: ${esc(free.title)}</h2><p class="lede">${esc(((a) => a.length > 260 ? a.slice(0, a.lastIndexOf(' ', 260)) + '...' : a)(free.about || ''))}</p><div class="actions"><a class="btn" href="#free">Start the free course</a></div></section>` : ''}
 <section class="sec"><h2>How studying works</h2><ol class="steps">${h.steps.map(s => `<li><b>${esc(s.t)}</b>${esc(s.d)}</li>`).join('')}</ol>
 <div class="shots">${shot('portal-dashboard', 'The student dashboard showing the next step, progress and courses', 'Your dashboard: your next step, your progress and every course.')}${shot('portal-course', 'A course page with lecture notes, audio and the exam', 'A course: lecture notes to read, audio, assignments and the exam.')}${shot('portal-transcript', 'A student transcript with grades and GPA', 'Your transcript, updated the moment each exam is marked.')}</div>
 <ul class="plain">${h.features.map(f => `<li><b>${esc(f.t)}.</b> ${esc(f.d)}</li>`).join('')}</ul></section>
-<div id="tm"></div>
+<div id="tm"></div><div id="blogh"></div>
 <section class="sec"><h2>How to join</h2><p class="lede">Every programme lasts 30 days, and we open six intakes a year. Apply, choose your intake, and if you meet the entry requirements you are admitted at once. Your classes open on the first day of your intake, once your tuition is paid. Tuition is refunded in full if you ask within 24 hours of registering.</p><div class="actions"><a class="btn cta" href="#apply">Apply for admission</a><a class="btn alt" href="#admissions">Admission requirements</a><a class="btn alt" href="#info">Ask us a question</a></div></section>`);
+  api('posts').then(r => { if (r.posts.length && $('#blogh')) $('#blogh').innerHTML = `<section class="sec"><h2>From the blog</h2><div class="grid posts">${r.posts.slice(0, 3).map(postCard).join('')}</div><p><a href="#blog">Read the blog</a></p></section>`; }).catch(() => {});
   const t = await api('testimonies').catch(() => []);
   if (t.length && $('#tm')) $('#tm').innerHTML = `<section class="sec"><h2>What students say</h2><div class="grid">${t.slice(0, 3).map(x => `<figure style="margin:0"><blockquote class="quote">${esc(x.quote)}</blockquote><figcaption class="small muted" style="margin:8px 0 0 18px">${esc(x.name)}${x.role_text ? ', ' + esc(x.role_text) : ''}${x.church ? ', ' + esc(x.church) : ''}</figcaption></figure>`).join('')}</div><p><a href="#testimonies">Read more testimonies</a></p></section>`;
 };
@@ -208,12 +225,15 @@ A.amt = t => { const i = $('#f_amount'); if (i) { i.value = t.dataset.v; documen
 const cartGet = () => { try { return JSON.parse(localStorage.getItem('cwa_cart') || '[]').filter(x => x && x.id); } catch { return []; } };
 const cartSet = c => { try { localStorage.setItem('cwa_cart', JSON.stringify(c)); } catch {} };
 const cartCount = () => cartGet().reduce((t, x) => t + x.qty, 0);
-P.store = async () => {
+// The store is switched off: old links go to the home page.
+P.store = () => go('home');
+P.cart = () => go('home');
+const storeOff = async () => {
   const list = await api('store/products'), s = SITE().store || {}, n = cartCount();
   view(`<div class="row sp"><h1>Store</h1><a class="btn ${n ? '' : 'alt'}" href="#cart">Basket (${n})</a></div><p class="muted">${esc(s.intro || '')}</p>${list.length ? `<div class="grid">${list.map(p => `<div class="card prod">${p.cover ? `<img class="cover" src="/api/store/cover/${p.id}" alt="Cover of ${esc(p.title)}" loading="lazy">` : '<div class="cover ph">Book</div>'}<h3>${esc(p.title)}</h3>${p.author ? `<p class="small muted">${esc(p.author)}</p>` : ''}<p><span class="tag">${p.kind === 'digital' ? 'Digital book' : p.kind === 'physical' ? 'Printed book' : 'Buy online'}</span></p><p class="small">${esc(p.description)}</p><p><b>${p.price ? money(p.price) : 'Free'}</b>${p.left != null ? ` <span class="tag amber">Only ${p.left} left</span>` : ''}</p>${p.kind === 'external' ? `<a class="btn sm" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">Buy this book</a>` : p.available ? `<button class="btn sm" data-act="addcart" data-id="${p.id}">Add to basket</button>` : '<span class="tag red">Out of stock</span>'}</div>`).join('')}</div>` : '<div class="card"><p>Our books will be here soon.</p></div>'}`);
 };
 A.addcart = t => { const c = cartGet(), id = +t.dataset.id, x = c.find(i => i.id === id); if (x) x.qty = Math.min(10, x.qty + 1); else c.push({id, qty: 1}); cartSet(c); toast('Added to your basket.'); P.store(); };
-P.cart = async () => {
+const cartOff = async () => {
   const list = await api('store/products'), c = cartGet().filter(x => list.some(p => p.id === x.id)), s = SITE().store || {}, u = U();
   cartSet(c);
   if (!c.length) return view('<h1>Your basket</h1><div class="card"><p>Your basket is empty.</p><a class="btn" href="#store">Browse the store</a></div>');

@@ -12,7 +12,9 @@ export const DEFAULT_HOME = {
   tracks: [
     {level: 'Level 100', title: 'Church Workers', text: 'Training for faithful, productive and effective church workers. Certificate in Ministry Operations, Diploma in Specialized Ministry, Advanced Diploma in Ministry Practice.', who: 'For new converts, volunteers and department heads.'},
     {level: 'Level 200', title: 'Church Leaders', text: 'Training for departmental, branch and ministry leaders. Certificate in Christian Leadership Foundations, Diploma in Strategic Ministry Leadership, Advanced Diploma in Organizational Leadership.', who: 'For cell leaders, elders, deacons, administrators and branch leaders.'},
-    {level: 'Level 300', title: 'Pastors', text: 'Training for pastoral leadership, governance and oversight. Certificate, Diploma, Advanced Diploma and Executive Diploma in Pastoral Governance.', who: 'For senior pastors, overseers, ordained clergy and church planters.'}
+    {level: 'Level 300', title: 'Pastors', text: 'Training for pastoral ministry, leadership and care. Certificate in Pastoral Ministry Foundations, Diploma in Pastoral Leadership and Care, Advanced Diploma in Pastoral Administration.', who: 'For senior pastors, overseers, ordained clergy and church planters.'},
+    {level: 'Level 400', title: 'Executive Leadership', text: 'One programme: the Executive Diploma in Pastoral Governance. Legal and spiritual oversight, finance, succession and vision.', who: 'For senior pastors and overseers.'},
+    {level: 'Level 500', title: 'Church Growth', text: 'One programme: the Executive Diploma in Church Growth. Soul winning and the practical issues of growing a healthy church.', who: 'For pastors and leaders who carry the growth of a church.'}
   ],
   steps: [
     {t: 'Choose', d: 'Pick the programme for your level of service.'},

@@ -60,7 +60,7 @@ const progs = (await new Student(0).call('GET', 'programs')).j;
 const prog = Array.isArray(progs) && (progs.find(p => p.auto_admit) || progs[0]);
 if (!prog) { console.log('No programme found, skipping apply and pay.'); }
 else {
-  await phase('3 Apply', students, async s => { const r = expect(await s.call('POST', 'applications', {program_id: prog.id, church: 'Load Church', phone: '0800', pastor_name: 'Pastor Load', confirm: true}), 200); s.enr = r.j.enrollment_id; if (r.j.status !== 'approved') { s.enr = null; throw new Error('not auto-approved: ' + r.j.status); } });
+  await phase('3 Apply', students, async s => { const r = expect(await s.call('POST', 'applications', {program_id: prog.id, role_text: 'Usher', testimony: 'To serve my church better', role_text: 'Usher', testimony: 'To serve my church better', church: 'Load Church', phone: '0800', pastor_name: 'Pastor Load', confirm: true}), 200); s.enr = r.j.enrollment_id; if (r.j.status !== 'approved') { s.enr = null; throw new Error('not auto-approved: ' + r.j.status); } });
   if (!REMOTE) await phase('4 Pay (test mode)', students.filter(s => s.enr), async s => { const p = expect(await s.call('POST', 'pay/start', {enrollment_id: s.enr}), 200); expect(await s.call('POST', 'pay/dev-confirm', {ref: p.j.ref}), 200); });
   else console.log('(Pay step skipped: needs a test-mode server.)\n');
   const paid = students.filter(s => s.enr);

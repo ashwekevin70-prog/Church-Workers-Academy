@@ -145,14 +145,51 @@ F.lecsave = async (d, f) => { await api('admin/lecturers/' + d.id, 'PUT', {progr
 
 // ---------- content ----------
 P.content = async () => {
-  const posts = await api('posts'), slug = S.slug || 'about', pg = await api('pages/' + slug + '?raw=1');
+  const slug = S.slug || 'about', pg = await api('pages/' + slug + '?raw=1');
   view(`<h1>Site content</h1><h2>Pages</h2><div class="chips">${['about', 'faq', 'calendar', 'scholarship', 'faith', 'accreditation', 'pathway', 'payments', 'academic-structure', 'academic-regulations', 'admission-policy', 'examination-policy', 'assessment-grading-policy', 'graduation-requirements', 'certificate-issuance-policy', 'student-code-of-conduct', 'lecturer-code-of-conduct', 'refunds', 'privacy', 'terms', 'complaints-appeals-policy'].map(s => `<button class="${s === slug ? 'on' : ''}" data-act="pagepick" data-v="${s}">${s}</button>`).join('')}</div><form class="card" data-form="page" style="margin-top:10px"><input type="hidden" name="slug" value="${esc(slug)}">${fld('title', 'Title', {val: pg.title, req: 1})}${fld('body', 'Text', {area: 1, rows: 12, val: pg.body, hint: 'Start a line with ## for a heading and with - for a bullet. Leave a blank line between paragraphs. **bold** works. Words in {{double braces}}, such as {{pass_default}}, are filled in from the Academy settings: leave them as they are.'})}<p><button class="btn">Save page</button></p></form>
-<h2>News posts</h2>${posts.map(x => `<div class="card row sp"><span>${esc(x.title)}</span><button class="btn alt sm" data-act="delpostn" data-id="${x.id}">Delete</button></div>`).join('')}<form class="card" data-form="postnew">${fld('title', 'Title', {req: 1})}${fld('body', 'Text', {area: 1, rows: 4})}<p><button class="btn">Publish post</button></p></form>`);
+<p class="muted">News and articles are written in the <a href="#blogadmin">Blog</a>.</p>`);
 };
 A.pagepick = t => { S.slug = t.dataset.v; render(); };
 F.page = async d => { await api('admin/pages/' + d.slug, 'PUT', {title: d.title, body: d.body}); toast('Page saved.'); };
-F.postnew = async d => { await api('admin/posts', 'POST', d); render(); };
-A.delpostn = async t => { await api('admin/posts/' + t.dataset.id, 'DELETE'); render(); };
+
+// ---------- blog ----------
+const HELP = `<details class="small"><summary>How to format the text</summary><p>Leave an empty line between paragraphs.</p><ul><li><b>## Heading</b> and <b>### Smaller heading</b> on a line of their own</li><li><b>**bold words**</b></li><li><b>[link text](https://example.com)</b></li><li><b>- item</b> for a list, <b>1. item</b> for a numbered list</li><li><b>&gt; words</b> for a quotation</li><li>Use <b>Add a picture</b> to place a picture where the cursor is</li></ul></details>`;
+P.blogadmin = async arg => {
+  if (!arg) {
+    const l = await api('admin/posts');
+    view(`<div class="row sp"><h1>Blog</h1><a class="btn" href="#blogadmin/new">Write a new post</a></div><p class="muted">Write posts for the public blog. A draft is only seen here. A published post appears on the blog, on the home page and in search engines. <a href="#blog">See the blog</a></p>
+${l.length ? table(['Post', 'Status', 'Date', ''], l.map(x => [`${x.cover ? `<img src="/api/admin/posts/${x.id}/cover?v=${encodeURIComponent(x.cover)}" alt="" style="height:40px;width:60px;object-fit:cover;vertical-align:middle;margin-right:8px">` : ''}<b>${esc(x.title)}</b>${x.author ? `<br><span class="small muted">${esc(x.author)}</span>` : ''}`, x.status === 'published' ? '<span class="tag green">Published</span>' : '<span class="tag amber">Draft</span>', fdate(x.published_at || x.created), `<a class="btn alt sm" href="#blogadmin/${x.id}">Edit</a> ${x.status === 'published' ? `<a class="btn alt sm" href="#post/${esc(x.slug)}">View</a> ` : ''}<button class="btn alt sm" data-act="postdel" data-id="${x.id}" data-t="${esc(x.title)}">Delete</button>`])) : '<div class="card"><p>No posts yet.</p><p><a class="btn" href="#blogadmin/new">Write your first post</a></p></div>'}`);
+    return;
+  }
+  const x = arg === 'new' ? {title: '', slug: '', excerpt: '', body: '', status: 'draft', author: U().name, cover: ''} : await api('admin/posts/' + Number(arg));
+  view(`<p><a href="#blogadmin">&larr; All posts</a></p><h1>${x.id ? 'Edit post' : 'New post'}</h1>
+<form class="card" data-form="postsave"><input type="hidden" name="id" value="${x.id || ''}">${fld('title', 'Title', {req: 1, val: x.title})}${fld('body', 'Text', {area: 1, rows: 18, val: x.body})}
+<p class="row"><label class="btn alt sm" style="margin:0">Add a picture<input type="file" accept="image/png,image/jpeg" data-blogimg hidden></label> <span id="imgst" class="small muted"></span></p>${HELP}
+${fld('excerpt', 'Summary (optional)', {area: 1, rows: 2, val: x.excerpt, hint: 'One or two sentences shown on the blog list and when the post is shared. Left empty, the start of the text is used.'})}
+${fld('author', 'Written by', {val: x.author})}${fld('slug', 'Web address (optional)', {val: x.slug, hint: 'The end of the post\'s link, for example why-we-serve. Left empty, it is made from the title.'})}
+${sel('status', 'Status', [['draft', 'Draft (not public)'], ['published', 'Published']], x.status)}
+<p class="row"><button class="btn">Save</button>${x.id && x.status === 'published' ? `<a class="btn alt" href="#post/${esc(x.slug)}">View post</a>` : ''}</p></form>
+<div class="card"><h3>Cover picture</h3>${x.id ? `${x.cover ? `<img src="${esc(x.cover)}" alt="" style="max-width:100%;max-height:220px;border-radius:6px"><p><button class="btn alt sm" data-act="postcoverrm" data-id="${x.id}">Remove the cover</button></p>` : '<p class="small muted">No cover yet. A wide picture works best (for example 1200 by 630).</p>'}<input type="file" accept="image/png,image/jpeg" data-postcover="${x.id}"><div id="covst" class="small"></div>` : '<p class="small muted">Save the post first, then add a cover picture.</p>'}</div>`);
+};
+F.postsave = async d => {
+  const r = await api('admin/posts' + (d.id ? '/' + d.id : ''), d.id ? 'PUT' : 'POST', d);
+  toast(r.status === 'published' ? 'Saved and published.' : 'Draft saved.');
+  if (!d.id) go('blogadmin/' + r.id); else render();
+};
+A.postdel = async t => { if (!confirm(`Delete "${t.dataset.t}"? This cannot be undone.`)) return; await api('admin/posts/' + t.dataset.id, 'DELETE'); toast('Post deleted.'); render(); };
+A.postcoverrm = async t => { await api(`admin/posts/${t.dataset.id}/cover`, 'DELETE'); render(); };
+document.addEventListener('change', async e => {
+  const c = e.target.closest('input[data-postcover]'), g = e.target.closest('input[data-blogimg]');
+  if (c && c.files[0]) { $('#covst').textContent = 'Uploading...'; try { await api(`admin/posts/${c.dataset.postcover}/cover`, 'PUT', c.files[0]); toast('Cover saved.'); render(); } catch (x) { $('#covst').innerHTML = `<span class="err">${esc(x.message)}</span>`; } }
+  if (g && g.files[0]) {
+    const st = $('#imgst'), ta = $('#f_body'); st.textContent = 'Uploading...';
+    try {
+      const r = await api('admin/blog/images', 'PUT', g.files[0]), at = ta.selectionStart ?? ta.value.length, cap = (prompt('A short caption for the picture (optional)') || '').replace(/[\[\]\n]/g, '');
+      const ins = `\n\n![${cap}](${r.url})\n\n`; ta.value = ta.value.slice(0, at) + ins + ta.value.slice(at); ta.focus(); st.textContent = 'Picture added. Save the post to keep it.';
+    } catch (x) { st.innerHTML = `<span class="err">${esc(x.message)}</span>`; }
+    g.value = '';
+  }
+});
 
 // ---------- payments, settings, audit, inbox ----------
 P.payments = async () => {
@@ -313,19 +350,19 @@ P.site = async () => {
 <h2>Pictures</h2><div class="grid">${img('logo', 'Logo', 'Shown at the top of every page and on certificates. PNG or JPG, under 1 MB.')}${img('signature', 'Signature', 'Printed on certificates above the signer\'s name.')}${img('certbg', 'Certificate background', 'A full-page design behind the certificate text (border, seal, watermark). PNG or JPG, under 3 MB, landscape works best.')}${img('hero', 'Home page photograph', 'A real photograph of your students or workers serving: ushering, leading worship, studying together. JPG, landscape, about 1600 pixels wide, under 3 MB. It takes the place beside the headline, and the next-intake notice moves just below it.')}</div>
 <form data-form="site"><h2>Name</h2><div class="card">${fld('name', 'School name', {val: s.name})}</div>
 <h2>Home page</h2><div class="card">${fld('statement', 'Bold statement above the headline (up to 90 letters)', {val: h.statement, attrs: 'maxlength="90"', hint: 'Shown in bold at the top of the home page. Change it any time.'})}${fld('headline', 'Headline', {area: 1, rows: 2, val: h.headline})}${fld('sub', 'Introduction', {area: 1, rows: 3, val: h.sub})}${fld('about', 'About the Academy (the short paragraph on the home page)', {area: 1, rows: 5, val: h.about})}</div>
-<h3>Three tracks</h3>${h.tracks.map((t, i) => `<div class="card"><b>Track ${i + 1}</b>${fld('tl' + i, 'Label', {val: t.level})}${fld('tt' + i, 'Title', {val: t.title})}${fld('tx' + i, 'Programmes in this track', {area: 1, rows: 2, val: t.text})}${fld('tw' + i, 'Who it is for', {val: t.who})}</div>`).join('')}
+<h3>The levels</h3>${h.tracks.map((t, i) => `<div class="card"><b>Level ${i + 1}00</b>${fld('tl' + i, 'Label', {val: t.level})}${fld('tt' + i, 'Title', {val: t.title})}${fld('tx' + i, 'Programmes in this track', {area: 1, rows: 2, val: t.text})}${fld('tw' + i, 'Who it is for', {val: t.who})}</div>`).join('')}
 <h3>How it works</h3>${h.steps.map((t, i) => `<div class="card"><b>Step ${i + 1}</b>${fld('st' + i, 'Title', {val: t.t})}${fld('sd' + i, 'Text', {val: t.d})}</div>`).join('')}
 <h3>What students get</h3>${h.features.map((t, i) => `<div class="card"><b>Item ${i + 1}</b>${fld('ft' + i, 'Title', {val: t.t})}${fld('fd' + i, 'Text', {val: t.d})}</div>`).join('')}
 <h2>Social media</h2><div class="card"><p class="small muted">Type a handle such as @gracedale, or paste the full link (https://). Visitors see a button for each one you fill in, in the footer of every page. Leave empty to hide.</p>${s.social_labels.map(x => fld('so_' + x.key, x.label, {val: s.socials[x.key], ph: x.handle ? '@yourhandle or https://...' : 'https://...'})).join('')}</div>
 <h2>Donations</h2><div class="card">${fld('d_intro', 'Message on the donation page', {area: 1, rows: 3, val: s.donate.intro})}${fld('d_purposes', 'What people can give to (one per line, the first is the scholarship fund)', {area: 1, rows: 4, val: s.donate.purposes})}${fld('d_amounts', 'Suggested amounts in US dollars, separated by commas', {val: s.donate.amounts})}${fld('d_bank', 'Bank name (for gifts by transfer, optional)', {val: s.donate.bank_name})}${fld('d_acname', 'Account name', {val: s.donate.bank_account_name})}${fld('d_acno', 'Account number', {val: s.donate.bank_account_number})}</div>
-<h2>Store</h2><div class="card">${fld('s_intro', 'Message at the top of the store', {area: 1, rows: 2, val: s.store.intro})}${fld('s_ship', 'Delivery fee for printed books (US dollars, one fee per order)', {type: 'number', val: s.store.shipping})}</div>
+<input type="hidden" name="s_intro" value="${esc(s.store.intro || '')}"><input type="hidden" name="s_ship" value="${esc(s.store.shipping || 0)}">
 <h2>Certificate wording</h2><div class="card"><p class="small muted">Leave empty to use the standard wording.</p>${fld('c_title', 'Title', {val: s.cert.title, ph: 'Certificate of Completion (or Attendance for the free course)'})}${fld('c_text', 'Sentence before the programme name', {val: s.cert.text, ph: 'has successfully completed the'})}${fld('c_footer', 'Line at the bottom (optional)', {val: s.cert.footer})}<p class="small muted">The signer name and title are in Settings.</p></div>
 <p><button class="btn">Save everything</button></p></form>`);
 };
 F.site = async (d, f) => {
   const n = (k, c) => Array.from({length: c}, (_, i) => i);
   const socials = {}; document.querySelectorAll('[name^="so_"]').forEach(i => { socials[i.name.slice(3)] = i.value; });
-  await api('admin/site', 'PUT', {name: d.name, home: {statement: d.statement, headline: d.headline, sub: d.sub, about: d.about, tracks: n('t', 3).map(i => ({level: d['tl' + i], title: d['tt' + i], text: d['tx' + i], who: d['tw' + i]})), steps: n('s', 4).map(i => ({t: d['st' + i], d: d['sd' + i]})), features: n('f', 4).map(i => ({t: d['ft' + i], d: d['fd' + i]}))}, socials, donate: {intro: d.d_intro, purposes: d.d_purposes, amounts: d.d_amounts, bank_name: d.d_bank, bank_account_name: d.d_acname, bank_account_number: d.d_acno, thanks: ''}, store: {intro: d.s_intro, shipping: +d.s_ship || 0}, cert: {title: d.c_title, text: d.c_text, footer: d.c_footer}});
+  await api('admin/site', 'PUT', {name: d.name, home: {statement: d.statement, headline: d.headline, sub: d.sub, about: d.about, tracks: n('t', 5).map(i => ({level: d['tl' + i], title: d['tt' + i], text: d['tx' + i], who: d['tw' + i]})), steps: n('s', 4).map(i => ({t: d['st' + i], d: d['sd' + i]})), features: n('f', 4).map(i => ({t: d['ft' + i], d: d['fd' + i]}))}, socials, donate: {intro: d.d_intro, purposes: d.d_purposes, amounts: d.d_amounts, bank_name: d.d_bank, bank_account_name: d.d_acname, bank_account_number: d.d_acno, thanks: ''}, store: {intro: d.s_intro, shipping: +d.s_ship || 0}, cert: {title: d.c_title, text: d.c_text, footer: d.c_footer}});
   toast('Saved. Your changes are live.'); await window.CWA.reloadConfig(); render();
 };
 A.brandrm = async t => { if (!confirm('Remove this picture?')) return; await api('admin/brand/' + t.dataset.k, 'DELETE'); await window.CWA.reloadConfig(); toast('Removed.'); render(); };
@@ -367,16 +404,16 @@ A.dirFresh = () => P.director(true);
 P.director = async (fresh) => {
   const d = await api('director/overview' + (fresh === true ? '?fresh=1' : '')), t = d.totals, m = d.money, f = d.fund, e = d.engagement, sd = d.standards, tc = d.teaching, ps = d.pace;
   view(`<div class="row sp"><h1>Director's dashboard</h1><span class="small muted">Figures from ${new Date(d.at).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})} <button class="alt small" data-act="dirFresh">Refresh now</button></span></div>
-<div class="grid">${kpi(t.students, 'Students', `${t.active} learning now`)}${kpi(t.graduates, 'Graduates', `${t.certificates} certificates issued`)}${kpi(money(m.tuition_30d + m.gifts_30d + m.store_30d), 'Received in 30 days', `tuition ${money(m.tuition_30d)} | gifts ${money(m.gifts_30d)} | store ${money(m.store_30d)}`)}${kpi(t.applications + t.awaiting_payment, 'Need attention', `${t.applications} applications | ${t.awaiting_payment} to pay`)}</div>
+<div class="grid">${kpi(t.students, 'Students', `${t.active} learning now`)}${kpi(t.graduates, 'Graduates', `${t.certificates} certificates issued`)}${kpi(money(m.tuition_30d + m.gifts_30d + m.store_30d), 'Received in 30 days', `tuition ${money(m.tuition_30d)} | gifts ${money(m.gifts_30d)}`)}${kpi(t.applications + t.awaiting_payment, 'Need attention', `${t.applications} applications | ${t.awaiting_payment} to pay`)}</div>
 <h2>Growth, last 12 months</h2><div class="card">${stackChart(d.trend, ['students', 'enrolments', 'graduates'], ['var(--pri)', 'var(--ok)', 'var(--warn)'], 'New students, enrolments and graduates by month')}</div>
-<h2>Money received, last 12 months</h2><div class="card">${stackChart(d.trend, ['tuition', 'gifts', 'store'], ['var(--pri)', 'var(--ok)', 'var(--warn)'], 'Tuition, gifts and store sales by month')}<p class="small">All time: tuition <b>${money(m.tuition)}</b> | gifts <b>${money(m.gifts)}</b> | store <b>${money(m.store)}</b></p></div>
+<h2>Money received, last 12 months</h2><div class="card">${stackChart(d.trend, ['tuition', 'gifts'], ['var(--pri)', 'var(--ok)'], 'Tuition and gifts by month')}<p class="small">All time: tuition <b>${money(m.tuition)}</b> | gifts <b>${money(m.gifts)}</b></p></div>
 <h2>Scholarship fund</h2><div class="card"><div class="grid">${kpi(money(f.raised), 'Given to "' + f.purpose + '"')}${kpi(money(f.awarded), 'Value of places awarded')}${kpi(money(f.balance), 'Fund balance', f.balance < 0 ? '<span class="err">Awards are ahead of gifts</span>' : '')}${kpi(f.requests_waiting, 'Requests waiting')}</div><p class="small muted">Unused codes outstanding are worth ${money(f.codes_outstanding)}.</p></div>
 <h2>Programmes</h2>${table(['Programme', 'Started', 'Learning', 'Graduated', 'Completion', 'Average exam', 'To grade'], d.programmes.map(p => [`${esc(p.title)}${p.active ? '' : ' <span class="tag">Hidden</span>'}`, p.started, p.active_n, p.completed, p.completion == null ? '-' : p.completion + '%', p.avg_exam == null ? '-' : p.avg_exam + '%', p.to_grade || '-']))}
 <h2>Are students keeping pace?</h2><div class="card"><div class="grid">${kpi(ps.on_track, 'On track')}${kpi(ps.ahead, 'Ahead')}${kpi(ps.behind, 'Behind', ps.behind ? '<span class="err">They get a reminder email weekly</span>' : '')}</div></div>
 <h2>Engagement</h2><div class="card"><div class="grid">${kpi(e.active_7d, 'Students active this week')}${kpi(hm(e.minutes_7d), 'Study time this week')}${kpi(hm(e.avg_minutes), 'Average per active student')}</div>${e.logins_14d.length ? `<p class="small muted">Sign-ins per day, last 14 days</p><svg viewBox="0 0 330 50" style="width:100%;height:60px">${(() => { const mx = Math.max(1, ...e.logins_14d.map(x => x.n)); return e.logins_14d.map((x, i) => `<rect x="${i * 23}" y="${46 - Math.round(x.n / mx * 42)}" width="18" height="${Math.max(1, Math.round(x.n / mx * 42))}" style="fill:var(--pri)"><title>${esc(x.day)}: ${x.n}</title></rect>`).join(''); })()}</svg>` : ''}${e.top_courses.length ? `<h3>Most-studied courses, last 30 days</h3>${table(['Course', 'Students', 'Time'], e.top_courses.map(x => [esc(x.title), x.students, hm(x.minutes)]))}` : ''}</div>
 <h2>Teaching</h2><div class="card"><div class="grid">${kpi(tc.to_grade, 'Assignments to grade', tc.oldest_days > 3 ? `<span class="err">Oldest waiting ${tc.oldest_days} days</span>` : '')}${kpi(tc.questions_open, 'Student questions unanswered')}${kpi(t.lecturers, 'Lecturers')}</div>${tc.lecturers.length ? table(['Lecturer', 'Programmes', 'Waiting to grade'], tc.lecturers.map(l => [esc(l.name), l.programmes, l.to_grade])) : ''}</div>
 <h2>Course standards</h2><div class="card"><p>${sd.with_exam} of ${sd.modules} courses have an exam (${sd.auto_exams} written by the system, ${sd.written_exams} by a person). ${sd.with_handout} have a handout.</p>${bar(sd.modules ? sd.with_exam / sd.modules * 100 : 0, sd.with_exam === sd.modules)}${sd.missing.length ? `<table><tr><th>Course</th><th>Missing</th></tr>${sd.missing.map(x => `<tr><td>${esc(x.program)}: ${esc(x.title)}</td><td><a href="#exam/${x.id}">${esc(x.missing.join(', '))}</a></td></tr>`).join('')}</table>` : '<p class="ok">Every course is ready.</p>'}</div>
-<h2>Store</h2><div class="card"><div class="grid">${kpi(d.store.products, 'Books on sale')}${kpi(d.store.orders, 'Orders')}${kpi(money(d.store.revenue), 'Sales')}${kpi(d.store.to_ship, 'To post', d.store.to_ship ? '<span class="err">Waiting for dispatch</span>' : '')}</div></div>
+
 <div class="grid"><div><h2>Recent gifts</h2>${d.recent.gifts.length ? table(['Who', 'For', 'Amount'], d.recent.gifts.map(g => [esc(g.name || 'Anonymous'), esc(g.purpose || ''), money(g.amount)])) : '<p class="muted">None yet.</p>'}</div><div><h2>Recent graduates</h2>${d.recent.graduates.length ? table(['Who', 'Programme'], d.recent.graduates.map(g => [esc(g.name), esc(g.title)])) : '<p class="muted">None yet.</p>'}</div></div>`);
 };
 

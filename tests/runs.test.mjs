@@ -51,7 +51,7 @@ test('a student must choose a run, and the dates follow them into the dashboard'
   aroundToday(); const cfg = (await client()('GET', 'config')).j; assert.equal(cfg.runs_on, true); assert.equal(cfg.runs[0].start, plus(-3));
   assert.equal((await client()('GET', 'runs')).j.runs[0].open, true, 'the public list shows the run that is open now');
   const s = client(); await s('POST', 'register', {name: 'Run Student', email: 'run@t.org', password: 'password123', consent: true});
-  const form = {program_id: 1, church: 'Gracedale', phone: '0800', pastor_name: 'Pastor K', confirm: true};
+  const form = {program_id: 1, role_text: 'Usher', testimony: 'To serve my church better', church: 'Gracedale', phone: '0800', pastor_name: 'Pastor K', confirm: true};
   assert.equal((await s('POST', 'applications', form)).s, 400, 'no run chosen');
   assert.equal((await s('POST', 'applications', {...form, run: '1999-01-01'})).s, 400, 'a date that is not a run');
   const ok = await s('POST', 'applications', {...form, run: plus(-3)}); assert.equal(ok.s, 200, JSON.stringify(ok.j));
@@ -102,7 +102,7 @@ test('the free course and a school with runs switched off are not affected', asy
   const free = get('SELECT id FROM programs WHERE fee=0 AND active=1'); if (free) { assert.equal((await s('POST', 'free/start', {program_id: free.id})).s, 200); assert.equal(get("SELECT run_start FROM enrollments WHERE user_id=(SELECT id FROM users WHERE email='free@t.org')").run_start, null); }
   setSetting('runs_on', '0');
   const t = client(); await t('POST', 'register', {name: 'Self Paced', email: 'self@t.org', password: 'password123', consent: true});
-  const ok = await t('POST', 'applications', {program_id: 1, church: 'G', phone: '0800', pastor_name: 'Pastor K', confirm: true}); assert.equal(ok.s, 200, 'no run needed when runs are off: ' + JSON.stringify(ok.j));
+  const ok = await t('POST', 'applications', {program_id: 1, role_text: 'Usher', testimony: 'To serve my church better', church: 'G', phone: '0800', pastor_name: 'Pastor K', confirm: true}); assert.equal(ok.s, 200, 'no run needed when runs are off: ' + JSON.stringify(ok.j));
   assert.equal(get("SELECT run_start FROM enrollments WHERE user_id=(SELECT id FROM users WHERE email='self@t.org')").run_start, null);
 });
 

@@ -119,7 +119,6 @@ export default function (r) {
   });
 
   // ---- a single news post ----
-  r('GET', 'posts/:id', null, c => get('SELECT id,title,body,created FROM posts WHERE id=?', Number(c.p[0])) || bad('Not found', 404));
 
   // ---- next steps up the pathway for a graduate ----
   r('GET', 'learn/next', 'any', c => all(`SELECT DISTINCT p.id,p.title,p.level,p.fee,p.duration FROM programs p JOIN enrollments e ON e.program_id=p.prereq_id AND e.user_id=? AND e.status='completed' WHERE p.active=1 AND NOT EXISTS(SELECT 1 FROM enrollments x WHERE x.user_id=? AND x.program_id=p.id AND x.status IN ('active','pending_payment','completed')) ORDER BY p.pos`, c.u.id, c.u.id));

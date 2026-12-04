@@ -158,7 +158,6 @@ export default function (r) {
     const p = get('SELECT id,level,title,duration,fee,about,auto_admit,require_docs,pass_mark FROM programs WHERE id=? AND active=1', Number(c.p[0])); if (!p) bad('Programme not found', 404);
     return {...p, modules: all('SELECT pos,title FROM modules WHERE program_id=? ORDER BY pos', p.id)};
   });
-  r('GET', 'posts', null, () => cached('posts', 30000, () => all('SELECT id,title,body,created FROM posts ORDER BY id DESC LIMIT 20')));
   r('GET', 'pages/:s', null, c => {
     const p = get('SELECT slug,title,body FROM pages WHERE slug=?', c.p[0]); if (!p) bad('Page not found', 404);
     const u = c.q.raw === '1' ? authUser(c.req) : null; // the editor asks for the text with its {{tokens}} still in it

@@ -6,7 +6,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {db, get, run, seed, ensureFreeCourse, ensurePastorTrack, ROOT, snapshot} from './lib/db.js';
+import {db, get, run, seed, ensureFreeCourse, ensurePastorTrack, ensureLevels, ROOT, snapshot} from './lib/db.js';
 import {closeEndedRuns} from './lib/domain.js';
 import {HttpError, Raw, PROD, SECURE, authUser, ipOf, hashPw, checkPw, checkRoute} from './lib/core.js';
 import {startMailWorker} from './lib/mail.js';
@@ -22,6 +22,7 @@ import storeRoutes from './routes/store.js';
 import directorRoutes from './routes/director.js';
 import academicRoutes from './routes/academic.js';
 import admissionRoutes from './routes/admissions.js';
+import blogRoutes, {publishedPosts, summary} from './routes/blog.js';
 import {ensureStructure} from './lib/academic.js';
 import {startBackups} from './lib/backup.js';
 import {pruneActivity} from './lib/activity.js';
@@ -37,7 +38,7 @@ const PUB = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 // ---------- routing ----------
 const R = [];
 const r = (method, pat, roles, h, opt = {}) => { checkRoute(method, pat, roles, h); R.push({method, re: new RegExp('^/api/' + pat.replace(/:id/g, '(\\d+)').replace(/:s/g, '([^/]+)') + '$'), roles, h, opt}); };
-authRoutes(r); studentRoutes(r); staffRoutes(r); extraRoutes(r); growthRoutes(r); examRoutes(r); activityRoutes(r); siteRoutes(r); storeRoutes(r); directorRoutes(r); academicRoutes(r); admissionRoutes(r);
+authRoutes(r); studentRoutes(r); staffRoutes(r); extraRoutes(r); growthRoutes(r); examRoutes(r); activityRoutes(r); siteRoutes(r); storeRoutes(r); directorRoutes(r); academicRoutes(r); admissionRoutes(r); blogRoutes(r);
 
 const TS = process.env.TURNSTILE_SITEKEY ? ' https://challenges.cloudflare.com' : '';
 const SEC = {
@@ -117,11 +118,13 @@ function serveStatic(req, res, pathname) {
 }
 
 // ---------- search-friendly pages (server-rendered) and one-click unsubscribe ----------
-const inlMd = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-const mdHtml = s => String(s || '').split(/\n{2,}/).map(b => { let o = '', ul = false; for (const l of b.split('\n')) { const li = l.startsWith('- '); if (li && !ul) { o += '<ul>'; ul = true; } else if (!li && ul) { o += '</ul>'; ul = false; } o += li ? `<li>${inlMd(l.slice(2))}</li>` : l.startsWith('## ') ? `<h2>${inlMd(l.slice(3))}</h2>` : `<p>${inlMd(l)}</p>`; } return o + (ul ? '</ul>' : ''); }).join('');
-function shell({title, desc, body, p, ld, noindex}) {
+// light formatting: ## and ### headings, **bold**, [links](https://...), > quotes, - and 1. lists, and pictures uploaded to the blog
+const inlMd = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/|#)[^\s)]*)\)/g, (m, t, u) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`);
+const mdHtmlLine = l => { const m = /^!\[([^\]]*)\]\((\/api\/blog\/img\/img-[a-z0-9]+\.(?:png|jpg))\)$/.exec(l); return m ? `<figure><img src="${m[2]}" alt="${esc(m[1])}" loading="lazy">${m[1] ? `<figcaption>${esc(m[1])}</figcaption>` : ''}</figure>` : l.startsWith('### ') ? `<h3>${inlMd(l.slice(4))}</h3>` : l.startsWith('## ') ? `<h2>${inlMd(l.slice(3))}</h2>` : l.startsWith('> ') ? `<blockquote>${inlMd(l.slice(2))}</blockquote>` : `<p>${inlMd(l)}</p>`; };
+const mdHtml = s => String(s || '').split(/\n{2,}/).map(b => { let o = '', ls = ''; for (const l of b.split('\n')) { const k = /^- /.test(l) ? 'ul' : /^\d+\. /.test(l) ? 'ol' : ''; if (k !== ls) { if (ls) o += `</${ls}>`; if (k) o += `<${k}>`; ls = k; } o += k ? `<li>${inlMd(l.replace(/^(- |\d+\. )/, ''))}</li>` : mdHtmlLine(l); } return o + (ls ? `</${ls}>` : ''); }).join('');
+function shell({title, desc, body, p, ld, noindex, image, type}) {
   const url = BASE + p;
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}">${noindex ? '<meta name="robots" content="noindex,nofollow">' : ''}<link rel="canonical" href="${esc(url)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Church Workers Academy"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${BASE}/icon-512.png"><meta name="twitter:card" content="summary"><meta name="theme-color" content="#14284b"><link rel="icon" href="/icon-192.png"><link rel="stylesheet" href="${assetUrl('/style.css')}">${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}</head><body><header><div class="bar"><a class="logo" href="/">Church Workers <span>Academy</span></a><div><a class="btn alt sm" href="/#login">Log in</a> <a class="btn sm" href="/#apply">Apply</a></div></div></header><main>${body}</main><footer><a href="/">Home</a> <a href="/programmes">Programmes</a> <a href="/info/about">About</a> <a href="/info/faq">FAQ</a> <a href="/info/calendar">Calendar</a> <a href="/info/scholarship">Scholarships</a> <a href="/info/refunds">Refunds</a> <a href="/info/policies">Policies</a> <a href="/info/privacy">Privacy</a> <a href="/info/terms">Terms</a> <a href="/info/academic-structure">Academic structure</a><p class="small muted" style="flex-basis:100%">Church Workers Academy is the flagship online campus of The School of the Local Church, an educational and training institution.</p></footer></body></html>`;
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}">${noindex ? '<meta name="robots" content="noindex,nofollow">' : ''}<link rel="canonical" href="${esc(url)}"><meta property="og:type" content="${type || 'website'}"><meta property="og:site_name" content="Church Workers Academy"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${image ? esc(BASE + image) : BASE + '/icon-512.png'}"><meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}"><meta name="theme-color" content="#14284b"><link rel="icon" href="/icon-192.png"><link rel="stylesheet" href="${assetUrl('/style.css')}">${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}</head><body><header><div class="bar"><a class="logo" href="/">Church Workers <span>Academy</span></a><div><a class="btn alt sm" href="/#login">Log in</a> <a class="btn sm" href="/#apply">Apply</a></div></div></header><main>${body}</main><footer><a href="/">Home</a> <a href="/programmes">Programmes</a> <a href="/info/about">About</a> <a href="/blog">Blog</a> <a href="/info/faq">FAQ</a> <a href="/info/calendar">Calendar</a> <a href="/info/scholarship">Scholarships</a> <a href="/info/refunds">Refunds</a> <a href="/info/policies">Policies</a> <a href="/info/privacy">Privacy</a> <a href="/info/terms">Terms</a> <a href="/info/academic-structure">Academic structure</a><p class="small muted" style="flex-basis:100%">Church Workers Academy is the flagship online campus of The School of the Local Church, an educational and training institution.</p></footer></body></html>`;
 }
 const progs = () => cached('ssr-programs', 30000, () => all('SELECT p.id,p.level,p.title,p.duration,p.fee,p.about,p.pass_mark,q.title AS prereq FROM programs p LEFT JOIN programs q ON q.id=p.prereq_id WHERE p.active=1 ORDER BY p.pos,p.id'));
 const INFO = ['about', 'admissions', 'faq', 'faith', 'accreditation', 'calendar', 'scholarship', 'pathway', 'payments', 'academic-structure', ...POLICIES.map(x => x[0])];
@@ -137,6 +140,17 @@ function ssr(req, res, pn) {
     out = shell({title: `${x.title} | Church Workers Academy`, desc, p: pn,
       ld: {'@context': 'https://schema.org', '@type': 'Course', name: x.title, description: desc, provider: {'@type': 'Organization', name: 'Church Workers Academy', sameAs: BASE}, offers: {'@type': 'Offer', price: x.fee, priceCurrency: CURRENCY, category: 'Paid'}},
       body: `<p><a href="/programmes">&larr; All programmes</a></p><h1>${esc(x.title)}</h1><p><span class="tag">${esc(x.level)}</span> <span class="tag">${esc(x.duration)}</span> <span class="tag green">${money(x.fee)}</span></p>${x.about ? mdHtml(x.about) : ''}${x.prereq ? `<p class="muted">Requires: ${esc(x.prereq)}</p>` : ''}<h2>Modules</h2><ol>${mods.map(y => `<li>${esc(y.title)}</li>`).join('')}</ol><p class="muted small">Pass mark ${x.pass_mark}%. Pay online and start the same day.</p><p><a class="btn" href="/#apply/${x.id}">Apply for this programme</a></p>`});
+  } else if (pn === '/blog') {
+    const l = cached('ssr-blog', 30000, () => publishedPosts(200));
+    out = shell({title: 'Blog | Church Workers Academy', desc: 'Teaching, news and encouragement for church workers and leaders from Church Workers Academy.', p: pn,
+      body: `<h1>Blog</h1><p class="muted">Teaching, news and encouragement for those who serve.</p>${l.length ? l.map(x => `<div class="card"><h2 style="margin-top:0"><a href="/blog/${esc(x.slug)}">${esc(x.title)}</a></h2><p class="small muted">${esc(String(x.published_at || x.created).slice(0, 10))}${x.author ? ' &middot; ' + esc(x.author) : ''}</p><p>${esc(summary(x))}</p></div>`).join('') : '<p>No posts yet.</p>'}`});
+  } else if ((m = /^\/blog\/([a-z0-9-]{1,90})$/.exec(pn))) {
+    const x = get("SELECT * FROM posts WHERE slug=? AND status='published'", m[1]);
+    if (!x) { res.writeHead(404, {...SEC, 'Content-Type': 'text/html; charset=utf-8'}); res.end(shell({title: 'Not found', desc: 'Not found', p: pn, body: '<h1>Post not found</h1><p><a href="/blog">See all posts</a></p>'})); return true; }
+    const desc = summary(x).slice(0, 200), cover = x.cover ? `/api/blog/cover/${x.id}` : '', when = String(x.published_at || x.created).slice(0, 10);
+    out = shell({title: `${x.title} | Church Workers Academy`, desc, p: pn, type: 'article', image: cover,
+      ld: {'@context': 'https://schema.org', '@type': 'BlogPosting', headline: x.title, description: desc, datePublished: when, author: {'@type': 'Person', name: x.author || 'Church Workers Academy'}, publisher: {'@type': 'Organization', name: 'Church Workers Academy'}, ...(cover ? {image: BASE + cover} : {})},
+      body: `<p><a href="/blog">&larr; All posts</a></p><h1>${esc(x.title)}</h1><p class="small muted">${esc(when)}${x.author ? ' &middot; ' + esc(x.author) : ''}</p>${cover ? `<img src="${cover}" alt="" style="width:100%;max-height:420px;object-fit:cover;border-radius:6px">` : ''}${mdHtml(x.body)}<p><a class="btn" href="/#post/${esc(x.slug)}">Read on the Academy site</a> <a class="btn alt" href="/#programmes">See programmes</a></p>`});
   } else if (pn === '/info/policies') {
     out = shell({title: 'Policies | Church Workers Academy', desc: 'The twelve institutional policies of Church Workers Academy.', p: pn,
       body: `<h1>Policies</h1><p class="muted">The rules of the Academy, in one place.</p><div class="grid">${POLICIES.map(x => `<div class="card"><h3><a href="/info/${x[0]}">${esc(x[1])}</a></h3><p class="muted small">${esc(x[2])}</p></div>`).join('')}</div>`});
@@ -152,7 +166,7 @@ function ssr(req, res, pn) {
     const pg = cached('ssr-page-' + m[1], 30000, () => all('SELECT title,body FROM pages WHERE slug=?', m[1])[0]); if (!pg) return false;
     out = shell({title: `${pg.title} | Church Workers Academy`, desc: String(fill(pg.body)).replace(/[#*\n]+/g, ' ').trim().slice(0, 190), p: pn, body: `<h1>${esc(pg.title)}</h1>${mdHtml(fill(pg.body))}<p><a class="btn" href="/#apply">Apply now</a></p>`});
   } else if (pn === '/sitemap.xml') {
-    const urls = ['/', '/programmes', '/info/policies', ...progs().map(x => '/p/' + x.id), ...INFO.map(x => '/info/' + x)];
+    const urls = ['/', '/programmes', '/blog', '/info/policies', ...progs().map(x => '/p/' + x.id), ...INFO.map(x => '/info/' + x), ...publishedPosts(1000).map(x => '/blog/' + x.slug)];
     res.writeHead(200, {...SEC, 'Content-Type': 'application/xml', 'Cache-Control': 'public, max-age=3600'});
     res.end(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${esc(BASE + u)}</loc></url>`).join('')}</urlset>`); return true;
   } else if (pn === '/robots.txt') {
@@ -234,7 +248,7 @@ export async function start(port = PORT) {
   if (big.length) console.warn(`WARNING: ${big.length} programme fee(s) look like naira, not US dollars (for example "${big[0].title}": ${big[0].fee}). Fees are charged in US dollars. Fix them in Admin > Programmes before taking payments.`);
   const wanted = (process.env.ADMIN_EMAIL || '').toLowerCase();
   if (wanted && !admins.some(a => a.email === wanted)) console.warn(`WARNING: ADMIN_EMAIL is ${wanted}, but this database already has a different admin (${admins.map(a => a.email).join(', ') || 'none active'}). ADMIN_EMAIL and ADMIN_PASSWORD are only used the first time, on an empty database. Check that DATA_DIR points at the right data.`);
-  ensureFreeCourse(); ensurePastorTrack(); ensureStructure();
+  ensureFreeCourse(); ensurePastorTrack(); ensureLevels(); ensureStructure();
   startMailWorker(); startBackups();
   closeEndedRuns(); setInterval(() => { try { closeEndedRuns(); } catch (e) { console.error('closeEndedRuns', e.message); } }, 3600e3).unref();
   backup(); setInterval(() => { backup(); }, 6 * 3600e3).unref(); startNudges(); pruneActivity(); setInterval(pruneActivity, 24 * 3600e3).unref();

@@ -31,7 +31,7 @@ const plus = n => { const d = new Date(R.todayISO() + 'T00:00:00Z'); d.setUTCDat
 setSetting('runs_on', '1'); setSetting('runs', JSON.stringify([[plus(-2).slice(5), plus(27).slice(5)], [plus(60).slice(5), plus(89).slice(5)]]));
 const RUN = plus(-2), PROG = get("SELECT id FROM programs WHERE fee>0 AND active=1 AND prereq_id IS NULL AND auto_admit=1 ORDER BY id LIMIT 1").id;
 let n = 0;
-const form = (o = {}) => ({name: 'Applicant ' + (++n), email: `app${n}@t.org`, phone: '+44 7700 900000', country: 'United Kingdom', church: 'Grace Chapel', pastor_name: 'Pastor Ade', program_id: PROG, run: RUN, consent: true, confirm: true, ...o});
+const form = (o = {}) => ({name: 'Applicant ' + (++n), email: `app${n}@t.org`, phone: '+44 7700 900000', country: 'United Kingdom', role_text: 'Usher', testimony: 'To serve my church better', church: 'Grace Chapel', pastor_name: 'Pastor Ade', program_id: PROG, run: RUN, consent: true, confirm: true, ...o});
 const mails = email => all('SELECT subject,html FROM mail_outbox WHERE to_email=? ORDER BY id', email);
 const linkIn = (html, kind) => { const m = new RegExp('#' + kind + '/([a-f0-9]+)').exec(html); return m && m[1]; };
 
@@ -78,7 +78,7 @@ test('automatic approval: an applicant who meets the requirements is approved at
 test('signed-in students wait for approval too, unless the admin turned on automatic approval', async () => {
   setSetting('admissions_auto', '0');
   const s = client(); await s('POST', 'register', {name: 'Free Learner', email: 'free1@t.org', password: 'password123', consent: true});
-  const a = await s('POST', 'applications', {program_id: PROG, church: 'Gracedale', phone: '0800', pastor_name: 'Pastor K', confirm: true, run: RUN});
+  const a = await s('POST', 'applications', {program_id: PROG, role_text: 'Usher', testimony: 'To serve my church better', church: 'Gracedale', phone: '0800', pastor_name: 'Pastor K', confirm: true, run: RUN});
   assert.equal(a.s, 200); assert.equal(a.j.status, 'submitted');
 });
 

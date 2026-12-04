@@ -51,6 +51,8 @@ export default function (r) {
     // every paid programme lasts 30 days: the student chooses which one to join
     const chosen = prog.fee > 0 && runsOn() ? findRun(b.run) : null; if (prog.fee > 0 && runsOn() && !chosen) bad('Choose the intake you want to join. The list shows the intakes that are still open.');
     const church = v(b.church, 120) || u.church; if (!church) bad('Enter your church');
+    if (v(b.role_text, 120).length < 2) bad('Enter your role in church');
+    if (v(b.testimony, 3000).length < 10) bad('Tell us in a sentence or two why you want to study');
     const pastor = v(b.pastor_name, 100); if (pastor.length < 2) bad('Enter your pastor\u2019s name');
     if (!b.confirm) bad('Please confirm that the information you gave is true');
     const phone = v(b.phone, 40) || u.phone; if (!phone) bad('Enter your phone or WhatsApp number');

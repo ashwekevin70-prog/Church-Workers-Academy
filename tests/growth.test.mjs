@@ -30,7 +30,7 @@ function client(ip) {
 }
 const reg = async (name, email) => { const c = client(); const r = await c('POST', 'register', {name, email, password: 'password123', consent: true}); assert.equal(r.s, 200, JSON.stringify(r.j)); return c; };
 const login = async (email, password) => { const c = client(); const r = await c('POST', 'login', {email, password}); assert.equal(r.s, 200, JSON.stringify(r.j)); return c; };
-const apply = (c, program_id, extra = {}) => c('POST', 'applications', {program_id, church: 'Gracedale', phone: '0800', pastor_name: 'Pastor Sam', confirm: true, ...extra});
+const apply = (c, program_id, extra = {}) => c('POST', 'applications', {program_id, role_text: 'Usher', testimony: 'To serve my church better', church: 'Gracedale', phone: '0800', pastor_name: 'Pastor Sam', confirm: true, ...extra});
 const adminLogin = async () => { const c = client(); const r = await c('POST', `a/${adminPath()}/login`, {email: 'admin@example.org', password: 'ChangeMe123!'}); assert.equal(r.s, 200, JSON.stringify(r.j)); return c; };
 const lecLogin = async (email, password) => { const c = client(); const r = await c('POST', 'lecturer-login', {email, password}); assert.equal(r.s, 200, JSON.stringify(r.j)); return c; };
 async function enrollAndPay(c, pid) {
@@ -120,8 +120,45 @@ test('faculty lists only lecturers who wrote a bio, and posts have their own pag
   run("UPDATE users SET bio='Taught church leadership for twenty years.' WHERE email='dr.example@example.org'");
   const f = (await client()('GET', 'faculty')).j.find(x => x.name === 'Dr Example'); assert.ok(f); assert.ok(!('email' in f), 'no email is shown');
   assert.ok(!(await client()('GET', 'faculty')).j.some(x => x.name === 'Admin'), 'admins are not listed');
-  const post = (await client()('GET', 'posts')).j[0]; assert.equal((await client()('GET', 'posts/' + post.id)).j.title, post.title);
+  const post = (await client()('GET', 'posts')).j.posts[0]; assert.equal((await client()('GET', 'posts/' + post.id)).j.title, post.title);
   assert.equal((await client()('GET', 'posts/99999')).s, 404);
+});
+
+
+test('blog: the admin writes a draft, publishes it with a cover and a picture, readers see only published posts', async () => {
+  const a = await adminLogin(), pub = client();
+  const PNG = Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63f8ffff3f0005fe02fea7d6a4b40000000049454e44ae426082', 'hex');
+  const d = await a('POST', 'admin/posts', {title: 'Why we serve', body: 'First draft', status: 'draft'}); assert.equal(d.s, 200, JSON.stringify(d.j));
+  assert.equal(d.j.slug, 'why-we-serve'); assert.equal(d.j.status, 'draft');
+  assert.equal((await pub('GET', 'posts/why-we-serve')).s, 404, 'a draft is not public');
+  assert.ok(!(await pub('GET', 'posts')).j.posts.some(x => x.slug === 'why-we-serve'));
+  assert.equal((await pub('POST', 'admin/posts', {title: 'Hack', body: 'x'})).s, 401);
+  const img = await a('PUT', 'admin/blog/images', undefined, {raw: PNG}); assert.equal(img.s, 200, JSON.stringify(img.j)); assert.match(img.j.url, /^\/api\/blog\/img\/img-[a-z0-9]+\.png$/);
+  assert.equal((await a('PUT', 'admin/blog/images', undefined, {raw: Buffer.from('not a picture')})).s, 400);
+  const body = `## A heading\n\nWe serve because **He** served. [Read more](https://example.com)\n\n![The team](${img.j.url})`;
+  const u = await a('PUT', 'admin/posts/' + d.j.id, {title: 'Why we serve', body, status: 'published', excerpt: 'A short word on service.', author: 'Pastor Sam'}); assert.equal(u.s, 200, JSON.stringify(u.j));
+  assert.equal((await a('PUT', `admin/posts/${d.j.id}/cover`, undefined, {raw: PNG})).s, 200);
+  const l = (await pub('GET', 'posts')).j; const c = l.posts.find(x => x.slug === 'why-we-serve');
+  assert.ok(c && c.cover && c.excerpt === 'A short word on service.' && c.author === 'Pastor Sam' && !('body' in c));
+  const full = (await pub('GET', 'posts/why-we-serve')).j; assert.equal(full.body, body);
+  assert.equal((await pub('GET', 'posts/' + d.j.id)).j.slug, 'why-we-serve', 'a post opens by its number too');
+  const cv = await pub('GET', c.cover.slice(5), undefined, {buf: true}); assert.equal(cv.s, 200); assert.equal(cv.h.get('content-type'), 'image/png');
+  assert.equal((await pub('GET', img.j.url.slice(5), undefined, {buf: true})).s, 200);
+  assert.equal((await pub('GET', 'blog/img/..%2Facademy.db')).s, 404);
+  // a second post with the same title gets its own address
+  const d2 = await a('POST', 'admin/posts', {title: 'Why we serve', body: 'Again', status: 'published'}); assert.equal(d2.j.slug, 'why-we-serve-2');
+  // the search-friendly page and the sitemap
+  const page = await (await fetch(base + '/blog/why-we-serve')).text();
+  assert.match(page, /<h2>A heading<\/h2>/); assert.match(page, /<a href="https:\/\/example.com" target="_blank" rel="noopener">Read more<\/a>/); assert.match(page, /BlogPosting/); assert.match(page, /og:type" content="article"/);
+  assert.match(await (await fetch(base + '/blog')).text(), /Why we serve/);
+  assert.match(await (await fetch(base + '/sitemap.xml')).text(), /\/blog\/why-we-serve</);
+  assert.equal((await fetch(base + '/blog/no-such-post')).status, 404);
+  // back to draft hides it; delete removes it
+  await a('PUT', 'admin/posts/' + d2.j.id, {title: 'Why we serve', body: 'Again', status: 'draft'});
+  assert.equal((await pub('GET', 'posts/why-we-serve-2')).s, 404);
+  assert.equal((await a('GET', 'admin/posts')).j.filter(x => x.title === 'Why we serve').length, 2);
+  assert.equal((await a('DELETE', 'admin/posts/' + d2.j.id)).s, 200);
+  assert.equal((await a('GET', 'admin/posts/' + d2.j.id)).s, 404);
 });
 
 test('shutdown', () => srv.close());

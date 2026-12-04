@@ -33,7 +33,7 @@ let n = 0;
 async function student(run_ = RUN, prog = 1) {
   const s = client(), email = `aw${++n}@t.org`;
   await s('POST', 'register', {name: 'Award Student ' + n, email, password: 'password123', consent: true});
-  const a = await s('POST', 'applications', {program_id: prog, church: 'Gracedale', phone: '0800', pastor_name: 'Pastor K', confirm: true, run: run_});
+  const a = await s('POST', 'applications', {program_id: prog, role_text: 'Usher', testimony: 'To serve my church better', church: 'Gracedale', phone: '0800', pastor_name: 'Pastor K', confirm: true, run: run_});
   assert.equal(a.s, 200, JSON.stringify(a.j)); return {s, email, enr: a.j.enrollment_id, apply: a.j};
 }
 const enr = id => get('SELECT * FROM enrollments WHERE id=?', id);

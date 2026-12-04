@@ -36,7 +36,7 @@ async function makeLecturer(email) {
 }
 await makeLecturer('lec@t.org');
 const S = await reg('Student S', 's@t.org');
-const apply = (c, pid, extra = {}) => c('POST', 'applications', {program_id: pid, church: 'Gracedale', phone: '0800', pastor_name: 'Pastor Sam', confirm: true, ...extra});
+const apply = (c, pid, extra = {}) => c('POST', 'applications', {program_id: pid, role_text: 'Usher', testimony: 'To serve my church better', church: 'Gracedale', phone: '0800', pastor_name: 'Pastor Sam', confirm: true, ...extra});
 
 test('three separate sign-in doors, each for its own accounts', async () => {
   const wrong = (await client()('POST', 'login', {email: 'nobody@t.org', password: 'x'})).j.error;

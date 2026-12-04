@@ -27,7 +27,7 @@ function client() {
 const reg = async (name, email) => { const c = client(); const r = await c('POST', 'register', {name, email, password: 'password123', consent: true}); assert.equal(r.s, 200, JSON.stringify(r.j)); return c; };
 const {adminPath} = await import('../lib/core.js');
 const admin = client(); assert.equal((await admin('POST', `a/${adminPath()}/login`, {email: 'admin@example.org', password: 'ChangeMe123!'})).s, 200);
-const apply = (c, program_id) => c('POST', 'applications', {program_id, church: 'Gracedale', phone: '0800', pastor_name: 'Pastor Sam', confirm: true});
+const apply = (c, program_id) => c('POST', 'applications', {program_id, role_text: 'Usher', testimony: 'To serve my church better', church: 'Gracedale', phone: '0800', pastor_name: 'Pastor Sam', confirm: true});
 async function pay(c, pid) {
   const a = await apply(c, pid); assert.equal(a.j.status, 'approved', JSON.stringify(a.j));
   const p = await c('POST', 'pay/start', {enrollment_id: a.j.enrollment_id}); await c('POST', 'pay/dev-confirm', {ref: p.j.ref}); return a.j;

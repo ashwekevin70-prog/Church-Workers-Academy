@@ -1,0 +1,86 @@
+// The blog: the admin writes posts (draft or published) with a cover picture and pictures in the text. Anyone can read published posts.
+import fs from 'node:fs';
+import path from 'node:path';
+import {get, all, run, ROOT} from '../lib/db.js';
+import {bad, v, saveStream, sniff, rid, Raw, audit} from '../lib/core.js';
+import {cached, bust} from './auth.js';
+
+const ADMIN = ['admin'], DIR = path.join(ROOT, 'storage', 'blog'), PER = 12;
+const slugify = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
+// a short plain summary taken from the text when the writer leaves the summary empty
+export const plain = s => String(s || '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[#*>_`-]+/g, ' ').replace(/\s+/g, ' ').trim();
+// the opening paragraphs only: headings, lists, quotes and pictures are left out
+const prose = s => plain(String(s || '').split('\n').filter(l => l.trim() && !/^(#|- |\d+\. |> |!\[)/.test(l.trim())).join(' '));
+export const summary = x => { const t = x.excerpt || prose(x.body) || plain(x.body); return t.length > 220 ? t.slice(0, 217).replace(/\s+\S*$/, '') + '...' : t; };
+const card = x => ({id: x.id, slug: x.slug, title: x.title, excerpt: summary(x), cover: x.cover ? `/api/blog/cover/${x.id}?v=${encodeURIComponent(x.cover)}` : '', author: x.author, published_at: x.published_at || x.created});
+const LIST = "SELECT id,slug,title,excerpt,body,cover,author,published_at,created FROM posts WHERE status='published'";
+export const publishedPosts = (n = 200) => all(`${LIST} ORDER BY published_at DESC,id DESC LIMIT ?`, n);
+
+function uniqueSlug(want, id) {
+  let base = slugify(want) || 'post', s = base, i = 2;
+  while (get('SELECT id FROM posts WHERE slug=? AND id<>?', s, id || 0)) s = `${base}-${i++}`;
+  return s;
+}
+async function saveImage(req, prefix) {
+  const tmp = path.join(DIR, `${prefix}-${rid(4)}.tmp`); await saveStream(req, tmp, 3 * 1024 * 1024);
+  const t = sniff(tmp); if (t !== 'png' && t !== 'jpg') { fs.unlinkSync(tmp); bad('Please upload a PNG or JPG picture under 3 MB'); }
+  const name = `${prefix}-${rid(6)}.${t}`; fs.renameSync(tmp, path.join(DIR, name)); return name;
+}
+const serve = name => {
+  const f = path.join(DIR, path.basename(String(name || ''))); if (!name || !fs.existsSync(f)) bad('Not found', 404);
+  return new Raw({type: f.endsWith('.png') ? 'image/png' : 'image/jpeg', stream: fs.createReadStream(f), headers: {'Cache-Control': 'public, max-age=86400'}});
+};
+const post = c => get('SELECT * FROM posts WHERE id=?', Number(c.p[0])) || bad('Post not found', 404);
+
+export default function (r) {
+  // ---- readers ----
+  r('GET', 'posts', null, c => {
+    const page = Math.max(0, Math.min(500, Number(c.q.page) || 0));
+    return cached('posts:' + page, 30000, () => {
+      const l = all(`${LIST} ORDER BY published_at DESC,id DESC LIMIT ? OFFSET ?`, PER + 1, page * PER);
+      return {posts: l.slice(0, PER).map(card), more: l.length > PER};
+    });
+  });
+  r('GET', 'posts/:s', null, c => {
+    const k = c.p[0], x = /^\d+$/.test(k) ? get(`${LIST} AND id=?`, Number(k)) : get(`${LIST} AND slug=?`, k);
+    if (!x) bad('This post is not available', 404);
+    const more = all(`${LIST} AND id<>? ORDER BY published_at DESC,id DESC LIMIT 3`, x.id).map(card);
+    return {...card(x), body: x.body, more};
+  });
+  r('GET', 'blog/cover/:id', null, c => serve((get("SELECT cover FROM posts WHERE id=? AND status='published'", Number(c.p[0])) || {}).cover));
+  r('GET', 'blog/img/:s', null, c => { if (!/^img-[a-z0-9]+\.(png|jpg)$/.test(c.p[0])) bad('Not found', 404); return serve(c.p[0]); });
+
+  // ---- the writer (admin) ----
+  r('GET', 'admin/posts', ADMIN, () => all('SELECT id,slug,title,status,author,cover,published_at,created,updated FROM posts ORDER BY COALESCE(published_at,created) DESC,id DESC'));
+  r('GET', 'admin/posts/:id', ADMIN, c => { const x = post(c); return {...x, cover: x.cover ? `/api/admin/posts/${x.id}/cover?v=${encodeURIComponent(x.cover)}` : ''}; });
+  r('GET', 'admin/posts/:id/cover', ADMIN, c => serve(post(c).cover));
+  const save = (c, x) => {
+    const b = c.b, title = v(b.title, 160), body = v(b.body, 60000), status = b.status === 'draft' ? 'draft' : 'published';
+    if (title.length < 2) bad('Give the post a title'); if (status === 'published' && body.length < 2) bad('Write the post before publishing it');
+    const slug = uniqueSlug(v(b.slug, 80) || title, x && x.id), excerpt = v(b.excerpt, 300), author = v(b.author, 100) || c.u.name;
+    if (x) {
+      const pub = status === 'published' && !x.published_at ? new Date().toISOString().slice(0, 19).replace('T', ' ') : x.published_at;
+      run('UPDATE posts SET title=?,slug=?,excerpt=?,body=?,status=?,author=?,published_at=?,updated=CURRENT_TIMESTAMP WHERE id=?', title, slug, excerpt, body, status, author, pub, x.id);
+      audit(c.u.id, 'post-edit', 'post:' + x.id, title); bust(); return {id: x.id, slug, status};
+    }
+    const id = Number(run(`INSERT INTO posts(title,slug,excerpt,body,status,author,published_at) VALUES(?,?,?,?,?,?,${status === 'published' ? 'CURRENT_TIMESTAMP' : 'NULL'})`, title, slug, excerpt, body, status, author).lastInsertRowid);
+    audit(c.u.id, 'post-new', 'post:' + id, title); bust(); return {id, slug, status};
+  };
+  r('POST', 'admin/posts', ADMIN, c => save(c, null));
+  r('PUT', 'admin/posts/:id', ADMIN, c => save(c, post(c)));
+  r('DELETE', 'admin/posts/:id', ADMIN, c => {
+    const x = post(c); if (x.cover) fs.unlink(path.join(DIR, path.basename(x.cover)), () => {});
+    run('DELETE FROM posts WHERE id=?', x.id); audit(c.u.id, 'post-delete', 'post:' + x.id, x.title); bust(); return {deleted: true};
+  });
+  r('PUT', 'admin/posts/:id/cover', ADMIN, async c => {
+    const x = post(c), name = await saveImage(c.req, 'cover' + x.id);
+    if (x.cover) fs.unlink(path.join(DIR, path.basename(x.cover)), () => {});
+    run('UPDATE posts SET cover=? WHERE id=?', name, x.id); bust(); return {ok: true};
+  }, {raw: true});
+  r('DELETE', 'admin/posts/:id/cover', ADMIN, c => {
+    const x = post(c); if (x.cover) fs.unlink(path.join(DIR, path.basename(x.cover)), () => {});
+    run("UPDATE posts SET cover='' WHERE id=?", x.id); bust(); return {ok: true};
+  });
+  // a picture to place inside the text of a post
+  r('PUT', 'admin/blog/images', ADMIN, async c => ({url: '/api/blog/img/' + await saveImage(c.req, 'img')}), {raw: true});
+}

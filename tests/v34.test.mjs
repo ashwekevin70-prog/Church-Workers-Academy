@@ -101,7 +101,7 @@ test('a course is ready only when it has material, an approved exam and three si
   const mods = all('SELECT id FROM modules WHERE program_id=1 ORDER BY pos').map(m => m.id); assert.ok(mods.length >= 2);
   assert.equal((await admin('POST', 'admin/signoff', {module_id: mods[0], kind: 'nonsense', on: true})).s, 400);
   setSetting('runs_on', '0'); assert.equal((await admin('POST', 'admin/readiness/rule', {on: true})).s, 200);
-  const form = {program_id: 1, church: 'G', phone: '0800', pastor_name: 'Pastor K', confirm: true};
+  const form = {program_id: 1, role_text: 'Usher', testimony: 'To serve my church better', church: 'G', phone: '0800', pastor_name: 'Pastor K', confirm: true};
   const blocked = await stu('POST', 'applications', form); assert.equal(blocked.s, 403); assert.match(blocked.j.error, /finalised/);
   for (const id of mods) { run("UPDATE modules SET notes='Teaching notes',quiz=?,exam_src='manual' WHERE id=?", JSON.stringify([{q: 'x'}]), id); for (const kind of ['academic', 'biblical', 'practical']) assert.equal((await admin('POST', 'admin/signoff', {module_id: id, kind, on: true, note: 'Reviewed'})).s, 200); }
   r = (await admin('GET', 'admin/readiness')).j; assert.equal(p1().ready, true); assert.equal(p1().courses[0].signoffs.biblical.by, 'Admin', 'the reviewer is recorded by name');
