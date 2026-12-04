@@ -149,7 +149,7 @@ test('blog: the admin writes a draft, publishes it with a cover and a picture, r
   const d2 = await a('POST', 'admin/posts', {title: 'Why we serve', body: 'Again', status: 'published'}); assert.equal(d2.j.slug, 'why-we-serve-2');
   // the search-friendly page and the sitemap
   const page = await (await fetch(base + '/blog/why-we-serve')).text();
-  assert.match(page, /<h2>A heading<\/h2>/); assert.match(page, /<a href="https:\/\/example.com" target="_blank" rel="noopener">Read more<\/a>/); assert.match(page, /BlogPosting/); assert.match(page, /og:type" content="article"/);
+  assert.match(page, /<h2 id="a-heading">A heading<\/h2>/); assert.match(page, /<a href="https:\/\/example.com" target="_blank" rel="noopener">Read more<\/a>/); assert.match(page, /BlogPosting/); assert.match(page, /og:type" content="article"/);
   assert.match(await (await fetch(base + '/blog')).text(), /Why we serve/);
   assert.match(await (await fetch(base + '/sitemap.xml')).text(), /\/blog\/why-we-serve</);
   assert.equal((await fetch(base + '/blog/no-such-post')).status, 404);
@@ -209,6 +209,30 @@ test('automatic approval is switched on or off per programme', async () => {
   assert.equal((await a('PUT', `admin/programs/${p.id}/approval`, {auto: true})).s, 200);
   const s2 = await reg('Auto Approved', 'autoappr@t.org'); run("UPDATE users SET email_verified=1 WHERE email='autoappr@t.org'");
   const r2 = await apply(s2, p.id); assert.equal(r2.s, 200, JSON.stringify(r2.j)); assert.equal(r2.j.status, 'approved', 'admitted at once');
+});
+
+test('search engines and AI assistants: feeds, llms.txt, plain text, robots, structured data and verification codes', async () => {
+  const a = await adminLogin();
+  const body = '## One\n\nText one.\n\n## Two\n\nText two.\n\n## Three\n\nSee [the programmes](/programmes).';
+  const p = await a('POST', 'admin/posts', {title: 'Order in the house', body, status: 'published', excerpt: 'Why order matters.'}); assert.equal(p.s, 200, JSON.stringify(p.j));
+  const get = async u => { const r = await fetch(base + u); return {s: r.status, t: await r.text(), type: r.headers.get('content-type')}; };
+  const page = await get('/blog/order-in-the-house');
+  assert.match(page.t, /In this article/); assert.match(page.t, /<h2 id="two">Two<\/h2>/); assert.match(page.t, /"@graph"/); assert.match(page.t, /"wordCount":\d+/); assert.match(page.t, /BreadcrumbList/); assert.match(page.t, /article:published_time/);
+  const md = await get('/blog/order-in-the-house.md'); assert.equal(md.s, 200); assert.match(md.type, /text\/markdown/); assert.match(md.t, /^# Order in the house/); assert.match(md.t, /\]\(http:\/\/[^)]+\/programmes\)/, 'links are made absolute');
+  const rss = await get('/blog/rss.xml'); assert.match(rss.type, /rss\+xml/); assert.match(rss.t, /<title>Order in the house<\/title>/); assert.match(rss.t, /content:encoded/);
+  const llms = await get('/llms.txt'); assert.match(llms.t, /^# Church Workers Academy/); assert.match(llms.t, /## Programmes\n- \[[^\]]+\]\(http[^)]+\/p\/\d+\)/); assert.match(llms.t, /\[Order in the house\]\(http[^)]+\/blog\/order-in-the-house\)/);
+  const full = await get('/llms-full.txt'); assert.match(full.t, /Text two\./);
+  const robots = (await get('/robots.txt')).t; assert.match(robots, /GPTBot/); assert.match(robots, /ClaudeBot/); assert.match(robots, /PerplexityBot/); assert.match(robots, /Sitemap: /); assert.match(robots, /Disallow: \/api\//);
+  assert.match((await get('/sitemap.xml')).t, /order-in-the-house<\/loc><lastmod>/);
+  const home = (await get('/')).t; assert.match(home, /<link rel="canonical" href="http/); assert.match(home, /application\/ld\+json/); assert.match(home, /EducationalOrganization/); assert.match(home, /<noscript><section>/); assert.match(home, /\/blog\/order-in-the-house/);
+  // verification codes: a whole pasted tag is reduced to its code, and the tag then appears on every page
+  assert.equal((await client()('PUT', 'admin/seo', {google_verify: 'x'})).s, 401);
+  const v = await a('PUT', 'admin/seo', {google_verify: '<meta name="google-site-verification" content="abc_DEF-123" />', bing_verify: 'B1C2D3"><script>'}); assert.equal(v.s, 200, JSON.stringify(v.j));
+  assert.equal(v.j.google_verify, 'abc_DEF-123'); assert.equal(v.j.bing_verify, 'B1C2D3script');
+  assert.match((await get('/blog')).t, /<meta name="google-site-verification" content="abc_DEF-123">/);
+  assert.match((await get('/')).t, /<meta name="msvalidate.01" content="B1C2D3script">/);
+  const k = (await a('GET', 'admin/seo')).j; assert.match(k.sitemap, /\/sitemap\.xml$/); assert.equal(k.live, false, 'nothing is sent to search engines from a test copy');
+  await a('PUT', 'admin/seo', {google_verify: '', bing_verify: ''}); await a('DELETE', 'admin/posts/' + p.j.id);
 });
 
 test('shutdown', () => srv.close());

@@ -6,6 +6,7 @@ import {bad, v, saveStream, sniff, rid, Raw, audit, setting, setSetting} from '.
 import {fileURLToPath} from 'node:url';
 import crypto from 'node:crypto';
 import {cached, bust} from './auth.js';
+import {announce} from './seo.js';
 
 const ADMIN = ['admin'], DIR = path.join(ROOT, 'storage', 'blog'), PER = 12;
 const slugify = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
@@ -15,7 +16,7 @@ export const plain = s => String(s || '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').r
 const prose = s => plain(String(s || '').split('\n').filter(l => l.trim() && !/^(#|- |\d+\. |> |!\[)/.test(l.trim())).join(' '));
 export const summary = x => { const t = x.excerpt || prose(x.body) || plain(x.body); return t.length > 220 ? t.slice(0, 217).replace(/\s+\S*$/, '') + '...' : t; };
 const card = x => ({id: x.id, slug: x.slug, title: x.title, excerpt: summary(x), cover: x.cover ? `/api/blog/cover/${x.id}?v=${encodeURIComponent(x.cover)}` : '', author: x.author, published_at: x.published_at || x.created});
-const LIST = "SELECT id,slug,title,excerpt,body,cover,author,published_at,created FROM posts WHERE status='published'";
+const LIST = "SELECT id,slug,title,excerpt,body,cover,author,published_at,created,updated FROM posts WHERE status='published'";
 export const publishedPosts = (n = 200) => all(`${LIST} ORDER BY published_at DESC,id DESC LIMIT ?`, n);
 
 function uniqueSlug(want, id) {
@@ -84,16 +85,18 @@ export default function (r) {
     if (x) {
       const pub = status === 'published' && !x.published_at ? new Date().toISOString().slice(0, 19).replace('T', ' ') : x.published_at;
       run('UPDATE posts SET title=?,slug=?,excerpt=?,body=?,status=?,author=?,published_at=?,updated=CURRENT_TIMESTAMP WHERE id=?', title, slug, excerpt, body, status, author, pub, x.id);
-      audit(c.u.id, 'post-edit', 'post:' + x.id, title); bust(); return {id: x.id, slug, status};
+      audit(c.u.id, 'post-edit', 'post:' + x.id, title); bust();
+      if (status === 'published' || x.status === 'published') announce(['/blog/' + slug, '/blog', ...(x.slug !== slug && x.status === 'published' ? ['/blog/' + x.slug] : [])]);
+      return {id: x.id, slug, status};
     }
     const id = Number(run(`INSERT INTO posts(title,slug,excerpt,body,status,author,published_at) VALUES(?,?,?,?,?,?,${status === 'published' ? 'CURRENT_TIMESTAMP' : 'NULL'})`, title, slug, excerpt, body, status, author).lastInsertRowid);
-    audit(c.u.id, 'post-new', 'post:' + id, title); bust(); return {id, slug, status};
+    audit(c.u.id, 'post-new', 'post:' + id, title); bust(); if (status === 'published') announce(['/blog/' + slug, '/blog']); return {id, slug, status};
   };
   r('POST', 'admin/posts', ADMIN, c => save(c, null));
   r('PUT', 'admin/posts/:id', ADMIN, c => save(c, post(c)));
   r('DELETE', 'admin/posts/:id', ADMIN, c => {
     const x = post(c); if (x.cover) fs.unlink(path.join(DIR, path.basename(x.cover)), () => {});
-    run('DELETE FROM posts WHERE id=?', x.id); audit(c.u.id, 'post-delete', 'post:' + x.id, x.title); bust(); return {deleted: true};
+    run('DELETE FROM posts WHERE id=?', x.id); audit(c.u.id, 'post-delete', 'post:' + x.id, x.title); bust(); if (x.status === 'published') announce(['/blog/' + x.slug, '/blog']); return {deleted: true};
   });
   r('PUT', 'admin/posts/:id/cover', ADMIN, async c => {
     const x = post(c), name = await saveImage(c.req, 'cover' + x.id);

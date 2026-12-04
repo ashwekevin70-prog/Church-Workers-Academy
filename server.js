@@ -24,13 +24,14 @@ import academicRoutes from './routes/academic.js';
 import admissionRoutes from './routes/admissions.js';
 import blogRoutes, {publishedPosts, summary, ensureFirstPost} from './routes/blog.js';
 import waitlistRoutes from './routes/waitlist.js';
+import seoRoutes, {org, website, verifyMeta, indexNowKey, announce, DESCRIPTION} from './routes/seo.js';
 import {ensureStructure} from './lib/academic.js';
 import {startBackups} from './lib/backup.js';
 import {pruneActivity} from './lib/activity.js';
 import {cached} from './routes/auth.js';
 import {all} from './lib/db.js';
 import {fill, POLICIES} from './lib/content.js';
-import {esc, BASE, unsubSig, setting, adminPath, safeEq, require2fa, money, CURRENCY} from './lib/core.js';
+import {esc, BASE, unsubSig, setting, setSetting, adminPath, safeEq, require2fa, money, CURRENCY} from './lib/core.js';
 
 if (PROD && !process.env.APP_SECRET) { console.error('Set APP_SECRET before running in production.'); process.exit(1); }
 const PORT = process.env.PORT || 3000;
@@ -39,7 +40,7 @@ const PUB = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 // ---------- routing ----------
 const R = [];
 const r = (method, pat, roles, h, opt = {}) => { checkRoute(method, pat, roles, h); R.push({method, re: new RegExp('^/api/' + pat.replace(/:id/g, '(\\d+)').replace(/:s/g, '([^/]+)') + '$'), roles, h, opt}); };
-authRoutes(r); studentRoutes(r); staffRoutes(r); extraRoutes(r); growthRoutes(r); examRoutes(r); activityRoutes(r); siteRoutes(r); storeRoutes(r); directorRoutes(r); academicRoutes(r); admissionRoutes(r); blogRoutes(r); waitlistRoutes(r);
+authRoutes(r); studentRoutes(r); staffRoutes(r); extraRoutes(r); growthRoutes(r); examRoutes(r); activityRoutes(r); siteRoutes(r); storeRoutes(r); directorRoutes(r); academicRoutes(r); admissionRoutes(r); blogRoutes(r); waitlistRoutes(r); seoRoutes(r);
 
 const TS = process.env.TURNSTILE_SITEKEY ? ' https://challenges.cloudflare.com' : '';
 const SEC = {
@@ -109,6 +110,7 @@ const LONG = /^\/(fonts|img)\/|\.(png|ico|webp|woff2)$/;
 function serveStatic(req, res, pathname) {
   let f = STATIC.get(pathname);
   if (!f) { if (path.extname(pathname)) return false; f = STATIC.get('/index.html'); pathname = '/index.html'; }
+  if (pathname === '/index.html') f = homeFile(f);
   const versioned = /[?&]v=/.test(req.url) && pathname !== '/index.html' && pathname !== '/sw.js';
   const h = {...SEC, 'Content-Type': f.type, ETag: f.etag, 'Cache-Control': versioned ? 'public, max-age=31536000, immutable' : LONG.test(pathname) ? 'public, max-age=2592000' : 'no-cache'};
   if (req.headers['if-none-match'] === f.etag) { res.writeHead(304, h); res.end(); return true; }
@@ -118,14 +120,90 @@ function serveStatic(req, res, pathname) {
   res.writeHead(200, h); res.end(useGz ? f.gz : f.buf); return true;
 }
 
+// ---------- helpers for search engines and AI assistants ----------
+const isoDate = d => { const s = String(d || '').trim(); return !s ? '' : s.includes('T') ? s : s.length <= 10 ? s : s.replace(' ', 'T') + 'Z'; };
+const longDate = d => { const t = new Date(isoDate(d)); return isNaN(t) ? '' : t.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}); };
+const wordCount = s => String(s || '').replace(/[#*>\[\]()!-]/g, ' ').split(/\s+/).filter(Boolean).length;
+const readMins = s => Math.max(1, Math.round(wordCount(s) / 220));
+const crumbs = l => ({'@type': 'BreadcrumbList', itemListElement: l.map(([name, u], i) => ({'@type': 'ListItem', position: i + 1, name, item: BASE + u}))});
+const anchorOf = h => h.replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'section';
+// give every section heading an anchor, so search engines can link straight to it, and list them as a table of contents
+function withAnchors(html) {
+  const toc = [], used = new Set();
+  const out = html.replace(/<h2>(.*?)<\/h2>/g, (m, inner) => { let id = anchorOf(inner), n = 2; while (used.has(id)) id = anchorOf(inner) + '-' + n++; used.add(id); toc.push([id, inner]); return `<h2 id="${id}">${inner}</h2>`; });
+  return {html: out, toc};
+}
+const absLinks = s => String(s || '').replace(/\]\(\//g, `](${BASE}/`);
+const postMd = x => `# ${x.title}\n\nBy ${x.author || 'Church Workers Academy'}. Published ${longDate(x.published_at || x.created)}${x.updated ? `, updated ${longDate(x.updated)}` : ''}.\nSource: ${BASE}/blog/${x.slug}\n\n> ${summary(x)}\n\n${absLinks(x.body)}\n`;
+const pageText = slug => { const pg = get('SELECT title,body FROM pages WHERE slug=?', slug); return pg ? `# ${pg.title}\n\nSource: ${BASE}/info/${slug}\n\n${absLinks(fill(pg.body))}\n` : ''; };
+function llmsTxt(full) {
+  return cached('llms-' + (full ? 'full' : 'short'), 300000, () => {
+    const ps = progs().filter(x => x.fee > 0), free = progs().find(x => !(x.fee > 0)), posts = publishedPosts(200);
+    let t = `# Church Workers Academy
+
+> ${DESCRIPTION}
+
+Church Workers Academy (CWA) is the flagship online campus of The School of the Local Church, an educational and training institution that equips the local church: its workers, its leaders and its pastors. Its mission is to train church workers, leaders and pastors in the character, skill and structure needed to serve the local church with excellence. Its vision is a trained worker in every department, a trained leader over every team and a trained shepherd in every pulpit. Its core values are faithfulness, order, excellence, loyalty and unity, integrity and fruitfulness.
+
+Key facts:
+- Five levels: Church Workers (Level 100), Church Leaders (Level 200), Pastors (Level 300), Executive Leadership (Level 400) and Church Growth (Level 500).
+- Awards: Certificate, Diploma, Advanced Diploma and Executive Diploma. These are the school's own institutional ministry qualifications. They are not accredited by a government body and are not university degrees.
+- Every programme lasts 30 days and is studied fully online, on a phone or computer, in the student's own time zone. The school opens six intakes a year.
+- Teaching is biblical and practical. Each course is assessed with written assignments (40 marks) and an exam (60 marks).
+- Students apply online, are approved by the admissions team, pay tuition (or receive a scholarship) and then receive their login details.
+- Fees are in US dollars. Students join from many countries.
+
+## Programmes
+${ps.map(x => `- [${x.title}](${BASE}/p/${x.id}): ${x.level}, ${money(x.fee)} tuition, ${x.admission === 'waitlist' ? 'opening soon (waiting list)' : 'open for applications'}`).join('\n')}
+${free ? `- [${free.title}](${BASE}/#free): free introductory course with a certificate of attendance` : ''}
+
+## Blog
+${posts.length ? posts.map(x => `- [${x.title}](${BASE}/blog/${x.slug}): ${summary(x)} Plain text: ${BASE}/blog/${x.slug}.md`).join('\n') : '- No articles yet.'}
+
+## About the school
+- [About us](${BASE}/info/about)
+- [What we believe](${BASE}/info/faith)
+- [Recognition and accreditation](${BASE}/info/accreditation)
+- [Admissions](${BASE}/info/admissions)
+- [Frequently asked questions](${BASE}/info/faq)
+- [The pathway through the five levels](${BASE}/info/pathway)
+- [Fees and payments](${BASE}/info/payments)
+- [Scholarships](${BASE}/info/scholarship)
+- [Policies](${BASE}/info/policies)
+
+## Optional
+- [Full text of the articles and main pages](${BASE}/llms-full.txt)
+- [RSS feed](${BASE}/blog/rss.xml)
+- [Sitemap](${BASE}/sitemap.xml)
+`;
+    if (full) t += '\n---\n\n' + [...posts.map(postMd), ...['about', 'faith', 'accreditation', 'admissions', 'faq', 'pathway', 'academic-structure', 'payments', 'scholarship'].map(pageText)].filter(Boolean).join('\n---\n\n');
+    return t;
+  });
+}
+// The home page is the app. Search engines and AI readers that do not run JavaScript still get the facts, the
+// programmes and the latest articles, with real links, plus the school's structured data.
+function homeFile(f) {
+  return cached('home-html', 60000, () => {
+    let t = f.buf.toString('utf8');
+    t = t.replace('<link rel="canonical" href="/">', `<link rel="canonical" href="${esc(BASE)}/">`).replace('<meta property="og:image" content="/icon-512.png">', `<meta property="og:image" content="${esc(BASE)}/icon-512.png"><meta property="og:url" content="${esc(BASE)}/">`);
+    const ld = JSON.stringify({'@context': 'https://schema.org', '@graph': [org(), website()]}).replace(/</g, '\\u003c');
+    t = t.replace('</head>', `${verifyMeta()}<link rel="alternate" type="application/rss+xml" title="Church Workers Academy blog" href="${esc(BASE)}/blog/rss.xml"><script type="application/ld+json">${ld}</script>\n</head>`);
+    const ps = progs(), posts = publishedPosts(6);
+    const ns = `<noscript><section><h1>Church Workers Academy: online training for church workers, leaders and pastors</h1><p>${esc(DESCRIPTION)}</p><h2>Programmes</h2><ul>${ps.map(x => `<li><a href="/p/${x.id}">${esc(x.title)}</a> (${esc(x.level)}${x.fee > 0 ? ', ' + money(x.fee) : ', free'})</li>`).join('')}</ul>${posts.length ? `<h2>From the blog</h2><ul>${posts.map(x => `<li><a href="/blog/${esc(x.slug)}">${esc(x.title)}</a></li>`).join('')}</ul>` : ''}<p><a href="/programmes">All programmes</a> | <a href="/blog">Blog</a> | <a href="/info/about">About us</a> | <a href="/info/admissions">Admissions</a> | <a href="/info/faq">FAQ</a></p></section></noscript>`;
+    t = t.replace('<main id="app" tabindex="-1"><p class="muted">Loading...</p></main>', `<main id="app" tabindex="-1"><p class="muted">Loading...</p>${ns}</main>`);
+    const buf = Buffer.from(t);
+    return {...f, buf, gz: zlib.gzipSync(buf), etag: '"' + crypto.createHash('md5').update(buf).digest('hex') + '"'};
+  });
+}
+
 // ---------- search-friendly pages (server-rendered) and one-click unsubscribe ----------
 // light formatting: ## and ### headings, **bold**, [links](https://...), > quotes, - and 1. lists, and pictures uploaded to the blog
 const inlMd = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/|#)[^\s)]*)\)/g, (m, t, u) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`);
 const mdHtmlLine = l => { const m = /^!\[([^\]]*)\]\((\/api\/blog\/img\/img-[a-z0-9]+\.(?:png|jpg))\)$/.exec(l); return m ? `<figure><img src="${m[2]}" alt="${esc(m[1])}" loading="lazy">${m[1] ? `<figcaption>${esc(m[1])}</figcaption>` : ''}</figure>` : l.startsWith('### ') ? `<h3>${inlMd(l.slice(4))}</h3>` : l.startsWith('## ') ? `<h2>${inlMd(l.slice(3))}</h2>` : l.startsWith('> ') ? `<blockquote>${inlMd(l.slice(2))}</blockquote>` : `<p>${inlMd(l)}</p>`; };
 const mdHtml = s => String(s || '').split(/\n{2,}/).map(b => { let o = '', ls = ''; for (const l of b.split('\n')) { const k = /^- /.test(l) ? 'ul' : /^\d+\. /.test(l) ? 'ol' : ''; if (k !== ls) { if (ls) o += `</${ls}>`; if (k) o += `<${k}>`; ls = k; } o += k ? `<li>${inlMd(l.replace(/^(- |\d+\. )/, ''))}</li>` : mdHtmlLine(l); } return o + (ls ? `</${ls}>` : ''); }).join('');
-function shell({title, desc, body, p, ld, noindex, image, type}) {
+function shell({title, desc, body, p, ld, noindex, image, type, head}) {
   const url = BASE + p;
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}">${noindex ? '<meta name="robots" content="noindex,nofollow">' : ''}<link rel="canonical" href="${esc(url)}"><meta property="og:type" content="${type || 'website'}"><meta property="og:site_name" content="Church Workers Academy"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${image ? esc(BASE + image) : BASE + '/icon-512.png'}"><meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}"><meta name="theme-color" content="#14284b"><link rel="icon" href="/icon-192.png"><link rel="stylesheet" href="${assetUrl('/style.css')}">${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}</head><body><header><div class="bar"><a class="logo" href="/">Church Workers <span>Academy</span></a><div><a class="btn alt sm" href="/#login">Log in</a> <a class="btn sm" href="/#apply">Apply</a></div></div></header><main>${body}</main><footer><a href="/">Home</a> <a href="/programmes">Programmes</a> <a href="/info/about">About</a> <a href="/blog">Blog</a> <a href="/info/faq">FAQ</a> <a href="/info/calendar">Calendar</a> <a href="/info/scholarship">Scholarships</a> <a href="/info/refunds">Refunds</a> <a href="/info/policies">Policies</a> <a href="/info/privacy">Privacy</a> <a href="/info/terms">Terms</a> <a href="/info/academic-structure">Academic structure</a><p class="small muted" style="flex-basis:100%">Church Workers Academy is the flagship online campus of The School of the Local Church, an educational and training institution.</p></footer></body></html>`;
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}">${noindex ? '<meta name="robots" content="noindex,nofollow">' : ''}<link rel="canonical" href="${esc(url)}"><meta property="og:type" content="${type || 'website'}"><meta property="og:site_name" content="Church Workers Academy"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${image ? esc(BASE + image) : BASE + '/icon-512.png'}"><meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}"><meta name="theme-color" content="#14284b"><link rel="icon" href="/icon-192.png">${verifyMeta()}<link rel="alternate" type="application/rss+xml" title="Church Workers Academy blog" href="${BASE}/blog/rss.xml">${head || ''}<link rel="stylesheet" href="${assetUrl('/style.css')}">${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}</head><body><header><div class="bar"><a class="logo" href="/">Church Workers <span>Academy</span></a><div><a class="btn alt sm" href="/#login">Log in</a> <a class="btn sm" href="/#apply">Apply</a></div></div></header><main>${body}</main><footer><a href="/">Home</a> <a href="/programmes">Programmes</a> <a href="/info/about">About</a> <a href="/blog">Blog</a> <a href="/info/faq">FAQ</a> <a href="/info/calendar">Calendar</a> <a href="/info/scholarship">Scholarships</a> <a href="/info/refunds">Refunds</a> <a href="/info/policies">Policies</a> <a href="/info/privacy">Privacy</a> <a href="/info/terms">Terms</a> <a href="/info/academic-structure">Academic structure</a><p class="small muted" style="flex-basis:100%">Church Workers Academy is the flagship online campus of The School of the Local Church, an educational and training institution.</p></footer></body></html>`;
 }
 const progs = () => cached('ssr-programs', 30000, () => all('SELECT p.id,p.level,p.title,p.duration,p.fee,p.about,p.pass_mark,p.admission,q.title AS prereq FROM programs p LEFT JOIN programs q ON q.id=p.prereq_id WHERE p.active=1 ORDER BY p.pos,p.id'));
 const INFO = ['about', 'admissions', 'faq', 'faith', 'accreditation', 'calendar', 'scholarship', 'pathway', 'payments', 'academic-structure', ...POLICIES.map(x => x[0])];
@@ -143,15 +221,29 @@ function ssr(req, res, pn) {
       body: `<p><a href="/programmes">&larr; All programmes</a></p><h1>${esc(x.title)}</h1><p><span class="tag">${esc(x.level)}</span> <span class="tag">${esc(x.duration)}</span> <span class="tag green">${money(x.fee)}</span></p>${x.about ? mdHtml(x.about) : ''}${x.prereq ? `<p class="muted">Requires: ${esc(x.prereq)}</p>` : ''}<h2>Modules</h2><ol>${mods.map(y => `<li>${esc(y.title)}</li>`).join('')}</ol><p class="muted small">Pass mark ${x.pass_mark}%. Pay online and start the same day.</p><p><a class="btn" href="/#apply/${x.id}">Apply for this programme</a></p>`});
   } else if (pn === '/blog') {
     const l = cached('ssr-blog', 30000, () => publishedPosts(200));
-    out = shell({title: 'Blog | Church Workers Academy', desc: 'Teaching, news and encouragement for church workers and leaders from Church Workers Academy.', p: pn,
-      body: `<h1>Blog</h1><p class="muted">Teaching, news and encouragement for those who serve.</p>${l.length ? l.map(x => `<div class="card"><h2 style="margin-top:0"><a href="/blog/${esc(x.slug)}">${esc(x.title)}</a></h2><p class="small muted">${esc(String(x.published_at || x.created).slice(0, 10))}${x.author ? ' &middot; ' + esc(x.author) : ''}</p><p>${esc(summary(x))}</p></div>`).join('') : '<p>No posts yet.</p>'}`});
+    out = shell({title: 'Blog: biblical training for church workers and leaders | Church Workers Academy', desc: 'Articles from Church Workers Academy on serving in the local church: training church workers, leading teams, pastoral ministry, soul winning and church growth.', p: pn,
+      ld: {'@context': 'https://schema.org', '@graph': [{'@type': 'Blog', '@id': BASE + '/blog#blog', url: BASE + '/blog', name: 'Church Workers Academy blog', description: 'Biblical, practical teaching for church workers, leaders and pastors.', inLanguage: 'en', publisher: {'@id': BASE + '/#org'},
+        blogPost: l.slice(0, 50).map(x => ({'@type': 'BlogPosting', headline: x.title, url: BASE + '/blog/' + x.slug, datePublished: isoDate(x.published_at || x.created)}))}, crumbs([['Home', '/'], ['Blog', '/blog']]), org()]},
+      body: `<div class="small crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a> / Blog</div><h1>Blog</h1><p class="lede">Biblical, practical teaching for church workers, leaders and pastors, from Church Workers Academy.</p>${l.length ? l.map(x => `<article class="card"><h2 style="margin-top:0"><a href="/blog/${esc(x.slug)}">${esc(x.title)}</a></h2><p class="small muted"><time datetime="${isoDate(x.published_at || x.created)}">${longDate(x.published_at || x.created)}</time>${x.author ? ' &middot; ' + esc(x.author) : ''} &middot; ${readMins(x.body)} min read</p><p>${esc(summary(x))}</p><p><a href="/blog/${esc(x.slug)}">Read the article</a></p></article>`).join('') : '<p>No posts yet.</p>'}<p class="small"><a href="/blog/rss.xml">Follow the blog by RSS</a></p>`});
+  } else if ((m = /^\/blog\/([a-z0-9-]{1,90})\.md$/.exec(pn))) {
+    // the plain-text version of an article, for AI assistants and readers that prefer Markdown
+    const x = get("SELECT * FROM posts WHERE slug=? AND status='published'", m[1]); if (!x) return false;
+    res.writeHead(200, {...SEC, 'Content-Type': 'text/markdown; charset=utf-8', 'Cache-Control': 'public, max-age=300', 'X-Robots-Tag': 'noindex', Link: `<${BASE}/blog/${x.slug}>; rel="canonical"`});
+    res.end(postMd(x)); return true;
   } else if ((m = /^\/blog\/([a-z0-9-]{1,90})$/.exec(pn))) {
     const x = get("SELECT * FROM posts WHERE slug=? AND status='published'", m[1]);
-    if (!x) { res.writeHead(404, {...SEC, 'Content-Type': 'text/html; charset=utf-8'}); res.end(shell({title: 'Not found', desc: 'Not found', p: pn, body: '<h1>Post not found</h1><p><a href="/blog">See all posts</a></p>'})); return true; }
-    const desc = summary(x).slice(0, 200), cover = x.cover ? `/api/blog/cover/${x.id}` : '', when = String(x.published_at || x.created).slice(0, 10);
+    if (!x) { res.writeHead(404, {...SEC, 'Content-Type': 'text/html; charset=utf-8'}); res.end(shell({title: 'Not found', desc: 'Not found', p: pn, noindex: true, body: '<h1>Post not found</h1><p><a href="/blog">See all posts</a></p>'})); return true; }
+    const desc = summary(x).slice(0, 200), cover = x.cover ? `/api/blog/cover/${x.id}` : '', pub = isoDate(x.published_at || x.created), mod = isoDate(x.updated || x.published_at || x.created), url = BASE + pn;
+    const {html, toc} = withAnchors(mdHtml(x.body)), words = wordCount(x.body), more = publishedPosts(4).filter(y => y.id !== x.id).slice(0, 3);
+    const author = x.author || 'Church Workers Academy', isOrg = /academy|school|church/i.test(author);
     out = shell({title: `${x.title} | Church Workers Academy`, desc, p: pn, type: 'article', image: cover,
-      ld: {'@context': 'https://schema.org', '@type': 'BlogPosting', headline: x.title, description: desc, datePublished: when, author: {'@type': 'Person', name: x.author || 'Church Workers Academy'}, publisher: {'@type': 'Organization', name: 'Church Workers Academy'}, ...(cover ? {image: BASE + cover} : {})},
-      body: `<p><a href="/blog">&larr; All posts</a></p><h1>${esc(x.title)}</h1><p class="small muted">${esc(when)}${x.author ? ' &middot; ' + esc(x.author) : ''}</p>${cover ? `<img src="${cover}" alt="" style="width:100%;max-height:420px;object-fit:cover;border-radius:6px">` : ''}${mdHtml(x.body)}<p><a class="btn" href="/#post/${esc(x.slug)}">Read on the Academy site</a> <a class="btn alt" href="/#programmes">See programmes</a></p>`});
+      head: `<meta property="article:published_time" content="${pub}"><meta property="article:modified_time" content="${mod}"><meta property="article:author" content="${esc(author)}"><meta name="author" content="${esc(author)}"><meta name="robots" content="max-image-preview:large, max-snippet:-1"><link rel="alternate" type="text/markdown" href="${url}.md">`,
+      ld: {'@context': 'https://schema.org', '@graph': [{'@type': 'BlogPosting', '@id': url + '#article', mainEntityOfPage: url, url, headline: x.title.slice(0, 110), description: desc, datePublished: pub, dateModified: mod, wordCount: words, timeRequired: `PT${readMins(x.body)}M`, inLanguage: 'en',
+        author: isOrg ? {'@type': 'Organization', name: author, url: BASE + '/'} : {'@type': 'Person', name: author}, publisher: {'@id': BASE + '/#org'}, isPartOf: {'@id': BASE + '/blog#blog'}, image: cover ? BASE + cover : BASE + '/icon-512.png',
+        articleSection: 'Church ministry training', about: ['Church workers', 'Ministry training', 'The local church', 'Christian service'].map(n => ({'@type': 'Thing', name: n}))},
+        crumbs([['Home', '/'], ['Blog', '/blog'], [x.title, pn]]), org()]},
+      body: `<div class="small crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog">Blog</a></div><article><header><h1>${esc(x.title)}</h1><p class="small muted">By ${esc(author)} &middot; <time datetime="${pub}">${longDate(x.published_at || x.created)}</time>${mod.slice(0, 10) !== pub.slice(0, 10) ? ` &middot; Updated <time datetime="${mod}">${longDate(x.updated)}</time>` : ''} &middot; ${readMins(x.body)} min read</p><p class="lede">${esc(summary(x))}</p></header>${cover ? `<img src="${cover}" alt="${esc(x.title)}" width="1200" height="630" style="width:100%;height:auto;max-height:440px;object-fit:cover;border-radius:6px">` : ''}${toc.length >= 3 ? `<div class="card toc" role="navigation" aria-label="In this article"><b>In this article</b><ol>${toc.map(t => `<li><a href="#${t[0]}">${t[1]}</a></li>`).join('')}</ol></div>` : ''}${html}</article>
+<p><a class="btn" href="/#apply">Apply for admission</a> <a class="btn alt" href="/programmes">See the programmes</a></p>${more.length ? `<h2>More from the blog</h2><ul>${more.map(y => `<li><a href="/blog/${esc(y.slug)}">${esc(y.title)}</a></li>`).join('')}</ul>` : ''}<p class="small"><a href="/blog">All articles</a> &middot; <a href="/#post/${esc(x.slug)}">Open in the Academy app</a></p>`});
   } else if (pn === '/info/policies') {
     out = shell({title: 'Policies | Church Workers Academy', desc: 'The twelve institutional policies of Church Workers Academy.', p: pn,
       body: `<h1>Policies</h1><p class="muted">The rules of the Academy, in one place.</p><div class="grid">${POLICIES.map(x => `<div class="card"><h3><a href="/info/${x[0]}">${esc(x[1])}</a></h3><p class="muted small">${esc(x[2])}</p></div>`).join('')}</div>`});
@@ -167,12 +259,25 @@ function ssr(req, res, pn) {
     const pg = cached('ssr-page-' + m[1], 30000, () => all('SELECT title,body FROM pages WHERE slug=?', m[1])[0]); if (!pg) return false;
     out = shell({title: `${pg.title} | Church Workers Academy`, desc: String(fill(pg.body)).replace(/[#*\n]+/g, ' ').trim().slice(0, 190), p: pn, body: `<h1>${esc(pg.title)}</h1>${mdHtml(fill(pg.body))}<p><a class="btn" href="/#apply">Apply now</a></p>`});
   } else if (pn === '/sitemap.xml') {
-    const urls = ['/', '/programmes', '/blog', '/info/policies', ...progs().map(x => '/p/' + x.id), ...INFO.map(x => '/info/' + x), ...publishedPosts(1000).map(x => '/blog/' + x.slug)];
-    res.writeHead(200, {...SEC, 'Content-Type': 'application/xml', 'Cache-Control': 'public, max-age=3600'});
-    res.end(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${esc(BASE + u)}</loc></url>`).join('')}</urlset>`); return true;
+    const posts = publishedPosts(1000), latest = posts.length ? isoDate(posts[0].updated || posts[0].published_at) : '';
+    const urls = [['/', ''], ['/programmes', ''], ['/blog', latest], ['/info/policies', ''], ...progs().map(x => ['/p/' + x.id, '']), ...INFO.map(x => ['/info/' + x, '']),
+      ...posts.map(x => ['/blog/' + x.slug, isoDate(x.updated || x.published_at || x.created), x.cover ? `/api/blog/cover/${x.id}` : '', x.title])];
+    res.writeHead(200, {...SEC, 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600'});
+    res.end(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${urls.map(([u, mod, img, t]) => `<url><loc>${esc(BASE + u)}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}${img ? `<image:image><image:loc>${esc(BASE + img)}</image:loc><image:title>${esc(t)}</image:title></image:image>` : ''}</url>`).join('')}</urlset>`); return true;
+  } else if (pn === '/blog/rss.xml' || pn === '/feed') {
+    const posts = publishedPosts(30), rfc = d => new Date(isoDate(d)).toUTCString();
+    res.writeHead(200, {...SEC, 'Content-Type': 'application/rss+xml; charset=utf-8', 'Cache-Control': 'public, max-age=900'});
+    res.end(`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>Church Workers Academy blog</title><link>${esc(BASE)}/blog</link><atom:link href="${esc(BASE)}/blog/rss.xml" rel="self" type="application/rss+xml"/><description>Biblical, practical teaching for church workers, leaders and pastors.</description><language>en</language>${posts.length ? `<lastBuildDate>${rfc(posts[0].updated || posts[0].published_at)}</lastBuildDate>` : ''}<image><url>${esc(BASE)}/icon-512.png</url><title>Church Workers Academy blog</title><link>${esc(BASE)}/blog</link></image>${posts.map(x => `<item><title>${esc(x.title)}</title><link>${esc(BASE)}/blog/${esc(x.slug)}</link><guid isPermaLink="true">${esc(BASE)}/blog/${esc(x.slug)}</guid><pubDate>${rfc(x.published_at || x.created)}</pubDate><dc:creator>${esc(x.author || 'Church Workers Academy')}</dc:creator><description>${esc(summary(x))}</description><content:encoded><![CDATA[${mdHtml(x.body).replace(/src="\//g, `src="${BASE}/`).replace(/href="\//g, `href="${BASE}/`).split(']]>').join(']]]]><![CDATA[>')}]]></content:encoded></item>`).join('')}</channel></rss>`); return true;
+  } else if (pn === '/llms.txt' || pn === '/llms-full.txt') {
+    res.writeHead(200, {...SEC, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600'});
+    res.end(llmsTxt(pn === '/llms-full.txt')); return true;
+  } else if (pn === `/${indexNowKey()}.txt`) {
+    res.writeHead(200, {...SEC, 'Content-Type': 'text/plain; charset=utf-8'}); res.end(indexNowKey()); return true;
   } else if (pn === '/robots.txt') {
-    res.writeHead(200, {...SEC, 'Content-Type': 'text/plain', 'Cache-Control': 'public, max-age=3600'});
-    res.end(`User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${BASE}/sitemap.xml\n`); return true;
+    // search engines and AI assistants are all welcome to read and cite the public site; the private API is not for crawling
+    const bots = ['Googlebot', 'Bingbot', 'Google-Extended', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User', 'Applebot', 'Applebot-Extended', 'DuckDuckBot', 'YandexBot', 'meta-externalagent', 'CCBot', 'Amazonbot', 'cohere-ai', 'MistralAI-User'];
+    res.writeHead(200, {...SEC, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600'});
+    res.end(`${bots.map(b => `User-agent: ${b}`).join('\n')}\nUser-agent: *\nAllow: /\nAllow: /api/blog/\nAllow: /api/brand/\nDisallow: /api/\n\nSitemap: ${BASE}/sitemap.xml\n`); return true;
   } else return false;
   res.writeHead(200, {...SEC, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300'}); res.end(out); return true;
 }
@@ -251,6 +356,8 @@ export async function start(port = PORT) {
   const wanted = (process.env.ADMIN_EMAIL || '').toLowerCase();
   if (wanted && !admins.some(a => a.email === wanted)) console.warn(`WARNING: ADMIN_EMAIL is ${wanted}, but this database already has a different admin (${admins.map(a => a.email).join(', ') || 'none active'}). ADMIN_EMAIL and ADMIN_PASSWORD are only used the first time, on an empty database. Check that DATA_DIR points at the right data.`);
   ensureFreeCourse(); ensurePastorTrack(); ensureLevels(); ensureStructure(); ensureFirstPost();
+  // the first time the site runs with this version, tell search engines about its main pages and articles
+  if (setting('indexnow_seeded', '') !== BASE) { announce(['/', '/blog', '/programmes', ...publishedPosts(50).map(x => '/blog/' + x.slug)]); setSetting('indexnow_seeded', BASE); }
   startMailWorker(); startBackups();
   closeEndedRuns(); setInterval(() => { try { closeEndedRuns(); } catch (e) { console.error('closeEndedRuns', e.message); } }, 3600e3).unref();
   backup(); setInterval(() => { backup(); }, 6 * 3600e3).unref(); startNudges(); pruneActivity(); setInterval(pruneActivity, 24 * 3600e3).unref();
