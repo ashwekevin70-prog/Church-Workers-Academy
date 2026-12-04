@@ -24,7 +24,7 @@ const REMOTE = !!process.env.BASE_URL;
 class Student {
   constructor(i) { this.i = i; this.cookie = ''; this.ip = `10.${(i >> 16) & 255}.${(i >> 8) & 255}.${i & 255}`; this.email = `load${Date.now()}x${i}@example.org`; }
   async call(method, p, body) {
-    const h = {'x-cwa': '1', 'x-forwarded-for': this.ip}; if (this.cookie) h.cookie = this.cookie;
+    const h = {'x-cwa': '1', 'x-form-ms': '60000', 'x-forwarded-for': this.ip}; if (this.cookie) h.cookie = this.cookie;
     if (body !== undefined) h['content-type'] = 'application/json';
     const r = await fetch(base + '/api/' + p, {method, headers: h, body: body === undefined ? undefined : JSON.stringify(body)});
     const sc = r.headers.get('set-cookie'); if (sc) { const m = /cwa=([^;]*)/.exec(sc); if (m && m[1]) this.cookie = 'cwa=' + m[1]; }

@@ -19,7 +19,7 @@ let ipn = 1;
 function client(ip) {
   let cookie = ''; const addr = ip || '10.1.' + (ipn >> 8) + '.' + (ipn++ & 255);
   const f = async (method, p, body, o = {}) => {
-    const h = {'x-cwa': '1', 'x-forwarded-for': addr}; if (cookie) h.cookie = cookie; let b;
+    const h = {'x-cwa': '1', 'x-form-ms': '60000', 'x-forwarded-for': addr}; if (cookie) h.cookie = cookie; let b;
     if (o.raw) { b = o.raw; h['content-type'] = 'application/octet-stream'; } else if (body !== undefined) { h['content-type'] = 'application/json'; b = JSON.stringify(body); }
     const r = await fetch(base + '/api/' + p, {method, headers: h, body: b});
     const sc = r.headers.get('set-cookie'); if (sc) { const m = /cwa=([^;]*)/.exec(sc); cookie = m && m[1] ? 'cwa=' + m[1] : ''; }
@@ -228,7 +228,7 @@ test('tuition is paid in full before classes open', async () => {
 test('a body that is not a JSON object is refused, not crashed on', async () => {
   const c = client();
   for (const raw of ['null', '[]', '"text"', '42']) {
-    const r = await fetch(base + '/api/login', {method: 'POST', headers: {'x-cwa': '1', 'content-type': 'application/json'}, body: raw});
+    const r = await fetch(base + '/api/login', {method: 'POST', headers: {'x-cwa': '1', 'x-form-ms': '60000', 'content-type': 'application/json'}, body: raw});
     assert.equal(r.status, 400, raw);
   }
   const ok = await c('POST', 'login', {email: 'nobody@example.org', password: 'x'});

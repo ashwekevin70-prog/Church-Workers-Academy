@@ -20,6 +20,7 @@ CWA.closedNote = p => p.closed_note || (p.fee > 0 ? 'This programme will soon be
 let navSeq = 0;
 async function api(p, m = 'GET', b) {
   const tag = navSeq, o = {method: m, headers: {'x-cwa': '1'}};
+  if (m !== 'GET' && formGuard) { o.headers['x-form-ms'] = String(formGuard.ms); if (formGuard.hp) o.headers['x-form-hp'] = '1'; }
   if (b instanceof Blob) { o.body = b; o.headers['x-filename'] = encodeURIComponent(b.name || 'file'); }
   else if (b !== undefined) { o.headers['content-type'] = 'application/json'; o.body = JSON.stringify(b); }
   let r; try { r = await fetch('/api/' + p, o); } catch { throw new Error('No internet connection. Please try again.'); }
@@ -28,10 +29,17 @@ async function api(p, m = 'GET', b) {
   if (!r.ok) { if (r.status === 401 && user) { user = null; chrome(); } throw Object.assign(new Error((j && j.error) || 'Something went wrong'), {status: r.status}); }
   return j;
 }
-const view = h => { app.innerHTML = h; };
+// spam guard: every form gets a hidden field only robots fill in, and remembers when it was shown. Both go with the request.
+const HP = '<div class="hpf" aria-hidden="true"><label>Leave this empty <input name="_website" tabindex="-1" autocomplete="off"></label></div>';
+const stamp = root => root.querySelectorAll('form[data-form]').forEach(f => { if (f.dataset.t) return; f.dataset.t = Date.now(); f.insertAdjacentHTML('beforeend', HP); });
+let formGuard = null;
+// the Cloudflare human check (only when its keys are set)
+const humanBox = () => cfg.turnstile ? `<div class="cf-turnstile" data-sitekey="${esc(cfg.turnstile)}" style="margin-top:10px"></div>` : '';
+const humanLoad = () => { if (!cfg.turnstile) return; if (!document.getElementById('ts-js')) { const s = document.createElement('script'); s.id = 'ts-js'; s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'; s.async = true; document.head.appendChild(s); } else if (window.turnstile) document.querySelectorAll('.cf-turnstile:empty').forEach(el => window.turnstile.render(el)); };
+const view = h => { app.innerHTML = h; stamp(app); };
 let tt; const toast = (m, bad) => { const t = $('#toast'); t.textContent = m; t.className = 'show' + (bad ? ' bad' : ''); clearTimeout(tt); tt = setTimeout(() => t.className = '', 4200); };
 const closeModal = () => document.querySelectorAll('dialog').forEach(d => d.close());
-function modal(title, html) { closeModal(); const d = document.createElement('dialog'); d.innerHTML = `<div class="hd"><b>${esc(title)}</b><button class="btn alt sm" data-act="close">Close</button></div><div class="bd">${html}</div>`; document.body.appendChild(d); d.addEventListener('close', () => d.remove()); d.showModal(); return d; }
+function modal(title, html) { closeModal(); const d = document.createElement('dialog'); d.innerHTML = `<div class="hd"><b>${esc(title)}</b><button class="btn alt sm" data-act="close">Close</button></div><div class="bd">${html}</div>`; document.body.appendChild(d); stamp(d); d.addEventListener('close', () => d.remove()); d.showModal(); return d; }
 const go = h => { if (location.hash === '#' + h) render(); else location.hash = h; };
 // a required field has a red mark after its label (screen readers hear "required" from the field itself)
 const REQ = ' <span class="req" aria-hidden="true">*</span>';
@@ -46,7 +54,7 @@ A.pwshow = t => { const i = document.getElementById(t.getAttribute('aria-control
 const STAT = {pending_payment: ['Awaiting payment', 'amber'], active: ['Active', 'green'], completed: ['Graduated', 'green'], repeat: ['Repeat required', 'amber'], revoked: ['Admission revoked', 'red'], withdrawn: ['Withdrawn', ''], probation: ['Academic probation', 'amber'], submitted: ['Under review', 'amber'], approved: ['Approved', 'green'], rejected: ['Not admitted', 'red'], valid: ['Valid', 'green'], denied: ['Denied', 'red'], revoked_c: ['Revoked', 'red']};
 const tag = (s, txt) => { const x = STAT[s] || [s, '']; return `<span class="tag ${x[1]}">${esc(txt || x[0])}</span>`; };
 const table = (head, rows) => `<div class="scroll"><table><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${head.length}" class="muted">Nothing here yet.</td></tr>`}</table></div>`;
-Object.assign(CWA, {api, view, toast, modal, closeModal, fld, sel, chk, go, tag, table, STAT});
+Object.assign(CWA, {humanBox, humanLoad, api, view, toast, modal, closeModal, fld, sel, chk, go, tag, table, STAT});
 
 const STAFFP = new Set(['staff', 'applications', 'students', 'student', 'grading', 'announce', 'manage', 'lecturers', 'academic', 'runs', 'readiness', 'backups', 'content', 'payments', 'settings', 'audit', 'inbox', 'questions', 'codes', 'scholarships', 'behind', 'tmadmin', 'director', 'exams', 'exam', 'site', 'shop', 'donations', 'studentact', 'blogadmin', 'waitlistadmin', 'reviewsadmin', 'suggestadmin']);
 let staffReady = null;
@@ -116,8 +124,8 @@ document.addEventListener('submit', async e => {
   const f = e.target.closest('form[data-form]'); if (!f) return; e.preventDefault();
   const fn = F[f.dataset.form]; if (!fn) return;
   const btn = f.querySelector('button:not([type=button])'); if (btn) btn.disabled = true;
-  try { const d = Object.fromEntries(new FormData(f)); f.querySelectorAll('input[type=checkbox][name]').forEach(c => { if (!c.closest('[data-multi]')) d[c.name] = c.checked; }); await fn(d, f); }
-  catch (x) { toast(x.message, true); } finally { if (btn && btn.isConnected) btn.disabled = false; }
+  try { const d = Object.fromEntries(new FormData(f)); f.querySelectorAll('input[type=checkbox][name]').forEach(c => { if (!c.closest('[data-multi]')) d[c.name] = c.checked; }); formGuard = {ms: Date.now() - Number(f.dataset.t || Date.now()), hp: d._website || ''}; delete d._website; await fn(d, f); }
+  catch (x) { toast(x.message, true); } finally { formGuard = null; if (btn && btn.isConnected) btn.disabled = false; }
 });
 document.addEventListener('change', async e => {
   const i = e.target.closest('input[data-upload]'); if (!i || !i.files[0]) return;
@@ -152,7 +160,7 @@ P.page = async slug => { const p = await api('pages/' + encodeURIComponent(slug 
 P.policies = async () => { const l = await api('policies'); view(`<h1>Policies</h1><p class="muted">The rules of the Academy, in one place. Every one of them applies to every student and member of staff.</p><a class="card" style="display:block;text-decoration:none;color:inherit" href="#page/student-rules"><h3>Student Rules and Regulations</h3><p class="muted small">The rules every student accepts. Keeping them is part of what qualifies you to graduate.</p></a><div class="grid">${l.map(x => `<a class="card" style="display:block;text-decoration:none;color:inherit" href="#page/${esc(x.slug)}"><h3>${esc(x.title)}</h3><p class="muted small">${esc(x.summary)}</p></a>`).join('')}</div>`); };
 P.about = () => P.page('about');
 P.admissions = async () => { const p = await api('pages/admissions'); view(`<h1>${esc(p.title)}</h1>${md(p.body)}<p><a class="btn cta" href="#apply">Apply for admission</a> <a class="btn alt" href="#programmes">See programmes</a> <a class="btn alt" href="#finder">Find my course</a></p>`); };
-P.contact = () => { const ct = (cfg.site && cfg.site.contact) || {}; view(`<h1>Contact us</h1>${ct.address || ct.email ? `<div class="card">${ct.address ? `<p><b>Address</b><br>${esc(ct.address)}</p>` : ''}${ct.email ? `<p><b>Email</b><br><a href="mailto:${esc(ct.email)}">${esc(ct.email)}</a></p>` : ''}</div><h2>Send us a message</h2>` : ''}<form class="card" data-form="contact">${sel('topic', 'What is this about?', [['', 'General question'], ['Complaint', 'Complaint'], ['Appeal', 'Appeal'], ['Refund request', 'Refund request'], ['Data request', 'Data request (my personal information)']])}${fld('name', 'Your name', {val: user ? user.name : ''})}${fld('email', 'Email', {type: 'email', req: 1, val: user ? user.email : ''})}${fld('body', 'Message', {area: 1, req: 1})}<p><button class="btn">Send message</button></p></form>`); };
+P.contact = () => { const ct = (cfg.site && cfg.site.contact) || {}; view(`<h1>Contact us</h1>${ct.address || ct.email ? `<div class="card">${ct.address ? `<p><b>Address</b><br>${esc(ct.address)}</p>` : ''}${ct.email ? `<p><b>Email</b><br><a href="mailto:${esc(ct.email)}">${esc(ct.email)}</a></p>` : ''}</div><h2>Send us a message</h2>` : ''}<form class="card" data-form="contact">${sel('topic', 'What is this about?', [['', 'General question'], ['Complaint', 'Complaint'], ['Appeal', 'Appeal'], ['Refund request', 'Refund request'], ['Data request', 'Data request (my personal information)']])}${fld('name', 'Your name', {val: user ? user.name : ''})}${fld('email', 'Email', {type: 'email', req: 1, val: user ? user.email : ''})}${fld('body', 'Message', {area: 1, req: 1})}${humanBox()}<p><button class="btn">Send message</button></p></form>`); humanLoad(); };
 F.contact = async d => { const r = await api('contact', 'POST', d); toast(r.ref ? `Received. Your reference is ${r.ref}. We have emailed you.` : 'Message sent. We will reply by email.'); go('home'); };
 P.give = () => view(`<h1>Give</h1><p class="muted">Support the academy or fund a scholarship for a church worker.</p><form class="card" data-form="give">${fld('name', 'Name', {val: user ? user.name : ''})}${fld('email', 'Email', {type: 'email', req: 1, val: user ? user.email : ''})}${sel('purpose', 'Purpose', [['Scholarship fund', 'Scholarship fund'], ['General support', 'General support']])}${fld('amount', 'Amount (money)', {type: 'number', req: 1, attrs: 'min="100"'})}<p><button class="btn">Give now</button></p></form>`);
 F.give = async d => { const r = await api('give', 'POST', d); if (r.url) { location.href = r.url; return; } view(`<h1>Test mode</h1><div class="note">No real payment is taken in test mode.</div><button class="btn" data-act="devgift" data-ref="${esc(r.ref)}">Confirm test gift</button>`); };

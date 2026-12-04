@@ -19,7 +19,7 @@ let ipn = 1;
 function client(ip) {
   let cookie = ''; const addr = ip || '10.1.' + (ipn >> 8) + '.' + (ipn++ & 255);
   const f = async (method, p, body, o = {}) => {
-    const h = {'x-cwa': '1', 'x-forwarded-for': addr}; if (cookie) h.cookie = cookie; let b;
+    const h = {'x-cwa': '1', 'x-form-ms': '60000', 'x-forwarded-for': addr}; if (cookie) h.cookie = cookie; let b;
     if (o.raw) { b = o.raw; h['content-type'] = 'application/octet-stream'; } else if (body !== undefined) { h['content-type'] = 'application/json'; b = JSON.stringify(body); }
     if (o.headers) Object.assign(h, o.headers);
     const r = await fetch(base + '/api/' + p, {method, headers: h, body: b});
@@ -330,6 +330,23 @@ test('graduation waits for the Student Rules, good standing and an accepted vide
     const v = (await a('PUT', 'admin/reviews-settings', {new_rules_version: true})).j; assert.equal(v.rules_version, 2);
     assert.equal((await s('GET', 'rules')).j.accepted_at, null);
   } finally { core.setSetting('require_rules', '0'); core.setSetting('require_video', '0'); core.setSetting('rules_version', '1'); }
+});
+
+test('spam guard: robots are turned away from public forms, and automatic emails are limited', async () => {
+  const {mailOk} = await import('../lib/core.js');
+  const msg = {email: 'visitor@example.org', name: 'Visitor', body: 'Hello, I have a question about the programmes.'};
+  // a robot that posts without the page, sends at once, or fills the hidden field
+  assert.equal((await client()('POST', 'contact', msg, {headers: {'x-form-ms': 'none'}})).s, 400, 'no timing: not sent from the page');
+  assert.equal((await client()('POST', 'contact', msg, {headers: {'x-form-ms': '300'}})).s, 400, 'too fast');
+  assert.equal((await client()('POST', 'contact', msg, {headers: {'x-form-hp': '1'}})).s, 400, 'hidden field filled');
+  assert.equal((await client()('POST', 'request-info', {...msg, consent: true}, {headers: {'x-form-ms': '100'}})).s, 400);
+  assert.equal((await client()('POST', 'waitlist', {name: 'Visitor', email: 'w@example.org', program_id: 1, consent: true}, {headers: {'x-form-hp': '1'}})).s, 400);
+  assert.equal((await client()('POST', 'register', {name: 'Robot', email: 'robot@example.org', password: 'password123', consent: true}, {headers: {'x-form-ms': '50'}})).s, 400);
+  // a person gets through
+  assert.equal((await client()('POST', 'contact', msg)).s, 200);
+  // three automatic emails a day to any one address
+  assert.ok(mailOk('target@example.org') && mailOk('Target@example.org') && mailOk('target@example.org'));
+  assert.equal(mailOk('target@example.org'), false, 'the fourth is not sent'); assert.equal(mailOk('someone-else@example.org'), true);
 });
 
 test('shutdown', () => srv.close());

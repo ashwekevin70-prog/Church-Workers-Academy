@@ -1,7 +1,7 @@
 // Each programme is open for applications or closed. When it is closed, visitors see a short notice and can join its waiting list.
 // When the admin opens it again, one click emails everyone on the list that they can now apply (or start, for the free course).
 import {get, all, run} from '../lib/db.js';
-import {bad, v, isEmail, throttle, BASE, Raw, toCsv, audit, setSetting} from '../lib/core.js';
+import {bad, v, isEmail, throttle, BASE, Raw, toCsv, audit, setSetting, botCheck, mailOk} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
 import {bust} from './auth.js';
 import {humanCheck} from './admissions.js';
@@ -17,7 +17,7 @@ const link = p => `${BASE}/#${p.fee > 0 ? 'apply/' + p.id : 'free'}`;
 
 export default function (r) {
   r('POST', 'waitlist', null, async c => {
-    const b = c.b; throttle('wl:' + c.ip, 30, 3600e3);
+    const b = c.b; throttle('wl:' + c.ip, 30, 3600e3); botCheck(c);
     await humanCheck(c);
     const p = get('SELECT * FROM programs WHERE id=? AND active=1', Number(b.program_id)); if (!p) bad('Choose a programme');
     const name = v(b.name, 100), email = v(b.email, 200).toLowerCase(); throttle('wle:' + email, 8, 3600e3);
@@ -30,7 +30,7 @@ export default function (r) {
     else {
       run('INSERT INTO waitlist(program_id,name,email,phone,country,church) VALUES(?,?,?,?,?,?)', p.id, name, email, v(b.phone, 40), v(b.country, 60), v(b.church, 120));
       const s = `You are on the waiting list: ${p.title}`;
-      notify({email, name}, s, `Dear ${name},\n\nThank you for your interest in ${p.title} at Church Workers Academy. You are now on the waiting list.\n\nWe will email you as soon as ${p.fee > 0 ? 'applications open' : 'the course opens again'}. You do not need to do anything until then.`);
+      if (mailOk(email)) notify({email, name}, s, `Dear ${name},\n\nThank you for your interest in ${p.title} at Church Workers Academy. You are now on the waiting list.\n\nWe will email you as soon as ${p.fee > 0 ? 'applications open' : 'the course opens again'}. You do not need to do anything until then.`);
     }
     return {ok: true};
   });

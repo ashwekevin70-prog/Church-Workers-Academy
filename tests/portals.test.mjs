@@ -17,7 +17,7 @@ let ipn = 1;
 function client() {
   let cookie = ''; const addr = '10.3.' + (ipn >> 8) + '.' + (ipn++ & 255);
   return async (method, p, body) => {
-    const h = {'x-cwa': '1', 'x-forwarded-for': addr}; if (cookie) h.cookie = cookie; let b;
+    const h = {'x-cwa': '1', 'x-form-ms': '60000', 'x-forwarded-for': addr}; if (cookie) h.cookie = cookie; let b;
     if (body !== undefined) { h['content-type'] = 'application/json'; b = JSON.stringify(body); }
     const r = await fetch(base + '/api/' + p, {method, headers: h, body: b});
     const sc = r.headers.get('set-cookie'); if (sc) { const m = /cwa=([^;]*)/.exec(sc); cookie = m && m[1] ? 'cwa=' + m[1] : ''; }

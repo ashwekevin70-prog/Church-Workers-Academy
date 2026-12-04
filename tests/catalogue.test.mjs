@@ -32,7 +32,7 @@ test('one grading policy: 85 everywhere, and no leftover 60 or 90 per cent', () 
 });
 
 test('every course has a description and a Bible-based outline; none is ready without a handout', async () => {
-  const f = await fetch(`http://127.0.0.1:${srv.address().port}/api/programs/1`, {headers: {'x-cwa': '1'}}); assert.equal(f.status, 200);
+  const f = await fetch(`http://127.0.0.1:${srv.address().port}/api/programs/1`, {headers: {'x-cwa': '1', 'x-form-ms': '60000'}}); assert.equal(f.status, 200);
   const j = await f.json(); assert.ok(j.modules.length >= 3);
   for (const m of all('SELECT title,notes FROM modules WHERE program_id IN (SELECT id FROM programs WHERE fee>0)')) assert.ok(String(m.notes).length > 80, m.title + ' has a description');
 });

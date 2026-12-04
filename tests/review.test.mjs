@@ -22,7 +22,7 @@ let ipn = 1;
 function client() {
   let cookie = ''; const addr = '10.77.' + (ipn >> 8) + '.' + (ipn++ & 255);
   return async (method, p, body) => {
-    const h = {'x-cwa': '1', 'x-forwarded-for': addr}; if (cookie) h.cookie = cookie; let b;
+    const h = {'x-cwa': '1', 'x-form-ms': '60000', 'x-forwarded-for': addr}; if (cookie) h.cookie = cookie; let b;
     if (body !== undefined) { h['content-type'] = 'application/json'; b = JSON.stringify(body); }
     const r = await fetch(base + '/api/' + p, {method, headers: h, body: b});
     const sc = r.headers.get('set-cookie'); if (sc) { const m = /cwa=([^;]*)/.exec(sc); cookie = m && m[1] ? 'cwa=' + m[1] : ''; }
@@ -34,7 +34,7 @@ test('a name with Yoruba letters survives being split between two network packet
   const name = 'Adéṣọlá Ọlọ́run', email = `yoruba${Date.now()}@example.org`;
   const body = Buffer.from(JSON.stringify({name, email, password: 'password123', consent: true})), cut = body.indexOf(Buffer.from('ṣ')) + 1;
   const res = await new Promise((ok, no) => {
-    const r = http.request(base + '/api/register', {method: 'POST', headers: {'content-type': 'application/json', 'x-cwa': '1', 'x-forwarded-for': '10.78.0.1', 'content-length': body.length}}, x => { let d = ''; x.setEncoding('utf8'); x.on('data', c => d += c); x.on('end', () => ok(JSON.parse(d))); });
+    const r = http.request(base + '/api/register', {method: 'POST', headers: {'content-type': 'application/json', 'x-cwa': '1', 'x-form-ms': '60000', 'x-forwarded-for': '10.78.0.1', 'content-length': body.length}}, x => { let d = ''; x.setEncoding('utf8'); x.on('data', c => d += c); x.on('end', () => ok(JSON.parse(d))); });
     r.on('error', no); r.write(body.subarray(0, cut)); setTimeout(() => r.end(body.subarray(cut)), 30);
   });
   assert.equal(res.name, name);

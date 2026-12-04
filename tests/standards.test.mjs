@@ -18,7 +18,7 @@ let ipn = 1;
 function client(ip) {
   let cookie = ''; const addr = ip || '10.1.' + (ipn >> 8) + '.' + (ipn++ & 255);
   const f = async (method, p, body, o = {}) => {
-    const h = {'x-cwa': '1', 'x-forwarded-for': addr, ...(o.headers || {})}; if (cookie) h.cookie = cookie; let b;
+    const h = {'x-cwa': '1', 'x-form-ms': '60000', 'x-forwarded-for': addr, ...(o.headers || {})}; if (cookie) h.cookie = cookie; let b;
     if (o.raw) { b = o.raw; h['content-type'] = 'application/octet-stream'; } else if (body !== undefined) { h['content-type'] = 'application/json'; b = JSON.stringify(body); }
     const r = await fetch(base + '/api/' + p, {method, headers: h, body: b});
     const sc = r.headers.get('set-cookie'); if (sc) { const m = /cwa=([^;]*)/.exec(sc); cookie = m && m[1] ? 'cwa=' + m[1] : ''; }
@@ -174,7 +174,7 @@ test('course materials are view-only for students', async () => {
   assert.equal((await s('GET', `files/audio/${id}`, undefined, {buf: true})).s, 403, 'a plain download request for audio is refused');
   assert.equal((await s('GET', `files/audio/${id}`, undefined, {buf: true, headers: {'sec-fetch-dest': 'document', 'sec-fetch-mode': 'navigate'}})).s, 403, 'opening the audio address directly is refused');
   const a1 = await s('GET', `files/audio/${id}`, undefined, {buf: true, headers: {'sec-fetch-dest': 'audio', 'sec-fetch-mode': 'no-cors'}}); assert.equal(a1.s, 200); assert.equal(a1.j.length, 1000); assert.equal(a1.h.get('content-type'), 'audio/mpeg'); assert.equal(a1.h.get('content-disposition'), 'inline');
-  const f = await fetch(base + `/api/files/audio/${id}`, {headers: {'x-cwa': '1', cookie: 'cwa=' + (await (async () => { const c2 = client(); const r = await c2('POST', 'login', {email: 'viewer@example.org', password: 'password123'}); return ''; })())}}); await f.arrayBuffer();
+  const f = await fetch(base + `/api/files/audio/${id}`, {headers: {'x-cwa': '1', 'x-form-ms': '60000', cookie: 'cwa=' + (await (async () => { const c2 = client(); const r = await c2('POST', 'login', {email: 'viewer@example.org', password: 'password123'}); return ''; })())}}); await f.arrayBuffer();
   const outsider = await reg('Outsider', 'outsider@example.org'); assert.equal((await outsider('GET', `files/handout/${id}`)).s, 403); assert.equal((await outsider('GET', `files/audio/${id}`)).s, 403); assert.equal((await client()('GET', `files/audio/${id}`)).s, 401);
   srvAudio.close();
 });

@@ -2,7 +2,7 @@
 // is approved (by the admissions team, or at once when the admin has turned on automatic approval),
 // pays from a private link, and then receives the login details. See lib/admissions.js.
 import {get, run} from '../lib/db.js';
-import {bad, v, isEmail, setting, throttle, now, money} from '../lib/core.js';
+import {bad, v, isEmail, setting, throttle, now, money, botCheck, mailOk} from '../lib/core.js';
 import {newPayment, initPay, paystackOn, devPay, hooks, programReady} from '../lib/domain.js';
 import {findRun, runsOn, runLabel} from '../lib/runs.js';
 import {logEvent} from '../lib/activity.js';
@@ -21,7 +21,7 @@ export async function humanCheck(c) {
 
 export default function (r) {
   r('POST', 'admissions/apply', null, async c => {
-    const b = c.b; throttle('adm:' + c.ip, Number(process.env.REG_PER_IP_HOUR) || 150, 3600e3);
+    const b = c.b; throttle('adm:' + c.ip, Number(process.env.REG_PER_IP_HOUR) || 150, 3600e3); botCheck(c, 5000);
     await humanCheck(c);
     if (setting('intake_open', '1') !== '1') bad('Applications are closed right now');
     const name = v(b.name, 100), email = v(b.email, 200).toLowerCase(); throttle('adme:' + email, 6, 3600e3);
@@ -62,7 +62,7 @@ export default function (r) {
     if (!autoApprove()) reasons.push('Waiting for approval by the admissions team');
     const appId = Number(run('INSERT INTO applications(user_id,program_id,intake,church,role_text,testimony,docs,reason,details) VALUES(?,?,?,?,?,?,?,?,?)', u.id, prog.id, chosen ? chosen.start : '', church, v(b.role_text, 120), v(b.testimony, 3000), '[]', reasons.join('; '), JSON.stringify(details)).lastInsertRowid);
     logEvent(u, 'apply', prog.title + ' (public application)', {ref: 'programme:' + prog.id, ip: c.ip});
-    sendReceived(u, prog, reasons.length > 0);
+    if (mailOk(email)) sendReceived(u, prog, reasons.length > 0);
     if (reasons.length) return {status: 'submitted', programme: prog.title, needs_docs: !!prog.require_docs};
     const enr = approve(get('SELECT * FROM applications WHERE id=?', appId));
     return {status: 'approved', programme: prog.title, paid: enr.status === 'active'};

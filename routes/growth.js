@@ -1,7 +1,8 @@
 // Features learned from other online schools: preview lesson, faculty and testimonies pages,
 // request-info form, mentors and pace tracking, shareable badges and next-step suggestions.
+import {humanCheck} from './admissions.js';
 import {get, all, run} from '../lib/db.js';
-import {bad, v, isEmail, intOr, now, BASE, throttle, setting, audit, esc, Raw, callName} from '../lib/core.js';
+import {bad, v, isEmail, intOr, now, BASE, throttle, setting, audit, esc, Raw, callName, botCheck, mailOk, hit} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
 import {pushTo} from '../lib/push.js';
 import {progressOf} from '../lib/domain.js';
@@ -107,14 +108,15 @@ export default function (r) {
   });
 
   // ---- request information (leads) ----
-  r('POST', 'request-info', null, c => {
-    throttle('ri:' + c.ip, 5, 3600e3);
+  r('POST', 'request-info', null, async c => {
+    throttle('ri:' + c.ip, 5, 3600e3); botCheck(c); await humanCheck(c);
+    if (!hit('ri:*', 100, 3600e3)) bad('We are receiving a lot of requests right now. Please try again in an hour.', 429);
     const email = v(c.b.email, 200).toLowerCase(), name = v(c.b.name, 100); if (!isEmail(email) || !name) bad('Name and email are required');
     if (!(c.b.consent === true || c.b.consent === 'on' || c.b.consent === '1')) bad('Please tick the box so we may reply to you');
     const prog = c.b.program_id ? get('SELECT title FROM programs WHERE id=?', Number(c.b.program_id)) : null;
     const body = ['REQUEST FOR INFORMATION', `Programme: ${prog ? prog.title : 'not sure yet'}`, `Church: ${v(c.b.church, 120) || '-'}`, `Role: ${v(c.b.role_text, 120) || '-'}`, `Phone / WhatsApp: ${v(c.b.phone, 40) || '-'}`, `Question: ${v(c.b.question, 1500) || '-'}`].join('\n');
     run('INSERT INTO messages(name,email,body) VALUES(?,?,?)', name, email, body);
-    notify({name, email}, 'We received your request', `Peace, ${callName({name})}. Thank you for your interest in Church Workers Academy. We have your request and will reply soon. You can also read the programmes and apply any time.`, {text: 'See programmes', url: BASE + '/#programmes'});
+    if (mailOk(email)) notify({name, email}, 'We received your request', `Peace, ${callName({name})}. Thank you for your interest in Church Workers Academy. We have your request and will reply soon. You can also read the programmes and apply any time.`, {text: 'See programmes', url: BASE + '/#programmes'});
     return {ok: true};
   });
 

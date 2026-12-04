@@ -1,6 +1,7 @@
 import fs from 'node:fs';
+import {humanCheck} from './admissions.js';
 import {get, all, run} from '../lib/db.js';
-import {bad, v, isEmail, esc, authUser, setting, hashPw, checkPw, needsRehash, sign, cookieFor, clearCookie, dropUser, makeToken, useToken, throttle, hit, safeEq, adminPath, totp, totpOk, b32enc, Raw, intOr, BASE, now, audit} from '../lib/core.js';
+import {bad, v, isEmail, esc, authUser, setting, hashPw, checkPw, needsRehash, sign, cookieFor, clearCookie, dropUser, makeToken, useToken, throttle, hit, safeEq, adminPath, totp, totpOk, b32enc, Raw, intOr, BASE, now, audit, botCheck, mailOk} from '../lib/core.js';
 import {mailEnabled, notify} from '../lib/mail.js';
 import {vapidPublic} from '../lib/push.js';
 import {paystackOn, devPay, isAlumni, boardWhere, isStudent, instalmentsOn, POLICY, publicRuns} from '../lib/domain.js';
@@ -37,7 +38,7 @@ export default function (r) {
     grading: POLICY, paystack: paystackOn(), dev_pay: devPay(), mail: mailEnabled(), vapid: vapidPublic(), site: siteInfo(), brand_ver: setting('brand_ver', '0'), has_logo: !!setting('brand_logo', ''), has_hero: !!setting('brand_hero', '')}));
 
   r('POST', 'register', null, async c => {
-    throttle('reg:' + c.ip, Number(process.env.REG_PER_IP_HOUR) || 150, 3600e3); // many phones can share one carrier address; Turnstile is the bot guard
+    throttle('reg:' + c.ip, Number(process.env.REG_PER_IP_HOUR) || 150, 3600e3); botCheck(c); // many phones can share one carrier address; Turnstile is the bot guard
     const name = v(c.b.name, 100), email = v(c.b.email, 200).toLowerCase(), pw = String(c.b.password || '');
     if (process.env.TURNSTILE_SECRET) {
       const tk = String(c.b['cf-turnstile-response'] || ''); if (!tk) bad('Please complete the human check');
@@ -98,10 +99,10 @@ export default function (r) {
   r('POST', 'verify-email', null, c => { const id = useToken(c.b.token, 'verify'); run('UPDATE users SET email_verified=1 WHERE id=?', id); dropUser(id); return {ok: true}; });
   r('POST', 'resend-verification', 'any', c => { throttle('rv:' + c.u.id, 3, 3600e3); if (!c.u.email_verified) sendVerify(c.u); return {ok: true}; });
   r('POST', 'forgot', null, c => {
-    throttle('fg:' + c.ip, 10, 3600e3);
+    throttle('fg:' + c.ip, 10, 3600e3); botCheck(c, 1000);
     // an applicant who has not paid has no password yet and no portal: the login details come when the place is paid
     const u = get("SELECT id,name,email FROM users WHERE email=? AND active=1 AND (pass IS NOT NULL OR EXISTS(SELECT 1 FROM enrollments e WHERE e.user_id=users.id AND e.status IN ('active','completed')))", v(c.b.email, 200).toLowerCase());
-    if (u) notify(u, 'Reset your password', 'Use the button below to choose a new password. The link works once and expires in 1 hour.', {text: 'Choose a new password', url: BASE + '/#reset/' + makeToken(u.id, 'reset', 3600e3)});
+    if (u && mailOk(u.email)) notify(u, 'Reset your password', 'Use the button below to choose a new password. The link works once and expires in 1 hour.', {text: 'Choose a new password', url: BASE + '/#reset/' + makeToken(u.id, 'reset', 3600e3)});
     return {ok: true};
   });
   r('POST', 'reset', null, async c => {
@@ -164,15 +165,16 @@ export default function (r) {
     return u && u.role === 'admin' ? p : {...p, body: fill(p.body)};
   });
   r('GET', 'policies', null, () => POLICIES.map(([slug, title, summary]) => ({slug, title, summary})));
-  r('POST', 'contact', null, c => {
-    throttle('ct:' + c.ip, 5, 3600e3);
+  r('POST', 'contact', null, async c => {
+    throttle('ct:' + c.ip, 5, 3600e3); botCheck(c); await humanCheck(c);
     if (!isEmail(v(c.b.email, 200)) || !v(c.b.body, 3000)) bad('Email and message are required');
+    if (!hit('ct:*', 100, 3600e3)) bad('We are receiving a lot of messages right now. Please try again in an hour, or email us directly.', 429);
     const topic = ['Complaint', 'Appeal', 'Refund request', 'Data request'].includes(c.b.topic) ? c.b.topic : '';
     const id = Number(run('INSERT INTO messages(name,email,body) VALUES(?,?,?)', v(c.b.name, 100), v(c.b.email, 200), (topic ? `[${topic}] ` : '') + v(c.b.body, 3000)).lastInsertRowid);
     if (!topic) return {ok: true};
     // a complaint, appeal, refund request or data request is acknowledged at once with a reference number
     const ref = 'CWA-' + topic.slice(0, 3).toUpperCase() + '-' + String(id).padStart(5, '0');
-    notify({name: v(c.b.name, 100), email: v(c.b.email, 200)}, `We received your ${topic.toLowerCase()}`, `Thank you. We received your ${topic.toLowerCase()}.\n\nYour reference: ${ref}\n\nPlease quote it if you write to us again. We will acknowledge and answer it as our Complaints and Appeals Policy and Refund Policy describe.`, {text: 'Read the policies', url: BASE + '/#policies'});
+    if (mailOk(c.b.email)) notify({name: v(c.b.name, 100), email: v(c.b.email, 200)}, `We received your ${topic.toLowerCase()}`, `Thank you. We received your ${topic.toLowerCase()}.\n\nYour reference: ${ref}\n\nPlease quote it if you write to us again. We will acknowledge and answer it as our Complaints and Appeals Policy and Refund Policy describe.`, {text: 'Read the policies', url: BASE + '/#policies'});
     return {ok: true, ref};
   });
   // public certificate check: the holder's name, the qualification, the date of issue, the serial number and the current status

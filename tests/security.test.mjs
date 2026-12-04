@@ -38,7 +38,7 @@ test('an older hash still works and is marked for upgrade; damaged or oversized 
 
 test('a student with an older hash can log in once, and the hash is upgraded', async () => {
   run("INSERT INTO users(name,email,pass,role,email_verified,consent_at) VALUES('Old Hash','oldhash@t.org',?,'student',1,CURRENT_TIMESTAMP)", await legacy('password123'));
-  const login = pw => fetch(base + '/api/login', {method: 'POST', headers: {'x-cwa': '1', 'content-type': 'application/json', 'x-forwarded-for': '10.20.0.1'}, body: JSON.stringify({email: 'oldhash@t.org', password: pw})});
+  const login = pw => fetch(base + '/api/login', {method: 'POST', headers: {'x-cwa': '1', 'x-form-ms': '60000', 'content-type': 'application/json', 'x-forwarded-for': '10.20.0.1'}, body: JSON.stringify({email: 'oldhash@t.org', password: pw})});
   assert.equal((await login('wrong-password')).status, 401); assert.ok(!get("SELECT pass FROM users WHERE email='oldhash@t.org'").pass.startsWith('s1$'), 'a failed login upgrades nothing');
   assert.equal((await login('password123')).status, 200);
   const now = get("SELECT pass FROM users WHERE email='oldhash@t.org'").pass; assert.ok(now.startsWith('s1$32768$8$3$')); assert.equal(await checkPw('password123', now), true);
