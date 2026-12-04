@@ -14,7 +14,7 @@ let user = null, cfg = {}, ST = {};
 const P = {}, A = {}, F = {};
 const CWA = window.CWA = {P, A, F, esc, money, fdate, md, api: null, view: null, toast: null, modal: null, closeModal: null, fld: null, sel: null, chk: null, go: null, render: null, user: () => user, cfg: () => cfg, tag: null, table: null, refreshMe: null};
 // the notice a visitor sees when a programme is closed, unless the admin wrote their own (the same words as routes/waitlist.js)
-CWA.closedNote = p => p.closed_note || (p.fee > 0 ? 'This programme will soon be in session. Join the waiting list and we will email you as soon as applications open.' : 'This course is temporarily unavailable while we prepare the next session. Join the waiting list and we will email you as soon as it opens again.');
+CWA.closedNote = p => p.closed_note || (p.fee > 0 ? 'This programme will soon be in session. Join the waiting list and we will email you as soon as applications open.' : 'We are preparing the next session of this course. Join the waiting list and we will email you as soon as enrolment opens.');
 
 // every page load gets a number; if the person moves on before a page finishes loading, the old page's data is dropped instead of painted over the new page
 let navSeq = 0;

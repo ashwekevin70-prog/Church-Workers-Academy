@@ -193,7 +193,7 @@ test('a programme can be closed: no applications, a notice and a waiting list; o
   assert.equal((await apply(st, paid.id)).s, 200, 'applications work again');
   // the free course can be paused the same way
   await a('PUT', `admin/programs/${free.id}/admission`, {admission: 'waitlist'});
-  const fs1 = await st('POST', 'free/start', {}); assert.equal(fs1.s, 403); assert.match(fs1.j.error, /temporarily unavailable/);
+  const fs1 = await st('POST', 'free/start', {}); assert.equal(fs1.s, 403); assert.match(fs1.j.error, /next session/);
   await a('PUT', `admin/programs/${free.id}/admission`, {admission: 'open'});
   assert.equal((await st('POST', 'free/start', {})).s, 200);
 });
