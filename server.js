@@ -22,7 +22,7 @@ import storeRoutes from './routes/store.js';
 import directorRoutes from './routes/director.js';
 import academicRoutes from './routes/academic.js';
 import admissionRoutes from './routes/admissions.js';
-import blogRoutes, {publishedPosts, summary} from './routes/blog.js';
+import blogRoutes, {publishedPosts, summary, ensureFirstPost} from './routes/blog.js';
 import waitlistRoutes from './routes/waitlist.js';
 import {ensureStructure} from './lib/academic.js';
 import {startBackups} from './lib/backup.js';
@@ -250,7 +250,7 @@ export async function start(port = PORT) {
   if (big.length) console.warn(`WARNING: ${big.length} programme fee(s) look like naira, not US dollars (for example "${big[0].title}": ${big[0].fee}). Fees are charged in US dollars. Fix them in Admin > Programmes before taking payments.`);
   const wanted = (process.env.ADMIN_EMAIL || '').toLowerCase();
   if (wanted && !admins.some(a => a.email === wanted)) console.warn(`WARNING: ADMIN_EMAIL is ${wanted}, but this database already has a different admin (${admins.map(a => a.email).join(', ') || 'none active'}). ADMIN_EMAIL and ADMIN_PASSWORD are only used the first time, on an empty database. Check that DATA_DIR points at the right data.`);
-  ensureFreeCourse(); ensurePastorTrack(); ensureLevels(); ensureStructure();
+  ensureFreeCourse(); ensurePastorTrack(); ensureLevels(); ensureStructure(); ensureFirstPost();
   startMailWorker(); startBackups();
   closeEndedRuns(); setInterval(() => { try { closeEndedRuns(); } catch (e) { console.error('closeEndedRuns', e.message); } }, 3600e3).unref();
   backup(); setInterval(() => { backup(); }, 6 * 3600e3).unref(); startNudges(); pruneActivity(); setInterval(pruneActivity, 24 * 3600e3).unref();
