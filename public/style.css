@@ -279,3 +279,4 @@ fieldset.pick{border:0;padding:0;margin:14px 0 4px}fieldset.pick legend{font-wei
 @media (max-width:640px){.grid2{grid-template-columns:1fr}}
 .cue{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:2px 14px;padding:6px 10px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff;font-size:.85rem}
 .cue[hidden]{display:none}
+.fcontact{display:flex;flex-direction:column;gap:4px;margin-bottom:6px;font-size:.9rem}

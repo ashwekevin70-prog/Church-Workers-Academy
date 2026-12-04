@@ -63,9 +63,11 @@ function donateInfo() {
   const places = get("SELECT COUNT(*) AS n FROM vouchers WHERE label='Scholarship' AND status IN ('used','unused')").n + get('SELECT COUNT(*) AS n FROM intake_award_uses').n;
   return {intro: setting('donate_intro', 'Your gift helps a church worker who cannot afford tuition to train, and keeps our teaching free of charge for those who need it most. Every dollar is accounted for.'), thanks: setting('donate_thanks', 'Thank you. Your gift is already at work.'), purposes: donatePurposes(), amounts: donateAmounts(), bank: bank.account_number ? bank : null, impact: {scholarship_raised: raised.n, total_raised: all_.n, donors: all_.donors, places_funded: places}};
 }
+// the Academy's postal address and email, shown on the Contact page, in the footer and to search engines
+export const contactInfo = () => ({address: setting('contact_address', '24 Henry Nwachukwu Street, Bwari Extension, Bwari, Abuja, Nigeria'), email: setting('contact_email', 'admin@churchworkersacademy.com')});
 export function siteInfo() {
   const free = get('SELECT id,title,about,duration,fee,admission,closed_note FROM programs WHERE active=1 AND fee=0 ORDER BY pos,id LIMIT 1') || null;
-  return {name: setting('site_name', 'Church Workers Academy'), home: homeContent(), socials: socialsOut(), donate: donateInfo(), free, cert: {title: setting('cert_title', ''), text: setting('cert_text', ''), footer: setting('cert_footer', '')}};
+  return {name: setting('site_name', 'Church Workers Academy'), home: homeContent(), socials: socialsOut(), contact: contactInfo(), donate: donateInfo(), free, cert: {title: setting('cert_title', ''), text: setting('cert_text', ''), footer: setting('cert_footer', '')}};
 }
 
 export default function (r, bust = () => {}) {
@@ -73,7 +75,7 @@ export default function (r, bust = () => {}) {
     const saved = json('socials', {});
     return {name: setting('site_name', 'Church Workers Academy'), home: homeContent(), defaults: DEFAULT_HOME, socials: Object.fromEntries(SOCIALS.map(([k]) => [k, saved[k] || ''])), social_labels: SOCIALS.map(([k, l, base]) => ({key: k, label: l, handle: !!base})),
       donate: {intro: setting('donate_intro', ''), thanks: setting('donate_thanks', ''), purposes: donatePurposes().join('\n'), amounts: donateAmounts().join(', '), bank_name: setting('bank_name', ''), bank_account_name: setting('bank_account_name', ''), bank_account_number: setting('bank_account_number', '')},
-      cert: {title: setting('cert_title', ''), text: setting('cert_text', ''), footer: setting('cert_footer', '')},
+      cert: {title: setting('cert_title', ''), text: setting('cert_text', ''), footer: setting('cert_footer', '')}, contact: contactInfo(),
       uploads: {logo: !!setting('brand_logo', ''), signature: !!setting('brand_signature', ''), certbg: !!setting('brand_certbg', ''), hero: !!setting('brand_hero', '')}};
   });
   r('PUT', 'admin/site', ADMIN, c => {
@@ -88,11 +90,13 @@ export default function (r, bust = () => {}) {
     if (amounts.some(n => !Number.isInteger(n) || n < 1 || n > 1e5)) bad('Suggested donation amounts must be whole dollars between 1 and 100,000');
     const purposes = String(d.purposes || '').split('\n').map(x => x.trim()).filter(Boolean);
     if (purposes.length > 8 || purposes.some(x => x.length > 60)) bad('Give up to 8 donation purposes, each under 60 characters');
+    const ct = b.contact || {}, cemail = clip(ct.email, 120);
+    if (cemail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cemail)) bad('Enter a valid contact email address');
     const acct = clip(d.bank_account_number, 20); if (acct && !/^[0-9 -]{6,20}$/.test(acct)) bad('The account number should contain only digits');
     setSetting('site_name', clip(b.name, 60) || 'Church Workers Academy'); setSetting('home_json', JSON.stringify(home)); setSetting('socials', JSON.stringify(socials));
     setSetting('donate_intro', clip(d.intro, 600)); setSetting('donate_thanks', clip(d.thanks, 300)); setSetting('donate_purposes', purposes.join('\n')); setSetting('donate_amounts', amounts.join(','));
     setSetting('bank_name', clip(d.bank_name, 80)); setSetting('bank_account_name', clip(d.bank_account_name, 120)); setSetting('bank_account_number', acct);
-    
+    if (b.contact) { setSetting('contact_address', clip(ct.address, 200)); setSetting('contact_email', cemail); }
     setSetting('cert_title', clip(b.cert && b.cert.title, 60)); setSetting('cert_text', clip(b.cert && b.cert.text, 120)); setSetting('cert_footer', clip(b.cert && b.cert.footer, 200));
     bust(); audit(c.u.id, 'site-edit', ''); return {ok: true};
   });

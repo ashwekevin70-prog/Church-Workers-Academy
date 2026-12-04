@@ -3,7 +3,7 @@
 // school that every page describes in structured data.
 import crypto from 'node:crypto';
 import {BASE, setting, setSetting, v, audit} from '../lib/core.js';
-import {socialsOut} from './site.js';
+import {socialsOut, contactInfo} from './site.js';
 import {bust} from './auth.js';
 
 const ADMIN = ['admin'];
@@ -16,6 +16,7 @@ export const DESCRIPTION = 'Church Workers Academy is the online campus of The S
 export const org = () => {
   const same = socialsOut().map(s => s.url).filter(Boolean);
   return {'@type': 'EducationalOrganization', '@id': BASE + '/#org', name: 'Church Workers Academy', alternateName: 'CWA', url: BASE + '/', logo: {'@type': 'ImageObject', url: BASE + '/icon-512.png', width: 512, height: 512},
+    ...(() => { const c = contactInfo(); return {...(c.email ? {email: c.email} : {}), ...(c.address ? {address: {'@type': 'PostalAddress', streetAddress: c.address.split(',')[0], addressLocality: 'Bwari, Abuja', addressCountry: 'NG'}} : {})}; })(),
     description: DESCRIPTION, parentOrganization: {'@type': 'EducationalOrganization', name: 'The School of the Local Church'}, ...(same.length ? {sameAs: same} : {})};
 };
 export const website = () => ({'@type': 'WebSite', '@id': BASE + '/#site', url: BASE + '/', name: 'Church Workers Academy', description: DESCRIPTION, inLanguage: 'en', publisher: {'@id': BASE + '/#org'}});
