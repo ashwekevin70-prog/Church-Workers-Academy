@@ -24,15 +24,16 @@ function videoType(f) {
 }
 // a video plays and seeks only when it is sent in parts (range requests)
 function stream(c, r) {
-  const f = path.join(DIR, path.basename(r.file || '')); if (!r.file || !fs.existsSync(f)) bad('The video file is missing', 404);
+  const f = path.join(DIR, path.basename(r.file || '')); if (!r.file || !fs.existsSync(f)) bad('This video has been archived and is no longer on the server', 404);
   const size = fs.statSync(f).size, m = /^bytes=(\d*)-(\d*)$/.exec(c.req.headers.range || ''), h = {'Accept-Ranges': 'bytes', 'Cache-Control': 'private, no-store'};
+  if (c.q.dl === '1') h['Content-Disposition'] = `attachment; filename="video-review-${r.enrollment_id}${path.extname(r.file)}"`;
   if (!m) return new Raw({type: r.mime, stream: fs.createReadStream(f), headers: {...h, 'Content-Length': String(size)}});
   let start = m[1] === '' ? Math.max(0, size - Number(m[2])) : Number(m[1]), end = m[1] !== '' && m[2] !== '' ? Math.min(Number(m[2]), size - 1) : size - 1;
   if (start >= size || start > end) return new Raw({status: 416, type: r.mime, headers: {...h, 'Content-Range': `bytes */${size}`}, body: ''});
   return new Raw({status: 206, type: r.mime, stream: fs.createReadStream(f, {start, end}), headers: {...h, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': String(end - start + 1)}});
 }
 const ownEnr = c => { const e = get('SELECT e.*,p.title,p.fee FROM enrollments e JOIN programs p ON p.id=e.program_id WHERE e.id=? AND e.user_id=?', Number(c.p[0]), c.u.id); if (!e) bad('Not found', 404); return e; };
-const reviewOut = r => r ? {status: r.status, note: r.note, consent: !!r.consent, created: r.created, reviewed_at: r.reviewed_at} : null;
+const reviewOut = r => r ? {status: r.status, note: r.note, consent: !!r.consent, created: r.created, reviewed_at: r.reviewed_at, has_file: !!r.file} : null;
 
 export default function (r) {
   // ---- the student ----
@@ -73,8 +74,9 @@ export default function (r) {
   r('GET', 'admin/reviews', ADMIN, c => {
     const st = ['submitted', 'accepted', 'redo'].includes(c.q.status) ? c.q.status : '';
     return {require_video: videoOn(), rules_version: rulesVersion(), rules_accepted: get('SELECT COUNT(*) n FROM rules_accept WHERE version=?', rulesVersion()).n,
+      on_server: get("SELECT COUNT(*) n,COALESCE(SUM(size),0) bytes FROM video_reviews WHERE file<>''"),
       counts: Object.fromEntries(all('SELECT status,COUNT(*) n FROM video_reviews GROUP BY status').map(x => [x.status, x.n])),
-      reviews: all(`SELECT r.id,r.status,r.note,r.consent,r.size,r.created,r.reviewed_at,u.id AS user_id,u.name,u.email,p.title,e.status AS enr_status FROM video_reviews r JOIN enrollments e ON e.id=r.enrollment_id JOIN users u ON u.id=r.user_id JOIN programs p ON p.id=e.program_id WHERE (?='' OR r.status=?) ORDER BY (r.status='submitted') DESC,r.created DESC LIMIT 300`, st, st)};
+      reviews: all(`SELECT r.id,r.status,r.note,r.consent,r.size,r.created,r.reviewed_at,(r.file<>'') AS has_file,u.id AS user_id,u.name,u.email,p.title,e.status AS enr_status FROM video_reviews r JOIN enrollments e ON e.id=r.enrollment_id JOIN users u ON u.id=r.user_id JOIN programs p ON p.id=e.program_id WHERE (?='' OR r.status=?) ORDER BY (r.status='submitted') DESC,r.created DESC LIMIT 300`, st, st)};
   });
   r('GET', 'admin/reviews/:id/video', ADMIN, c => stream(c, get('SELECT * FROM video_reviews WHERE id=?', Number(c.p[0])) || bad('Not found', 404)));
   r('POST', 'admin/reviews/:id', ADMIN, c => {
@@ -82,7 +84,7 @@ export default function (r) {
     const u = get('SELECT id,name,email FROM users WHERE id=?', x.user_id), act = c.b.action;
     if (act === 'accept') {
       run("UPDATE video_reviews SET status='accepted',note='',reviewed_at=CURRENT_TIMESTAMP,reviewed_by=? WHERE id=?", c.u.id, x.id);
-      notify(u, 'Your video review has been accepted', `Thank you for your honest review of ${x.title}. It has been accepted.\n\nIf you have met every other requirement, your certificate is issued now. Your dashboard shows anything still needed.`, {text: 'Open my dashboard', url: BASE + '/#dashboard'});
+      notify(u, 'Your video review has been accepted', `Thank you for your honest review of ${x.title}. It has been accepted. You can download a copy of your video from your review page.\n\nIf you have met every other requirement, your certificate is issued now. Your dashboard shows anything still needed.`, {text: 'Open my dashboard', url: BASE + '/#dashboard'});
       try { tryIssue(x.enrollment_id); } catch {}
     } else if (act === 'redo') {
       const note = v(c.b.note, 600); if (note.length < 5) bad('Tell the student why, so they know what to change');
@@ -90,6 +92,13 @@ export default function (r) {
       notify(u, 'Please record a new video review', `Thank you for recording your review of ${x.title}. We could not accept it, for this reason:\n\n${note}\n\nPlease record a new one from your dashboard. Your graduation waits for it.`, {text: 'Record a new review', url: BASE + '/#review/' + x.enrollment_id});
     } else bad('Choose accept or ask for a new video');
     audit(c.u.id, 'review-' + act, 'review:' + x.id); return {ok: true};
+  });
+  // after downloading an accepted review, the admin can remove the file to free space. The record of the review stays.
+  r('POST', 'admin/reviews/:id/remove', ADMIN, c => {
+    const x = get('SELECT * FROM video_reviews WHERE id=?', Number(c.p[0])) || bad('Not found', 404);
+    if (x.status !== 'accepted') bad('Only an accepted review can be removed from the server');
+    if (x.file) fs.unlink(path.join(DIR, path.basename(x.file)), () => {});
+    run("UPDATE video_reviews SET file='' WHERE id=?", x.id); audit(c.u.id, 'review-remove', 'review:' + x.id, String(x.size)); return {ok: true};
   });
   r('PUT', 'admin/reviews-settings', ADMIN, c => {
     if (c.b.require_video !== undefined) setSetting('require_video', c.b.require_video ? '1' : '0');

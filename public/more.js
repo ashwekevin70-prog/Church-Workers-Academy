@@ -292,7 +292,23 @@ F.rulesok = async d => { await api('rules/accept', 'POST', {agree: !!d.agree}); 
 
 // ---------- the video review, recorded before graduation ----------
 let rec = null; // {stream, recorder, chunks, blob, timer, secs}
-const stopCam = () => { if (rec && rec.stream) rec.stream.getTracks().forEach(t => t.stop()); if (rec) clearInterval(rec.timer); };
+const stopCam = () => { if (rec && rec.stream) rec.stream.getTracks().forEach(t => t.stop()); if (rec) { clearInterval(rec.timer); if (rec.ac) { rec.ac.close().catch(() => {}); rec.ac = null; } } };
+// a live sound bar, so the student knows they can be heard before they record
+function meter(stream) {
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  const ac = new AC(), an = ac.createAnalyser(), buf = new Float32Array(1024); an.fftSize = 2048; ac.createMediaStreamSource(stream).connect(an); rec.ac = ac;
+  let quiet = 0, loud = 0;
+  const loop = () => {
+    if (!rec || rec.ac !== ac) return;
+    an.getFloatTimeDomainData(buf); let s = 0, peak = 0; for (const x of buf) { s += x * x; peak = Math.max(peak, Math.abs(x)); }
+    const lvl = Math.min(1, Math.sqrt(s / buf.length) * 6), bar = $id('rv-lvl'), msg = $id('rv-lvlmsg'); if (!bar) return;
+    bar.style.width = Math.round(lvl * 100) + '%'; bar.style.background = peak > 0.97 ? 'var(--err)' : lvl < 0.08 ? 'var(--warn)' : 'var(--ok)';
+    quiet = lvl < 0.08 ? quiet + 1 : 0; loud = peak > 0.97 ? 40 : Math.max(0, loud - 1);
+    msg.textContent = loud ? 'Too loud. Hold the phone a little further away.' : quiet > 90 ? 'We can hardly hear you. Speak up or move closer.' : lvl >= 0.08 ? 'Your sound is good.' : '';
+    requestAnimationFrame(loop);
+  };
+  ac.resume().catch(() => {}); loop();
+}
 const REVIEW_MAX = 180, REVIEW_BYTES = 60 * 1024 * 1024; // HD (720p) at about 2 Mbps: a 3-minute review is near 47 MB
 P.review = async id => {
   stopCam(); rec = null; if (!U()) return go('login');
@@ -301,36 +317,37 @@ P.review = async id => {
   const canRecord = r.status === 'active' && r.open && (!x || x.status !== 'accepted');
   view(`<p><a href="#dashboard">&larr; Dashboard</a></p><h1>Your video review</h1><p class="lede">${esc(r.title)}</p>
 ${!r.required ? '<p class="note">A video review is not needed for this programme.</p>' : ''}
-${x ? `<div class="card"><div class="row sp"><h3 style="margin:0">Your review</h3>${state}</div>${x.status === 'redo' ? `<p class="err">${esc(x.note)}</p>` : ''}<video controls playsinline preload="metadata" src="/api/review/${r.enrollment_id}/video" style="width:100%;max-height:360px;background:#000;border-radius:6px;margin-top:10px"></video><p class="small muted">Sent ${fdate(x.created)}. ${x.consent ? 'You allowed the Academy to share it publicly.' : 'Only the Academy’s staff can see it.'}</p></div>` : ''}
+${x ? `<div class="card"><div class="row sp"><h3 style="margin:0">Your review</h3>${state}</div>${x.status === 'redo' ? `<p class="err">${esc(x.note)}</p>` : ''}${x.has_file ? `<video controls playsinline preload="metadata" src="/api/review/${r.enrollment_id}/video" style="width:100%;max-height:360px;background:#000;border-radius:6px;margin-top:10px"></video><p><a class="btn alt sm" href="/api/review/${r.enrollment_id}/video?dl=1">Download my video</a></p>` : '<p class="small">The Academy has archived your video. Thank you for your review.</p>'}<p class="small muted">Sent ${fdate(x.created)}. ${x.consent ? 'You allowed the Academy to share it publicly.' : 'Only the Academy’s staff can see it.'}</p></div>` : ''}
 ${r.required && !r.open ? `<div class="card"><p>You can record your review once you have completed ${r.need} of your ${r.total} courses. You have completed ${r.done}.</p><p class="small muted">We ask you to wait so that your review speaks from real experience of the programme.</p></div>` : ''}
 ${r.required && canRecord ? `<div class="card"><h2 style="margin-top:0">${x ? 'Record a new review' : 'Record your review'}</h2>
 <p>Speak to the camera for <b>1 to 3 minutes</b>, in your own words. Honest is better than polished.</p>
 <ol><li>Say your name, your church and where you serve.</li><li>What did you learn in this programme?</li><li>How has it changed the way you serve?</li><li>What could the Academy do better?</li><li>Would you recommend it to another church worker? Why?</li></ol>
-<p class="small muted">Find a quiet place with light in front of you, not behind you. Hold your phone upright and steady.</p>
-<div id="rv-cam" hidden><video id="rv-live" playsinline muted autoplay style="width:100%;max-height:360px;background:#000;border-radius:6px;transform:scaleX(-1)"></video><p class="row" style="align-items:center"><button type="button" class="btn cta" data-act="rvstart" id="rv-start">Start recording</button><button type="button" class="btn alt" data-act="rvstop" id="rv-stop" hidden>Stop</button><b id="rv-time" aria-live="polite"></b></p></div>
+<p class="small muted">For clear sound: find a quiet room, switch off fans, the TV and generators nearby if you can, and hold the phone about an arm's length from your face. For a clear picture: face the light, not a window behind you, and hold the phone upright and steady.</p>
+<div id="rv-cam" hidden><video id="rv-live" playsinline muted autoplay style="width:100%;max-height:360px;background:#000;border-radius:6px;transform:scaleX(-1)"></video><p class="small" style="margin:8px 0 4px">Say a few words before you start and watch the sound bar.</p><div class="row" style="align-items:center;gap:10px;flex-wrap:nowrap"><div class="meter" aria-hidden="true"><span id="rv-lvl"></span></div><span id="rv-lvlmsg" class="small" aria-live="polite"></span></div><p class="row" style="align-items:center"><button type="button" class="btn cta" data-act="rvstart" id="rv-start">Start recording</button><button type="button" class="btn alt" data-act="rvstop" id="rv-stop" hidden>Stop</button><b id="rv-time" aria-live="polite"></b></p></div>
 <div id="rv-pick"><p class="row"><button type="button" class="btn cta" data-act="rvcam">Record here</button><label class="btn alt" style="margin:0">Upload a video from my phone<input type="file" accept="video/*" data-rvfile hidden></label></p><p class="small muted">Uploads can be up to 60 MB. If your video is larger, use Record here.</p></div>
 <div id="rv-done" hidden><video id="rv-play" controls playsinline style="width:100%;max-height:360px;background:#000;border-radius:6px"></video>
 <fieldset style="border:0;padding:0;margin:14px 0 0"><legend><b>May the Academy share your video publicly?</b> <span class="req" aria-hidden="true">*</span></legend>
 <label class="chk"><input type="radio" name="rvconsent" value="1"> Yes. The Academy may share it on its website and social media.</label>
 <label class="chk"><input type="radio" name="rvconsent" value="0"> No. Only the Academy’s staff may see it.</label></fieldset>
-<p class="row"><button type="button" class="btn cta" data-act="rvsend">Send my review</button><button type="button" class="btn alt" data-act="rvagain">Record again</button></p><div id="rv-st" class="small" aria-live="polite"></div></div></div>` : ''}`);
+<p class="row"><button type="button" class="btn cta" data-act="rvsend">Send my review</button><button type="button" class="btn alt" data-act="rvagain">Record again</button><a class="btn alt" id="rv-save" download="my-video-review">Save a copy to my phone</a></p><div id="rv-st" class="small" aria-live="polite"></div></div></div>` : ''}`);
 };
 const $id = s => document.getElementById(s);
 const showDone = blob => {
   rec = rec || {}; rec.blob = blob; stopCam();
   $id('rv-cam').hidden = true; $id('rv-pick').hidden = true; $id('rv-done').hidden = false;
   const v = $id('rv-play'); if (v.src) URL.revokeObjectURL(v.src); v.src = URL.createObjectURL(blob);
+  $id('rv-save').href = v.src; $id('rv-save').download = 'my-video-review.' + (/mp4/.test(blob.type) ? 'mp4' : /quicktime/.test(blob.type) ? 'mov' : 'webm');
 };
 A.rvcam = async () => {
   if (!navigator.mediaDevices || !window.MediaRecorder) return toast('This browser cannot record video. Use "Upload a video from my phone" instead.', true);
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user', width: {ideal: 1280}, height: {ideal: 720}, frameRate: {ideal: 30}}, audio: {echoCancellation: true, noiseSuppression: true}});
-    rec = {stream}; $id('rv-live').srcObject = stream; $id('rv-cam').hidden = false; $id('rv-pick').hidden = true;
+    const stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user', width: {ideal: 1280}, height: {ideal: 720}, frameRate: {ideal: 30}}, audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1, sampleRate: 48000}});
+    rec = {stream}; $id('rv-live').srcObject = stream; $id('rv-cam').hidden = false; $id('rv-pick').hidden = true; meter(stream);
   } catch { toast('We could not open your camera. Allow camera and microphone for this site, or upload a video instead.', true); }
 };
 A.rvstart = () => {
   const type = ['video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)) || '';
-  const mr = new MediaRecorder(rec.stream, {...(type ? {mimeType: type} : {}), videoBitsPerSecond: 2000000, audioBitsPerSecond: 96000});
+  const mr = new MediaRecorder(rec.stream, {...(type ? {mimeType: type} : {}), videoBitsPerSecond: 2000000, audioBitsPerSecond: 128000});
   rec.recorder = mr; rec.chunks = []; rec.secs = 0; rec.bytes = 0;
   mr.ondataavailable = e => { if (e.data.size) { rec.chunks.push(e.data); rec.bytes = (rec.bytes || 0) + e.data.size; if (rec.bytes > REVIEW_BYTES * 0.97 && mr.state === 'recording') { toast('Your review has reached the size limit, so recording has stopped.'); A.rvstop(true); } } };
   mr.onstop = () => showDone(new Blob(rec.chunks, {type: mr.mimeType || type || 'video/webm'}));

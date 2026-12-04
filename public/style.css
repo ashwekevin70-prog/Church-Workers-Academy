@@ -269,3 +269,5 @@ fieldset.pick{border:0;padding:0;margin:14px 0 4px}fieldset.pick legend{font-wei
 .sharebox.in{animation:sharepop .5s ease-out}
 @media (prefers-reduced-motion:reduce){.sharebox.in{animation:none}.sh,.sharebig{transition:none}}
 @media print{.sharebox{display:none}}
+.meter{flex:1;min-width:120px;max-width:260px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.meter span{display:block;height:100%;width:0;background:var(--ok);transition:width .08s linear}
+.btn[hidden]{display:none}
