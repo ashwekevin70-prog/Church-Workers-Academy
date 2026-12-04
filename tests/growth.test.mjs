@@ -182,8 +182,8 @@ test('a programme can be closed: no applications, a notice and a waiting list; o
   const csv = await a('GET', `admin/waitlist/${paid.id}/csv`); assert.match(csv.j, /wait1@t\.org/); assert.match(csv.j, /Ghana/);
   assert.ok(get("SELECT 1 AS ok FROM mail_outbox WHERE to_email='wait1@t.org' AND subject LIKE 'You are on the waiting list%'"), 'a confirmation email');
   assert.equal((await a('POST', `admin/waitlist/${paid.id}/notify`, {})).s, 400, 'it must be open first');
-  // the search-friendly page points to the waiting list
-  assert.match(await (await fetch(base + '/p/' + paid.id)).text(), /Join the waiting list/);
+  // the programme page looks as usual: the notice shows only after Apply
+  assert.match(await (await fetch(base + '/p/' + paid.id)).text(), /Apply for this programme/);
   // open it again: one click emails the list, once
   await a('PUT', `admin/programs/${paid.id}/admission`, {admission: 'open'});
   assert.equal((await a('POST', `admin/waitlist/${paid.id}/notify`, {})).j.sent, 2);
