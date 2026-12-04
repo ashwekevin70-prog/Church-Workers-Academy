@@ -293,7 +293,7 @@ F.rulesok = async d => { await api('rules/accept', 'POST', {agree: !!d.agree}); 
 // ---------- the video review, recorded before graduation ----------
 let rec = null; // {stream, recorder, chunks, blob, timer, secs}
 const stopCam = () => { if (rec && rec.stream) rec.stream.getTracks().forEach(t => t.stop()); if (rec) clearInterval(rec.timer); };
-const REVIEW_MAX = 180, REVIEW_BYTES = 60 * 1024 * 1024;
+const REVIEW_MAX = 180, REVIEW_BYTES = 60 * 1024 * 1024; // HD (720p) at about 2 Mbps: a 3-minute review is near 47 MB
 P.review = async id => {
   stopCam(); rec = null; if (!U()) return go('login');
   const r = await api('review/' + Number(id)), x = r.review;
@@ -324,21 +324,21 @@ const showDone = blob => {
 A.rvcam = async () => {
   if (!navigator.mediaDevices || !window.MediaRecorder) return toast('This browser cannot record video. Use "Upload a video from my phone" instead.', true);
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user', width: {ideal: 640}, height: {ideal: 480}}, audio: true});
+    const stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user', width: {ideal: 1280}, height: {ideal: 720}, frameRate: {ideal: 30}}, audio: {echoCancellation: true, noiseSuppression: true}});
     rec = {stream}; $id('rv-live').srcObject = stream; $id('rv-cam').hidden = false; $id('rv-pick').hidden = true;
   } catch { toast('We could not open your camera. Allow camera and microphone for this site, or upload a video instead.', true); }
 };
 A.rvstart = () => {
   const type = ['video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)) || '';
-  const mr = new MediaRecorder(rec.stream, {...(type ? {mimeType: type} : {}), videoBitsPerSecond: 800000, audioBitsPerSecond: 64000});
-  rec.recorder = mr; rec.chunks = []; rec.secs = 0;
-  mr.ondataavailable = e => { if (e.data.size) rec.chunks.push(e.data); };
+  const mr = new MediaRecorder(rec.stream, {...(type ? {mimeType: type} : {}), videoBitsPerSecond: 2000000, audioBitsPerSecond: 96000});
+  rec.recorder = mr; rec.chunks = []; rec.secs = 0; rec.bytes = 0;
+  mr.ondataavailable = e => { if (e.data.size) { rec.chunks.push(e.data); rec.bytes = (rec.bytes || 0) + e.data.size; if (rec.bytes > REVIEW_BYTES * 0.97 && mr.state === 'recording') { toast('Your review has reached the size limit, so recording has stopped.'); A.rvstop(true); } } };
   mr.onstop = () => showDone(new Blob(rec.chunks, {type: mr.mimeType || type || 'video/webm'}));
   mr.start(1000); $id('rv-start').hidden = true; $id('rv-stop').hidden = false;
   const tick = () => { const m = Math.floor(rec.secs / 60), s = rec.secs % 60; $id('rv-time').textContent = `Recording ${m}:${String(s).padStart(2, '0')} of 3:00`; };
   tick(); rec.timer = setInterval(() => { rec.secs++; tick(); if (rec.secs >= REVIEW_MAX) A.rvstop(); }, 1000);
 };
-A.rvstop = () => { clearInterval(rec.timer); if (rec.secs < 20 && !confirm('Your review is shorter than 20 seconds. Stop anyway?')) { rec.timer = setInterval(() => { rec.secs++; $id('rv-time').textContent = `Recording ${Math.floor(rec.secs / 60)}:${String(rec.secs % 60).padStart(2, '0')} of 3:00`; if (rec.secs >= REVIEW_MAX) A.rvstop(); }, 1000); return; } if (rec.recorder && rec.recorder.state !== 'inactive') rec.recorder.stop(); };
+A.rvstop = force => { clearInterval(rec.timer); if (force !== true && rec.secs < 20 && !confirm('Your review is shorter than 20 seconds. Stop anyway?')) { rec.timer = setInterval(() => { rec.secs++; $id('rv-time').textContent = `Recording ${Math.floor(rec.secs / 60)}:${String(rec.secs % 60).padStart(2, '0')} of 3:00`; if (rec.secs >= REVIEW_MAX) A.rvstop(); }, 1000); return; } if (rec.recorder && rec.recorder.state !== 'inactive') rec.recorder.stop(); };
 A.rvagain = () => { const id = location.hash.split('/')[1]; P.review(id); };
 document.addEventListener('change', e => {
   const f = e.target.closest('input[data-rvfile]'); if (!f || !f.files[0]) return;
