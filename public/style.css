@@ -245,3 +245,9 @@ fieldset.pick{border:0;padding:0;margin:14px 0 4px}fieldset.pick legend{font-wei
 .article figcaption{font-size:13.5px;color:var(--mute);margin-top:6px}
 .article blockquote,main>blockquote{font:italic 18px/1.6 var(--serif);border-left:2px solid var(--accent);padding:2px 0 2px 16px;margin:14px 0}
 .share{border-top:1px solid var(--line);padding-top:12px;margin-top:22px}.share a{margin-right:10px}
+/* required fields and the show / hide password button */
+.req{color:var(--err);font-weight:700}
+.pw{position:relative}.pw input{padding-right:76px}
+.pwt{position:absolute;right:5px;top:50%;transform:translateY(-50%);min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--pri);font:600 14px var(--sans);cursor:pointer}
+.pwt:focus-visible{outline:3px solid var(--focus);outline-offset:0}
+.reqnote{font-size:13.5px;color:var(--mute);margin:0 0 4px}
