@@ -77,7 +77,7 @@ export default function (r) {
   });
   r('GET', 'staff/students/:id', STAFFD, c => {
     const id = Number(c.p[0]), u = get('SELECT id,name,known_as,email,student_no,phone,country,church,created,email_verified,active,removed_at,removed_reason FROM users WHERE id=?', id); if (!u) bad('Not found', 404);
-    const enr = all(`SELECT e.*,p.title,cert.serial,cert.status AS cert_status,cert.reason AS cert_reason FROM enrollments e JOIN programs p ON p.id=e.program_id LEFT JOIN certificates cert ON cert.enrollment_id=e.id WHERE e.user_id=?${scope(c.u, 'e.program_id')} ORDER BY e.id DESC`, id).map(e => { const pr = progressOf(e.id, e.program_id); return {...e, ...pr, pace: paceOf(e, pr.total, pr.done), mentor: e.mentor_id ? (get('SELECT name FROM users WHERE id=?', e.mentor_id) || {}).name || null : null}; });
+    const enr = all(`SELECT e.*,p.title,cert.serial,cert.status AS cert_status,cert.reason AS cert_reason FROM enrollments e JOIN programs p ON p.id=e.program_id LEFT JOIN certificates cert ON cert.enrollment_id=e.id WHERE e.user_id=?${scope(c.u, 'e.program_id')} ORDER BY e.id DESC`, id).map(e => { const pr = progressOf(e.id, e.program_id); return {...e, ...pr, review: (get('SELECT id,status FROM video_reviews WHERE enrollment_id=?', e.id) || null), pace: paceOf(e, pr.total, pr.done), mentor: e.mentor_id ? (get('SELECT name FROM users WHERE id=?', e.mentor_id) || {}).name || null : null}; });
     if (c.u.role !== 'admin' && !enr.length) bad('Not allowed', 403);
     return {user: u, enrollments: enr, docs: all('SELECT id,orig,mime FROM user_docs WHERE user_id=?', id),
       payments: c.u.role === 'admin' ? all('SELECT kind,amount,ref,status,provider,created,paid_at FROM payments WHERE user_id=? ORDER BY id DESC', id) : []};

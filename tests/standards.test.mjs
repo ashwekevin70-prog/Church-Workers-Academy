@@ -12,6 +12,7 @@ const {all, get, run} = await import('../lib/db.js');
 const {totp, adminPath} = await import('../lib/core.js');
 const srv = await start(0);
 (await import('../lib/core.js')).setSetting('admissions_auto', '1'); // these tests apply as signed-in students and expect the place at once
+(await import('../lib/core.js')).setSetting('require_rules', '0'); (await import('../lib/core.js')).setSetting('require_video', '0'); // the Student Rules and the video review have their own tests (tests/growth.test.mjs)
 const base = 'http://127.0.0.1:' + srv.address().port;
 let ipn = 1;
 function client(ip) {

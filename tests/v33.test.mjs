@@ -13,6 +13,7 @@ const {adminPath, setSetting} = await import('../lib/core.js');
 const srv = await start(0), base = 'http://127.0.0.1:' + srv.address().port;
 (await import('../lib/core.js')).setSetting('admissions_auto', '1'); // these tests apply as signed-in students and expect the place at once
 setSetting('require_tests', '0');
+setSetting('require_rules', '0'); setSetting('require_video', '0'); // the Student Rules and the video review have their own tests (tests/growth.test.mjs)
 let ipn = 1;
 function client() {
   let cookie = ''; const addr = '10.7.' + (ipn >> 8) + '.' + (ipn++ & 255);

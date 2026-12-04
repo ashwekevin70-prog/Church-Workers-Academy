@@ -13,6 +13,7 @@ const {totp, adminPath} = await import('../lib/core.js');
 const srv = await start(0);
 (await import('../lib/core.js')).setSetting('admissions_auto', '1'); // these tests apply as signed-in students and expect the place at once
 (await import('../lib/core.js')).setSetting('require_tests', '0'); // these tests use courses without tests; the strict rule has its own tests (tests/standards.test.mjs)
+(await import('../lib/core.js')).setSetting('require_rules', '0'); (await import('../lib/core.js')).setSetting('require_video', '0'); // the Student Rules and the video review have their own tests (tests/growth.test.mjs)
 const base = 'http://127.0.0.1:' + srv.address().port;
 let ipn = 1;
 function client(ip) {
@@ -20,6 +21,7 @@ function client(ip) {
   const f = async (method, p, body, o = {}) => {
     const h = {'x-cwa': '1', 'x-forwarded-for': addr}; if (cookie) h.cookie = cookie; let b;
     if (o.raw) { b = o.raw; h['content-type'] = 'application/octet-stream'; } else if (body !== undefined) { h['content-type'] = 'application/json'; b = JSON.stringify(body); }
+    if (o.headers) Object.assign(h, o.headers);
     const r = await fetch(base + '/api/' + p, {method, headers: h, body: b});
     const sc = r.headers.get('set-cookie'); if (sc) { const m = /cwa=([^;]*)/.exec(sc); cookie = m && m[1] ? 'cwa=' + m[1] : ''; }
     const ct = r.headers.get('content-type') || '';
@@ -233,6 +235,59 @@ test('search engines and AI assistants: feeds, llms.txt, plain text, robots, str
   assert.match((await get('/')).t, /<meta name="msvalidate.01" content="B1C2D3script">/);
   const k = (await a('GET', 'admin/seo')).j; assert.match(k.sitemap, /\/sitemap\.xml$/); assert.equal(k.live, false, 'nothing is sent to search engines from a test copy');
   await a('PUT', 'admin/seo', {google_verify: '', bing_verify: ''}); await a('DELETE', 'admin/posts/' + p.j.id);
+});
+
+test('graduation waits for the Student Rules, good standing and an accepted video review', async () => {
+  const core = await import('../lib/core.js'), {tryIssue} = await import('../lib/domain.js');
+  core.setSetting('require_rules', '1'); core.setSetting('require_video', '1');
+  try {
+    const s = await reg('Review Student', 'review@example.org'), other = await reg('Other Student', 'other-rv@example.org');
+    const {enr} = await enrollAndPay(s, P1.id), a = await adminLogin();
+    assert.ok(P1.fee > 0, 'the sample programme has a fee, so it needs a video review');
+    // the rules are in the portal, and the dashboard asks for them
+    const rules = (await s('GET', 'rules')).j; assert.match(rules.title, /Student Rules and Regulations/); assert.match(rules.body, /Your video review/); assert.equal(rules.accepted_at, null);
+    assert.equal((await s('GET', 'learn/dashboard')).j.rules_pending, true);
+    assert.match(await (await fetch(base + '/info/student-rules')).text(), /Student Rules and Regulations/);
+    // the review opens only after half the courses
+    let rv = (await s('GET', 'review/' + enr)).j; assert.equal(rv.required, true); assert.equal(rv.open, false);
+    const MP4 = Buffer.concat([Buffer.from('000000186674797069736f6d0000020069736f6d69736f32', 'hex'), Buffer.alloc(40 * 1024)]);
+    assert.equal((await s('PUT', `review/${enr}?consent=1`, undefined, {raw: MP4})).s, 400);
+    for (const m of all('SELECT id FROM modules WHERE program_id=?', P1.id)) run('INSERT OR IGNORE INTO progress(enrollment_id,module_id,done_at) VALUES(?,?,CURRENT_TIMESTAMP)', enr, m.id);
+    assert.equal(tryIssue(enr), null, 'every course is done, but the rules and the review are not');
+    const reqs = (await s('GET', 'learn/dashboard')).j.programmes.find(p => p.enrollment_id === enr).graduation.requirements;
+    assert.ok(reqs.some(r => r.key === 'rules' && !r.met) && reqs.some(r => r.key === 'video' && !r.met && r.href === '#review/' + enr) && reqs.some(r => r.key === 'conduct' && r.met));
+    // accepting the rules
+    assert.equal((await s('POST', 'rules/accept', {agree: false})).s, 400);
+    assert.equal((await s('POST', 'rules/accept', {agree: true})).s, 200);
+    assert.ok((await s('GET', 'rules')).j.accepted_at); assert.equal((await s('GET', 'learn/dashboard')).j.rules_pending, false);
+    // the video: only real videos, only the student's own enrolment
+    assert.equal((await s('PUT', `review/${enr}?consent=1`, undefined, {raw: Buffer.alloc(40 * 1024, 1)})).s, 400);
+    assert.equal((await other('PUT', `review/${enr}?consent=1`, undefined, {raw: MP4})).s, 404);
+    const up = await s('PUT', `review/${enr}?consent=1`, undefined, {raw: MP4}); assert.equal(up.s, 200, JSON.stringify(up.j)); assert.equal(up.j.review.status, 'submitted'); assert.equal(up.j.review.consent, true);
+    assert.equal(get('SELECT status FROM enrollments WHERE id=?', enr).status, 'active', 'a review waiting to be accepted does not graduate the student');
+    const own = await s('GET', `review/${enr}/video`, undefined, {buf: true}); assert.equal(own.s, 200); assert.equal(own.h.get('content-type'), 'video/mp4');
+    const part = await s('GET', `review/${enr}/video`, undefined, {buf: true, headers: {range: 'bytes=0-99'}}); assert.equal(part.s, 206); assert.equal(part.j.length, 100);
+    assert.equal((await other('GET', `review/${enr}/video`)).s, 404);
+    // the admin asks for a new one
+    const list = (await a('GET', 'admin/reviews')).j, x = list.reviews.find(r => r.email === 'review@example.org'); assert.ok(x && x.status === 'submitted' && x.consent === 1);
+    assert.equal((await s('POST', 'admin/reviews/' + x.id, {action: 'accept'})).s, 403);
+    assert.equal((await a('POST', 'admin/reviews/' + x.id, {action: 'redo', note: ''})).s, 400);
+    assert.equal((await a('POST', 'admin/reviews/' + x.id, {action: 'redo', note: 'We cannot hear you clearly.'})).s, 200);
+    rv = (await s('GET', 'review/' + enr)).j; assert.equal(rv.review.status, 'redo'); assert.equal(rv.review.note, 'We cannot hear you clearly.');
+    assert.equal((await s('PUT', `review/${enr}?consent=0`, undefined, {raw: MP4})).s, 200);
+    // a conduct hold stops graduation even when the review is accepted; lifting it graduates the student
+    assert.equal((await a('POST', `admin/enrollments/${enr}/hold`, {on: true, note: 'short'})).s, 400);
+    assert.equal((await a('POST', `admin/enrollments/${enr}/hold`, {on: true, note: 'Please speak with the Dean about your forum posts.'})).s, 200);
+    assert.equal((await a('POST', 'admin/reviews/' + x.id, {action: 'accept'})).s, 200);
+    assert.equal(get('SELECT status FROM enrollments WHERE id=?', enr).status, 'active');
+    assert.ok((await s('GET', 'learn/dashboard')).j.programmes.find(p => p.enrollment_id === enr).graduation.requirements.some(r => r.key === 'conduct' && !r.met));
+    assert.equal((await a('POST', `admin/enrollments/${enr}/hold`, {on: false})).s, 200);
+    assert.equal(get('SELECT status FROM enrollments WHERE id=?', enr).status, 'completed', 'the student graduates the moment the last requirement is met');
+    assert.ok(get("SELECT serial FROM certificates WHERE enrollment_id=? AND status='valid'", enr));
+    // a new version of the rules must be accepted again
+    const v = (await a('PUT', 'admin/reviews-settings', {new_rules_version: true})).j; assert.equal(v.rules_version, 2);
+    assert.equal((await s('GET', 'rules')).j.accepted_at, null);
+  } finally { core.setSetting('require_rules', '0'); core.setSetting('require_video', '0'); core.setSetting('rules_version', '1'); }
 });
 
 test('shutdown', () => srv.close());

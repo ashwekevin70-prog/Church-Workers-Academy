@@ -280,4 +280,84 @@ P.order = async token => {
   const w = A.watch; A.watch = t => { const d = t.closest('details.mod'); if (d) api('activity/event', 'POST', {kind: 'video_open', module_id: +d.dataset.id}).catch(() => {}); w(t); };
 })();
 
+
+// ---------- the Student Rules and Regulations ----------
+P.rules = async () => {
+  if (!U()) return go('page/student-rules');
+  const r = await api('rules');
+  view(`<article class="article"><h1>${esc(r.title)}</h1>${r.accepted_at ? `<p class="note"><span class="tag green">Accepted</span> You accepted these rules on ${fdate(r.accepted_at)}.</p>` : ''}${md(r.body)}</article>
+${r.accepted_at || !U() || U().role !== 'student' ? '' : `<form class="card" data-form="rulesok"><h3>Accept the rules</h3>${chk('agree', 'I have read the Student Rules and Regulations. I understand them, I accept them, and by the grace of God I will keep them. I understand that keeping them is part of what qualifies me to graduate and to keep my certificate.', false, true)}<p><button class="btn cta">I accept the rules</button></p></form>`}`);
+};
+F.rulesok = async d => { await api('rules/accept', 'POST', {agree: !!d.agree}); toast('Thank you. Your acceptance is recorded.'); window.CWA.render(); };
+
+// ---------- the video review, recorded before graduation ----------
+let rec = null; // {stream, recorder, chunks, blob, timer, secs}
+const stopCam = () => { if (rec && rec.stream) rec.stream.getTracks().forEach(t => t.stop()); if (rec) clearInterval(rec.timer); };
+const REVIEW_MAX = 180, REVIEW_BYTES = 60 * 1024 * 1024;
+P.review = async id => {
+  stopCam(); rec = null; if (!U()) return go('login');
+  const r = await api('review/' + Number(id)), x = r.review;
+  const state = x ? {submitted: '<span class="tag amber">Waiting to be accepted</span>', accepted: '<span class="tag green">Accepted</span>', redo: '<span class="tag red">Please record a new one</span>'}[x.status] : '';
+  const canRecord = r.status === 'active' && r.open && (!x || x.status !== 'accepted');
+  view(`<p><a href="#dashboard">&larr; Dashboard</a></p><h1>Your video review</h1><p class="lede">${esc(r.title)}</p>
+${!r.required ? '<p class="note">A video review is not needed for this programme.</p>' : ''}
+${x ? `<div class="card"><div class="row sp"><h3 style="margin:0">Your review</h3>${state}</div>${x.status === 'redo' ? `<p class="err">${esc(x.note)}</p>` : ''}<video controls playsinline preload="metadata" src="/api/review/${r.enrollment_id}/video" style="width:100%;max-height:360px;background:#000;border-radius:6px;margin-top:10px"></video><p class="small muted">Sent ${fdate(x.created)}. ${x.consent ? 'You allowed the Academy to share it publicly.' : 'Only the Academy’s staff can see it.'}</p></div>` : ''}
+${r.required && !r.open ? `<div class="card"><p>You can record your review once you have completed ${r.need} of your ${r.total} courses. You have completed ${r.done}.</p><p class="small muted">We ask you to wait so that your review speaks from real experience of the programme.</p></div>` : ''}
+${r.required && canRecord ? `<div class="card"><h2 style="margin-top:0">${x ? 'Record a new review' : 'Record your review'}</h2>
+<p>Speak to the camera for <b>1 to 3 minutes</b>, in your own words. Honest is better than polished.</p>
+<ol><li>Say your name, your church and where you serve.</li><li>What did you learn in this programme?</li><li>How has it changed the way you serve?</li><li>What could the Academy do better?</li><li>Would you recommend it to another church worker? Why?</li></ol>
+<p class="small muted">Find a quiet place with light in front of you, not behind you. Hold your phone upright and steady.</p>
+<div id="rv-cam" hidden><video id="rv-live" playsinline muted autoplay style="width:100%;max-height:360px;background:#000;border-radius:6px;transform:scaleX(-1)"></video><p class="row" style="align-items:center"><button type="button" class="btn cta" data-act="rvstart" id="rv-start">Start recording</button><button type="button" class="btn alt" data-act="rvstop" id="rv-stop" hidden>Stop</button><b id="rv-time" aria-live="polite"></b></p></div>
+<div id="rv-pick"><p class="row"><button type="button" class="btn cta" data-act="rvcam">Record here</button><label class="btn alt" style="margin:0">Upload a video from my phone<input type="file" accept="video/*" data-rvfile hidden></label></p><p class="small muted">Uploads can be up to 60 MB. If your video is larger, use Record here.</p></div>
+<div id="rv-done" hidden><video id="rv-play" controls playsinline style="width:100%;max-height:360px;background:#000;border-radius:6px"></video>
+<fieldset style="border:0;padding:0;margin:14px 0 0"><legend><b>May the Academy share your video publicly?</b> <span class="req" aria-hidden="true">*</span></legend>
+<label class="chk"><input type="radio" name="rvconsent" value="1"> Yes. The Academy may share it on its website and social media.</label>
+<label class="chk"><input type="radio" name="rvconsent" value="0"> No. Only the Academy’s staff may see it.</label></fieldset>
+<p class="row"><button type="button" class="btn cta" data-act="rvsend">Send my review</button><button type="button" class="btn alt" data-act="rvagain">Record again</button></p><div id="rv-st" class="small" aria-live="polite"></div></div></div>` : ''}`);
+};
+const $id = s => document.getElementById(s);
+const showDone = blob => {
+  rec = rec || {}; rec.blob = blob; stopCam();
+  $id('rv-cam').hidden = true; $id('rv-pick').hidden = true; $id('rv-done').hidden = false;
+  const v = $id('rv-play'); if (v.src) URL.revokeObjectURL(v.src); v.src = URL.createObjectURL(blob);
+};
+A.rvcam = async () => {
+  if (!navigator.mediaDevices || !window.MediaRecorder) return toast('This browser cannot record video. Use "Upload a video from my phone" instead.', true);
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user', width: {ideal: 640}, height: {ideal: 480}}, audio: true});
+    rec = {stream}; $id('rv-live').srcObject = stream; $id('rv-cam').hidden = false; $id('rv-pick').hidden = true;
+  } catch { toast('We could not open your camera. Allow camera and microphone for this site, or upload a video instead.', true); }
+};
+A.rvstart = () => {
+  const type = ['video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+  const mr = new MediaRecorder(rec.stream, {...(type ? {mimeType: type} : {}), videoBitsPerSecond: 800000, audioBitsPerSecond: 64000});
+  rec.recorder = mr; rec.chunks = []; rec.secs = 0;
+  mr.ondataavailable = e => { if (e.data.size) rec.chunks.push(e.data); };
+  mr.onstop = () => showDone(new Blob(rec.chunks, {type: mr.mimeType || type || 'video/webm'}));
+  mr.start(1000); $id('rv-start').hidden = true; $id('rv-stop').hidden = false;
+  const tick = () => { const m = Math.floor(rec.secs / 60), s = rec.secs % 60; $id('rv-time').textContent = `Recording ${m}:${String(s).padStart(2, '0')} of 3:00`; };
+  tick(); rec.timer = setInterval(() => { rec.secs++; tick(); if (rec.secs >= REVIEW_MAX) A.rvstop(); }, 1000);
+};
+A.rvstop = () => { clearInterval(rec.timer); if (rec.secs < 20 && !confirm('Your review is shorter than 20 seconds. Stop anyway?')) { rec.timer = setInterval(() => { rec.secs++; $id('rv-time').textContent = `Recording ${Math.floor(rec.secs / 60)}:${String(rec.secs % 60).padStart(2, '0')} of 3:00`; if (rec.secs >= REVIEW_MAX) A.rvstop(); }, 1000); return; } if (rec.recorder && rec.recorder.state !== 'inactive') rec.recorder.stop(); };
+A.rvagain = () => { const id = location.hash.split('/')[1]; P.review(id); };
+document.addEventListener('change', e => {
+  const f = e.target.closest('input[data-rvfile]'); if (!f || !f.files[0]) return;
+  const file = f.files[0];
+  if (file.size > REVIEW_BYTES) { toast('That video is larger than 60 MB. Record it here instead, or trim it on your phone.', true); f.value = ''; return; }
+  showDone(file);
+});
+A.rvsend = () => {
+  const c = document.querySelector('input[name=rvconsent]:checked'), st = $id('rv-st');
+  if (!c) return toast('Choose whether the Academy may share your video.', true);
+  if (!rec || !rec.blob) return;
+  const id = Number(location.hash.split('/')[1]), x = new XMLHttpRequest();
+  x.open('PUT', `/api/review/${id}?consent=${c.value}`); x.setRequestHeader('x-cwa', '1'); x.setRequestHeader('x-filename', 'review');
+  x.upload.onprogress = e => { if (e.lengthComputable) st.textContent = `Sending... ${Math.round(e.loaded / e.total * 100)}%`; };
+  x.onload = () => { let j = {}; try { j = JSON.parse(x.responseText); } catch {} if (x.status < 300) { toast('Thank you. Your review has been sent.'); P.review(id); } else st.innerHTML = `<span class="err">${esc(j.error || 'The video could not be sent. Please try again.')}</span>`; };
+  x.onerror = () => { st.innerHTML = '<span class="err">No internet connection. Please try again.</span>'; };
+  document.querySelectorAll('[data-act=rvsend],[data-act=rvagain]').forEach(b => { b.disabled = true; });
+  x.onloadend = () => document.querySelectorAll('[data-act=rvsend],[data-act=rvagain]').forEach(b => { b.disabled = false; });
+  st.textContent = 'Sending...'; x.send(rec.blob);
+};
+window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#review/')) stopCam(); });
 })();

@@ -24,6 +24,7 @@ import academicRoutes from './routes/academic.js';
 import admissionRoutes from './routes/admissions.js';
 import blogRoutes, {publishedPosts, summary, ensureFirstPost} from './routes/blog.js';
 import waitlistRoutes from './routes/waitlist.js';
+import standingRoutes from './routes/standing.js';
 import seoRoutes, {org, website, verifyMeta, indexNowKey, announce, DESCRIPTION} from './routes/seo.js';
 import {ensureStructure} from './lib/academic.js';
 import {startBackups} from './lib/backup.js';
@@ -40,13 +41,13 @@ const PUB = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 // ---------- routing ----------
 const R = [];
 const r = (method, pat, roles, h, opt = {}) => { checkRoute(method, pat, roles, h); R.push({method, re: new RegExp('^/api/' + pat.replace(/:id/g, '(\\d+)').replace(/:s/g, '([^/]+)') + '$'), roles, h, opt}); };
-authRoutes(r); studentRoutes(r); staffRoutes(r); extraRoutes(r); growthRoutes(r); examRoutes(r); activityRoutes(r); siteRoutes(r); storeRoutes(r); directorRoutes(r); academicRoutes(r); admissionRoutes(r); blogRoutes(r); waitlistRoutes(r); seoRoutes(r);
+authRoutes(r); studentRoutes(r); staffRoutes(r); extraRoutes(r); growthRoutes(r); examRoutes(r); activityRoutes(r); siteRoutes(r); storeRoutes(r); directorRoutes(r); academicRoutes(r); admissionRoutes(r); blogRoutes(r); waitlistRoutes(r); seoRoutes(r); standingRoutes(r);
 
 const TS = process.env.TURNSTILE_SITEKEY ? ' https://challenges.cloudflare.com' : '';
 const SEC = {
   'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'strict-origin-when-cross-origin',
-  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-  'Content-Security-Policy': `default-src 'self'; script-src 'self'${TS}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' https:; frame-src 'self' https://player.vimeo.com https://www.youtube-nocookie.com${TS}; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'`,
+  'Permissions-Policy': 'camera=(self), microphone=(self), geolocation=()', // the camera and microphone are used only to record a video review
+  'Content-Security-Policy': `default-src 'self'; script-src 'self'${TS}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: https:; frame-src 'self' https://player.vimeo.com https://www.youtube-nocookie.com${TS}; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'`,
   ...(SECURE ? {'Strict-Transport-Security': 'max-age=31536000; includeSubDomains'} : {})};
 
 const gz = b => new Promise((ok, no) => zlib.gzip(b, (e, o) => (e ? no(e) : ok(o))));
@@ -212,7 +213,7 @@ function shell({title, desc, body, p, ld, noindex, image, type, head}) {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}">${noindex ? '<meta name="robots" content="noindex,nofollow">' : ''}<link rel="canonical" href="${esc(url)}"><meta property="og:type" content="${type || 'website'}"><meta property="og:site_name" content="Church Workers Academy"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${image ? esc(BASE + image) : BASE + '/icon-512.png'}"><meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}"><meta name="theme-color" content="#14284b"><link rel="icon" href="/icon-192.png">${verifyMeta()}<link rel="alternate" type="application/rss+xml" title="Church Workers Academy blog" href="${BASE}/blog/rss.xml">${head || ''}<link rel="stylesheet" href="${assetUrl('/style.css')}">${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}</head><body><header><div class="bar"><a class="logo" href="/">Church Workers <span>Academy</span></a><div><a class="btn alt sm" href="/#login">Log in</a> <a class="btn sm" href="/#apply">Apply</a></div></div></header><main>${body}</main><footer><a href="/">Home</a> <a href="/programmes">Programmes</a> <a href="/info/about">About</a> <a href="/blog">Blog</a> <a href="/info/faq">FAQ</a> <a href="/info/calendar">Calendar</a> <a href="/info/scholarship">Scholarships</a> <a href="/info/refunds">Refunds</a> <a href="/info/policies">Policies</a> <a href="/info/privacy">Privacy</a> <a href="/info/terms">Terms</a> <a href="/info/academic-structure">Academic structure</a><p class="small muted" style="flex-basis:100%">Church Workers Academy is the flagship online campus of The School of the Local Church, an educational and training institution.</p></footer></body></html>`;
 }
 const progs = () => cached('ssr-programs', 30000, () => all('SELECT p.id,p.level,p.title,p.duration,p.fee,p.about,p.pass_mark,p.admission,q.title AS prereq FROM programs p LEFT JOIN programs q ON q.id=p.prereq_id WHERE p.active=1 ORDER BY p.pos,p.id'));
-const INFO = ['about', 'admissions', 'faq', 'faith', 'accreditation', 'calendar', 'scholarship', 'pathway', 'payments', 'academic-structure', ...POLICIES.map(x => x[0])];
+const INFO = ['about', 'admissions', 'faq', 'faith', 'accreditation', 'calendar', 'scholarship', 'pathway', 'payments', 'academic-structure', 'student-rules', ...POLICIES.map(x => x[0])];
 function ssr(req, res, pn) {
   let m, out;
   if (pn === '/programmes') {
@@ -252,7 +253,7 @@ function ssr(req, res, pn) {
 <p><a class="btn" href="/#apply">Apply for admission</a> <a class="btn alt" href="/programmes">See the programmes</a></p>${more.length ? `<h2>More from the blog</h2><ul>${more.map(y => `<li><a href="/blog/${esc(y.slug)}">${esc(y.title)}</a></li>`).join('')}</ul>` : ''}<p class="small"><a href="/blog">All articles</a> &middot; <a href="/#post/${esc(x.slug)}">Open in the Academy app</a></p>`});
   } else if (pn === '/info/policies') {
     out = shell({title: 'Policies | Church Workers Academy', desc: 'The twelve institutional policies of Church Workers Academy.', p: pn,
-      body: `<h1>Policies</h1><p class="muted">The rules of the Academy, in one place.</p><div class="grid">${POLICIES.map(x => `<div class="card"><h3><a href="/info/${x[0]}">${esc(x[1])}</a></h3><p class="muted small">${esc(x[2])}</p></div>`).join('')}</div>`});
+      body: `<h1>Policies</h1><p class="muted">The rules of the Academy, in one place.</p><div class="card"><h3><a href="/info/student-rules">Student Rules and Regulations</a></h3><p class="muted small">The rules every student accepts. Keeping them is part of what qualifies you to graduate.</p></div><div class="grid">${POLICIES.map(x => `<div class="card"><h3><a href="/info/${x[0]}">${esc(x[1])}</a></h3><p class="muted small">${esc(x[2])}</p></div>`).join('')}</div>`});
   } else if ((m = /^\/verify\/([A-Za-z0-9-]{4,40})$/.exec(pn))) {
     // the page a certificate's QR code opens: readable on any phone, never indexed by search engines
     const x = get("SELECT c.serial,c.issued,c.status,u.name,p.title,p.level FROM certificates c JOIN users u ON u.id=c.user_id JOIN programs p ON p.id=c.program_id WHERE c.serial=?", m[1].toUpperCase());

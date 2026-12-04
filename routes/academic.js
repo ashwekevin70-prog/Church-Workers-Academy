@@ -6,6 +6,7 @@ import {bad, v, intOr, now, BASE, audit, setSetting, setting, callName, money} f
 import {notify} from '../lib/mail.js';
 import {courseScore, moduleBlock, progressOf, tryIssue, transcriptData, paystackOn, ps, examLive, assignmentsOf} from '../lib/domain.js';
 import {runState, runLabel} from '../lib/runs.js';
+import {standingReqs, rulesOn, rulesAccepted} from '../lib/standing.js';
 import {paceOf, planOf} from './growth.js';
 import {cached, bust} from './auth.js';
 import {backupStatus, dailyBackup, weeklyRestoreTest} from '../lib/backup.js';
@@ -23,7 +24,7 @@ export function graduationStatus(e) {
     {key: 'courses', label: `Complete every course (${done.size} of ${mods.length} done)`, met: mods.length > 0 && todo.length === 0},
     {key: 'tuition', label: e.amount_paid >= e.amount_due ? 'Tuition paid in full' : `Clear the tuition balance of ${e.amount_due - e.amount_paid}`, met: e.amount_paid >= e.amount_due},
     {key: 'standing', label: 'Admission in good standing', met: e.status !== 'revoked' && !(cert && cert.status === 'denied')},
-    {key: 'probation', label: e.probation ? 'Academic probation must be lifted' : 'Not on academic probation', met: !e.probation}];
+    {key: 'probation', label: e.probation ? 'Academic probation must be lifted' : 'Not on academic probation', met: !e.probation}, ...standingReqs(e, prog)];
   return {eligible: e.status === 'completed' || reqs.every(r => r.met), graduated: e.status === 'completed' || !!(cert && cert.status === 'valid'), requirements: reqs, remaining_courses: todo};
 }
 
@@ -62,7 +63,7 @@ export function dashboardFor(uid) {
       graduation: open || e.status === 'completed' ? graduationStatus(e) : null, probation: !!e.probation, probation_note: e.probation ? e.probation_note : '',
       pace: open ? paceOf(e, pr.total, pr.done) : null, balance: Math.max(0, e.amount_due - e.amount_paid), deferments: all('SELECT d.id,d.status,d.new_date,d.note,m.title AS course FROM deferments d JOIN modules m ON m.id=d.module_id WHERE d.enrollment_id=? ORDER BY d.id DESC LIMIT 5', e.id)};
   });
-  return {name: u.name, call: callName(u), student_no: u.student_no, cgpa: tr.cgpa, programmes};
+  return {name: u.name, call: callName(u), student_no: u.student_no, cgpa: tr.cgpa, programmes, rules_pending: rulesOn() && !rulesAccepted(uid)};
 }
 
 // ---------- the public academic structure ----------
