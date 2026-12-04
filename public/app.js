@@ -30,7 +30,7 @@ async function api(p, m = 'GET', b) {
   return j;
 }
 // spam guard: every form gets a hidden field only robots fill in, and remembers when it was shown. Both go with the request.
-const HP = '<div class="hpf" aria-hidden="true"><label>Leave this empty <input name="_website" tabindex="-1" autocomplete="off"></label></div>';
+const HP = '<div class="hpf" aria-hidden="true"><label>Leave this empty <input name="cwa_trap" tabindex="-1" autocomplete="off"></label></div>';
 const stamp = root => root.querySelectorAll('form[data-form]').forEach(f => { if (f.dataset.t) return; f.dataset.t = Date.now(); f.insertAdjacentHTML('beforeend', HP); });
 let formGuard = null;
 // the Cloudflare human check (only when its keys are set)
@@ -124,7 +124,7 @@ document.addEventListener('submit', async e => {
   const f = e.target.closest('form[data-form]'); if (!f) return; e.preventDefault();
   const fn = F[f.dataset.form]; if (!fn) return;
   const btn = f.querySelector('button:not([type=button])'); if (btn) btn.disabled = true;
-  try { const d = Object.fromEntries(new FormData(f)); f.querySelectorAll('input[type=checkbox][name]').forEach(c => { if (!c.closest('[data-multi]')) d[c.name] = c.checked; }); formGuard = {ms: Date.now() - Number(f.dataset.t || Date.now()), hp: d._website || ''}; delete d._website; await fn(d, f); }
+  try { const d = Object.fromEntries(new FormData(f)); f.querySelectorAll('input[type=checkbox][name]').forEach(c => { if (!c.closest('[data-multi]')) d[c.name] = c.checked; }); formGuard = {ms: f.dataset.t ? Date.now() - Number(f.dataset.t) : 600000, hp: d.cwa_trap || ''}; delete d.cwa_trap; await fn(d, f); }
   catch (x) { toast(x.message, true); } finally { formGuard = null; if (btn && btn.isConnected) btn.disabled = false; }
 });
 document.addEventListener('change', async e => {

@@ -344,9 +344,11 @@ test('spam guard: robots are turned away from public forms, and automatic emails
   assert.equal((await client()('POST', 'register', {name: 'Robot', email: 'robot@example.org', password: 'password123', consent: true}, {headers: {'x-form-ms': '50'}})).s, 400);
   // a person gets through
   assert.equal((await client()('POST', 'contact', msg)).s, 200);
-  // three automatic emails a day to any one address
-  assert.ok(mailOk('target@example.org') && mailOk('Target@example.org') && mailOk('target@example.org'));
-  assert.equal(mailOk('target@example.org'), false, 'the fourth is not sent'); assert.equal(mailOk('someone-else@example.org'), true);
+  // five automatic emails an hour to any one address: enough for a real person, too few for a flood
+  for (let i = 0; i < 5; i++) assert.ok(mailOk(i % 2 ? 'Target@example.org' : 'target@example.org'), 'email ' + (i + 1));
+  assert.equal(mailOk('target@example.org'), false, 'the sixth in an hour is not sent'); assert.equal(mailOk('someone-else@example.org'), true);
+  // the trap and timing go only with forms; an unknown form age is treated as a person, so nobody real is turned away
+  assert.equal((await client()('POST', 'contact', msg, {headers: {'x-form-ms': '600000'}})).s, 200);
 });
 
 test('shutdown', () => srv.close());

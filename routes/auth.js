@@ -40,11 +40,7 @@ export default function (r) {
   r('POST', 'register', null, async c => {
     throttle('reg:' + c.ip, Number(process.env.REG_PER_IP_HOUR) || 150, 3600e3); botCheck(c); // many phones can share one carrier address; Turnstile is the bot guard
     const name = v(c.b.name, 100), email = v(c.b.email, 200).toLowerCase(), pw = String(c.b.password || '');
-    if (process.env.TURNSTILE_SECRET) {
-      const tk = String(c.b['cf-turnstile-response'] || ''); if (!tk) bad('Please complete the human check');
-      let ok = false; try { const x = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {method: 'POST', headers: {'content-type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams({secret: process.env.TURNSTILE_SECRET, response: tk, remoteip: c.ip}), signal: AbortSignal.timeout(10000)}); ok = (await x.json()).success === true; } catch {}
-      if (!ok) bad('The human check failed. Please try again.');
-    }
+    await humanCheck(c);
     if (name.length < 2) bad('Enter your full name');
     if (!isEmail(email)) bad('Enter a valid email address');
     if (pw.length < 8 || pw.length > 200) bad('Choose a password of 8 or more characters');

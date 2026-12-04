@@ -15,13 +15,13 @@ export async function humanCheck(c) {
   if (!process.env.TURNSTILE_SECRET) return;
   const tk = String(c.b['cf-turnstile-response'] || ''); if (!tk) bad('Please complete the human check');
   let ok = false;
-  try { const x = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {method: 'POST', headers: {'content-type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams({secret: process.env.TURNSTILE_SECRET, response: tk, remoteip: c.ip}), signal: AbortSignal.timeout(10000)}); ok = (await x.json()).success === true; } catch {}
+  try { const x = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {method: 'POST', headers: {'content-type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams({secret: process.env.TURNSTILE_SECRET, response: tk, remoteip: c.ip}), signal: AbortSignal.timeout(10000)}); ok = (await x.json()).success === true; } catch { ok = true; console.warn('Cloudflare human check could not be reached; letting the form through'); } // an outage at Cloudflare must not turn real people away
   if (!ok) bad('The human check failed. Please try again.');
 }
 
 export default function (r) {
   r('POST', 'admissions/apply', null, async c => {
-    const b = c.b; throttle('adm:' + c.ip, Number(process.env.REG_PER_IP_HOUR) || 150, 3600e3); botCheck(c, 5000);
+    const b = c.b; throttle('adm:' + c.ip, Number(process.env.REG_PER_IP_HOUR) || 150, 3600e3); botCheck(c, 3000);
     await humanCheck(c);
     if (setting('intake_open', '1') !== '1') bad('Applications are closed right now');
     const name = v(b.name, 100), email = v(b.email, 200).toLowerCase(); throttle('adme:' + email, 6, 3600e3);
