@@ -41,7 +41,9 @@ const FIRST = {slug: 'a-church-is-only-as-strong-as-its-workers', title: 'A Chur
   excerpt: 'Most visitors meet your workers long before they meet your pastor. Here is why training the people who serve matters, and where to begin.', flag: 'first_post_done'};
 const SEEDS = [FIRST,
   {slug: 'from-volunteer-to-faithful-servant', title: 'From Volunteer to Faithful Servant: What God Looks For in a Church Worker', author: 'The School of the Local Church',
-    excerpt: 'Every church has volunteers. Fewer have servants. What Elisha, Joshua and Timothy teach us about faithful service, and how to grow from one to the other.', flag: 'post_seed_2'}];
+    excerpt: 'Every church has volunteers. Fewer have servants. What Elisha, Joshua and Timothy teach us about faithful service, and how to grow from one to the other.', flag: 'post_seed_2'},
+  {slug: 'is-church-attendance-compulsory', title: 'Is Church Attendance Compulsory? What the Bible Really Says', author: 'The School of the Local Church',
+    excerpt: 'Going to church does not save anyone. So is attendance compulsory? An honest look at what Scripture says, what you miss when you are absent, and why it matters even more for church workers.', flag: 'post_seed_3'}];
 const postFile = slug => path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'lib', 'posts', slug + '.md');
 export function ensureFirstPost() {
   updateFirstPost();
