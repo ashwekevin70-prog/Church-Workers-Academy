@@ -87,11 +87,10 @@ Page pictures need the `poppler-utils` tools. The Docker image installs them. On
 ## What the system records
 Sign-ins, the time each student spends studying (counted only while the page is open and the person is active), the courses and handouts they open, exams, assignments, payments and certificates. Teachers see this on a student's page under "Activity and time spent" and can download it as a spreadsheet; the Director sees totals. Records older than two years are deleted automatically. The seeded Privacy Policy says so; if you already edited your Privacy page in Admin > Content, add a sentence about it.
 
-## Director, site editor, donations and store (v3)
+## Director, site editor and donations (v3)
 - **Director**: a new role that sees the whole Academy (dashboard with growth, money, scholarship fund, pace, engagement, teaching load, course readiness and the store), reads students' activity and edits exams, and can change nothing else.
 - **Site** (Admin > Site): logo (add or remove), signature, certificate background, school name, the home page text, social media handles, donation page, store delivery fee and certificate wording.
 - **Donations** (`#donate`): choose what to support, suggested amounts, a message, bank-transfer details, and public figures for the scholarship fund. Admin > Donations lists gifts.
-- **Store** (`#store`, manage in Admin > Store admin): digital books (PDF, downloaded after payment), printed books (address, stock, "posted" tracking) and links to buy elsewhere. Receipts are emailed.
 - **Free course** (`#free`): anyone creates an account and starts at once.
 
 ## Learning from other online schools (v2.5)

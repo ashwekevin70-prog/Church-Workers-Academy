@@ -205,7 +205,7 @@ test('the Director: invited by the admin, sees the whole Academy, changes nothin
   assert.equal((await client()('POST', 'login', {email: 'director@example.org', password: 'director-pass-1'})).s, 401, 'the director does not sign in at the student door');
   const D = await lecLogin('director@example.org', 'director-pass-1'); assert.equal((await D('GET', 'me')).j.role, 'director');
   const o = (await D('GET', 'director/overview')); assert.equal(o.s, 200);
-  for (const k of ['totals', 'money', 'fund', 'trend', 'programmes', 'pace', 'teaching', 'standards', 'engagement', 'store', 'recent']) assert.ok(k in o.j, 'overview has ' + k);
+  for (const k of ['totals', 'money', 'fund', 'trend', 'programmes', 'pace', 'teaching', 'standards', 'engagement', 'recent']) assert.ok(k in o.j, 'overview has ' + k);
   assert.equal(o.j.trend.length, 12); assert.ok(o.j.totals.students >= 5); assert.ok(o.j.programmes.length >= 8); assert.ok(o.j.standards.modules >= 30);
   assert.equal((await (await reg('Nosy', 'nosy@example.org'))('GET', 'director/overview')).s, 403); assert.equal((await adminC('GET', 'director/overview')).s, 200);
   assert.equal((await D('GET', 'exams')).s, 200); assert.equal((await D('GET', 'staff/students')).s, 200); assert.equal((await D('GET', `staff/students/${idOf('tracked@example.org')}/activity`)).s, 200);
@@ -245,31 +245,5 @@ test('donations: purposes, messages, receipts and the public impact figures', as
   assert.equal((await client()('GET', 'admin/donations')).s, 401);
 });
 
-test('the store: digital, printed and outside books, checked totals, stock and downloads', async () => {
-  const mk = async b => { const r = await adminC('POST', 'admin/products', b); assert.equal(r.s, 200, JSON.stringify(r.j)); return r.j.id; };
-  assert.equal((await adminC('POST', 'admin/products', {title: 'X', kind: 'digital', price: 0.5})).s, 400, 'prices must be whole dollars'); assert.equal((await adminC('POST', 'admin/products', {title: 'Bad link', kind: 'external', price: 0, link: 'javascript:alert(1)'})).s, 400);
-  const dig = await mk({title: 'Faithful Stewards', author: 'Kevin Ashwe', kind: 'digital', price: 3000, description: 'A short book.'}), phys = await mk({title: 'The Ministry of Helps', kind: 'physical', price: 5000, stock: 2}), ext = await mk({title: 'On Amazon', kind: 'external', price: 0, link: 'https://amazon.com/dp/123'});
-  const pub = (await client()('GET', 'store/products')).j; assert.equal(pub.length, 3); assert.ok(pub.every(p => !('file' in p) && !('stock' in p)), 'no private fields'); assert.equal(pub.find(p => p.id === ext).link, 'https://amazon.com/dp/123'); assert.equal(pub.find(p => p.id === dig).link, '');
-  const co = client(), body = {name: 'Buyer One', email: 'buyer@example.org', items: [{id: dig, qty: 5}, {id: phys, qty: 1}], phone: '08030000000', address: '12 Church Road, Bwari, Abuja'};
-  assert.equal((await co('POST', 'store/checkout', {...body, items: []})).s, 400, 'empty basket'); assert.equal((await co('POST', 'store/checkout', {...body, items: [{id: ext, qty: 1}]})).s, 400, 'outside books are not sold here'); assert.equal((await co('POST', 'store/checkout', {...body, items: [{id: 99999, qty: 1}]})).s, 400);
-  assert.equal((await co('POST', 'store/checkout', {...body, address: ''})).s, 400, 'printed books need an address'); assert.equal((await co('POST', 'store/checkout', {...body, items: [{id: dig, qty: 1}]})).s, 400, 'a digital book without a PDF is not for sale yet');
-  const pdf = fx('handout-chrome.pdf'); assert.equal((await adminC('PUT', `admin/products/${dig}/file`, undefined, {raw: Buffer.from('not a pdf')})).s, 400); assert.equal((await adminC('PUT', `admin/products/${dig}/file`, undefined, {raw: pdf})).s, 200);
-  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64'); assert.equal((await adminC('PUT', `admin/products/${dig}/cover`, undefined, {raw: png})).s, 200); assert.equal((await client()('GET', `store/cover/${dig}`, undefined, {buf: true})).h.get('content-type'), 'image/png');
-  await adminC('PUT', 'admin/site', {...(await adminC('GET', 'admin/site')).j, store: {intro: 'Books', shipping: 1500}});
-  const r = await co('POST', 'store/checkout', body); assert.equal(r.s, 200, JSON.stringify(r.j)); assert.ok(r.j.dev);
-  const o = get('SELECT * FROM orders WHERE ref=?', r.j.ref); assert.equal(o.subtotal, 3000 + 5000, 'a digital book counts once however many are asked for'); assert.equal(o.shipping, 1500); assert.equal(o.total, 9500); assert.equal(get('SELECT amount FROM payments WHERE ref=?', r.j.ref).amount, 9500);
-  assert.equal((await client()('GET', 'store/download/' + o.token + '/1')).s, 404, 'nothing downloads before payment'); assert.equal((await client()('GET', 'store/order/' + o.token)).j.status, 'pending');
-  const paid = await co('POST', 'pay/dev-confirm', {ref: r.j.ref}); assert.equal(paid.j.status, 'paid'); assert.equal(paid.j.order_token, o.token); await co('POST', 'pay/dev-confirm', {ref: r.j.ref});
-  assert.equal(get('SELECT stock FROM products WHERE id=?', phys).stock, 1, 'stock goes down once, even if payment is confirmed twice'); assert.equal(all("SELECT 1 FROM mail_outbox WHERE to_email='buyer@example.org'").length, 1, 'one receipt');
-  const ord = (await client()('GET', 'store/order/' + o.token)).j, item = ord.items.find(i => i.kind === 'digital'); assert.equal(ord.status, 'paid'); assert.ok(item.download); assert.ok(!ord.items.find(i => i.kind === 'physical').download);
-  const dl = await client()('GET', item.download.replace('/api/', ''), undefined, {buf: true}); assert.equal(dl.s, 200); assert.match(dl.h.get('content-disposition'), /attachment; filename="faithful-stewards.pdf"/); assert.equal(dl.j.subarray(0, 4).toString(), '%PDF');
-  assert.equal((await client()('GET', `store/download/WRONGTOKEN/${item.id}`)).s, 404);
-  assert.equal((await co('POST', 'store/checkout', {...body, items: [{id: phys, qty: 2}]})).s, 400, 'only 1 copy left'); assert.equal((await adminC('GET', 'admin/orders?status=toship')).j.length, 1);
-  assert.equal((await adminC('POST', `admin/orders/${o.id}/ship`, {note: 'GIG tracking 123'})).s, 200); assert.equal((await adminC('GET', 'admin/orders?status=toship')).j.length, 0); assert.equal((await client()('GET', 'store/order/' + o.token)).j.status, 'shipped');
-  assert.equal((await adminC('POST', `admin/orders/${o.id}/ship`, {})).s, 400, 'cannot post twice');
-  assert.equal((await (await reg('Shopper', 'shopper@example.org'))('POST', 'admin/products', {title: 'Hack', kind: 'digital', price: 500})).s, 403);
-  assert.equal((await adminC('DELETE', 'admin/products/' + dig)).j.hidden, true, 'a sold book is hidden, not deleted'); assert.equal((await adminC('DELETE', 'admin/products/' + ext)).j.deleted, true);
-  const free = await mk({title: 'Free tract', kind: 'digital', price: 0}); await adminC('PUT', `admin/products/${free}/file`, undefined, {raw: pdf}); const fr = await client()('POST', 'store/checkout', {name: 'Reader', email: 'reader@example.org', items: [{id: free, qty: 1}]}); assert.equal(fr.j.free, true); assert.equal((await client()('GET', 'store/order/' + fr.j.token)).j.status, 'paid');
-});
 
 test('shutdown', () => srv.close());

@@ -18,7 +18,6 @@ import growthRoutes, {startNudges} from './routes/growth.js';
 import examRoutes from './routes/exams.js';
 import activityRoutes from './routes/activity.js';
 import siteRoutes from './routes/site.js';
-import storeRoutes from './routes/store.js';
 import directorRoutes from './routes/director.js';
 import academicRoutes from './routes/academic.js';
 import admissionRoutes from './routes/admissions.js';
@@ -41,7 +40,7 @@ const PUB = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 // ---------- routing ----------
 const R = [];
 const r = (method, pat, roles, h, opt = {}) => { checkRoute(method, pat, roles, h); R.push({method, re: new RegExp('^/api/' + pat.replace(/:id/g, '(\\d+)').replace(/:s/g, '([^/]+)') + '$'), roles, h, opt}); };
-authRoutes(r); studentRoutes(r); staffRoutes(r); extraRoutes(r); growthRoutes(r); examRoutes(r); activityRoutes(r); siteRoutes(r); storeRoutes(r); directorRoutes(r); academicRoutes(r); admissionRoutes(r); blogRoutes(r); waitlistRoutes(r); seoRoutes(r); standingRoutes(r);
+authRoutes(r); studentRoutes(r); staffRoutes(r); extraRoutes(r); growthRoutes(r); examRoutes(r); activityRoutes(r); siteRoutes(r); directorRoutes(r); academicRoutes(r); admissionRoutes(r); blogRoutes(r); waitlistRoutes(r); seoRoutes(r); standingRoutes(r);
 
 const TS = process.env.TURNSTILE_SITEKEY ? ' https://challenges.cloudflare.com' : '';
 const SEC = {

@@ -83,7 +83,6 @@ const ALLOWED = new Set([
   "routes/staff.js :: scope(c.u, 'e.program_id')",
   "routes/staff.js :: scope(c.u, 'p.id')",
   "routes/staff.js :: scope(u, 'e.program_id')",
-  "routes/store.js :: where",
   "routes/student.js :: boardWhere",
 ]);
 const files = [...fs.readdirSync(path.join(ROOT, 'lib')).filter(f => f.endsWith('.js')).map(f => 'lib/' + f), ...fs.readdirSync(path.join(ROOT, 'routes')).filter(f => f.endsWith('.js')).map(f => 'routes/' + f), 'server.js'];

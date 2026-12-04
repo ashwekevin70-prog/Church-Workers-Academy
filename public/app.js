@@ -222,7 +222,6 @@ P.paid = async ref => {
   for (let i = 0; i < 4; i++) { r = await api('pay/verify', 'POST', {ref}); if (r.status === 'paid') break; await sleep(2500); }
   if (r.status !== 'paid') return view(`<div class="card"><h3>Still confirming</h3><p>Your payment has not been confirmed yet. This can take a minute. If money left your account, do not pay again. Check back shortly.</p><a class="btn" href="#paid/${esc(ref)}">Check again</a></div>`);
   if (user) await refreshMe();
-  if (r.kind === 'store' && r.order_token) return go('order/' + r.order_token);
   view(r.kind === 'gift' ? '<div class="card"><h1>Thank you</h1><p>Your gift was received. God bless you.</p></div>' : r.kind === 'sponsor' ? '<div class="card"><h1>Thank you for sponsoring</h1><p>Your codes are ready and have been emailed to you.</p><a class="btn" href="#vouchers">See my codes</a></div>' : `<div class="card"><h1>Payment received</h1><p>Your classes are open.</p><a class="btn" href="#course/${r.enrollment_id}">Start learning</a></div>`);
 };
 

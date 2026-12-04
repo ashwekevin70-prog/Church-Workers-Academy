@@ -165,7 +165,7 @@ wrap('sponsor', async () => {
 ${l.length ? `<h2>How your sponsored workers are doing</h2><div class="scroll"><table><tr><th>Worker</th><th>Programme</th><th>Progress</th><th>Pace</th></tr>${l.map(x => `<tr><td>${esc(x.used_by_name || x.email || '')}</td><td>${esc(x.title)}</td><td>${x.progress_hidden ? '<span class="small muted">Not shared</span>' : x.total ? `${x.done}/${x.total}` : 'Not started'}</td><td>${x.progress_hidden ? '' : x.enr_status === 'completed' ? '<span class="tag green">Graduated</span>' : state[x.pace] || ''}</td></tr>`).join('')}</table></div>` : ''}`);
 });
 
-// ======================= home page you can edit, free course, donations, store =======================
+// ======================= home page you can edit, free course, donations =======================
 const SITE = () => (window.CWA.cfg() || {}).site || {};
 const clean = h => h;
 const oldHome = P.home;
@@ -231,41 +231,6 @@ ${d.bank ? `<div class="card"><h3>Prefer a bank transfer?</h3><p>${esc(d.bank.na
 };
 P.give = P.donate;
 A.amt = t => { const i = $('#f_amount'); if (i) { i.value = t.dataset.v; document.querySelectorAll('.chips button[data-act=amt]').forEach(b => b.classList.toggle('on', b === t)); } };
-
-// ---------- the store ----------
-const cartGet = () => { try { return JSON.parse(localStorage.getItem('cwa_cart') || '[]').filter(x => x && x.id); } catch { return []; } };
-const cartSet = c => { try { localStorage.setItem('cwa_cart', JSON.stringify(c)); } catch {} };
-const cartCount = () => cartGet().reduce((t, x) => t + x.qty, 0);
-// The store is switched off: old links go to the home page.
-P.store = () => go('home');
-P.cart = () => go('home');
-const storeOff = async () => {
-  const list = await api('store/products'), s = SITE().store || {}, n = cartCount();
-  view(`<div class="row sp"><h1>Store</h1><a class="btn ${n ? '' : 'alt'}" href="#cart">Basket (${n})</a></div><p class="muted">${esc(s.intro || '')}</p>${list.length ? `<div class="grid">${list.map(p => `<div class="card prod">${p.cover ? `<img class="cover" src="/api/store/cover/${p.id}" alt="Cover of ${esc(p.title)}" loading="lazy">` : '<div class="cover ph">Book</div>'}<h3>${esc(p.title)}</h3>${p.author ? `<p class="small muted">${esc(p.author)}</p>` : ''}<p><span class="tag">${p.kind === 'digital' ? 'Digital book' : p.kind === 'physical' ? 'Printed book' : 'Buy online'}</span></p><p class="small">${esc(p.description)}</p><p><b>${p.price ? money(p.price) : 'Free'}</b>${p.left != null ? ` <span class="tag amber">Only ${p.left} left</span>` : ''}</p>${p.kind === 'external' ? `<a class="btn sm" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">Buy this book</a>` : p.available ? `<button class="btn sm" data-act="addcart" data-id="${p.id}">Add to basket</button>` : '<span class="tag red">Out of stock</span>'}</div>`).join('')}</div>` : '<div class="card"><p>Our books will be here soon.</p></div>'}`);
-};
-A.addcart = t => { const c = cartGet(), id = +t.dataset.id, x = c.find(i => i.id === id); if (x) x.qty = Math.min(10, x.qty + 1); else c.push({id, qty: 1}); cartSet(c); toast('Added to your basket.'); P.store(); };
-const cartOff = async () => {
-  const list = await api('store/products'), c = cartGet().filter(x => list.some(p => p.id === x.id)), s = SITE().store || {}, u = U();
-  cartSet(c);
-  if (!c.length) return view('<h1>Your basket</h1><div class="card"><p>Your basket is empty.</p><a class="btn" href="#store">Browse the store</a></div>');
-  const rows = c.map(x => ({x, p: list.find(p => p.id === x.id)})), physical = rows.some(r => r.p.kind === 'physical'), sub = rows.reduce((t, r) => t + r.p.price * (r.p.kind === 'digital' ? 1 : r.x.qty), 0), ship = physical ? s.shipping || 0 : 0;
-  view(`<h1>Your basket</h1><div class="card">${rows.map(({x, p}) => `<div class="row sp" style="padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${esc(p.title)}</b><br><span class="small muted">${p.kind === 'digital' ? 'Digital book' : 'Printed book'} | ${p.price ? money(p.price) : 'Free'}</span></div><div class="row">${p.kind === 'physical' ? `<button class="btn alt sm" data-act="cartqty" data-id="${p.id}" data-d="-1" aria-label="Fewer">-</button><b>${x.qty}</b><button class="btn alt sm" data-act="cartqty" data-id="${p.id}" data-d="1" aria-label="More">+</button>` : ''}<button class="btn alt sm" data-act="cartdel" data-id="${p.id}">Remove</button></div></div>`).join('')}<p style="margin-top:10px">Books: <b>${money(sub)}</b>${physical ? `<br>Delivery: <b>${money(ship)}</b>` : ''}<br>Total: <b>${money(sub + ship)}</b></p></div>
-<form class="card" data-form="checkout"><h3>Your details</h3>${fld('name', 'Your name', {req: 1, val: u ? u.name : ''})}${fld('email', 'Email (your receipt and download link are sent here)', {type: 'email', req: 1, val: u ? u.email : ''})}${physical ? `${fld('phone', 'Phone number', {req: 1})}${fld('address', 'Delivery address', {area: 1, rows: 3, req: 1})}` : ''}<p><button class="btn">${sub + ship ? 'Pay ' + money(sub + ship) : 'Get my free book'}</button></p><p class="small muted">${physical ? 'Printed books are posted to you and we email you when they are on the way. ' : ''}Digital books can be downloaded as soon as payment is confirmed.</p></form>`);
-};
-A.cartqty = t => { const c = cartGet(), x = c.find(i => i.id === +t.dataset.id); if (x) x.qty = Math.max(1, Math.min(10, x.qty + +t.dataset.d)); cartSet(c); P.cart(); };
-A.cartdel = t => { cartSet(cartGet().filter(i => i.id !== +t.dataset.id)); P.cart(); };
-F.checkout = async d => {
-  const r = await api('store/checkout', 'POST', {items: cartGet(), name: d.name, email: d.email, phone: d.phone, address: d.address});
-  if (r.url) { location.href = r.url; return; }
-  if (r.free) { cartSet([]); return go('order/' + r.token); }
-  view(`<h1>Test mode</h1><div class="note">No real payment is taken in test mode.</div><button class="btn" data-act="devstore" data-ref="${esc(r.ref)}" data-token="${esc(r.token)}">Confirm test payment</button>`);
-};
-A.devstore = async t => { await api('pay/dev-confirm', 'POST', {ref: t.dataset.ref}); cartSet([]); go('order/' + t.dataset.token); };
-P.order = async token => {
-  const o = await api('store/order/' + encodeURIComponent(token)), paid = o.status === 'paid' || o.status === 'shipped';
-  if (paid) cartSet([]);
-  view(`<h1>${paid ? 'Thank you for your order' : 'Order not paid yet'}</h1><div class="card"><p>${paid ? (o.status === 'shipped' ? '<span class="tag green">Posted</span>' : '<span class="tag green">Payment received</span>') : '<span class="tag amber">Waiting for payment</span>'} Order ${o.id} for ${esc(o.name)}</p>${o.items.map(i => `<div class="row sp" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(i.title)} x ${i.qty}</span>${i.download ? `<a class="btn sm" href="${esc(i.download)}">Download book</a>` : `<span class="small muted">${money(i.price * i.qty)}</span>`}</div>`).join('')}<p style="margin-top:10px">Total: <b>${money(o.total)}</b></p>${o.address ? `<p class="small">Delivery to: ${esc(o.address)}</p>` : ''}${paid && o.items.some(i => i.download) ? '<p class="small muted">Keep this page or the email we sent: the link is your proof of purchase.</p>' : ''}</div><p><a href="#store">Back to the store</a></p>`);
-};
 
 // ---------- the page tells the school when someone is really there, and a few actions ----------
 (() => {

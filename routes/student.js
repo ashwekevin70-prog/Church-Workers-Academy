@@ -97,7 +97,7 @@ export default function (r) {
     const ref = newPayment({user_id: c.u.id, enrollment_id: e.id, kind: 'tuition', email: c.u.email, name: c.u.name, amount: due, provider: paystackOn() ? 'paystack' : 'dev'});
     return paystackOn() ? {ref, url: await initPay(c.u.email, due, ref, {enrollment_id: e.id})} : {ref, dev: true};
   });
-  const payOut = ref => { const out = get('SELECT status,kind,enrollment_id,amount FROM payments WHERE ref=?', ref); if (out && out.kind === 'store' && out.status === 'paid') out.order_token = (get('SELECT token FROM orders WHERE ref=?', ref) || {}).token; return out; };
+  const payOut = ref => { const out = get('SELECT status,kind,enrollment_id,amount FROM payments WHERE ref=?', ref); return out; };
   r('POST', 'pay/verify', null, async c => {
     throttle('pv:' + c.ip, 60, 600e3);
     const p = get('SELECT * FROM payments WHERE ref=?', v(c.b.ref, 40)); if (!p) bad('Payment not found', 404);

@@ -25,7 +25,7 @@ export function overview() {
   };
   const paid = (kinds, since) => get(`SELECT COALESCE(SUM(amount),0) AS n FROM payments WHERE status='paid' AND kind IN (${kinds.map(() => '?').join(',')})${since ? " AND substr(paid_at,1,10) >= date('now', ?)" : ''}`, ...kinds, ...(since ? [since] : [])).n;
   const money = {
-    tuition: paid(['tuition', 'sponsor']), tuition_30d: paid(['tuition', 'sponsor'], '-30 days'), gifts: paid(['gift']), gifts_30d: paid(['gift'], '-30 days'), store: paid(['store']), store_30d: paid(['store'], '-30 days')
+    tuition: paid(['tuition', 'sponsor']), tuition_30d: paid(['tuition', 'sponsor'], '-30 days'), gifts: paid(['gift']), gifts_30d: paid(['gift'], '-30 days')
   };
   // scholarship fund: what donors gave to the first donation purpose minus the value of the places awarded
   const fundPurpose = donatePurposes()[0];
@@ -37,7 +37,7 @@ export function overview() {
   const ms = months(12), by = (sql, key = 'm') => Object.fromEntries(all(sql).map(r => [r[key], r]));
   const stu = by("SELECT substr(created,1,7) AS m,COUNT(*) AS n FROM users WHERE role='student' GROUP BY m"), enr = by('SELECT substr(created,1,7) AS m,COUNT(*) AS n FROM enrollments GROUP BY m'), grad = by("SELECT substr(issued,1,7) AS m,COUNT(*) AS n FROM certificates WHERE status='valid' GROUP BY m");
   const rev = {}; for (const r of all("SELECT substr(paid_at,1,7) AS m,kind,SUM(amount) AS n FROM payments WHERE status='paid' GROUP BY m,kind")) (rev[r.m] ||= {})[r.kind] = r.n;
-  const trend = ms.map(m => ({month: m, students: (stu[m] || {}).n || 0, enrolments: (enr[m] || {}).n || 0, graduates: (grad[m] || {}).n || 0, tuition: ((rev[m] || {}).tuition || 0) + ((rev[m] || {}).sponsor || 0), gifts: (rev[m] || {}).gift || 0, store: (rev[m] || {}).store || 0}));
+  const trend = ms.map(m => ({month: m, students: (stu[m] || {}).n || 0, enrolments: (enr[m] || {}).n || 0, graduates: (grad[m] || {}).n || 0, tuition: ((rev[m] || {}).tuition || 0) + ((rev[m] || {}).sponsor || 0), gifts: (rev[m] || {}).gift || 0}));
   const programmes = all("SELECT p.id,p.title,p.level,p.fee,p.active,p.grading,(SELECT COUNT(*) FROM enrollments e WHERE e.program_id=p.id AND e.status IN ('active','completed','repeat','revoked')) AS started,(SELECT COUNT(*) FROM enrollments e WHERE e.program_id=p.id AND e.status='active') AS active_n,(SELECT COUNT(*) FROM enrollments e WHERE e.program_id=p.id AND e.status='completed') AS completed,(SELECT ROUND(AVG(a.pct),1) FROM quiz_attempts a JOIN modules m ON m.id=a.module_id WHERE m.program_id=p.id) AS avg_exam,(SELECT COUNT(*) FROM submissions s JOIN modules m ON m.id=s.module_id WHERE m.program_id=p.id AND s.score IS NULL) AS to_grade FROM programs p ORDER BY p.pos,p.id").map(p => ({...p, completion: p.started ? Math.round(p.completed / p.started * 100) : null}));
   const pace = {behind: 0, on_track: 0, ahead: 0};
   for (const e of all("SELECT * FROM enrollments WHERE status='active' AND activated IS NOT NULL")) { const pr = progressOf(e.id, e.program_id), pc = paceOf(e, pr.total, pr.done); if (pc && pace[pc.state] !== undefined) pace[pc.state]++; }
@@ -54,9 +54,8 @@ export function overview() {
     top_courses: all("SELECT m.title,SUM(t.seconds) AS seconds,COUNT(DISTINCT t.user_id) AS students FROM time_spent t JOIN modules m ON m.id=t.module_id WHERE t.day >= date('now','-29 days') GROUP BY t.module_id ORDER BY seconds DESC LIMIT 6").map(x => ({title: x.title, minutes: Math.round(x.seconds / 60), students: x.students}))
   };
   engagement.avg_minutes = engagement.active_7d ? Math.round(engagement.minutes_7d / engagement.active_7d) : 0;
-  const store = {products: get('SELECT COUNT(*) AS n FROM products WHERE active=1').n, orders: get("SELECT COUNT(*) AS n FROM orders WHERE status IN ('paid','shipped')").n, to_ship: get("SELECT COUNT(*) AS n FROM orders o WHERE o.status='paid' AND EXISTS(SELECT 1 FROM order_items i WHERE i.order_id=o.id AND i.kind='physical')").n, revenue: money.store};
   const recent = {gifts: all("SELECT name,purpose,amount,paid_at FROM payments WHERE kind='gift' AND status='paid' ORDER BY id DESC LIMIT 6"), graduates: all("SELECT u.name,p.title,c.issued FROM certificates c JOIN users u ON u.id=c.user_id JOIN programs p ON p.id=c.program_id WHERE c.status='valid' ORDER BY c.id DESC LIMIT 6")};
-  return {at: new Date().toISOString(), totals: t, money, fund, trend, programmes, pace, teaching, standards, engagement, store, recent};
+  return {at: new Date().toISOString(), totals: t, money, fund, trend, programmes, pace, teaching, standards, engagement, recent};
 }
 
 // The overview reads the whole database (about half a second with 10,000 students), so it is kept for 5 minutes.
