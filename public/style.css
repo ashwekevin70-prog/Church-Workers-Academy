@@ -244,7 +244,7 @@ fieldset.pick{border:0;padding:0;margin:14px 0 4px}fieldset.pick legend{font-wei
 .article figure,main figure:has(>img[src^="/api/blog/img/"]){margin:18px 0}.article figure img,main figure>img[src^="/api/blog/img/"]{max-width:100%;height:auto;border-radius:var(--r);display:block}
 .article figcaption{font-size:13.5px;color:var(--mute);margin-top:6px}
 .article blockquote,main>blockquote{font:italic 18px/1.6 var(--serif);border-left:2px solid var(--accent);padding:2px 0 2px 16px;margin:14px 0}
-.share{border-top:1px solid var(--line);padding-top:12px;margin-top:22px}.share a{margin-right:10px}
+
 /* required fields and the show / hide password button */
 .req{color:var(--err);font-weight:700}
 .pw{position:relative}.pw input{padding-right:76px}
@@ -252,3 +252,20 @@ fieldset.pick{border:0;padding:0;margin:14px 0 4px}fieldset.pick legend{font-wei
 .pwt:focus-visible{outline:3px solid var(--focus);outline-offset:0}
 .reqnote{font-size:13.5px;color:var(--mute);margin:0 0 4px}
 .crumbs{margin:0 0 10px}.crumbs a{color:inherit}.toc{margin:16px 0}.toc ol{margin:6px 0 0;padding-left:20px}.toc li{margin:3px 0}.article h2[id],main h2[id]{scroll-margin-top:16px}
+/* the share panel at the end of an article: navy, so it stands out from the white page */
+.sharebox{background:var(--pri);color:#fff;border-radius:var(--r);padding:26px 20px 22px;margin:30px 0 24px;text-align:center;box-shadow:0 10px 28px rgba(20,40,75,.22)}
+.sharebox h2{color:#fff;margin:0 0 6px;font-size:1.4rem;border:0;padding:0}
+.sharebox p{color:#d8dfec;margin:0 auto 16px;max-width:46ch}
+.sharebig{display:inline-block;background:#fff;color:var(--pri);font:700 17px var(--sans);padding:14px 30px;border:0;border-radius:999px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .15s}
+.sharebig:hover{transform:scale(1.04)}
+.sharebtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.sh{display:inline-flex;line-height:1;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;color:#fff;font:600 14.5px var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+.sh:hover{transform:translateY(-2px);color:#fff;text-decoration:none}
+.s-wa{background:#0e7f5c}.s-fb{background:#1464d2}.s-x{background:#000}.s-li{background:#0a66c2}.s-tg{background:#1a7db3}
+.sharebox [hidden]{display:none}
+.s-em{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.sharebox :focus-visible{outline:3px solid #fff;outline-offset:2px}
+@keyframes sharepop{0%{transform:scale(.94);opacity:.5}60%{transform:scale(1.02);opacity:1}100%{transform:scale(1)}}
+.sharebox.in{animation:sharepop .5s ease-out}
+@media (prefers-reduced-motion:reduce){.sharebox.in{animation:none}.sh,.sharebig{transition:none}}
+@media print{.sharebox{display:none}}

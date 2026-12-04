@@ -105,9 +105,19 @@ A.blogpg = t => { blogPage = Math.max(0, blogPage + Number(t.dataset.v)); window
 P.post = async id => {
   const x = await api('posts/' + encodeURIComponent(id)), link = location.origin + '/blog/' + x.slug, enc = encodeURIComponent;
   view(`<article class="article"><p><a href="#blog">&larr; All posts</a></p><h1>${esc(x.title)}</h1><p class="small muted">${window.CWA.fdate(x.published_at)}${x.author ? ' &middot; ' + esc(x.author) : ''}</p>${x.cover ? `<img class="cover" src="${esc(x.cover)}" alt="">` : ''}${md(x.body)}
-<p class="share small">Share: <a href="https://wa.me/?text=${enc(x.title + ' ' + link)}" target="_blank" rel="noopener">WhatsApp</a> <a href="https://www.facebook.com/sharer/sharer.php?u=${enc(link)}" target="_blank" rel="noopener">Facebook</a> <a href="https://x.com/intent/post?text=${enc(x.title)}&url=${enc(link)}" target="_blank" rel="noopener">X</a> <a href="mailto:?subject=${enc(x.title)}&body=${enc(link)}">Email</a> <button class="btn alt sm" data-act="copylink" data-v="${esc(link)}">Copy link</button></p></article>
+</article>${shareBox(x.title, link)}
 ${x.more.length ? `<h2>More from the blog</h2><div class="grid posts">${x.more.map(postCard).join('')}</div>` : ''}<p><a class="btn" href="#programmes">See programmes</a> <a class="btn alt" href="#apply">Apply for admission</a></p>`);
+  popShare();
 };
+// the share panel at the end of every article
+const shareBox = (t, u) => { const e = encodeURIComponent, l = [
+  ['s-wa', 'WhatsApp', `https://wa.me/?text=${e(t + ' ' + u)}`], ['s-fb', 'Facebook', `https://www.facebook.com/sharer/sharer.php?u=${e(u)}`],
+  ['s-x', 'X', `https://x.com/intent/post?text=${e(t)}&url=${e(u)}`], ['s-li', 'LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${e(u)}`],
+  ['s-tg', 'Telegram', `https://t.me/share/url?url=${e(u)}&text=${e(t)}`], ['s-em', 'Email', `mailto:?subject=${e(t)}&body=${e(t + '\n\n' + u)}`]];
+  return `<section class="sharebox" aria-labelledby="share-h"><h2 id="share-h">Found this helpful? Pass it on.</h2><p>Send it to a pastor or church worker who needs to read it today.</p>${navigator.share ? `<button type="button" class="sharebig" data-act="sharenative" data-title="${esc(t)}" data-v="${esc(u)}">Share this article</button>` : ''}<div class="sharebtns">${l.map(([k, n, h]) => `<a class="sh ${k}" href="${esc(h)}"${k === 's-em' ? '' : ' target="_blank" rel="noopener"'}>${n}</a>`).join('')}<button type="button" class="sh s-em" data-act="copylink" data-v="${esc(u)}">Copy link</button></div></section>`;
+};
+const popShare = () => { const b = document.querySelector('.sharebox'); if (b && 'IntersectionObserver' in window) { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { b.classList.add('in'); o.disconnect(); } }, {threshold: 0.4}); o.observe(b); } };
+A.sharenative = t => navigator.share({title: t.dataset.title, url: t.dataset.v}).catch(() => {});
 A.copylink = async t => { try { await navigator.clipboard.writeText(t.dataset.v); toast('Link copied.'); } catch { prompt('Copy this link', t.dataset.v); } };
 
 // ---------- student learning: pace, class leader, next steps ----------
