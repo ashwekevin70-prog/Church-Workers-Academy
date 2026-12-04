@@ -295,6 +295,20 @@ test('graduation waits for the Student Rules, good standing and an accepted vide
     assert.equal((await a('POST', `admin/reviews/${x.id}/remove`, {})).s, 200);
     assert.equal((await s('GET', 'review/' + enr)).j.review.has_file, false); assert.equal((await s('GET', `review/${enr}/video`)).s, 404);
     assert.equal((await a('GET', 'admin/reviews?status=accepted')).j.on_server.n, 0);
+    // the admin can reopen an accepted review; the graduate records again and the certificate stays valid
+    assert.equal((await a('POST', 'admin/reviews/' + x.id, {action: 'redo', note: 'Wrong one here'})).s, 400, 'an accepted review is reopened, not sent back');
+    assert.equal((await s('PUT', `review/${enr}?consent=0`, undefined, {raw: MP4})).s, 400, 'a graduate cannot send another video unasked');
+    assert.equal((await a('POST', 'admin/reviews/' + x.id, {action: 'reopen', note: ''})).s, 400);
+    assert.equal((await a('POST', 'admin/reviews/' + x.id, {action: 'reopen', note: 'The sound stops halfway.'})).s, 200);
+    rv = (await s('GET', 'review/' + enr)).j; assert.equal(rv.can_record, true); assert.equal(rv.review.status, 'redo'); assert.equal(rv.review.note, 'The sound stops halfway.'); assert.equal(rv.review.sends_left, 5);
+    assert.equal((await a('POST', 'admin/reviews/' + x.id, {action: 'reopen', note: 'Again please.'})).s, 400, 'only an accepted review can be reopened');
+    // five videos at most until the Academy asks for another, so the recorder is not a free video maker
+    for (let i = 0; i < 5; i++) assert.equal((await s('PUT', `review/${enr}?consent=0`, undefined, {raw: MP4})).s, 200);
+    assert.equal((await s('GET', 'review/' + enr)).j.review.sends_left, 0);
+    const sixth = await s('PUT', `review/${enr}?consent=0`, undefined, {raw: MP4}); assert.equal(sixth.s, 400); assert.match(sixth.j.error, /sent 5 videos/);
+    assert.equal((await a('POST', 'admin/reviews/' + x.id, {action: 'accept'})).s, 200);
+    assert.equal(all("SELECT id FROM certificates WHERE enrollment_id=? AND status='valid'", enr).length, 1, 'the certificate stays valid and is not issued twice');
+    assert.equal((await s('GET', 'review/' + enr)).j.can_record, false);
     // a new version of the rules must be accepted again
     const v = (await a('PUT', 'admin/reviews-settings', {new_rules_version: true})).j; assert.equal(v.rules_version, 2);
     assert.equal((await s('GET', 'rules')).j.accepted_at, null);

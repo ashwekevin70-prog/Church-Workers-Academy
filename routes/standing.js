@@ -10,7 +10,7 @@ import {tryIssue, progressOf} from '../lib/domain.js';
 import {rulesVersion, rulesAccepted, needsVideo, reviewOf, reviewOpen, videoOn, rulesOn} from '../lib/standing.js';
 import {bust} from './auth.js';
 
-const ADMIN = ['admin'], DIR = path.join(ROOT, 'storage', 'reviews'), MAX = 60 * 1024 * 1024;
+const ADMIN = ['admin'], DIR = path.join(ROOT, 'storage', 'reviews'), MAX = 60 * 1024 * 1024, SENDS = 5;
 fs.mkdirSync(DIR, {recursive: true});
 const admins = () => all("SELECT id,name,email FROM users WHERE role='admin' AND active=1");
 // graduate every programme that was only waiting for this
@@ -46,7 +46,9 @@ const detailsOf = x => {
 };
 // the downloaded file says whose review it is: "Grace Okon - CWA-2026-0012 - Certificate in Ministry Operations - 2026-12-04.mp4"
 const fileName = (x, ext) => [x.name, x.student_no, x.title, String(x.created || '').slice(0, 10)].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 150) + ext;
-const reviewOut = r => r ? {status: r.status, note: r.note, consent: !!r.consent, created: r.created, reviewed_at: r.reviewed_at, has_file: !!r.file} : null;
+const reviewOut = r => r ? {status: r.status, note: r.note, consent: !!r.consent, created: r.created, reviewed_at: r.reviewed_at, has_file: !!r.file, sends_left: Math.max(0, SENDS - (r.sends || 0))} : null;
+// a student records while the programme is active, or after graduating when the Academy has reopened an accepted review
+const mayRecord = (e, x) => e.status === 'active' || (e.status === 'completed' && !!x && x.status !== 'accepted');
 
 export default function (r) {
   // ---- the student ----
@@ -63,21 +65,23 @@ export default function (r) {
   });
   r('GET', 'review/:id', 'any', c => {
     const e = ownEnr(c), pr = progressOf(e.id, e.program_id);
-    return {enrollment_id: e.id, title: e.title, status: e.status, required: needsVideo(e), open: reviewOpen(pr.done, pr.total), done: pr.done, total: pr.total, need: Math.ceil(pr.total / 2), review: reviewOut(reviewOf(e.id))};
+    const x = reviewOf(e.id);
+    return {enrollment_id: e.id, title: e.title, status: e.status, can_record: mayRecord(e, x), sends_max: SENDS, required: needsVideo(e) || !!x, open: reviewOpen(pr.done, pr.total), done: pr.done, total: pr.total, need: Math.ceil(pr.total / 2), review: reviewOut(reviewOf(e.id))};
   });
   r('PUT', 'review/:id', 'any', async c => {
     const e = ownEnr(c), pr = progressOf(e.id, e.program_id), old = reviewOf(e.id);
-    if (e.status !== 'active') bad(e.status === 'completed' ? 'You have already graduated from this programme' : 'Your programme is not active');
+    if (!mayRecord(e, old)) bad(e.status === 'completed' ? 'You have already graduated from this programme' : 'Your programme is not active');
     if (!reviewOpen(pr.done, pr.total)) bad(`You can record your review once you have completed ${Math.ceil(pr.total / 2)} of your ${pr.total} courses`);
     if (old && old.status === 'accepted') bad('Your video review has already been accepted');
+    if (old && (old.sends || 0) >= SENDS) bad(`You have sent ${SENDS} videos. The Academy will watch your latest one. If you need to send another, contact the Academy.`);
     const tmp = path.join(DIR, `up-${e.id}-${Date.now()}.tmp`); await saveStream(c.req, tmp, MAX);
     const t = videoType(tmp); if (!t) { fs.unlinkSync(tmp); bad('That file is not a video we can play. Record it here, or upload an MP4 or MOV video from your phone.'); }
     const size = fs.statSync(tmp).size; if (size < 20 * 1024) { fs.unlinkSync(tmp); bad('That video is too short. Please record your review again.'); }
     const name = `review-${e.id}-${Date.now()}.${t[0]}`; fs.renameSync(tmp, path.join(DIR, name));
     if (old && old.file) fs.unlink(path.join(DIR, path.basename(old.file)), () => {});
     const consent = c.q.consent === '1' ? 1 : 0;
-    run(`INSERT INTO video_reviews(enrollment_id,user_id,file,mime,size,consent,status,note,created) VALUES(?,?,?,?,?,?,'submitted','',CURRENT_TIMESTAMP)
-      ON CONFLICT(enrollment_id) DO UPDATE SET file=excluded.file,mime=excluded.mime,size=excluded.size,consent=excluded.consent,status='submitted',note='',created=CURRENT_TIMESTAMP,reviewed_at=NULL,reviewed_by=NULL`, e.id, c.u.id, name, t[1], size, consent);
+    run(`INSERT INTO video_reviews(enrollment_id,user_id,file,mime,size,consent,status,note,created,sends) VALUES(?,?,?,?,?,?,'submitted','',CURRENT_TIMESTAMP,1)
+      ON CONFLICT(enrollment_id) DO UPDATE SET sends=video_reviews.sends+1,file=excluded.file,mime=excluded.mime,size=excluded.size,consent=excluded.consent,status='submitted',note='',created=CURRENT_TIMESTAMP,reviewed_at=NULL,reviewed_by=NULL`, e.id, c.u.id, name, t[1], size, consent);
     for (const a of admins()) notify(a, 'A video review is waiting', `${c.u.name} has recorded a video review of ${e.title}. Watch it, then accept it or ask for a new one.`, {text: 'Watch it', url: BASE + '/#reviewsadmin'});
     audit(c.u.id, 'review-upload', 'enr:' + e.id, String(size)); return {ok: true, review: reviewOut(reviewOf(e.id))};
   }, {raw: true});
@@ -107,9 +111,16 @@ export default function (r) {
       try { tryIssue(x.enrollment_id); } catch {}
     } else if (act === 'redo') {
       const note = v(c.b.note, 600); if (note.length < 5) bad('Tell the student why, so they know what to change');
-      run("UPDATE video_reviews SET status='redo',note=?,reviewed_at=CURRENT_TIMESTAMP,reviewed_by=? WHERE id=?", note, c.u.id, x.id);
+      if (x.status === 'accepted') bad('This review is accepted. Use Reopen to ask for a new one.');
+      run("UPDATE video_reviews SET status='redo',note=?,sends=0,reviewed_at=CURRENT_TIMESTAMP,reviewed_by=? WHERE id=?", note, c.u.id, x.id);
       notify(u, 'Please record a new video review', `Thank you for recording your review of ${x.title}. We could not accept it, for this reason:\n\n${note}\n\nPlease record a new one from your dashboard. Your graduation waits for it.`, {text: 'Record a new review', url: BASE + '/#review/' + x.enrollment_id});
-    } else bad('Choose accept or ask for a new video');
+    } else if (act === 'reopen') {
+      // an accepted review can be opened again, for example when the video turns out to be unusable. A certificate already issued stays valid.
+      if (x.status !== 'accepted') bad('Only an accepted review can be reopened');
+      const note = v(c.b.note, 600); if (note.length < 5) bad('Tell the student why, so they know what to record');
+      run("UPDATE video_reviews SET status='redo',note=?,sends=0,reviewed_at=CURRENT_TIMESTAMP,reviewed_by=? WHERE id=?", note, c.u.id, x.id);
+      notify(u, 'Please record a new video review', `Thank you for your review of ${x.title}. We have opened it again and ask you to record a new one, for this reason:\n\n${note}\n\nYour earlier video stays with us until you send the new one.`, {text: 'Record a new review', url: BASE + '/#review/' + x.enrollment_id});
+    } else bad('Choose accept, ask for a new video, or reopen');
     audit(c.u.id, 'review-' + act, 'review:' + x.id); return {ok: true};
   });
   // after downloading an accepted review, the admin can remove the file to free space. The record of the review stays.
