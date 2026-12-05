@@ -1,0 +1,26 @@
+name: Site check
+# Every 15 minutes GitHub opens the live site. If it does not answer properly three times in a row,
+# this run fails and GitHub emails the repository owner (Settings > Notifications > Actions must allow it).
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Open the site
+        env:
+          DOMAIN: ${{ vars.DOMAIN || 'churchworkersacademy.com' }}
+        run: |
+          for i in 1 2 3; do
+            ok=1
+            curl -fsS --max-time 20 "https://$DOMAIN/healthz" | grep -q ok || ok=0
+            curl -fsS --max-time 20 "https://$DOMAIN/programmes" | grep -q "Church Workers" || ok=0
+            if [ "$ok" = 1 ]; then echo "The site is up."; exit 0; fi
+            echo "No proper answer (try $i of 3). Trying again in 60 seconds."; sleep 60
+          done
+          echo "::error::churchworkersacademy.com did not answer properly three times in a row."
+          exit 1

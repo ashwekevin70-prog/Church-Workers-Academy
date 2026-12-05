@@ -56,7 +56,7 @@ const tag = (s, txt) => { const x = STAT[s] || [s, '']; return `<span class="tag
 const table = (head, rows) => `<div class="scroll"><table><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${head.length}" class="muted">Nothing here yet.</td></tr>`}</table></div>`;
 Object.assign(CWA, {humanBox, humanLoad, api, view, toast, modal, closeModal, fld, sel, chk, go, tag, table, STAT});
 
-const STAFFP = new Set(['staff', 'applications', 'students', 'student', 'grading', 'announce', 'manage', 'lecturers', 'academic', 'runs', 'readiness', 'backups', 'content', 'payments', 'settings', 'audit', 'inbox', 'questions', 'codes', 'scholarships', 'behind', 'tmadmin', 'director', 'exams', 'exam', 'site', 'shop', 'donations', 'studentact', 'blogadmin', 'waitlistadmin', 'reviewsadmin', 'suggestadmin']);
+const STAFFP = new Set(['staff', 'applications', 'students', 'student', 'grading', 'announce', 'manage', 'lecturers', 'academic', 'runs', 'readiness', 'backups', 'content', 'payments', 'settings', 'audit', 'inbox', 'questions', 'codes', 'scholarships', 'behind', 'tmadmin', 'director', 'exams', 'exam', 'site', 'shop', 'donations', 'studentact', 'blogadmin', 'waitlistadmin', 'reviewsadmin', 'suggestadmin', 'visitors']);
 let staffReady = null;
 const loadStaff = () => staffReady || (staffReady = new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/staff.js'; s.onload = ok; s.onerror = () => no(new Error('Could not load the staff tools')); document.head.appendChild(s); }));
 async function refreshMe() { try { user = await api('me'); } catch { user = null; } chrome(); }
@@ -73,7 +73,7 @@ function chrome(cur) {
     items = [['director', 'Dashboard'], ['exams', 'Exams'], ['readiness', 'Readiness'], ['students', 'Students'], ['board', 'Board'], ['profile', 'Profile']];
   } else if (isStaff()) {
     items = [['staff', 'Dashboard'], ['students', 'Students'], ['grading', 'Grading'], ['questions', 'Questions']];
-    if (user.role === 'admin') items.push(['applications', 'Applications'], G('Academics', [['manage', 'Programmes'], ['waitlistadmin', 'Open and closed'], ['reviewsadmin', 'Video reviews'], ['suggestadmin', 'Suggestions'], ['runs', 'Intakes'], ['academic', 'Academic'], ['exams', 'Exams'], ['readiness', 'Readiness'], ['behind', 'Pace'], ['lecturers', 'Lecturers'], ['announce', 'Announce']]), G('Finance', [['payments', 'Payments'], ['scholarships', 'Scholarships'], ['codes', 'Codes'], ['donations', 'Donations']]), G('Site', [['blogadmin', 'Blog'], ['content', 'Content'], ['site', 'Site'], ['tmadmin', 'Testimonies'], ['inbox', 'Inbox'], ['settings', 'Settings'], ['backups', 'Backups'], ['audit', 'Audit'], ['director', 'Director view']]));
+    if (user.role === 'admin') items.push(['applications', 'Applications'], G('Academics', [['manage', 'Programmes'], ['waitlistadmin', 'Open and closed'], ['reviewsadmin', 'Video reviews'], ['suggestadmin', 'Suggestions'], ['runs', 'Intakes'], ['academic', 'Academic'], ['exams', 'Exams'], ['readiness', 'Readiness'], ['behind', 'Pace'], ['lecturers', 'Lecturers'], ['announce', 'Announce']]), G('Finance', [['payments', 'Payments'], ['scholarships', 'Scholarships'], ['codes', 'Codes'], ['donations', 'Donations']]), G('Site', [['visitors', 'Visitors'], ['blogadmin', 'Blog'], ['content', 'Content'], ['site', 'Site'], ['tmadmin', 'Testimonies'], ['inbox', 'Inbox'], ['settings', 'Settings'], ['backups', 'Backups'], ['audit', 'Audit'], ['director', 'Director view']]));
     else items.push(G('Teaching', [['applications', 'Applications'], ['announce', 'Announce'], ['manage', 'Programmes'], ['behind', 'Pace']]));
     items.push(['board', 'Board'], ['forum', 'Forum'], ['profile', 'Profile']);
   } else if (user) {
@@ -99,6 +99,13 @@ function chrome(cur) {
   const wa = $('#wa'); if (cfg.whatsapp) { wa.href = 'https://wa.me/' + cfg.whatsapp; wa.hidden = false; }
 }
 
+// visitor numbers (no cookies): which public page was opened, and on the first page the site that sent the visitor
+let firstHit = true;
+function countVisit(name, arg) {
+  const p = '#' + name + (['post', 'p', 'apply', 'author'].includes(name) && arg ? '/' + arg : ''), b = {p};
+  if (firstHit) { firstHit = false; b.r = document.referrer || ''; b.utm = new URLSearchParams(location.search).get('utm_source') || ''; }
+  fetch('/api/hit', {method: 'POST', headers: {'Content-Type': 'application/json', 'x-cwa': '1'}, body: JSON.stringify(b), keepalive: true}).catch(() => {});
+}
 async function render(keep) {
   navSeq++;
   const opens = keep ? [...document.querySelectorAll('details.mod[open]')].map(d => d.dataset.id) : [], y = window.scrollY;
@@ -106,6 +113,7 @@ async function render(keep) {
   chrome(name);
   try { if (STAFFP.has(name)) { if (!isStaff()) { if (need()) view('<div class="card"><p class="err">That page is for staff only.</p></div>'); return; } await loadStaff(); } await (P[name] || P.home)(arg); }
   catch (x) { if (user && /2-step login/.test(x.message)) { toast(x.message, true); if (location.hash !== '#profile') location.hash = 'profile'; return; } view(`<div class="card"><p class="err">${esc(x.message)}</p></div>`); }
+  if (!keep && !user) countVisit(name, arg);
   if (keep) { opens.forEach(id => { const d = document.querySelector(`details.mod[data-id="${id}"]`); if (d) d.open = true; }); window.scrollTo(0, y); } else window.scrollTo(0, 0);
 }
 CWA.render = render;

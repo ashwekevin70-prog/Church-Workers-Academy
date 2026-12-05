@@ -297,3 +297,16 @@ fieldset.pick{border:0;padding:0;margin:14px 0 4px}fieldset.pick legend{font-wei
   article h2,article h3{break-after:avoid}
   article blockquote,article img{break-inside:avoid}
 }
+
+/* new articles by email */
+.subbox{margin:28px 0;padding:20px;border:1px solid var(--line,#ddd);border-left:4px solid var(--accent,#2f5d3a);border-radius:10px;background:var(--card,#fff)}
+.subbox h2{margin:0 0 6px;font-size:1.25rem}.subbox p{margin:0 0 12px}.subbox label{display:block;font-weight:600;margin-bottom:6px}
+.subrow{display:flex;gap:8px;flex-wrap:wrap}.subrow input{flex:1 1 220px;min-width:0;min-height:44px}.subrow .btn{min-height:44px}
+.subbox [data-sub-msg]{margin:10px 0 0;min-height:1em}
+
+/* visitor numbers */
+.stats .big{font-size:1.9rem;font-weight:700;margin:2px 0 0;font-family:var(--serif)}
+.vbars{display:flex;align-items:flex-end;gap:2px;height:140px;padding-top:6px;border-bottom:1px solid var(--line)}
+.stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.vbars span{flex:1;min-width:2px;max-width:36px;background:var(--accent);border-radius:2px 2px 0 0;opacity:.85}
+.vt{width:100%;border-collapse:collapse}.vt td{padding:6px 0;border-bottom:1px solid var(--line);word-break:break-word}.vt .num{text-align:right;font-weight:600;padding-left:12px}

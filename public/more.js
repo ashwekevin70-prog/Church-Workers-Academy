@@ -97,6 +97,8 @@ F.testimony = async d => { await api('testimonies', 'POST', d); toast('Thank you
 // ---------- the blog ----------
 const postCard = x => `<a class="card post-card" href="#post/${esc(x.slug)}">${x.cover ? `<img src="${esc(x.cover)}" alt="" loading="lazy">` : ''}<span class="small muted">${window.CWA.fdate(x.published_at)}${x.author ? ' &middot; ' + esc(x.author) : ''}</span><h3>${esc(x.title)}</h3><p>${esc(x.excerpt)}</p><span class="small">Read more</span></a>`;
 let blogPage = 0;
+const subBoxApp = () => `<section class="subbox noprint"><h2>Get new articles by email</h2><p>We email you when a new article is published. Nothing else, and you can stop at any time.</p><form data-form="subscribe"><label for="f_subemail">Your email</label><div class="subrow"><input id="f_subemail" type="email" name="email" required autocomplete="email" placeholder="you@example.com"><button class="btn">Send me new articles</button></div></form></section>`;
+F.subscribe = async d => { const r = await api('subscribe', 'POST', {email: d.email}); toast(r.message); };
 const authorSlug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
 // an author's page: their bio and all their articles
 P.author = async s => {
@@ -105,7 +107,7 @@ P.author = async s => {
 };
 P.blog = async () => {
   const pg = blogPage, r = await api('posts?page=' + pg);
-  view(`<h1>Blog</h1><p class="muted">Teaching, news and encouragement for those who serve.</p>${r.posts.length ? `<div class="grid posts">${r.posts.map(postCard).join('')}</div>` : '<p class="muted">No posts yet. Check back soon.</p>'}<p class="row">${pg > 0 ? '<button class="btn alt sm" data-act="blogpg" data-v="-1">Newer posts</button>' : ''}${r.more ? '<button class="btn alt sm" data-act="blogpg" data-v="1">Older posts</button>' : ''}</p>`);
+  view(`<h1>Blog</h1><p class="muted">Teaching, news and encouragement for those who serve.</p>${r.posts.length ? `<div class="grid posts">${r.posts.map(postCard).join('')}</div>` : '<p class="muted">No posts yet. Check back soon.</p>'}${subBoxApp()}<p class="row">${pg > 0 ? '<button class="btn alt sm" data-act="blogpg" data-v="-1">Newer posts</button>' : ''}${r.more ? '<button class="btn alt sm" data-act="blogpg" data-v="1">Older posts</button>' : ''}</p>`);
 };
 A.blogpg = t => { blogPage = Math.max(0, blogPage + Number(t.dataset.v)); window.CWA.render(); scrollTo(0, 0); };
 P.post = async id => {
@@ -113,7 +115,7 @@ P.post = async id => {
   const when = x.published_at ? new Date(String(x.published_at).replace(' ', 'T') + (/Z|[+-]\d\d:?\d\d$/.test(x.published_at) ? '' : 'Z')).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
   view(`<article class="article"><div class="printref printtop">Church Workers Academy &middot; churchworkersacademy.com</div><p class="noprint"><a href="#blog">&larr; All posts</a></p><h1>${esc(x.title)}</h1><p class="small muted">${window.CWA.fdate(x.published_at)}${x.author ? ` &middot; By <a href="#author/${authorSlug(x.author)}">${esc(x.author)}</a>` : ''}</p>${x.cover ? `<img class="cover" src="${esc(x.cover)}" alt="">` : ''}${md(x.body)}
 <div class="printref printend"><p><b>Source:</b> &ldquo;${esc(x.title)}&rdquo;. Church Workers Academy${when ? ', ' + when : ''}. ${esc(link)}</p><p>Church Workers Academy is the flagship online campus of The School of the Local Church. Read more articles and train to serve at churchworkersacademy.com</p></div>
-</article>${shareBox(x.title, link)}
+</article>${shareBox(x.title, link)}${subBoxApp()}
 <div class="noprint">${x.more.length ? `<h2>More from the blog</h2><div class="grid posts">${x.more.map(postCard).join('')}</div>` : ''}<p><a class="btn" href="#programmes">See programmes</a> <a class="btn alt" href="#apply">Apply for admission</a></p></div>`);
   popShare();
 };

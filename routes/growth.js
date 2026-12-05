@@ -72,6 +72,9 @@ export function intakeReminders() {
 }
 export const startNudges = () => { const tick = () => { try { nudgeTick(); intakeReminders(); } catch {} }; setTimeout(tick, 60e3).unref(); setInterval(tick, 24 * 3600e3).unref(); };
 
+// lecturers with a bio, and approved written testimonies: shown in the app and on the public pages search engines read
+export const facultyList = () => all("SELECT u.id,u.name,u.bio,(SELECT GROUP_CONCAT(p.title,'|') FROM staff_programs sp JOIN programs p ON p.id=sp.program_id WHERE sp.user_id=u.id) AS programmes FROM users u WHERE u.role='lecturer' AND u.active=1 AND u.bio<>'' ORDER BY u.name").map(x => ({id: x.id, name: x.name, bio: x.bio, programmes: x.programmes ? x.programmes.split('|') : []}));
+export const testimonyList = () => all("SELECT id,name,role_text,church,quote FROM testimonies WHERE status='approved' ORDER BY approved_at DESC,id DESC LIMIT 60");
 export default function (r) {
   // ---- free preview lesson: shows a sample course outline, nothing that needs login ----
   r('GET', 'preview/:id', null, c => {
@@ -81,10 +84,10 @@ export default function (r) {
   });
 
   // ---- faculty ----
-  r('GET', 'faculty', null, () => all("SELECT u.id,u.name,u.bio,(SELECT GROUP_CONCAT(p.title,'|') FROM staff_programs sp JOIN programs p ON p.id=sp.program_id WHERE sp.user_id=u.id) AS programmes FROM users u WHERE u.role='lecturer' AND u.active=1 AND u.bio<>'' ORDER BY u.name").map(x => ({id: x.id, name: x.name, bio: x.bio, programmes: x.programmes ? x.programmes.split('|') : []})));
+  r('GET', 'faculty', null, () => facultyList());
 
   // ---- testimonies: a graduate writes one, an admin approves it before it shows ----
-  r('GET', 'testimonies', null, () => all("SELECT id,name,role_text,church,quote FROM testimonies WHERE status='approved' ORDER BY approved_at DESC,id DESC LIMIT 60"));
+  r('GET', 'testimonies', null, () => testimonyList());
   r('POST', 'testimonies', 'any', c => {
     throttle('ts:' + c.u.id, 3, 24 * 3600e3);
     const quote = v(c.b.quote, 1200); if (quote.length < 20) bad('Please write a few sentences');

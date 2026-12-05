@@ -370,4 +370,60 @@ test('author pages: byline links to a bio and a list of the author\'s posts', as
   assert.equal((await fetch(base + '/blog/author/nobody-here')).status, 404);
 });
 
+test('blog sign-up: confirm by email, new posts are sent once, one-click stop', async () => {
+  const pub = client(), mail = () => all('SELECT * FROM mail_outbox ORDER BY id DESC LIMIT 5');
+  assert.equal((await pub('POST', 'subscribe', {email: 'not-an-email'})).s, 400);
+  const r = await pub('POST', 'subscribe', {email: 'Reader@Example.org'}); assert.equal(r.s, 200, JSON.stringify(r.j)); assert.match(r.j.message, /Check your email/);
+  const s = get("SELECT * FROM subscribers WHERE email='reader@example.org'"); assert.ok(s && !s.confirmed_at);
+  assert.ok(mail().some(m => m.to_email === 'reader@example.org' && m.html.includes('/subscribe/confirm?t=' + s.token)));
+  const conf = base + '/subscribe/confirm?t=' + s.token;
+  assert.match(await (await fetch(conf)).text(), /Confirm your email/);
+  assert.ok(!get('SELECT confirmed_at FROM subscribers WHERE id=?', s.id).confirmed_at); // a link scanner opening the page does not confirm
+  assert.match(await (await fetch(conf, {method: 'POST'})).text(), /You are signed up/);
+  assert.match(await (await fetch(base + '/subscribe/confirm?t=bad')).text(), /not valid/);
+  assert.match((await pub('POST', 'subscribe', {email: 'reader@example.org'})).j.message, /already signed up/);
+  // a new post goes out once, after 20 minutes
+  const mk = await adminC('POST', 'admin/posts', {title: 'Sign-up test article', body: 'Words for readers.', status: 'published'}); assert.equal(mk.s, 200);
+  const {mailNewPosts} = await import('../routes/blog.js');
+  mailNewPosts(); assert.ok(!mail().some(m => m.subject === 'Sign-up test article'));
+  run("UPDATE posts SET published_at=datetime('now','-30 minutes') WHERE id=?", mk.j.id);
+  mailNewPosts(); mailNewPosts();
+  const sent = all("SELECT * FROM mail_outbox WHERE subject='Sign-up test article'"); assert.equal(sent.length, 1);
+  assert.equal(sent[0].unsub, base.replace(/127\.0\.0\.1:\d+/, x => x) && sent[0].unsub); assert.match(sent[0].unsub, /\/subscribe\/stop\?t=/); assert.match(sent[0].html, /Read the article/);
+  // older posts were never sent
+  assert.equal(all("SELECT id FROM mail_outbox WHERE subject='Welcome to Church Workers Academy'").length, 0);
+  // one-click stop (what Gmail sends)
+  const stop = await fetch(sent[0].unsub.replace(/^https?:\/\/[^/]+/, base), {method: 'POST'}); assert.match(await stop.text(), /No more article emails/);
+  assert.ok(get('SELECT stopped_at FROM subscribers WHERE id=?', s.id).stopped_at);
+  const cnt = await adminC('GET', 'admin/subscribers'); assert.equal(cnt.s, 200); assert.equal(cnt.j.stopped, 1);
+  const page = await (await fetch(base + '/blog')).text(); assert.match(page, /data-subscribe/);
+});
+
+test('public pages for testimonies, faculty and contact; FAQ markup; share picture; no drafts', async () => {
+  for (const [u, re] of [['/testimonies', /What students say/], ['/faculty', /<h1>Faculty<\/h1>/], ['/contact', /Contact us/]]) {
+    const r = await fetch(base + u); assert.equal(r.status, 200, u); assert.match(await r.text(), re);
+  }
+  const sm = await (await fetch(base + '/sitemap.xml')).text(); for (const u of ['/testimonies', '/faculty', '/contact']) assert.ok(sm.includes(u + '</loc>'), u);
+  const faq = await (await fetch(base + '/info/faq')).text(); assert.match(faq, /"@type":"FAQPage"/); assert.match(faq, /"@type":"Question"/);
+  const home = await (await fetch(base + '/programmes')).text(); assert.match(home, /og:image" content="[^"]*\/img\/share\.png"/); assert.match(home, /summary_large_image/);
+  assert.equal((await fetch(base + '/img/share.png')).status, 200);
+  for (const x of all('SELECT slug,body FROM pages')) assert.ok(!/^(DRAFT|SAMPLE):/.test(x.body), x.slug);
+  assert.match(get("SELECT body FROM pages WHERE slug='privacy'").body, /Visitor counts/);
+});
+
+test('visitor numbers: real visits counted, robots and signed-in users not', async () => {
+  run('DELETE FROM visits');
+  const ua = {'user-agent': 'Mozilla/5.0 (Windows NT 10.0) Chrome/130 Safari/537'};
+  await fetch(base + '/programmes?utm_source=whatsapp', {headers: ua});
+  await fetch(base + '/programmes', {headers: {...ua, referer: 'https://www.google.com/'}});
+  await fetch(base + '/programmes', {headers: {'user-agent': 'Googlebot/2.1'}});
+  await fetch(base + '/api/hit', {method: 'POST', headers: {...ua, 'x-cwa': '1', 'content-type': 'application/json'}, body: JSON.stringify({p: '#apply', r: 'https://m.facebook.com/'})});
+  await adminC('POST', 'hit', {p: '#apply'}); // signed in: not counted
+  const d = await adminC('GET', 'admin/visits?days=7'); assert.equal(d.s, 200);
+  assert.equal(d.j.visitors, 1); assert.equal(d.j.views, 3);
+  assert.deepEqual(d.j.sources.map(x => x.src).sort(), ['facebook.com', 'google.com', 'whatsapp']);
+  assert.ok(d.j.pages.some(x => x.page === '/#apply')); assert.ok(d.j.pages.some(x => x.page === '/programmes'));
+  assert.equal((await client()('GET', 'admin/visits')).s >= 400, true);
+});
+
 test('shutdown', () => srv.close());

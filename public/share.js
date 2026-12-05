@@ -16,3 +16,20 @@
   for (const b of box.querySelectorAll('[data-print]')) b.addEventListener('click', () => window.print());
   if ('IntersectionObserver' in window) { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { box.classList.add('in'); o.disconnect(); } }, {threshold: 0.4}); o.observe(box); }
 })();
+// The sign-up for new articles by email. The time on the page and the hidden field keep robots out.
+(() => {
+  for (const f of document.querySelectorAll('form[data-subscribe]')) {
+    const t0 = Date.now(), msg = f.querySelector('[data-sub-msg]'), btn = f.querySelector('button');
+    f.addEventListener('submit', async e => {
+      e.preventDefault(); const email = f.email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.className = 'small err'; msg.textContent = 'Enter a valid email address.'; f.email.focus(); return; }
+      btn.disabled = true; msg.className = 'small'; msg.textContent = 'Sending...';
+      try {
+        const h = {'Content-Type': 'application/json', 'x-cwa': '1', 'x-form-ms': String(Date.now() - t0)}; if (f.cwa_trap.value) h['x-form-hp'] = '1';
+        const r = await fetch('/api/subscribe', {method: 'POST', headers: h, body: JSON.stringify({email})}), j = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(j.error || 'We could not sign you up just now. Please try again.');
+        msg.className = 'small ok'; msg.textContent = j.message; f.email.value = '';
+      } catch (x) { msg.className = 'small err'; msg.textContent = x.message; } finally { btn.disabled = false; }
+    });
+  }
+})();

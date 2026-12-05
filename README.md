@@ -16,7 +16,7 @@ Open http://localhost:3000. The server prints your **secret admin sign-in addres
 3. Paystack dashboard: set the webhook URL to `https://YOUR-DOMAIN/api/paystack/webhook`.
 4. Email: verify your sending domain with Resend or Brevo (SPF/DKIM) so mail reaches inboxes.
 5. Mount a persistent disk for DATA_DIR (database, uploaded PDFs, nightly backups). Docker: `docker build -t cwa . && docker run -p 3000:3000 -v cwa-data:/data --env-file .env cwa`.
-6. In Admin > Content, replace the draft Privacy Policy and Terms (have a lawyer review), add your statement of faith and accreditation.
+6. In Admin > Content, read the Privacy Policy and Terms (a lawyer review is wise), and check the statement of faith and recognition pages.
 7. In Admin > Programmes, set real tuition fees in US dollars (the seeded fees are samples) and add your modules. Paystack must have USD switched on for your business.
 
 ## Three sign-in doors

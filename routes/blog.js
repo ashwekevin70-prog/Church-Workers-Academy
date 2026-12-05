@@ -1,8 +1,9 @@
 // The blog: the admin writes posts (draft or published) with a cover picture and pictures in the text. Anyone can read published posts.
 import fs from 'node:fs';
 import path from 'node:path';
-import {get, all, run, ROOT} from '../lib/db.js';
-import {bad, v, saveStream, sniff, rid, Raw, audit, setting, setSetting} from '../lib/core.js';
+import {get, all, run, tx, ROOT} from '../lib/db.js';
+import {bad, v, saveStream, sniff, rid, Raw, audit, setting, setSetting, isEmail, throttle, botCheck, mailOk, esc, BASE, toCsv} from '../lib/core.js';
+import {notify, layout} from '../lib/mail.js';
 import {fileURLToPath} from 'node:url';
 import crypto from 'node:crypto';
 import {cached, bust} from './auth.js';
@@ -27,6 +28,20 @@ export const authorList = () => {
   const names = new Map(); for (const x of publishedPosts(500)) { const n = x.author || AUTHOR; names.set(slugify(n), n); }
   return [...names].map(([slug, name]) => ({slug, name}));
 };
+// ---- new articles by email ----
+// A reader gives their email and confirms it from the email we send (so nobody can sign up someone else).
+// About 20 minutes after an article is first published, every confirmed reader gets it once. Each email has a one-click stop link.
+export const subLink = (kind, t) => `${BASE}/subscribe/${kind}?t=${t}`;
+export const SUB_WHY = 'You get this because you asked for new articles from the Church Workers Academy blog.';
+export function mailNewPosts() {
+  for (const x of all("SELECT * FROM posts WHERE status='published' AND mailed_at IS NULL AND published_at<=datetime('now','-20 minutes')")) {
+    run('UPDATE posts SET mailed_at=CURRENT_TIMESTAMP WHERE id=?', x.id);
+    const subs = all('SELECT email,name,token FROM subscribers WHERE confirmed_at IS NOT NULL AND stopped_at IS NULL'), url = BASE + '/blog/' + x.slug;
+    const body = `${x.cover ? `<p><img src="${esc(BASE + '/api/blog/cover/' + x.id)}" alt="" style="width:100%;border-radius:8px"></p>` : ''}<p>${esc(summary(x))}</p><p style="color:#6b7280">By ${esc(x.author || AUTHOR)}</p>`;
+    tx(() => { for (const s of subs) { const un = subLink('stop', s.token); run('INSERT INTO mail_outbox(to_email,to_name,subject,html,unsub) VALUES(?,?,?,?,?)', s.email, s.name || '', x.title, layout(x.title, body, {text: 'Read the article', url}, un, SUB_WHY), un); } });
+  }
+}
+export const subscriberByToken = t => /^[a-f0-9]{32}$/.test(String(t || '')) ? get('SELECT * FROM subscribers WHERE token=?', t) : null;
 export const publishedPosts = (n = 200) => all(`${LIST} ORDER BY published_at DESC,id DESC LIMIT ?`, n);
 
 function uniqueSlug(want, id) {
@@ -99,6 +114,20 @@ export default function (r) {
   r('GET', 'blog/img/:s', null, c => { if (!/^img-[a-z0-9]+\.(png|jpg)$/.test(c.p[0])) bad('Not found', 404); return serve(c.p[0]); });
 
   // ---- the writer (admin) ----
+  r('POST', 'subscribe', null, c => {
+    throttle('sub:' + c.ip, 20, 3600e3); botCheck(c);
+    const email = v(c.b.email, 200).toLowerCase(); if (!isEmail(email)) bad('Enter a valid email address');
+    throttle('sube:' + email, 5, 3600e3);
+    const x = get('SELECT * FROM subscribers WHERE email=?', email);
+    if (x && x.confirmed_at && !x.stopped_at) return {ok: true, message: 'You are already signed up. New articles will come to your email.'};
+    const t = x ? x.token : rid(16);
+    if (x) run('UPDATE subscribers SET confirmed_at=NULL,stopped_at=NULL WHERE id=?', x.id); else run('INSERT INTO subscribers(email,token) VALUES(?,?)', email, t);
+    if (mailOk(email)) notify({email, name: ''}, 'Please confirm: new articles by email', 'Someone, we hope you, asked to get new articles from the Church Workers Academy blog at this address.\n\nPress the button to confirm. If it was not you, ignore this email and you will not hear from us.', {text: 'Yes, send me new articles', url: subLink('confirm', t)});
+    return {ok: true, message: 'Almost done. Check your email and press the button to confirm.'};
+  });
+  r('GET', 'admin/subscribers', ADMIN, () => get("SELECT SUM(confirmed_at IS NOT NULL AND stopped_at IS NULL) AS active,SUM(confirmed_at IS NULL AND stopped_at IS NULL) AS waiting,SUM(stopped_at IS NOT NULL) AS stopped FROM subscribers"));
+  r('GET', 'admin/subscribers/csv', ADMIN, () => new Raw({type: 'text/csv; charset=utf-8', headers: {'Content-Disposition': 'attachment; filename="blog-subscribers.csv"'},
+    body: toCsv(['email', 'signed up', 'confirmed'], all('SELECT email,created,confirmed_at FROM subscribers WHERE confirmed_at IS NOT NULL AND stopped_at IS NULL ORDER BY id').map(x => Object.values(x)))}));
   r('GET', 'admin/posts', ADMIN, () => all('SELECT id,slug,title,status,author,cover,published_at,created,updated FROM posts ORDER BY COALESCE(published_at,created) DESC,id DESC'));
   r('GET', 'admin/posts/:id', ADMIN, c => { const x = post(c); return {...x, cover: x.cover ? `/api/admin/posts/${x.id}/cover?v=${encodeURIComponent(x.cover)}` : ''}; });
   r('GET', 'admin/posts/:id/cover', ADMIN, c => serve(post(c).cover));

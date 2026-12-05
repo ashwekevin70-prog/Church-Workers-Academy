@@ -50,6 +50,8 @@ const reviewOut = r => r ? {status: r.status, note: r.note, consent: !!r.consent
 // a student records while the programme is active, or after graduating when the Academy has reopened an accepted review
 const mayRecord = (e, x) => e.status === 'active' || (e.status === 'completed' && !!x && x.status !== 'accepted');
 
+const PUB = DETAILS + " WHERE r.published_at IS NOT NULL AND r.status='accepted' AND r.consent=1 AND r.file<>''";
+export const publicVideos = () => all(PUB + ' ORDER BY r.published_at DESC LIMIT 30').map(detailsOf).map(x => ({id: x.id, name: x.name, country: x.country})); // only the name and country are public
 export default function (r) {
   // ---- the student ----
   r('GET', 'rules', 'any', c => {
@@ -87,8 +89,7 @@ export default function (r) {
   r('GET', 'review/:id/video', 'any', c => { const e = ownEnr(c), x = reviewOf(e.id); if (!x) bad('Not found', 404); return stream(c, x, fileName(detailsOf(get(DETAILS + ' WHERE r.id=?', x.id)), path.extname(x.file || ''))); });
 
   // video testimonies on the public testimonies page: accepted, shared with the student's consent, and picked by an admin
-  const PUB = DETAILS + " WHERE r.published_at IS NOT NULL AND r.status='accepted' AND r.consent=1 AND r.file<>''";
-  r('GET', 'testimony-videos', null, () => all(PUB + ' ORDER BY r.published_at DESC LIMIT 30').map(detailsOf).map(x => ({id: x.id, name: x.name, country: x.country})));  // only the name and country are public
+  r('GET', 'testimony-videos', null, () => publicVideos());  // only the name and country are public
   r('GET', 'testimony-videos/:id/video', null, c => { const x = get(PUB + ' AND r.id=?', Number(c.p[0])) || bad('Not found', 404); c.q.dl = ''; return stream(c, x); });
 
   // suggestions for improving the Academy, sent at any time

@@ -60,6 +60,8 @@ test('who gets an announcement can only be narrowed by fixed branches, never by 
 // column list, a number the code makes itself, or a value passed through scope() (whole numbers only). A new interpolation fails this
 // test until someone reviews it and adds it here. Values that come from a person go in ? placeholders, never in ${...}.
 const ALLOWED = new Set([
+  // the visitors page: days is one of 7, 30, 90 or 365, and w and from are built only from it
+  'routes/visits.js :: w', 'routes/visits.js :: from',
   "lib/backup.js :: okOnly ? 'AND ok=1' : ''",
   "lib/backup.js :: t",
   "lib/db.js :: String(dest).replace(/'/g, \"''\")",
