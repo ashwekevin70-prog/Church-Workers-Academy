@@ -285,7 +285,7 @@ fieldset.pick{border:0;padding:0;margin:14px 0 4px}fieldset.pick legend{font-wei
 /* print and download: articles always carry the Academy's name and the article's address */
 .printref{display:none}
 .sharebtns.printbtns{margin-top:10px}
-.printtip{margin-top:8px;font-size:.9rem}
+.printtip{margin:8px 0 0;font-size:.85rem;opacity:.85}
 @media print{
   @page{margin:16mm 16mm 20mm;@bottom-left{content:"Church Workers Academy \00B7  churchworkersacademy.com";font:8pt sans-serif;color:#333}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt sans-serif;color:#333}}
   .printref{display:block;color:#000}

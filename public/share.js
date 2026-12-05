@@ -11,13 +11,8 @@
       setTimeout(() => { c.textContent = 'Copy link'; }, 2500);
     });
   }
-  // Print, or Download PDF (the print window's "Save as PDF"). Either way the reference to the Academy goes with it.
-  for (const b of box.querySelectorAll('[data-print]')) {
-    b.hidden = false;
-    b.addEventListener('click', () => {
-      if (b.dataset.print === 'pdf') { const t = document.createElement('div'); t.className = 'printtip'; t.textContent = 'In the print window, choose "Save as PDF" as the printer.'; box.appendChild(t); setTimeout(() => t.remove(), 6000); }
-      setTimeout(() => window.print(), b.dataset.print === 'pdf' ? 600 : 0);
-    });
-  }
+  // Print or save as PDF: the print window offers both. Either way the reference to the Academy goes with it.
+  for (const b of box.querySelectorAll('[data-print],[data-print-tip]')) b.hidden = false;
+  for (const b of box.querySelectorAll('[data-print]')) b.addEventListener('click', () => window.print());
   if ('IntersectionObserver' in window) { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { box.classList.add('in'); o.disconnect(); } }, {threshold: 0.4}); o.observe(box); }
 })();
