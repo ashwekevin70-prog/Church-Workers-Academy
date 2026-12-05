@@ -282,3 +282,18 @@ fieldset.pick{border:0;padding:0;margin:14px 0 4px}fieldset.pick legend{font-wei
 .fcontact{display:flex;flex-direction:column;gap:4px;margin-bottom:6px;font-size:.9rem}
 /* spam guard: a field only robots fill in */
 .hpf{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+/* print and download: articles always carry the Academy's name and the article's address */
+.printref{display:none}
+.sharebtns.printbtns{margin-top:10px}
+.printtip{margin-top:8px;font-size:.9rem}
+@media print{
+  @page{margin:16mm 16mm 20mm;@bottom-left{content:"Church Workers Academy \00B7  churchworkersacademy.com";font:8pt sans-serif;color:#333}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt sans-serif;color:#333}}
+  .printref{display:block;color:#000}
+  .printtop{font-size:10pt;letter-spacing:.04em;border-bottom:1px solid #000;padding-bottom:4pt;margin-bottom:14pt}
+  .printend{font-size:10pt;border-top:1px solid #000;margin-top:20pt;padding-top:8pt;break-inside:avoid}
+  .printend p{margin:0 0 4pt}
+  article header{display:block!important;position:static!important;border:0!important;background:none!important;padding:0!important}
+  .crumbs,.toc,.noprint,.sharebox,.printbtns{display:none!important}
+  article h2,article h3{break-after:avoid}
+  article blockquote,article img{break-inside:avoid}
+}

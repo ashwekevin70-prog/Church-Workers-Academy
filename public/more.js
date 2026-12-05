@@ -104,9 +104,11 @@ P.blog = async () => {
 A.blogpg = t => { blogPage = Math.max(0, blogPage + Number(t.dataset.v)); window.CWA.render(); scrollTo(0, 0); };
 P.post = async id => {
   const x = await api('posts/' + encodeURIComponent(id)), link = location.origin + '/blog/' + x.slug, enc = encodeURIComponent;
-  view(`<article class="article"><p><a href="#blog">&larr; All posts</a></p><h1>${esc(x.title)}</h1><p class="small muted">${window.CWA.fdate(x.published_at)}${x.author ? ' &middot; ' + esc(x.author) : ''}</p>${x.cover ? `<img class="cover" src="${esc(x.cover)}" alt="">` : ''}${md(x.body)}
+  const when = x.published_at ? new Date(String(x.published_at).replace(' ', 'T') + (/Z|[+-]\d\d:?\d\d$/.test(x.published_at) ? '' : 'Z')).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
+  view(`<article class="article"><div class="printref printtop">Church Workers Academy &middot; churchworkersacademy.com</div><p class="noprint"><a href="#blog">&larr; All posts</a></p><h1>${esc(x.title)}</h1><p class="small muted">${window.CWA.fdate(x.published_at)}${x.author ? ' &middot; ' + esc(x.author) : ''}</p>${x.cover ? `<img class="cover" src="${esc(x.cover)}" alt="">` : ''}${md(x.body)}
+<div class="printref printend"><p><b>Source:</b> &ldquo;${esc(x.title)}&rdquo;. Church Workers Academy${when ? ', ' + when : ''}. ${esc(link)}</p><p>Church Workers Academy is the flagship online campus of The School of the Local Church. Read more articles and train to serve at churchworkersacademy.com</p></div>
 </article>${shareBox(x.title, link)}
-${x.more.length ? `<h2>More from the blog</h2><div class="grid posts">${x.more.map(postCard).join('')}</div>` : ''}<p><a class="btn" href="#programmes">See programmes</a> <a class="btn alt" href="#apply">Apply for admission</a></p>`);
+<div class="noprint">${x.more.length ? `<h2>More from the blog</h2><div class="grid posts">${x.more.map(postCard).join('')}</div>` : ''}<p><a class="btn" href="#programmes">See programmes</a> <a class="btn alt" href="#apply">Apply for admission</a></p></div>`);
   popShare();
 };
 // the share panel at the end of every article
@@ -114,7 +116,8 @@ const shareBox = (t, u) => { const e = encodeURIComponent, l = [
   ['s-wa', 'WhatsApp', `https://wa.me/?text=${e(t + ' ' + u)}`], ['s-fb', 'Facebook', `https://www.facebook.com/sharer/sharer.php?u=${e(u)}`],
   ['s-x', 'X', `https://x.com/intent/post?text=${e(t)}&url=${e(u)}`], ['s-li', 'LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${e(u)}`],
   ['s-tg', 'Telegram', `https://t.me/share/url?url=${e(u)}&text=${e(t)}`], ['s-em', 'Email', `mailto:?subject=${e(t)}&body=${e(t + '\n\n' + u)}`]];
-  return `<section class="sharebox" aria-labelledby="share-h"><h2 id="share-h">Found this helpful? Pass it on.</h2><p>Send it to a pastor or church worker who needs to read it today.</p>${navigator.share ? `<button type="button" class="sharebig" data-act="sharenative" data-title="${esc(t)}" data-v="${esc(u)}">Share this article</button>` : ''}<div class="sharebtns">${l.map(([k, n, h]) => `<a class="sh ${k}" href="${esc(h)}"${k === 's-em' ? '' : ' target="_blank" rel="noopener"'}>${n}</a>`).join('')}<button type="button" class="sh s-em" data-act="copylink" data-v="${esc(u)}">Copy link</button></div></section>`;
+  return `<section class="sharebox" aria-labelledby="share-h"><h2 id="share-h">Found this helpful? Pass it on.</h2><p>Send it to a pastor or church worker who needs to read it today.</p>${navigator.share ? `<button type="button" class="sharebig" data-act="sharenative" data-title="${esc(t)}" data-v="${esc(u)}">Share this article</button>` : ''}<div class="sharebtns">${l.map(([k, n, h]) => `<a class="sh ${k}" href="${esc(h)}"${k === 's-em' ? '' : ' target="_blank" rel="noopener"'}>${n}</a>`).join('')}<button type="button" class="sh s-em" data-act="copylink" data-v="${esc(u)}">Copy link</button></div><div class="sharebtns printbtns"><button type="button" class="sh s-em" data-act="printpost">Print</button><button type="button" class="sh s-em" data-act="printpost" data-v="pdf">Download PDF</button></div></section>`;
+A.printpost = t => { if (t.dataset.v === 'pdf') toast('In the print window, choose "Save as PDF" as the printer.'); setTimeout(() => window.print(), t.dataset.v === 'pdf' ? 600 : 0); };
 };
 const popShare = () => { const b = document.querySelector('.sharebox'); if (b && 'IntersectionObserver' in window) { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { b.classList.add('in'); o.disconnect(); } }, {threshold: 0.4}); o.observe(b); } };
 A.sharenative = t => navigator.share({title: t.dataset.title, url: t.dataset.v}).catch(() => {});
