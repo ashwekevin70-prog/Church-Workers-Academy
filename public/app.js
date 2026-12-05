@@ -82,7 +82,7 @@ function chrome(cur) {
     items.push(G('More', [['suggest', 'Suggestions'], ['programmes', 'Programmes'], ['blog', 'Blog'], ['sponsor', 'Sponsor a worker'], ['policies', 'Policies'], ['donate', 'Donate'], ['help', 'Help']]), ['profile', 'Profile']);
   } else items = [['home', 'Home'], ['about', 'About'], ['programmes', 'Programmes'], ['admissions', 'Admissions'], ['free', 'Free course'], ['blog', 'Blog'], ['contact', 'Contact'], ['login', 'Student portal']];
   // the public pages that belong under each menu item, so the right one is highlighted
-  const AREA = {about: ['about', 'faculty', 'testimonies', 'academics', 'policies'], programmes: ['programmes', 'programme'], admissions: ['admissions', 'apply', 'waitlist', 'prospectus', 'offer', 'scholarship', 'sponsor', 'finder', 'info'], free: ['free', 'donate', 'help', 'verify'], blog: ['blog', 'post'], login: ['login', 'lecturer-login', 'register', 'forgot', 'reset', 'welcome']};
+  const AREA = {about: ['about', 'faculty', 'testimonies', 'academics', 'policies'], programmes: ['programmes', 'programme'], admissions: ['admissions', 'apply', 'waitlist', 'prospectus', 'offer', 'scholarship', 'sponsor', 'finder', 'info'], free: ['free', 'donate', 'help', 'verify'], blog: ['blog', 'post', 'author'], login: ['login', 'lecturer-login', 'register', 'forgot', 'reset', 'welcome']};
   const slug = (location.hash.slice(1).split('/')[1] || '').split('?')[0];
   const pageArea = cur === 'page' ? (['faq', 'calendar', 'payments', 'study-groups'].includes(slug) ? 'admissions' : 'about') : null;
   const isOn = r => { const k = r.split('/')[0]; return pageArea ? k === pageArea : k === cur || (AREA[k] || []).includes(cur); };

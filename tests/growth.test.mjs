@@ -351,4 +351,23 @@ test('spam guard: robots are turned away from public forms, and automatic emails
   assert.equal((await client()('POST', 'contact', msg, {headers: {'x-form-ms': '600000'}})).s, 200);
 });
 
+test('author pages: byline links to a bio and a list of the author\'s posts', async () => {
+  const pub = client();
+  const mk = await adminC('POST', 'admin/posts', {title: 'Author page test post', body: 'Some words for the test.', status: 'published', author: 'Kevin Ashwe'});
+  assert.equal(mk.s, 200, JSON.stringify(mk.j));
+  const sv = await adminC('PUT', 'admin/authors/kevin-ashwe', {name: 'Kevin Ashwe', role: 'Founder', bio: 'Kevin trains **church workers**.'});
+  assert.equal(sv.s, 200);
+  assert.equal((await pub('PUT', 'admin/authors/kevin-ashwe', {name: 'X', bio: 'hack'})).s >= 400, true);
+  const a = await pub('GET', 'authors/kevin-ashwe');
+  assert.equal(a.j.name, 'Kevin Ashwe'); assert.equal(a.j.role, 'Founder'); assert.ok(a.j.posts.some(x => x.title === 'Author page test post'));
+  assert.equal((await pub('GET', 'authors/nobody-here')).s, 404);
+  const page = await (await fetch(base + '/blog/author/kevin-ashwe')).text();
+  assert.match(page, /<h1>Kevin Ashwe<\/h1>/); assert.match(page, /<b>church workers<\/b>/); assert.match(page, /Author page test post/); assert.match(page, /ProfilePage/);
+  const slug = a.j.posts.find(x => x.title === 'Author page test post').slug;
+  const art = await (await fetch(base + '/blog/' + slug)).text();
+  assert.match(art, /By <a href="\/blog\/author\/kevin-ashwe" rel="author">Kevin Ashwe<\/a>/);
+  assert.match(await (await fetch(base + '/sitemap.xml')).text(), /\/blog\/author\/kevin-ashwe/);
+  assert.equal((await fetch(base + '/blog/author/nobody-here')).status, 404);
+});
+
 test('shutdown', () => srv.close());

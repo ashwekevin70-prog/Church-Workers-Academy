@@ -97,6 +97,12 @@ F.testimony = async d => { await api('testimonies', 'POST', d); toast('Thank you
 // ---------- the blog ----------
 const postCard = x => `<a class="card post-card" href="#post/${esc(x.slug)}">${x.cover ? `<img src="${esc(x.cover)}" alt="" loading="lazy">` : ''}<span class="small muted">${window.CWA.fdate(x.published_at)}${x.author ? ' &middot; ' + esc(x.author) : ''}</span><h3>${esc(x.title)}</h3><p>${esc(x.excerpt)}</p><span class="small">Read more</span></a>`;
 let blogPage = 0;
+const authorSlug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
+// an author's page: their bio and all their articles
+P.author = async s => {
+  const a = await api('authors/' + encodeURIComponent(s || ''));
+  view(`<p><a href="#blog">&larr; All posts</a></p><h1>${esc(a.name)}</h1>${a.role ? `<p class="lede">${esc(a.role)}</p>` : ''}${a.bio ? `<div class="article">${md(a.bio)}</div>` : ''}<h2>Articles by ${esc(a.name)} (${a.posts.length})</h2>${a.posts.length ? `<div class="grid posts">${a.posts.map(postCard).join('')}</div>` : '<p class="muted">No articles yet.</p>'}`);
+};
 P.blog = async () => {
   const pg = blogPage, r = await api('posts?page=' + pg);
   view(`<h1>Blog</h1><p class="muted">Teaching, news and encouragement for those who serve.</p>${r.posts.length ? `<div class="grid posts">${r.posts.map(postCard).join('')}</div>` : '<p class="muted">No posts yet. Check back soon.</p>'}<p class="row">${pg > 0 ? '<button class="btn alt sm" data-act="blogpg" data-v="-1">Newer posts</button>' : ''}${r.more ? '<button class="btn alt sm" data-act="blogpg" data-v="1">Older posts</button>' : ''}</p>`);
@@ -105,7 +111,7 @@ A.blogpg = t => { blogPage = Math.max(0, blogPage + Number(t.dataset.v)); window
 P.post = async id => {
   const x = await api('posts/' + encodeURIComponent(id)), link = location.origin + '/blog/' + x.slug, enc = encodeURIComponent;
   const when = x.published_at ? new Date(String(x.published_at).replace(' ', 'T') + (/Z|[+-]\d\d:?\d\d$/.test(x.published_at) ? '' : 'Z')).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
-  view(`<article class="article"><div class="printref printtop">Church Workers Academy &middot; churchworkersacademy.com</div><p class="noprint"><a href="#blog">&larr; All posts</a></p><h1>${esc(x.title)}</h1><p class="small muted">${window.CWA.fdate(x.published_at)}${x.author ? ' &middot; ' + esc(x.author) : ''}</p>${x.cover ? `<img class="cover" src="${esc(x.cover)}" alt="">` : ''}${md(x.body)}
+  view(`<article class="article"><div class="printref printtop">Church Workers Academy &middot; churchworkersacademy.com</div><p class="noprint"><a href="#blog">&larr; All posts</a></p><h1>${esc(x.title)}</h1><p class="small muted">${window.CWA.fdate(x.published_at)}${x.author ? ` &middot; By <a href="#author/${authorSlug(x.author)}">${esc(x.author)}</a>` : ''}</p>${x.cover ? `<img class="cover" src="${esc(x.cover)}" alt="">` : ''}${md(x.body)}
 <div class="printref printend"><p><b>Source:</b> &ldquo;${esc(x.title)}&rdquo;. Church Workers Academy${when ? ', ' + when : ''}. ${esc(link)}</p><p>Church Workers Academy is the flagship online campus of The School of the Local Church. Read more articles and train to serve at churchworkersacademy.com</p></div>
 </article>${shareBox(x.title, link)}
 <div class="noprint">${x.more.length ? `<h2>More from the blog</h2><div class="grid posts">${x.more.map(postCard).join('')}</div>` : ''}<p><a class="btn" href="#programmes">See programmes</a> <a class="btn alt" href="#apply">Apply for admission</a></p></div>`);

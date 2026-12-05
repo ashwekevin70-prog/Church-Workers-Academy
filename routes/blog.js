@@ -9,14 +9,24 @@ import {cached, bust} from './auth.js';
 import {announce} from './seo.js';
 
 const ADMIN = ['admin'], DIR = path.join(ROOT, 'storage', 'blog'), PER = 12;
-const slugify = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
+export const slugify = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
 // a short plain summary taken from the text when the writer leaves the summary empty
 export const plain = s => String(s || '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[#*>_`-]+/g, ' ').replace(/\s+/g, ' ').trim();
 // the opening paragraphs only: headings, lists, quotes and pictures are left out
 const prose = s => plain(String(s || '').split('\n').filter(l => l.trim() && !/^(#|- |\d+\. |> |!\[)/.test(l.trim())).join(' '));
 export const summary = x => { const t = x.excerpt || prose(x.body) || plain(x.body); return t.length > 220 ? t.slice(0, 217).replace(/\s+\S*$/, '') + '...' : t; };
-const card = x => ({id: x.id, slug: x.slug, title: x.title, excerpt: summary(x), cover: x.cover ? `/api/blog/cover/${x.id}?v=${encodeURIComponent(x.cover)}` : '', author: x.author, published_at: x.published_at || x.created});
+const card = x => ({id: x.id, slug: x.slug, title: x.title, excerpt: summary(x), cover: x.cover ? `/api/blog/cover/${x.id}?v=${encodeURIComponent(x.cover)}` : '', author: x.author, author_slug: slugify(x.author || AUTHOR), published_at: x.published_at || x.created});
 const LIST = "SELECT id,slug,title,excerpt,body,cover,author,published_at,created,updated FROM posts WHERE status='published'";
+// an author's page: name, role and bio (written in Admin > Blog) and every article they published
+export function authorOf(slug) {
+  const posts = publishedPosts(500).filter(x => slugify(x.author || AUTHOR) === slug), row = get('SELECT * FROM authors WHERE slug=?', slug);
+  if (!posts.length && !row) return null;
+  return {slug, name: (posts[0] && (posts[0].author || AUTHOR)) || row.name, role: row ? row.role : '', bio: row ? row.bio : '', posts};
+}
+export const authorList = () => {
+  const names = new Map(); for (const x of publishedPosts(500)) { const n = x.author || AUTHOR; names.set(slugify(n), n); }
+  return [...names].map(([slug, name]) => ({slug, name}));
+};
 export const publishedPosts = (n = 200) => all(`${LIST} ORDER BY published_at DESC,id DESC LIMIT ?`, n);
 
 function uniqueSlug(want, id) {
@@ -84,6 +94,7 @@ export default function (r) {
     const more = all(`${LIST} AND id<>? ORDER BY published_at DESC,id DESC LIMIT 3`, x.id).map(card);
     return {...card(x), body: x.body, more};
   });
+  r('GET', 'authors/:s', null, c => { const a = authorOf(slugify(c.p[0])); if (!a) bad('This author has no articles yet', 404); return {...a, posts: a.posts.map(card)}; });
   r('GET', 'blog/cover/:id', null, c => serve((get("SELECT cover FROM posts WHERE id=? AND status='published'", Number(c.p[0])) || {}).cover));
   r('GET', 'blog/img/:s', null, c => { if (!/^img-[a-z0-9]+\.(png|jpg)$/.test(c.p[0])) bad('Not found', 404); return serve(c.p[0]); });
 
@@ -106,6 +117,17 @@ export default function (r) {
     audit(c.u.id, 'post-new', 'post:' + id, title); bust(); if (status === 'published') announce(['/blog/' + slug, '/blog']); return {id, slug, status};
   };
   r('POST', 'admin/posts', ADMIN, c => save(c, null));
+  // authors' bios
+  r('GET', 'admin/authors', ADMIN, () => {
+    const rows = new Map(all('SELECT * FROM authors').map(x => [x.slug, x])), names = new Map(all('SELECT DISTINCT author FROM posts').map(x => [slugify(x.author || AUTHOR), x.author || AUTHOR]));
+    if (!names.size) names.set(slugify(AUTHOR), AUTHOR);
+    return [...names].map(([slug, name]) => ({slug, name, role: (rows.get(slug) || {}).role || '', bio: (rows.get(slug) || {}).bio || ''}));
+  });
+  r('PUT', 'admin/authors/:s', ADMIN, c => {
+    const slug = slugify(c.p[0]), name = v(c.b.name, 100); if (!slug || !name) bad('Name the author');
+    run(`INSERT INTO authors(slug,name,role,bio,updated) VALUES(?,?,?,?,CURRENT_TIMESTAMP) ON CONFLICT(slug) DO UPDATE SET name=excluded.name,role=excluded.role,bio=excluded.bio,updated=CURRENT_TIMESTAMP`, slug, name, v(c.b.role, 120), v(c.b.bio, 4000));
+    audit(c.u.id, 'author-bio', 'author:' + slug); bust(); announce(['/blog/author/' + slug]); return {ok: true};
+  });
   r('PUT', 'admin/posts/:id', ADMIN, c => save(c, post(c)));
   r('DELETE', 'admin/posts/:id', ADMIN, c => {
     const x = post(c); if (x.cover) fs.unlink(path.join(DIR, path.basename(x.cover)), () => {});
