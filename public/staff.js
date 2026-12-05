@@ -188,12 +188,12 @@ ${fld('google_verify', 'Google Search Console code', {val: seo.google_verify, hi
 <p><button class="btn">Save</button></p></form>`);
     return;
   }
-  const x = arg === 'new' ? {title: '', slug: '', excerpt: '', body: '', status: 'draft', author: U().name, cover: ''} : await api('admin/posts/' + Number(arg));
+  const x = arg === 'new' ? {title: '', slug: '', excerpt: '', body: '', status: 'draft', author: 'Kevin Ashwe', cover: ''} : await api('admin/posts/' + Number(arg));
   view(`<p><a href="#blogadmin">&larr; All posts</a></p><h1>${x.id ? 'Edit post' : 'New post'}</h1>
 <form class="card" data-form="postsave"><input type="hidden" name="id" value="${x.id || ''}">${fld('title', 'Title', {req: 1, val: x.title})}${fld('body', 'Text', {area: 1, rows: 18, val: x.body})}
 <p class="row"><label class="btn alt sm" style="margin:0">Add a picture<input type="file" accept="image/png,image/jpeg" data-blogimg hidden></label> <span id="imgst" class="small muted"></span></p>${HELP}
 ${fld('excerpt', 'Summary (optional)', {area: 1, rows: 2, val: x.excerpt, hint: 'One or two sentences shown on the blog list and when the post is shared. Left empty, the start of the text is used.'})}
-${fld('author', 'Written by', {val: x.author})}${fld('slug', 'Web address (optional)', {val: x.slug, hint: 'The end of the post\'s link, for example why-we-serve. Left empty, it is made from the title.'})}
+${fld('author', 'Written by', {val: x.author, hint: 'Kevin Ashwe unless you type another name.'})}${fld('slug', 'Web address (optional)', {val: x.slug, hint: 'The end of the post\'s link, for example why-we-serve. Left empty, it is made from the title.'})}
 ${sel('status', 'Status', [['draft', 'Draft (not public)'], ['published', 'Published']], x.status)}
 <p class="row"><button class="btn">Save</button>${x.id && x.status === 'published' ? `<a class="btn alt" href="#post/${esc(x.slug)}">View post</a>` : ''}</p></form>
 <div class="card"><h3>Cover picture</h3>${x.id ? `${x.cover ? `<img src="${esc(x.cover)}" alt="" style="max-width:100%;max-height:220px;border-radius:6px"><p><button class="btn alt sm" data-act="postcoverrm" data-id="${x.id}">Remove the cover</button></p>` : '<p class="small muted">No cover yet. A wide picture works best (for example 1200 by 630).</p>'}<input type="file" accept="image/png,image/jpeg" data-postcover="${x.id}"><div id="covst" class="small"></div>` : '<p class="small muted">Save the post first, then add a cover picture.</p>'}</div>`);

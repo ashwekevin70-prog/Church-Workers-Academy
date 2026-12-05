@@ -37,12 +37,14 @@ const post = c => get('SELECT * FROM posts WHERE id=?', Number(c.p[0])) || bad('
 
 // The Academy's own articles, each published once when the school's site first runs a version that has it.
 // If the admin later edits or deletes one, it is never put back.
-const FIRST = {slug: 'a-church-is-only-as-strong-as-its-workers', title: 'A Church Is Only as Strong as Its Workers', author: 'The School of the Local Church',
+// every article is by Kevin Ashwe unless the admin types another name in "Written by"
+export const AUTHOR = 'Kevin Ashwe';
+const FIRST = {slug: 'a-church-is-only-as-strong-as-its-workers', title: 'A Church Is Only as Strong as Its Workers', author: AUTHOR,
   excerpt: 'Most visitors meet your workers long before they meet your pastor. Here is why training the people who serve matters, and where to begin.', flag: 'first_post_done'};
 const SEEDS = [FIRST,
-  {slug: 'from-volunteer-to-faithful-servant', title: 'From Volunteer to Faithful Servant: What God Looks For in a Church Worker', author: 'The School of the Local Church',
+  {slug: 'from-volunteer-to-faithful-servant', title: 'From Volunteer to Faithful Servant: What God Looks For in a Church Worker', author: AUTHOR,
     excerpt: 'Every church has volunteers. Fewer have servants. What Elisha, Joshua and Timothy teach us about faithful service, and how to grow from one to the other.', flag: 'post_seed_2'},
-  {slug: 'is-church-attendance-compulsory', title: 'Is Church Attendance Compulsory? What the Bible Really Says', author: 'The School of the Local Church',
+  {slug: 'is-church-attendance-compulsory', title: 'Is Church Attendance Compulsory? What the Bible Really Says', author: AUTHOR,
     excerpt: 'Going to church does not save anyone. So is attendance compulsory? An honest look at what Scripture says, what you miss when you are absent, and why it matters even more for church workers.', flag: 'post_seed_3'}];
 const postFile = slug => path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'lib', 'posts', slug + '.md');
 export function ensureFirstPost() {
@@ -92,7 +94,7 @@ export default function (r) {
   const save = (c, x) => {
     const b = c.b, title = v(b.title, 160), body = v(b.body, 60000), status = b.status === 'draft' ? 'draft' : 'published';
     if (title.length < 2) bad('Give the post a title'); if (status === 'published' && body.length < 2) bad('Write the post before publishing it');
-    const slug = uniqueSlug(v(b.slug, 80) || title, x && x.id), excerpt = v(b.excerpt, 300), author = v(b.author, 100) || c.u.name;
+    const slug = uniqueSlug(v(b.slug, 80) || title, x && x.id), excerpt = v(b.excerpt, 300), author = v(b.author, 100) || AUTHOR;
     if (x) {
       const pub = status === 'published' && !x.published_at ? new Date().toISOString().slice(0, 19).replace('T', ' ') : x.published_at;
       run('UPDATE posts SET title=?,slug=?,excerpt=?,body=?,status=?,author=?,published_at=?,updated=CURRENT_TIMESTAMP WHERE id=?', title, slug, excerpt, body, status, author, pub, x.id);
