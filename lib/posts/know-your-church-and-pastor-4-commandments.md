@@ -1,3 +1,5 @@
+A house without order cannot hold a harvest. God sets His Church in order through the instructions of those He has placed over it. Workers must know those commands and keep within them, whether they are given to the whole Church or to them personally.
+
 This is part 4 of Know Your Church and Pastor. So far we have seen that you must know your Pastor's [doctrines](/blog/know-your-church-and-pastor-1-doctrines), his [traditions](/blog/know-your-church-and-pastor-2-traditions) and his [ways](/blog/know-your-church-and-pastor-3-ways). Now we look at his commandments.
 
 ## 4. Know His Commandments

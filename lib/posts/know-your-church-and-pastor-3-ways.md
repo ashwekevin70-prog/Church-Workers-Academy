@@ -1,3 +1,5 @@
+Every Church is going somewhere, and there is a way to get there. Your Pastor has a course of conduct and a manner of doing things that carries the vision. A worker who doesn't know those ways will labour hard and still pull against the house.
+
 This is part 3 of Know Your Church and Pastor. We have seen that you must know your Pastor's [doctrines](/blog/know-your-church-and-pastor-1-doctrines) and his [traditions](/blog/know-your-church-and-pastor-2-traditions). Now we look at his ways.
 
 ## 3. Know His Ways

@@ -104,14 +104,14 @@ export function ensureFirstPost() {
 // earlier versions of seeded articles: a copy still in one of these words is brought up to date; a copy the admin edited is left alone
 const OLD = {
   [FIRST.slug]: ['37c52ef631a90ff3896e4a7bda0b4d719e31107bf82f791f7e4f569f44faf70a'],
-  // Know Your Church and Pastor before each part ended with the Academy advert
+  // Know Your Church and Pastor before each part ended with the Academy advert, then before parts 2 to 7 had their own intro
   'know-your-church-and-pastor-1-doctrines': ['74bfd7719dbbd76d1e6ebe0629f2f9d0194d2228c569d9207d2ce2503d40f6d2'],
-  'know-your-church-and-pastor-2-traditions': ['12b92ac3a5b08aa3d00783affdb07b67469b90b90b5f2fb70a4feb7df0a64748'],
-  'know-your-church-and-pastor-3-ways': ['72c4444589e48a6f14cd072285f451a177c88415b102efff23bad1353801c673'],
-  'know-your-church-and-pastor-4-commandments': ['9fa87eb9f36062cba6288bdce8a7868be2e3048877ae6433ec219db61abcf37b'],
-  'know-your-church-and-pastor-5-judgments': ['d13305e241510283c4e4bf84c4beadec3d5e5ba91a3fb092d1442dedf2ed3633'],
-  'know-your-church-and-pastor-6-steps': ['2f3638d841da2060a3622d1ab62e7c8e329788ce124a3fb571c2a4e8a045cd7d'],
-  'know-your-church-and-pastor-7-rules': ['8422c29a82c4416333667ec89b5646a0650bc456adf0d5a81e39b0d8642ea981'],
+  'know-your-church-and-pastor-2-traditions': ['b5f25b849472074df73eec708845055faba9f6cff613873cff426e4819bf2615', '12b92ac3a5b08aa3d00783affdb07b67469b90b90b5f2fb70a4feb7df0a64748'],
+  'know-your-church-and-pastor-3-ways': ['f8da5b7af1c0a02260cdbf310dd661ae8e4f157ead0c08647ad63648e1ec5db4', '72c4444589e48a6f14cd072285f451a177c88415b102efff23bad1353801c673'],
+  'know-your-church-and-pastor-4-commandments': ['6193d27043c673423558e4f37ecf34d3834852bb6c571408d450190bace3ed4e', '9fa87eb9f36062cba6288bdce8a7868be2e3048877ae6433ec219db61abcf37b'],
+  'know-your-church-and-pastor-5-judgments': ['cdb8157c295c68006be5a38481ade0dbaca0bd02d930a4b22aa819c017b6590e', 'd13305e241510283c4e4bf84c4beadec3d5e5ba91a3fb092d1442dedf2ed3633'],
+  'know-your-church-and-pastor-6-steps': ['0d1e1ee7ae394701f8a5280600fcedf60b5bd781148a30798fc7a94549dba636', '2f3638d841da2060a3622d1ab62e7c8e329788ce124a3fb571c2a4e8a045cd7d'],
+  'know-your-church-and-pastor-7-rules': ['db59e2334059fde38649a03e0ee21145caa37a71f1a96a40f8e448b59e935a89', '8422c29a82c4416333667ec89b5646a0650bc456adf0d5a81e39b0d8642ea981'],
 };
 export function updateFirstPost() {
   if (process.env.SEED_SAMPLE === '1') return;

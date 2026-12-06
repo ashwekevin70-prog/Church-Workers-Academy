@@ -1,3 +1,5 @@
+Every house has things that are handed down. What was delivered to you is meant to be kept, not reshaped by every new voice. A worker who ignores the traditions of the house will walk disorderly, even with good intentions.
+
 This is part 2 of Know Your Church and Pastor. In [part 1](/blog/know-your-church-and-pastor-1-doctrines) we saw that you must know your Pastor's doctrines. Now we look at his traditions.
 
 ## 2. Know His Traditions

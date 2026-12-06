@@ -1,3 +1,5 @@
+God gives every ministry a measure and a boundary. Within it there is grace, fruit and reward. Outside it there is sweat without harvest. Every worker must know the rule of the house and the sphere God has placed him in.
+
 This is the last part of Know Your Church and Pastor. We have seen that you must know your Pastor's [doctrines](/blog/know-your-church-and-pastor-1-doctrines), [traditions](/blog/know-your-church-and-pastor-2-traditions), [ways](/blog/know-your-church-and-pastor-3-ways), [commandments](/blog/know-your-church-and-pastor-4-commandments), [judgments](/blog/know-your-church-and-pastor-5-judgments) and [steps](/blog/know-your-church-and-pastor-6-steps). Now we look at his rules.
 
 ## 7. Know His Rules

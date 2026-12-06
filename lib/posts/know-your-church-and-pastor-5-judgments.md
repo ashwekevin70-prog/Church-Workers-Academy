@@ -1,3 +1,5 @@
+Not every matter has a chapter and verse. Who to marry, where to live, how a programme should run. In such matters God still leads His Church, and He does it through the godly judgment of the man He has set over it.
+
 This is part 5 of Know Your Church and Pastor. We have seen that you must know your Pastor's [doctrines](/blog/know-your-church-and-pastor-1-doctrines), [traditions](/blog/know-your-church-and-pastor-2-traditions), [ways](/blog/know-your-church-and-pastor-3-ways) and [commandments](/blog/know-your-church-and-pastor-4-commandments). Now we look at his judgments.
 
 ## 5. Know His Judgments

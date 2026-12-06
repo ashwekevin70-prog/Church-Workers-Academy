@@ -1,3 +1,5 @@
+Your Pastor doesn't only teach with his mouth. He teaches with his life. The way he prays, gives, serves and walks with God leaves footprints, and those footprints are meant to be followed.
+
 This is part 6 of Know Your Church and Pastor. We have seen that you must know your Pastor's [doctrines](/blog/know-your-church-and-pastor-1-doctrines), [traditions](/blog/know-your-church-and-pastor-2-traditions), [ways](/blog/know-your-church-and-pastor-3-ways), [commandments](/blog/know-your-church-and-pastor-4-commandments) and [judgments](/blog/know-your-church-and-pastor-5-judgments). Now we look at his steps.
 
 ## 6. Know His Steps
