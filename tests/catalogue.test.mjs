@@ -86,6 +86,13 @@ test('the Know Your Church and Pastor series arrives as seven drafts, listed now
   assert.equal(get('SELECT body FROM posts WHERE slug=?', l[0].slug).body, l[0].body);
   run("UPDATE posts SET body='Edited by the admin.' WHERE slug=?", l[0].slug); updateFirstPost();
   assert.equal(get('SELECT body FROM posts WHERE slug=?', l[0].slug).body, 'Edited by the admin.');
+  // a part edited before the advert arrived keeps the edit and gets the advert in place of the old closing line, once
+  const edited = oldBody.replace('Find answers to your questions', 'An admin edit. Find answers to your questions').replace(/\n/g, '\r\n');
+  run('UPDATE posts SET body=? WHERE slug=?', edited, l[0].slug); (await import('../lib/core.js')).setSetting('kycp_advert_v1', ''); updateFirstPost();
+  const now = get('SELECT body FROM posts WHERE slug=?', l[0].slug).body;
+  assert.match(now, /An admin edit\./); assert.match(now, /## Raise Workers Who Know Their Pastor/); assert.doesNotMatch(now, /\*Pastor, share this with your workers\.\*/);
+  run('UPDATE posts SET body=? WHERE slug=?', edited, l[0].slug); updateFirstPost();
+  assert.equal(get('SELECT body FROM posts WHERE slug=?', l[0].slug).body, edited, 'it runs only once');
   run('UPDATE posts SET body=? WHERE slug=?', l[0].body, l[0].slug);
 });
 

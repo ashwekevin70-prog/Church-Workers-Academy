@@ -120,6 +120,20 @@ export function updateFirstPost() {
     if (!x || !fs.existsSync(f) || !hashes.includes(crypto.createHash('sha256').update(String(x.body)).digest('hex'))) continue;
     run('UPDATE posts SET body=?,updated=CURRENT_TIMESTAMP WHERE id=?', fs.readFileSync(f, 'utf8').trim(), x.id); bust();
   }
+  addSeriesAdvert();
+}
+// A part of Know Your Church and Pastor that was edited before the advert arrived keeps its edits: only its old closing line
+// is swapped for the advert from the file. Runs once, so an admin who later removes the advert does not get it back.
+function addSeriesAdvert() {
+  if (setting('kycp_advert_v1', '') === '1') return;
+  for (const x of all("SELECT id,slug,body FROM posts WHERE slug LIKE 'know-your-church-and-pastor-%'")) {
+    const f = postFile(x.slug), body = String(x.body);
+    if (!fs.existsSync(f) || body.includes('## Raise Workers Who Know Their Pastor')) continue;
+    const ad = /\n## Raise Workers Who Know Their Pastor[\s\S]*?\[Apply for admission\]\(\/#apply\)/.exec(fs.readFileSync(f, 'utf8'));
+    const end = /\r?\n\*Pastor, share this (?:series )?with your workers\.[^\n]*\*[ \t]*(?=\r?\n|$)/;
+    if (ad && end.test(body)) { run('UPDATE posts SET body=?,updated=CURRENT_TIMESTAMP WHERE id=?', body.replace(end, () => ad[0]), x.id); bust(); }
+  }
+  setSetting('kycp_advert_v1', '1');
 }
 
 export default function (r) {
