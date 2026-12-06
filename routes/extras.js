@@ -39,7 +39,7 @@ export default function (r) {
   });
   r('DELETE', 'qa/:id', 'any', c => {
     const q = get('SELECT * FROM qa WHERE id=?', Number(c.p[0])); if (!q) bad('Not found', 404);
-    if (q.user_id !== c.u.id && c.u.role === 'student') bad('Not allowed', 403);
+    if (q.user_id !== c.u.id && c.u.role === 'student') bad('This is not open to your account. If you think it should be, please contact the school.', 403);
     tx(() => { run('DELETE FROM qa WHERE parent_id=?', q.id); run('DELETE FROM qa WHERE id=?', q.id); }); return {ok: true};
   });
   r('GET', 'staff/questions', STAFF, c => all(`SELECT q.id,q.body,q.created,u.name,m.title AS module,p.title AS program FROM qa q JOIN users u ON u.id=q.user_id JOIN modules m ON m.id=q.module_id JOIN programs p ON p.id=m.program_id WHERE q.parent_id IS NULL AND NOT EXISTS(SELECT 1 FROM qa x JOIN users xu ON xu.id=x.user_id WHERE x.parent_id=q.id AND xu.role<>'student')${scope(c.u, 'p.id')} ORDER BY q.id LIMIT 100`));

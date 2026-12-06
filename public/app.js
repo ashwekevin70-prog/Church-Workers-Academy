@@ -31,7 +31,40 @@ async function api(p, m = 'GET', b) {
 }
 // spam guard: every form gets a hidden field only robots fill in, and remembers when it was shown. Both go with the request.
 const HP = '<div class="hpf" aria-hidden="true"><label>Leave this empty <input name="cwa_trap" tabindex="-1" autocomplete="off"></label></div>';
-const stamp = root => root.querySelectorAll('form[data-form]').forEach(f => { if (f.dataset.t) return; f.dataset.t = Date.now(); f.insertAdjacentHTML('beforeend', HP); });
+const stamp = root => root.querySelectorAll('form[data-form]').forEach(f => { if (f.dataset.t) return; f.dataset.t = Date.now(); f.noValidate = true; f.insertAdjacentHTML('beforeend', HP); });
+// Field checks: a field is checked when the person leaves it after typing, the message sits under the field,
+// and it clears as soon as they change it. Pressing the button checks everything and points to the first problem.
+const fieldMsg = el => {
+  const v = el.validity; if (v.valid) return '';
+  if (v.valueMissing) return el.type === 'checkbox' ? 'Tick this box to go on.' : el.tagName === 'SELECT' ? 'Choose one.' : 'Fill in this field.';
+  if (v.typeMismatch && el.type === 'email') return 'Enter an email address, like name@example.com.';
+  if (v.typeMismatch) return 'Check the format of this field.';
+  if (v.tooShort) return `Use at least ${el.minLength} characters.`;
+  if (v.rangeUnderflow || v.rangeOverflow) return `Enter a number from ${el.min || 0}${el.max ? ' to ' + el.max : ''}.`;
+  return el.validationMessage || 'Check this field.';
+};
+const errAnchor = el => el.closest('label.chk') || el.closest('.pw') || el;
+function showFieldErr(el, msg) {
+  clearFieldErr(el); if (!msg) return;
+  const id = 'err_' + (el.id || el.name || Math.random().toString(36).slice(2)), p = document.createElement('p');
+  p.className = 'ferr'; p.id = id; p.textContent = msg; errAnchor(el).insertAdjacentElement('afterend', p);
+  el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', id);
+}
+function clearFieldErr(el) {
+  const n = errAnchor(el).nextElementSibling; if (n && n.classList.contains('ferr')) n.remove();
+  el.removeAttribute('aria-invalid'); if ((el.getAttribute('aria-describedby') || '').startsWith('err_')) el.removeAttribute('aria-describedby');
+}
+const checkable = el => el.willValidate && el.name !== 'cwa_trap' && (el.offsetParent !== null || el.type === 'checkbox');
+document.addEventListener('input', e => { const el = e.target; if (!el.closest || !el.closest('form[data-form]')) return; el.dataset.dirty = '1'; if (el.getAttribute('aria-invalid')) clearFieldErr(el); });
+document.addEventListener('change', e => { const el = e.target; if (el.closest && el.closest('form[data-form]') && el.getAttribute('aria-invalid') && el.validity.valid) clearFieldErr(el); });
+document.addEventListener('focusout', e => { const el = e.target; if (!el.closest || !el.closest('form[data-form]') || !el.dataset.dirty || !checkable(el)) return; showFieldErr(el, fieldMsg(el)); });
+function checkForm(f) {
+  const bad = [...f.elements].filter(el => checkable(el) && !el.validity.valid);
+  for (const el of f.elements) if (el.getAttribute && el.getAttribute('aria-invalid') && el.validity.valid) clearFieldErr(el);
+  for (const el of bad) showFieldErr(el, fieldMsg(el));
+  if (bad.length) { bad[0].focus(); toast(bad.length === 1 ? 'One field needs attention. It is marked below.' : `${bad.length} fields need attention. They are marked below.`, true); }
+  return !bad.length;
+}
 let formGuard = null;
 // the Cloudflare human check (only when its keys are set)
 const humanBox = () => cfg.turnstile ? `<div class="cf-turnstile" data-sitekey="${esc(cfg.turnstile)}" style="margin-top:10px"></div>` : '';
@@ -130,6 +163,7 @@ document.addEventListener('click', async e => {
 A.menu = t => { const open = $('#nav').classList.toggle('open'); t.setAttribute('aria-expanded', String(open)); };
 document.addEventListener('submit', async e => {
   const f = e.target.closest('form[data-form]'); if (!f) return; e.preventDefault();
+  if (!checkForm(f)) return;
   const fn = F[f.dataset.form]; if (!fn) return;
   const btn = f.querySelector('button:not([type=button])'); if (btn) btn.disabled = true;
   try { const d = Object.fromEntries(new FormData(f)); f.querySelectorAll('input[type=checkbox][name]').forEach(c => { if (!c.closest('[data-multi]')) d[c.name] = c.checked; }); formGuard = {ms: f.dataset.t ? Date.now() - Number(f.dataset.t) : 600000, hp: d.cwa_trap || ''}; delete d.cwa_trap; await fn(d, f); }
@@ -157,12 +191,13 @@ P.home = () => view(`<div class="hero"><span class="tag">Online Bible school</sp
 
 P.programmes = async () => {
   const ps = await api('programs'), lv = ST.lv || 'all', f = lv === 'all' ? ps : ps.filter(p => p.level === lv);
-  view(`<h1>Programmes</h1><div class="chips">${['all', 'free', 'certificate', 'diploma', 'advanced diploma', 'executive diploma'].map(l => `<button class="${l === lv ? 'on' : ''}" data-act="level" data-v="${l}">${l === 'all' ? 'All' : l === 'free' ? 'Free' : l[0].toUpperCase() + l.slice(1) + 's'}</button>`).join('')}</div><div class="grid" style="margin-top:14px">${f.map(p => `<div class="card"><span class="tag">${esc(p.level)}</span>${p.auto_admit && !p.require_docs && !p.prereq ? '<span class="tag green">Open entry</span>' : ''}<h3>${esc(p.title)}</h3><p class="muted">${esc(p.duration)}</p>${p.prereq ? `<p class="small muted">Requires: ${esc(p.prereq)}</p>` : ''}<p><b>${p.fee ? money(p.fee) : 'Free'}</b></p><p>${p.fee ? `<a class="btn sm" href="#apply/${p.id}">Apply</a>` : '<a class="btn sm" href="#free">Start free</a>'} <a class="btn alt sm" href="#programme/${p.id}">Details</a></p></div>`).join('')}</div>`);
+  const lvs = ['all', ...new Set(ps.map(p => p.level))];
+  view(`<h1>Programmes</h1><div class="chips">${lvs.map(l => `<button class="${l === lv ? 'on' : ''}" aria-pressed="${l === lv}" data-act="level" data-v="${esc(l)}">${l === 'all' ? 'All' : l === 'free' ? 'Free' : esc(l[0].toUpperCase() + l.slice(1)) + 's'}</button>`).join('')}</div><div class="grid" style="margin-top:14px">${f.length ? '' : '<p>No programmes at this level right now. <a href="#finder">Find my course</a>, or choose All above.</p>'}${f.map(p => `<div class="card"><span class="tag">${esc(p.level)}</span>${p.auto_admit && !p.require_docs && !p.prereq ? '<span class="tag green">Open entry</span>' : ''}<h2 class="h3">${esc(p.title)}</h2><p class="muted">${esc(p.duration)}</p>${p.prereq ? `<p class="small muted">Requires: ${esc(p.prereq)}</p>` : ''}<p><b>${p.fee ? money(p.fee) : 'Free'}</b></p><p>${p.fee ? `<a class="btn sm cta" href="#apply/${p.id}">Apply</a>` : '<a class="btn sm" href="#free">Start free</a>'} <a class="btn alt sm" href="#programme/${p.id}">Details</a></p></div>`).join('')}</div>`);
 };
 A.level = t => { ST.lv = t.dataset.v; render(); };
 P.programme = async id => {
   const p = await api('programs/' + id);
-  view(`<p><a href="#programmes">&larr; All programmes</a></p><h1>${esc(p.title)}</h1><p><span class="tag">${esc(p.level)}</span> <span class="tag">${esc(p.duration)}</span> <span class="tag green">${money(p.fee)}</span></p>${p.about ? md(p.about) : ''}<h2>Modules</h2>${table(['#', 'Module'], p.modules.map(m => [m.pos, esc(m.title)]))}<p class="muted small">Pass mark: ${p.pass_mark}%. ${p.require_docs ? 'Credentials are required with your application.' : ''}</p><p><a class="btn" href="#apply/${p.id}">Apply for this programme</a> <a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(p.title + ' at Church Workers Academy: ' + location.origin + '/p/' + p.id)}">Share on WhatsApp</a></p>`);
+  view(`<p><a href="#programmes">&larr; All programmes</a></p><h1>${esc(p.title)}</h1><p><span class="tag">${esc(p.level)}</span> <span class="tag">${esc(p.duration)}</span> <span class="tag green">${money(p.fee)}</span></p>${p.about ? md(p.about) : ''}<h2>Modules</h2>${table(['#', 'Module'], p.modules.map(m => [m.pos, esc(m.title)]))}<p class="muted small">Pass mark: ${p.pass_mark}%. ${p.require_docs ? 'Credentials are required with your application.' : ''}</p><p><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(p.title + ' at Church Workers Academy: ' + location.origin + '/p/' + p.id)}">Share on WhatsApp</a></p>`);
 };
 P.page = async slug => { const p = await api('pages/' + encodeURIComponent(slug || 'about')); view(`<h1>${esc(p.title)}</h1>${md(p.body)}${slug === 'about' ? '<h2>From the blog</h2><div id="posts"></div><p><a href="#blog">Read the blog</a></p>' : ''}`); if (slug === 'about') { const r = await api('posts'); $('#posts').innerHTML = r.posts.slice(0, 3).map(x => `<p><a href="#post/${esc(x.slug)}"><b>${esc(x.title)}</b></a><br><span class="small muted">${fdate(x.published_at)}</span></p>`).join('') || '<p class="muted">No posts yet.</p>'; } };
 P.policies = async () => { const l = await api('policies'); view(`<h1>Policies</h1><p class="muted">The rules of the Academy, in one place. Every one of them applies to every student and member of staff.</p><a class="card" style="display:block;text-decoration:none;color:inherit" href="#page/student-rules"><h3>Student Rules and Regulations</h3><p class="muted small">The rules every student accepts. Keeping them is part of what qualifies you to graduate.</p></a><div class="grid">${l.map(x => `<a class="card" style="display:block;text-decoration:none;color:inherit" href="#page/${esc(x.slug)}"><h3>${esc(x.title)}</h3><p class="muted small">${esc(x.summary)}</p></a>`).join('')}</div>`); };
@@ -346,7 +381,7 @@ F.quiz = async (d, f) => {
   const msg = exam ? `You scored ${r.pct}% (${(r.grade && r.grade.letter) || gradeWord(r.pct)}). Your result is recorded.` : `You scored ${r.pct}%, which is ${r.marks} out of ${r.max} marks.${r.wrong && r.wrong.length ? ' Questions to review: ' + r.wrong.join(', ') + '.' : ''} ${r.left} attempt${r.left == 1 ? '' : 's'} left.`;
   toast(msg, false); await render(true);
 };
-A.work = t => { const m = findMod(t.dataset.id), a = m.assignments.find(x => x.no == (t.dataset.no || 1)) || m.assignments[0]; modal(`${m.title}: assignment ${a.no}`, `<form data-form="work"><input type="hidden" name="module_id" value="${m.id}"><input type="hidden" name="assignment_no" value="${a.no}"><p><b>${esc(a.title)}</b> (${a.marks} marks)</p>${md(a.brief)}${fld('body', 'Your answer', {area: 1, rows: 9, req: 1})}<p><button class="btn">Submit</button></p></form>`); };
+A.work = t => { const m = findMod(t.dataset.id), a = m.assignments.find(x => x.no == (t.dataset.no || 1)) || m.assignments[0]; modal(`${m.title}: assignment ${a.no}`, `<form data-form="work"><input type="hidden" name="module_id" value="${m.id}"><input type="hidden" name="assignment_no" value="${a.no}"><p><b>${esc(a.title)}</b> (${a.marks} marks)</p>${md(a.brief)}${fld('body', 'Your answer', {area: 1, rows: 9, req: 1})}<p><button class="btn">Send my answer</button></p></form>`); };
 F.work = async d => { await api('learn/submit', 'POST', {module_id: +d.module_id, assignment_no: +d.assignment_no || 1, body: d.body}); closeModal(); toast('Submitted. Your lecturer will grade it online.'); render(true); };
 // handouts open inside the page and cannot be downloaded; the student's name is printed faintly across the page
 A.read = async t => {

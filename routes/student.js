@@ -305,7 +305,7 @@ export default function (r) {
   });
   r('DELETE', 'forum/:id', 'any', c => {
     alum(c); const f = get('SELECT * FROM forum WHERE id=?', Number(c.p[0])); if (!f) bad('Not found', 404);
-    if (f.user_id !== c.u.id && c.u.role === 'student') bad('Not allowed', 403);
+    if (f.user_id !== c.u.id && c.u.role === 'student') bad('This is not open to your account. If you think it should be, please contact the school.', 403);
     tx(() => { run('DELETE FROM forum WHERE parent_id=?', f.id); run('DELETE FROM forum WHERE id=?', f.id); }); return {ok: true};
   });
   r('POST', 'forum/:id/pin', ['admin', 'lecturer'], c => { run('UPDATE forum SET pinned=1-pinned WHERE id=? AND parent_id IS NULL', Number(c.p[0])); return {ok: true}; });

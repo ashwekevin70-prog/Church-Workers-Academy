@@ -19,7 +19,7 @@ try:
     # the public site must not reveal an admin door
     pub = ac.new_page(); pub.goto(B+'/'); pub.wait_for_selector('.front'); html=pub.content()
     assert 'e2e-secret-door' not in html and 'Administrator sign in' not in html; pub.goto(B+'/admin'); pub.wait_for_selector('.front'); assert pub.locator('#f').count()==0; step('no admin link or page on the public site')
-    pub.goto(B+'/#login'); pub.fill('#f_email','admin@example.org'); pub.fill('#f_password','ChangeMe123!'); pub.click('form[data-form=login] button'); pub.wait_for_selector('#toast.bad'); assert 'Wrong email or password' in pub.inner_text('#toast'); step('student portal refuses admin credentials')
+    pub.goto(B+'/#login'); pub.fill('#f_email','admin@example.org'); pub.fill('#f_password','ChangeMe123!'); pub.click('form[data-form=login] button'); pub.wait_for_selector('#toast.bad'); assert 'email and password do not match' in pub.inner_text('#toast'); step('student portal refuses admin credentials')
     pub.goto(B+'/#lecturer-login'); pub.wait_for_selector('h1:has-text("Lecturer portal")'); step('lecturer portal page')
     adm.goto(B+'/e2e-secret-door'); adm.wait_for_selector('h1:has-text("Administrator sign in")'); adm.fill('#e','admin@example.org'); adm.fill('#p','ChangeMe123!'); adm.click('#f button')
     adm.wait_for_selector('text=Dashboard'); step('admin signs in through the secret address')

@@ -64,7 +64,7 @@ export default function (r) {
     const fail = (why) => {
       if (mine) { const n = (row.fail_count || 0) + 1; run('UPDATE users SET fail_count=?,locked_until=? WHERE id=?', n, n >= 8 ? Date.now() + o.lockMin * 60e3 : 0, row.id); }
       if (admin) audit(0, 'admin-signin-failed', c.ip, why + ' ' + email);
-      bad(why === 'code' ? 'Wrong 2-step code' : 'Wrong email or password', 401);
+      bad(why === 'code' ? 'That 2-step code did not work. Open your authenticator app and enter the newest code.' : 'That email and password do not match. Check both and try again, or choose Forgot password.', 401);
     };
     // a student the school has removed: only someone who knows the password is told, so nobody can probe which emails exist
     if (row && row.removed_at && roles.includes(row.role) && await checkPw(String(c.b.password || ''), row.pass)) bad('This account has been closed. Please contact the school and we will reopen it.', 403);
@@ -109,7 +109,7 @@ export default function (r) {
   r('POST', 'change-password', 'any', async c => {
     throttle('cp:' + c.u.id, 8, 3600e3);
     const row = get('SELECT pass FROM users WHERE id=?', c.u.id), next = String(c.b.next || '');
-    if (!(await checkPw(String(c.b.current || ''), row.pass))) bad('Your current password is wrong', 401);
+    if (!(await checkPw(String(c.b.current || ''), row.pass))) bad('That is not the current password. Check it and try again.', 401);
     if (!pwOk(next)) bad('Choose a new password of 8 to 200 characters');
     run('UPDATE users SET pass=?,token_ver=token_ver+1 WHERE id=?', await hashPw(next), c.u.id); dropUser(c.u.id);
     const u = get('SELECT id,token_ver,role FROM users WHERE id=?', c.u.id); c.headers['Set-Cookie'] = cookieFor(sign(u), u.role); return {ok: true};
@@ -123,7 +123,7 @@ export default function (r) {
   r('POST', '2fa/enable', 'any', c => { const row = get('SELECT totp_secret FROM users WHERE id=?', c.u.id); if (!row.totp_secret || !totpOk(row.totp_secret, c.b.code)) bad('That code is not right. Check your authenticator app.'); run('UPDATE users SET totp_on=1 WHERE id=?', c.u.id); dropUser(c.u.id); return {ok: true}; });
   r('POST', '2fa/disable', 'any', async c => {
     const row = get('SELECT pass,totp_secret FROM users WHERE id=?', c.u.id);
-    if (!(await checkPw(String(c.b.password || ''), row.pass)) || !totpOk(row.totp_secret, c.b.code)) bad('Password or code is wrong', 401);
+    if (!(await checkPw(String(c.b.password || ''), row.pass)) || !totpOk(row.totp_secret, c.b.code)) bad('The password or code does not match. Check both and try again.', 401);
     run("UPDATE users SET totp_on=0,totp_secret='' WHERE id=?", c.u.id); dropUser(c.u.id); return {ok: true};
   });
 
@@ -137,7 +137,7 @@ export default function (r) {
   });
   r('POST', 'me/delete-request', 'any', async c => {
     const row = get('SELECT pass FROM users WHERE id=?', c.u.id);
-    if (!(await checkPw(String(c.b.password || ''), row.pass))) bad('Password is wrong', 401);
+    if (!(await checkPw(String(c.b.password || ''), row.pass))) bad('That password does not match. Check it and try again.', 401);
     run('INSERT INTO messages(name,email,body) VALUES(?,?,?)', c.u.name, c.u.email, 'ACCOUNT DELETION REQUEST for user #' + c.u.id);
     audit(c.u.id, 'delete-request', 'user:' + c.u.id); return {ok: true};
   });

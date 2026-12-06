@@ -45,7 +45,7 @@ test('an administrator can remove a student, the record is kept, and the student
   assert.equal((await admin('POST', `admin/users/${uid}/remove`, {reason: 'again'})).s, 409, 'cannot remove twice');
 
   assert.equal((await s('GET', 'learn/dashboard')).s, 401, 'the old session stops working');
-  const wrong = await client()('POST', 'login', {email: 'back@t.org', password: 'not-the-password'}); assert.equal(wrong.s, 401); assert.match(wrong.j.error, /Wrong email or password/);
+  const wrong = await client()('POST', 'login', {email: 'back@t.org', password: 'not-the-password'}); assert.equal(wrong.s, 401); assert.match(wrong.j.error, /email and password do not match/);
   const right = await client()('POST', 'login', {email: 'back@t.org', password: 'password123'}); assert.equal(right.s, 403); assert.match(right.j.error, /closed/);
   const again = await client()('POST', 'register', {name: 'Returning Student', email: 'back@t.org', password: 'password123', consent: true}); assert.equal(again.s, 409); assert.match(again.j.error, /closed/);
 

@@ -48,7 +48,7 @@ export default function (r) {
   });
   r('POST', 'staff/applications/:id/decide', STAFF, c => {
     const a = get('SELECT * FROM applications WHERE id=?', Number(c.p[0])); if (!a) bad('Not found', 404);
-    if (!canProg(c.u, a.program_id)) bad('Not allowed', 403);
+    if (!canProg(c.u, a.program_id)) bad('This is not open to your account. If you think it should be, please contact the school.', 403);
     if (a.status !== 'submitted') bad('This application was already decided');
     const prog = get('SELECT * FROM programs WHERE id=?', a.program_id), user = userOf(a.user_id), note = v(c.b.note, 500);
     if (c.b.status === 'rejected') {
@@ -60,7 +60,7 @@ export default function (r) {
   });
   r('GET', 'staff/docs/:id', STAFF, c => {
     const d = get('SELECT * FROM user_docs WHERE id=?', Number(c.p[0])); if (!d) bad('Not found', 404);
-    if (c.u.role !== 'admin' && !get(`SELECT 1 AS ok FROM applications a WHERE a.user_id=?${scope(c.u, 'a.program_id')} LIMIT 1`, d.user_id)) bad('Not allowed', 403);
+    if (c.u.role !== 'admin' && !get(`SELECT 1 AS ok FROM applications a WHERE a.user_id=?${scope(c.u, 'a.program_id')} LIMIT 1`, d.user_id)) bad('This is not open to your account. If you think it should be, please contact the school.', 403);
     const f = path.join(ROOT, 'storage', 'docs', path.basename(d.file)); if (!fs.existsSync(f)) bad('File missing', 404);
     return new Raw({type: {pdf: 'application/pdf', jpg: 'image/jpeg', png: 'image/png'}[d.mime] || 'application/octet-stream', stream: fs.createReadStream(f), headers: {'Content-Disposition': `inline; filename="${d.orig.replace(/[^\w.\- ]/g, '')}"`, 'Cache-Control': 'private, no-store'}});
   });
@@ -78,7 +78,7 @@ export default function (r) {
   r('GET', 'staff/students/:id', STAFFD, c => {
     const id = Number(c.p[0]), u = get('SELECT id,name,known_as,email,student_no,phone,country,church,created,email_verified,active,removed_at,removed_reason FROM users WHERE id=?', id); if (!u) bad('Not found', 404);
     const enr = all(`SELECT e.*,p.title,cert.serial,cert.status AS cert_status,cert.reason AS cert_reason FROM enrollments e JOIN programs p ON p.id=e.program_id LEFT JOIN certificates cert ON cert.enrollment_id=e.id WHERE e.user_id=?${scope(c.u, 'e.program_id')} ORDER BY e.id DESC`, id).map(e => { const pr = progressOf(e.id, e.program_id); return {...e, ...pr, review: (get('SELECT id,status FROM video_reviews WHERE enrollment_id=?', e.id) || null), pace: paceOf(e, pr.total, pr.done), mentor: e.mentor_id ? (get('SELECT name FROM users WHERE id=?', e.mentor_id) || {}).name || null : null}; });
-    if (c.u.role !== 'admin' && !enr.length) bad('Not allowed', 403);
+    if (c.u.role !== 'admin' && !enr.length) bad('This is not open to your account. If you think it should be, please contact the school.', 403);
     return {user: u, enrollments: enr, docs: all('SELECT id,orig,mime FROM user_docs WHERE user_id=?', id),
       payments: c.u.role === 'admin' ? all('SELECT kind,amount,ref,status,provider,created,paid_at FROM payments WHERE user_id=? ORDER BY id DESC', id) : []};
   });
@@ -163,7 +163,7 @@ export default function (r) {
   });
   r('POST', 'staff/grade', STAFF, c => {
     const s = get('SELECT s.*,m.program_id,m.title AS mt,e.user_id FROM submissions s JOIN modules m ON m.id=s.module_id JOIN enrollments e ON e.id=s.enrollment_id WHERE s.id=?', Number(c.b.id)); if (!s) bad('Not found', 404);
-    if (!canProg(c.u, s.program_id)) bad('Not allowed', 403);
+    if (!canProg(c.u, s.program_id)) bad('This is not open to your account. If you think it should be, please contact the school.', 403);
     const mod = get('SELECT * FROM modules WHERE id=?', s.module_id), prog = get('SELECT * FROM programs WHERE id=?', s.program_id), asg = assignmentsOf(mod, prog).find(x => x.no === (s.assignment_no || 1));
     if (!asg) bad('This course has no written assignments', 400);
     const sc = Number(c.b.score); if (!Number.isFinite(sc) || sc < 0 || sc > asg.marks) bad(`The mark must be from 0 to ${asg.marks}`);
@@ -188,10 +188,10 @@ export default function (r) {
     bust(); audit(c.u.id, 'program-edit', 'prog:' + id, f.title); return {ok: true};
   });
   r('POST', 'staff/programs/:id/modules', STAFF, c => {
-    const pid = Number(c.p[0]); if (!canProg(c.u, pid)) bad('Not allowed', 403);
+    const pid = Number(c.p[0]); if (!canProg(c.u, pid)) bad('This is not open to your account. If you think it should be, please contact the school.', 403);
     const id = Number(run('INSERT INTO modules(program_id,pos,title) VALUES(?,(SELECT COALESCE(MAX(pos),0)+1 FROM modules WHERE program_id=?),?)', pid, pid, v(c.b.title, 140) || 'New module').lastInsertRowid); return {id};
   });
-  const modOr404 = (c) => { const m = get('SELECT * FROM modules WHERE id=?', Number(c.p[0])); if (!m) bad('Not found', 404); if (!canProg(c.u, m.program_id)) bad('Not allowed', 403); return m; };
+  const modOr404 = (c) => { const m = get('SELECT * FROM modules WHERE id=?', Number(c.p[0])); if (!m) bad('Not found', 404); if (!canProg(c.u, m.program_id)) bad('This is not open to your account. If you think it should be, please contact the school.', 403); return m; };
   r('PUT', 'staff/modules/:id', STAFF, c => {
     const m = modOr404(c), b = c.b;
     for (const k of ['handout_url', 'video_url', 'audio_url', 'live_url']) if (b[k] && !isUrl(b[k])) bad(`${k.replace('_', ' ')} must start with https://`);
@@ -245,7 +245,7 @@ export default function (r) {
     pushTo(pushIds(aud, pid)).catch(() => {});
     audit(c.u.id, 'announce', 'ann:' + id, title); return {id, emails_queued: sent};
   });
-  r('DELETE', 'staff/announcements/:id', STAFF, c => { const a = get('SELECT * FROM announcements WHERE id=?', Number(c.p[0])); if (!a) bad('Not found', 404); if (c.u.role !== 'admin' && a.author_id !== c.u.id) bad('Not allowed', 403); run('DELETE FROM announcements WHERE id=?', a.id); return {ok: true}; });
+  r('DELETE', 'staff/announcements/:id', STAFF, c => { const a = get('SELECT * FROM announcements WHERE id=?', Number(c.p[0])); if (!a) bad('Not found', 404); if (c.u.role !== 'admin' && a.author_id !== c.u.id) bad('This is not open to your account. If you think it should be, please contact the school.', 403); run('DELETE FROM announcements WHERE id=?', a.id); return {ok: true}; });
 
   // ----- site content and settings -----
   r('PUT', 'admin/pages/:s', ADMIN, c => { const slug = c.p[0]; if (!/^[a-z0-9-]{2,30}$/.test(slug)) bad('Bad page name'); run('INSERT INTO pages(slug,title,body) VALUES(?,?,?) ON CONFLICT(slug) DO UPDATE SET title=excluded.title,body=excluded.body', slug, v(c.b.title, 140) || slug, v(c.b.body, 20000)); audit(c.u.id, 'page-edit', slug); return {ok: true}; });
