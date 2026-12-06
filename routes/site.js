@@ -65,15 +65,31 @@ function donateInfo() {
 }
 // the Academy's postal address and email, shown on the Contact page, in the footer and to search engines
 export const contactInfo = () => ({address: setting('contact_address', '24 Henry Nwachukwu Street, Bwari Extension, Bwari, Abuja, Nigeria'), email: setting('contact_email', 'admin@churchworkersacademy.com')});
+// Home page figures. Each number is counted from the records, never typed in, and only shown once it is big enough
+// to mean something, so the page never boasts about small numbers. The admin can hide the row.
+export const FIGURE_MIN = {students: 50, countries: 3, graduates: 10};
+let figCache = {t: 0, v: null};
+export function homeFigures(fresh = false) {
+  if (!fresh && setting('show_figures', '1') !== '1') return [];
+  if (fresh || !figCache.v || Date.now() - figCache.t > 600e3) {
+    figCache = {t: Date.now(), v: {
+      students: get("SELECT COUNT(DISTINCT e.user_id) AS n FROM enrollments e JOIN users u ON u.id=e.user_id WHERE e.status IN ('active','completed') AND u.role='student' AND u.removed_at IS NULL").n,
+      countries: get("SELECT COUNT(DISTINCT lower(trim(u.country))) AS n FROM enrollments e JOIN users u ON u.id=e.user_id WHERE e.status IN ('active','completed') AND u.role='student' AND u.removed_at IS NULL AND trim(COALESCE(u.country,''))<>''").n,
+      graduates: get("SELECT COUNT(DISTINCT user_id) AS n FROM certificates WHERE status='valid'").n}};
+  }
+  const v = figCache.v, label = {students: 'students enrolled', countries: 'countries', graduates: 'graduates with a certificate'};
+  return ['students', 'countries', 'graduates'].filter(k => v[k] >= FIGURE_MIN[k]).map(k => ({key: k, n: v[k], label: label[k]}));
+}
 export function siteInfo() {
   const free = get('SELECT id,title,about,duration,fee,admission,closed_note FROM programs WHERE active=1 AND fee=0 ORDER BY pos,id LIMIT 1') || null;
-  return {name: setting('site_name', 'Church Workers Academy'), home: homeContent(), socials: socialsOut(), contact: contactInfo(), donate: donateInfo(), free, cert: {title: setting('cert_title', ''), text: setting('cert_text', ''), footer: setting('cert_footer', '')}};
+  return {name: setting('site_name', 'Church Workers Academy'), home: homeContent(), figures: homeFigures(), socials: socialsOut(), contact: contactInfo(), donate: donateInfo(), free, cert: {title: setting('cert_title', ''), text: setting('cert_text', ''), footer: setting('cert_footer', '')}};
 }
 
 export default function (r, bust = () => {}) {
   r('GET', 'admin/site', ADMIN, () => {
     const saved = json('socials', {});
-    return {name: setting('site_name', 'Church Workers Academy'), home: homeContent(), defaults: DEFAULT_HOME, socials: Object.fromEntries(SOCIALS.map(([k]) => [k, saved[k] || ''])), social_labels: SOCIALS.map(([k, l, base]) => ({key: k, label: l, handle: !!base})),
+    homeFigures(true); const fv = figCache.v || {students: 0, countries: 0, graduates: 0};
+    return {name: setting('site_name', 'Church Workers Academy'), home: homeContent(), show_figures: setting('show_figures', '1') === '1', figure_counts: fv, figure_min: FIGURE_MIN, defaults: DEFAULT_HOME, socials: Object.fromEntries(SOCIALS.map(([k]) => [k, saved[k] || ''])), social_labels: SOCIALS.map(([k, l, base]) => ({key: k, label: l, handle: !!base})),
       donate: {intro: setting('donate_intro', ''), thanks: setting('donate_thanks', ''), purposes: donatePurposes().join('\n'), amounts: donateAmounts().join(', '), bank_name: setting('bank_name', ''), bank_account_name: setting('bank_account_name', ''), bank_account_number: setting('bank_account_number', '')},
       cert: {title: setting('cert_title', ''), text: setting('cert_text', ''), footer: setting('cert_footer', '')}, contact: contactInfo(),
       uploads: {logo: !!setting('brand_logo', ''), signature: !!setting('brand_signature', ''), certbg: !!setting('brand_certbg', ''), hero: !!setting('brand_hero', '')}};
@@ -93,6 +109,7 @@ export default function (r, bust = () => {}) {
     const ct = b.contact || {}, cemail = clip(ct.email, 120);
     if (cemail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cemail)) bad('Enter a valid contact email address');
     const acct = clip(d.bank_account_number, 20); if (acct && !/^[0-9 -]{6,20}$/.test(acct)) bad('The account number should contain only digits');
+    if (b.show_figures !== undefined) setSetting('show_figures', b.show_figures ? '1' : '0');
     setSetting('site_name', clip(b.name, 60) || 'Church Workers Academy'); setSetting('home_json', JSON.stringify(home)); setSetting('socials', JSON.stringify(socials));
     setSetting('donate_intro', clip(d.intro, 600)); setSetting('donate_thanks', clip(d.thanks, 300)); setSetting('donate_purposes', purposes.join('\n')); setSetting('donate_amounts', amounts.join(','));
     setSetting('bank_name', clip(d.bank_name, 80)); setSetting('bank_account_name', clip(d.bank_account_name, 120)); setSetting('bank_account_number', acct);

@@ -89,8 +89,27 @@ F.admit = async (d, f) => {
   view(`<h1>Thank you. Your application is in.</h1>${journey(r.status === 'approved' ? 3 : 2)}<div class="card">${r.status === 'approved'
     ? `<p>You meet the requirements for <b>${esc(r.programme)}</b>, so you are admitted. We have emailed you the prospectus and a private link to pay your tuition.</p><p>As soon as you have paid, your login details for the student portal come to the same email.</p>`
     : `<p>We have emailed you our prospectus. Our admissions team now reviews your application for <b>${esc(r.programme)}</b> and emails you the decision, usually within a few working days.</p>${r.needs_docs ? '<p>This programme asks for credentials. We will tell you by email what to send.</p>' : ''}<p>When you are admitted, we email you a private link to pay. Your login details follow as soon as you have paid.</p>`}
-<p class="small muted">Nothing in your inbox after ten minutes? Look in your spam folder, then <a href="#contact">contact us</a>.</p><p><a class="btn" href="#prospectus">Read the prospectus</a> <a class="btn alt" href="#free">Try the free course</a></p></div>`);
+${r.track ? `<p>Follow your application at any time from <a href="#track/${esc(r.track)}">your private tracking page</a>. The link is also in your email. Keep it to yourself.</p>` : ''}<p class="small muted">Nothing in your inbox after ten minutes? Look in your spam folder, then <a href="#contact">contact us</a>.</p><p><a class="btn" href="#prospectus">Read the prospectus</a> <a class="btn alt" href="#free">Try the free course</a></p></div>`);
 };
+
+// ---------- the applicant's tracking page (the link in the "we received your application" email) ----------
+const trackFind = () => `<h2>Lost your link?</h2><form class="card" data-form="trackfind" novalidate><p class="muted">Enter the email you applied with. If we have an application from it, we email you a new link.</p>${fld('email', 'Email', {type: 'email', req: 1, attrs: 'autocomplete="email" autocapitalize="off" spellcheck="false"'})}${C().turnstile ? `<div class="cf-turnstile" data-sitekey="${esc(C().turnstile)}" style="margin-top:10px"></div>` : ''}<p><button class="btn">Email me my link</button></p></form>`;
+P.track = async key => {
+  if (!key) { view(`<h1>Track your application</h1><p class="lede">Your private tracking link is in the email we sent when you applied, with the subject "We received your application".</p>${trackFind()}`); turnstile(); return; }
+  let t; try { t = await api('track/' + encodeURIComponent(key)); } catch (e) { view(`<h1>Track your application</h1><div class="note">${esc(e.message)}</div>${trackFind()}`); turnstile(); return; }
+  const at = {review: 2, rejected: 2, pay: 3, enrolled: 4, completed: 5, closed: 4}[t.stage];
+  const next = {
+    review: `<p>Our admissions team is reviewing your application. We email you the decision, usually within a few working days. You do not need to do anything now.</p><p>While you wait, <a href="#prospectus">read the prospectus</a> or <a href="#free">try the free course</a>.</p>`,
+    rejected: `<p>We are sorry. We could not admit you to this programme at this time.</p>${t.note ? `<p><b>Note from the school:</b> ${esc(t.note)}</p>` : ''}<p>You can <a href="#contact">contact us</a> with any question, or <a href="#finder">find a programme</a> that fits you now.</p>`,
+    pay: `<p><b>You are admitted.</b> Pay the tuition of <b>${money(t.due)}</b> to confirm your place. Use the payment link in your email${t.has_login ? ', or sign in and pay from your portal' : ''}.</p><p><button class="btn cta" data-act="trackpay" data-k="${esc(key)}">Email me the payment link</button></p>`,
+    enrolled: `<p><b>Your place is confirmed.</b> ${t.has_login ? 'Sign in to the student portal to study.' : 'Your login details are in your email. Use the link there to choose your password.'}</p><p><a class="btn" href="#login">Log in</a></p>`,
+    completed: `<p><b>You have finished this programme.</b> Well done. Your results and certificate are in your student portal.</p><p><a class="btn" href="#login">Log in</a></p>`,
+    closed: `<p>This place is no longer open. Please <a href="#contact">contact us</a> if you have a question.</p>`
+  }[t.stage];
+  view(`<h1>Your application</h1><p class="lede">${esc(t.name)}, here is where your application for <b>${esc(t.programme)}</b> stands.</p>${t.stage === 'rejected' ? '' : journey(at)}<div class="card">${next}<table class="kv"><tr><th>Programme</th><td>${esc(t.programme)}</td></tr><tr><th>Applied</th><td>${esc(fdate(t.applied))}</td></tr>${t.intake ? `<tr><th>Intake</th><td>${esc(t.intake)}</td></tr>` : ''}</table></div><p class="small muted">This page is private to you. Do not share its link.</p>`);
+};
+A.trackpay = async b => { await api('track/' + encodeURIComponent(b.dataset.k) + '/pay-link', 'POST'); toast('Sent. Check your email, and your spam folder too.'); };
+F.trackfind = async (d, f) => { const ts = f && f.querySelector('[name="cf-turnstile-response"]'); await api('track-find', 'POST', {email: d.email, 'cf-turnstile-response': ts ? ts.value : ''}); view(`<h1>Check your email</h1><div class="card"><p>If we have an application from <b>${esc(d.email)}</b>, a new tracking link is on its way. It can take a few minutes. Look in your spam folder too.</p></div>`); };
 
 // ---------- the private payment page (the link in the admission email) ----------
 P.offer = async key => {

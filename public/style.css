@@ -322,3 +322,9 @@ label.chk:has(input[aria-invalid=true]){color:var(--err)}
 /* phones: every button is big enough for a thumb */
 @media (pointer:coarse){.btn.sm{min-height:44px;padding:8px 14px}}
 input,select,textarea{scroll-margin-top:110px}
+
+/* programme at a glance */
+.glance dl{margin:0}.glance dt{font-weight:700;margin-top:14px}.glance dt:first-child{margin-top:0}.glance dd{margin:4px 0 0}
+.outcomes li{margin:6px 0}
+/* home page figures */
+.homefig{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 32px;margin:32px 0 8px;padding:18px 0 0;border-top:1px solid var(--line)}.homefig div{display:flex;flex-direction:column-reverse}.homefig dd{margin:0;font-family:var(--serif);font-size:2.2rem;font-weight:700;line-height:1.1;color:var(--pri)}.homefig dt{color:var(--mute);font-size:14.5px;margin-top:4px}

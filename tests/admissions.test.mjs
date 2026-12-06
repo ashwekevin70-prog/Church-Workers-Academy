@@ -9,7 +9,7 @@ import path from 'node:path';
 process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'cwa-adm-'));
 process.env.TRUST_PROXY = '1';
 const {start} = await import('../server.js');
-const {get, all} = await import('../lib/db.js');
+const {get, all, run} = await import('../lib/db.js');
 const {adminPath, setSetting} = await import('../lib/core.js');
 const {settle} = await import('../lib/domain.js');
 const R = await import('../lib/runs.js');
@@ -93,6 +93,72 @@ test('only the admin changes the approval setting', async () => {
   const s = client(); await s('POST', 'register', {name: 'Nosy', email: 'nosy-adm@t.org', password: 'password123', consent: true});
   assert.equal((await s('PUT', 'admin/settings', {admissions_auto: '1'})).s >= 400, true);
   const got = (await admin('GET', 'admin/settings')).j; assert.equal(got.admissions_auto, '0');
+});
+
+// v3.20 and v3.21: programme pages say who a programme is for, what students learn, how they are assessed and what they
+// receive; applicants follow their application from a private link; the home page shows real figures.
+test('applicants follow their application from a private tracking link', async () => {
+  const f = form(), visitor = client();
+  const r = await visitor('POST', 'admissions/apply', f); assert.equal(r.s, 200, JSON.stringify(r.j)); assert.ok(r.j.track, 'the confirmation screen gets the link');
+  const recv = mails(f.email).find(x => x.subject === 'We received your application'); assert.ok(recv);
+  const key = linkIn(recv.html, 'track'); assert.equal(key, r.j.track, 'the email carries the same link');
+  const anyone = client();
+  let t = await anyone('GET', 'track/' + key); assert.equal(t.s, 200); assert.equal(t.j.stage, 'review'); assert.equal(t.j.programme, get('SELECT title FROM programs WHERE id=?', PROG).title);
+  assert.equal(t.j.email, undefined, 'the page shows no email address');
+  assert.equal((await anyone('GET', 'track/' + 'b'.repeat(36))).s, 404, 'a made-up link opens nothing');
+  assert.equal((await anyone('POST', `track/${key}/pay-link`)).s, 409, 'nothing to pay before admission');
+
+  const app = (await admin('GET', 'staff/applications')).j.find(a => a.email === f.email);
+  assert.equal((await admin('POST', `staff/applications/${app.id}/decide`, {status: 'approved'})).s, 200);
+  t = await anyone('GET', 'track/' + key); assert.equal(t.j.stage, 'pay'); assert.ok(t.j.due > 0);
+
+  // a lost payment link: a fresh one is emailed and the old one stops working
+  const first = linkIn(mails(f.email).find(x => x.subject === 'You are admitted. Pay to confirm your place').html, 'offer');
+  assert.equal((await anyone('POST', `track/${key}/pay-link`)).s, 200);
+  const again = linkIn(mails(f.email).find(x => x.subject === 'Your payment link').html, 'offer'); assert.ok(again && again !== first);
+  assert.equal((await anyone('GET', 'offer/' + first)).s, 404); assert.equal((await anyone('GET', 'offer/' + again)).s, 200);
+  const pay = await anyone('POST', `offer/${again}/pay`); settle(pay.j.ref);
+  t = await anyone('GET', 'track/' + key); assert.equal(t.j.stage, 'enrolled');
+
+  // a lost tracking link: the answer never says whether an email applied; only a real applicant gets mail
+  const before = mails(f.email).length;
+  assert.equal((await client()('POST', 'track-find', {email: f.email})).s, 200);
+  const found = mails(f.email).slice(before).find(x => x.subject === 'Follow your application'); assert.ok(found);
+  const fresh = linkIn(found.html, 'track'); assert.equal((await anyone('GET', 'track/' + fresh)).j.stage, 'enrolled');
+  assert.equal((await anyone('GET', 'track/' + key)).s, 404, 'the old tracking link is replaced');
+  const nobody = await client()('POST', 'track-find', {email: 'never-applied@t.org'}); assert.equal(nobody.s, 200); assert.equal(mails('never-applied@t.org').length, 0);
+});
+
+test('a declined applicant sees the decision and the school note', async () => {
+  const f = form(); const r = await client()('POST', 'admissions/apply', f);
+  const app = (await admin('GET', 'staff/applications')).j.find(a => a.email === f.email);
+  assert.equal((await admin('POST', `staff/applications/${app.id}/decide`, {status: 'rejected', note: 'Please complete the free course first.'})).s, 200);
+  const t = await client()('GET', 'track/' + r.j.track); assert.equal(t.j.stage, 'rejected'); assert.equal(t.j.note, 'Please complete the free course first.');
+});
+
+test('programme pages show who it is for, what students learn, assessment and award', async () => {
+  let p = (await client()('GET', 'programs/' + PROG)).j;
+  assert.equal(p.facts.audience, ''); assert.deepEqual(p.facts.outcomes, [], 'nothing is invented when the admin has not written it');
+  assert.match(p.facts.assessment, new RegExp(p.pass_mark + '%')); assert.match(p.facts.award, /Verify page/); assert.ok(p.facts.entry);
+  const full = (await admin('GET', 'staff/programs')).j.find(x => x.id === PROG);
+  assert.equal((await admin('PUT', 'admin/programs/' + PROG, {...full, audience: 'Ushers and department heads', outcomes: '- Lead a department\nPlan a service rota\n\n', award: 'A diploma.'})).s, 200);
+  p = (await client()('GET', 'programs/' + PROG)).j;
+  assert.equal(p.facts.audience, 'Ushers and department heads'); assert.deepEqual(p.facts.outcomes, ['Lead a department', 'Plan a service rota']); assert.equal(p.facts.award, 'A diploma.');
+  const html = await (await fetch(base + '/p/' + PROG)).text();
+  assert.match(html, /What you will learn/); assert.match(html, /Plan a service rota/); assert.match(html, /At a glance/);
+});
+
+test('home page figures come from the records and only show once they mean something', async () => {
+  const cfg = async () => (await client()('GET', 'config')).j.site.figures;
+  assert.deepEqual(await cfg(), [], 'a young school shows no figures');
+  for (let i = 0; i < 55; i++) {
+    const u = Number(run("INSERT INTO users(name,email,role,country) VALUES(?,?,'student',?)", 'Fig ' + i, `fig${i}@t.org`, ['Nigeria', 'Ghana', 'Kenya', 'Uganda'][i % 4]).lastInsertRowid);
+    run("INSERT INTO enrollments(user_id,program_id,status) VALUES(?,?,'active')", u, PROG);
+  }
+  const s = (await admin('GET', 'admin/site')).j; assert.ok(s.figure_counts.students >= 55); assert.equal(s.show_figures, true);
+  const f = await cfg(); assert.ok(f.find(x => x.key === 'students' && x.n >= 55)); assert.ok(f.find(x => x.key === 'countries' && x.n >= 4));
+  assert.equal(f.find(x => x.key === 'graduates'), undefined, 'too few graduates to show');
+  setSetting('show_figures', '0'); assert.deepEqual(await cfg(), [], 'the admin can hide the row'); setSetting('show_figures', '1');
 });
 
 test('shutdown', () => { srv.close(); setTimeout(() => process.exit(0), 100); });

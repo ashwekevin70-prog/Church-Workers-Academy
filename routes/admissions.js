@@ -2,11 +2,12 @@
 // is approved (by the admissions team, or at once when the admin has turned on automatic approval),
 // pays from a private link, and then receives the login details. See lib/admissions.js.
 import {get, run} from '../lib/db.js';
-import {bad, v, isEmail, setting, throttle, now, money, botCheck, mailOk} from '../lib/core.js';
+import {bad, v, isEmail, setting, throttle, now, money, botCheck, mailOk, BASE} from '../lib/core.js';
 import {newPayment, initPay, paystackOn, devPay, hooks, programReady} from '../lib/domain.js';
 import {findRun, runsOn, runLabel} from '../lib/runs.js';
 import {logEvent} from '../lib/activity.js';
-import {autoApprove, approve, sendReceived, sendLoginDetails, offerOf} from '../lib/admissions.js';
+import {autoApprove, approve, sendReceived, sendLoginDetails, offerOf, payLink, trackLink, trackOf} from '../lib/admissions.js';
+import {notify} from '../lib/mail.js';
 import {isOpen, closedError} from './waitlist.js';
 
 hooks.loginDetails = sendLoginDetails;
@@ -62,10 +63,41 @@ export default function (r) {
     if (!autoApprove()) reasons.push('Waiting for approval by the admissions team');
     const appId = Number(run('INSERT INTO applications(user_id,program_id,intake,church,role_text,testimony,docs,reason,details) VALUES(?,?,?,?,?,?,?,?,?)', u.id, prog.id, chosen ? chosen.start : '', church, v(b.role_text, 120), v(b.testimony, 3000), '[]', reasons.join('; '), JSON.stringify(details)).lastInsertRowid);
     logEvent(u, 'apply', prog.title + ' (public application)', {ref: 'programme:' + prog.id, ip: c.ip});
-    if (mailOk(email)) sendReceived(u, prog, reasons.length > 0);
-    if (reasons.length) return {status: 'submitted', programme: prog.title, needs_docs: !!prog.require_docs};
+    const track = trackLink(appId), tkey = track.split('/').pop();
+    if (mailOk(email)) sendReceived(u, prog, reasons.length > 0, track);
+    if (reasons.length) return {status: 'submitted', programme: prog.title, needs_docs: !!prog.require_docs, track: tkey};
     const enr = approve(get('SELECT * FROM applications WHERE id=?', appId));
-    return {status: 'approved', programme: prog.title, paid: enr.status === 'active'};
+    return {status: 'approved', programme: prog.title, paid: enr.status === 'active', track: tkey};
+  });
+
+  // The applicant's private tracking page: where the application stands and what to do next. It shows nothing an
+  // applicant has not already been told by email, and the link is the only thing that opens it.
+  const tracked = c => { throttle('tr:' + c.ip, 120, 600e3); const a = trackOf(v(c.p[0], 80)); if (!a) bad('This link is not valid. Use the newest link in your email, or ask for a new one below.', 404); return a; };
+  r('GET', 'track/:s', null, c => {
+    const a = tracked(c), p = get('SELECT title,fee FROM programs WHERE id=?', a.program_id), u = get('SELECT name,known_as,pass FROM users WHERE id=?', a.user_id);
+    const e = a.enrollment_id ? get('SELECT status,amount_due,amount_paid,run_start,run_end FROM enrollments WHERE id=?', a.enrollment_id) : null;
+    const stage = a.status === 'rejected' ? 'rejected' : !e ? 'review' : e.status === 'pending_payment' ? 'pay' : e.status === 'completed' ? 'completed' : ['active'].includes(e.status) ? 'enrolled' : 'closed';
+    return {name: u.known_as || u.name, programme: p.title, applied: a.created, stage, note: a.status === 'rejected' ? a.reason : '',
+      due: e ? Math.max(0, e.amount_due - e.amount_paid) : p.fee, intake: e && e.run_start ? runLabel(e.run_start, e.run_end) : a.intake ? runLabel(a.intake, a.intake).split(' to ')[0] : '', has_login: !!u.pass};
+  });
+  // the payment link is emailed again (a fresh one: the old link stops working)
+  r('POST', 'track/:s/pay-link', null, c => {
+    const a = tracked(c), e = a.enrollment_id && get('SELECT id,status FROM enrollments WHERE id=?', a.enrollment_id);
+    if (!e || e.status !== 'pending_payment') bad('There is nothing to pay on this application.', 409);
+    const u = get('SELECT id,name,email,pass FROM users WHERE id=?', a.user_id), p = get('SELECT title FROM programs WHERE id=?', a.program_id);
+    if (!mailOk(u.email)) bad('We have sent several emails to this address today. Please check your inbox and spam folder, or try again tomorrow.', 429);
+    const url = u.pass ? BASE + '/#pay/' + e.id : payLink(e.id);
+    notify(u, 'Your payment link', `Here is your link to pay the tuition for ${p.title} and confirm your place.${u.pass ? ' Sign in first if you are asked to.' : ' It replaces any payment link we sent before.'}`, {text: 'Pay my tuition', url});
+    return {ok: true};
+  });
+  // a lost tracking link: the newest application for that email gets a new link, by email only.
+  // The answer is the same whether or not the email has an application, so nobody can learn who applied.
+  r('POST', 'track-find', null, async c => {
+    throttle('trf:' + c.ip, 10, 3600e3); botCheck(c, 1000); await humanCheck(c);
+    const email = v(c.b.email, 200).toLowerCase(); if (!isEmail(email)) bad('Enter a valid email address');
+    const a = get('SELECT a.id,a.user_id,p.title FROM applications a JOIN users u ON u.id=a.user_id JOIN programs p ON p.id=a.program_id WHERE u.email=? ORDER BY a.id DESC LIMIT 1', email);
+    if (a && mailOk(email)) notify(get('SELECT id,name,email FROM users WHERE id=?', a.user_id), 'Follow your application', `Here is your private link to follow your application for ${a.title}. It replaces any tracking link we sent before.`, {text: 'See my application', url: trackLink(a.id)});
+    return {ok: true};
   });
 
   // The approved applicant's private payment page. The key in the link is the only thing that opens it.
