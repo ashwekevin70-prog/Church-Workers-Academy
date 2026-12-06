@@ -65,6 +65,16 @@ Our heroes in the Church are those who are examples of following leadership fait
 
 Know the doctrines, traditions, ways, commandments, judgments, steps and rules. Knowing all these means you have now known the vision, spirit and mission of the Pastor and the local Church you attend.
 
-*Pastor, share this series with your workers. It is the heart of how we train church workers and leaders at [Church Workers Academy](/programmes).*
+## Raise Workers Who Know Their Pastor
+
+Workers who know their sphere will labour in it with all their heart. This is what we teach at Church Workers Academy.
+
+Know Your Church and Pastor is at the heart of our course **Followership, Loyalty and Pastoral Alignment**, in the [Certificate in Christian Leadership Foundations](/programmes).
+
+New workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+
+Pastor, share this with your workers. Then send them to be trained. Workers who know their pastor serve with one heart.
+
+[Apply for admission](/#apply)
 
 *Scripture quotations marked MSG are taken from THE MESSAGE, copyright 1993, 2002, 2018 by Eugene H. Peterson. Used by permission of NavPress. All other Scripture is from the King James Version.*

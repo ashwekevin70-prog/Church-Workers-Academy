@@ -78,6 +78,15 @@ test('the Know Your Church and Pastor series arrives as seven drafts, listed now
   const base = 'http://127.0.0.1:' + srv.address().port;
   assert.equal((await fetch(base + '/blog/know-your-church-and-pastor-1-doctrines')).status, 404, 'a draft is not public');
   assert.doesNotMatch(await (await fetch(base + '/blog')).text(), /Know His Doctrines/);
+  assert.ok(l.every(x => x.body.includes('## Raise Workers Who Know Their Pastor') && x.body.includes('[Apply for admission](/#apply)')), 'every part ends with the Academy advert');
+  // a draft still in the old words gets the advert; one the admin edited is left alone
+  const {run} = await import('../lib/db.js'), {updateFirstPost} = await import('../routes/blog.js');
+  const oldBody = l[0].body.replace(/\n## Raise Workers[\s\S]*$/, '\n*Pastor, share this with your workers.*').trim();
+  run('UPDATE posts SET body=? WHERE slug=?', oldBody, l[0].slug); updateFirstPost();
+  assert.equal(get('SELECT body FROM posts WHERE slug=?', l[0].slug).body, l[0].body);
+  run("UPDATE posts SET body='Edited by the admin.' WHERE slug=?", l[0].slug); updateFirstPost();
+  assert.equal(get('SELECT body FROM posts WHERE slug=?', l[0].slug).body, 'Edited by the admin.');
+  run('UPDATE posts SET body=? WHERE slug=?', l[0].body, l[0].slug);
 });
 
 test('CHL 212 has full lecture notes; an old outline is upgraded, an edited one is left alone', async () => {

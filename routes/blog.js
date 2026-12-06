@@ -101,13 +101,25 @@ export function ensureFirstPost() {
     setSetting(x.flag, '1'); bust();
   }
 }
-// earlier versions of the first article: a copy still in one of these words is brought up to date; a copy the admin edited is left alone
-const FIRST_OLD = new Set(['37c52ef631a90ff3896e4a7bda0b4d719e31107bf82f791f7e4f569f44faf70a']);
+// earlier versions of seeded articles: a copy still in one of these words is brought up to date; a copy the admin edited is left alone
+const OLD = {
+  [FIRST.slug]: ['37c52ef631a90ff3896e4a7bda0b4d719e31107bf82f791f7e4f569f44faf70a'],
+  // Know Your Church and Pastor before each part ended with the Academy advert
+  'know-your-church-and-pastor-1-doctrines': ['74bfd7719dbbd76d1e6ebe0629f2f9d0194d2228c569d9207d2ce2503d40f6d2'],
+  'know-your-church-and-pastor-2-traditions': ['12b92ac3a5b08aa3d00783affdb07b67469b90b90b5f2fb70a4feb7df0a64748'],
+  'know-your-church-and-pastor-3-ways': ['72c4444589e48a6f14cd072285f451a177c88415b102efff23bad1353801c673'],
+  'know-your-church-and-pastor-4-commandments': ['9fa87eb9f36062cba6288bdce8a7868be2e3048877ae6433ec219db61abcf37b'],
+  'know-your-church-and-pastor-5-judgments': ['d13305e241510283c4e4bf84c4beadec3d5e5ba91a3fb092d1442dedf2ed3633'],
+  'know-your-church-and-pastor-6-steps': ['2f3638d841da2060a3622d1ab62e7c8e329788ce124a3fb571c2a4e8a045cd7d'],
+  'know-your-church-and-pastor-7-rules': ['8422c29a82c4416333667ec89b5646a0650bc456adf0d5a81e39b0d8642ea981'],
+};
 export function updateFirstPost() {
   if (process.env.SEED_SAMPLE === '1') return;
-  const x = get('SELECT id,body FROM posts WHERE slug=?', FIRST.slug), f = postFile(FIRST.slug);
-  if (!x || !fs.existsSync(f) || !FIRST_OLD.has(crypto.createHash('sha256').update(String(x.body)).digest('hex'))) return;
-  run('UPDATE posts SET body=?,updated=CURRENT_TIMESTAMP WHERE id=?', fs.readFileSync(f, 'utf8').trim(), x.id); bust();
+  for (const [slug, hashes] of Object.entries(OLD)) {
+    const x = get('SELECT id,body FROM posts WHERE slug=?', slug), f = postFile(slug);
+    if (!x || !fs.existsSync(f) || !hashes.includes(crypto.createHash('sha256').update(String(x.body)).digest('hex'))) continue;
+    run('UPDATE posts SET body=?,updated=CURRENT_TIMESTAMP WHERE id=?', fs.readFileSync(f, 'utf8').trim(), x.id); bust();
+  }
 }
 
 export default function (r) {

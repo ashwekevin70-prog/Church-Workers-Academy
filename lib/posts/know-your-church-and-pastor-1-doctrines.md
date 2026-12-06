@@ -76,4 +76,14 @@ This is important if we want to checkmate wrong doctrines from invading a local 
 
 **Next in the series: Know His Traditions.**
 
-*Pastor, share this with your workers.*
+## Raise Workers Who Know Their Pastor
+
+A worker who has not mastered the doctrine of the house cannot pass it on intact. This is what we teach at Church Workers Academy.
+
+Know Your Church and Pastor is at the heart of our course **Followership, Loyalty and Pastoral Alignment**, in the [Certificate in Christian Leadership Foundations](/programmes).
+
+New workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+
+Pastor, share this with your workers. Then send them to be trained. Workers who know their pastor serve with one heart.
+
+[Apply for admission](/#apply)

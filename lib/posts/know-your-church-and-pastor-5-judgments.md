@@ -26,4 +26,14 @@ Unity and oneness are realized when we all follow the judgments of our Church on
 
 **Next in the series: Know His Steps.**
 
-*Pastor, share this with your workers.*
+## Raise Workers Who Know Their Pastor
+
+Unity is built when workers learn to follow one judgment, not their own. This is what we teach at Church Workers Academy.
+
+Know Your Church and Pastor is at the heart of our course **Followership, Loyalty and Pastoral Alignment**, in the [Certificate in Christian Leadership Foundations](/programmes).
+
+New workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+
+Pastor, share this with your workers. Then send them to be trained. Workers who know their pastor serve with one heart.
+
+[Apply for admission](/#apply)

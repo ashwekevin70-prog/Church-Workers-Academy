@@ -45,4 +45,14 @@ The traditions of a Church are the handed down doctrines, and also the ethics an
 
 **Next in the series: Know His Ways.**
 
-*Pastor, share this with your workers.*
+## Raise Workers Who Know Their Pastor
+
+Order in a church does not happen by chance. Workers must be taught the traditions of the house. This is what we teach at Church Workers Academy.
+
+Know Your Church and Pastor is at the heart of our course **Followership, Loyalty and Pastoral Alignment**, in the [Certificate in Christian Leadership Foundations](/programmes).
+
+New workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+
+Pastor, share this with your workers. Then send them to be trained. Workers who know their pastor serve with one heart.
+
+[Apply for admission](/#apply)
