@@ -53,6 +53,23 @@ test('Level 300 (Pastors) has a Certificate, a Diploma and an Advanced Diploma; 
   assert.ok(cg.pos > chain[3].pos, 'Level 500 is listed after Level 400');
 });
 
+test('every programme says who it is for, and shows its entry requirement and outcomes once', async () => {
+  const {tidyProgrammes} = await import('../lib/db.js');
+  for (const p of all('SELECT * FROM programs WHERE active=1')) {
+    assert.ok(p.audience.length > 40, p.title + ': who it is for');
+    assert.ok(!/Entry requirement:|## Programme outcomes/.test(p.about), p.title + ': nothing left twice in the description');
+    if (p.fee > 0) { assert.ok(p.entry.length > 10, p.title + ': entry'); assert.ok(p.outcomes.split('\n').length >= 3, p.title + ': outcomes'); assert.ok(!/​/.test(p.outcomes)); }
+  }
+  // an admin who clears "who it is for" is not overridden at the next start
+  const one = get('SELECT id FROM programs WHERE fee>0 LIMIT 1').id;
+  (await import('../lib/db.js')).run("UPDATE programs SET audience='' WHERE id=?", one); tidyProgrammes();
+  assert.equal(get('SELECT audience FROM programs WHERE id=?', one).audience, '');
+  const base = 'http://127.0.0.1:' + srv.address().port;
+  const html = await (await fetch(base + '/info/for-pastors')).text();
+  assert.match(html, /For pastors: train your workers/); assert.match(html, /How to send your workers/);
+  const two = get('SELECT id FROM programs WHERE fee>0 AND id<>? ORDER BY id LIMIT 1', one).id, pg = await (await fetch(base + '/p/' + two)).text(); assert.match(pg, /Who it is for/); assert.match(pg, /recommendation/); assert.doesNotMatch(pg, /content="\*\*/, 'no markdown in the description');
+});
+
 test('a school made before the Pastors track is upgraded in place without losing anything', async () => {
   const {run} = await import('../lib/db.js'), {ensurePastorTrack} = await import('../lib/db.js');
   const exec = get("SELECT * FROM programs WHERE title='Executive Diploma in Pastoral Governance'");

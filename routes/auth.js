@@ -152,7 +152,7 @@ export default function (r) {
   // public content
   r('GET', 'programs', null, () => cached('programs', 30000, () => all('SELECT p.id,p.level,p.title,p.duration,p.fee,p.about,p.auto_admit,p.require_docs,p.prereq_id,p.admission,p.closed_note,q.title AS prereq FROM programs p LEFT JOIN programs q ON q.id=p.prereq_id WHERE p.active=1 ORDER BY p.pos,p.id')));
   r('GET', 'programs/:id', null, c => {
-    const p = get('SELECT p.id,p.level,p.title,p.duration,p.fee,p.about,p.auto_admit,p.require_docs,p.pass_mark,p.admission,p.closed_note,p.grading,p.cert_kind,p.audience,p.outcomes,p.assessment,p.award,q.title AS prereq FROM programs p LEFT JOIN programs q ON q.id=p.prereq_id WHERE p.id=? AND p.active=1', Number(c.p[0])); if (!p) bad('Programme not found', 404);
+    const p = get('SELECT p.id,p.level,p.title,p.duration,p.fee,p.about,p.auto_admit,p.require_docs,p.pass_mark,p.admission,p.closed_note,p.grading,p.cert_kind,p.audience,p.entry,p.outcomes,p.assessment,p.award,q.title AS prereq FROM programs p LEFT JOIN programs q ON q.id=p.prereq_id WHERE p.id=? AND p.active=1', Number(c.p[0])); if (!p) bad('Programme not found', 404);
     return {...p, facts: programFacts(p), modules: all('SELECT pos,title FROM modules WHERE program_id=? ORDER BY pos', p.id)};
   });
   r('GET', 'pages/:s', null, c => {
