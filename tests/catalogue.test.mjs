@@ -80,6 +80,18 @@ test('the Know Your Church and Pastor series arrives as seven drafts, listed now
   assert.doesNotMatch(await (await fetch(base + '/blog')).text(), /Know His Doctrines/);
 });
 
+test('CHL 212 has full lecture notes; an old outline is upgraded, an edited one is left alone', async () => {
+  const {run, ensureCourseNotes} = await import('../lib/db.js'), {PROGRAMS, courseOutline} = await import('../lib/catalog.js');
+  const c = PROGRAMS.flatMap(p => p.courses).find(x => x.code === 'CHL 212'), t = `${c.code} ${c.title}`;
+  const m = get('SELECT id,notes FROM modules WHERE title=?', t);
+  assert.match(m.notes, /## Session 4: Safeguarding Loyalty and Unity/); assert.match(m.notes, /Absalom stole the hearts/); assert.doesNotMatch(m.notes, /—/);
+  run('UPDATE modules SET notes=? WHERE id=?', courseOutline(c), m.id); ensureCourseNotes();
+  assert.equal(get('SELECT notes FROM modules WHERE id=?', m.id).notes, m.notes, 'the untouched outline gets the full notes');
+  run("UPDATE modules SET notes='A lecturer wrote this.' WHERE id=?", m.id); ensureCourseNotes();
+  assert.equal(get('SELECT notes FROM modules WHERE id=?', m.id).notes, 'A lecturer wrote this.');
+  run('UPDATE modules SET notes=? WHERE id=?', m.notes, m.id);
+});
+
 test('a school made before the Pastors track is upgraded in place without losing anything', async () => {
   const {run} = await import('../lib/db.js'), {ensurePastorTrack} = await import('../lib/db.js');
   const exec = get("SELECT * FROM programs WHERE title='Executive Diploma in Pastoral Governance'");

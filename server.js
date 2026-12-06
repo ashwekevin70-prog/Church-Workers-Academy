@@ -6,7 +6,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {db, get, run, seed, ensureFreeCourse, ensurePastorTrack, ensureLevels, tidyProgrammes, ROOT, snapshot} from './lib/db.js';
+import {db, get, run, seed, ensureFreeCourse, ensurePastorTrack, ensureLevels, tidyProgrammes, ensureCourseNotes, ROOT, snapshot} from './lib/db.js';
 import {closeEndedRuns} from './lib/domain.js';
 import {HttpError, Raw, PROD, SECURE, authUser, ipOf, hashPw, checkPw, checkRoute} from './lib/core.js';
 import {startMailWorker} from './lib/mail.js';
@@ -417,7 +417,7 @@ export async function start(port = PORT) {
   if (big.length) console.warn(`WARNING: ${big.length} programme fee(s) look like naira, not US dollars (for example "${big[0].title}": ${big[0].fee}). Fees are charged in US dollars. Fix them in Admin > Programmes before taking payments.`);
   const wanted = (process.env.ADMIN_EMAIL || '').toLowerCase();
   if (wanted && !admins.some(a => a.email === wanted)) console.warn(`WARNING: ADMIN_EMAIL is ${wanted}, but this database already has a different admin (${admins.map(a => a.email).join(', ') || 'none active'}). ADMIN_EMAIL and ADMIN_PASSWORD are only used the first time, on an empty database. Check that DATA_DIR points at the right data.`);
-  ensureFreeCourse(); ensurePastorTrack(); ensureLevels(); tidyProgrammes(); ensureStructure(); ensureFirstPost();
+  ensureFreeCourse(); ensurePastorTrack(); ensureLevels(); tidyProgrammes(); ensureCourseNotes(); ensureStructure(); ensureFirstPost();
   // the first time the site runs with this version, tell search engines about its main pages and articles
   if (setting('indexnow_seeded', '') !== BASE) { announce(['/', '/blog', '/programmes', ...publishedPosts(50).map(x => '/blog/' + x.slug)]); setSetting('indexnow_seeded', BASE); }
   startMailWorker(); startBackups();
