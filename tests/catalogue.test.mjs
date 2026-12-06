@@ -70,6 +70,16 @@ test('every programme says who it is for, and shows its entry requirement and ou
   const two = get('SELECT id FROM programs WHERE fee>0 AND id<>? ORDER BY id LIMIT 1', one).id, pg = await (await fetch(base + '/p/' + two)).text(); assert.match(pg, /Who it is for/); assert.match(pg, /recommendation/); assert.doesNotMatch(pg, /content="\*\*/, 'no markdown in the description');
 });
 
+test('the Know Your Church and Pastor series arrives as seven drafts, listed nowhere and emailed to no one', async () => {
+  const l = all("SELECT slug,status,published_at,body FROM posts WHERE slug LIKE 'know-your-church-and-pastor-%' ORDER BY slug");
+  assert.equal(l.length, 7); assert.ok(l.every(x => x.status === 'draft' && !x.published_at && x.body.length > 1000));
+  const {mailNewPosts} = await import('../routes/blog.js'); mailNewPosts();
+  assert.equal(get("SELECT COUNT(*) AS n FROM posts WHERE slug LIKE 'know-your-church-and-pastor-%' AND mailed_at IS NOT NULL").n, 0);
+  const base = 'http://127.0.0.1:' + srv.address().port;
+  assert.equal((await fetch(base + '/blog/know-your-church-and-pastor-1-doctrines')).status, 404, 'a draft is not public');
+  assert.doesNotMatch(await (await fetch(base + '/blog')).text(), /Know His Doctrines/);
+});
+
 test('a school made before the Pastors track is upgraded in place without losing anything', async () => {
   const {run} = await import('../lib/db.js'), {ensurePastorTrack} = await import('../lib/db.js');
   const exec = get("SELECT * FROM programs WHERE title='Executive Diploma in Pastoral Governance'");

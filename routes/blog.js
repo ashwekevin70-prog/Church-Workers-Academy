@@ -70,7 +70,21 @@ const SEEDS = [FIRST,
   {slug: 'from-volunteer-to-faithful-servant', title: 'From Volunteer to Faithful Servant: What God Looks For in a Church Worker', author: AUTHOR,
     excerpt: 'Every church has volunteers. Fewer have servants. What Elisha, Joshua and Timothy teach us about faithful service, and how to grow from one to the other.', flag: 'post_seed_2'},
   {slug: 'is-church-attendance-compulsory', title: 'Is Church Attendance Compulsory? What the Bible Really Says', author: AUTHOR,
-    excerpt: 'Going to church does not save anyone. So is attendance compulsory? An honest look at what Scripture says, what you miss when you are absent, and why it matters even more for church workers.', flag: 'post_seed_3'}];
+    excerpt: 'Going to church does not save anyone. So is attendance compulsory? An honest look at what Scripture says, what you miss when you are absent, and why it matters even more for church workers.', flag: 'post_seed_3'},
+  {slug: 'know-your-church-and-pastor-1-doctrines', title: 'Know His Doctrines: Know Your Church and Pastor, Part 1', author: AUTHOR, status: 'draft',
+    excerpt: "Every worker must know the set man of the ministry. Part 1: why you must master your pastor's doctrine and pass it on, adding or removing nothing.", flag: 'post_kycp_1'},
+  {slug: 'know-your-church-and-pastor-2-traditions', title: 'Know His Traditions: Know Your Church and Pastor, Part 2', author: AUTHOR, status: 'draft',
+    excerpt: 'Part 2: paradosis, the traditions of the house. Why order means walking by the traditions of the church you attend, not importing another.', flag: 'post_kycp_2'},
+  {slug: 'know-your-church-and-pastor-3-ways', title: 'Know His Ways: Know Your Church and Pastor, Part 3', author: AUTHOR, status: 'draft',
+    excerpt: 'Part 3: hodos, the ways of your church. The course, conduct and actions your church takes to reach its goals and vision, and why you must walk in them.', flag: 'post_kycp_3'},
+  {slug: 'know-your-church-and-pastor-4-commandments', title: 'Know His Commandments: Know Your Church and Pastor, Part 4', author: AUTHOR, status: 'draft',
+    excerpt: 'Part 4: diatasso, the commands that set a church in order. From Jesus to Paul to Titus, why workers must know and keep the commands of the house.', flag: 'post_kycp_4'},
+  {slug: 'know-your-church-and-pastor-5-judgments', title: 'Know His Judgments: Know Your Church and Pastor, Part 5', author: AUTHOR, status: 'draft',
+    excerpt: "Part 5: gnome, your pastor's judgment where the Bible gives no command. Why unity comes when the whole church follows one judgment, not its own.", flag: 'post_kycp_5'},
+  {slug: 'know-your-church-and-pastor-6-steps', title: 'Know His Steps: Know Your Church and Pastor, Part 6', author: AUTHOR, status: 'draft',
+    excerpt: "Part 6: ichnos, the footprints of your pastor. Don't just listen to his words. Follow his steps, his way of life and his walk with God.", flag: 'post_kycp_6'},
+  {slug: 'know-your-church-and-pastor-7-rules', title: 'Know His Rules: Know Your Church and Pastor, Part 7', author: AUTHOR, status: 'draft',
+    excerpt: 'Part 7: kanon, the rule of the house and the sphere God has placed you in. Why we mark the loyal as examples and work within our own boundaries.', flag: 'post_kycp_7'}];
 const postFile = slug => path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'lib', 'posts', slug + '.md');
 export function ensureFirstPost() {
   updateFirstPost();
@@ -79,8 +93,10 @@ export function ensureFirstPost() {
     if (setting(x.flag, '') === '1') continue;
     const f = postFile(x.slug);
     if (!get('SELECT id FROM posts WHERE slug=?', x.slug) && fs.existsSync(f)) {
-      run("INSERT INTO posts(title,slug,excerpt,body,status,author,published_at) VALUES(?,?,?,?,'published',?,CURRENT_TIMESTAMP)", x.title, x.slug, x.excerpt, fs.readFileSync(f, 'utf8').trim(), x.author);
-      announce(['/blog/' + x.slug, '/blog']);
+      // a draft waits for the admin to publish it, so nothing is emailed to subscribers until they choose
+      const draft = x.status === 'draft';
+      run(`INSERT INTO posts(title,slug,excerpt,body,status,author,published_at) VALUES(?,?,?,?,?,?,${draft ? 'NULL' : 'CURRENT_TIMESTAMP'})`, x.title, x.slug, x.excerpt, fs.readFileSync(f, 'utf8').trim(), draft ? 'draft' : 'published', x.author);
+      if (!draft) announce(['/blog/' + x.slug, '/blog']);
     }
     setSetting(x.flag, '1'); bust();
   }
