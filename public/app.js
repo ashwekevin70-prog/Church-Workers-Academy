@@ -222,7 +222,12 @@ const loginForm = (title, intro, form, extra) => view(`<h1>${title}</h1><p class
 P.login = () => { if (user) return after(); loginForm('Student portal', 'Log in to continue your studies.', 'login', ' | New here? <a href="#register">Create an account</a> | <a href="#lecturer-login">Lecturer portal</a>'); };
 P['lecturer-login'] = () => { if (user) return after(); loginForm('Lecturer portal', 'For lecturers only. Students should use the <a href="#login">student portal</a>.', 'llogin', ''); };
 const signin = async (path, d) => {
-  const r = await api(path, 'POST', d);
+  // on a very busy day the server may ask us to wait; try again quietly a few times before showing the message
+  let r;
+  for (let n = 0; ; n++) {
+    try { r = await api(path, 'POST', d); break; }
+    catch (e) { if (e.status !== 503 || n >= 4) throw e; toast('Many students are signing in. Trying again for you...'); await new Promise(ok => setTimeout(ok, 4000 + Math.random() * 6000)); }
+  }
   if (r.need_code) { $('#code').innerHTML = fld('code', '6-digit code from your authenticator app', {req: 1, attrs: 'inputmode="numeric" autocomplete="one-time-code"'}); toast('Enter your 2-step code'); return; }
   user = r; await refreshMe(); after();
 };
