@@ -15,3 +15,7 @@
 www.{$DOMAIN} {
 	redir https://{$DOMAIN}{uri} permanent
 }
+
+# Other websites on the same VPS (for example Lead Engine on kevinashwe.com) put their own settings in
+# /opt/caddy-sites on the server. Caddy reads them here. An empty folder is fine.
+import /etc/caddy/sites/*.caddy

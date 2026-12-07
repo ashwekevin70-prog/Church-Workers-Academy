@@ -9,6 +9,7 @@ How it works: you (or Claude) push to `main` on GitHub. GitHub runs all the test
 ## A1. Prepare the VPS (once)
 - In hPanel open **VPS > Docker Manager** and let it install Docker if it asks.
 - Ports **80** and **443** must be free for this project. Do not add another web server or a Traefik template on the same VPS.
+- Other websites on the same VPS (for example Lead Engine on kevinashwe.com) go through the Academy's Caddy: each puts a `*.caddy` settings file in `/opt/caddy-sites` on the server, and Caddy reads it. An empty or missing folder is fine.
 - If hPanel has a firewall for the VPS, allow ports 80 and 443 (and keep 22 for SSH).
 - The repository is private. When Docker Manager asks for access to it, it shows a **deploy key**. Add that key on GitHub under the repository's **Settings > Deploy keys**, with **Allow write access** off. (The Hostinger Agent can do this step with you.)
 - In hPanel turn on the weekly **VPS backups**.

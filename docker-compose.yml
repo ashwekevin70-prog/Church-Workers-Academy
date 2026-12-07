@@ -53,6 +53,8 @@ services:
     volumes:
       - caddy-data:/data
       - caddy-config:/config
+      # settings for other websites on this VPS (read only); see the end of deploy/caddy/Caddyfile
+      - /opt/caddy-sites:/etc/caddy/sites:ro
     logging:
       driver: json-file
       options: {max-size: "10m", max-file: "5"}
