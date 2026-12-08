@@ -84,7 +84,17 @@ const SEEDS = [FIRST,
   {slug: 'know-your-church-and-pastor-6-steps', title: 'Know His Steps: Know Your Church and Pastor, Part 6', author: AUTHOR, status: 'draft',
     excerpt: "Part 6: ichnos, the footprints of your pastor. Don't just listen to his words. Follow his steps, his way of life and his walk with God.", flag: 'post_kycp_6'},
   {slug: 'know-your-church-and-pastor-7-rules', title: 'Know His Rules: Know Your Church and Pastor, Part 7', author: AUTHOR, status: 'draft',
-    excerpt: 'Part 7: kanon, the rule of the house and the sphere God has placed you in. Why we mark the loyal as examples and work within our own boundaries.', flag: 'post_kycp_7'}];
+    excerpt: 'Part 7: kanon, the rule of the house and the sphere God has placed you in. Why we mark the loyal as examples and work within our own boundaries.', flag: 'post_kycp_7'},
+  {slug: 'why-gifted-workers-burn-out', title: 'Why Gifted Workers Burn Out (And How Pastors Can Stop It)', author: AUTHOR,
+    excerpt: 'Many churches lose their best workers to weariness, not sin. What Moses, Jethro and Elijah teach us about carrying the load, rest and sharing the work.', flag: 'post_seed_burnout'},
+  {slug: 'first-timers-dont-come-back-by-accident', title: "First-Timers Don't Come Back by Accident", author: AUTHOR,
+    excerpt: 'Every Sunday someone visits your church for the first time. Why many never return, and how to receive them, follow them up and help them belong.', flag: 'post_seed_firsttimers'},
+  {slug: 'every-pastor-needs-a-timothy', title: 'Every Pastor Needs a Timothy: Raising Leaders Who Can Carry the Vision', author: AUTHOR,
+    excerpt: 'Paul could send Timothy and it was as if Paul had come. Five steps to spot, keep close, prove, teach and release the leaders your church needs.', flag: 'post_seed_timothy'},
+  {slug: 'when-workers-clash', title: 'When Workers Clash: Handling Conflict Without Splitting the Church', author: AUTHOR,
+    excerpt: 'Paul and Barnabas disagreed. So did Euodias and Syntyche. Conflict will come. How to handle it biblically so the house stays together and people are restored.', flag: 'post_seed_conflict'},
+  {slug: 'faithful-in-little-church-money-needs-records', title: 'Faithful in Little: Why Church Money Needs Records, Not Just Trust', author: AUTHOR,
+    excerpt: 'Paul would not carry an offering alone. Ezra wrote down every weight. Why careful records protect the pastor, the workers and the giving of the church.', flag: 'post_seed_money'}];
 const postFile = slug => path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'lib', 'posts', slug + '.md');
 export function ensureFirstPost() {
   updateFirstPost();

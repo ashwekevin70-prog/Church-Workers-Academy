@@ -96,6 +96,16 @@ test('the Know Your Church and Pastor series arrives as seven drafts, listed now
   run('UPDATE posts SET body=? WHERE slug=?', l[0].body, l[0].slug);
 });
 
+test('five new articles are published, each ending with an advert', async () => {
+  const slugs = ['why-gifted-workers-burn-out', 'first-timers-dont-come-back-by-accident', 'every-pastor-needs-a-timothy', 'when-workers-clash', 'faithful-in-little-church-money-needs-records'];
+  const base = 'http://127.0.0.1:' + srv.address().port;
+  for (const s of slugs) {
+    const p = get('SELECT status,published_at,body FROM posts WHERE slug=?', s);
+    assert.ok(p && p.status === 'published' && p.published_at, s); assert.match(p.body, /\[Apply for admission\]\(\/#apply\)\s*$/); assert.doesNotMatch(p.body, /\u2014/);
+    assert.equal((await fetch(base + '/blog/' + s)).status, 200, s);
+  }
+});
+
 test('CHL 212 has full lecture notes; an old outline is upgraded, an edited one is left alone', async () => {
   const {run, ensureCourseNotes} = await import('../lib/db.js'), {PROGRAMS, courseOutline} = await import('../lib/catalog.js');
   const c = PROGRAMS.flatMap(p => p.courses).find(x => x.code === 'CHL 212'), t = `${c.code} ${c.title}`;

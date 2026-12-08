@@ -50,7 +50,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-property:opacity,background-color,border-color,color!important;transition-duration:.15s!important}html{scroll-behavior:auto}}
 
 /* ---------- header and menu ---------- */
-header{position:sticky;top:0;z-index:20;background:var(--card);border-top:3px solid var(--pri);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+body>header{position:sticky;top:0;z-index:20;background:var(--card);border-top:3px solid var(--pri);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
 .bar{max-width:var(--wide);margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{display:flex;flex-direction:column;font:600 25px/1.1 var(--serif);color:var(--pri);text-decoration:none;min-width:0}
 .logo small{font:500 13px/1.2 var(--sans);letter-spacing:.02em;color:var(--mute);margin-top:4px;padding-top:4px;border-top:1px solid var(--accent);align-self:flex-start}
