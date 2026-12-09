@@ -33,8 +33,11 @@ export const authorList = () => {
 // About 20 minutes after an article is first published, every confirmed reader gets it once. Each email has a one-click stop link.
 export const subLink = (kind, t) => `${BASE}/subscribe/${kind}?t=${t}`;
 export const SUB_WHY = 'You get this because you asked for new articles from the Church Workers Academy blog.';
+// Subscribers get at most one article email a day, oldest first, however many articles are published at once.
+// This keeps them from being flooded and keeps the daily sending limit free for students' own emails.
 export function mailNewPosts() {
-  for (const x of all("SELECT * FROM posts WHERE status='published' AND mailed_at IS NULL AND published_at<=datetime('now','-20 minutes')")) {
+  if (get("SELECT 1 AS ok FROM posts WHERE mailed_at > datetime('now','-20 hours')")) return;
+  for (const x of all("SELECT * FROM posts WHERE status='published' AND mailed_at IS NULL AND published_at<=datetime('now','-20 minutes') ORDER BY published_at,id LIMIT 1")) {
     run('UPDATE posts SET mailed_at=CURRENT_TIMESTAMP WHERE id=?', x.id);
     const subs = all('SELECT email,name,token FROM subscribers WHERE confirmed_at IS NOT NULL AND stopped_at IS NULL'), url = BASE + '/blog/' + x.slug;
     const body = `${x.cover ? `<p><img src="${esc(BASE + '/api/blog/cover/' + x.id)}" alt="" style="width:100%;border-radius:8px"></p>` : ''}<p>${esc(summary(x))}</p><p style="color:#6b7280">By ${esc(x.author || AUTHOR)}</p>`;
@@ -94,7 +97,37 @@ const SEEDS = [FIRST,
   {slug: 'when-workers-clash', title: 'When Workers Clash: Handling Conflict Without Splitting the Church', author: AUTHOR,
     excerpt: 'Paul and Barnabas disagreed. So did Euodias and Syntyche. Conflict will come. How to handle it biblically so the house stays together and people are restored.', flag: 'post_seed_conflict'},
   {slug: 'faithful-in-little-church-money-needs-records', title: 'Faithful in Little: Why Church Money Needs Records, Not Just Trust', author: AUTHOR,
-    excerpt: 'Paul would not carry an offering alone. Ezra wrote down every weight. Why careful records protect the pastor, the workers and the giving of the church.', flag: 'post_seed_money'}];
+    excerpt: 'Paul would not carry an offering alone. Ezra wrote down every weight. Why careful records protect the pastor, the workers and the giving of the church.', flag: 'post_seed_money'},
+  {slug: "your-ushers-preach-before-your-pastor-does", title: "Your Ushers Preach Before Your Pastor Does", author: AUTHOR,
+    excerpt: "The visitor hears a sermon at the gate before the Pastor speaks. What the Bible says about gatekeepers, and a practical guide for ushers from before service to after.", flag: 'post_seed_ushers'},
+  {slug: "who-pastors-the-pastor", title: "Who Pastors the Pastor? Guarding the Shepherd’s Own Soul", author: AUTHOR,
+    excerpt: "Your Pastor carries everyone’s burdens. Who carries his? What Scripture says about the shepherd’s own soul, and what every pastor and church can do about it.", flag: 'post_seed_pastor'},
+  {slug: "soul-winning-is-not-only-the-evangelism-teams-job", title: "Soul Winning Is Not Only the Evangelism Team’s Job", author: AUTHOR,
+    excerpt: "The apostles stayed in Jerusalem. Ordinary believers carried the gospel everywhere. Why every worker is a soul winner, and a simple way to share the gospel.", flag: 'post_seed_souls'},
+  {slug: "offended-in-the-house", title: "Offended in the House: How Workers Lose Their Place", author: AUTHOR,
+    excerpt: "Most workers who leave were hurt, not misled. Why offence is so dangerous, what Naaman teaches us, and six steps to take when you are offended in church.", flag: 'post_seed_offended'},
+  {slug: "the-church-needs-elders-not-just-a-pastor", title: "The Church Needs Elders, Not Just a Pastor", author: AUTHOR,
+    excerpt: "Paul ordained elders in every church. Moses had seventy. Why no pastor should carry a church alone, what elders do, and how to build a leadership team.", flag: 'post_seed_elders'},
+  {slug: "serving-without-being-seen", title: "Serving Without Being Seen: The Reward of the Hidden Worker", author: AUTHOR,
+    excerpt: "God set helps in the church. Phebe, Onesiphorus and the man with the pitcher show that hidden service is seen and rewarded by the Father.", flag: 'post_seed_helps'},
+  {slug: "why-god-rejects-some-service", title: "Why God Rejects Some Service: Cain, Uzzah and Acceptable Work", author: AUTHOR,
+    excerpt: "You can be busy in God’s house and still not please Him. What Cain, Uzzah, Nadab and Saul teach us about service God accepts.", flag: 'post_seed_rejects'},
+  {slug: "find-your-place-every-member-a-worker", title: "Find Your Place: Every Member a Worker", author: AUTHOR,
+    excerpt: "God set every member in the body. How to find where you fit in your church, and how leaders can help the people in the pews start serving.", flag: 'post_seed_place'},
+  {slug: "lead-yourself-before-you-lead-others", title: "Lead Yourself Before You Lead Others", author: AUTHOR,
+    excerpt: "The hardest person you will ever lead is yourself. Paul, Daniel and Samson on self-discipline, and the areas every leader must rule first.", flag: 'post_seed_selflead'},
+  {slug: "the-leader-who-cant-control-his-mouth", title: "The Leader Who Can’t Control His Mouth", author: AUTHOR,
+    excerpt: "Moses lost the promised land and Rehoboam lost a kingdom over their words. How leaders can speak in a way that builds people instead of driving them away.", flag: 'post_seed_mouth'},
+  {slug: "nehemiahs-method-planning-gods-work-well", title: "Nehemiah’s Method: Planning God’s Work Well", author: AUTHOR,
+    excerpt: "Nehemiah rebuilt the wall in fifty-two days. Eight lessons from his book, and a simple planning checklist for church events and projects.", flag: 'post_seed_nehemiah'},
+  {slug: "what-happens-to-your-department-when-you-leave", title: "What Happens to Your Department When You Leave?", author: AUTHOR,
+    excerpt: "If you left for a month, would your unit carry on? Lessons from Moses, Elijah and David on preparing the next leader before you need one.", flag: 'post_seed_succession'},
+  {slug: "one-house-many-departments-one-vision", title: "One House, Many Departments, One Vision", author: AUTHOR,
+    excerpt: "When the trumpeters and singers were as one, the glory came. How to stop departments drifting into rivalry and build one church with one vision.", flag: 'post_seed_onehouse'},
+  {slug: "church-discipline-done-right", title: "Church Discipline Done Right: Firm, Fair and Restorative", author: AUTHOR,
+    excerpt: "Ignoring sin is not love, and harshness is not holiness. What Scripture teaches about discipline, and a simple process that protects the church and restores people.", flag: 'post_seed_discipline'},
+  {slug: "before-they-say-i-do", title: "Before They Say “I Do”: Why Every Church Needs Premarital Counselling", author: AUTHOR,
+    excerpt: "Couples plan the wedding and forget the marriage. What the Bible says about building a home, what counselling should cover, and how to build a pathway.", flag: 'post_seed_premarital'}];
 const postFile = slug => path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'lib', 'posts', slug + '.md');
 export function ensureFirstPost() {
   updateFirstPost();

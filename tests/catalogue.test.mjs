@@ -96,14 +96,29 @@ test('the Know Your Church and Pastor series arrives as seven drafts, listed now
   run('UPDATE posts SET body=? WHERE slug=?', l[0].body, l[0].slug);
 });
 
-test('five new articles are published, each ending with an advert', async () => {
-  const slugs = ['why-gifted-workers-burn-out', 'first-timers-dont-come-back-by-accident', 'every-pastor-needs-a-timothy', 'when-workers-clash', 'faithful-in-little-church-money-needs-records'];
+test('the twenty newer articles are published, each ending with an advert', async () => {
+  const slugs = ['why-gifted-workers-burn-out', 'first-timers-dont-come-back-by-accident', 'every-pastor-needs-a-timothy', 'when-workers-clash', 'faithful-in-little-church-money-needs-records',
+    'your-ushers-preach-before-your-pastor-does', 'who-pastors-the-pastor', 'soul-winning-is-not-only-the-evangelism-teams-job', 'offended-in-the-house', 'the-church-needs-elders-not-just-a-pastor',
+    'serving-without-being-seen', 'why-god-rejects-some-service', 'find-your-place-every-member-a-worker', 'lead-yourself-before-you-lead-others', 'the-leader-who-cant-control-his-mouth',
+    'nehemiahs-method-planning-gods-work-well', 'what-happens-to-your-department-when-you-leave', 'one-house-many-departments-one-vision', 'church-discipline-done-right', 'before-they-say-i-do'];
   const base = 'http://127.0.0.1:' + srv.address().port;
   for (const s of slugs) {
     const p = get('SELECT status,published_at,body FROM posts WHERE slug=?', s);
-    assert.ok(p && p.status === 'published' && p.published_at, s); assert.match(p.body, /\[Apply for admission\]\(\/#apply\)\s*$/); assert.doesNotMatch(p.body, /\u2014/);
+    assert.ok(p && p.status === 'published' && p.published_at, s); assert.match(p.body, /\[Apply for [^\]]+\]\(\/#apply\)\s*$/, s); assert.doesNotMatch(p.body, /\u2014/);
     assert.equal((await fetch(base + '/blog/' + s)).status, 200, s);
   }
+});
+
+test('subscribers get one article email a day, oldest first, however many are published at once', async () => {
+  const {run} = await import('../lib/db.js'), {mailNewPosts} = await import('../routes/blog.js');
+  run("UPDATE posts SET published_at=datetime('now','-1 hour'), mailed_at=NULL WHERE status='published'");
+  const waiting = () => get("SELECT COUNT(*) AS n FROM posts WHERE status='published' AND mailed_at IS NULL").n, before = waiting();
+  assert.ok(before >= 20);
+  mailNewPosts(); mailNewPosts(); assert.equal(waiting(), before - 1, 'only one article goes out');
+  const first = get('SELECT slug FROM posts WHERE mailed_at IS NOT NULL').slug;
+  assert.equal(first, get("SELECT slug FROM posts WHERE status='published' ORDER BY published_at,id LIMIT 1").slug, 'the oldest goes first');
+  run("UPDATE posts SET mailed_at=datetime('now','-21 hours') WHERE mailed_at IS NOT NULL"); mailNewPosts();
+  assert.equal(waiting(), before - 2, 'the next one goes the following day');
 });
 
 test('CHL 212 has full lecture notes; an old outline is upgraded, an edited one is left alone', async () => {
