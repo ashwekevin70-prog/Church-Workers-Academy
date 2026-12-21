@@ -3,6 +3,10 @@ on:
   push:
   pull_request:
 
+# the GitHub token in these runs can only read the code: nothing here writes to the repository
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-24.04

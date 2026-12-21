@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import {humanCheck} from './admissions.js';
 import {get, all, run} from '../lib/db.js';
-import {programFacts, bad, v, isEmail, esc, authUser, setting, hashPw, checkPw, needsRehash, sign, cookieFor, clearCookie, dropUser, makeToken, useToken, throttle, hit, safeEq, adminPath, totp, totpOk, b32enc, Raw, intOr, BASE, now, audit, botCheck, mailOk} from '../lib/core.js';
+import {programFacts, bad, v, isEmail, esc, authUser, setting, hashPw, checkPw, needsRehash, sign, cookieFor, clearCookie, dropUser, makeToken, useToken, throttle, hit, safeEq, adminPath, totp, totpOk, totpStep, b32enc, Raw, intOr, BASE, now, audit, botCheck, mailOk} from '../lib/core.js';
 import {mailEnabled, notify} from '../lib/mail.js';
 import {vapidPublic} from '../lib/push.js';
 import {paystackOn, devPay, payCurrency, ngnRate, isAlumni, boardWhere, isStudent, instalmentsOn, POLICY, publicRuns} from '../lib/domain.js';
@@ -71,7 +71,7 @@ export default function (r) {
     // an unknown email still costs one full password check, so the response time does not reveal which emails have accounts
     if (!mine) { await checkPw(String(c.b.password || ''), DUMMY); fail('password'); }
     if (!(await checkPw(String(c.b.password || ''), row.pass))) fail('password');
-    if (row.totp_on) { if (!c.b.code) return {need_code: true}; if (!totpOk(row.totp_secret, c.b.code)) fail('code'); }
+    if (row.totp_on) { if (!c.b.code) return {need_code: true}; const step = totpStep(row.totp_secret, c.b.code, row.totp_last); if (!step) fail('code'); run('UPDATE users SET totp_last=? WHERE id=?', step, row.id); }
     run('UPDATE users SET fail_count=0,locked_until=0 WHERE id=?', row.id);
     if (needsRehash(row.pass)) { try { run('UPDATE users SET pass=? WHERE id=?', await hashPw(String(c.b.password || '')), row.id); } catch {} } // an older, lighter hash is upgraded now that the password is known
     login(c, row.id); startSession(row, c.ip, String(c.req.headers['user-agent'] || ''));
@@ -120,10 +120,11 @@ export default function (r) {
     // setting up again would switch the current protection off with no password and no code; turning it off has its own checked route
     if (c.u.totp_on) bad('2-step login is already on. Turn it off first (that needs your password and a code), then set it up again.', 409);
     const s = enc(crypto.randomBytes(20)); run('UPDATE users SET totp_secret=?,totp_on=0 WHERE id=?', s, c.u.id); dropUser(c.u.id); return {secret: s, uri: `otpauth://totp/Church%20Workers%20Academy:${encodeURIComponent(c.u.email)}?secret=${s}&issuer=Church%20Workers%20Academy`}; });
-  r('POST', '2fa/enable', 'any', c => { const row = get('SELECT totp_secret FROM users WHERE id=?', c.u.id); if (!row.totp_secret || !totpOk(row.totp_secret, c.b.code)) bad('That code is not right. Check your authenticator app.'); run('UPDATE users SET totp_on=1 WHERE id=?', c.u.id); dropUser(c.u.id); return {ok: true}; });
+  r('POST', '2fa/enable', 'any', c => { throttle('2fe:' + c.u.id, 10, 15 * 60e3); const row = get('SELECT totp_secret FROM users WHERE id=?', c.u.id); if (!row.totp_secret || !totpOk(row.totp_secret, c.b.code)) bad('That code is not right. Check your authenticator app.'); run('UPDATE users SET totp_on=1 WHERE id=?', c.u.id); dropUser(c.u.id); return {ok: true}; });
   r('POST', '2fa/disable', 'any', async c => {
-    const row = get('SELECT pass,totp_secret FROM users WHERE id=?', c.u.id);
-    if (!(await checkPw(String(c.b.password || ''), row.pass)) || !totpOk(row.totp_secret, c.b.code)) bad('The password or code does not match. Check both and try again.', 401);
+    throttle('2fd:' + c.u.id, 8, 3600e3);
+    const row = get('SELECT pass,totp_secret,totp_last FROM users WHERE id=?', c.u.id);
+    if (!(await checkPw(String(c.b.password || ''), row.pass)) || !totpStep(row.totp_secret, c.b.code, row.totp_last)) bad('The password or code does not match. Check both and try again.', 401);
     run("UPDATE users SET totp_on=0,totp_secret='' WHERE id=?", c.u.id); dropUser(c.u.id); return {ok: true};
   });
 
@@ -136,6 +137,7 @@ export default function (r) {
     return new Raw({type: 'application/json', headers: {'Content-Disposition': 'attachment; filename="my-data.json"'}, body: JSON.stringify(data, null, 2)});
   });
   r('POST', 'me/delete-request', 'any', async c => {
+    throttle('dr:' + c.u.id, 5, 3600e3);
     const row = get('SELECT pass FROM users WHERE id=?', c.u.id);
     if (!(await checkPw(String(c.b.password || ''), row.pass))) bad('That password does not match. Check it and try again.', 401);
     run('INSERT INTO messages(name,email,body) VALUES(?,?,?)', c.u.name, c.u.email, 'ACCOUNT DELETION REQUEST for user #' + c.u.id);
@@ -144,7 +146,9 @@ export default function (r) {
 
   // push
   r('POST', 'push/subscribe', 'any', c => {
-    const s = c.b; if (!/^https:\/\//.test(s.endpoint || '') || s.endpoint.length > 600) bad('Bad subscription');
+    throttle('ps:' + c.u.id, 20, 3600e3);
+    const s = c.b; if (typeof s.endpoint !== 'string' || !/^https:\/\//.test(s.endpoint) || s.endpoint.length > 600) bad('Bad subscription');
+    if (get('SELECT COUNT(*) AS n FROM push_subs WHERE user_id=?', c.u.id).n >= 10) run('DELETE FROM push_subs WHERE id IN (SELECT id FROM push_subs WHERE user_id=? ORDER BY id LIMIT 1)', c.u.id); // ten devices at most; the oldest makes room
     run('INSERT INTO push_subs(user_id,endpoint,p256dh,auth) VALUES(?,?,?,?) ON CONFLICT(endpoint) DO UPDATE SET user_id=excluded.user_id', c.u.id, s.endpoint, v(s.keys && s.keys.p256dh, 200), v(s.keys && s.keys.auth, 100)); return {ok: true};
   });
   r('POST', 'push/unsubscribe', 'any', c => { run('DELETE FROM push_subs WHERE endpoint=? AND user_id=?', v(c.b.endpoint, 600), c.u.id); return {ok: true}; });

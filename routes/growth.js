@@ -5,7 +5,7 @@ import {get, all, run} from '../lib/db.js';
 import {bad, v, isEmail, intOr, now, BASE, throttle, setting, audit, esc, Raw, callName, botCheck, mailOk, hit} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
 import {pushTo} from '../lib/push.js';
-import {progressOf} from '../lib/domain.js';
+import {progressOf, canProg} from '../lib/domain.js';
 import {runState, todayISO, addDays} from '../lib/runs.js';
 
 const STAFF = ['lecturer', 'admin'], ADMIN = ['admin'];
@@ -150,6 +150,7 @@ export default function (r) {
   r('GET', 'staff/mentees', STAFF, c => all("SELECT e.id,e.user_id,e.program_id,e.activated,e.status,u.name,u.email,p.title FROM enrollments e JOIN users u ON u.id=e.user_id JOIN programs p ON p.id=e.program_id WHERE e.mentor_id=? AND e.status='active' ORDER BY u.name", c.u.id).map(e => { const pr = progressOf(e.id, e.program_id); return {...e, ...pr, pace: paceOf(e, pr.total, pr.done)}; }));
   r('POST', 'staff/modules/:id/preview', STAFF, c => {
     const m = get('SELECT * FROM modules WHERE id=?', Number(c.p[0])); if (!m) bad('Not found', 404);
+    if (!canProg(c.u, m.program_id)) bad('This is not open to your account. If you think it should be, please contact the school.', 403);
     run('UPDATE modules SET preview=? WHERE id=?', c.b.preview ? 1 : 0, m.id); return {ok: true};
   });
   r('GET', 'staff/behind', STAFF, c => {

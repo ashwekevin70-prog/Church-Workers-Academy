@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {db, get, run, seed, ensureFreeCourse, ensurePastorTrack, ensureLevels, tidyProgrammes, ensureCourseNotes, ROOT, snapshot} from './lib/db.js';
 import {closeEndedRuns} from './lib/domain.js';
-import {HttpError, Raw, PROD, SECURE, authUser, ipOf, hashPw, checkPw, checkRoute} from './lib/core.js';
+import {HttpError, Raw, PROD, SECURE, authUser, ipOf, hashPw, checkPw, checkRoute, hit} from './lib/core.js';
 import {startMailWorker} from './lib/mail.js';
 import authRoutes from './routes/auth.js';
 import studentRoutes from './routes/student.js';
@@ -71,7 +71,14 @@ const readBody = req => new Promise((ok, no) => {
   req.on('end', () => ok(Buffer.concat(parts).toString('utf8'))); req.on('error', no);
 });
 
+// A flood guard for the whole API: one address may make up to API_PER_MIN requests a minute (3,000 by default).
+// It is set far above what a church hall full of students on one Wi-Fi uses, so it only stops scripts hammering the site.
+// The sign-in, sign-up and form routes have their own much tighter limits.
+const API_PER_MIN = Math.max(100, Number(process.env.API_PER_MIN) || 3000);
 async function api(req, res, url) {
+  // behind Cloudflare every visitor would share Cloudflare's few addresses, so its visitor header is used here when present
+  const fk = process.env.TRUST_PROXY !== 'cloudflare' && req.headers['cf-connecting-ip'] ? 'cf:' + String(req.headers['cf-connecting-ip']).slice(0, 60) : ipOf(req);
+  if (url.pathname !== '/api/paystack/webhook' && !hit('api:' + fk, API_PER_MIN, 60e3)) throw new HttpError(429, 'Too many requests. Please wait a minute and try again.');
   for (const rt of R) {
     if (rt.method !== req.method) continue;
     const m = rt.re.exec(url.pathname); if (!m) continue;

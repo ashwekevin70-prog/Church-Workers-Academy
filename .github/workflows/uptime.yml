@@ -6,6 +6,10 @@ on:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
+# the GitHub token in these runs can only read the code: nothing here writes to the repository
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-24.04

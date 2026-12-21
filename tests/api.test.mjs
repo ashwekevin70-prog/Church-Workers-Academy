@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'cwa-'));
 process.env.TRUST_PROXY = '1';
 const {start} = await import('../server.js');
-const {all, get} = await import('../lib/db.js');
+const {all, get, run} = await import('../lib/db.js');
 const {totp, adminPath} = await import('../lib/core.js');
 const srv = await start(0);
 (await import('../lib/core.js')).setSetting('admissions_auto', '1'); // these tests apply as signed-in students and expect the place at once
@@ -160,6 +160,8 @@ test('second lecturer is limited to their programmes', async () => {
   assert.equal((await L('POST', 'admin/programs', {title: 'Nope'})).s, 403);
   assert.equal((await L('PUT', 'staff/modules/1/handout', undefined, {raw: pdf})).s, 403);
   assert.equal((await L('PUT', 'staff/modules/7/handout', undefined, {raw: pdf})).s, 200);
+  assert.equal((await L('POST', 'staff/modules/1/preview', {preview: 1})).s, 403, 'not their programme');
+  assert.equal((await L('POST', 'staff/modules/7/preview', {preview: 0})).s, 200);
   assert.equal((await L('POST', 'staff/announcements', {title: 'Hello all', body: 'Everyone', audience: 'all'})).s, 403);
   assert.equal((await L('POST', 'staff/announcements', {title: 'Prog one', body: 'Not yours', audience: 'program', program_id: 1})).s, 403);
   assert.equal((await L('POST', 'staff/announcements', {title: 'Prog two', body: 'Yours', audience: 'program', program_id: 2})).s, 200);
@@ -181,6 +183,9 @@ test('passwords, sessions, rate limits, 2-step, exports', async () => {
   assert.equal((await adminC('POST', '2fa/enable', {code: totp(s.j.secret)})).s, 200);
   const T = client(), AP = `a/${adminPath()}/login`; const l1 = await T('POST', AP, {email: 'admin@example.org', password: 'ChangeMe123!'}); assert.equal(l1.j.need_code, true);
   assert.equal((await T('POST', AP, {email: 'admin@example.org', password: 'ChangeMe123!', code: totp(s.j.secret)})).s, 200);
+  // a 2-step code works only once: the same code cannot sign in a second time
+  assert.equal((await client()('POST', AP, {email: 'admin@example.org', password: 'ChangeMe123!', code: totp(s.j.secret)})).s, 401, 'a used code is refused');
+  run('UPDATE users SET fail_count=0,locked_until=0 WHERE email=?', 'admin@example.org');
   const csv = await adminC('GET', 'admin/export/students'); assert.equal(csv.s, 200); assert.ok(csv.j.includes(`"'=HYPERLINK`), 'formula neutralised');
   const ex = await A('GET', 'me/export'); assert.equal(ex.s, 200); assert.equal(ex.j.user.email, 'a@t.org');
   assert.equal((await adminC('GET', 'admin/audit')).j.length > 5, true);
