@@ -159,4 +159,11 @@ test('a school made before the Pastors track is upgraded in place without losing
   assert.equal(all("SELECT id FROM programs WHERE title='Executive Diploma in Church Growth'").length, 1, 'Level 500 exists once');
 });
 
+test('policy pages say every programme is paid except the free course, and fees are paid in naira for now', () => {
+  const body = s => get('SELECT body FROM pages WHERE slug=?', s).body;
+  for (const s of ['admissions', 'faq', 'terms', 'payments']) { assert.match(body(s), /Nigerian naira/, s); assert.match(body(s), /free course/, s); }
+  assert.match(body('refunds'), /in the same currency and for the same amount you were charged/);
+  for (const s of ['admissions', 'faq', 'terms', 'refunds', 'payments']) assert.doesNotMatch(body(s), /that can pay in US dollars|set and charged in US dollars|original payment method in US dollars/, s);
+});
+
 test('shutdown', () => { srv.close(); setTimeout(() => process.exit(0), 100); });
