@@ -46,15 +46,18 @@ jobs:
           ADMIN_PATH: ${{ secrets.ADMIN_PATH }}
           PAYSTACK_SECRET: ${{ secrets.PAYSTACK_SECRET }}
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          SES_ACCESS_KEY_ID: ${{ secrets.SES_ACCESS_KEY_ID }}
+          SES_SECRET_ACCESS_KEY: ${{ secrets.SES_SECRET_ACCESS_KEY }}
         run: |
           missing=""; bad=""
           for k in HOSTINGER_API_KEY APP_SECRET ADMIN_PASSWORD; do [ -n "${!k}" ] || missing="$missing $k"; done
           if [ -n "$missing" ]; then echo "::error::Add these repository secrets (Settings > Secrets and variables > Actions):$missing"; exit 1; fi
           # values are passed to the server as KEY=value lines, so they must not contain commas, spaces, quotes or dollar signs
-          for k in APP_SECRET ADMIN_PASSWORD ADMIN_PATH PAYSTACK_SECRET BREVO_API_KEY; do v="${!k}"; case "$v" in *[,\ \"\'\$\`]*) bad="$bad $k";; esac; done
+          for k in APP_SECRET ADMIN_PASSWORD ADMIN_PATH PAYSTACK_SECRET BREVO_API_KEY SES_ACCESS_KEY_ID SES_SECRET_ACCESS_KEY; do v="${!k}"; case "$v" in *[,\ \"\'\$\`]*) bad="$bad $k";; esac; done
           if [ -n "$bad" ]; then echo "::error::These secrets contain a comma, space, quote or dollar sign. Use only letters, numbers and - _ . @ ! # % in them:$bad"; exit 1; fi
           [ ${#APP_SECRET} -ge 32 ] || { echo "::error::APP_SECRET must be at least 32 characters"; exit 1; }
-          [ -n "$BREVO_API_KEY" ] || echo "::warning::BREVO_API_KEY is not set yet. The site works, but it sends no emails (no password resets, receipts or notices) until you add it."
+          if [ -n "$SES_ACCESS_KEY_ID" ] && [ -z "$SES_SECRET_ACCESS_KEY" ]; then echo "::error::SES_ACCESS_KEY_ID is set but SES_SECRET_ACCESS_KEY is missing"; exit 1; fi
+          [ -n "$BREVO_API_KEY$SES_ACCESS_KEY_ID" ] || echo "::warning::BREVO_API_KEY is not set yet. The site works, but it sends no emails (no password resets, receipts or notices) until you add it."
           case "$PAYSTACK_SECRET" in "") echo "::warning::PAYSTACK_SECRET is not set yet. The site works, but students cannot pay online until you add it.";; sk_live_*) ;; sk_test_*) echo "::warning::PAYSTACK_SECRET is a TEST key. Real payments will not be taken until you use the live key.";; *) echo "::error::PAYSTACK_SECRET must start with sk_live_ (or sk_test_ for testing)"; exit 1;; esac
 
       - name: Deploy to Hostinger
@@ -75,6 +78,10 @@ jobs:
             WHATSAPP=${{ vars.WHATSAPP }}
             PAYSTACK_SECRET=${{ secrets.PAYSTACK_SECRET }}
             BREVO_API_KEY=${{ secrets.BREVO_API_KEY }}
+            SES_REGION=${{ vars.SES_REGION || 'us-east-1' }}
+            SES_ACCESS_KEY_ID=${{ secrets.SES_ACCESS_KEY_ID }}
+            SES_SECRET_ACCESS_KEY=${{ secrets.SES_SECRET_ACCESS_KEY }}
+            SES_CONFIG_SET=${{ vars.SES_CONFIG_SET }}
             MAIL_PER_SEC=${{ vars.MAIL_PER_SEC || '2' }}
             TURNSTILE_SITEKEY=${{ vars.TURNSTILE_SITEKEY }}
             TURNSTILE_SECRET=${{ secrets.TURNSTILE_SECRET }}

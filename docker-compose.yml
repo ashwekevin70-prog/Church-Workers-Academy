@@ -23,6 +23,10 @@ services:
       WHATSAPP: ${WHATSAPP:-}
       PAYSTACK_SECRET: ${PAYSTACK_SECRET:-}
       BREVO_API_KEY: ${BREVO_API_KEY:-}
+      SES_REGION: ${SES_REGION:-}
+      SES_ACCESS_KEY_ID: ${SES_ACCESS_KEY_ID:-}
+      SES_SECRET_ACCESS_KEY: ${SES_SECRET_ACCESS_KEY:-}
+      SES_CONFIG_SET: ${SES_CONFIG_SET:-}
       MAIL_FROM: ${MAIL_FROM:-Church Workers Academy <no-reply@churchworkersacademy.com>}
       MAIL_PER_SEC: ${MAIL_PER_SEC:-2}
       REQUIRE_2FA: "1"

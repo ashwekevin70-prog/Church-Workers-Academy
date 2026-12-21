@@ -27,6 +27,7 @@ Open the repository on GitHub > **Settings > Secrets and variables > Actions**. 
 | `ADMIN_PATH` | your secret admin address word, 8 to 60 letters, numbers, `-` or `_`, for example `staff-door-7Hq2xP9w`. You sign in at `https://churchworkersacademy.com/<that word>`. |
 | `PAYSTACK_SECRET` | Paystack dashboard > Settings > API Keys & Webhooks > **live secret key** (`sk_live_...`). Can wait: without it the site runs but takes no payments. |
 | `BREVO_API_KEY` | Brevo > your name (top right) > **SMTP & API** > **API keys** > Generate. Can wait: without it the site runs but sends no emails. |
+| `SES_ACCESS_KEY_ID` and `SES_SECRET_ACCESS_KEY` | Amazon SES. In AWS, IAM > Users > create a user with only the `ses:SendEmail` permission, then Security credentials > Create access key. When these are set, emails go through SES and Brevo becomes the backup. The region is the repository variable `SES_REGION` (default `us-east-1`). |
 
 Later, for off-site backups: `BACKUP_PASSPHRASE`, `BACKUP_S3_KEY`, `BACKUP_S3_SECRET` (and the variables `BACKUP_S3_ENDPOINT`, `BACKUP_S3_BUCKET`, `BACKUP_S3_REGION`). For the sign-up bot check: secret `TURNSTILE_SECRET` and variable `TURNSTILE_SITEKEY`.
 

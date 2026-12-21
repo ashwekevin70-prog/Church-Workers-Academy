@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {get, all, run, tx, ROOT} from '../lib/db.js';
-import {bad, v, isEmail, isUrl, setting, setSetting, hashPw, makeToken, saveStream, sniff, rid, now, Raw, intOr, BASE, audit, toCsv, dropUser, money, callName} from '../lib/core.js';
-import {notify, notifyMany, mailEnabled} from '../lib/mail.js';
+import {bad, v, isEmail, isUrl, setting, setSetting, hashPw, makeToken, saveStream, sniff, rid, now, Raw, intOr, BASE, audit, toCsv, dropUser, money, callName, throttle} from '../lib/core.js';
+import {notify, notifyMany, mailEnabled, mailVia, sesLastError, sesOn, sesTest} from '../lib/mail.js';
 import {pushTo} from '../lib/push.js';
 import {scope, canProg, staffIds, newEnrollment, awardLine, giveAward, applyIntakeAward, awardUsed, validQuiz, validAssignments, assignmentsOf, progressOf, tryIssue, newPayment, settle, recipients, pushIds, feeFor, firstPart} from '../lib/domain.js';
 import {classesLine, runsOn, upcomingRuns, findRun, anyRun, runState, runLabel, runPattern, validPattern, joinDays, todayISO} from '../lib/runs.js';
@@ -36,7 +36,7 @@ export default function (r) {
       scholarships: n("SELECT COUNT(*) AS n FROM scholarship_requests WHERE status='pending'"),
       gifts: n("SELECT COALESCE(SUM(amount),0) AS n FROM payments WHERE status='paid' AND kind='gift'"),
       mail_pending: n("SELECT COUNT(*) AS n FROM mail_outbox WHERE status='pending'"), mail_failed: n("SELECT COUNT(*) AS n FROM mail_outbox WHERE status='failed'"),
-      mail_on: mailEnabled(), messages: n('SELECT COUNT(*) AS n FROM messages')});
+      mail_on: mailEnabled(), mail_via: mailVia(), ses_on: sesOn(), ses_error: sesLastError(), messages: n('SELECT COUNT(*) AS n FROM messages')});
     return out;
   });
 
@@ -58,6 +58,7 @@ export default function (r) {
     else bad('Choose approve or reject');
     audit(c.u.id, 'application-' + c.b.status, 'app:' + a.id, note); return {ok: true};
   });
+  r('POST', 'admin/mail/test', ADMIN, async c => { throttle('mt:' + c.u.id, 10, 3600e3); const out = await sesTest(c.u); audit(c.u.id, 'ses-test', '', out.ok ? 'ok' : out.error); return out; });
   r('GET', 'staff/docs/:id', STAFF, c => {
     const d = get('SELECT * FROM user_docs WHERE id=?', Number(c.p[0])); if (!d) bad('Not found', 404);
     if (c.u.role !== 'admin' && !get(`SELECT 1 AS ok FROM applications a WHERE a.user_id=?${scope(c.u, 'a.program_id')} LIMIT 1`, d.user_id)) bad('This is not open to your account. If you think it should be, please contact the school.', 403);
