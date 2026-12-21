@@ -3,14 +3,14 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {Readable} from 'node:stream';
 import {get, all, run, tx, ROOT} from '../lib/db.js';
-import {HttpError, bad, v, isEmail, setting, throttle, saveStream, sniff, rid, now, Raw, intOr, BASE, dropUser, money, CURRENCY, safeEq, PROD} from '../lib/core.js';
+import {HttpError, bad, v, isEmail, setting, throttle, saveStream, sniff, rid, now, Raw, intOr, BASE, dropUser, money, safeEq, PROD} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
 import {paceOf} from './growth.js';
 import {donatePurposes} from './site.js';
 import {pageInfo, renderPage} from '../lib/pages.js';
 import {logEvent, logOnce} from '../lib/activity.js';
 import {autoApprove, sendReceived} from '../lib/admissions.js';
-import {examLive, instalmentsOn, firstPart, gradeOf, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, moduleBlock, courseScore, assignmentsOf, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
+import {examLive, instalmentsOn, firstPart, gradeOf, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, moduleBlock, courseScore, assignmentsOf, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, paidUsd, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
 
 import {runsOn, upcomingRuns, findRun, runState, runLabel, todayISO, classesLine} from '../lib/runs.js';
 import {isOpen, closedError} from './waitlist.js';
@@ -124,7 +124,7 @@ export default function (r) {
     const sig = crypto.createHmac('sha512', process.env.PAYSTACK_SECRET).update(c.rawBody || '').digest('hex');
     if (!safeEq(sig, c.req.headers['x-paystack-signature'] || '')) bad('Bad signature', 401);
     const d = c.b.data;
-    if (c.b.event === 'charge.success' && d && d.currency === CURRENCY && Number.isFinite(d.amount) && d.amount > 0) settle(String(d.reference), d.amount / 100);
+    if (c.b.event === 'charge.success' && d) { const usd = paidUsd(String(d.reference), d.currency, d.amount); if (usd != null) settle(String(d.reference), usd); }
     return {ok: true};
   }, {noCsrf: true});
 

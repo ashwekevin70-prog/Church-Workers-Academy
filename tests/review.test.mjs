@@ -152,7 +152,9 @@ test('prices are in US dollars everywhere', async () => {
   assert.equal(core.money(1250), '$1,250'); assert.equal(core.CURRENCY, 'USD');
   const {PROGRAMS} = await import('../lib/catalog.js'); assert.ok(PROGRAMS.every(p => p.fee >= 0 && p.fee < 1000), 'catalogue fees are dollar amounts, not naira');
   const src = ['lib/domain.js', 'routes/student.js', 'public/app.js', 'public/more.js', 'public/staff.js', 'server.js'].map(f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8')).join('\n').replace(/^.*look like naira.*$|^.*still holds naira.*$/gm, ''); // the start-up warning about old naira fees may say the word
-  assert.doesNotMatch(src, /'NGN'|\\u20A6|₦|naira/i, 'no naira left in the code');
+  // naira appears only where Paystack is told which currency to charge in (Admin > Settings); every price is in dollars
+  const stray = src.split('\n').filter(l => /'NGN'|\\u20A6|₦|naira/i.test(l) && !/pay_?[cC]urrency|payNote|ngn_?[rR]ate|NGN', 'Nigerian naira|charges in dollars or in naira|Paystack charges in the currency|rounded to the whole naira|currency: 'NGN', minor/.test(l));
+  assert.deepEqual(stray, [], 'no naira outside the payment-currency setting');
 });
 
 test('shutdown', () => { srv.close(); setTimeout(() => process.exit(0), 100); });

@@ -103,4 +103,35 @@ test('backups: status and run-now need admin', async () => {
   const st = await reg('Nosy', 'nosy@t.org'); assert.equal((await st('GET', 'admin/backup-status')).s, 403);
   const s = await admin('GET', 'admin/backup-status'); assert.equal(s.s, 200); assert.equal(typeof s.j.encrypted, 'boolean');
 });
+test('naira: prices stay in dollars, Paystack charges naira at the Admin rate, and only the naira asked for is accepted', async () => {
+  const core = await import('../lib/core.js'), real = globalThis.fetch, sent = [];
+  core.setSetting('pay_currency', 'NGN'); core.setSetting('ngn_rate', '1550'); process.env.PAYSTACK_SECRET = 'sk_test_x';
+  let verifyReply = null;
+  globalThis.fetch = async (url, o) => {
+    if (String(url).startsWith('https://api.paystack.co/transaction/initialize')) { const b = JSON.parse(o.body); sent.push(b); return {json: async () => ({status: true, data: {authorization_url: 'https://checkout.paystack.com/x' + b.reference}})}; }
+    if (String(url).startsWith('https://api.paystack.co/transaction/verify/')) return {json: async () => verifyReply};
+    return real(url, o);
+  };
+  try {
+    const c = await reg('Naira Payer', 'naira@t.org'); const a = await apply(c, 1);
+    const fee = (await status(c)).amount_due;
+    const p = await c('POST', 'pay/start', {enrollment_id: a.j.enrollment_id}); assert.equal(p.s, 200, JSON.stringify(p.j));
+    assert.equal(sent[0].currency, 'NGN'); assert.equal(sent[0].amount, fee * 1550 * 100);
+    const naira = (ref, amount, currency) => { const body = JSON.stringify({event: 'charge.success', data: {reference: ref, amount, currency}}); return fetch(base + '/api/paystack/webhook', {method: 'POST', headers: {'content-type': 'application/json', 'x-paystack-signature': sign(body)}, body}); };
+    await naira(p.j.ref, fee * 100, 'USD'); assert.equal((await status(c)).status, 'pending_payment', 'dollars were not what was asked for');
+    await naira(p.j.ref, fee * 1550 * 100, 'NGN'); const s = await status(c);
+    assert.equal(s.status, 'active'); assert.equal(s.amount_paid, fee, 'recorded in dollars');
+    // the return page checks with Paystack too
+    const d = await reg('Naira Return', 'nairaret@t.org'); const b = await apply(d, 1); const q = await d('POST', 'pay/start', {enrollment_id: b.j.enrollment_id});
+    verifyReply = {status: true, data: {status: 'success', currency: 'NGN', amount: sent[1].amount}};
+    assert.equal((await d('POST', 'pay/verify', {ref: q.j.ref})).j.status, 'paid');
+    // switching back to dollars in Admin keeps the dollar code working
+    assert.equal((await admin('PUT', 'admin/settings', {intake_open: '1', pay_currency: 'NGN', ngn_rate: '0'})).s, 400);
+    assert.equal((await admin('PUT', 'admin/settings', {intake_open: '1', pay_currency: 'USD', ngn_rate: '1550'})).s, 200);
+    const e = await reg('Dollar Payer', 'dollar@t.org'); const g = await apply(e, 1); await e('POST', 'pay/start', {enrollment_id: g.j.enrollment_id});
+    assert.equal(sent[2].currency, 'USD'); assert.equal(sent[2].amount, fee * 100);
+    assert.equal((await admin('GET', 'admin/settings')).j.ngn_rate, '1550', 'the rate is kept for later');
+  } finally { globalThis.fetch = real; delete process.env.PAYSTACK_SECRET; core.setSetting('pay_currency', 'USD'); }
+});
+
 test('shutdown', () => { srv.close(); setTimeout(() => process.exit(0), 100); });
