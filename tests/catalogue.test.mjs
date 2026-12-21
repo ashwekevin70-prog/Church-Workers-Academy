@@ -96,7 +96,7 @@ test('the Know Your Church and Pastor series arrives as seven drafts, listed now
   run('UPDATE posts SET body=? WHERE slug=?', l[0].body, l[0].slug);
 });
 
-test('the fifty-five newer articles are published, each ending with an advert', async () => {
+test('the seventy-five newer articles are published, each ending with an advert', async () => {
   const slugs = ['why-gifted-workers-burn-out', 'first-timers-dont-come-back-by-accident', 'every-pastor-needs-a-timothy', 'when-workers-clash', 'faithful-in-little-church-money-needs-records',
     'your-ushers-preach-before-your-pastor-does', 'who-pastors-the-pastor', 'soul-winning-is-not-only-the-evangelism-teams-job', 'offended-in-the-house', 'the-church-needs-elders-not-just-a-pastor',
     'serving-without-being-seen', 'why-god-rejects-some-service', 'find-your-place-every-member-a-worker', 'lead-yourself-before-you-lead-others', 'the-leader-who-cant-control-his-mouth',
@@ -105,7 +105,8 @@ test('the fifty-five newer articles are published, each ending with an advert', 
     'how-to-train-church-workers', 'what-gets-counted-gets-cared-for', 'write-the-vision', 'when-the-structure-is-the-problem', 'growing-without-breaking',
     'the-pastor-as-shepherd', 'how-to-prepare-a-sermon', 'the-ministry-of-visitation', 'order-in-worship', 'every-church-needs-records',
     'planting-branches-without-losing-the-vision', 'your-church-needs-to-exist-on-paper-too', 'why-churches-stop-growing', 'new-converts-need-more-than-an-altar-call', 'god-wants-his-church-to-grow',
-    'late-again-punctuality-is-a-spiritual-matter', 'delegation-is-not-dumping', 'right-people-in-the-right-places', 'the-first-ten-minutes-sunday-morning', 'invite-them-then-keep-them', 'the-choir-is-not-a-concert', 'a-praying-workforce', 'lead-with-a-cool-spirit', 'church-events-that-dont-end-in-chaos', 'your-department-needs-a-budget', 'church-culture-this-is-how-we-do-things-here', 'when-crisis-hits-the-church', 'called-not-just-gifted', 'the-pastors-home-comes-first', 'leading-change-without-dividing-the-church'];
+    'late-again-punctuality-is-a-spiritual-matter', 'delegation-is-not-dumping', 'right-people-in-the-right-places', 'the-first-ten-minutes-sunday-morning', 'invite-them-then-keep-them', 'the-choir-is-not-a-concert', 'a-praying-workforce', 'lead-with-a-cool-spirit', 'church-events-that-dont-end-in-chaos', 'your-department-needs-a-budget', 'church-culture-this-is-how-we-do-things-here', 'when-crisis-hits-the-church', 'called-not-just-gifted', 'the-pastors-home-comes-first', 'leading-change-without-dividing-the-church',
+    'your-labour-is-not-in-vain', 'the-ministry-of-helps', 'learn-ministry-by-doing-it', 'difficult-people-in-your-department', 'loyal-without-flattery', 'say-it-so-they-understand', 'making-disciples-not-just-members', 'small-groups-hold-a-growing-church-together', 'the-pastor-cannot-do-it-alone', 'the-labourer-is-worthy-of-his-hire', 'two-signatures-guarding-the-church-treasury', 'build-a-church-that-outlives-you', 'audit-your-church-before-trouble-does', 'win-your-own-house-first', 'rest-is-not-rebellion', 'counselling-church-members-with-wisdom', 'hospitality-is-a-ministry', 'marriages-need-care-after-the-wedding', 'how-we-behave-in-the-house-of-god', 'young-people-are-workers-now'];
   const base = 'http://127.0.0.1:' + srv.address().port;
   for (const s of slugs) {
     const p = get('SELECT status,published_at,body FROM posts WHERE slug=?', s);
