@@ -71,7 +71,7 @@ Never take a church quarrel outside the church: not to social media, not to unbe
 
 This is what we teach at Church Workers Academy. **Team Conflict Resolution and Managing Difficult Personalities** is part of the [Diploma in Strategic Ministry Leadership](/programmes). Pastors go further in **Conflict, Crisis and Church Discipline** in the Diploma in Pastoral Leadership and Care.
 
-Every worker starts with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Every worker starts with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your leaders. Then send them to be trained. Blessed are the peacemakers, and the house that has them.
 

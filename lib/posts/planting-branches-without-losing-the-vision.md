@@ -98,7 +98,7 @@ A branch that drifts away is a loss. A branch that grows strong, raises leaders 
 
 This is what we teach at Church Workers Academy. **Church Planting, Branches and Multiplication** is part of the [Advanced Diploma in Pastoral Administration](/programmes). It covers the vision to plant, selecting and sending leaders, overseeing branches and multiplying churches.
 
-Ordained pastors can enter the pastoral track through Recognition of Prior Learning. And before you send a leader to plant, make sure your workers are trained: the **Certificate in Ministry Operations** takes 30 days, is fully online and needs no previous training. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Ordained pastors can enter the pastoral track through Recognition of Prior Learning. And before you send a leader to plant, make sure your workers are trained: the **Certificate in Ministry Operations** takes 21 days, is fully online and needs no previous training. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, plant with a plan. Then send your branch leaders to be trained.
 

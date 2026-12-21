@@ -94,7 +94,7 @@ Give them your best.
 
 This is what we teach at Church Workers Academy. Every children's worker should begin with the [Certificate in Ministry Operations](/programmes), which lays the foundation of faithful, ordered and acceptable service for every department.
 
-It takes 30 days, is fully online and needs no previous training. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+It takes 21 days, is fully online and needs no previous training. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your children's workers and with every parent in your church. Then send your workers to be trained. The children are watching how seriously we take them.
 

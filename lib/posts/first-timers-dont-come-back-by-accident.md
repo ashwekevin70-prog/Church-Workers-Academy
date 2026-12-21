@@ -59,7 +59,7 @@ That stranger at the back may be your next faithful worker, your next cell leade
 
 This is what we teach at Church Workers Academy. **Outreach, Invitation and Retention Systems** is part of the [Advanced Diploma in Ministry Practice](/programmes). For pastors and senior leaders, **Invitation, Welcome and Retention of New People** is part of the Executive Diploma in Church Growth.
 
-Every worker starts with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Every worker starts with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your ushers, greeters and follow-up team. Then send them to be trained. God sends the people. Trained workers keep them.
 

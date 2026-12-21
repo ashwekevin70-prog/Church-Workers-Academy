@@ -238,12 +238,12 @@ ${r.programmes.map(p => `<div class="card"><div class="row sp"><h3>${esc(p.title
 };
 F.readrule = async d => { await api('admin/readiness/rule', 'POST', {on: d.on === '1'}); toast('Saved.'); render(); };
 A.signoff = async t => { try { await api('admin/signoff', 'POST', {module_id: +t.dataset.id, kind: t.dataset.kind, on: t.dataset.on === '1'}); render(); } catch (x) { toast(x.message, true); } };
-// ---------- runs: the six 30-day intakes a year, who is in each, and the dates ----------
+// ---------- runs: the six 21-day intakes a year, who is in each, and the dates ----------
 P.runs = async () => {
   const [s, r, aw] = await Promise.all([api('admin/settings'), api('admin/runs'), api('admin/awards')]);
   const awFor = start => aw.filter(a => a.run_start === start && a.status === 'active');
   const md = x => { const [m, d] = x.split('-'); return `${+d} ${['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m]}`; };
-  view(`<h1>Intakes</h1><p class="muted">Every programme lasts 30 days. Students join one intake; their classes, assignments and exam are open only while it lasts.</p>
+  view(`<h1>Intakes</h1><p class="muted">Every programme lasts 21 days. Students join one intake; their classes, assignments and exam are open only while it lasts.</p>
 <h2>Who is in each intake</h2>${table(['Intake', 'Studying', 'Waiting to pay', 'Programmes', 'Scholarship'], r.runs.map(x => [`<b>${esc(x.label)}</b>${x.open ? ' <span class="tag">open now</span>' : ''}`, x.active, x.to_pay, esc(Object.entries(x.programmes).map(([k, n]) => k + ' (' + n + ')').join(', ') || 'None yet'),
   `${awFor(x.start).map(a => `<span class="tag green">${a.percent}% ${a.places == null ? 'everyone' : a.used + ' of ' + a.places}</span> `).join('')}<button class="btn alt sm" data-act="award" data-start="${esc(x.start)}" data-label="${esc(x.label)}">Give a scholarship</button>`]))}
 <h2>Intake scholarships</h2>${aw.length ? aw.map(a => `<div class="card"><div class="row sp"><h3 style="margin:0">${esc(a.label)}: ${a.percent}% of tuition</h3>${a.status === 'active' ? '<span class="tag green">Open</span>' : '<span class="tag">Stopped</span>'}</div>
@@ -252,7 +252,7 @@ ${a.given.length ? `<details><summary class="small">Who has it (${a.given.length
 ${a.status === 'active' && a.mode !== 'pick' ? `<p><button class="btn alt sm" data-act="awstop" data-id="${a.id}">Stop giving it</button> <span class="small muted">Students who already have it keep it.</span></p>` : ''}</div>`).join('') : '<p class="muted">None yet. Use <b>Give a scholarship</b> next to an intake above.</p>'}
 ${r.other.length ? '<p class="small muted">Students in earlier intakes that are still open: ' + r.other.map(x => esc(x.label) + ' (' + x.active + ')').join(', ') + '</p>' : ''}
 <h2>Intake dates</h2><form class="card" data-form="runs">${sel('runs_on', 'Intakes', [['1', 'On: students must choose an intake'], ['0', 'Off: self-paced, no intake dates']], s.runs_on)}${fld('run_join_days', 'Days after an intake starts that a new student can still join', {type: 'number', val: s.run_join_days})}
-<p class="small muted">Write each date as month-day, for example 04-01 and 04-30. An intake is 30 days. These are the six intakes every year.</p>
+<p class="small muted">Write each date as month-day, for example 04-01 and 04-21. An intake is 21 days. These are the six intakes every year.</p>
 ${s.runs.map((x, i) => `<div class="row" style="gap:10px;flex-wrap:wrap">${fld('s' + i, 'Intake ' + (i + 1) + ' starts', {val: x[0], ph: '04-01'})}${fld('e' + i, 'Ends', {val: x[1], ph: '04-30'})}</div>`).join('')}
 <p><button class="btn">Save intake dates</button></p></form><p class="small muted">Today the intakes are: ${s.runs.map(x => md(x[0]) + ' to ' + md(x[1])).join(', ')}.</p>`);
 };
@@ -321,7 +321,7 @@ F.mentor = async d => { await api(`admin/enrollments/${d.id}/mentor`, 'POST', {m
 const paceTag = p => p ? `<span class="tag ${p.state === 'behind' ? 'amber' : p.state === 'ahead' ? 'green' : ''}">${{behind: 'Behind by ' + p.gap, on_track: 'On track', ahead: 'Ahead', done: 'Finished'}[p.state]}</span>` : '';
 P.behind = async () => {
   const [mine, late] = await Promise.all([api('staff/mentees'), api('staff/behind')]);
-  view(`<h1>Pace</h1><p class="muted">Each programme lasts 30 days, so a student's courses are spread evenly across their intake. A student is behind when they are two courses behind that plan, one behind in the last 10 days, or still have unfinished courses in the last 3 days. They get a kind reminder by email at most once a week, and a reminder 7, 3 and 1 day before the intake ends.</p>
+  view(`<h1>Pace</h1><p class="muted">Each programme lasts 21 days, so a student's courses are spread evenly across their intake. A student is behind when they are two courses behind that plan, one behind in the last 10 days, or still have unfinished courses in the last 3 days. They get a kind reminder by email at most once a week, and a reminder 7, 3 and 1 day before the intake ends.</p>
 <h2>My students (${mine.length})</h2>${mine.length ? table(['Student', 'Programme', 'Progress', 'Pace'], mine.map(m => [`<a href="#student/${m.user_id}">${esc(m.name)}</a>`, esc(m.title), `${m.done}/${m.total}`, paceTag(m.pace)])) : '<p class="muted">No one is assigned to you yet. An admin can assign a class leader from a student\'s page.</p>'}
 <h2>Falling behind (${late.length})</h2>${late.length ? table(['Student', 'Programme', 'Progress', 'Pace'], late.map(m => [`<a href="#student/${m.user_id}">${esc(m.name)}</a>`, esc(m.title), `${m.done}/${m.total}`, paceTag(m.pace)])) : '<p class="muted">No one is behind right now. Thank God.</p>'}`);
 };

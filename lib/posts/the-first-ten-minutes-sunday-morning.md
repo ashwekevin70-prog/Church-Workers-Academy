@@ -102,7 +102,7 @@ The first ten minutes are ministry. Treat them that way.
 
 This is what we teach at Church Workers Academy. **Sunday Service Operations and Frontline Protocols** is part of the [Advanced Diploma in Ministry Practice](/programmes). It covers the spiritual atmosphere, standard procedures for greeters, ushers and guests, aligning music, media and ministry flow, and reducing distractions.
 
-Every worker starts with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Every worker starts with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, walk through next Sunday as a visitor. Then send your frontline teams to be trained.
 

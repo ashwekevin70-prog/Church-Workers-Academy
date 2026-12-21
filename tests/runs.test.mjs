@@ -1,4 +1,4 @@
-// v3.3: every programme is taught in a 30-day run, six runs a year.
+// v3.3: every programme is taught in a run, six runs a year (30 days at first, 21 days since v3.25).
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -34,14 +34,14 @@ const md = s => s.slice(5);
 // one run that began 3 days ago and ends in 26 days, so the tests do not depend on the calendar date
 const aroundToday = () => setSetting('runs', JSON.stringify([[md(plus(-3)), md(plus(26))]]));
 
-test('the school opens six 30-day runs a year on the dates the director gave', () => {
+test('the school opens six 21-day runs a year on the dates the director gave', () => {
   setSetting('runs_on', '1'); setSetting('runs', '');
   const list = R.upcomingRuns('2027-01-01', 6);
-  assert.deepEqual(list.map(r => [r.start, r.end]), [['2027-02-01', '2027-03-02'], ['2027-04-01', '2027-04-30'], ['2027-06-01', '2027-06-30'], ['2027-08-01', '2027-08-30'], ['2027-10-01', '2027-10-30'], ['2027-12-01', '2027-12-30']]);
-  for (const r of list) assert.equal((Date.parse(r.end) - Date.parse(r.start)) / 864e5 + 1, 30, r.start + ' is 30 days long');
+  assert.deepEqual(list.map(r => [r.start, r.end]), [['2027-02-01', '2027-02-21'], ['2027-04-01', '2027-04-21'], ['2027-06-01', '2027-06-21'], ['2027-08-01', '2027-08-21'], ['2027-10-01', '2027-10-21'], ['2027-12-01', '2027-12-21']]);
+  for (const r of list) assert.equal((Date.parse(r.end) - Date.parse(r.start)) / 864e5 + 1, 21, r.start + ' is 21 days long');
   assert.equal(R.upcomingRuns('2027-02-05', 1)[0].start, '2027-02-01', 'a run can still be joined a few days after it starts');
   assert.equal(R.upcomingRuns('2027-02-20', 1)[0].start, '2027-04-01', 'but not once the joining days are over');
-  assert.equal(R.findRun('2027-04-01', '2027-01-01').end, '2027-04-30'); assert.equal(R.findRun('2027-04-02', '2027-01-01'), null, 'only real run dates can be chosen');
+  assert.equal(R.findRun('2027-04-01', '2027-01-01').end, '2027-04-21'); assert.equal(R.findRun('2027-04-02', '2027-01-01'), null, 'only real run dates can be chosen');
   assert.deepEqual(R.runState({run_start: '2027-04-01', run_end: '2027-04-30'}, '2027-03-25'), {state: 'before', days_to_start: 7});
   assert.equal(R.runState({run_start: '2027-04-01', run_end: '2027-04-30'}, '2027-04-30').state, 'open');
   assert.equal(R.runState({run_start: '2027-04-01', run_end: '2027-04-30'}, '2027-05-01').state, 'ended');

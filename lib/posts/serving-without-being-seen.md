@@ -85,7 +85,7 @@ God would have to be unrighteous to forget your work. And He is not unrighteous.
 
 This is what we teach at Church Workers Academy. **The Ministry of Helps: Operational Frameworks** is part of the [Diploma in Specialized Ministry](/programmes). It treats the work behind the scenes as the ministry it is, with the skills and structure it needs.
 
-Every worker starts with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Every worker starts with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with the people nobody sees. Tell them God sees. Then send them to be trained.
 

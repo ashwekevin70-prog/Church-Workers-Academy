@@ -66,7 +66,7 @@ Hospitality workers are close to ministers and guests. Be modest, discreet and p
 
 This is what we teach at Church Workers Academy. In the **Specialization Elective** of the [Diploma in Specialized Ministry](/programmes), students can choose Hospitality and Greeters and study the calling, standards, skills and procedures of the ministry in depth.
 
-Every worker starts with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Every worker starts with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your hospitality team. Then send them to be trained.
 

@@ -90,7 +90,7 @@ Gatekeepers were also guards. A wise ushering team works with the security team,
 
 This is what we teach at Church Workers Academy. **Sunday Service Operations and Frontline Protocols** is part of the [Advanced Diploma in Ministry Practice](/programmes). It covers ushering, protocol, greeting, seating and the whole Sunday service from the gate to the altar.
 
-Every worker starts with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Every worker starts with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your ushers, greeters and protocol team. Then send them to be trained. They preach the first sermon every Sunday.
 

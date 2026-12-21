@@ -113,7 +113,7 @@ Preaching is how we show our love for Jesus: by feeding His sheep. Prepare well.
 
 This is what we teach at Church Workers Academy. **Preaching and Teaching the Word** is part of the [Certificate in Pastoral Ministry Foundations](/programmes). It covers preparing from the text, structuring the message, delivering with clarity and teaching for real change.
 
-Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Workers and leaders can start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Workers and leaders can start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your associate ministers and the leaders who teach. Then send them to be trained.
 

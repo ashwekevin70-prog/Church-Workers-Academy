@@ -86,7 +86,7 @@ Changing structure affects people. Pray, explain why, involve your leaders and m
 
 This is what we teach at Church Workers Academy. **Structural Diagnosis and Organizational Design** is part of the [Advanced Diploma in Organizational Leadership](/programmes). Students learn to diagnose a church's structure and design one that fits its vision and size.
 
-Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, if you are carrying too much, the problem may not be you. It may be the structure. Send your leaders to be trained, and build it together.
 

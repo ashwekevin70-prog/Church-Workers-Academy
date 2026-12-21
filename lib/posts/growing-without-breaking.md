@@ -83,7 +83,7 @@ Strengthen your stakes. Then lengthen your cords.
 
 This is what we teach at Church Workers Academy. **Scaling Ministries and Preventing Leader Burnout** is part of the [Advanced Diploma in Organizational Leadership](/programmes). It helps leaders grow their departments and churches without breaking their people.
 
-Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your leaders before the next season of growth. Then send them to be trained.
 

@@ -60,7 +60,7 @@ Members also have a part. Giving supports the ministry that feeds them. A church
 
 This is what we teach at Church Workers Academy. **Church Finance, Budgeting and Accountability** is part of the [Advanced Diploma in Pastoral Administration](/programmes). It covers biblical stewardship, controls for handling offerings, budgeting and financial reporting, and transparency and accountability. Students build a twelve-month church budget and a monthly report template.
 
-Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Every worker starts with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Every worker starts with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, check this month's salaries. Were they paid on time?
 

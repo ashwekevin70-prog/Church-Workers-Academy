@@ -91,7 +91,7 @@ When the person in sin is a leader, the stakes are higher. Scripture holds leade
 
 This is what we teach at Church Workers Academy. **Conflict, Crisis and Church Discipline** is part of the [Diploma in Pastoral Leadership and Care](/programmes). It helps pastors handle the hardest moments in church life with wisdom, fairness and love.
 
-Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Your workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Or begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Your workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Or begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, discipline done well protects your church and saves people. Get the training to do it right.
 

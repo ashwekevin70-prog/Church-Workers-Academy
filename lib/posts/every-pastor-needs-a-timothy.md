@@ -67,7 +67,7 @@ Paul said he had no other man like Timothy. Be the one your Pastor can't say tha
 
 This is what we teach at Church Workers Academy. Pastors study **Building and Releasing Leaders** in the [Diploma in Pastoral Leadership and Care](/programmes). Senior leaders study **Succession Planning and Sustainable Leadership** in the Advanced Diploma in Organizational Leadership.
 
-Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Your workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Or begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Your workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Or begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, you can't carry the house alone, and God never meant you to. Find your Timothy. Then send him to be trained.
 

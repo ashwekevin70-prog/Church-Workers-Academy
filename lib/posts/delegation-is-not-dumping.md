@@ -92,7 +92,7 @@ Delegation shares the work. It doesn't remove your responsibility. Moses still h
 
 This is what we teach at Church Workers Academy. **Department Leadership and Delegation** is part of the [Advanced Diploma in Ministry Practice](/programmes). It covers the pitfalls of doing everything yourself, giving authority without giving up accountability, reporting lines, and mentoring the people you delegate to.
 
-Every worker starts with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Every worker starts with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your department heads. Then send them to be trained. A leader who delegates well multiplies himself.
 

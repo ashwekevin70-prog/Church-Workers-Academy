@@ -51,7 +51,7 @@ export default function (r) {
     if (get("SELECT 1 AS ok FROM enrollments WHERE user_id=? AND program_id=? AND status IN ('pending_payment','active','completed')", u.id, prog.id)) bad('You already have a place in this programme', 409);
     if (get("SELECT 1 AS ok FROM applications WHERE user_id=? AND program_id=? AND status='submitted'", u.id, prog.id)) bad('Your application is already waiting for review', 409);
     if (prog.fee > 0 && setting('require_signoff', '0') === '1' && !programReady(prog.id)) bad('This programme is still being finalised and is not open for applications yet. Please check again soon.', 403);
-    // every paid programme lasts 30 days: the student chooses which one to join
+    // every paid programme lasts 21 days: the student chooses which one to join
     const chosen = prog.fee > 0 && runsOn() ? findRun(b.run) : null; if (prog.fee > 0 && runsOn() && !chosen) bad('Choose the intake you want to join. The list shows the intakes that are still open.');
     const church = v(b.church, 120) || u.church; if (!church) bad('Enter your church');
     if (v(b.role_text, 120).length < 2) bad('Enter your role in church');

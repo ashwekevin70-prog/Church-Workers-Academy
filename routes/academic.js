@@ -44,7 +44,7 @@ export function dashboardFor(uid) {
       if (open && !done) for (const a of courseScore(e.id, m, e).items) if (a.best == null) pending.push({module: m.title, no: a.no, title: a.title, marks: a.marks, state: a.pending ? 'waiting' : 'todo'});
       return {id: m.id, pos: m.pos, title: m.title, credits: m.credits, done, score: tm ? tm.score : null, grade: tm ? tm.grade : null};
     });
-    // the study plan: the day each course should be finished by, spread over the 30-day intake
+    // the study plan: the day each course should be finished by, spread over the 21-day intake
     const plan = e.status === 'active' ? planOf(e, mods.length) : []; courses.forEach((c, i) => { c.target = plan[i] || null; });
     // the one thing the student should do next
     let next = null; const rs = runState(e);

@@ -61,7 +61,7 @@ Your pastor will give account for your soul. Make that work a joy. Be the worker
 
 This is what we teach at Church Workers Academy. **Followership, Loyalty and Pastoral Alignment** is part of the [Certificate in Christian Leadership Foundations](/programmes). It covers the divine order of pastoral oversight, mirroring the heart of the house, protecting the pastor's focus and safeguarding loyalty and unity. Students write a case study of Absalom's rebellion.
 
-Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your leaders. Then send them to be trained.
 

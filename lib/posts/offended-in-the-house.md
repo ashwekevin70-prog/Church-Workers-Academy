@@ -99,7 +99,7 @@ Flourishing comes from being planted. A tree that keeps getting uprooted never b
 
 This is what we teach at Church Workers Academy. **Principles of Acceptable and Rewardable Service** is part of the [Certificate in Ministry Operations](/programmes), our first programme for every church worker. It deals with right and wrong motives, God's reward system, and guarding your heart against offence and weariness.
 
-It takes 30 days, is fully online and needs no previous training. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+It takes 21 days, is fully online and needs no previous training. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your workers, especially the ones who have gone quiet. Then send them to be trained. Workers who know how to handle offence will still be serving in ten years.
 

@@ -90,7 +90,7 @@ Your labour is not in vain.
 
 This is what we teach at Church Workers Academy. **Foundations of Faithful Ministry Service** is the first course in the [Certificate in Ministry Operations](/programmes), our first programme for every church worker.
 
-It takes 30 days, is fully online and needs no previous training. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+It takes 21 days, is fully online and needs no previous training. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this list with your workers. Then send them to be trained. Faithful workers build faithful churches.
 

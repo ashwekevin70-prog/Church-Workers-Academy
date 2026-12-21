@@ -66,7 +66,7 @@ Pastor, give your workers real responsibility. Let them try. Then sit with them 
 
 This is what we teach at Church Workers Academy. **Ministry Practicum** is the final course of the [Advanced Diploma in Ministry Practice](/programmes). Students choose a real project in their church, plan it, lead a team through it, correct it as they go, and present a report to a panel. Their pastor or overseer signs off on the results.
 
-Every worker starts with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Every worker starts with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, give one worker a real project this month. Then send them to be trained.
 

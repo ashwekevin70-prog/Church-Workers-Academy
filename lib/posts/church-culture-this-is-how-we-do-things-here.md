@@ -123,7 +123,7 @@ You can't announce a culture into being. It is caught more than taught. Leaders,
 
 This is what we teach at Church Workers Academy. **Multi-Department Culture and Alignment** is part of the [Advanced Diploma in Organizational Leadership](/programmes). It covers what culture is and how it is built, aligning departments to one vision, dealing with silos and rivalry, and team building.
 
-Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, what does your church do when nobody is giving instructions? Share this with your leaders. Then send them to be trained.
 

@@ -94,9 +94,9 @@ Prayer turns workers into ministers. It turns tasks into ministry. It turns a bu
 
 ## Train Workers Who Pray
 
-This is what we teach at Church Workers Academy. The **Church Workers Bible Course** is part of the [Diploma in Specialized Ministry](/programmes). It covers the spiritual disciplines of a worker, including prayer and the word, and students keep a four-week Word and prayer journal.
+This is what we teach at Church Workers Academy. The **Church Workers Bible Course** is part of the [Diploma in Specialized Ministry](/programmes). It covers the spiritual disciplines of a worker, including prayer and the word, and students keep a three-week Word and prayer journal.
 
-Every worker starts with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Every worker starts with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, gather your workers to pray before next Sunday's service. Then send them to be trained.
 

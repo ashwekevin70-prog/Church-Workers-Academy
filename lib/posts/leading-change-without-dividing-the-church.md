@@ -129,7 +129,7 @@ Change is necessary. Division is costly. Lead change with prayer, patience and c
 
 This is what we teach at Church Workers Academy. **Growth Barriers and Leading Change** is part of the [Executive Diploma in Church Growth](/programmes). It covers measuring growth, common barriers to growth, building a workforce that grows the church, and leading change without dividing the church.
 
-Pastors, overseers and senior leaders can apply with a letter of recommendation. Your workers can begin with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? They can start with our free course, [Introduction to Serving in the Local Church](/#free).
+Pastors, overseers and senior leaders can apply with a letter of recommendation. Your workers can begin with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? They can start with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, before your next big change, share this with your leaders.
 

@@ -84,7 +84,7 @@ Use media wisely to reach "them that are without". Plan your posts. Share the me
 
 This is what we teach at Church Workers Academy. In the **Specialization Elective** of the [Diploma in Specialized Ministry](/programmes), students can choose Media and study its calling, standards, skills and procedures in depth.
 
-Every worker starts with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Every worker starts with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your media and sound team. Then send them to be trained. They are standing at a pulpit too.
 

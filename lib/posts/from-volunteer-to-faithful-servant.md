@@ -131,7 +131,7 @@ Whatever your role is today, ushering, cleaning, media, children, protocol, choi
 
 At Church Workers Academy, this is exactly where training begins. Our first programme, the [Certificate in Ministry Operations](/programmes), is for every church worker, whether you are new or have served for years. No previous training is required.
 
-In 30 days, studying online in your own time, you will cover three courses:
+In 21 days, studying online in your own time, you will cover three courses:
 
 1. **Foundations of Faithful Ministry Service:** from volunteer to faithful kingdom servant, and the heart of a servant.
 2. **Principles of Acceptable and Rewardable Service:** right and wrong motives, God's reward system, and guarding your heart against offence and weariness.

@@ -86,7 +86,7 @@ God wants His church to grow. Let's labour together with Him.
 
 This is what we teach at Church Workers Academy. **Biblical Foundations of Soul Winning and Church Growth** is the first course in the [Executive Diploma in Church Growth](/programmes). It covers God's heart for the lost, the divine and human parts of growth, healthy and unhealthy growth, and the Great Commission as the church's mandate.
 
-Pastors, overseers and senior leaders can apply with a letter of recommendation. Your workers can begin with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? They can start with our free course, [Introduction to Serving in the Local Church](/#free).
+Pastors, overseers and senior leaders can apply with a letter of recommendation. Your workers can begin with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? They can start with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, God wants His house full. Let's prepare to receive them.
 

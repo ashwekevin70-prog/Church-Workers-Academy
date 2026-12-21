@@ -80,7 +80,7 @@ When people serve where God gifted them, they grow, they last and the work goes 
 
 This is what we teach at Church Workers Academy. **Team Selection, Placement and Evaluation** is part of the [Advanced Diploma in Ministry Practice](/programmes). It covers the Jethro principle, vetting for motive, matching gifts to needs, and onboarding and evaluating workers.
 
-Every worker starts with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Every worker starts with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with the leaders who recruit and place your workers. Then send them to be trained.
 

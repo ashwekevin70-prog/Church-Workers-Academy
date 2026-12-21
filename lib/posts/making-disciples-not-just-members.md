@@ -66,7 +66,7 @@ These numbers tell you whether you are making disciples or just gathering crowds
 
 This is what we teach at Church Workers Academy. **Discipleship and Church Growth Systems** is part of the [Diploma in Pastoral Leadership and Care](/programmes). It covers the discipleship pathway, retaining new members, outreach and visitation systems, and measuring church health. Students design a four-stage pathway from first-time visitor to serving worker.
 
-Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Every worker starts with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Every worker starts with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, draw your church's pathway on one page this week. Then apply.
 

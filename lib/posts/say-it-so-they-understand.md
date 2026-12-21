@@ -58,7 +58,7 @@ When workers know why, they don't need you to stand over them.
 
 This is what we teach at Church Workers Academy. **Emotional Intelligence, Spiritual Discipline and Communication** is part of the [Certificate in Christian Leadership Foundations](/programmes). It covers emotional intelligence for leaders, the leader's spiritual disciplines, clear communication and resolving friction between people.
 
-Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your heads of department. Then send them to be trained.
 

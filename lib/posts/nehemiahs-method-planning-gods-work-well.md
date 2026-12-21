@@ -100,7 +100,7 @@ Many church projects are started with excitement and abandoned halfway. Finishin
 
 This is what we teach at Church Workers Academy. **Planning and Executing Ministry Events and Projects** is part of the [Diploma in Strategic Ministry Leadership](/programmes). It turns good intentions into well-run programmes.
 
-New workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+New workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your programmes team and department heads. Then send them to be trained. God's work deserves a plan.
 

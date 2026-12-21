@@ -13,13 +13,13 @@ const DAY = 864e5;
 
 // ---- pace: a gentle target of one course every N days (admin can change N in Settings) ----
 export const paceDays = () => intOr(setting('pace_days', '14'), 14, 3, 60);
-// The day each course should be finished by, spread evenly over the student's 30-day intake (shown on the dashboard as the study plan).
+// The day each course should be finished by, spread evenly over the student's 21-day intake (shown on the dashboard as the study plan).
 export function planOf(e, total) {
   if (!e || !e.run_start || !e.run_end || !total) return [];
   const L = Math.round((Date.parse(e.run_end) - Date.parse(e.run_start)) / DAY) + 1;
   return Array.from({length: total}, (_, k) => addDays(e.run_start, Math.ceil((k + 1) * L / total) - 1));
 }
-// Pace. A student in an intake is measured against the intake: all their courses must be finished inside its 30 days, so the courses are
+// Pace. A student in an intake is measured against the intake: all their courses must be finished inside its 21 days, so the courses are
 // spread evenly across it. (Before the intake starts, or after it ends, there is nothing to measure.) A place with no intake, such as one
 // an older version created, keeps the old rule of one course every few days from activation.
 export function paceOf(e, total, done) {

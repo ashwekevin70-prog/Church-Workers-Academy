@@ -91,7 +91,7 @@ Calling doesn't make a pastor immune to burnout, discouragement or temptation. T
 
 This is what we teach at Church Workers Academy. **Pastoral Calling, Ordination and Ministerial Health** is part of the [Executive Diploma in Pastoral Governance](/programmes). It covers the burden of the pastorate, setting apart leaders, securing time for prayer and the word, and the mental and emotional health of the minister.
 
-Senior pastors can apply through Recognition of Prior Learning with a letter of recommendation. Your workers can begin with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? They can start with our free course, [Introduction to Serving in the Local Church](/#free).
+Senior pastors can apply through Recognition of Prior Learning with a letter of recommendation. Your workers can begin with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? They can start with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, before you lay hands on the next leader, share this with your team.
 

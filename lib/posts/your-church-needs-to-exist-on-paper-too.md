@@ -87,7 +87,7 @@ A church that is right with God and right on paper is protected for the long ter
 
 This is what we teach at Church Workers Academy. **Church Legal Structure and Corporate Governance** is part of the [Executive Diploma in Pastoral Governance](/programmes). It covers the church as a spiritual body and a legal entity, registration, trustees and the constitution, and boards and accountability. The course is educational. It does not replace advice from a lawyer in your country.
 
-Senior pastors can apply through Recognition of Prior Learning with a letter of recommendation. Your workers can begin with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? They can start with our free course, [Introduction to Serving in the Local Church](/#free).
+Senior pastors can apply through Recognition of Prior Learning with a letter of recommendation. Your workers can begin with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? They can start with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, ask the hard questions now, before a crisis asks them for you.
 

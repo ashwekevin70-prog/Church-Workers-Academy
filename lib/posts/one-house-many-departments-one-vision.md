@@ -96,7 +96,7 @@ When two heads clash, don't let it grow. Bring them together quickly, in the spi
 
 This is what we teach at Church Workers Academy. **Multi-Department Culture and Alignment** is part of the [Advanced Diploma in Organizational Leadership](/programmes). It helps senior leaders build a church where every department pulls in one direction.
 
-New workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+New workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with all your department heads together. Then send them to be trained. One house, many departments, one vision.
 

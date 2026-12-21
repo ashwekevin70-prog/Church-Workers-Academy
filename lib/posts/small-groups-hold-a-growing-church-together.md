@@ -62,7 +62,7 @@ Small groups need oversight. Leaders must teach what the church teaches, report 
 
 This is what we teach at Church Workers Academy. **Discipleship and Assimilation Systems** is part of the [Executive Diploma in Church Growth](/programmes). It covers why new converts leave, foundation classes and membership, cells and small groups, and placing members in service.
 
-Pastors, overseers and senior leaders can apply with a letter of recommendation. Your workers can begin with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? They can start with our free course, [Introduction to Serving in the Local Church](/#free).
+Pastors, overseers and senior leaders can apply with a letter of recommendation. Your workers can begin with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? They can start with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, who in your church is not in any group? Find them this month.
 

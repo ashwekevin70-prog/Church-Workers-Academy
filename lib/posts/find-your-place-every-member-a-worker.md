@@ -91,7 +91,7 @@ Your leaders can see things you can't. Be open to being placed, moved or trained
 
 This is what we teach at Church Workers Academy. **Team Selection, Placement and Evaluation** is part of the [Advanced Diploma in Ministry Practice](/programmes). It helps department heads place the right people in the right roles and grow them there.
 
-Every worker starts with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Every worker starts with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your whole church, not just the workers. There are people sitting in your pews waiting to be asked. Then send them to be trained.
 

@@ -96,7 +96,7 @@ Records are not about bureaucracy. They are about knowing your flock, protecting
 
 This is what we teach at Church Workers Academy. **Church Policies, Procedures and Records** is part of the [Advanced Diploma in Pastoral Administration](/programmes). It covers why a church needs policies, core policies for membership, child safety and volunteers, and keeping records well.
 
-Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, if your church's records live in one person's head, start writing them down this month. Then send your administrators and leaders to be trained.
 

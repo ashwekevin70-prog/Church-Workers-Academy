@@ -94,7 +94,7 @@ A healthy pastor builds a healthy church. Look after the shepherd, and the flock
 
 This is what we teach at Church Workers Academy. **Pastoral Calling, Ordination and Ministerial Health** is part of the [Executive Diploma in Pastoral Governance](/programmes). It deals with the pastor's own life: his calling, his health, his home and his long-term strength in ministry.
 
-Senior pastors can apply through Recognition of Prior Learning with a letter of recommendation. Your workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Or begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Senior pastors can apply through Recognition of Prior Learning with a letter of recommendation. Your workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Or begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Church, share this with your pastor. Pastor, share this with your church. Then let us train both of you to last.
 

@@ -88,7 +88,7 @@ Whatever your church calls them, elders, deacons, a pastoral team or a council, 
 
 This is what we teach at Church Workers Academy. **Church Structure, Eldership and Pastoral Teams** is part of the [Advanced Diploma in Pastoral Administration](/programmes). It helps pastors build a leadership structure that protects the church and outlasts them.
 
-Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Your workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Or begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Your workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Or begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, you were never meant to carry the church alone. Build your team. Then send them to be trained.
 

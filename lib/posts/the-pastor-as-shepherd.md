@@ -101,7 +101,7 @@ But the heart must start with you. If the pastor cares, the leaders learn to car
 
 This is what we teach at Church Workers Academy. **The Pastor as Shepherd of the Flock** is part of the [Certificate in Pastoral Ministry Foundations](/programmes). It covers knowing, feeding and protecting the flock, and our accountability to the Chief Shepherd.
 
-Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Workers and leaders can start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Workers and leaders can start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, the Chief Shepherd is coming. Let Him find you feeding His sheep.
 

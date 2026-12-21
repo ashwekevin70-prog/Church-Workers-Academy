@@ -169,7 +169,7 @@ Church Workers Academy (CWA) is the flagship online campus of The School of the 
 Key facts:
 - Five levels: Church Workers (Level 100), Church Leaders (Level 200), Pastors (Level 300), Executive Leadership (Level 400) and Church Growth (Level 500).
 - Awards: Certificate, Diploma, Advanced Diploma and Executive Diploma. These are the school's own institutional ministry qualifications. They are not accredited by a government body and are not university degrees.
-- Every programme lasts 30 days and is studied fully online, on a phone or computer, in the student's own time zone. The school opens six intakes a year.
+- Every programme lasts 21 days and is studied fully online, on a phone or computer, in the student's own time zone. The school opens six intakes a year.
 - Teaching is biblical and practical. Each course is assessed with written assignments (40 marks) and an exam (60 marks).
 - Students apply online, are approved by the admissions team, pay tuition (or receive a scholarship) and then receive their login details.
 - Fees are in US dollars. Students join from many countries.
@@ -237,7 +237,7 @@ const INFO = ['about', 'for-pastors', 'admissions', 'faq', 'faith', 'accreditati
 function ssr(req, res, pn) {
   let m, out;
   if (pn === '/programmes') {
-    out = shell({title: 'Online certificates and diplomas | Church Workers Academy', desc: 'Online certificates and diplomas for church workers and leaders. Every programme lasts 30 days, with six intakes a year. Apply online.', p: pn, ld: {'@context': 'https://schema.org', '@graph': [crumbs([['Home', '/'], ['Programmes', '/programmes']])]},
+    out = shell({title: 'Online certificates and diplomas | Church Workers Academy', desc: 'Online certificates and diplomas for church workers and leaders. Every programme lasts 21 days, with six intakes a year. Apply online.', p: pn, ld: {'@context': 'https://schema.org', '@graph': [crumbs([['Home', '/'], ['Programmes', '/programmes']])]},
       body: '<h1>Programmes</h1>' + [...new Set(progs().map(x => x.level))].map(l => { const ps = progs().filter(x => x.level === l); return ps.length ? `<h2>${l === 'free' ? 'Free course' : l[0].toUpperCase() + l.slice(1) + 's'}</h2><div class="grid">${ps.map(x => `<div class="card"><h3><a href="/p/${x.id}">${esc(x.title)}</a></h3><p class="muted">${esc(x.duration)}</p><p><b>${x.fee ? money(x.fee) : 'Free'}</b></p><p><a class="btn alt sm" href="/p/${x.id}">Details</a> ${x.fee ? `<a class="btn sm cta" href="/#apply/${x.id}">Apply</a>` : `<a class="btn sm" href="/#free">Start free</a>`}</p></div>`).join('')}</div>` : ''; }).join('')});
   } else if ((m = /^\/p\/(\d+)$/.exec(pn))) {
     const x = progs().find(p => p.id === Number(m[1]));

@@ -64,7 +64,7 @@ When helpers work in silos, the service suffers. When they communicate, the past
 
 This is what we teach at Church Workers Academy. **The Ministry of Helps: Operational Frameworks** is part of the [Diploma in Specialized Ministry](/programmes). It covers the scriptural weight of helps, relieving the oversight, the diversity of gifts and communication between departments.
 
-Every worker starts with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Every worker starts with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, who are the Aaron and Hur in your church? Thank them. Then send them to be trained.
 

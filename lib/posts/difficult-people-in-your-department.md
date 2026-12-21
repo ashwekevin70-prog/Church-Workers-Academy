@@ -66,7 +66,7 @@ Don't skip steps. Don't jump to announcing it in the WhatsApp group.
 
 This is what we teach at Church Workers Academy. **Team Conflict Resolution and Managing Difficult Personalities** is part of the [Diploma in Strategic Ministry Leadership](/programmes). It covers understanding conflict in teams, Matthew 18 in practice, managing difficult personalities, and restoration and documentation.
 
-Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your heads of department. Then send them to be trained.
 

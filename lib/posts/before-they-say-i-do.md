@@ -88,7 +88,7 @@ Premarital counselling works best when it is a clear process, not a single meeti
 
 This is what we teach at Church Workers Academy. **Family Life Structures and Premarital Counseling Pathways** is part of the [Executive Diploma in Pastoral Governance](/programmes). It helps senior pastors build a clear, biblical pathway for preparing couples and strengthening families in their church.
 
-Senior pastors can apply through Recognition of Prior Learning with a letter of recommendation. Your workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Or begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Senior pastors can apply through Recognition of Prior Learning with a letter of recommendation. Your workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Or begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with the couples in your church who are courting, and with those who counsel them. Then get the training to build homes that last.
 

@@ -81,7 +81,7 @@ Winning a soul is not the end. The Lord added to the church daily "such as shoul
 
 This is what we teach at Church Workers Academy. **Personal and Team Soul Winning** is part of the [Executive Diploma in Church Growth](/programmes), for pastors and senior leaders who want to build a soul-winning church, not just a soul-winning team.
 
-Pastors, overseers and senior leaders can apply with a letter of recommendation. Your workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Or begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Pastors, overseers and senior leaders can apply with a letter of recommendation. Your workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Or begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with every worker in your church, not only the evangelism team. Then send them to be trained. A church where everyone wins souls will grow.
 

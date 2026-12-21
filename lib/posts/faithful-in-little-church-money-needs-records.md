@@ -73,7 +73,7 @@ A church whose money is well handled protects its pastor from accusation, protec
 
 This is what we teach at Church Workers Academy. **Ministry Budgeting and Financial Accountability** is part of the [Diploma in Strategic Ministry Leadership](/programmes). Pastors study **Church Finance, Budgeting and Accountability** in the Advanced Diploma in Pastoral Administration, and senior pastors study **Financial Governance and Treasury Stewardship** in the Executive Diploma in Pastoral Governance.
 
-Every worker starts with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Every worker starts with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your finance team and treasurers. Then send them to be trained. Faithful in little, then trusted with much.
 

@@ -62,7 +62,7 @@ Be ready. Know how to explain the gospel simply. And answer with meekness, not a
 
 This is what we teach at Church Workers Academy. **Personal and Team Soul Winning** is part of the [Executive Diploma in Church Growth](/programmes). It covers sharing the gospel clearly, leading a person to Christ, training and sending soul-winning teams, and overcoming fear and objections.
 
-Pastors, overseers and senior leaders can apply with a letter of recommendation. Your workers can begin with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? They can start with our free course, [Introduction to Serving in the Local Church](/#free).
+Pastors, overseers and senior leaders can apply with a letter of recommendation. Your workers can begin with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? They can start with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, ask every worker to write down five names this Sunday.
 

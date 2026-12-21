@@ -2,6 +2,13 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Every programme now lasts 21 days
+- The six intakes a year now end on their 21st day: 1 to 21 February, April, June, August, October and December. A custom pattern set in Admin > Settings keeps its start dates and ends each intake on day 21.
+- Students already placed in an intake that has not begun move to the 21-day dates. The intake running now keeps its dates, so nobody loses days midway.
+- Programme lengths, the home page, the programme pages, the policy pages and the blog adverts now say 21 days.
+- Final projects that asked for four or eight weeks of practice (the attendance log, the Word and prayer journal, supervised service, soul-winning outreach) now ask for three weeks, so they fit inside the intake.
+- Not changed: the 30-day window for appeals and the "last 30 days" figures in Admin.
+
 ### Intake scholarships
 - Admin > Intakes > **Give a scholarship** next to any intake that has not finished. Choose the programme (or all), the share of tuition (1 to 100%) and who gets it: everyone in the intake, a number of students (the first to join or already waiting), or students you tick.
 - Students already waiting to pay get it at once and are emailed. A full scholarship confirms their place and opens their classes. Students who already paid are listed, not refunded.

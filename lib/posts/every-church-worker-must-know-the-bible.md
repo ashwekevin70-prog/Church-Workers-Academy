@@ -79,7 +79,7 @@ God gave Joshua this instruction as he took over leadership. Not a military stra
 
 This is what we teach at Church Workers Academy. The **Church Workers Bible Course** is part of the [Diploma in Specialized Ministry](/programmes). It gives workers a solid, practical grasp of Scripture for the work they do.
 
-Every worker starts with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Every worker starts with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your workers. Then send them to be trained. A worker who knows the word is a worker you can trust with people.
 

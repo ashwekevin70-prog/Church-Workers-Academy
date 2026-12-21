@@ -108,7 +108,7 @@ The money belongs to God. We are stewards. A budget is one way to be found faith
 
 This is what we teach at Church Workers Academy. **Ministry Budgeting and Financial Accountability** is part of the [Diploma in Strategic Ministry Leadership](/programmes). It covers biblical stewardship, building a departmental budget, controls, records and reporting, and raising resources with integrity.
 
-Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, ask each department head for a simple budget for next year. Then send them to be trained.
 

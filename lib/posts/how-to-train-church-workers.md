@@ -95,7 +95,7 @@ Pastors are given "for the perfecting of the saints, for the work of the ministr
 
 This is what we teach at Church Workers Academy. **Building and Releasing Leaders** is part of the [Diploma in Pastoral Leadership and Care](/programmes). It helps pastors find, train and release workers and leaders who can carry the work.
 
-Ordained pastors can enter the pastoral track through Recognition of Prior Learning. And if you want help training your workers, send them to the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? They can begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Ordained pastors can enter the pastoral track through Recognition of Prior Learning. And if you want help training your workers, send them to the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? They can begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, you don't have to train every worker from scratch. Let us lay the foundation while you build on it.
 

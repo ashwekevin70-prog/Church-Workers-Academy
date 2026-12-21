@@ -148,9 +148,9 @@ Planted people flourish. Visitors pass through.
 
 This subject is so important that we teach a full course on it. Church Order and Attendance Discipline is one of the three courses in our [Certificate in Ministry Operations](/programmes), the first programme for every church worker at Church Workers Academy.
 
-In it you will study the heavenly pattern of order, the risks of disorder and rebellion, how the assembly works as one body, and how to overcome the excuses that keep workers away. For your final project, you will keep a four-week attendance and punctuality log and write a short reflection on what you learned about yourself.
+In it you will study the heavenly pattern of order, the risks of disorder and rebellion, how the assembly works as one body, and how to overcome the excuses that keep workers away. For your final project, you will keep a three-week attendance and punctuality log and write a short reflection on what you learned about yourself.
 
-The programme takes 30 days and is studied fully online. No previous training is required.
+The programme takes 21 days and is studied fully online. No previous training is required.
 
 [Apply for the Certificate in Ministry Operations](/#apply)
 

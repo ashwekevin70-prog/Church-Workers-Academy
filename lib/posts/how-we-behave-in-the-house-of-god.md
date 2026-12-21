@@ -63,7 +63,7 @@ Many people behave badly in church because nobody has taught them. Teach the sta
 
 This is what we teach at Church Workers Academy. **Church Order and Attendance Discipline** is part of the [Certificate in Ministry Operations](/programmes), our first programme for every church worker. It covers God's pattern of order, the risks of disorder, the life of the assembly and overcoming excuses for absence.
 
-It takes 30 days, is fully online and needs no previous training. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+It takes 21 days, is fully online and needs no previous training. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your workers. Then send them to be trained.
 

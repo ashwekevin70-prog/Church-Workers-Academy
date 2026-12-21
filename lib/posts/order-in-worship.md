@@ -100,7 +100,7 @@ Order serves worship. It clears away distraction so people can meet God. Do it d
 
 This is what we teach at Church Workers Academy. **Worship, Order and Church Programming** is part of the [Diploma in Pastoral Leadership and Care](/programmes). It covers planning services with purpose, order in the house of God, ministry teams and the church calendar.
 
-Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Workers start with the **Certificate in Ministry Operations**, which covers church order and service: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Workers start with the **Certificate in Ministry Operations**, which covers church order and service: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your worship leaders, service coordinators and teams. Then send them to be trained.
 

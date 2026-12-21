@@ -74,7 +74,7 @@ Young people have strength, energy and fresh ideas. A wise church uses that stre
 
 This is what we teach at Church Workers Academy. **Foundations of Faithful Ministry Service** is part of the [Certificate in Ministry Operations](/programmes), our first programme for every church worker. It covers workers as pillars of the church, moving from volunteer to faithful servant, biblical examples of assistants, and the heart of a servant.
 
-It takes 30 days, is fully online and needs no previous training. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+It takes 21 days, is fully online and needs no previous training. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, give one young person a real task this Sunday. Then send them to be trained.
 

@@ -88,7 +88,7 @@ You can't tame the tongue by willpower alone (James 3:8). Ask God to set a guard
 
 This is what we teach at Church Workers Academy. **Emotional Intelligence, Spiritual Discipline and Communication** is part of the [Certificate in Christian Leadership Foundations](/programmes). It helps leaders understand their own emotions, read others well, and speak in a way that builds people up.
 
-Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Or begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Or begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your leaders. Then send them to be trained. Good words keep good people.
 

@@ -262,7 +262,7 @@ export default function (r) {
   });
   // the intake dates have their own save, so saving them can never reset the other settings
   r('PUT', 'admin/runs', ADMIN, c => {
-    const b = c.b; if (!validPattern(b.runs)) bad('Each intake needs a real start date and end date, written month-day, for example 04-01 and 04-30');
+    const b = c.b; if (!validPattern(b.runs)) bad('Each intake needs a real start date and end date, written month-day, for example 04-01 and 04-21');
     setSetting('runs', JSON.stringify(b.runs.map(x => [String(x[0]).trim(), String(x[1]).trim()]))); setSetting('runs_on', b.runs_on === '1' || b.runs_on === true ? '1' : '0'); setSetting('run_join_days', intOr(b.run_join_days, 7, 0, 30));
     audit(c.u.id, 'edit-runs', 'settings', JSON.stringify(b.runs)); return {ok: true};
   });

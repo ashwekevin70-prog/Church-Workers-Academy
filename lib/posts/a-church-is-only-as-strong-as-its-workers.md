@@ -93,7 +93,7 @@ We train at five levels:
 4. **Executive Leadership (Level 400):** for senior pastors and overseers.
 5. **Church Growth (Level 500):** for soul winning and the practical work of growing a healthy church.
 
-Every programme lasts 30 days. You study online, on your phone or computer, in your own time zone. The teaching is biblical, the skills are practical, and every course is assessed, so your certificate shows what you have really learned.
+Every programme lasts 21 days. You study online, on your phone or computer, in your own time zone. The teaching is biblical, the skills are practical, and every course is assessed, so your certificate shows what you have really learned.
 
 ## Where to start
 

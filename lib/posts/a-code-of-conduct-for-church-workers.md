@@ -106,7 +106,7 @@ Everything for the glory of God. That is the real code.
 
 This is what we teach at Church Workers Academy. **Strategy Execution, Vision and Codes of Conduct** is part of the [Diploma in Strategic Ministry Leadership](/programmes). It helps leaders write clear standards for their teams and apply them fairly.
 
-New workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+New workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, if your church has no written code for workers, start one this month. Then send your leaders to be trained.
 

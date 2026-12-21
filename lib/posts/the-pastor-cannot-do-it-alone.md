@@ -64,7 +64,7 @@ It will differ by church size, but often includes:
 
 This is what we teach at Church Workers Academy. **Church Structure, Eldership and Pastoral Teams** is part of the [Advanced Diploma in Pastoral Administration](/programmes). It covers biblical models of oversight, plurality and team leadership, roles and job descriptions, and meetings and reporting.
 
-Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Every worker starts with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Every worker starts with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, you were never meant to carry it alone. Build your team, then apply.
 

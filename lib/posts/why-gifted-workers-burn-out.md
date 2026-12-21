@@ -67,7 +67,7 @@ God wants you to reach the harvest. Not to faint on the way there.
 
 This is what we teach at Church Workers Academy. Department heads learn to share the load in **Department Leadership and Delegation**, part of the [Advanced Diploma in Ministry Practice](/programmes). Senior leaders study **Scaling Ministries and Preventing Leader Burnout** in the Advanced Diploma in Organizational Leadership.
 
-Every worker starts with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Every worker starts with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your workers and leaders. Then send them to be trained. A house where the load is shared is a house that lasts.
 

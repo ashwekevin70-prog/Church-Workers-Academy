@@ -63,7 +63,7 @@ Bring in someone from outside if you can. Fresh eyes see what you have stopped n
 
 This is what we teach at Church Workers Academy. **Executive Capstone: Governance Audit and Implementation** is the final course of the [Executive Diploma in Pastoral Governance](/programmes). Students design and conduct a governance audit of a church, write an implementation plan, and defend it before a panel.
 
-Senior pastors can apply through Recognition of Prior Learning with a letter of recommendation. Your workers can begin with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? They can start with our free course, [Introduction to Serving in the Local Church](/#free).
+Senior pastors can apply through Recognition of Prior Learning with a letter of recommendation. Your workers can begin with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? They can start with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, pick one area from the list above and check it this month.
 

@@ -92,7 +92,7 @@ A pastor's family is his first flock. Shepherd them well, and you will shepherd 
 
 This is what we teach at Church Workers Academy. **Family Life Structures and Premarital Counseling Pathways** is part of the [Executive Diploma in Pastoral Governance](/programmes). It begins with the pastor's primary vineyard, his own home, then covers premarital counselling, restoring marriages and families, and safe counselling boundaries.
 
-Senior pastors can apply through Recognition of Prior Learning with a letter of recommendation. Your workers can begin with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? They can start with our free course, [Introduction to Serving in the Local Church](/#free).
+Senior pastors can apply through Recognition of Prior Learning with a letter of recommendation. Your workers can begin with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? They can start with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, go home early tonight. Then apply.
 

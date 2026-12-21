@@ -91,7 +91,7 @@ This is not meant to make you afraid. It is meant to make you careful. God wants
 
 This is what we teach at Church Workers Academy. **Principles of Acceptable and Rewardable Service** is part of the [Certificate in Ministry Operations](/programmes), our first programme for every church worker. It covers right and wrong motives, God's reward system and how to serve in a way God accepts.
 
-It takes 30 days, is fully online and needs no previous training. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+It takes 21 days, is fully online and needs no previous training. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your workers. Then send them to be trained. Busy is not the same as accepted.
 

@@ -104,7 +104,7 @@ Plan well. Then trust God with the results.
 
 This is what we teach at Church Workers Academy. **Planning and Executing Ministry Events and Projects** is part of the [Diploma in Strategic Ministry Leadership](/programmes). It covers moving from vision to plan, event planning and logistics, project management tools, and reviewing what you learned.
 
-Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, before your next big event, share this with your planning team. Then send them to be trained.
 

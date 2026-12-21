@@ -92,7 +92,7 @@ Who you are when no one is watching is who you really are. The leader in the mee
 
 This is what we teach at Church Workers Academy. **Biblical Leadership and Self-Leadership** is the first course in the [Certificate in Christian Leadership Foundations](/programmes). It builds the inner life a leader needs before he is given more people to lead.
 
-Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Or begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Or begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your leaders. Then send them to be trained. A leader who rules himself is a city with walls.
 

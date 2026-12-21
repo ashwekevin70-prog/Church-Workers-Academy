@@ -87,7 +87,7 @@ Each department should know how its work serves the vision. The ushers, the medi
 
 This is what we teach at Church Workers Academy. **Strategy Execution, Vision and Codes of Conduct** is part of the [Diploma in Strategic Ministry Leadership](/programmes). It teaches leaders to understand the vision of the house, turn it into strategy and carry it out in their departments.
 
-Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Leaders without the workers track can apply through Recognition of Prior Learning. New workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, share this with your leaders. Then send them to be trained. A vision is only as strong as the leaders who carry it.
 

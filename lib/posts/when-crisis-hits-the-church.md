@@ -101,7 +101,7 @@ Crisis tests a church, but it can also strengthen it. The early church came out 
 
 This is what we teach at Church Workers Academy. **Conflict, Crisis and Church Discipline** is part of the [Diploma in Pastoral Leadership and Care](/programmes). It covers conflict in the church, restoring the fallen, biblical discipline and leading through a crisis.
 
-Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Workers start with the **Certificate in Ministry Operations**: 30 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
+Ordained pastors can enter the pastoral track through Recognition of Prior Learning. Workers start with the **Certificate in Ministry Operations**: 21 days, fully online, no previous training needed. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
 Pastor, prepare your leaders now, before the storm. Then send them to be trained.
 
