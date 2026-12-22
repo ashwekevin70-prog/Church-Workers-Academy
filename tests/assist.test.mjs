@@ -60,6 +60,16 @@ test('it explains words on the site in simple steps, and never helps with lesson
   assert.notEqual((await v('POST', 'assist', {q: 'How do I send my daily response?'})).j.a, AS.LESSON_TOPIC);
 });
 
+test('the admin sees the questions the assistant could not answer', async () => {
+  const v = client();
+  await v('POST', 'assist', {q: 'what colour is the school bus'});
+  await v('POST', 'assist', {q: 'How do I reset my password?'});
+  const all = (await admin('GET', 'admin/assist')).j, miss = (await admin('GET', 'admin/assist?show=missed')).j;
+  assert.ok(miss.missed >= 1); assert.equal(miss.show, 'missed');
+  assert.ok(miss.items.some(x => /school bus/.test(x.q))); assert.ok(!miss.items.some(x => /reset my password/.test(x.q)));
+  assert.ok(all.items.some(x => /reset my password/.test(x.q) && !x.missed));
+});
+
 test('the free helper answers from real records, and asks instead of guessing', async () => {
   const v = client();
   const ask = async q => (await v('POST', 'assist', {q})).j;

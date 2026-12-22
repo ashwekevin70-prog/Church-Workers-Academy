@@ -76,8 +76,8 @@ function builtIn(q, u) {
   const m = matches(q);
   if (sure(m)) return {a: `**${m[0].it.q}**\n\n${m[0].it.a}`};
   const seen = new Set(), more = m.filter(x => x.cover >= 0.35 && !seen.has(x.it.q) && seen.add(x.it.q)).slice(0, 3).map(x => x.it.q);
-  if (more.length) return {a: 'I am not sure what you mean. Did you mean one of these? Tap one, or ask in other words.', more};
-  return {a: 'Sorry, I do not have an answer for that.\n\n1. Look on [Help](#help) for common questions.\n2. Or write to the school on [Contact us](#contact). We will reply.\n\nI can only help with Church Workers Academy and this website.'};
+  if (more.length) return {missed: 1, a: 'I am not sure what you mean. Did you mean one of these? Tap one, or ask in other words.', more};
+  return {missed: 1, a: 'Sorry, I do not have an answer for that.\n\n1. Look on [Help](#help) for common questions.\n2. Or write to the school on [Contact us](#contact). We will reply.\n\nI can only help with Church Workers Academy and this website.'};
 }
 
 export default function assistantRoutes(r) {
@@ -97,23 +97,24 @@ export default function assistantRoutes(r) {
       hist.push({role, text});
     }
     if (hist.length && hist[hist.length - 1].role !== 'assistant') hist.pop();
-    let a = '', src = 'local', more;
+    let a = '', src = 'local', more, missed = 0;
     if (aiReady() && hit('as:all', L.all, 86400e3)) {
-      try { a = (await askAI({question: q, history: hist, personal: personalFor(c.u)})).text; src = 'ai'; }
+      try { a = (await askAI({question: q, history: hist, personal: personalFor(c.u)})).text; src = 'ai'; missed = /\b(do not know|don['’]t know|not sure|do not have (an|that) (answer|information))\b/i.test(a) ? 1 : 0; }
       catch (e) { console.error('assistant:', e.message); }
     }
-    if (!a) ({a, more} = builtIn(q, c.u));
-    run('INSERT INTO assist_log(user_id,who,q,a,src) VALUES(?,?,?,?,?)', c.u ? c.u.id : null, c.u ? '' : sha('as' + c.ip).slice(0, 12), q, a, src);
+    if (!a) ({a, more, missed = 0} = builtIn(q, c.u));
+    run('INSERT INTO assist_log(user_id,who,q,a,src,missed) VALUES(?,?,?,?,?,?)', c.u ? c.u.id : null, c.u ? '' : sha('as' + c.ip).slice(0, 12), q, a, src, missed);
     if (Math.random() < 0.02) run("DELETE FROM assist_log WHERE created < datetime('now','-90 days')");
     return more ? {a, src, more} : {a, src};
   });
 
-  r('GET', 'admin/assist', ADMIN, () => {
-    const L = LIMITS();
+  r('GET', 'admin/assist', ADMIN, c => {
+    const L = LIMITS(), onlyMissed = c.q.show === 'missed';
     return {on: assistOn(), ai: setting('assist_ai', '1') === '1', key: !!process.env.ANTHROPIC_API_KEY, model: process.env.ASSIST_MODEL || 'claude-opus-5-6', daily: L.student, visitor_daily: L.visitor, all_daily: L.all,
       today: get("SELECT COUNT(*) n, SUM(src='ai') ai FROM assist_log WHERE created >= date('now')"),
       week: get("SELECT COUNT(*) n FROM assist_log WHERE created >= datetime('now','-7 days')").n,
-      items: all('SELECT l.id,l.q,l.a,l.src,l.created,u.name,u.role FROM assist_log l LEFT JOIN users u ON u.id=l.user_id ORDER BY l.id DESC LIMIT 100')};
+      missed: get('SELECT COUNT(*) n FROM assist_log WHERE missed=1').n, show: onlyMissed ? 'missed' : 'all',
+      items: all(`SELECT l.id,l.q,l.a,l.src,l.created,l.missed,u.name,u.role FROM assist_log l LEFT JOIN users u ON u.id=l.user_id WHERE l.missed>=? ORDER BY l.id DESC LIMIT ?`, onlyMissed ? 1 : 0, onlyMissed ? 500 : 100)};
   });
   r('PUT', 'admin/assist', ADMIN, c => {
     const b = c.b || {};

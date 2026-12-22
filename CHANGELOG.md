@@ -8,6 +8,7 @@
 - With `ANTHROPIC_API_KEY` set in GitHub Secrets, Claude writes the answers from the school's own pages. Without it, answers come from the Help questions and a built-in guide to the portal.
 - Admin > Site > Help assistant: switch it on or off, set daily limits for students, visitors and the whole school, and read the questions people ask (kept 90 days).
 - The privacy policy now says what the assistant sends to the AI provider.
+- Admin > Site > Help assistant has an **All questions / Not answered** switch. Not answered lists every question the assistant could not answer, so the admin knows what to add to the FAQ. The questions now come before the settings.
 - It writes in simple, basic English, and gives numbered steps for anything a person must do, with the exact button words in bold.
 - Without an AI key it no longer guesses. It answers fees, lengths, course lists, entry rules, the programme list and intake dates straight from the school's records; searches every section of the school's pages; gives a signed-in student their own intake dates and courses left when they ask when they will graduate; and when it is not sure, it asks "Did you mean" with buttons to tap.
 - It explains words and messages on the site (checkpoint, intake, defer, probation, GPA, Not done and more).

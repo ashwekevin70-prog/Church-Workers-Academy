@@ -2,7 +2,7 @@
 // its portal and the student's own progress, and points to the right screen. The admin settings page is here too.
 (() => {
 'use strict';
-const {P, A, F, esc, md, api, view, toast, chk, fld, table, render} = window.CWA;
+const {P, A, F, ST, esc, md, api, view, toast, chk, fld, table, render} = window.CWA;
 const $ = s => document.querySelector(s), U = () => window.CWA.user();
 const S = {open: false, busy: false, msgs: [], cfg: null};
 const KEY = 'cwa-assist';
@@ -63,15 +63,19 @@ if (document.readyState !== 'loading') boot();
 
 // ---------- admin: settings and the questions people ask ----------
 P.assistadmin = async () => {
-  const d = await api('admin/assist');
+  const missed = ST.asShow === 'missed', d = await api('admin/assist' + (missed ? '?show=missed' : ''));
   view(`<h1>Help assistant</h1><p class="muted">The Ask button on every page. It answers only questions about the Academy, from the school\u2019s own pages, the programmes, a guide to the portal, and the student\u2019s own progress.</p>
 <div class="grid g2"><div class="card stat"><b>${d.today.n || 0}</b><span class="muted small">questions today${d.today.ai ? `, ${d.today.ai} answered by AI` : ''}</span></div><div class="card stat"><b>${d.week}</b><span class="muted small">questions in the last 7 days</span></div></div>
 ${d.key ? '' : '<div class="note">No AI key is set, so answers come from the Help questions and the built-in portal guide. For full answers, add ANTHROPIC_API_KEY in GitHub Secrets and run the deploy again.</div>'}
+
+<h2>Questions people ask</h2>
+<div class="chips" role="group" aria-label="Which questions to show"><button class="${missed ? '' : 'on'}" aria-pressed="${!missed}" data-act="asshow" data-v="all">All questions</button><button class="${missed ? 'on' : ''}" aria-pressed="${missed}" data-act="asshow" data-v="missed">Not answered (${d.missed})</button></div>
+<p class="small muted">${missed ? 'These are the questions the assistant could not answer. To fix one, add it to the FAQ page in Content: write the question as a line that starts with "## ", and the answer below it. The assistant uses it straight away.' : 'The last 100 questions. Use them to see what people need. Kept for 90 days.'}</p>
+${d.items.length ? table(['When', 'Who', 'Question', 'Answer'], d.items.map(x => [esc(String(x.created).slice(0, 16)), x.name ? esc(x.name) + (x.role !== 'student' ? ` (${esc(x.role)})` : '') : 'Visitor', esc(x.q) + (x.missed && !missed ? ' <span class="tag">Not answered</span>' : ''), `<details><summary class="small">${x.src === 'ai' ? 'AI' : 'Built-in'}</summary><div class="small">${md(x.a)}</div></details>`])) : `<p class="muted">${missed ? 'No unanswered questions. Well done.' : 'No questions yet.'}</p>`}
 <form class="card" data-form="assistset"><h3>Settings</h3>${chk('on', 'Show the Ask button', d.on)}${d.key ? chk('ai', `Use AI for answers (${esc(d.model)}). Questions are sent to Anthropic.`, d.ai) : ''}
 ${fld('daily', 'Questions each signed-in person may ask a day', {type: 'number', val: d.daily})}${fld('visitor_daily', 'Questions each visitor may ask a day (0 means visitors must sign in)', {type: 'number', val: d.visitor_daily})}${fld('all_daily', 'AI answers for the whole school each day (after this the built-in answers are used)', {type: 'number', val: d.all_daily})}
-<p><button class="btn">Save</button></p></form>
-<h2>Recent questions</h2><p class="small muted">Use these to see what people need, and add answers to the Help page in Content. Kept for 90 days.</p>
-${d.items.length ? table(['When', 'Who', 'Question', 'Answer'], d.items.map(x => [esc(String(x.created).slice(0, 16)), x.name ? esc(x.name) + (x.role !== 'student' ? ` (${esc(x.role)})` : '') : 'Visitor', esc(x.q), `<details><summary class="small">${x.src === 'ai' ? 'AI' : 'Built-in'}</summary><div class="small">${md(x.a)}</div></details>`])) : '<p class="muted">No questions yet.</p>'}`);
+<p><button class="btn">Save</button></p></form>`);
 };
+A.asshow = t => { ST.asShow = t.dataset.v; render(); };
 F.assistset = async d => { await api('admin/assist', 'PUT', d); toast('Saved.'); render(); };
 })();
