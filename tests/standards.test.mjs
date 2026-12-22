@@ -334,14 +334,14 @@ test('the site editor: home page, social links, donations and certificate wordin
   assert.equal((await adminC('PUT', 'admin/site', edit)).s, 200);
   const c = (await client()('GET', 'config')).j.site; assert.equal(c.home.headline, 'Training that serves the Church.'); assert.equal(c.name, 'Gracedale Academy');
   assert.deepEqual(c.socials.map(x => x.key), ['facebook', 'youtube', 'x', 'whatsapp', 'website']); assert.equal(c.socials[0].url, 'https://facebook.com/gracedale'); assert.equal(c.socials[1].url, 'https://youtube.com/@gracedale'); assert.ok(c.socials.every(x => x.url.startsWith('https://')));
-  assert.deepEqual(c.donate.purposes, ['Scholarship fund', 'Library']); assert.deepEqual(c.donate.amounts, [3000, 7000]); assert.equal(c.donate.bank.account_number, '0123456789'); assert.equal(c.cert.title, 'Certificate of Excellence');
+  assert.deepEqual(c.donate.purposes, ['Scholarship fund', 'Library']); assert.deepEqual(c.donate.amounts, [3000, 7000]); assert.equal(c.donate.bank.account_number, '0123456789'); assert.equal(c.cert.title, undefined, 'the title is fixed by the kind of certificate');
   assert.equal((await (await reg('Editor Wannabe', 'wannabe@example.org'))('PUT', 'admin/site', edit)).s, 403);
   // logo, signature and certificate background: add and remove
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
-  for (const k of ['logo', 'signature', 'certbg']) { assert.equal((await adminC('PUT', 'admin/brand/' + k, undefined, {raw: png})).s, 200, k); assert.equal((await client()('GET', 'brand/' + k, undefined, {buf: true})).s, 200); }
+  for (const k of ['logo', 'signature']) { assert.equal((await adminC('PUT', 'admin/brand/' + k, undefined, {raw: png})).s, 200, k); assert.equal((await client()('GET', 'brand/' + k, undefined, {buf: true})).s, 200); }
   assert.equal((await client()('GET', 'config')).j.has_logo, true); assert.equal((await adminC('PUT', 'admin/brand/logo', undefined, {raw: Buffer.from('<script>alert(1)</script>')})).s, 400, 'only real images');
   assert.equal((await adminC('DELETE', 'admin/brand/logo')).s, 200); assert.equal((await client()('GET', 'brand/logo')).s, 404); assert.equal((await client()('GET', 'config')).j.has_logo, false); assert.equal((await adminC('DELETE', 'admin/brand/../../etc')).s, 404);
-  assert.equal((await adminC('GET', 'admin/site')).j.uploads.certbg, true);
+  assert.equal((await adminC('PUT', 'admin/brand/certbg', undefined, {raw: png})).s, 404, 'no certificate background any more');
 });
 
 test('donations: purposes, messages, receipts and the public impact figures', async () => {

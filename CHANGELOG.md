@@ -2,6 +2,10 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Every certificate signed by Kevin Ashwe
+- Every certificate now carries Kevin Ashwe's own signature, built into the site, above his name. It is there from the moment a certificate is issued, with nothing to upload.
+- The new design is the only certificate design. The old layout, the certificate background upload and the old title and wording settings are removed, and any signature uploaded before is cleared. The free programme always gives a Certificate of Attendance and every other programme a Certificate of Completion.
+
 ### Handouts are easier to read on a phone
 - Long paragraphs in handouts are now shown as shorter ones, broken at the end of a sentence. Not a word is changed, cut or moved. Headings, lists, Bible quotations and tables stay as they are, and a test checks every handout word for word.
 

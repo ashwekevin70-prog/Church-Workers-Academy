@@ -147,7 +147,7 @@ test('certificate branding, backup download, settings, human check', async () =>
   assert.equal((await admin('PUT', 'admin/brand/logo', undefined, {raw: Buffer.from('nope')})).s, 400);
   assert.equal((await admin('PUT', 'admin/brand/logo', undefined, {raw: png})).s, 200);
   const g = await client()('GET', 'brand/logo', undefined, {buf: true}); assert.equal(g.s, 200); assert.equal(g.h.get('content-type'), 'image/png');
-  assert.equal((await client()('GET', 'brand/signature')).s, 404);
+  assert.equal((await client()('GET', 'brand/signature')).s, 200, 'the built-in signature is always there');
   assert.equal((await admin('PUT', 'admin/settings', {intake_open: '1', repeat_percent: 75, quiz_attempts: 3, whatsapp_group: 'not a link'})).s, 400);
   assert.equal((await admin('PUT', 'admin/settings', {intake_open: '1', repeat_percent: 75, quiz_attempts: 3, whatsapp_group: 'https://chat.whatsapp.com/abc', cert_signer_name: 'Pastor K. Ashwe', cert_signer_title: 'Director'})).s, 200);
   assert.equal((await client()('GET', 'config')).j.whatsapp_group, 'https://chat.whatsapp.com/abc');

@@ -435,21 +435,18 @@ A.done = async t => {
 };
 P.certificate = async id => {
   if (!need()) return; const c = await api('learn/certificate/' + id), att = c.kind === 'attendance';
-  const title = c.title || (att ? 'Certificate of Attendance' : 'Certificate of Completion'), text = c.text || (att ? 'has attended the' : 'has successfully completed the');
-  const bg = c.has_bg ? `background-image:url('/api/brand/certbg?v=${esc(cfg.brand_ver || 0)}');background-size:100% 100%;background-repeat:no-repeat;` : '';
   const logo = c.has_logo ? `/api/brand/logo?v=${esc(cfg.brand_ver || 0)}` : '/logo.png';
-  if (!c.has_bg) return view(certDesign(c, title, logo, att));
-  view(`<div class="cert" style="${bg}"><img src="${logo}" alt="" style="height:70px;width:auto"><p style="letter-spacing:3px;color:#14284b;font-weight:700;margin:6px 0">${esc((c.site_name || 'Church Workers Academy').toUpperCase())}</p><h1>${esc(title)}</h1><p>This is to certify that</p><div class="nm">${esc(c.name)}</div>${c.student_no ? `<p style="font-size:13px;color:#555">Student number ${esc(c.student_no)}</p>` : ''}<p>${esc(text)} ${esc(c.level)} programme</p><h2 style="color:#14284b">${esc(c.programme)}</h2><p>${c.modules_completed} ${att ? 'courses attended' : 'modules'} | Issued ${esc(c.date)}</p>${c.has_sig || c.signer_name ? `<div style="margin-top:22px">${c.has_sig ? `<img src="/api/brand/signature?v=${esc(cfg.brand_ver || 0)}" alt="Signature" style="height:60px;width:auto"><br>` : ''}<div style="border-top:1px solid #333;display:inline-block;padding:4px 30px;font-size:14px">${esc(c.signer_name)}<br><span style="font-size:12px;color:#555">${esc(c.signer_title)}</span></div></div>` : ''}${c.footer ? `<p style="font-size:12px;color:#444;margin-top:14px">${esc(c.footer)}</p>` : ''}<div style="margin-top:16px"><img src="/api/qr/${encodeURIComponent(c.serial)}" alt="QR code: scan to verify this certificate" width="112" height="112" style="background:#fff"></div><p style="font-size:13px;color:#555;margin-top:6px">Serial ${esc(c.serial)}<br>Scan the code, or verify at ${esc(location.origin)}/verify/${esc(c.serial)}</p></div><p class="noprint" style="text-align:center"><button class="btn" data-act="print">Print or save as PDF</button></p>`);
+  view(certDesign(c, att ? 'Certificate of Attendance' : 'Certificate of Completion', logo, att));
 };
 // The school's certificates, one design for every programme: the logo's blue, a double frame, the student's name,
 // the programme, then the date, the signature and the QR code to verify it. The free programme gives a certificate of
 // attendance; the others a certificate of completion with the level and, where earned, the class (with Distinction).
-// The title, wording, signer and footer set in Admin still apply.
+// Signed by the signer in Settings with the signature built in (Kevin Ashwe), or one uploaded in Admin.
 const LEVEL = l => { const t = String(l || '').trim(); return !t || /^free$/i.test(t) ? '' : t.replace(/\b\w/g, x => x.toUpperCase()) + ' programme'; };
 function certDesign(c, title, logo, att) {
   const v = esc(cfg.brand_ver || 0), long = d => { const t = new Date(String(d).slice(0, 10) + 'T00:00:00Z'); return isNaN(t) ? esc(d) : t.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}); };
   const sig = c.has_sig || c.signer_name ? `<div class="ca-sig">${c.has_sig ? `<img src="/api/brand/signature?v=${v}" alt="Signature">` : '<span class="ca-gap"></span>'}<b>${esc(c.signer_name || '')}</b><span>${esc(c.signer_title || '')}</span></div>` : '<div class="ca-sig"><span class="ca-gap"></span><b>&nbsp;</b><span>For the Academy</span></div>';
-  const lead = c.text || (att ? 'has attended the free programme' : 'has successfully completed the'), lvl = att ? '' : LEVEL(c.level);
+  const lead = att ? 'has attended the free programme' : 'has successfully completed the', lvl = att ? '' : LEVEL(c.level);
   return `<div class="cert-att${att ? '' : ' done'}"><div class="ca-in">
 <img class="ca-logo" src="${logo}" alt="">
 <p class="ca-school">${esc((c.site_name || 'Church Workers Academy').toUpperCase())}</p>
@@ -458,7 +455,7 @@ function certDesign(c, title, logo, att) {
 <p class="ca-lead">This is to certify that</p>
 <p class="ca-name">${esc(c.name)}</p>
 ${c.student_no ? `<p class="ca-no">Student number ${esc(c.student_no)}</p>` : ''}
-<p class="ca-lead">${esc(lead)}${lvl && !c.text ? ` ${esc(lvl)}` : ''}</p>
+<p class="ca-lead">${esc(lead)}${lvl ? ` ${esc(lvl)}` : ''}</p>
 <p class="ca-prog">${esc(c.programme)}</p>
 ${!att && c.classification ? `<p class="ca-class">with ${esc(c.classification)}</p>` : ''}
 <div class="ca-foot"><div class="ca-date"><b>${long(c.date)}</b><span>Date issued</span></div>${sig}<div class="ca-qr"><img src="/api/qr/${encodeURIComponent(c.serial)}" alt="QR code: scan to verify this certificate" width="92" height="92"><span>Serial ${esc(c.serial)}</span></div></div>
