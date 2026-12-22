@@ -2,6 +2,10 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### The school logo, and a new certificate of attendance
+- The school logo (the house and cross in the blue circle) is now in the header, on handouts, on certificates, at the top of every email, in the browser tab, and as the phone home-screen icon. A logo uploaded in Admin still takes its place.
+- The free programme has its own certificate of attendance in the logo's blue: the logo, the student's name, the programme, the five courses attended, the date, the signature and the QR code. It prints on one A4 landscape page.
+
 ### A cleaner student portal
 - The dashboard shows one card for each programme: progress, days left, and one button for the next thing to do, such as "Start reading" for the next handout. Things still needed to graduate are listed under it.
 - The free course no longer says "Take the exam first" while the handouts are unread. It sends the student to the next handout, then the daily response, then the exam.

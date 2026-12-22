@@ -54,7 +54,8 @@ body>header{position:sticky;top:0;z-index:20;background:var(--card);border-top:3
 .bar{max-width:var(--wide);margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{display:flex;flex-direction:column;font:600 25px/1.1 var(--serif);color:var(--pri);text-decoration:none;min-width:0}
 .logo small{font:500 13px/1.2 var(--sans);letter-spacing:.02em;color:var(--mute);margin-top:4px;padding-top:4px;border-top:1px solid var(--accent);align-self:flex-start}
-.logo span{color:inherit}.hlogo{height:40px;width:auto;vertical-align:middle;margin-right:6px}
+.logo span{color:inherit}.logo{flex-direction:row;align-items:center;gap:12px}.lname{display:flex;flex-direction:column;min-width:0}.hlogo{height:52px;width:52px;flex:none;border-radius:50%}
+@media (max-width:640px){.hlogo{height:40px;width:40px}body>header .logo{gap:9px;font-size:17.5px}}
 #hr{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}#hr .btn{white-space:nowrap}
 .menu{display:none;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);color:var(--ink);font:600 14px var(--sans);padding:0 12px;min-height:40px;border-radius:var(--r);cursor:pointer}
 .menu i{display:block;width:16px;height:2px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor;margin-right:4px}
@@ -426,3 +427,26 @@ input,select,textarea{scroll-margin-top:110px}
 h1.htitle{color:var(--hblue-ink)}
 .lcsec h2,.lcsec h3{color:var(--hblue-ink)}
 @media (max-width:640px){.hlogo2{width:80px;height:80px}.hband{padding:14px}.hband b{font-size:16.5px}}
+/* the free programme's certificate of attendance */
+.cert-att{--ca:#303394;background:#fff;color:#1c2331;max-width:960px;margin:auto;border:3px solid var(--ca);padding:8px;font-family:var(--sans)}
+.cert-att .ca-in{border:1px solid var(--ca);padding:30px 40px 22px;text-align:center}
+.ca-logo{width:104px;height:104px;border-radius:50%;display:block;margin:0 auto 10px}
+.ca-school{margin:0;font:700 17px/1.3 var(--sans);letter-spacing:.22em;color:var(--ca)}
+.ca-sub{margin:2px 0 14px;font-size:13px;letter-spacing:.06em;color:#596171}
+.cert-att h1{margin:6px 0 14px;font:600 44px/1.1 var(--serif);color:var(--ca)}
+.ca-lead{margin:4px 0;font-size:16px;color:#3a4152}
+.ca-name{margin:6px auto 4px;display:inline-block;min-width:60%;padding:0 18px 4px;border-bottom:2px solid var(--ca);font:italic 600 38px/1.2 var(--serif);color:#14284b}
+.ca-no{margin:4px 0 10px;font-size:13px;color:#596171}
+.ca-prog{margin:4px 0 12px;font:700 22px/1.3 var(--serif);color:var(--ca)}
+.ca-courses{list-style:none;margin:0 auto 18px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;max-width:780px}
+.ca-courses li{font-size:12.5px;padding:4px 10px;border:1px solid #d3d4ec;border-radius:99px;color:#2b2f6b;background:#f5f5fc}
+.ca-foot{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:end;gap:16px;margin-top:10px}
+.ca-foot span{display:block;font-size:12px;color:#596171}
+.ca-date b,.ca-sig b{display:block;font-size:14px;color:#1c2331;border-top:1px solid #1c2331;padding-top:5px}
+.ca-sig img{height:54px;width:auto;display:block;margin:0 auto 2px}.ca-gap{display:block;height:54px}
+.ca-qr img{display:block;margin:0 auto 4px;background:#fff}
+.ca-note{margin:14px 0 0;font-size:12px;color:#444}
+.ca-band{margin:8px 0 0;background:var(--ca);color:#fff;font-size:12.5px;letter-spacing:.03em;padding:7px 10px;text-align:center}
+@media (max-width:640px){.cert-att .ca-in{padding:20px 14px 16px}.cert-att h1{font-size:30px}.ca-name{font-size:28px;min-width:0}.ca-prog{font-size:18px}.ca-logo{width:80px;height:80px}.ca-foot{grid-template-columns:1fr 1fr}.ca-qr{grid-column:1/-1}}
+@page att{size:A4 landscape;margin:8mm}
+@media print{.cert-att{page:att;max-width:none;border-color:#303394;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}.cert-att .ca-in{padding:12px 30px 10px}.ca-logo{width:72px;height:72px;margin-bottom:6px}.ca-sub{margin-bottom:6px}.cert-att h1{font-size:34px;margin:2px 0 8px}.ca-name{font-size:30px}.ca-prog{font-size:19px;margin-bottom:8px}.ca-courses{margin-bottom:10px}.ca-courses li{font-size:11px;padding:3px 9px}.ca-sig img,.ca-gap{height:40px}.ca-qr img{width:76px;height:76px}.ca-foot{margin-top:4px}}

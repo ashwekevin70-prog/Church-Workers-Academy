@@ -125,7 +125,7 @@ function chrome(cur) {
   const slug = (location.hash.slice(1).split('/')[1] || '').split('?')[0];
   const pageArea = cur === 'page' ? (['faq', 'calendar', 'payments', 'study-groups'].includes(slug) ? 'admissions' : 'about') : null;
   const isOn = r => { const k = r.split('/')[0]; return pageArea ? k === pageArea : k === cur || (AREA[k] || []).includes(cur); };
-  const sn = (cfg.site && cfg.site.name) || 'Church Workers Academy', lg = $('.logo'), lh = cfg.has_logo ? `<img src="/api/brand/logo?v=${esc(cfg.brand_ver || 0)}" alt="" class="hlogo"> ${esc(sn)}` : `${esc(sn)}<small>The School of the Local Church</small>`;
+  const sn = (cfg.site && cfg.site.name) || 'Church Workers Academy', lg = $('.logo'), lh = `<img src="${cfg.has_logo ? `/api/brand/logo?v=${esc(cfg.brand_ver || 0)}` : '/logo.png'}" alt="" class="hlogo"><span class="lname">${esc(sn)}<small>The School of the Local Church</small></span>`;
   if (lg && lg.dataset.k !== lh) { lg.innerHTML = lh; lg.dataset.k = lh; document.title = sn + ' | Ministry training for the local church'; }
   const fc = $('#fcontact'); if (fc) { const ct = (cfg.site && cfg.site.contact) || {}, h = (ct.address ? `<span>${esc(ct.address)}</span>` : '') + (ct.email ? `<a href="mailto:${esc(ct.email)}">${esc(ct.email)}</a>` : ''); if (fc.dataset.k !== h) { fc.innerHTML = h; fc.dataset.k = h; } }
   const so = $('#soc'); if (so) { const l = (cfg.site && cfg.site.socials) || []; const h = l.length ? '<span class="small muted">Follow us:</span> ' + l.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer me">${esc(x.label)}</a>`).join(' ') : ''; if (so.dataset.k !== h) { so.innerHTML = h; so.dataset.k = h; } }
@@ -437,9 +437,30 @@ P.certificate = async id => {
   if (!need()) return; const c = await api('learn/certificate/' + id), att = c.kind === 'attendance';
   const title = c.title || (att ? 'Certificate of Attendance' : 'Certificate of Completion'), text = c.text || (att ? 'has attended the' : 'has successfully completed the');
   const bg = c.has_bg ? `background-image:url('/api/brand/certbg?v=${esc(cfg.brand_ver || 0)}');background-size:100% 100%;background-repeat:no-repeat;` : '';
-  const logo = c.has_logo ? `/api/brand/logo?v=${esc(cfg.brand_ver || 0)}` : '/icon-192.png';
+  const logo = c.has_logo ? `/api/brand/logo?v=${esc(cfg.brand_ver || 0)}` : '/logo.png';
+  if (att && !c.has_bg) return view(certAttendance(c, title, logo));
   view(`<div class="cert" style="${bg}"><img src="${logo}" alt="" style="height:70px;width:auto"><p style="letter-spacing:3px;color:#14284b;font-weight:700;margin:6px 0">${esc((c.site_name || 'Church Workers Academy').toUpperCase())}</p><h1>${esc(title)}</h1><p>This is to certify that</p><div class="nm">${esc(c.name)}</div>${c.student_no ? `<p style="font-size:13px;color:#555">Student number ${esc(c.student_no)}</p>` : ''}<p>${esc(text)} ${esc(c.level)} programme</p><h2 style="color:#14284b">${esc(c.programme)}</h2><p>${c.modules_completed} ${att ? 'courses attended' : 'modules'} | Issued ${esc(c.date)}</p>${c.has_sig || c.signer_name ? `<div style="margin-top:22px">${c.has_sig ? `<img src="/api/brand/signature?v=${esc(cfg.brand_ver || 0)}" alt="Signature" style="height:60px;width:auto"><br>` : ''}<div style="border-top:1px solid #333;display:inline-block;padding:4px 30px;font-size:14px">${esc(c.signer_name)}<br><span style="font-size:12px;color:#555">${esc(c.signer_title)}</span></div></div>` : ''}${c.footer ? `<p style="font-size:12px;color:#444;margin-top:14px">${esc(c.footer)}</p>` : ''}<div style="margin-top:16px"><img src="/api/qr/${encodeURIComponent(c.serial)}" alt="QR code: scan to verify this certificate" width="112" height="112" style="background:#fff"></div><p style="font-size:13px;color:#555;margin-top:6px">Serial ${esc(c.serial)}<br>Scan the code, or verify at ${esc(location.origin)}/verify/${esc(c.serial)}</p></div><p class="noprint" style="text-align:center"><button class="btn" data-act="print">Print or save as PDF</button></p>`);
 };
+// the free programme's certificate of attendance: the logo's blue, a double frame, the courses attended,
+// then the date, the signature and the QR code to verify it. Settings in Admin (title, signer, footer) still apply.
+function certAttendance(c, title, logo) {
+  const v = esc(cfg.brand_ver || 0), long = d => { const t = new Date(String(d).slice(0, 10) + 'T00:00:00Z'); return isNaN(t) ? esc(d) : t.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}); };
+  const sig = c.has_sig || c.signer_name ? `<div class="ca-sig">${c.has_sig ? `<img src="/api/brand/signature?v=${v}" alt="Signature">` : '<span class="ca-gap"></span>'}<b>${esc(c.signer_name || '')}</b><span>${esc(c.signer_title || '')}</span></div>` : '<div class="ca-sig"><span class="ca-gap"></span><b>&nbsp;</b><span>For the Academy</span></div>';
+  return `<div class="cert-att"><div class="ca-in">
+<img class="ca-logo" src="${logo}" alt="">
+<p class="ca-school">${esc((c.site_name || 'Church Workers Academy').toUpperCase())}</p>
+<p class="ca-sub">The School of the Local Church</p>
+<h1>${esc(title)}</h1>
+<p class="ca-lead">This is to certify that</p>
+<p class="ca-name">${esc(c.name)}</p>
+${c.student_no ? `<p class="ca-no">Student number ${esc(c.student_no)}</p>` : ''}
+<p class="ca-lead">${esc(c.text || 'has attended the free programme')}</p>
+<p class="ca-prog">${esc(c.programme)}</p>
+${(c.courses || []).length ? `<ul class="ca-courses">${c.courses.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+<div class="ca-foot"><div class="ca-date"><b>${long(c.date)}</b><span>Date issued</span></div>${sig}<div class="ca-qr"><img src="/api/qr/${encodeURIComponent(c.serial)}" alt="QR code: scan to verify this certificate" width="92" height="92"><span>Serial ${esc(c.serial)}</span></div></div>
+${c.footer ? `<p class="ca-note">${esc(c.footer)}</p>` : ''}
+</div><p class="ca-band">Verify this certificate at ${esc(location.host)}/verify/${esc(c.serial)}</p></div><p class="noprint" style="text-align:center;margin-top:16px"><button class="btn" data-act="print">Print or save as PDF</button></p>`;
+}
 // the one official grading policy, worded from the numbers the server holds
 const gradingNote = () => { const g = cfg.grading || {assignments: 40, exam: 60, pass: 85, distinction: 95, credit: 92, attendance_bands: {distinction: 80, credit: 70, pass: 60}}, f = g.attendance_bands; return `Official grading policy: every course is marked out of 100, with ${g.assignments} marks for written assignments and ${g.exam} marks for the examination. The pass mark is ${g.pass}% unless the programme says otherwise. Grades: Distinction ${g.distinction}% and above (5 grade points), Credit ${g.credit}% and above (4), Pass from the pass mark (3). The GPA is the average of grade points weighted by credit units, and the cumulative GPA counts the qualifications you have completed. The free course is graded on its exam alone (Distinction ${f.distinction}%, Credit ${f.credit}%, Pass ${f.pass}%) and earns a certificate of attendance. <a href="#page/assessment-grading-policy">Read the full policy</a>.`; };
 P.transcript = async () => {

@@ -63,7 +63,7 @@ P.handout = async id => {
 // course, session and handout number
 function handoutHead(h) {
   const cfg = (window.CWA.cfg && window.CWA.cfg()) || {}, site = (cfg.site && cfg.site.name) || 'Church Workers Academy';
-  const logo = cfg.has_logo ? `/api/brand/logo?v=${esc(cfg.brand_ver || 0)}` : '/icon-192.png';
+  const logo = cfg.has_logo ? `/api/brand/logo?v=${esc(cfg.brand_ver || 0)}` : '/logo.png';
   return `<header class="hhead"><img src="${logo}" alt="" class="hlogo2"><div class="hband"><b>${esc(site.toUpperCase())}</b>${h.programme ? `<span>${esc(h.programme)}</span>` : ''}<span>${esc(h.module_title)}</span>${h.sessions ? `<span>Session ${h.session} of ${h.sessions}</span>` : ''}${h.number ? `<span>Handout ${h.number}</span>` : ''}<span>${esc(location.host || 'churchworkersacademy.com')}</span></div></header>`;
 }
 function showHandout(h) {
