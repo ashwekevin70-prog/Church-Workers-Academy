@@ -7,10 +7,15 @@ const money = n => { const x = Number(n || 0); return (x < 0 ? '-$' : '$') + Mat
 // Prices are in dollars; Paystack charges in dollars or in naira at the rate set in Admin > Settings.
 const payNote = usd => { const r = Number(cfg.ngn_rate || 0); if (cfg.pay_currency !== 'NGN' || !r) return 'You can pay with a card from any country. Your bank converts the amount from your own currency and may add a small fee.'; const ng = n => '\u20a6' + Number(n).toLocaleString('en-NG', {maximumFractionDigits: 2}); return (usd != null ? `You pay in Nigerian naira: <b>${ng(Math.round(usd * r))}</b>, at ${ng(r)} to $1. ` : `Payment is taken in Nigerian naira, at ${ng(r)} to $1. `) + 'Cards from other countries usually work too. Your bank converts the amount and may add a small fee.'; };
 const fdate = s => { if (!s) return ''; const d = new Date(/[zZ+]|T/.test(s) ? s : s.replace(' ', 'T') + 'Z'); return isNaN(d) ? esc(s) : d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}); };
-// light formatting: ## and ### headings, **bold**, [links](https://...), > quotes, - and 1. lists, and pictures uploaded to the blog
-const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/|#)[^\s)]*)\)/g, (m, t, u) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`);
+// light formatting: ## and ### headings, **bold**, *italic*, [links](https://...), > quotes, - and 1. lists, | tables |, and pictures uploaded to the blog
+const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?![*\w])/g, '$1<i>$2</i>').replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/|#)[^\s)]*)\)/g, (m, t, u) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`);
 const mdLine = l => { const m = /^!\[([^\]]*)\]\((\/api\/blog\/img\/img-[a-z0-9]+\.(?:png|jpg))\)$/.exec(l); return m ? `<figure><img src="${m[2]}" alt="${esc(m[1])}" loading="lazy">${m[1] ? `<figcaption>${esc(m[1])}</figcaption>` : ''}</figure>` : l.startsWith('### ') ? `<h3>${inl(l.slice(4))}</h3>` : l.startsWith('## ') ? `<h2>${inl(l.slice(3))}</h2>` : l.startsWith('> ') ? `<blockquote>${inl(l.slice(2))}</blockquote>` : `<p>${inl(l)}</p>`; };
-const md = s => String(s || '').split(/\n{2,}/).map(b => { let o = '', ls = ''; for (const l of b.split('\n')) { const k = /^- /.test(l) ? 'ul' : /^\d+\. /.test(l) ? 'ol' : ''; if (k !== ls) { if (ls) o += `</${ls}>`; if (k) o += `<${k}>`; ls = k; } o += k ? `<li>${inl(l.replace(/^(- |\d+\. )/, ''))}</li>` : mdLine(l); } return o + (ls ? `</${ls}>` : ''); }).join('');
+// a block of "| a | b |" lines with a "| --- |" second line is a table; a first row with an empty first cell still heads the columns
+const cellsOf = l => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+const mdTable = b => { const ls = b.split('\n'), head = cellsOf(ls[0]), rows = ls.slice(2).map(cellsOf);
+  return `<div class="scroll mdtable"><table><thead><tr>${head.map(c => `<th scope="col">${inl(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${head.map((_, i) => `<td>${inl(r[i] || '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; };
+const isTable = b => { const ls = b.split('\n'); return ls.length >= 2 && ls.every(l => /^\s*\|.*\|\s*$/.test(l)) && /^\s*\|(\s*:?-{3,}:?\s*\|)+\s*$/.test(ls[1]); };
+const md = s => String(s || '').split(/\n{2,}/).map(b => { if (isTable(b.trim())) return mdTable(b.trim()); let o = '', ls = ''; for (const l of b.split('\n')) { if (/^>\s*$/.test(l)) continue; const k = /^- /.test(l) ? 'ul' : /^\d+\. /.test(l) ? 'ol' : ''; if (k !== ls) { if (ls) o += `</${ls}>`; if (k) o += `<${k}>`; ls = k; } o += k ? `<li>${inl(l.replace(/^(- |\d+\. )/, ''))}</li>` : mdLine(l); } return o + (ls ? `</${ls}>` : ''); }).join('');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let user = null, cfg = {}, ST = {};
 const P = {}, A = {}, F = {};
@@ -302,12 +307,14 @@ ${review.length ? `<h2>Applications under review</h2>${review.map(a => `<div cla
 const bar = (pct, label) => `<div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(label)}"><i style="width:${pct}%"></i></div>`;
 const closed = p => p.status === 'active' && p.run && (p.run.state === 'before' || p.run.state === 'ended');
 const runLine = p => {
-  if (!p.run_start && p.own_plan) { const left = Math.round((Date.parse(p.own_plan.end) - Date.parse(new Date().toISOString().slice(0, 10))) / 864e5);
-    return `<div class="note"><b>Your study plan:</b> ${fdate(p.own_plan.start)} to ${fdate(p.own_plan.end)}. ${left >= 0 ? `${left} day${left === 1 ? '' : 's'} left. Finish each course by the date shown below.` : 'Your plan has ended, but this course stays open. Finish it soon.'}</div>`; }
+  if (!p.run_start && p.own_plan) { const o = p.own_plan, left = Math.round((Date.parse(o.end) - Date.parse(new Date().toISOString().slice(0, 10))) / 864e5);
+    if (left < 0 && o.closes) return `<div class="note"><b>Your ${o.days} days ended on ${fdate(o.end)}.</b> The handouts and exams are closed. What you finished is kept. Start again to get a fresh ${o.days} days and carry on from where you stopped.<p style="margin:10px 0 0"><button class="btn" data-act="freerestart" data-id="${p.enrollment_id || p.id}">Start again</button></p></div>`;
+    return `<div class="note"><b>Your study plan:</b> ${fdate(o.start)} to ${fdate(o.end)}. ${left >= 0 ? `${left === 0 ? 'Today is your last day.' : `${left} day${left === 1 ? '' : 's'} left.`} Finish each course by the date shown below.${o.closes ? ` Everything closes at the end of ${fdate(o.end)}.` : ''}` : 'Your plan has ended, but this course stays open. Finish it soon.'}</div>`; }
   const r = p.run || p.run_info; if (!p.run_start) return '';
   const s = r && r.state, base = `<b>Your intake:</b> ${esc(p.run_label)}`;
   return `<div class="note">${base}. ${s === 'before' ? `Classes open on ${fdate(p.run_start)} (${r.days_to_start} day${r.days_to_start === 1 ? '' : 's'} to go).` : s === 'open' ? `${r.days_left} day${r.days_left === 1 ? '' : 's'} left. Finish all your courses and exams before ${fdate(p.run_end)}.` : s === 'ended' ? '<span class="err">Your intake has ended.</span> Join a later intake or ask the school to move you.' : ''}</div>`;
 };
+A.freerestart = async t => { if (!confirm('Start a fresh study period? What you have finished is kept.')) return; await api('free/restart', 'POST', {enrollment_id: Number(t.dataset.id)}); toast('Your new study days have started.'); render(true); };
 P.dashboard = async () => {
   if (!need()) return; if (user.role !== 'student') return go(user.role === 'director' ? 'director' : 'staff');
   const d = await api('learn/dashboard'); ST.dash = d;

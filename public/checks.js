@@ -26,18 +26,20 @@ wrap('course', async id => {
   }
   if (!c.lc) return;
   const app = $('#app'), h1 = app.querySelector('h1');
-  if (h1 && c.status === 'active') h1.insertAdjacentHTML('afterend', `<div class="card"><p class="small">Each course is taught in handouts. Read each handout section by section and answer the checkpoint questions. At the end, write your daily response. The next handout opens on the next school day. When a course's handouts are done, take the quiz and send your reflection.</p><p class="row"><a class="btn alt sm" href="#myrecord/${c.id}">My learning record</a><button class="btn alt sm" data-act="lcpastor" data-id="${c.id}">Share with my Pastor</button></p></div>`);
+  const L0 = (c.modules.find(m => m.lc) || {}).lc || {};
+  if (h1 && c.status === 'active') h1.insertAdjacentHTML('afterend', `<div class="card"><p class="small">Each course is taught in handouts. Read each handout section by section and answer the checkpoint questions. At the end, write your daily response${L0.min_words ? ` (at least ${L0.min_words} words)` : ''}. The next handout opens when your response is in.${L0.reflect === false ? " When a course's handouts are done, take its exam." : " When a course's handouts are done, take the quiz and send your reflection."}${L0.window_end ? ` Everything closes at the end of ${fdate(L0.window_end)}.` : ''}</p><p class="row"><a class="btn alt sm" href="#myrecord/${c.id}">My learning record</a><button class="btn alt sm" data-act="lcpastor" data-id="${c.id}">Share with my Pastor</button></p></div>`);
   for (const m of c.modules) {
     const box = document.querySelector(`details.mod[data-id="${m.id}"] .in`); if (!box || !m.lc) continue;
     const l = m.lc, next = l.handouts.find(x => !x.read || !x.response);
     let h = `<div class="card" style="margin:10px 0"><h4>Handouts</h4><p class="small muted">${l.finished} of ${l.total} read, ${l.responses} of ${l.total} daily responses sent.</p>`;
-    if (!l.total) h += '<p class="small muted">This course has no handouts in sections yet. Study the lesson notes and materials below, then send your reflection when you finish.</p>';
+    if (l.closed) h += `<p class="small err">Your study days ended on ${fdate(l.window_end)}. The handouts and exam are closed. Use Start again on your dashboard for a fresh start.</p>`;
+    if (!l.total) h += `<p class="small muted">This course has no handouts in sections yet. Study the lesson notes and materials below${l.reflect === false ? '' : ', then send your reflection when you finish'}.</p>`;
     h += `<ol class="lclist">${l.handouts.map(x => {
       const st = x.read && x.response ? `<span class="tag green">Done</span>${x.response === 'not_done' ? ' <span class="tag red">Redo response</span>' : ''}` : x.opened ? '<span class="tag amber">In progress</span>' : x.can_open ? '<span class="tag">Ready</span>' : '<span class="tag">Locked</span>';
       const btn = x.opened || x.can_open ? `<a class="btn sm ${x.read && x.response ? 'alt' : ''}" href="#handout/${x.id}">${x.opened ? (x.read && x.response ? 'Read again' : 'Continue') : 'Open'}</a>` : '';
       return `<li><div class="row sp"><span>${esc(x.title)} ${st}</span>${btn}</div>${!x.opened && !x.can_open && x === next ? `<p class="small muted">${esc(x.why)}</p>` : ''}</li>`;
     }).join('')}</ol></div>`;
-    h += reflectionBox(m, c);
+    if (l.reflect !== false) h += reflectionBox(m, c);
     const exam = box.querySelector('.card'); if (exam) exam.insertAdjacentHTML('beforebegin', h); else box.insertAdjacentHTML('afterbegin', h);
   }
 });
@@ -101,7 +103,7 @@ F.lcquiz = async (d, f) => {
   if (!S.auto && answers.some(a => !a) && !confirm('Some questions have no answer. Submit anyway?')) return;
   S.auto = false; clearInterval(S.timer);
   const r = await api('learn/quiz', 'POST', {module_id: +d.module_id, session_id: +d.session_id, answers}); closeModal();
-  toast(r.late ? 'The time ran out before your answers arrived, so this attempt scored 0.' : `You scored ${r.pct}%, which is ${r.marks} out of ${r.max} marks.${r.wrong && r.wrong.length ? ' Questions to review: ' + r.wrong.join(', ') + '.' : ''} ${plural(r.left, 'attempt')} left.`, !!r.late);
+  toast(r.late ? 'The time ran out before your answers arrived, so this attempt scored 0.' : `You scored ${r.pct}%, which is ${r.marks} out of ${r.max} marks.${r.pass_mark ? (r.passed ? ' You passed.' : ` You need ${r.pass_mark}% to pass.`) : ''}${r.wrong && r.wrong.length ? ' Questions to review: ' + r.wrong.join(', ') + '.' : ''} ${plural(r.left, 'attempt')} left.`, !!r.late);
   await render(true);
 };
 

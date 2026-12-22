@@ -14,7 +14,7 @@ import {examLive, instalmentsOn, firstPart, gradeOf, classOf, courseResult, tran
 
 import {runsOn, upcomingRuns, findRun, runState, runLabel, todayISO, classesLine} from '../lib/runs.js';
 import {isOpen, closedError} from './waitlist.js';
-import {lcOn, courseChecks, quizGate, lcGuide} from '../lib/checks.js';
+import {lcOn, courseChecks, quizGate, lcGuide, LC, windowEnd} from '../lib/checks.js';
 const pg = q => { const l = intOr(q.limit, 30, 1, 100); return {limit: l, offset: intOr(q.page, 0, 0, 1e6) * l}; };
 
 export default function (r) {
@@ -42,9 +42,18 @@ export default function (r) {
     const enr = newEnrollment(c.u.id, prog); logEvent(c.u, 'apply', prog.title + ' (free course)', {ref: 'programme:' + prog.id, ip: c.ip});
     // the free course welcome: the student's own 21-day study plan, and how learning checks work
     const day = n => { const d = new Date(todayISO() + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}); };
-    const guide = lcGuide(prog), courses = get('SELECT COUNT(*) AS n FROM modules WHERE program_id=?', prog.id).n;
-    notify(c.u, `Welcome to ${prog.title}`, `Welcome to ${prog.title}. The course is free, and you can start today.\n\nYour study plan: ${day(0)} to ${day(20)}. That is 21 days for ${courses} short course${courses === 1 ? '' : 's'}. Your dashboard shows the date to finish each one. If you need more time, the course stays open after the 21 days.${guide ? '\n\n' + guide : ''}`, {text: 'Start learning', url: BASE + '/#dashboard'});
+    const guide = lcGuide(prog), courses = get('SELECT COUNT(*) AS n FROM modules WHERE program_id=?', prog.id).n, win = LC(prog).window, days = win || 21;
+    notify(c.u, `Welcome to ${prog.title}`, `Welcome to ${prog.title}. The course is free, and you can start today.\n\nYour study plan: ${day(0)} to ${day(days - 1)}. That is ${days} days for ${courses} short course${courses === 1 ? '' : 's'}. Your dashboard shows the date to finish each one. ${win ? `Everything closes at the end of ${day(days - 1)}, so keep up each day.` : `If you need more time, the course stays open after the ${days} days.`}${guide ? '\n\n' + guide : ''}`, {text: 'Start learning', url: BASE + '/#dashboard'});
     return {enrollment_id: enr.id, status: enr.status};
+  });
+  // a fresh study window for a free programme whose days have ended; finished work is kept
+  r('POST', 'free/restart', 'any', c => {
+    throttle('fr:' + c.u.id, 5, 3600e3);
+    const e = get("SELECT e.* FROM enrollments e JOIN programs p ON p.id=e.program_id WHERE e.id=? AND e.user_id=? AND e.status='active' AND p.fee=0", Number(c.b.enrollment_id), c.u.id);
+    if (!e) bad('Not found', 404);
+    const w = windowEnd(e); if (!w || todayISO() <= w) bad('Your study days have not ended yet', 409);
+    run('UPDATE enrollments SET activated=? WHERE id=?', now(), e.id); logEvent(c.u, 'free_restart', 'A fresh study period', {ref: 'enrollment:' + e.id, ip: c.ip});
+    return {ok: true};
   });
   // ----- apply: qualify, then pay -----
   r('POST', 'applications', 'any', c => {
@@ -264,7 +273,8 @@ export default function (r) {
     run('INSERT INTO quiz_attempts(enrollment_id,module_id,pct) VALUES(?,?,?)', e.id, m.id, pct);
     logEvent(c.u, 'exam', `${m.title}: ${pct}%`, {ref: 'module:' + m.id, ip: c.ip});
     const examMax = m.grading === 'exam_only' ? 100 : MARKS.exam;
-    return {pct, passed: m.grading === 'exam_only' ? true : pct >= m.pass_mark, marks: Math.round(pct * examMax) / 100, max: examMax, grade: m.grading === 'exam_only' ? (gradeOf(pct).gp ? gradeOf(pct) : {letter: 'Keep studying', gp: 0}) : undefined, left: max - n - 1, pass_mark: m.pass_mark, wrong: pct >= m.pass_mark ? [] : wrongQuestions(raw, answers), late};
+    const mustPass = m.grading !== 'exam_only' || LC({id: m.program_id}).exam_pass;
+    return {pct, passed: mustPass ? pct >= m.pass_mark : true, pass_mark: mustPass ? m.pass_mark : null, marks: Math.round(pct * examMax) / 100, max: examMax, grade: m.grading === 'exam_only' ? (gradeOf(pct).gp ? gradeOf(pct) : {letter: 'Keep studying', gp: 0}) : undefined, left: max - n - 1, pass_mark: m.pass_mark, wrong: pct >= m.pass_mark ? [] : wrongQuestions(raw, answers), late};
   });
   r('POST', 'learn/submit', 'any', c => {
     throttle('sb:' + c.u.id, 20, 3600e3);

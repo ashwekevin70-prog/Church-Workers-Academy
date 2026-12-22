@@ -8,7 +8,7 @@ import {bad, v, setting, setSetting, saveStream, rid, now, Raw, intOr, audit, th
 import {notify} from '../lib/mail.js';
 import {activeEnr, canProg, examLive, hasAccess} from '../lib/domain.js';
 import {handoutText} from '../lib/exams.js';
-import {LC, words, lcOn, sectionsOf, sectionTitle, handoutsOfModule, handoutsOfProgram, checkpointsOf, opts, readState, stateRow, responseOf, reflectionOf, canOpen, courseChecks, quizGate} from '../lib/checks.js';
+import {LC, words, lcOn, sectionsOf, sectionTitle, handoutsOfModule, handoutsOfProgram, checkpointsOf, opts, readState, stateRow, responseOf, reflectionOf, canOpen, courseChecks, quizGate, windowEnd} from '../lib/checks.js';
 import {todayISO} from '../lib/runs.js';
 import {logEvent} from '../lib/activity.js';
 
@@ -43,7 +43,7 @@ function streamFile(c, file, mime) {
 // ---------- the progress record: staff, the student and (if invited) the Pastor see the same facts ----------
 export function recordOf(enrId, {texts = false, answers = false} = {}) {
   const e = get('SELECT e.*,p.title AS ptitle,p.lc,p.pass_mark,u.name,u.student_no FROM enrollments e JOIN programs p ON p.id=e.program_id JOIN users u ON u.id=e.user_id WHERE e.id=?', enrId); if (!e) return null;
-  const s = LC(), short = Math.ceil(s.min_words * 1.25);
+  const s = LC({id: e.program_id}), short = Math.ceil(s.min_words * 1.25);
   const mods = all('SELECT m.*,(SELECT done_at FROM progress x WHERE x.enrollment_id=? AND x.module_id=m.id) AS done_at FROM modules m WHERE m.program_id=? ORDER BY m.pos,m.id', enrId, e.program_id).map(m => {
     const handouts = handoutsOfModule(m.id).map(h => {
       const st = stateRow(enrId, h.id), r = responseOf(enrId, h.id), cps = checkpointsOf(h.id);
@@ -74,10 +74,12 @@ export default function (r) {
     const prog = get('SELECT * FROM programs WHERE id=?', h.program_id); if (!lcOn(prog)) bad('Not found', 404);
     if (c.u.role !== 'student') bad('Only students read handouts here. Staff can see them in the course editor.', 403);
     if (!write) { const done = get("SELECT * FROM enrollments WHERE user_id=? AND program_id=? AND status='completed' ORDER BY id DESC", c.u.id, h.program_id); if (done && hasAccess(c.u.id, h.program_id)) return {h, prog, e: done, review: true}; }
-    return {h, prog, e: activeEnr(c.u.id, h.program_id), review: false};
+    const e = activeEnr(c.u.id, h.program_id), w = windowEnd(e);
+    if (write && w && todayISO() > w) bad(`Your ${LC(prog).window} days ended on ${w}. The handouts are closed.`, 403);
+    return {h, prog, e, review: false};
   };
   const handoutView = (e, h, review) => {
-    const s = LC(), rs = readState(e.id, h), st = stateRow(e.id, h.id), resp = responseOf(e.id, h.id);
+    const s = LC({id: e.program_id}), rs = readState(e.id, h), st = stateRow(e.id, h.id), resp = responseOf(e.id, h.id);
     if (!review && rs.done_reading && st && !st.finished_at) run('UPDATE handout_state SET finished_at=? WHERE enrollment_id=? AND handout_id=?', now(), e.id, h.id);
     const upto = review ? rs.sections.length : rs.reached, list = handoutsOfProgram(e.program_id), i = list.findIndex(x => x.id === h.id), next = list[i + 1];
     const answered = Object.values(rs.ans);
@@ -115,7 +117,7 @@ export default function (r) {
   });
   r('POST', 'lc/response/:id', 'any', c => {
     throttle('lcr:' + c.u.id, 30, 3600e3);
-    const {h, e} = ownHandout(c, true), s = LC();
+    const {h, e, prog} = ownHandout(c, true), s = LC(prog);
     if (!stateRow(e.id, h.id) || !readState(e.id, h).done_reading) bad('Read the whole handout and answer its checkpoints first', 409);
     const body = v(c.b.body, 8000), n = words(body); if (n < s.min_words) bad(`Your response has ${n} words. Please write at least ${s.min_words}.`);
     const old = responseOf(e.id, h.id); if (old && old.status !== 'not_done') bad('You have already sent your response for this handout', 409);
@@ -152,6 +154,7 @@ export default function (r) {
   const ownModule = c => {
     const m = get('SELECT m.*,p.lc FROM modules m JOIN programs p ON p.id=m.program_id WHERE m.id=?', Number(c.p[0])); if (!m || !m.lc) bad('Not found', 404);
     if (c.u.role !== 'student') bad('Only students send reflections', 403);
+    if (!LC(m.program_id ? {id: m.program_id} : null).reflect) bad('This programme has no end-of-course reflection', 404);
     const e = activeEnr(c.u.id, m.program_id), ch = courseChecks(e, m);
     if (!ch.all_in) bad('Read every handout of this course and send each daily response before your reflection', 409);
     const old = reflectionOf(e.id, m.id); if (old && old.status === 'done') bad('Your reflection for this course is already marked Done', 409);

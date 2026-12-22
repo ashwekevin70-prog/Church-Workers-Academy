@@ -58,7 +58,7 @@ export function dashboardFor(uid) {
     }
     const latest = courses.filter(c => c.done && c.grade).slice(-5).reverse();
     return {enrollment_id: e.id, title: e.title, level: e.level, status: e.status, department: dep && dep.name, faculty: dep && dep.faculty, attempt: e.attempt, run_start: e.run_start, run_end: e.run_end, run: runState(e), run_label: e.run_start ? runLabel(e.run_start, e.run_end) : '',
-      own_plan: e.status === 'active' ? (w => w && w.own ? {start: w.start, end: w.end} : null)(windowOf(e)) : null,
+      own_plan: e.status === 'active' ? (w => w && w.own ? {start: w.start, end: w.end, days: w.days, closes: w.closes} : null)(windowOf(e)) : null,
       progress: {done: pr.done, total: pr.total, pct: pr.total ? Math.round(pr.done / pr.total * 100) : 0, remaining: pr.total - pr.done},
       courses, next_action: next, assignments_pending: pending.slice(0, 10), assignments_waiting: pending.filter(p => p.state === 'waiting').length, assignments_todo: pending.filter(p => p.state === 'todo').length,
       exams_open: examsOpen, latest_results: latest, gpa: item ? item.gpa : null, credits: item ? item.credits : 0, classification: item ? item.classification : null,

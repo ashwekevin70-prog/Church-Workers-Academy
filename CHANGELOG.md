@@ -2,6 +2,15 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### The new free programme: 7 days, FREE 101 live
+- The free programme now follows the plan "Introduction to Serving in the Local Church": five courses, FREE 101 to FREE 105. FREE 101 Why God Calls Ordinary People to Serve is live with its four handouts, three checkpoint questions in each, and a daily response question for each. FREE 102 to 105 open as they are added.
+- The handouts and the exam bank are plain text files in lib/free/, so they are easy to read and correct.
+- The FREE 101 exam draws 20 of the 52 questions, shuffles the choices, gives 25 minutes, and needs 85% to pass. The number of attempts still comes from the quiz attempts setting.
+- A programme can now have its own learning-check rules. The free programme: 3 handouts a day, every day, 50-word daily responses, no end-of-course reflection, and everything closes at the end of Day 7. A missed day can be caught up within the 7 days. After Day 7 the dashboard says the days have ended and offers Start again for a fresh 7 days, keeping what was finished.
+- The welcome email, the dashboard study plan and the course page all follow these rules.
+- On the live site the switch happens once: the old free handouts and the old FREE 102 and 103 are set aside, not deleted, and every student record is kept. Students already in the free course get a fresh 7 days for the new material.
+- Handouts and pages can now show tables (| a | b |) and *italics*. A wide table scrolls inside its own box on a phone.
+
 ### Welcome emails explain learning checks
 - The login details email now has a "How you will study: learning checks" section when the programme uses them. The numbers (words, handouts a day, study days, voice note and reflection length) come from the Learning checks settings.
 - Starting the free course now sends a welcome email: the student's 21-day study plan dates, the number of courses, the learning checks section, and a Start learning button.

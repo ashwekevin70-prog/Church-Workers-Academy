@@ -7,6 +7,7 @@ import {notify} from '../lib/mail.js';
 import {pushTo} from '../lib/push.js';
 import {progressOf, canProg} from '../lib/domain.js';
 import {runState, todayISO, addDays} from '../lib/runs.js';
+import {LC} from '../lib/checks.js';
 
 const STAFF = ['lecturer', 'admin'], ADMIN = ['admin'];
 const DAY = 864e5;
@@ -23,7 +24,8 @@ export function windowOf(e) {
   if (!e.activated) return null;
   const p = e.program_id != null && get('SELECT fee FROM programs WHERE id=?', e.program_id); if (!p || p.fee > 0) return null;
   const start = String(e.activated).slice(0, 10); if (!/^\d{4}-\d\d-\d\d$/.test(start)) return null;
-  return {start, end: addDays(start, FREE_DAYS - 1), own: true};
+  const days = LC({id: e.program_id}).window; // a programme with its own window (the free course: 7 days) closes after it
+  return {start, end: addDays(start, (days || FREE_DAYS) - 1), own: true, days: days || FREE_DAYS, closes: !!days};
 }
 export function planOf(e, total) {
   const w = windowOf(e); if (!w || !total) return [];

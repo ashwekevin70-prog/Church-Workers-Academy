@@ -137,21 +137,27 @@ test('main courses: assignments add up to 40 marks, the exam is 60, and 85% is n
   const done = await course(s, enr); assert.equal(done.status, 'completed'); assert.equal(done.cert.status, 'valid'); assert.equal((await s('GET', 'learn/certificate/' + enr)).j.kind, 'completion');
 });
 
-test('the free course has its own 21-day study plan and pace from the day the student starts', async () => {
+test('the free course has its own 7-day study plan and pace from the day the student starts, and closes after it', async () => {
   const s = await reg('Free Pacer', 'freepacer@example.org'); const st = await s('POST', 'free/start', {}); assert.equal(st.s, 200, JSON.stringify(st.j));
-  const start = new Date(Date.now() - 15 * 864e5).toISOString().slice(0, 10);
+  const start = new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10), end = new Date(Date.now() + 3 * 864e5).toISOString().slice(0, 10);
   run('UPDATE enrollments SET activated=? WHERE id=?', start + ' 08:00:00', st.j.enrollment_id);
-  const d = (await s('GET', 'learn/dashboard')).j, p = d.programmes.find(x => x.own_plan);
-  assert.ok(p && p.own_plan, 'the free course shows a study plan'); assert.equal(p.own_plan.start, start);
-  assert.ok(p.pace, 'the free course has a pace'); assert.equal(p.pace.state, p.pace.total > 1 ? 'behind' : p.pace.state, 'day 16 of 21 with nothing done is behind');
-  assert.equal(p.pace.plan.length, p.pace.total, 'a finish-by date for each course');
+  let d = (await s('GET', 'learn/dashboard')).j, p = d.programmes.find(x => x.own_plan);
+  assert.ok(p && p.own_plan, 'the free course shows a study plan'); assert.equal(p.own_plan.start, start); assert.equal(p.own_plan.end, end); assert.equal(p.own_plan.days, 7); assert.equal(p.own_plan.closes, true);
+  assert.ok(p.pace, 'the free course has a pace'); assert.equal(p.pace.plan.length, p.pace.total, 'a finish-by date for each course');
+  assert.equal((await s('POST', 'free/restart', {enrollment_id: st.j.enrollment_id})).s, 409, 'no fresh start while the days are still running');
+  // after the 7 days the handouts close, and Start again gives a fresh 7 days
+  run('UPDATE enrollments SET activated=? WHERE id=?', new Date(Date.now() - 9 * 864e5).toISOString().slice(0, 10) + ' 08:00:00', st.j.enrollment_id);
+  const h = get('SELECT h.id FROM handouts h JOIN modules m ON m.id=h.module_id WHERE m.program_id=? ORDER BY m.pos,h.pos LIMIT 1', FREE.id);
+  const closed = await s('GET', 'lc/handout/' + h.id); assert.equal(closed.s, 403); assert.match(closed.j.error, /days ended/);
+  assert.equal((await s('POST', 'free/restart', {enrollment_id: st.j.enrollment_id})).s, 200);
+  assert.equal((await s('GET', 'lc/handout/' + h.id)).s, 200, 'open again after a fresh start');
 });
 
-test('starting the free course sends a welcome email with the 21-day study plan and, when on, how learning checks work', async () => {
+test('starting the free course sends a welcome email with the 7-day study plan and, when on, how learning checks work', async () => {
   const {all: a, get: g} = await import('../lib/db.js'), {lcGuide, daysText} = await import('../lib/checks.js');
   const s = await reg('Free Welcome', 'freewelcome@example.org'); assert.equal((await s('POST', 'free/start', {})).s, 200);
   const m = a('SELECT subject,html FROM mail_outbox WHERE to_email=? ORDER BY id', 'freewelcome@example.org').find(x => x.subject.startsWith('Welcome to '));
-  assert.ok(m, 'a welcome email is sent'); assert.match(m.html, /Your study plan:/); assert.match(m.html, /21 days for 3 short courses/); assert.match(m.html, /#dashboard/);
+  assert.ok(m, 'a welcome email is sent'); assert.match(m.html, /Your study plan:/); assert.match(m.html, /7 days for 1 short course/); assert.match(m.html, /Everything closes at the end of/); assert.match(m.html, /3 new handouts a day, every day/); assert.match(m.html, /at least 50 words/); assert.match(m.html, /You need 85% to pass/); assert.doesNotMatch(m.html, /reflection/); assert.match(m.html, /#dashboard/);
   const p = g('SELECT * FROM programs WHERE fee=0 AND active=1 ORDER BY pos,id LIMIT 1');
   if (p.lc) assert.match(m.html, /learning checks/); else assert.doesNotMatch(m.html, /learning checks/);
   assert.match(lcGuide({lc: 1}), /Read the handout/); assert.equal(lcGuide({lc: 0}), '');
@@ -160,20 +166,39 @@ test('starting the free course sends a welcome email with the 21-day study plan 
   assert.equal(a('SELECT 1 FROM mail_outbox WHERE to_email=? AND subject LIKE ?', 'freewelcome@example.org', 'Welcome to %').length, 1, 'starting again sends no second welcome');
 });
 
-test('the free course: digital exam only, graded automatically, certificate of attendance', async () => {
+test('the free course: handouts three a day, a timed exam with an 85% pass mark, certificate of attendance', async () => {
   assert.ok(FREE, 'the free course exists'); assert.equal(FREE.fee, 0);
   const s = await reg('Free Learner', 'freelearner@example.org'); const st = await s('POST', 'free/start', {}); assert.equal(st.s, 200, JSON.stringify(st.j)); const enr = st.j.enrollment_id;
   assert.equal((await s('POST', 'free/start', {})).j.existing, true, 'starting twice does not make a second place');
-  let c = await course(s, enr); assert.equal(c.status, 'active'); assert.equal(c.grading, 'exam_only'); assert.equal(c.cert_kind, 'attendance'); assert.ok(c.modules.every(m => m.assignments.length === 0 && m.test_ready));
-  const m = c.modules[0]; assert.ok(m.quiz.every(q => !('answer' in q)), 'answers are never sent');
+  let c = await course(s, enr); assert.equal(c.status, 'active'); assert.equal(c.grading, 'exam_only'); assert.equal(c.cert_kind, 'attendance'); assert.ok(c.modules.every(m => m.assignments.length === 0));
+  const m = c.modules[0]; assert.match(m.title, /^FREE 101/); assert.equal(c.modules.length, 1, 'only FREE 101 is live for now');
   assert.equal((await s('POST', 'learn/submit', {module_id: m.id, body: 'hello there'})).s, 400, 'no written assignments in the free course');
-  assert.match((await s('POST', 'learn/progress', {module_id: m.id})).j.error, /Take the exam first/);
-  const qs = JSON.parse(get('SELECT quiz FROM modules WHERE id=?', m.id).quiz), answers = qs.map((q, i) => i < 7 ? q.answer : 'wrong');
-  const r = (await s('POST', 'learn/quiz', {module_id: m.id, answers})).j; assert.equal(r.pct, 70); assert.equal(r.passed, true, 'there is no pass mark to fail in the free course'); assert.equal(r.max, 100); assert.equal(r.grade.letter ?? r.grade, 'Credit');
-  assert.equal((await s('POST', 'learn/progress', {module_id: m.id})).s, 200, 'any score finishes the course');
-  for (const mm of c.modules.slice(1)) { await s('POST', 'learn/quiz', {module_id: mm.id, answers: ['x']}); assert.equal((await s('POST', 'learn/progress', {module_id: mm.id})).s, 200); }
+  assert.equal((await s('POST', `lc/quiz/${m.id}/start`, {})).s, 403, 'the exam waits for the handouts');
+  const hs = get('SELECT COUNT(*) n FROM handouts WHERE module_id=?', m.id).n; assert.equal(hs, 4);
+  const fifty = 'I learned that God chooses ordinary people like me. '.repeat(6);
+  const readOne = async id => {
+    let h = (await s('GET', 'lc/handout/' + id)).j;
+    while (!h.done_reading) { assert.ok(h.waiting.length, 'a checkpoint stops the reading'); for (const w of h.waiting) h = (await s('POST', 'lc/checkpoint/' + w.id, {answer: 'In my own words, God makes ordinary people useful.'})).j.handout; }
+    assert.equal((await s('POST', 'lc/response/' + id, {body: 'Too short to count.'})).s, 400, 'a response needs 50 words');
+    assert.equal((await s('POST', 'lc/response/' + id, {body: fifty})).s, 200);
+  };
+  const ids = all('SELECT id FROM handouts WHERE module_id=? ORDER BY pos', m.id).map(x => x.id);
+  for (const id of ids.slice(0, 3)) await readOne(id);
+  const fourth = await s('GET', 'lc/handout/' + ids[3]); assert.equal(fourth.s, 403); assert.match(fourth.j.error, /Day 1's handouts are open/, 'three handouts a day');
+  run('UPDATE enrollments SET activated=? WHERE id=?', new Date(Date.now() - 864e5).toISOString().slice(0, 19).replace('T', ' '), enr);
+  await readOne(ids[3]);
+  // the exam: 20 questions drawn from the 52, 25 minutes, and the pass mark must be reached to finish
+  const take = async right => {
+    const q = (await s('POST', `lc/quiz/${m.id}/start`, {})).j; assert.equal(q.questions.length, 20); assert.equal(q.minutes, 25); assert.ok(q.questions.every(x => !('answer' in x)), 'answers are never sent');
+    const items = JSON.parse(get('SELECT items FROM quiz_sessions WHERE id=?', q.session_id).items);
+    return (await s('POST', 'learn/quiz', {module_id: m.id, session_id: q.session_id, answers: items.map((x, i) => i < right ? x.answer : 'wrong')})).j;
+  };
+  let r = await take(16); assert.equal(r.pct, 80); assert.equal(r.passed, false); assert.equal(r.pass_mark, 85);
+  assert.match((await s('POST', 'learn/progress', {module_id: m.id})).j.error, /You need 85% to pass/);
+  r = await take(18); assert.equal(r.pct, 90); assert.equal(r.passed, true);
+  assert.equal((await s('POST', 'learn/progress', {module_id: m.id})).s, 200, 'a pass finishes the course');
   c = await course(s, enr); assert.equal(c.status, 'completed'); const cert = (await s('GET', 'learn/certificate/' + enr)).j; assert.equal(cert.kind, 'attendance');
-  const ft = (await s('GET', 'learn/transcript')).j.items[0].modules; assert.equal(ft[0].score, 70); assert.equal(ft[0].grade, 'Credit', 'free-course exams are graded automatically');
+  const ft = (await s('GET', 'learn/transcript')).j.items[0].modules; assert.equal(ft[0].score, 90);
   const v = (await client()('GET', 'verify/' + cert.serial)).j; assert.equal(v.valid, true); assert.equal(v.kind, 'attendance');
 });
 
@@ -271,21 +296,40 @@ test('donations: purposes, messages, receipts and the public impact figures', as
 
 test('shutdown', () => srv.close());
 
-test('learning checks are switched on once for the free course, using its own course text as the handouts', async () => {
-  const {freeChecksOn} = await import('../lib/db.js'), {get: g, all: a} = await import('../lib/db.js');
-  const p = g("SELECT id FROM programs WHERE fee=0 AND active=1 AND title='Introduction to Serving in the Local Church'"); assert.ok(p);
-  assert.equal(freeChecksOn(), true); assert.equal(g('SELECT lc FROM programs WHERE id=?', p.id).lc, 1);
-  const mods = a('SELECT id,notes FROM modules WHERE program_id=?', p.id);
-  for (const m of mods) { const h = a('SELECT title,body FROM handouts WHERE module_id=?', m.id); assert.equal(h.length, 1); assert.equal(h[0].body, m.notes); assert.doesNotMatch(h[0].title, /^FREE/); }
-  assert.equal(freeChecksOn(), false, 'it runs only once'); assert.equal(a('SELECT h.id FROM handouts h JOIN modules m ON m.id=h.module_id WHERE m.program_id=?', p.id).length, mods.length);
+test('the free course is loaded from lib/free: FREE 101 handouts, checkpoints in place, a 52-question bank and the 7-day rules', async () => {
+  const {get: g, all: a} = await import('../lib/db.js'), {FREE_COURSE, FREE_PLAN} = await import('../lib/free-course.js'), {sectionsOf, LC} = await import('../lib/checks.js');
+  const p = g('SELECT * FROM programs WHERE title=?', FREE_COURSE.title); assert.equal(p.lc, 1);
+  assert.deepEqual(LC(p) && [LC(p).per_day, LC(p).min_words, LC(p).window, LC(p).reflect, LC(p).exam_pass], [3, 50, 7, false, true]);
+  assert.equal(LC(null).per_day, 1, 'other programmes keep the school-wide settings'); assert.equal(LC(null).window, 0);
+  assert.equal(FREE_PLAN.length, 5); for (const t of FREE_PLAN) assert.ok(p.about.includes(t), 'the about text names all five courses');
+  const m = g('SELECT * FROM modules WHERE program_id=? ORDER BY pos LIMIT 1', p.id); assert.equal(m.quiz_draw, 20); assert.equal(m.quiz_minutes, 25);
+  const bank = JSON.parse(m.quiz); assert.equal(bank.length, 52); assert.ok(bank.every(q => q.options.length === 4 && q.options.includes(q.answer)));
+  assert.equal(bank[0].answer, 'Not many'); assert.equal(bank[51].answer.slice(0, 18), 'God answered Moses');
+  const hs = a('SELECT * FROM handouts WHERE module_id=? ORDER BY pos', m.id); assert.equal(hs.length, 4);
+  for (const h of hs) {
+    assert.ok(h.reflect_q.length > 40, 'each handout has its daily response question'); assert.doesNotMatch(h.body, /@checkpoint|^title:|CHURCH WORKERS ACADEMY|Daily Response/m);
+    const cps = a('SELECT * FROM checkpoints WHERE handout_id=? ORDER BY pos', h.id), n = sectionsOf(h.body).length;
+    assert.equal(cps.length, 3); assert.ok(cps.every(c => c.kind === 'short' && c.after >= 1 && c.after <= n));
+  }
+  assert.match(sectionsOf(hs[0].body)[a('SELECT after FROM checkpoints WHERE handout_id=? ORDER BY pos', hs[0].id)[0].after - 1], /## Five Things God Chooses/, 'the first checkpoint comes after the section it asks about');
 });
 
-test('the free course handouts get their checkpoint questions once, at the end of each reading', async () => {
-  const {freeCheckpointsOn, get: g, all: a} = await import('../lib/db.js'), {FREE_COURSE} = await import('../lib/free-course.js');
-  assert.equal(freeCheckpointsOn(), 9, 'three checkpoints for each of the three handouts');
-  const p = g('SELECT id FROM programs WHERE title=?', FREE_COURSE.title), cps = a('SELECT c.* FROM checkpoints c JOIN handouts h ON h.id=c.handout_id JOIN modules m ON m.id=h.module_id WHERE m.program_id=?', p.id);
-  assert.equal(cps.length, 9); assert.ok(cps.every(c => c.after === 1));
-  for (const c of cps.filter(c => c.kind === 'choice')) { const o = JSON.parse(c.options); assert.equal(o.length, 3); assert.ok(c.answer >= 0 && c.answer < 3); }
-  assert.equal(cps.filter(c => c.kind === 'short').length, 3);
-  assert.equal(freeCheckpointsOn(), 0, 'it runs only once');
+test('a school with the old free course moves to the new one once, setting old material aside and keeping records', async () => {
+  const {get: g, all: a, run: r, freeV2} = await import('../lib/db.js'), {FREE_COURSE} = await import('../lib/free-course.js');
+  const p = g('SELECT * FROM programs WHERE title=?', FREE_COURSE.title), m101 = g('SELECT id FROM modules WHERE program_id=? ORDER BY pos LIMIT 1', p.id).id;
+  assert.equal(freeV2(), 0, 'nothing to do on a school that already has it');
+  // make it look like the old course: an old handout with a student's answer, an old FREE 102, and a student who started weeks ago
+  r("DELETE FROM settings WHERE key='free_v2'");
+  const oldH = Number(r('INSERT INTO handouts(module_id,pos,title,body) VALUES(?,9,?,?)', m101, 'Old handout', '## Old\nOld text').lastInsertRowid);
+  const old102 = Number(r("INSERT INTO modules(program_id,pos,title,notes) VALUES(?,2,'FREE 102 Faithfulness and Character','old')", p.id).lastInsertRowid);
+  const u = Number(r("INSERT INTO users(name,email,role,pass) VALUES('Old Free','oldfree@example.org','student','x')").lastInsertRowid);
+  const e = Number(r("INSERT INTO enrollments(user_id,program_id,status,activated) VALUES(?,?,'active','2026-01-01 08:00:00')", u, p.id).lastInsertRowid);
+  r('INSERT INTO daily_responses(enrollment_id,handout_id,body,words,status,created) VALUES(?,?,?,?,?,?)', e, oldH, 'kept', 1, 'done', '2026-01-02');
+  assert.ok(freeV2() >= 1, 'students already in the course get a fresh start');
+  assert.equal(g('SELECT program_id FROM modules WHERE id=?', old102).program_id, -p.id, 'the old FREE 102 is set aside, not deleted');
+  assert.ok(g('SELECT module_id FROM handouts WHERE id=?', oldH).module_id < 0, 'the old handout is set aside');
+  assert.equal(g('SELECT body FROM daily_responses WHERE handout_id=?', oldH).body, 'kept', 'student work is kept');
+  assert.equal(a('SELECT id FROM handouts WHERE module_id=?', m101).length, 4, 'FREE 101 has the four new handouts');
+  assert.ok(g('SELECT activated FROM enrollments WHERE id=?', e).activated > '2026-12-01');
+  assert.equal(freeV2(), 0, 'it runs only once');
 });
