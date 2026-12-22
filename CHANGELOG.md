@@ -13,6 +13,10 @@
 - It explains words and messages on the site (checkpoint, intake, defer, probation, GPA, Not done and more).
 - It never answers questions about what a lesson, handout or Bible passage teaches, and never helps answer checkpoint, quiz, exam or assignment questions. It sends the student back to the handout and to their lecturer on Q&A.
 
+### More Help questions
+- 17 new questions on the FAQ page, written from the school's own policies: programme length, paying in instalments, refunds, the pastor's recommendation, earlier training, exam and assignment tries, being sick on exam day, falling behind, the end of an intake, what you need to graduate, the video review, printed certificates, access after graduating, what to study next, the free course certificate and the WhatsApp number.
+- On a live site only the questions the FAQ does not already have are added, once, so the administrator's own edits stay.
+
 ### Learning checks for every programme
 - Learning checks are now on for every programme, including new ones. A programme can still be switched off in Learning checks > Settings.
 - A course with no handouts in sections yet still asks for the end-of-course reflection.
