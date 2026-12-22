@@ -135,4 +135,14 @@ test('the free course: the next step is the first handout, and there is no tuiti
   const c = (await s('GET', 'learn/courses')).j.find(x => x.id === e.id);
   assert.ok(c.modules[0].block, 'the first course says what is still needed'); assert.ok(c.graduation, 'the course page carries the graduation list');
 });
+test('long handout paragraphs are broken for phones without changing a word', async () => {
+  const vm = await import('node:vm'), W = {}; vm.runInNewContext(fs.readFileSync(new URL('../public/airy.js', import.meta.url), 'utf8'), {window: W});
+  const airy = W.CWA.airy, norm = x => x.replace(/\s+/g, ' ').trim(), dir = new URL('../lib/free/', import.meta.url);
+  for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.md'))) {
+    const t = fs.readFileSync(new URL(f, dir), 'utf8'), a = airy(t);
+    assert.equal(norm(a), norm(t), f + ': same words in the same order');
+    for (const p of a.split(/\n{2,}/)) if (!/^(#|>|- |\d+\. |\||@)/.test(p)) assert.ok((p.match(/\S+/g) || []).length <= 90, f + ': no paragraph over 90 words');
+  }
+  assert.equal(airy('Short one. Two.'), 'Short one. Two.');
+});
 test('shutdown', () => { srv.close(); setTimeout(() => process.exit(0), 100); });

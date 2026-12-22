@@ -67,7 +67,7 @@ function handoutHead(h) {
   return `<header class="hhead"><img src="${logo}" alt="" class="hlogo2"><div class="hband"><b>${esc(site.toUpperCase())}</b>${h.programme ? `<span>${esc(h.programme)}</span>` : ''}<span>${esc(h.module_title)}</span>${h.sessions ? `<span>Session ${h.session} of ${h.sessions}</span>` : ''}${h.number ? `<span>Handout ${h.number}</span>` : ''}<span>${esc(location.host || 'churchworkersacademy.com')}</span></div></header>`;
 }
 function showHandout(h) {
-  const secs = h.sections.map((s, i) => `<section class="card lcsec" id="sec${i + 1}"><p class="small muted">Section ${i + 1} of ${h.total_sections}</p>${md(s.body)}</section>`).join('');
+  const secs = h.sections.map((s, i) => `<section class="card lcsec" id="sec${i + 1}"><p class="small muted">Section ${i + 1} of ${h.total_sections}</p>${md(window.CWA.airy ? window.CWA.airy(s.body) : s.body)}</section>`).join('');
   const cps = h.waiting.map(x => `<form class="card lccp" data-form="lccp" data-id="${x.id}"><p class="small muted">Checkpoint</p><p><b>${esc(x.q)}</b></p>${x.kind === 'choice' ? x.options.map((o, k) => `<label class="chk"><input type="radio" name="answer" value="${k}" required> <span>${esc(o)}</span></label>`).join('') : fld('answer', 'Your answer', {area: 1, rows: 3, req: 1})}${x.tried ? '<p class="small err">Not quite. Read the section again and try once more.</p>' : ''}<p><button class="btn sm">Answer and continue</button></p></form>`).join('');
   let end = '';
   if (h.done_reading) {

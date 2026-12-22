@@ -2,6 +2,9 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Handouts are easier to read on a phone
+- Long paragraphs in handouts are now shown as shorter ones, broken at the end of a sentence. Not a word is changed, cut or moved. Headings, lists, Bible quotations and tables stay as they are, and a test checks every handout word for word.
+
 ### The school logo, and a new certificate of attendance
 - The school logo (the house and cross in the blue circle) is now in the header, on handouts, on certificates, at the top of every email, in the browser tab, and as the phone home-screen icon. A logo uploaded in Admin still takes its place.
 - The free programme has its own certificate of attendance in the logo's blue: the logo, the student's name, the programme, the five courses attended, the date, the signature and the QR code. It prints on one A4 landscape page.

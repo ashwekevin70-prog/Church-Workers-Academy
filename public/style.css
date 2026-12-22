@@ -450,3 +450,4 @@ h1.htitle{color:var(--hblue-ink)}
 @media (max-width:640px){.cert-att .ca-in{padding:20px 14px 16px}.cert-att h1{font-size:30px}.ca-name{font-size:28px;min-width:0}.ca-prog{font-size:18px}.ca-logo{width:80px;height:80px}.ca-foot{grid-template-columns:1fr 1fr}.ca-qr{grid-column:1/-1}}
 @page att{size:A4 landscape;margin:8mm}
 @media print{.cert-att{page:att;max-width:none;border-color:#303394;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}.cert-att .ca-in{padding:12px 30px 10px}.ca-logo{width:72px;height:72px;margin-bottom:6px}.ca-sub{margin-bottom:6px}.cert-att h1{font-size:34px;margin:2px 0 8px}.ca-name{font-size:30px}.ca-prog{font-size:19px;margin-bottom:8px}.ca-courses{margin-bottom:10px}.ca-courses li{font-size:11px;padding:3px 9px}.ca-sig img,.ca-gap{height:40px}.ca-qr img{width:76px;height:76px}.ca-foot{margin-top:4px}}
+.lcsec p{margin:0 0 1.05em}.lcsec p:last-child{margin-bottom:0}

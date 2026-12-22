@@ -115,7 +115,7 @@ for (const f of walkPub()) {
 const hashOf = p => STATIC.get(p).etag.slice(1, 11);
 const stamp = (p, from, to) => { const f = STATIC.get(p); if (!f) return; const t = f.buf.toString('utf8'); let out = t; for (const x of from) out = out.split(to(x, false)).join(to(x, true)); if (out !== t) { const buf = Buffer.from(out); STATIC.set(p, {...f, buf, gz: zlib.gzipSync(buf), etag: '"' + crypto.createHash('md5').update(buf).digest('hex') + '"'}); } };
 stamp('/app.js', ['/staff.js'], (x, v) => `'${x}${v ? '?v=' + hashOf(x) : ''}'`);
-stamp('/index.html', ['/style.css', '/app.js', '/more.js', '/admit.js', '/checks.js', '/assist.js'], (x, v) => `="${x}${v ? '?v=' + hashOf(x) : ''}"`);
+stamp('/index.html', ['/style.css', '/app.js', '/more.js', '/admit.js', '/airy.js', '/checks.js', '/assist.js'], (x, v) => `="${x}${v ? '?v=' + hashOf(x) : ''}"`);
 const assetUrl = p => STATIC.has(p) ? p + '?v=' + hashOf(p) : p;
 const LONG = /^\/(fonts|img)\/|\.(png|ico|webp|woff2)$/;
 function serveStatic(req, res, pathname) {
