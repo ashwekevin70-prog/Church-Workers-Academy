@@ -14,7 +14,7 @@ import {examLive, instalmentsOn, firstPart, gradeOf, classOf, courseResult, tran
 
 import {runsOn, upcomingRuns, findRun, runState, runLabel, todayISO, classesLine} from '../lib/runs.js';
 import {isOpen, closedError} from './waitlist.js';
-import {lcOn, courseChecks, quizGate} from '../lib/checks.js';
+import {lcOn, courseChecks, quizGate, lcGuide} from '../lib/checks.js';
 const pg = q => { const l = intOr(q.limit, 30, 1, 100); return {limit: l, offset: intOr(q.page, 0, 0, 1e6) * l}; };
 
 export default function (r) {
@@ -40,6 +40,10 @@ export default function (r) {
     if (!isOpen(prog)) closedError(prog);
     throttle('fs:' + c.u.id, 10, 3600e3);
     const enr = newEnrollment(c.u.id, prog); logEvent(c.u, 'apply', prog.title + ' (free course)', {ref: 'programme:' + prog.id, ip: c.ip});
+    // the free course welcome: the student's own 21-day study plan, and how learning checks work
+    const day = n => { const d = new Date(todayISO() + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}); };
+    const guide = lcGuide(prog), courses = get('SELECT COUNT(*) AS n FROM modules WHERE program_id=?', prog.id).n;
+    notify(c.u, `Welcome to ${prog.title}`, `Welcome to ${prog.title}. The course is free, and you can start today.\n\nYour study plan: ${day(0)} to ${day(20)}. That is 21 days for ${courses} short course${courses === 1 ? '' : 's'}. Your dashboard shows the date to finish each one. If you need more time, the course stays open after the 21 days.${guide ? '\n\n' + guide : ''}`, {text: 'Start learning', url: BASE + '/#dashboard'});
     return {enrollment_id: enr.id, status: enr.status};
   });
   // ----- apply: qualify, then pay -----

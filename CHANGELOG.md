@@ -2,6 +2,10 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Welcome emails explain learning checks
+- The login details email now has a "How you will study: learning checks" section when the programme uses them. The numbers (words, handouts a day, study days, voice note and reflection length) come from the Learning checks settings.
+- Starting the free course now sends a welcome email: the student's 21-day study plan dates, the number of courses, the learning checks section, and a Start learning button.
+
 ### Learning checks and a study plan for the free course
 - Learning checks are switched on for the free course. Each course's own text becomes its handout: the student reads it, sends a daily response, takes the exam, then gives the end-of-course reflection. Admin can switch it off in Learning checks.
 - Each free handout has three checkpoint questions at the end of the reading: two short real-life situations with multiple choice, and one short answer in the student's own words. They can be edited in Admin > Learning checks.

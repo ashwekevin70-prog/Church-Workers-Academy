@@ -61,6 +61,9 @@ test('an applicant applies without an account, receives the prospectus, and has 
   settle(pay.j.ref);
   const enr = get('SELECT * FROM enrollments WHERE user_id=?', u.id); assert.equal(enr.status, 'active');
   const login = mails(f.email).find(x => x.subject === 'Your login details for Church Workers Academy'); assert.ok(login, 'login details are emailed after payment');
+  const lcProg = get('SELECT p.lc FROM programs p JOIN enrollments e ON e.program_id=p.id JOIN users u ON u.id=e.user_id WHERE u.email=? ORDER BY e.id DESC LIMIT 1', f.email);
+  if (lcProg && lcProg.lc) { assert.match(login.html, /How you will study: learning checks/); assert.match(login.html, /Monday to Saturday/); assert.match(login.html, /at least 80 words/); }
+  else assert.doesNotMatch(login.html, /learning checks/, 'no learning checks section when the programme does not use them');
   assert.ok(login.html.includes(f.email)); assert.ok(!/password:\s*\w{6,}/i.test(login.html.replace('choose it', '')), 'no password is written in the email');
   const t = linkIn(login.html, 'welcome'); assert.ok(t);
   const s = client();

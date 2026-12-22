@@ -147,6 +147,19 @@ test('the free course has its own 21-day study plan and pace from the day the st
   assert.equal(p.pace.plan.length, p.pace.total, 'a finish-by date for each course');
 });
 
+test('starting the free course sends a welcome email with the 21-day study plan and, when on, how learning checks work', async () => {
+  const {all: a, get: g} = await import('../lib/db.js'), {lcGuide, daysText} = await import('../lib/checks.js');
+  const s = await reg('Free Welcome', 'freewelcome@example.org'); assert.equal((await s('POST', 'free/start', {})).s, 200);
+  const m = a('SELECT subject,html FROM mail_outbox WHERE to_email=? ORDER BY id', 'freewelcome@example.org').find(x => x.subject.startsWith('Welcome to '));
+  assert.ok(m, 'a welcome email is sent'); assert.match(m.html, /Your study plan:/); assert.match(m.html, /21 days for 3 short courses/); assert.match(m.html, /#dashboard/);
+  const p = g('SELECT * FROM programs WHERE fee=0 AND active=1 ORDER BY pos,id LIMIT 1');
+  if (p.lc) assert.match(m.html, /learning checks/); else assert.doesNotMatch(m.html, /learning checks/);
+  assert.match(lcGuide({lc: 1}), /Read the handout/); assert.equal(lcGuide({lc: 0}), '');
+  assert.equal(daysText([1, 2, 3, 4, 5, 6]), 'Monday to Saturday'); assert.equal(daysText([1, 3]), 'Monday and Wednesday'); assert.equal(daysText([0, 1, 2, 3, 4, 5, 6]), 'every day');
+  assert.equal((await s('POST', 'free/start', {})).j.existing, true);
+  assert.equal(a('SELECT 1 FROM mail_outbox WHERE to_email=? AND subject LIKE ?', 'freewelcome@example.org', 'Welcome to %').length, 1, 'starting again sends no second welcome');
+});
+
 test('the free course: digital exam only, graded automatically, certificate of attendance', async () => {
   assert.ok(FREE, 'the free course exists'); assert.equal(FREE.fee, 0);
   const s = await reg('Free Learner', 'freelearner@example.org'); const st = await s('POST', 'free/start', {}); assert.equal(st.s, 200, JSON.stringify(st.j)); const enr = st.j.enrollment_id;
