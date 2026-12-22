@@ -9,7 +9,7 @@ import {paceOf} from './growth.js';
 import {donatePurposes} from './site.js';
 import {pageInfo, renderPage} from '../lib/pages.js';
 import {logEvent, logOnce} from '../lib/activity.js';
-import {autoApprove, sendReceived} from '../lib/admissions.js';
+import {autoApprove, sendReceived, alertAdmins} from '../lib/admissions.js';
 import {examLive, instalmentsOn, firstPart, gradeOf, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, moduleBlock, courseScore, assignmentsOf, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, paidUsd, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
 
 import {runsOn, upcomingRuns, findRun, runState, runLabel, todayISO, classesLine} from '../lib/runs.js';
@@ -71,6 +71,7 @@ export default function (r) {
     if (details.route === 'rpl') reasons.push('Recognition of Prior Learning: credential review, pastor or overseer letter and placement assessment needed');
     run('UPDATE users SET church=?,phone=?,country=? WHERE id=?', church, phone, country, u.id); dropUser(u.id);
     const appId = Number(run('INSERT INTO applications(user_id,program_id,intake,church,role_text,testimony,docs,reason,details) VALUES(?,?,?,?,?,?,?,?,?)', u.id, prog.id, chosen ? chosen.start : v(b.intake, 30), church, v(b.role_text, 120), v(b.testimony, 3000), JSON.stringify(ids), reasons.join('; '), JSON.stringify(details)).lastInsertRowid);
+    alertAdmins(u, prog, reasons);
     if (reasons.length) {
       sendReceived(u, prog, true);
       return {status: 'submitted', reasons};

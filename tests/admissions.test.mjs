@@ -40,6 +40,8 @@ test('an applicant applies without an account, receives the prospectus, and has 
   const f = form(), visitor = client();
   const r = await visitor('POST', 'admissions/apply', f); assert.equal(r.s, 200, JSON.stringify(r.j)); assert.equal(r.j.status, 'submitted');
   const m = mails(f.email); assert.equal(m[0].subject, 'We received your application'); assert.match(m[0].html, /#prospectus/);
+  const adm = get("SELECT email FROM users WHERE role='admin' AND active=1 LIMIT 1").email, alert = mails(adm).find(x => x.subject === 'New application: ' + f.name);
+  assert.ok(alert, 'every admin is told about a new application'); assert.match(alert.html, /#applications/); assert.match(alert.html, /waiting for you/);
   const u = get('SELECT * FROM users WHERE email=?', f.email); assert.equal(u.pass, null, 'no password until the place is paid');
   assert.equal((await visitor('POST', 'login', {email: f.email, password: 'anything123'})).s, 401, 'no way into the portal');
   await visitor('POST', 'forgot', {email: f.email});

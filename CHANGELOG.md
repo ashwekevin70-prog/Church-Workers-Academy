@@ -2,6 +2,10 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Admin email for each new application
+- Every admin now gets an email when someone applies, from the public form or the student portal: the name, email, programme, and whether it is waiting for review, with a button to Applications.
+- Settings > "Email the admins about each new application" switches it off.
+
 ### Help assistant
 - An **Ask** button on every page opens a chat box. It answers questions about the Academy only: programmes, admissions, fees, intakes, exams, certificates, policies, and where to find things in the portal. Anything outside the school gets a short reply saying so.
 - For a signed-in student it also knows their own programme, progress and next step, and links straight to the right screen. It never sees other students.

@@ -6,7 +6,7 @@ import {bad, v, isEmail, setting, throttle, now, money, botCheck, mailOk, BASE} 
 import {newPayment, initPay, paystackOn, devPay, hooks, programReady} from '../lib/domain.js';
 import {findRun, runsOn, runLabel} from '../lib/runs.js';
 import {logEvent} from '../lib/activity.js';
-import {autoApprove, approve, sendReceived, sendLoginDetails, offerOf, payLink, trackLink, trackOf} from '../lib/admissions.js';
+import {autoApprove, approve, sendReceived, alertAdmins, sendLoginDetails, offerOf, payLink, trackLink, trackOf} from '../lib/admissions.js';
 import {notify} from '../lib/mail.js';
 import {isOpen, closedError} from './waitlist.js';
 
@@ -65,6 +65,7 @@ export default function (r) {
     logEvent(u, 'apply', prog.title + ' (public application)', {ref: 'programme:' + prog.id, ip: c.ip});
     const track = trackLink(appId), tkey = track.split('/').pop();
     if (mailOk(email)) sendReceived(u, prog, reasons.length > 0, track);
+    alertAdmins(u, prog, reasons);
     if (reasons.length) return {status: 'submitted', programme: prog.title, needs_docs: !!prog.require_docs, track: tkey};
     const enr = approve(get('SELECT * FROM applications WHERE id=?', appId));
     return {status: 'approved', programme: prog.title, paid: enr.status === 'active', track: tkey};
