@@ -8,6 +8,9 @@
 - With `ANTHROPIC_API_KEY` set in GitHub Secrets, Claude writes the answers from the school's own pages. Without it, answers come from the Help questions and a built-in guide to the portal.
 - Admin > Site > Help assistant: switch it on or off, set daily limits for students, visitors and the whole school, and read the questions people ask (kept 90 days).
 - The privacy policy now says what the assistant sends to the AI provider.
+- It writes in simple, basic English, and gives numbered steps for anything a person must do, with the exact button words in bold.
+- It explains words and messages on the site (checkpoint, intake, defer, probation, GPA, Not done and more).
+- It never answers questions about what a lesson, handout or Bible passage teaches, and never helps answer checkpoint, quiz, exam or assignment questions. It sends the student back to the handout and to their lecturer on Q&A.
 
 ### Learning checks for every programme
 - Learning checks are now on for every programme, including new ones. A programme can still be switched off in Learning checks > Settings.

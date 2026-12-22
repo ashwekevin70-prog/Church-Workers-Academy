@@ -2,7 +2,7 @@
 // The rules and the knowledge live in lib/assistant.js.
 import {get, all, run} from '../lib/db.js';
 import {bad, v, setting, setSetting, hit, intOr, audit, sha, callName} from '../lib/core.js';
-import {assistOn, aiReady, LIMITS, askAI, localAnswer, forgetKnowledge} from '../lib/assistant.js';
+import {assistOn, aiReady, LIMITS, LESSON_TOPIC, askAI, localAnswer, forgetKnowledge} from '../lib/assistant.js';
 import {dashboardFor} from './academic.js';
 import {lcOn, courseChecks} from '../lib/checks.js';
 import {todayISO} from '../lib/runs.js';
@@ -51,14 +51,22 @@ function personalFor(u) {
 }
 
 // the built-in reply when there is no AI or it failed
+// a question about the content of a lesson or the Bible, or a request for answers: not the assistant's work
+const BOOKS = 'genesis|exodus|leviticus|numbers|deuteronomy|joshua|judges|ruth|samuel|kings|chronicles|ezra|nehemiah|esther|job|psalms?|proverbs|ecclesiastes|isaiah|jeremiah|lamentations|ezekiel|daniel|hosea|joel|amos|obadiah|jonah|micah|nahum|habakkuk|zephaniah|haggai|zechariah|malachi|matthew|mark|luke|john|acts|romans|corinthians|galatians|ephesians|philippians|colossians|thessalonians|timothy|titus|philemon|hebrews|james|peter|jude|revelation';
+export const lessonQuestion = q => new RegExp(`\\b(${BOOKS})\\s+\\d+(:\\d+)?`, 'i').test(q)
+  || /\b(bible|scripture|verse|jesus|christ|holy spirit|salvation|sin|faith|tithe|tithing|prayer|pray|holiness|anointing)\b/i.test(q) && !/\b(rules?|policy|faith statement|statement of faith|page)\b/i.test(q)
+  || /\b(answers?|solution|correct option|right option)\b[^.?]*\b(checkpoint|quiz|exam|test|question|assignment|handout)\b/i.test(q)
+  || /\b(explain|summari[sz]e|meaning of|what does)\b[^.?]*\b(handout|lesson|lecture|passage|topic|chapter)\b/i.test(q)
+  || /\b(write|do)\b[^.?]*\b(my )?(daily response|reflection|assignment)\b(?! .*\b(how|where|when)\b)/i.test(q) && !/\b(how|where|when|can i)\b/i.test(q);
 function builtIn(q, u) {
+  if (lessonQuestion(q)) return LESSON_TOPIC;
   if (u && u.role === 'student' && /\b(next|what (should|do) i do|todo|to do)\b/i.test(q)) {
     let d; try { d = dashboardFor(u.id); } catch {}
     const p = d && d.programmes.find(x => x.next_action);
-    if (p) return `${p.title}: ${p.next_action.text}${p.next_action.href ? ` [Open it](${p.next_action.href})` : ''}`;
+    if (p) return `Your next step in ${p.title}:\n\n${p.next_action.text}${p.next_action.href ? `\n\n[Open it here](${p.next_action.href})` : ''}`;
   }
   const a = localAnswer(q);
-  return a ? `This may help: **${a.q}**\n\n${a.a}` : `I am not sure about that. Try [Help](#help), or [contact us](#contact) and the school will reply. I can only help with Church Workers Academy and its portal.`;
+  return a ? `**${a.q}**\n\n${a.a}` : 'Sorry, I do not have an answer for that.\n\n1. Look on [Help](#help) for common questions.\n2. Or write to the school on [Contact us](#contact). We will reply.\n\nI can only help with Church Workers Academy and this website.';
 }
 
 export default function assistantRoutes(r) {

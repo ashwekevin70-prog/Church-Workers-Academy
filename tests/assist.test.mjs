@@ -51,6 +51,15 @@ test('without an AI key the Ask box still answers from the Help questions and th
   assert.ok(get("SELECT COUNT(*) n FROM assist_log WHERE q LIKE 'How do I pay%'").n >= 1, 'questions are logged for the admin');
 });
 
+test('it explains words on the site in simple steps, and never helps with lesson or Bible questions', async () => {
+  const v = client();
+  const w = (await v('POST', 'assist', {q: 'What does checkpoint mean?'})).j.a; assert.match(w, /short question/);
+  const steps = (await v('POST', 'assist', {q: 'How do I apply?'})).j.a; assert.match(steps, /1\. Open \[Programmes\]/); assert.match(steps, /\*\*Apply\*\*/);
+  for (const q of ['Explain John 3:16 for me', 'What is the answer to the checkpoint in my handout?', 'What does the handout teach about ushering?', 'Write my daily response for me'])
+    assert.equal((await v('POST', 'assist', {q})).j.a, AS.LESSON_TOPIC, q);
+  assert.notEqual((await v('POST', 'assist', {q: 'How do I send my daily response?'})).j.a, AS.LESSON_TOPIC);
+});
+
 test('a student asking what to do next gets their own next step', async () => {
   const {s} = await student('next');
   const r = (await s('POST', 'assist', {q: 'What should I do next?'})).j;
@@ -72,7 +81,7 @@ test('the AI gets the cached school knowledge, then only this person\u2019s deta
     const b = sent.body;
     assert.equal(b.model, 'claude-opus-5-6'); assert.equal(sent.opt.headers['x-api-key'], 'test-key');
     assert.equal(b.system[0].cache_control.type, 'ephemeral'); assert.match(b.system[0].text, /Church Workers Academy/); assert.match(b.system[0].text, /How do I pay my tuition/);
-    assert.match(b.system[0].text, /only/i); assert.doesNotMatch(b.system[0].text, /Ada /, 'no student details in the shared, cached part');
+    assert.match(b.system[0].text, /simple, basic English/); assert.match(b.system[0].text, /numbered steps/); assert.match(b.system[0].text, /Bible passage/); assert.doesNotMatch(b.system[0].text, /Ada /, 'no student details in the shared, cached part');
     assert.match(b.system[1].text, new RegExp(u.name.split(' ')[0])); assert.match(b.system[1].text, /#course\//);
     assert.doesNotMatch(b.system[1].text, new RegExp(other.u.name.split(' ')[1]), 'never another student');
     assert.deepEqual(b.messages.map(m => m.role), ['user', 'assistant', 'user']);
