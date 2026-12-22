@@ -2,6 +2,12 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### FREE 105 Commitment and Dedication to God's Work is live: the free programme is complete
+- FREE 105 is now open in the free programme with its four handouts (Handouts 18 to 21: Waking Up from Shallow Service; The Cost of Half-Hearted Work; Staying Faithful When No One Sees; Recommitment: My Covenant of Commitment and Dedication), three checkpoint questions in each, and a daily response question for each. Handout 21 closes the whole programme and carries the Prayer of Recommitment, the Covenant (an invitation, not a requirement) and the 30-Day Dedication Plan.
+- The FREE 105 exam draws 20 of its 53 questions, 5 from each handout with at least one scenario question from each, and gives 25 minutes. The pass mark is 85%. A retake waits 2 hours.
+- All five courses are now in: 21 handouts at 3 a day, so a student who keeps up opens the last handout on Day 7.
+- On the live site FREE 105 is added once on the next start. Students already in the free course keep their days. The programme description changes to "All five courses are open now" only if nobody has edited it.
+
 ### FREE 104 Finding Your Place in the Local Church is live
 - FREE 104 is now open in the free programme with its four handouts (Handouts 14 to 17: God Gives Every Member a Place; Discovering Your Gifts; The Departments and What They Need; How to Start and Grow Where You Serve), three checkpoint questions in each, and a daily response question for each.
 - The FREE 104 exam draws 20 of its 52 questions, 5 from each handout with at least one scenario question from each, and gives 25 minutes. The pass mark is 85%. A retake waits 2 hours.
