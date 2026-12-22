@@ -441,7 +441,7 @@ P.certificate = async id => {
   if (att && !c.has_bg) return view(certAttendance(c, title, logo));
   view(`<div class="cert" style="${bg}"><img src="${logo}" alt="" style="height:70px;width:auto"><p style="letter-spacing:3px;color:#14284b;font-weight:700;margin:6px 0">${esc((c.site_name || 'Church Workers Academy').toUpperCase())}</p><h1>${esc(title)}</h1><p>This is to certify that</p><div class="nm">${esc(c.name)}</div>${c.student_no ? `<p style="font-size:13px;color:#555">Student number ${esc(c.student_no)}</p>` : ''}<p>${esc(text)} ${esc(c.level)} programme</p><h2 style="color:#14284b">${esc(c.programme)}</h2><p>${c.modules_completed} ${att ? 'courses attended' : 'modules'} | Issued ${esc(c.date)}</p>${c.has_sig || c.signer_name ? `<div style="margin-top:22px">${c.has_sig ? `<img src="/api/brand/signature?v=${esc(cfg.brand_ver || 0)}" alt="Signature" style="height:60px;width:auto"><br>` : ''}<div style="border-top:1px solid #333;display:inline-block;padding:4px 30px;font-size:14px">${esc(c.signer_name)}<br><span style="font-size:12px;color:#555">${esc(c.signer_title)}</span></div></div>` : ''}${c.footer ? `<p style="font-size:12px;color:#444;margin-top:14px">${esc(c.footer)}</p>` : ''}<div style="margin-top:16px"><img src="/api/qr/${encodeURIComponent(c.serial)}" alt="QR code: scan to verify this certificate" width="112" height="112" style="background:#fff"></div><p style="font-size:13px;color:#555;margin-top:6px">Serial ${esc(c.serial)}<br>Scan the code, or verify at ${esc(location.origin)}/verify/${esc(c.serial)}</p></div><p class="noprint" style="text-align:center"><button class="btn" data-act="print">Print or save as PDF</button></p>`);
 };
-// the free programme's certificate of attendance: the logo's blue, a double frame, the courses attended,
+// the free programme's certificate of attendance: the logo's blue, a double frame, the programme,
 // then the date, the signature and the QR code to verify it. Settings in Admin (title, signer, footer) still apply.
 function certAttendance(c, title, logo) {
   const v = esc(cfg.brand_ver || 0), long = d => { const t = new Date(String(d).slice(0, 10) + 'T00:00:00Z'); return isNaN(t) ? esc(d) : t.toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}); };
@@ -456,7 +456,6 @@ function certAttendance(c, title, logo) {
 ${c.student_no ? `<p class="ca-no">Student number ${esc(c.student_no)}</p>` : ''}
 <p class="ca-lead">${esc(c.text || 'has attended the free programme')}</p>
 <p class="ca-prog">${esc(c.programme)}</p>
-${(c.courses || []).length ? `<ul class="ca-courses">${c.courses.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
 <div class="ca-foot"><div class="ca-date"><b>${long(c.date)}</b><span>Date issued</span></div>${sig}<div class="ca-qr"><img src="/api/qr/${encodeURIComponent(c.serial)}" alt="QR code: scan to verify this certificate" width="92" height="92"><span>Serial ${esc(c.serial)}</span></div></div>
 ${c.footer ? `<p class="ca-note">${esc(c.footer)}</p>` : ''}
 </div><p class="ca-band">Verify this certificate at ${esc(location.host)}/verify/${esc(c.serial)}</p></div><p class="noprint" style="text-align:center;margin-top:16px"><button class="btn" data-act="print">Print or save as PDF</button></p>`;
