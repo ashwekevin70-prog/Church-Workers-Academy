@@ -137,6 +137,16 @@ test('main courses: assignments add up to 40 marks, the exam is 60, and 85% is n
   const done = await course(s, enr); assert.equal(done.status, 'completed'); assert.equal(done.cert.status, 'valid'); assert.equal((await s('GET', 'learn/certificate/' + enr)).j.kind, 'completion');
 });
 
+test('the free course has its own 21-day study plan and pace from the day the student starts', async () => {
+  const s = await reg('Free Pacer', 'freepacer@example.org'); const st = await s('POST', 'free/start', {}); assert.equal(st.s, 200, JSON.stringify(st.j));
+  const start = new Date(Date.now() - 15 * 864e5).toISOString().slice(0, 10);
+  run('UPDATE enrollments SET activated=? WHERE id=?', start + ' 08:00:00', st.j.enrollment_id);
+  const d = (await s('GET', 'learn/dashboard')).j, p = d.programmes.find(x => x.own_plan);
+  assert.ok(p && p.own_plan, 'the free course shows a study plan'); assert.equal(p.own_plan.start, start);
+  assert.ok(p.pace, 'the free course has a pace'); assert.equal(p.pace.state, p.pace.total > 1 ? 'behind' : p.pace.state, 'day 16 of 21 with nothing done is behind');
+  assert.equal(p.pace.plan.length, p.pace.total, 'a finish-by date for each course');
+});
+
 test('the free course: digital exam only, graded automatically, certificate of attendance', async () => {
   assert.ok(FREE, 'the free course exists'); assert.equal(FREE.fee, 0);
   const s = await reg('Free Learner', 'freelearner@example.org'); const st = await s('POST', 'free/start', {}); assert.equal(st.s, 200, JSON.stringify(st.j)); const enr = st.j.enrollment_id;
@@ -247,3 +257,12 @@ test('donations: purposes, messages, receipts and the public impact figures', as
 
 
 test('shutdown', () => srv.close());
+
+test('learning checks are switched on once for the free course, using its own course text as the handouts', async () => {
+  const {freeChecksOn} = await import('../lib/db.js'), {get: g, all: a} = await import('../lib/db.js');
+  const p = g("SELECT id FROM programs WHERE fee=0 AND active=1 AND title='Introduction to Serving in the Local Church'"); assert.ok(p);
+  assert.equal(freeChecksOn(), true); assert.equal(g('SELECT lc FROM programs WHERE id=?', p.id).lc, 1);
+  const mods = a('SELECT id,notes FROM modules WHERE program_id=?', p.id);
+  for (const m of mods) { const h = a('SELECT title,body FROM handouts WHERE module_id=?', m.id); assert.equal(h.length, 1); assert.equal(h[0].body, m.notes); assert.doesNotMatch(h[0].title, /^FREE/); }
+  assert.equal(freeChecksOn(), false, 'it runs only once'); assert.equal(a('SELECT h.id FROM handouts h JOIN modules m ON m.id=h.module_id WHERE m.program_id=?', p.id).length, mods.length);
+});

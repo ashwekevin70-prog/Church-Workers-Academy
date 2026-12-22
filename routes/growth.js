@@ -14,19 +14,31 @@ const DAY = 864e5;
 // ---- pace: a gentle target of one course every N days (admin can change N in Settings) ----
 export const paceDays = () => intOr(setting('pace_days', '14'), 14, 3, 60);
 // The day each course should be finished by, spread evenly over the student's 21-day intake (shown on the dashboard as the study plan).
+// The window a student's pace is measured in: their intake, or for the free course (which has no intakes) their own 21 days from
+// the day they started. The free course is never closed at the end of its window; the window only sets the study plan and the pace.
+export const FREE_DAYS = 21;
+export function windowOf(e) {
+  if (!e) return null;
+  if (e.run_start && e.run_end) return {start: e.run_start, end: e.run_end, own: false};
+  if (!e.activated) return null;
+  const p = e.program_id != null && get('SELECT fee FROM programs WHERE id=?', e.program_id); if (!p || p.fee > 0) return null;
+  const start = String(e.activated).slice(0, 10); if (!/^\d{4}-\d\d-\d\d$/.test(start)) return null;
+  return {start, end: addDays(start, FREE_DAYS - 1), own: true};
+}
 export function planOf(e, total) {
-  if (!e || !e.run_start || !e.run_end || !total) return [];
-  const L = Math.round((Date.parse(e.run_end) - Date.parse(e.run_start)) / DAY) + 1;
-  return Array.from({length: total}, (_, k) => addDays(e.run_start, Math.ceil((k + 1) * L / total) - 1));
+  const w = windowOf(e); if (!w || !total) return [];
+  const L = Math.round((Date.parse(w.end) - Date.parse(w.start)) / DAY) + 1;
+  return Array.from({length: total}, (_, k) => addDays(w.start, Math.ceil((k + 1) * L / total) - 1));
 }
 // Pace. A student in an intake is measured against the intake: all their courses must be finished inside its 21 days, so the courses are
 // spread evenly across it. (Before the intake starts, or after it ends, there is nothing to measure.) A place with no intake, such as one
 // an older version created, keeps the old rule of one course every few days from activation.
 export function paceOf(e, total, done) {
   if (!e || e.status !== 'active') return null;
-  if (e.run_start && e.run_end) {
-    if (runState(e).state !== 'open' || !total) return null;
-    const L = Math.round((Date.parse(e.run_end) - Date.parse(e.run_start)) / DAY) + 1, d = Math.round((Date.parse(todayISO()) - Date.parse(e.run_start)) / DAY) + 1, left = L - d;
+  const w = windowOf(e);
+  if (w) {
+    if (!total || (!w.own && runState(e).state !== 'open')) return null;
+    const L = Math.round((Date.parse(w.end) - Date.parse(w.start)) / DAY) + 1, d = Math.min(L, Math.round((Date.parse(todayISO()) - Date.parse(w.start)) / DAY) + 1), left = Math.round((Date.parse(w.end) - Date.parse(todayISO())) / DAY);
     const expected = Math.min(total, Math.floor(total * d / L)), gap = expected - done;
     const behind = done < total && (gap >= 2 || (gap >= 1 && left <= 10) || left <= 3);
     return {expected, done, total, gap, state: done >= total ? 'done' : behind ? 'behind' : gap <= -1 ? 'ahead' : 'on_track', days: d - 1, days_left: left, plan: planOf(e, total)};
@@ -48,7 +60,7 @@ export function nudgeTick() {
     if (!p || p.state !== 'behind') continue;
     const u = get('SELECT id,name,known_as,email,email_optin FROM users WHERE id=? AND active=1', e.user_id); if (!u) continue;
     run('UPDATE enrollments SET nudged_at=? WHERE id=?', Date.now(), e.id);
-    const intake = p.days_left != null ? ` Your intake ends on ${e.run_end} (${p.days_left} day${p.days_left === 1 ? '' : 's'} left), so each course you finish this week counts.` : ' Even one lesson this week keeps you moving.';
+    const w = windowOf(e), intake = p.days_left != null && w ? (p.days_left >= 0 ? ` Your ${w.own ? 'study plan' : 'intake'} ends on ${w.end} (${p.days_left} day${p.days_left === 1 ? '' : 's'} left), so each course you finish this week counts.` : ` Your study plan ended on ${w.end}, but the course is still open. Finish it this week.`) : ' Even one lesson this week keeps you moving.';
     if (u.email_optin) notify(u, 'Your classes are waiting for you', `Peace, ${callName(u)}. You have finished ${done} of ${total} courses in ${e.title}.${intake} If something is in the way, reply to this email or ask your class leader.`, {text: 'Continue learning', url: BASE + '/#learn'});
     ids.push(u.id);
   }
