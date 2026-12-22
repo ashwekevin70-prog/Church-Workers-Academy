@@ -16,7 +16,7 @@ const wrap = (name, fn) => { const old = P[name]; P[name] = async (...a) => { aw
 
 // ================= the student: the course page =================
 wrap('course', async id => {
-  const c = (window.CWA.ST && window.CWA.ST.courses || []).find(x => x.id == id) || (await api('learn/courses')).find(x => x.id == id);
+  const eid = String(id).split('/')[0], c = (window.CWA.ST && window.CWA.ST.courses || []).find(x => x.id == eid) || (await api('learn/courses')).find(x => x.id == eid);
   if (!c || !c.modules) return;
   // the quiz button waits until every handout and daily response of the course is in
   for (const m of c.modules) {
@@ -25,13 +25,13 @@ wrap('course', async id => {
     else if (b && m.timed) b.insertAdjacentHTML('afterend', ` <span class="small muted">${plural(m.quiz_count, 'question')}${m.quiz_minutes ? `, ${m.quiz_minutes} minutes` : ''}. Questions are drawn at random.</span>`);
   }
   if (!c.lc) return;
-  const app = $('#app'), h1 = app.querySelector('h1');
+  const how = $('#howto');
   const L0 = (c.modules.find(m => m.lc) || {}).lc || {};
-  if (h1 && c.status === 'active') h1.insertAdjacentHTML('afterend', `<div class="card"><p class="small">Each course is taught in handouts. Read each handout section by section and answer the checkpoint questions. At the end, write your daily response${L0.min_words ? ` (at least ${L0.min_words} words)` : ''}. The next handout opens when your response is in.${L0.reflect === false ? " When a course's handouts are done, take its exam." : " When a course's handouts are done, take the quiz and send your reflection."}${L0.window_end ? ` Everything closes at the end of ${fdate(L0.window_end)}.` : ''}</p><p class="row"><a class="btn alt sm" href="#myrecord/${c.id}">My learning record</a><button class="btn alt sm" data-act="lcpastor" data-id="${c.id}">Share with my Pastor</button></p></div>`);
+  if (how && c.status === 'active') how.innerHTML = (`<details class="howto"><summary>How each course works</summary><p class="small">Each course is taught in handouts. Read each handout section by section and answer the checkpoint questions. At the end, write your daily response${L0.min_words ? ` (at least ${L0.min_words} words)` : ''}. The next handout opens when your response is in.${L0.reflect === false ? " When a course's handouts are done, take its exam." : " When a course's handouts are done, take the quiz and send your reflection."}${L0.window_end ? ` Everything closes at the end of ${fdate(L0.window_end)}.` : ''}</p></details><p class="small toollinks"><a href="#myrecord/${c.id}">My learning record</a> <span class="sep">|</span> <button class="linkbtn" data-act="lcpastor" data-id="${c.id}">Share my progress with my Pastor</button></p>`);
   for (const m of c.modules) {
     const box = document.querySelector(`details.mod[data-id="${m.id}"] .in`); if (!box || !m.lc) continue;
     const l = m.lc, next = l.handouts.find(x => !x.read || !x.response);
-    let h = `<div class="card" style="margin:10px 0"><h4>Handouts</h4><p class="small muted">${l.finished} of ${l.total} read, ${l.responses} of ${l.total} daily responses sent.</p>`;
+    let h = `<div class="card substep" style="margin:10px 0"><h4><span class="n">1</span> Read the handouts</h4><p class="small muted">${l.finished} of ${l.total} read, ${l.responses} of ${l.total} daily responses sent.</p>`;
     if (l.closed) h += `<p class="small err">Your study days ended on ${fdate(l.window_end)}. The handouts and exam are closed. What you finished is kept. If you need more time, <a href="#contact">contact the school</a>.</p>`;
     if (!l.total) h += `<p class="small muted">This course has no handouts in sections yet. Study the lesson notes and materials below${l.reflect === false ? '' : ', then send your reflection when you finish'}.</p>`;
     h += `<ol class="lclist">${l.handouts.map(x => {
@@ -45,7 +45,7 @@ wrap('course', async id => {
 });
 function reflectionBox(m, c) {
   const l = m.lc, r = l.reflection;
-  let h = `<div class="card" style="margin:10px 0"><h4>End-of-course reflection</h4><p class="small"><b>${esc(l.reflect_prompt)}</b></p>`;
+  let h = `<div class="card substep" style="margin:10px 0"><h4><span class="n">2</span> Send your reflection</h4><p class="small"><b>${esc(l.reflect_prompt)}</b></p>`;
   if (r) h += `<p class="small">Sent ${fdate(r.created)}: ${r.kind === 'voice' ? `voice note, ${secs(r.seconds)}` : `written, ${r.words} words`} ${stTag(r.status)}</p>${r.note ? `<p class="small"><b>Your tutor:</b> ${esc(r.note)}</p>` : ''}`;
   if (c.status !== 'active' || (r && r.status !== 'not_done' && r.status !== 'pending')) return h + '</div>';
   if (!l.all_in) return h + `<p class="small muted">You can send it when every handout of this course is read and each daily response is in.</p></div>`;
@@ -56,9 +56,16 @@ const findMod = id => { for (const c of (window.CWA.ST && window.CWA.ST.courses)
 // ================= the student: reading a handout =================
 P.handout = async id => {
   if (!U()) { location.hash = 'login'; return; }
-  let h; try { h = await api('lc/handout/' + id); } catch (x) { return view(`<p><a href="#learn">&larr; My learning</a></p><div class="card"><p>${esc(x.message)}</p></div>`); }
+  let h; try { h = await api('lc/handout/' + id); } catch (x) { return view(`<p><a href="#dashboard">&larr; Dashboard</a></p><div class="card"><p>${esc(x.message)}</p></div>`); }
   showHandout(h);
 };
+// the top of every handout, as in the printed handouts: the school logo, then a blue band with the school, programme,
+// course, session and handout number
+function handoutHead(h) {
+  const cfg = (window.CWA.cfg && window.CWA.cfg()) || {}, site = (cfg.site && cfg.site.name) || 'Church Workers Academy';
+  const logo = cfg.has_logo ? `/api/brand/logo?v=${esc(cfg.brand_ver || 0)}` : '/icon-192.png';
+  return `<header class="hhead"><img src="${logo}" alt="" class="hlogo2"><div class="hband"><b>${esc(site.toUpperCase())}</b>${h.programme ? `<span>${esc(h.programme)}</span>` : ''}<span>${esc(h.module_title)}</span>${h.sessions ? `<span>Session ${h.session} of ${h.sessions}</span>` : ''}${h.number ? `<span>Handout ${h.number}</span>` : ''}<span>${esc(location.host || 'churchworkersacademy.com')}</span></div></header>`;
+}
 function showHandout(h) {
   const secs = h.sections.map((s, i) => `<section class="card lcsec" id="sec${i + 1}"><p class="small muted">Section ${i + 1} of ${h.total_sections}</p>${md(s.body)}</section>`).join('');
   const cps = h.waiting.map(x => `<form class="card lccp" data-form="lccp" data-id="${x.id}"><p class="small muted">Checkpoint</p><p><b>${esc(x.q)}</b></p>${x.kind === 'choice' ? x.options.map((o, k) => `<label class="chk"><input type="radio" name="answer" value="${k}" required> <span>${esc(o)}</span></label>`).join('') : fld('answer', 'Your answer', {area: 1, rows: 3, req: 1})}${x.tried ? '<p class="small err">Not quite. Read the section again and try once more.</p>' : ''}<p><button class="btn sm">Answer and continue</button></p></form>`).join('');
@@ -70,7 +77,7 @@ function showHandout(h) {
     if (r && r.status !== 'not_done' && h.next) end += h.next.ok ? `<p><a class="btn" href="#handout/${h.next.id}">Next handout: ${esc(h.next.title)}</a></p>` : `<div class="note">${esc(h.next.why)}</div>`;
     else if (r && !h.next) end += '<div class="note">This was the last handout of the programme.</div>';
   }
-  view(`<p><a href="#course/${h.enrollment_id}">&larr; Back to the course</a></p><p class="small muted">${esc(h.module_title)}</p><h1>${esc(h.title)}</h1>${h.review ? '' : `<div class="prog"><i style="width:${Math.round(h.sections.length / h.total_sections * 100)}%"></i></div><p class="small muted">${h.sections.length} of ${h.total_sections} sections open. ${h.checkpoints ? `${h.answered} of ${h.checkpoints} checkpoints answered.` : ''}</p>`}${secs}${cps}${end}`);
+  view(`<p><a href="#course/${h.enrollment_id}/${h.module_id}">&larr; Back to the course</a></p>${handoutHead(h)}<h1 class="htitle">${esc(h.title)}</h1>${h.review ? '' : `<div class="prog"><i style="width:${Math.round(h.sections.length / h.total_sections * 100)}%"></i></div><p class="small muted">${h.sections.length} of ${h.total_sections} sections open. ${h.checkpoints ? `${h.answered} of ${h.checkpoints} checkpoints answered.` : ''}</p>`}${secs}${cps}${end}`);
 }
 F.lccp = async (d, f) => {
   const r = await api('lc/checkpoint/' + f.dataset.id, 'POST', {answer: d.answer});

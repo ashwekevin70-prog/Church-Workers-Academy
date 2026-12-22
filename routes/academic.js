@@ -10,6 +10,32 @@ import {standingReqs, rulesOn, rulesAccepted} from '../lib/standing.js';
 import {paceOf, planOf, windowOf} from './growth.js';
 import {cached, bust} from './auth.js';
 import {backupStatus, dailyBackup, weeklyRestoreTest} from '../lib/backup.js';
+import {lcOn, courseChecks} from '../lib/checks.js';
+
+// The one thing a student should do next in a programme, in plain words, with the button that takes them there.
+// c: the courses in order with done and target (finish-by date). Returns {text, href, button, course, by, wait}.
+export function nextStep(e, prog, courses) {
+  const c = courses.find(x => !x.done);
+  if (!c) return {text: 'Every course is done. See below what is left before you graduate.', href: '#course/' + e.id, button: 'See my programme'};
+  const m = get('SELECT * FROM modules WHERE id=?', c.id), base = {course: c.title, by: c.target || null}, here = `#course/${e.id}/${c.id}`;
+  if (lcOn(prog)) {
+    const k = courseChecks(e, m);
+    if (k.closed) return {...base, text: 'Your study days have ended. What you finished is kept. Contact the school if you need more time.', href: '#contact', button: 'Contact the school'};
+    const h = k.handouts.find(x => !x.read);
+    if (h && h.opened) return {...base, text: `Finish reading "${h.title}"`, href: '#handout/' + h.id, button: 'Continue reading'};
+    if (h && h.can_open) return {...base, text: `Read "${h.title}"`, href: '#handout/' + h.id, button: 'Start reading'};
+    if (h) return {...base, text: h.why, href: null, wait: true};
+    const r = k.handouts.find(x => !x.response || x.response === 'not_done');
+    if (r) return {...base, text: r.response === 'not_done' ? `Your tutor asked you to write your daily response for "${r.title}" again` : `Write your daily response for "${r.title}"`, href: '#handout/' + r.id, button: 'Write my response'};
+  }
+  const why = moduleBlock(e, m, prog);
+  if (!why) return {...base, text: `Everything for this course is done. Finish it to move on.`, href: here, button: 'Finish the course'};
+  if (/reflection/i.test(why)) return {...base, text: why, href: here, button: /waiting/i.test(why) ? 'Open the course' : 'Send my reflection'};
+  if (/^Take the exam|^Pass the exam/.test(why)) return {...base, text: `Take the exam for ${c.title}`, href: here, button: 'Go to the exam'};
+  if (/Retake the exam/.test(why)) return {...base, text: why, href: here, button: 'Go to the exam'};
+  if (/assignment/i.test(why)) return {...base, text: why, href: here, button: /waiting/i.test(why) ? 'Open the course' : 'Go to the assignment'};
+  return {...base, text: why, href: here, button: 'Open the course'};
+}
 
 const ADMIN = ['admin'], DIR = ['director', 'admin'], STAFF = ['lecturer', 'admin'];
 const date = (x, label) => { const s = v(x, 10); if (s && !/^\d{4}-\d{2}-\d{2}$/.test(s)) bad(`${label} must be a date`); return s; };
@@ -22,7 +48,7 @@ export function graduationStatus(e) {
   const cert = get('SELECT status FROM certificates WHERE enrollment_id=?', e.id);
   const reqs = [
     {key: 'courses', label: `Complete every course (${done.size} of ${mods.length} done)`, met: mods.length > 0 && todo.length === 0},
-    {key: 'tuition', label: e.amount_paid >= e.amount_due ? 'Tuition paid in full' : `Clear the tuition balance of ${e.amount_due - e.amount_paid}`, met: e.amount_paid >= e.amount_due},
+    ...(prog.fee > 0 ? [{key: 'tuition', label: e.amount_paid >= e.amount_due ? 'Tuition paid in full' : `Clear the tuition balance of ${e.amount_due - e.amount_paid}`, met: e.amount_paid >= e.amount_due}] : []),
     {key: 'standing', label: 'Admission in good standing', met: e.status !== 'revoked' && !(cert && cert.status === 'denied')},
     {key: 'probation', label: e.probation ? 'Academic probation must be lifted' : 'Not on academic probation', met: !e.probation}, ...standingReqs(e, prog)];
   return {eligible: e.status === 'completed' || reqs.every(r => r.met), graduated: e.status === 'completed' || !!(cert && cert.status === 'valid'), requirements: reqs, remaining_courses: todo};
@@ -49,13 +75,10 @@ export function dashboardFor(uid) {
     const plan = e.status === 'active' ? planOf(e, mods.length) : []; courses.forEach((c, i) => { c.target = plan[i] || null; });
     // the one thing the student should do next
     let next = null; const rs = runState(e);
-    if (e.status === 'pending_payment') next = {text: 'Pay your tuition to confirm your place', href: '#pay/' + e.id};
-    else if (e.status === 'active' && rs.state === 'before') next = {text: `Your classes open on ${longDate(e.run_start)}. Be ready.`, href: null};
-    else if (e.status === 'active' && rs.state === 'ended') next = {text: 'Your intake has ended. Ask the school to move you to a later intake.', href: '#contact'};
-    else if (e.status === 'active') {
-      const c = courses.find(x => !x.done);
-      if (c) { const full = get('SELECT * FROM modules WHERE id=?', c.id), why = full ? moduleBlock(e, full, e) : ''; next = {text: `${c.title}: ${why || 'everything is done, mark the course complete'}`, href: '#course/' + e.id, by: c.target}; }
-    }
+    if (e.status === 'pending_payment') next = {text: 'Pay your tuition to confirm your place', href: '#pay/' + e.id, button: 'Pay my tuition'};
+    else if (e.status === 'active' && rs.state === 'before') next = {text: `Your classes open on ${longDate(e.run_start)}. Be ready.`, href: null, wait: true};
+    else if (e.status === 'active' && rs.state === 'ended') next = {text: 'Your intake has ended. Ask the school to move you to a later intake.', href: '#contact', button: 'Contact the school'};
+    else if (e.status === 'active') next = nextStep(e, get('SELECT * FROM programs WHERE id=?', e.program_id), courses);
     const latest = courses.filter(c => c.done && c.grade).slice(-5).reverse();
     return {enrollment_id: e.id, title: e.title, level: e.level, status: e.status, department: dep && dep.name, faculty: dep && dep.faculty, attempt: e.attempt, run_start: e.run_start, run_end: e.run_end, run: runState(e), run_label: e.run_start ? runLabel(e.run_start, e.run_end) : '',
       own_plan: e.status === 'active' ? (w => w && w.own ? {start: w.start, end: w.end, days: w.days, closes: w.closes} : null)(windowOf(e)) : null,

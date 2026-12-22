@@ -83,7 +83,10 @@ export default function (r) {
     if (!review && rs.done_reading && st && !st.finished_at) run('UPDATE handout_state SET finished_at=? WHERE enrollment_id=? AND handout_id=?', now(), e.id, h.id);
     const upto = review ? rs.sections.length : rs.reached, list = handoutsOfProgram(e.program_id), i = list.findIndex(x => x.id === h.id), next = list[i + 1];
     const answered = Object.values(rs.ans);
+    // what the blue band at the top of the handout shows: programme, course, session in the course, handout number
+    const inMod = list.filter(x => x.module_id === h.module_id), pg = get('SELECT title FROM programs WHERE id=?', e.program_id);
     return {id: h.id, title: h.title, module_id: h.module_id, module_title: h.module_title, enrollment_id: e.id, review,
+      programme: pg ? pg.title : '', session: inMod.findIndex(x => x.id === h.id) + 1, sessions: inMod.length, number: i + 1,
       sections: rs.sections.slice(0, upto).map((b, k) => ({title: sectionTitle(b, k), body: b})), total_sections: rs.sections.length,
       waiting: review ? [] : rs.waiting.map(x => ({id: x.id, kind: x.kind, q: x.q, options: x.kind === 'choice' ? opts(x) : undefined, tried: rs.ans[x.id] ? rs.ans[x.id].tries : 0})),
       checkpoints: rs.cps.length, answered: answered.length,

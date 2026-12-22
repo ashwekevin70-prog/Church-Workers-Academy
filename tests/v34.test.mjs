@@ -54,7 +54,7 @@ test('the dashboard tells the student their next action and the date to finish e
   assert.equal((await s('GET', 'learn/dashboard')).j.programmes[0].next_action.href, '#pay/' + e.id, 'unpaid: pay first');
   run("UPDATE enrollments SET status='active',run_start=?,run_end=? WHERE id=?", plus(-3), plus(26), e.id);
   let p = (await s('GET', 'learn/dashboard')).j.programmes[0];
-  assert.match(p.next_action.text, /^\S/); assert.equal(p.next_action.href, '#course/' + e.id); assert.ok(p.next_action.by, 'with the date to aim for');
+  assert.match(p.next_action.text, /^\S/); assert.match(p.next_action.href, new RegExp(`^#(course/${e.id}/\\d+|handout/\\d+)$`)); assert.ok(p.next_action.button, 'with a button label'); assert.ok(p.next_action.by, 'with the date to aim for');
   assert.ok(p.courses.every(c => c.target), 'every course has a finish-by date'); assert.equal(p.courses[p.courses.length - 1].target, plus(26));
   run('UPDATE enrollments SET run_start=?,run_end=? WHERE id=?', plus(5), plus(34), e.id);
   p = (await s('GET', 'learn/dashboard')).j.programmes[0]; assert.match(p.next_action.text, /classes open on/); assert.equal(p.next_action.href, null);
@@ -120,4 +120,19 @@ test('exam questions can be tagged by what they test, and the readiness page sho
   assert.deepEqual(row.mix, {knowledge: 1, understanding: 1, application: 1, untagged: 1});
 });
 
+
+test('the free course: the next step is the first handout, and there is no tuition line', async () => {
+  const fp = get("SELECT * FROM programs WHERE fee=0 AND lc=1 ORDER BY id LIMIT 1"); if (!fp) return;
+  if (!get('SELECT h.id FROM handouts h JOIN modules m ON m.id=h.module_id WHERE m.program_id=?', fp.id)) return;
+  const s = client(); await s('POST', 'register', {name: 'Free Path', email: 'freepath@t.org', password: 'password123', consent: true});
+  assert.equal((await admin('POST', 'admin/enroll', {email: 'freepath@t.org', program_id: fp.id})).s, 200);
+  const e = get("SELECT * FROM enrollments WHERE user_id=(SELECT id FROM users WHERE email='freepath@t.org')");
+  run("UPDATE enrollments SET status='active',activated=? WHERE id=?", new Date().toISOString(), e.id);
+  const p = (await s('GET', 'learn/dashboard')).j.programmes.find(x => x.enrollment_id === e.id);
+  assert.match(p.next_action.href, /^#handout\/\d+$/, 'starts with the first handout'); assert.match(p.next_action.text, /^Read "/);
+  assert.doesNotMatch(p.next_action.text, /exam/i, 'not the exam while handouts are unread');
+  assert.ok(!p.graduation.requirements.some(r => r.key === 'tuition'), 'no tuition line on a free course');
+  const c = (await s('GET', 'learn/courses')).j.find(x => x.id === e.id);
+  assert.ok(c.modules[0].block, 'the first course says what is still needed'); assert.ok(c.graduation, 'the course page carries the graduation list');
+});
 test('shutdown', () => { srv.close(); setTimeout(() => process.exit(0), 100); });

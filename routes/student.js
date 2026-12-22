@@ -12,6 +12,7 @@ import {logEvent, logOnce} from '../lib/activity.js';
 import {autoApprove, sendReceived, alertAdmins, approve} from '../lib/admissions.js';
 import {examLive, instalmentsOn, firstPart, gradeOf, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, moduleBlock, courseScore, assignmentsOf, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, paidUsd, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
 
+import {graduationStatus} from './academic.js';
 import {runsOn, upcomingRuns, findRun, runState, runLabel, todayISO, classesLine} from '../lib/runs.js';
 import {isOpen, closedError} from './waitlist.js';
 import {lcOn, courseChecks, quizGate, lcGuide, LC, windowEnd} from '../lib/checks.js';
@@ -161,11 +162,13 @@ export default function (r) {
             id: m.id, pos: m.pos, title: m.title, term: m.term, credits: m.credits, notes: m.notes, has_pdf: !!(m.handout_file || m.handout_url), video: embedUrl(m.video_url), live: m.live_url,
             quiz: examLive(m) && !(m.quiz_draw || m.quiz_minutes) ? quizForStudent(m.quiz) : [], timed: !!(m.quiz_draw || m.quiz_minutes), quiz_minutes: m.quiz_minutes || 0, quiz_count: examLive(m) ? Math.min(m.quiz_draw || 1e9, quizForStudent(m.quiz).length) : 0,
             quiz_locked: e.status === 'active' ? quizGate(e, m, progRow) : '', lc: out.lc ? courseChecks(e, m) : null, needs_work: cs.items.length ? 1 : 0, test_ready: examLive(m), pass_mark: PASS, audio: !!m.audio_url, done: done.has(m.id),
-            quiz_best: cs.exam_pct, quiz_tries: cs.exam_tries, exam_marks: cs.exam, exam_max: cs.exam_max,
+            block: e.status === 'active' && !done.has(m.id) ? moduleBlock(e, m, progRow) : '', quiz_best: cs.exam_pct, quiz_tries: cs.exam_tries, exam_marks: cs.exam, exam_max: cs.exam_max,
             assignments: cs.items.map(x => ({no: x.no, title: x.title, brief: x.brief, marks: x.marks, best: x.best, pending: x.pending, tries: x.tries})),
             score: {total: cs.total, max: cs.max, pct: cs.pct, assignments: cs.assignments, assignments_max: cs.assignments_max},
             work_best: cs.items.length ? cs.assignments : null, work_pending: cs.items.reduce((t, x) => t + x.pending, 0), work_n: cs.items.reduce((t, x) => t + x.tries, 0)};
         });
+        out.graduation = graduationStatus(e); out.cert_kind = progRow.cert_kind; out.fee = progRow.fee;
+        out.deferments = all('SELECT d.id,d.status,d.new_date,m.title AS course FROM deferments d JOIN modules m ON m.id=d.module_id WHERE d.enrollment_id=? ORDER BY d.id DESC LIMIT 5', e.id);
       }
       return out;
     });

@@ -2,6 +2,14 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### A cleaner student portal
+- The dashboard shows one card for each programme: progress, days left, and one button for the next thing to do, such as "Start reading" for the next handout. Things still needed to graduate are listed under it.
+- The free course no longer says "Take the exam first" while the handouts are unread. It sends the student to the next handout, then the daily response, then the exam.
+- The programme page shows the courses as numbered steps: done, current or not started. Only the current course is open. Inside it: 1 read the handouts, 2 send the reflection (where the programme has one), then take the exam. "Finish this course" shows only when everything is in. The graduation checklist is at the bottom.
+- The free course no longer lists "Tuition paid in full".
+- The student menu is now Dashboard, My courses, Messages, Profile and More.
+- Each handout opens with the school logo and a blue band (programme, course, session, handout number), with blue headings, as in the printed handouts.
+
 ### Only the school gives fresh study days
 - The Start again button is gone. When a free-course student's 7 days end, the dashboard tells them their work is kept and to contact the school if they need more time.
 - On the student's admin page, an ended free course shows "Give fresh study days". It starts a new 7 days from today, keeps what they finished, and emails the student.

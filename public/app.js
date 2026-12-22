@@ -117,12 +117,11 @@ function chrome(cur) {
     else items.push(G('Teaching', [['applications', 'Applications'], ['announce', 'Announce'], ['manage', 'Programmes'], ['lcadmin', 'Learning checks'], ['behind', 'Pace']]));
     items.push(['board', 'Board'], ['forum', 'Forum'], ['profile', 'Profile']);
   } else if (user) {
-    items = [['dashboard', 'Dashboard'], ['learn', 'My learning'], ['rules', 'Rules'], ['qna', 'Q&A'], ['board', 'Board' + (user.unread ? ` <span class="dot">${user.unread}</span>` : '')]];
-    if (user.alumni) items.push(['forum', 'Alumni forum']);
-    items.push(G('More', [['suggest', 'Suggestions'], ['programmes', 'Programmes'], ['blog', 'Blog'], ['sponsor', 'Sponsor a worker'], ['policies', 'Policies'], ['donate', 'Donate'], ['help', 'Help']]), ['profile', 'Profile']);
+    items = [['dashboard', 'Dashboard'], ['learn', 'My courses'], ['board', 'Messages' + (user.unread ? ` <span class="dot">${user.unread}</span>` : '')], ['profile', 'Profile'],
+      G('More', [['rules', 'Student Rules'], ['qna', 'Questions and answers'], ['transcript', 'Transcript'], ...(user.alumni ? [['forum', 'Alumni forum']] : []), ['suggest', 'Suggestions'], ['programmes', 'Programmes'], ['blog', 'Blog'], ['sponsor', 'Sponsor a worker'], ['policies', 'Policies'], ['donate', 'Donate'], ['help', 'Help']])];
   } else items = [['home', 'Home'], ['about', 'About'], ['programmes', 'Programmes'], ['admissions', 'Admissions'], ['free', 'Free course'], ['blog', 'Blog'], ['contact', 'Contact'], ['login', 'Student portal']];
   // the public pages that belong under each menu item, so the right one is highlighted
-  const AREA = {about: ['about', 'faculty', 'testimonies', 'academics', 'policies'], programmes: ['programmes', 'programme'], admissions: ['admissions', 'apply', 'waitlist', 'prospectus', 'offer', 'track', 'scholarship', 'sponsor', 'group', 'join', 'finder', 'info'], free: ['free', 'donate', 'help', 'verify'], blog: ['blog', 'post', 'author'], login: ['login', 'lecturer-login', 'register', 'forgot', 'reset', 'welcome']};
+  const AREA = {about: ['about', 'faculty', 'testimonies', 'academics', 'policies'], programmes: ['programmes', 'programme'], admissions: ['admissions', 'apply', 'waitlist', 'prospectus', 'offer', 'track', 'scholarship', 'sponsor', 'group', 'join', 'finder', 'info'], free: ['free', 'donate', 'help', 'verify'], blog: ['blog', 'post', 'author'], learn: ['learn', 'course', 'handout', 'myrecord', 'certificate', 'pay'], login: ['login', 'lecturer-login', 'register', 'forgot', 'reset', 'welcome']};
   const slug = (location.hash.slice(1).split('/')[1] || '').split('?')[0];
   const pageArea = cur === 'page' ? (['faq', 'calendar', 'payments', 'study-groups'].includes(slug) ? 'admissions' : 'about') : null;
   const isOn = r => { const k = r.split('/')[0]; return pageArea ? k === pageArea : k === cur || (AREA[k] || []).includes(cur); };
@@ -294,9 +293,9 @@ P.paid = async ref => {
 P.learn = async () => {
   if (!need()) return; const [cs, apps] = await Promise.all([api('learn/courses'), api('applications/mine')]);
   ST.courses = cs; const review = apps.filter(a => a.status === 'submitted');
-  view(`<h1>My learning</h1>${cs.length || review.length ? '' : '<div class="card"><p>You are not enrolled yet.</p><a class="btn" href="#programmes">Choose a programme</a></div>'}
+  view(`<h1>My courses</h1>${cs.length || review.length ? '' : '<div class="card"><p>You are not enrolled yet.</p><a class="btn" href="#programmes">Choose a programme</a></div>'}
 ${cs.map(c => `<div class="card"><div class="row sp"><h3>${esc(c.title)}</h3>${tag(c.status)}</div><p class="muted small">${esc(c.level)}${c.attempt > 1 ? ' | attempt ' + c.attempt : ''}</p>
-${c.status === 'active' || c.status === 'completed' ? `<div class="prog"><i style="width:${c.total ? Math.round(c.done / c.total * 100) : 0}%"></i></div><p class="small muted">${c.done} of ${c.total} modules complete</p><p><a class="btn sm" href="#course/${c.id}">${c.status === 'completed' ? 'Open materials' : 'Continue'}</a> ${c.cert && c.cert.status === 'valid' ? `<a class="btn alt sm" href="#certificate/${c.id}">Certificate</a>` : ''}</p>` : ''}
+${c.status === 'active' || c.status === 'completed' ? `<div class="prog"><i style="width:${c.total ? Math.round(c.done / c.total * 100) : 0}%"></i></div><p class="small muted">${c.done} of ${c.total} courses done</p><p><a class="btn sm" href="#course/${c.id}">${c.status === 'completed' ? 'Open materials' : 'Continue'}</a> ${c.cert && c.cert.status === 'valid' ? `<a class="btn alt sm" href="#certificate/${c.id}">Certificate</a>` : ''}</p>` : ''}
 ${c.status === 'pending_payment' ? `<p>Tuition due: <b>${money(c.amount_due - c.amount_paid)}</b></p><a class="btn sm" href="#pay/${c.id}">Pay and start</a>` : ''}
 ${c.status === 'repeat' ? `<p>You may repeat this programme at ${cfg.repeat_percent}% of the fee.</p>${c.cert && c.cert.reason ? `<p class="small muted">Reason given: ${esc(c.cert.reason)}</p>` : ''}<a class="btn sm" href="#apply/${c.program_id}">Apply to repeat</a>` : ''}
 ${c.status === 'revoked' ? `<p class="err">Your admission was revoked.${c.note ? ' Reason: ' + esc(c.note) : ''} Please contact the school.</p>` : ''}</div>`).join('')}
@@ -321,34 +320,33 @@ P.dashboard = async () => {
   const first = String(d.call || d.name || '').normalize('NFD'), hr = new Date().getHours();
   const facts = [d.student_no ? `Student number <b>${esc(d.student_no)}</b>` : '', d.cgpa != null ? `cumulative GPA <b>${Number(d.cgpa).toFixed(2)}</b> of 5.00` : ''].filter(Boolean).join(', ');
   const head = `<div class="hello"><h1>Good ${hr < 12 ? 'morning' : hr < 17 ? 'afternoon' : 'evening'}, <bdi>${esc(first)}</bdi></h1>${facts ? `<p>${facts}.</p>` : ''}</div>`;
+  // one card per programme: progress, days left, and the single next thing to do. Everything else is on the programme page.
+  const left = p => { const o = p.own_plan, r = p.run || {};
+    if (p.status !== 'active') return '';
+    if (o) { const n = Math.round((Date.parse(o.end) - Date.parse(new Date().toISOString().slice(0, 10))) / 864e5); return n < 0 ? (o.closes ? 'Study days ended' : '') : n === 0 ? 'Last day today' : `${n} day${n === 1 ? '' : 's'} left`; }
+    return r.state === 'open' ? `${r.days_left} day${r.days_left === 1 ? '' : 's'} left` : r.state === 'before' ? `Opens ${fdate(p.run_start)}` : ''; };
   const one = p => {
-    const g = p.graduation, pr = p.progress, live = p.status === 'active' && !closed(p), go2 = `#course/${p.enrollment_id}`;
-    const nx = p.next_action, nextBox = live || p.balance ? `<div class="next"><p class="small muted">Your next step in ${esc(p.title)}</p><h2>${esc(nx ? nx.text : p.balance ? 'Pay your tuition to open your classes' : 'Continue your course')}</h2>${nx && nx.by ? `<p class="muted">Aim to finish this course by ${fdate(nx.by)}.</p>` : ''}<a class="btn cta" href="${p.balance && !live ? '#pay/' + p.enrollment_id : (nx && nx.href) || go2}">${p.balance && !live ? 'Pay ' + money(p.balance) : 'Continue'}</a></div>` : '';
-    return `${nextBox}<div class="card"><div class="row sp"><h2 style="margin:0">${esc(p.title)}</h2>${tag(p.status)}</div>
-<p class="muted small meta">${esc(p.level)}${p.department ? ', ' + esc(p.department) : ''}${p.faculty ? ', ' + esc(p.faculty) : ''}${p.attempt > 1 ? ', attempt ' + p.attempt : ''}</p>
-${runLine(p)}
-${p.probation ? `<p class="err"><b>You are on academic probation.</b> ${esc(p.probation_note)}</p>` : ''}
-<div class="figures"><div><b>${pr.pct}%</b><span>complete</span></div><div><b>${pr.done} of ${pr.total}</b><span>courses done</span></div>${p.gpa != null ? `<div><b>${Number(p.gpa).toFixed(2)}</b><span>GPA of 5.00</span></div>` : ''}${p.classification ? `<div><b style="font-size:18px">${esc(p.classification)}</b><span>standing</span></div>` : ''}</div>
-${bar(pr.pct, 'Programme progress')}
-${p.balance && live ? `<p class="note act">Tuition balance: <b>${money(p.balance)}</b> <a class="btn cta sm" href="#pay/${p.enrollment_id}">Pay</a></p>` : ''}
-<h3 style="margin-top:20px">Your courses</h3>
-${table((p.run_start || p.own_plan) && p.status === 'active' ? ['Course', 'Finish by', 'Status', 'Score', 'Grade'] : ['Course', 'Status', 'Score', 'Grade'], p.courses.map(c => [esc(c.title), ...((p.run_start || p.own_plan) && p.status === 'active' ? [c.target ? fdate(c.target) : ''] : []), c.done ? '<span class="tag green">Complete</span>' : '<span class="tag">Open</span>', c.score != null ? c.score + '%' : '', esc(c.grade || '')]))}
-${closed(p) ? '' : `<div class="grid" style="margin-top:18px"><div><h3>Assignments</h3>${p.assignments_pending.length ? `<p class="small muted">${p.assignments_todo} to do, ${p.assignments_waiting} being marked</p><ul>${p.assignments_pending.map(a => `<li>${esc(a.module)}: ${esc(a.title)} (${a.marks} marks) ${a.state === 'waiting' ? '<span class="tag">Waiting for marking</span>' : ''}</li>`).join('')}</ul>` : '<p class="muted small">Nothing pending.</p>'}</div>
-<div><h3>Exams to take</h3>${p.exams_open.length ? `<ul>${p.exams_open.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="small muted">You get your result straight after each exam.</p>` : '<p class="muted small">No exams waiting.</p>'}<p><button class="btn alt sm" data-act="defer" data-id="${p.enrollment_id}">Ask for more time on an exam</button></p></div></div>`}
-${p.deferments.length ? `<p class="small muted">${p.deferments.map(x => esc(x.course) + ': ' + x.status + (x.new_date ? ' until ' + fdate(x.new_date) : '')).join('; ')}</p>` : ''}
-${p.latest_results.length ? `<h3 style="margin-top:18px">Latest grades</h3>${table(['Course', 'Score', 'Grade'], p.latest_results.map(c => [esc(c.title), c.score != null ? c.score + '%' : '', esc(c.grade || '')]))}` : ''}
-${g ? `<h3 style="margin-top:18px">Graduation requirements</h3>${g.graduated ? '<p><span class="tag green">Graduated</span></p>' : `<p>${g.eligible ? '<span class="tag green">You are eligible to graduate</span>' : 'You still need to:'}</p>`}<ul>${g.requirements.map(r => `<li>${r.met ? '&#10003; ' : '&#9675; '}${!r.met && r.href ? `<a href="${esc(r.href)}">${esc(r.label)}</a>` : esc(r.label)}</li>`).join('')}</ul>${g.graduated ? '' : g.requirements.filter(r => !r.met && r.key === 'video').map(r => `<p class="note act">Before you graduate, record a short, honest video review of this programme. <a class="btn cta sm" href="${esc(r.href)}">${esc(r.label)}</a></p>`).join('')}${g.remaining_courses.length ? `<p class="small muted">Courses remaining: ${g.remaining_courses.map(c => esc(c.title)).join('; ')}</p>` : ''}` : ''}
-<div class="actions">${live || p.status === 'completed' ? `<a class="btn" href="${go2}">${p.status === 'completed' ? 'Open materials' : 'Open the course'}</a>` : ''}<a class="btn alt" href="#transcript">Transcript</a></div></div>`;
+    const g = p.graduation, pr = p.progress, nx = p.next_action, go2 = `#course/${p.enrollment_id}`, l = left(p);
+    const todo = g && !g.graduated ? g.requirements.filter(r => !r.met && r.key !== 'courses' && r.key !== 'tuition' && !(d.rules_pending && r.key === 'rules')) : [];
+    const step = p.status === 'completed' ? `<div class="nextstep done"><p class="eyebrow">Completed</p><p class="what">${g && g.graduated ? 'You have graduated. Well done.' : 'All done. Your certificate is being prepared.'}</p><a class="btn" href="${go2}">Open my materials</a></div>`
+      : nx ? `<div class="nextstep${nx.wait ? ' wait' : ''}"><p class="eyebrow">Your next step${nx.course ? ` <span>in ${esc(nx.course)}</span>` : ''}</p><p class="what">${esc(nx.text)}</p>${nx.by ? `<p class="small muted">Aim to finish this course by ${fdate(nx.by)}.</p>` : ''}${nx.href ? `<a class="btn cta" href="${esc(nx.href)}">${esc(nx.button || 'Continue')}</a>` : ''}</div>` : '';
+    return `<section class="pcard"><div class="phead"><div><p class="eyebrow">${esc(p.level)}${p.attempt > 1 ? `, attempt ${p.attempt}` : ''}</p><h2><a href="${go2}">${esc(p.title)}</a></h2></div>${p.status === 'active' ? '' : tag(p.status)}</div>
+${p.status === 'pending_payment' ? '' : `<div class="pline">${bar(pr.pct, 'Programme progress')}<p class="small"><b>${pr.done} of ${pr.total}</b> courses done${l ? ` <span class="sep">|</span> ${esc(l)}` : ''}${p.pace && p.pace.state === 'behind' ? ' <span class="tag amber">Behind</span>' : ''}</p></div>`}
+${p.probation ? `<p class="note err small"><b>Academic probation.</b> ${esc(p.probation_note)}</p>` : ''}
+${p.balance && p.status === 'active' ? `<p class="note small">Tuition balance: <b>${money(p.balance)}</b> <a href="#pay/${p.enrollment_id}">Pay now</a></p>` : ''}
+${step}
+${todo.length ? `<div class="also"><p class="small muted">Also needed before you graduate:</p><ul>${todo.map(r => `<li>${r.href ? `<a href="${esc(r.href)}">${esc(r.label)}</a>` : esc(r.label)}</li>`).join('')}</ul></div>` : ''}
+<p class="plinks small">${p.status === 'pending_payment' ? '' : `<a href="${go2}">Open the programme</a>`}${p.status === 'pending_payment' ? '' : ' <span class="sep">|</span> '}<a href="#transcript">Transcript</a></p></section>`;
   };
   const free = (cfg.site && cfg.site.free) || null;
   const empty = `<div class="next"><h2>Choose where to begin</h2><p>You have an account but no programme yet. Most students start with one of these.</p></div><div class="start">
 ${free ? `<div class="card"><h3>Begin free</h3><p>${esc(free.title)}. No fee. Apply in a few minutes.</p><p><a class="btn" href="#free">See the free course</a></p></div>` : ''}
 <div class="card"><h3>Find my course</h3><p>Three questions and we point you to the right programme for your service.</p><p><a class="btn alt" href="#finder">Help me choose</a></p></div>
 <div class="card"><h3>Apply for a programme</h3><p>Certificates and diplomas for workers, leaders and pastors.</p><p><a class="btn cta" href="#programmes">See the programmes</a></p></div></div>`;
-  const rulesBox = d.rules_pending ? `<div class="next"><p class="small muted">Required for graduation</p><h2>Read and accept the Student Rules and Regulations</h2><p class="muted">They are part of your training, and keeping them is part of what qualifies you to graduate.</p><a class="btn cta" href="#rules">Read the rules</a></div>` : '';
-  view(`${head}${rulesBox}${d.programmes.map(one).join('') || empty}<p class="small muted" style="margin-top:24px">How the school works: <a href="#academics">academic structure</a> and <a href="#policies">policies</a>.</p>`);
+  const rulesBox = d.rules_pending ? `<div class="remind"><p><b>Read and accept the Student Rules.</b> It is needed before you graduate and takes about five minutes.</p><a class="btn sm" href="#rules">Read the rules</a></div>` : '';
+  view(`${head}${rulesBox}<div class="plist">${d.programmes.map(one).join('') || empty}</div><p class="small muted" style="margin-top:24px">How the school works: <a href="#academics">academic structure</a> and <a href="#policies">policies</a>.</p>`);
 };
-A.defer = t => { const p = ST.dash.programmes.find(x => x.enrollment_id == t.dataset.id); modal('Ask to defer an exam', `<form data-form="defer"><input type="hidden" name="enrollment_id" value="${p.enrollment_id}">${sel('module_id', 'Course', p.courses.filter(c => !c.done).map(c => [c.id, c.title]))}${fld('reason', 'Why do you need to defer?', {area: 1, req: 1})}<p class="small muted">Read the Examination Policy first. We will reply by email.</p><p><button class="btn">Send request</button></p></form>`); };
+A.defer = t => { const p = (ST.dash && ST.dash.programmes.find(x => x.enrollment_id == t.dataset.id)) || ((c => c && {enrollment_id: c.id, courses: c.modules})((ST.courses || []).find(x => x.id == t.dataset.id))); modal('Ask to defer an exam', `<form data-form="defer"><input type="hidden" name="enrollment_id" value="${p.enrollment_id}">${sel('module_id', 'Course', p.courses.filter(c => !c.done).map(c => [c.id, c.title]))}${fld('reason', 'Why do you need to defer?', {area: 1, req: 1})}<p class="small muted">Read the Examination Policy first. We will reply by email.</p><p><button class="btn">Send request</button></p></form>`); };
 F.defer = async d => { await api('learn/deferment', 'POST', {enrollment_id: +d.enrollment_id, module_id: +d.module_id, reason: d.reason}); closeModal(); toast('Request sent.'); render(); };
 // the public academic structure
 P.academics = async () => {
@@ -356,22 +354,38 @@ P.academics = async () => {
   view(`<h1>Academic structure</h1><p class="muted">Every programme lasts 21 days, and we open six intakes a year. You join one intake, study inside it and see your result straight after each exam.</p>
 ${s.faculties.map(f => `<div class="card"><h2>${esc(f.name)}</h2><p class="muted">${esc(f.description)}</p>${f.departments.map(d => `<h3>${esc(d.name)}</h3><p class="small muted">${esc(d.description)}</p>${d.programmes.length ? `<ul>${d.programmes.map(p => `<li><a href="#programme/${p.id}">${esc(p.title)}</a> <span class="muted small">(${esc(p.level)}, ${p.courses} courses)</span></li>`).join('')}</ul>` : ''}`).join('')}</div>`).join('')}`);
 };
+// the programme page: the courses as a numbered path. Only the current course is open; inside it the handouts,
+// the reflection and the exam follow one another, and the last step finishes the course.
+const stepNote = (m, c, cur) => {
+  if (m.done) return m.quiz_best != null ? `Done. Best exam score ${m.quiz_best}%${c.grading === 'exam_only' ? ` (${gradeWord(m.quiz_best)})` : ''}` : 'Done';
+  if (c.status !== 'active') return '';
+  if (m === cur) { const l = m.lc; if (l && l.total) return `Current course. ${l.finished} of ${l.total} handouts read`; return m.block ? `Current course. ${m.block}` : 'Current course. Everything is in. Finish it below.'; }
+  return 'Not started yet';
+};
 P.course = async id => {
-  if (!need()) return; const cs = await api('learn/courses'); ST.courses = cs; const c = cs.find(x => x.id == id);
-  if (!c) return view('<div class="card"><p class="err">Course not found.</p></div>');
-  if (!c.modules && c.locked) return view(`<p><a href="#learn">&larr; My learning</a></p><div class="card"><h1>${esc(c.title)}</h1>${runLine(c)}<p>${c.locked === 'before' ? 'Your classes open when your intake starts.' : 'Your intake is over, so the classes are closed.'}</p></div>`);
-  if (!c.modules) return view(`<div class="card"><p>This course is not open yet (${esc(c.status.replace('_', ' '))}).</p><a class="btn" href="#learn">Back</a></div>`);
-  view(`<p><a href="#learn">&larr; My learning</a></p><h1>${esc(c.title)}</h1><div class="prog"><i style="width:${c.total ? Math.round(c.done / c.total * 100) : 0}%"></i></div><p class="muted small">${c.done} of ${c.total} modules complete. Pass mark ${c.pass_mark}%.</p>
-${c.status === 'completed' ? `<div class="note">You have graduated. All your materials stay open to you. ${c.cert && c.cert.status === 'valid' ? `<a href="#certificate/${c.id}">View certificate</a>` : ''}</div>` : (c.done === c.total && c.total ? '<div class="note">All modules done. Your certificate will be issued after the school confirms your results.</div>' : '')}
-${c.cert && c.cert.status === 'denied' ? `<div class="note err">Certificate not issued: ${esc(c.cert.reason)}</div>` : ''}
-${c.modules.map((m, i) => `${m.term && (i === 0 || c.modules[i - 1].term !== m.term) ? `<h2>${esc(m.term)}</h2>` : ''}<details class="mod" data-id="${m.id}" ${!m.done && c.modules.find(x => !x.done) === m ? 'open' : ''}><summary><span>${m.pos}. ${esc(m.title)}${m.credits ? ` <span class="small muted">(${m.credits} credit${m.credits == 1 ? '' : 's'})</span>` : ''}</span>${m.done ? '<span class="tag green">Done</span>' : ''}</summary><div class="in">
-${m.notes ? md(m.notes) : ''}
-<div class="row">${m.has_pdf ? `<button class="btn sm" data-act="read" data-id="${m.id}">Read handout</button>` : ''}${m.video ? `<button class="btn alt sm" data-act="watch" data-src="${esc(m.video)}">Watch video</button>` : ''}${m.live ? `<a class="btn alt sm" href="${esc(m.live)}" target="_blank" rel="noopener">Join live class</a>` : ''}</div>
-<div class="vbox"></div>${m.audio ? `<audio controls controlsList="nodownload noplaybackrate" preload="none" src="/api/files/audio/${m.id}"></audio>` : ''}
+  if (!need()) return; const [eid, focus] = String(id).split('/'); const cs = await api('learn/courses'); ST.courses = cs; const c = cs.find(x => x.id == eid);
+  if (!c) return view('<div class="card"><p class="err">Programme not found.</p><p><a href="#dashboard">Back to the dashboard</a></p></div>');
+  const back = '<p class="crumb"><a href="#dashboard">&larr; Dashboard</a></p>';
+  if (!c.modules && c.locked) return view(`${back}<div class="card"><h1>${esc(c.title)}</h1>${runLine(c)}<p>${c.locked === 'before' ? 'Your classes open when your intake starts.' : 'Your intake is over, so the classes are closed.'}</p></div>`);
+  if (!c.modules) return view(`${back}<div class="card"><h1>${esc(c.title)}</h1><p>This programme is not open yet (${esc(c.status.replace('_', ' '))}).</p>${c.status === 'pending_payment' ? `<a class="btn cta" href="#pay/${c.id}">Pay my tuition</a>` : ''}</div>`);
+  const cur = c.modules.find(x => !x.done), pct = c.total ? Math.round(c.done / c.total * 100) : 0, g = c.graduation;
+  const openId = focus ? Number(focus) : cur && cur.id;
+  const mats = m => [m.has_pdf ? `<button class="btn alt sm" data-act="read" data-id="${m.id}">Read the handout</button>` : '', m.video ? `<button class="btn alt sm" data-act="watch" data-src="${esc(m.video)}">Watch the video</button>` : '', m.live ? `<a class="btn alt sm" href="${esc(m.live)}" target="_blank" rel="noopener">Join the live class</a>` : ''].join('');
+  const inner = m => `${m.notes ? `<div class="notes">${md(m.notes)}</div>` : ''}${mats(m) ? `<div class="row">${mats(m)}</div>` : ''}<div class="vbox"></div>${m.audio ? `<audio controls controlsList="nodownload noplaybackrate" preload="none" src="/api/files/audio/${m.id}"></audio>` : ''}
 ${examBlock(m, c)}
-<p><button class="btn alt sm" data-act="qa" data-id="${m.id}">Questions and answers</button></p><div class="qabox"></div>
-${c.status === 'active' ? `<p><button class="btn sm ${m.done ? 'alt' : ''}" data-act="done" data-id="${m.id}">${m.done ? 'Mark as not done' : 'Mark module complete'}</button></p>` : ''}
-</div></details>`).join('')}`);
+${c.status === 'active' && !m.done ? (m.block ? '' : `<div class="finish"><p><b>Everything for this course is in.</b> Finish it to move on to the next one.</p><button class="btn cta" data-act="done" data-id="${m.id}">Finish this course</button></div>`) : ''}
+<p class="small coursefoot"><button class="linkbtn" data-act="qa" data-id="${m.id}">Questions and answers</button>${c.status === 'active' && m.done ? ' <span class="sep">|</span> <button class="linkbtn" data-act="done" data-id="' + m.id + '">Mark as not done</button>' : ''}</p><div class="qabox"></div>`;
+  view(`${back}<p class="eyebrow">${esc(c.level || '')}</p><h1>${esc(c.title)}</h1>
+<div class="pline">${bar(pct, 'Programme progress')}<p class="small"><b>${c.done} of ${c.total}</b> courses done. Pass mark ${c.pass_mark}%.</p></div>
+${runLine(c)}
+${c.status === 'completed' ? `<div class="note">You have graduated. All your materials stay open to you. ${c.cert && c.cert.status === 'valid' ? `<a href="#certificate/${c.id}">View your certificate</a>` : ''}</div>` : (c.done === c.total && c.total ? '<div class="note">All courses are done. Your certificate is issued once the school confirms your results.</div>' : '')}
+${c.cert && c.cert.status === 'denied' ? `<div class="note err">Certificate not issued: ${esc(c.cert.reason)}</div>` : ''}
+<div id="howto"></div>
+<h2 class="pathhead">Your courses</h2>
+<ol class="path">${c.modules.map((m, i) => `${m.term && (i === 0 || c.modules[i - 1].term !== m.term) ? `<li class="term">${esc(m.term)}</li>` : ''}<li class="step ${m.done ? 'done' : m === cur ? 'now' : 'later'}" id="m${m.id}"><details class="mod" data-id="${m.id}" ${m.id === openId ? 'open' : ''}><summary><span class="dot" aria-hidden="true">${m.done ? '&#10003;' : m.pos}</span><span class="st"><b>${esc(m.title)}</b><small>${esc(stepNote(m, c, cur))}</small></span></summary><div class="in">${inner(m)}</div></details></li>`).join('')}</ol>
+${g ? `<section class="card grad"><h2>Before you graduate</h2>${g.graduated ? '<p><span class="tag green">Graduated</span></p>' : g.eligible ? '<p><span class="tag green">You are ready to graduate</span></p>' : ''}<ul class="checks">${g.requirements.map(r => `<li class="${r.met ? 'met' : ''}"><span aria-hidden="true">${r.met ? '&#10003;' : '&#9675;'}</span> ${!r.met && r.href ? `<a href="${esc(r.href)}">${esc(r.label)}</a>` : esc(r.label)}${r.met ? '<span class="sr"> (done)</span>' : ''}</li>`).join('')}</ul></section>` : ''}
+<p class="small plinks"><a href="#transcript">Transcript</a>${c.status === 'active' && c.modules.some(m => !m.done && m.test_ready) ? ` <span class="sep">|</span> <button class="linkbtn" data-act="defer" data-id="${c.id}">Ask for more time on an exam</button>` : ''}${(c.deferments || []).length ? `<br>${c.deferments.map(x => esc(x.course) + ': ' + esc(x.status) + (x.new_date ? ' until ' + fdate(x.new_date) : '')).join('; ')}` : ''}</p>`);
+  if (focus) { const el = document.getElementById('m' + focus); if (el) el.scrollIntoView({block: 'start'}); }
 };
 A.watch = t => { t.closest('.in').querySelector('.vbox').innerHTML = `<div class="video"><iframe src="${esc(t.dataset.src)}" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Lecture video"></iframe></div>`; t.hidden = true; };
 const findMod = id => { for (const c of ST.courses || []) for (const m of c.modules || []) if (m.id == id) return m; };
@@ -379,7 +393,7 @@ const gradeWord = p => p >= 80 ? 'Distinction' : p >= 70 ? 'Credit' : p >= 60 ? 
 function examBlock(m, c) {
   const open = c.status === 'active', exam = c.grading === 'exam_only';
   if (!m.test_ready) return `<div class="note">The exam for this course is not ready yet. Your lecturer will add it.</div>`;
-  let h = `<div class="card" style="margin:10px 0"><h4>${exam ? 'Digital exam' : 'Exam and assignments'}</h4>`;
+  let h = `<div class="card substep" style="margin:10px 0"><h4>${c.lc ? `<span class="n">${m.lc && m.lc.reflect !== false ? 3 : 2}</span> ` : ''}${exam ? 'Take the exam' : 'Exam and assignments'}</h4>`;
   h += `<p class="small">Exam${exam ? '' : ' (60 marks)'}: ${m.quiz_best != null ? (exam ? `best score ${m.quiz_best}% (${gradeWord(m.quiz_best)})` : `best ${m.exam_marks} out of ${m.exam_max} (${m.quiz_best}%)`) + `, ${m.quiz_tries} attempt${m.quiz_tries == 1 ? '' : 's'}` : 'not taken yet'} <button class="btn alt sm" data-act="quiz" data-id="${m.id}" ${open ? '' : 'hidden'}>${m.quiz_tries ? 'Retake exam' : 'Take exam'}</button></p>`;
   if (exam) h += `<p class="small muted">The system marks and grades this exam for you straight away. When you finish every course you receive a certificate of attendance.</p>`;
   for (const a of m.assignments) h += `<details class="small" style="margin:6px 0"><summary><b>Assignment ${a.no}: ${esc(a.title)}</b> (${a.marks} marks) ${a.best != null ? `<span class="tag green">${a.best} / ${a.marks}</span>` : a.pending ? '<span class="tag amber">Waiting to be graded</span>' : '<span class="tag">Not submitted</span>'}</summary><div style="margin-top:6px">${md(a.brief)}<button class="btn alt sm" data-act="work" data-id="${m.id}" data-no="${a.no}" ${open && !a.pending ? '' : 'hidden'}>${a.tries ? 'Submit again' : 'Submit'} assignment ${a.no}</button></div></details>`;

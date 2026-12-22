@@ -364,3 +364,65 @@ input,select,textarea{scroll-margin-top:110px}
 .mdtable th{background:var(--band);color:var(--ink)}
 .mdtable td:empty::after{content:"\00a0";display:inline-block;min-height:1.6em}
 .mdtable tr:last-child td{border-bottom:0}
+/* the student dashboard: one card per programme with the single next step */
+.plist{display:grid;gap:18px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.pcard .phead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pcard h2{margin:2px 0 0;font-size:22px;line-height:1.25}.pcard h2 a{color:var(--pri);text-decoration:none}.pcard h2 a:hover{text-decoration:underline}
+.eyebrow{margin:0;font:600 12.5px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.eyebrow span{text-transform:none;letter-spacing:0;font-weight:500}
+.pline{margin:12px 0 4px}.pline .prog{margin:0 0 6px}.pline p{margin:0}
+.sep{color:var(--line);margin:0 4px}
+.nextstep{margin:16px 0 0;padding:16px 18px;border-left:3px solid var(--burg);background:var(--band)}
+.nextstep.wait{border-left-color:var(--mute)}.nextstep.done{border-left-color:var(--ok)}
+.nextstep .what{font:600 19px/1.35 var(--serif);color:var(--ink);margin:4px 0 6px}
+.nextstep .btn{margin-top:6px}
+.also{margin:14px 0 0}.also p{margin:0 0 4px}.also ul{margin:0;padding-left:20px}.also li{margin:2px 0}
+.plinks{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.remind{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;margin:0 0 18px;border:1px solid var(--warn);border-radius:var(--r);background:var(--card)}
+.remind p{margin:0}
+@media (max-width:640px){.pcard{padding:16px}.nextstep{padding:14px}.nextstep .btn{display:block;width:100%;text-align:center}.pcard h2{font-size:20px}}
+/* the programme page: the courses as a numbered path */
+.crumb{margin:0 0 10px}
+.pathhead{margin:26px 0 10px;font-size:20px}
+.path{list-style:none;margin:0;padding:0;position:relative}
+.path .term{font:600 13px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}
+.path .step{position:relative;padding-left:0}
+.path details.mod{margin-bottom:10px}
+.path details.mod>summary{align-items:center;justify-content:flex-start;gap:14px;list-style:none;min-height:56px}
+.path details.mod>summary::-webkit-details-marker{display:none}
+.path details.mod>summary::after{content:"";margin-left:auto;flex:none;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin-right:4px}
+.path details.mod[open]>summary::after{transform:rotate(-135deg)}
+.path .dot{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 14px/1 var(--sans);border:2px solid var(--line);color:var(--mute);background:var(--card)}
+.path .done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.path .now .dot{border-color:var(--burg);color:var(--burg)}
+.path .now details.mod{border-color:var(--burg);border-left-width:3px}
+.path .st{display:flex;flex-direction:column;gap:2px;min-width:0}
+.path .st b{font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.path .st small{font-weight:400;font-size:13.5px;color:var(--mute)}
+.path .later .st b{color:var(--mute)}
+.path details.mod .in{padding:2px 16px 16px 62px}
+.path .notes{margin-bottom:8px}
+.substep h4{display:flex;align-items:center;gap:8px}
+.substep .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pri);color:var(--onpri);font:600 12px/1 var(--sans)}
+.finish{margin:12px 0;padding:14px 16px;background:var(--band);border-left:3px solid var(--ok)}
+.finish p{margin:0 0 10px}
+.coursefoot{margin:12px 0 0;color:var(--mute)}
+.howto{margin:12px 0 4px}.howto summary{cursor:pointer;font-weight:600;color:var(--pri);min-height:44px;display:flex;align-items:center}
+.toollinks{margin:4px 0 0}
+.grad{margin-top:24px}.grad h2{margin-top:0;font-size:20px}
+.checks{list-style:none;padding:0;margin:8px 0 0}.checks li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.checks li:last-child{border-bottom:0}
+.checks li span{flex:none;width:18px;color:var(--mute)}.checks li.met span{color:var(--ok);font-weight:700}
+@media (max-width:640px){.path details.mod .in{padding:2px 14px 14px}.path details.mod>summary{padding:12px 14px;gap:12px}.finish .btn{display:block;width:100%;text-align:center}}
+/* the top of a handout, as in the printed handouts: the logo, the blue band, blue headings */
+:root{--hblue:#2f3293;--hblue-ink:#2f3293}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hblue-ink:#b9bbf2}}
+:root[data-theme="dark"]{--hblue-ink:#b9bbf2}
+.hhead{margin:6px 0 22px;text-align:center}
+.hlogo2{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 14px;background:var(--hblue)}
+.hband{background:var(--hblue);color:#fff;text-align:left;padding:16px 18px;border-radius:2px;display:flex;flex-direction:column;gap:3px;font:600 14px/1.45 var(--sans)}
+.hband b{font-size:18px;letter-spacing:.01em;margin-bottom:2px}
+.hband span{overflow-wrap:anywhere}
+h1.htitle{color:var(--hblue-ink)}
+.lcsec h2,.lcsec h3{color:var(--hblue-ink)}
+@media (max-width:640px){.hlogo2{width:80px;height:80px}.hband{padding:14px}.hband b{font-size:16.5px}}
