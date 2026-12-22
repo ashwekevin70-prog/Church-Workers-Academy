@@ -8,7 +8,7 @@ import {bad, v, setting, setSetting, saveStream, rid, now, Raw, intOr, audit, th
 import {notify} from '../lib/mail.js';
 import {activeEnr, canProg, examLive, hasAccess} from '../lib/domain.js';
 import {handoutText} from '../lib/exams.js';
-import {LC, words, lcOn, sectionsOf, sectionTitle, handoutsOfModule, handoutsOfProgram, checkpointsOf, opts, readState, stateRow, responseOf, reflectionOf, canOpen, courseChecks, quizGate, windowEnd} from '../lib/checks.js';
+import {LC, words, lcOn, sectionsOf, sectionTitle, handoutsOfModule, handoutsOfProgram, checkpointsOf, opts, readState, stateRow, responseOf, reflectionOf, canOpen, courseChecks, quizGate, windowEnd, drawExam} from '../lib/checks.js';
 import {todayISO} from '../lib/runs.js';
 import {logEvent} from '../lib/activity.js';
 
@@ -132,17 +132,20 @@ export default function (r) {
   r('POST', 'lc/quiz/:id/start', 'any', c => {
     throttle('lcq:' + c.u.id, 20, 600e3);
     const m = get('SELECT m.*,p.lc FROM modules m JOIN programs p ON p.id=m.program_id WHERE m.id=?', Number(c.p[0])); if (!m || !examLive(m)) bad('There is no quiz here yet', 404);
-    const e = activeEnr(c.u.id, m.program_id), gate = quizGate(e, m, m); if (gate) bad(gate, 403);
+    const e = activeEnr(c.u.id, m.program_id);
+    // a quiz whose time ran out counts as an attempt with no answers, dated at its deadline (a retake wait counts from then)
+    tx(() => { for (const s of all('SELECT * FROM quiz_sessions WHERE enrollment_id=? AND module_id=? AND finished=0', e.id, m.id)) if (s.deadline && Date.now() > s.deadline + 90e3) {
+      run('UPDATE quiz_sessions SET finished=1 WHERE id=?', s.id); run('INSERT INTO quiz_attempts(enrollment_id,module_id,pct,created) VALUES(?,?,0,?)', e.id, m.id, new Date(s.deadline).toISOString().slice(0, 19).replace('T', ' ')); } });
+    const gate = quizGate(e, m, m); if (gate) bad(gate, 403);
     const max = intOr(setting('quiz_attempts', '3'), 3, 1, 20);
     return tx(() => {
-      // an unfinished quiz still inside its time is picked up again; one whose time ran out counts as an attempt with no answers
+      // an unfinished quiz still inside its time is picked up again
       for (const s of all('SELECT * FROM quiz_sessions WHERE enrollment_id=? AND module_id=? AND finished=0', e.id, m.id)) {
-        if (s.deadline && Date.now() > s.deadline + 90e3) { run('UPDATE quiz_sessions SET finished=1 WHERE id=?', s.id); run('INSERT INTO quiz_attempts(enrollment_id,module_id,pct) VALUES(?,?,0)', e.id, m.id); }
-        else return {session_id: s.id, deadline: s.deadline, minutes: m.quiz_minutes, questions: pj(s.items, []).map((q, i) => ({i, q: q.q, options: q.options})), resumed: true};
+        return {session_id: s.id, deadline: s.deadline, minutes: m.quiz_minutes, questions: pj(s.items, []).map((q, i) => ({i, q: q.q, options: q.options})), resumed: true};
       }
       const n = get('SELECT COUNT(*) n FROM quiz_attempts WHERE enrollment_id=? AND module_id=?', e.id, m.id).n;
       if (n >= max) bad(`You have used all ${max} attempts for this quiz. Ask your lecturer for another chance.`);
-      const bank = pj(m.quiz, []), pick = shuffle(bank).slice(0, m.quiz_draw > 0 ? m.quiz_draw : bank.length);
+      const pick = drawExam(pj(m.quiz, []), m.quiz_draw, shuffle);
       const items = pick.map(q => ({q: String(q.q || ''), options: Array.isArray(q.options) ? shuffle(q.options.map(String)) : undefined, answer: q.answer}));
       const deadline = m.quiz_minutes > 0 ? Date.now() + m.quiz_minutes * 6e4 : 0;
       const id = Number(run('INSERT INTO quiz_sessions(enrollment_id,module_id,items,started,deadline) VALUES(?,?,?,?,?)', e.id, m.id, JSON.stringify(items), now(), deadline).lastInsertRowid);

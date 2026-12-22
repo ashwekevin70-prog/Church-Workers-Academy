@@ -1,6 +1,8 @@
 # FREE 101 exam bank. Each question: "number answer-letter question", then its four choices A to D.
 # Students never see the answer letters. The portal shuffles the choices for each student.
+# "@group:" starts the questions of one handout, so the draw takes the same number from each.
 
+@group: Handout 1
 1 D According to 1 Corinthians 1:26, how many wise, mighty and noble people are called?
 A None at all
 B Only the wise
@@ -79,6 +81,7 @@ B He is right, because grace covers everything
 C He is wrong, because only educated people may serve
 D He is right, because only the Pastor's work must be excellent
 
+@group: Handout 2
 14 B Where was Moses when God called him at the burning bush?
 A In Pharaoh's palace
 B Keeping the flock of Jethro at the back of the desert
@@ -157,6 +160,7 @@ B God is not limited by numbers; He delivered Israel with 300 men
 C Bring in people who are not members to fill the gap
 D Cancel the department's part in the convention
 
+@group: Handout 3
 27 D What do Jesus' words "Follow me, and I will make you fishers of men" teach?
 A Fishing is a sinful occupation
 B The disciples were already qualified
@@ -235,6 +239,7 @@ B Judas, who betrayed Jesus
 C Gideon, whose ephod became a snare
 D Eliab, who mocked David
 
+@group: Handout 4
 40 D A sister who runs a tailoring business asks how she can serve God when she is "only a tailor." Which answer fits Handout 3?
 A Only full-time ministers can truly serve God
 B She should wait until she retires

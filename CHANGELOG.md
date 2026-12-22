@@ -2,6 +2,13 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### FREE 102 Introduction to Christian Service is live
+- FREE 102 is now open in the free programme with its five handouts (Handouts 5 to 9: Saved to Serve, Service as Worship, How to Serve, They Served, The Reward of Service), three checkpoint questions in each, and a daily response question for each.
+- The FREE 102 exam draws 25 of its 65 questions and gives 30 minutes. The pass mark is 85%.
+- Each sitting now takes the same number of questions from each handout: 5 from each in FREE 101 and in FREE 102. In FREE 102 at least one of the 5 is a scenario question.
+- A retake now waits 2 hours after the last attempt, as the FREE 102 exam paper sets out. The student sees how long is left. A sitting that ran out of time counts from its end time. The number of attempts still comes from the quiz attempts setting (3: the first and two more).
+- On the live site FREE 102 is added once on the next start. Students already in the free course keep their days and see FREE 102 straight away. The programme description changes to "FREE 101 and FREE 102 are open now" only if nobody has edited it. FREE 103 to 105 will be added the same way.
+
 ### The new free programme: 7 days, FREE 101 live
 - The free programme now follows the plan "Introduction to Serving in the Local Church": five courses, FREE 101 to FREE 105. FREE 101 Why God Calls Ordinary People to Serve is live with its four handouts, three checkpoint questions in each, and a daily response question for each. FREE 102 to 105 open as they are added.
 - The handouts and the exam bank are plain text files in lib/free/, so they are easy to read and correct.
