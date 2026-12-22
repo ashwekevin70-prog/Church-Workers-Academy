@@ -2,6 +2,10 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Only the school gives fresh study days
+- The Start again button is gone. When a free-course student's 7 days end, the dashboard tells them their work is kept and to contact the school if they need more time.
+- On the student's admin page, an ended free course shows "Give fresh study days". It starts a new 7 days from today, keeps what they finished, and emails the student.
+
 ### Handout 21 names the right certificate
 - Handout 21 now says the free course gives a certificate of attendance, the same as the certificate itself. The live handout is changed only if nobody has edited that sentence.
 

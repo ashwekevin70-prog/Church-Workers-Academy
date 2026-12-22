@@ -5,6 +5,7 @@ import {bad, v, isEmail, isUrl, setting, setSetting, hashPw, makeToken, saveStre
 import {notify, notifyMany, mailEnabled, mailVia, sesLastError, sesOn, sesTest} from '../lib/mail.js';
 import {pushTo} from '../lib/push.js';
 import {scope, canProg, staffIds, newEnrollment, awardLine, giveAward, applyIntakeAward, awardUsed, validQuiz, validAssignments, assignmentsOf, progressOf, tryIssue, newPayment, settle, recipients, pushIds, feeFor, firstPart} from '../lib/domain.js';
+import {windowEnd, LC} from '../lib/checks.js';
 import {classesLine, runsOn, upcomingRuns, findRun, anyRun, runState, runLabel, runPattern, validPattern, joinDays, todayISO} from '../lib/runs.js';
 import {bust} from './auth.js';
 import {paceOf} from './growth.js';
@@ -78,10 +79,19 @@ export default function (r) {
   });
   r('GET', 'staff/students/:id', STAFFD, c => {
     const id = Number(c.p[0]), u = get('SELECT id,name,known_as,email,student_no,phone,country,church,created,email_verified,active,removed_at,removed_reason FROM users WHERE id=?', id); if (!u) bad('Not found', 404);
-    const enr = all(`SELECT e.*,p.title,cert.serial,cert.status AS cert_status,cert.reason AS cert_reason FROM enrollments e JOIN programs p ON p.id=e.program_id LEFT JOIN certificates cert ON cert.enrollment_id=e.id WHERE e.user_id=?${scope(c.u, 'e.program_id')} ORDER BY e.id DESC`, id).map(e => { const pr = progressOf(e.id, e.program_id); return {...e, ...pr, review: (get('SELECT id,status FROM video_reviews WHERE enrollment_id=?', e.id) || null), pace: paceOf(e, pr.total, pr.done), mentor: e.mentor_id ? (get('SELECT name FROM users WHERE id=?', e.mentor_id) || {}).name || null : null}; });
+    const enr = all(`SELECT e.*,p.title,cert.serial,cert.status AS cert_status,cert.reason AS cert_reason FROM enrollments e JOIN programs p ON p.id=e.program_id LEFT JOIN certificates cert ON cert.enrollment_id=e.id WHERE e.user_id=?${scope(c.u, 'e.program_id')} ORDER BY e.id DESC`, id).map(e => { const pr = progressOf(e.id, e.program_id); return {...e, ...pr, window_end: windowEnd(e), review: (get('SELECT id,status FROM video_reviews WHERE enrollment_id=?', e.id) || null), pace: paceOf(e, pr.total, pr.done), mentor: e.mentor_id ? (get('SELECT name FROM users WHERE id=?', e.mentor_id) || {}).name || null : null}; });
     if (c.u.role !== 'admin' && !enr.length) bad('This is not open to your account. If you think it should be, please contact the school.', 403);
     return {user: u, enrollments: enr, docs: all('SELECT id,orig,mime FROM user_docs WHERE user_id=?', id),
       payments: c.u.role === 'admin' ? all('SELECT kind,amount,ref,status,provider,created,paid_at FROM payments WHERE user_id=? ORDER BY id DESC', id) : []};
+  });
+  // the free course's days have ended: only the school gives a fresh study period (finished work is kept)
+  r('POST', 'admin/enrollments/:id/fresh-days', ADMIN, c => {
+    const e = get("SELECT e.* FROM enrollments e WHERE e.id=? AND e.status='active'", Number(c.p[0])); if (!e) bad('Not found', 404);
+    const w = windowEnd(e); if (!w) bad('This programme has no study-day limit', 409); if (todayISO() <= w) bad('This student still has study days left', 409);
+    run('UPDATE enrollments SET activated=? WHERE id=?', now(), e.id); audit(c.u.id, 'fresh-days', 'enr:' + e.id);
+    const u = get('SELECT id,name,email FROM users WHERE id=?', e.user_id), s = LC({id: e.program_id}), p = get('SELECT title FROM programs WHERE id=?', e.program_id);
+    notify(u, 'Your study days have started again', `The school has given you a fresh ${s.window} days for ${p.title}, starting today. What you finished before is kept, so carry on from where you stopped.`, {text: 'Carry on', url: BASE + '/#dashboard'});
+    return {ok: true, window_end: windowEnd(get('SELECT * FROM enrollments WHERE id=?', e.id))};
   });
   r('POST', 'admin/enrollments/:id/revoke', ADMIN, c => {
     const e = enrOr404(c.p[0]), reason = v(c.b.reason, 500); if (!reason) bad('Give a reason');

@@ -52,15 +52,6 @@ export default function (r) {
     const enr = approve(get('SELECT * FROM applications WHERE id=?', appId));
     return {enrollment_id: enr.id, status: enr.status};
   });
-  // a fresh study window for a free programme whose days have ended; finished work is kept
-  r('POST', 'free/restart', 'any', c => {
-    throttle('fr:' + c.u.id, 5, 3600e3);
-    const e = get("SELECT e.* FROM enrollments e JOIN programs p ON p.id=e.program_id WHERE e.id=? AND e.user_id=? AND e.status='active' AND p.fee=0", Number(c.b.enrollment_id), c.u.id);
-    if (!e) bad('Not found', 404);
-    const w = windowEnd(e); if (!w || todayISO() <= w) bad('Your study days have not ended yet', 409);
-    run('UPDATE enrollments SET activated=? WHERE id=?', now(), e.id); logEvent(c.u, 'free_restart', 'A fresh study period', {ref: 'enrollment:' + e.id, ip: c.ip});
-    return {ok: true};
-  });
   // ----- apply: qualify, then pay -----
   r('POST', 'applications', 'any', c => {
     const u = c.u, b = c.b; throttle('ap:' + u.id, 12, 3600e3);

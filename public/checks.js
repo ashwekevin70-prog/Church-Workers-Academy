@@ -32,7 +32,7 @@ wrap('course', async id => {
     const box = document.querySelector(`details.mod[data-id="${m.id}"] .in`); if (!box || !m.lc) continue;
     const l = m.lc, next = l.handouts.find(x => !x.read || !x.response);
     let h = `<div class="card" style="margin:10px 0"><h4>Handouts</h4><p class="small muted">${l.finished} of ${l.total} read, ${l.responses} of ${l.total} daily responses sent.</p>`;
-    if (l.closed) h += `<p class="small err">Your study days ended on ${fdate(l.window_end)}. The handouts and exam are closed. Use Start again on your dashboard for a fresh start.</p>`;
+    if (l.closed) h += `<p class="small err">Your study days ended on ${fdate(l.window_end)}. The handouts and exam are closed. What you finished is kept. If you need more time, <a href="#contact">contact the school</a>.</p>`;
     if (!l.total) h += `<p class="small muted">This course has no handouts in sections yet. Study the lesson notes and materials below${l.reflect === false ? '' : ', then send your reflection when you finish'}.</p>`;
     h += `<ol class="lclist">${l.handouts.map(x => {
       const st = x.read && x.response ? `<span class="tag green">Done</span>${x.response === 'not_done' ? ' <span class="tag red">Redo response</span>' : ''}` : x.opened ? '<span class="tag amber">In progress</span>' : x.can_open ? '<span class="tag">Ready</span>' : '<span class="tag">Locked</span>';

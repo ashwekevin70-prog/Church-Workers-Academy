@@ -308,13 +308,12 @@ const bar = (pct, label) => `<div class="prog" role="progressbar" aria-valuenow=
 const closed = p => p.status === 'active' && p.run && (p.run.state === 'before' || p.run.state === 'ended');
 const runLine = p => {
   if (!p.run_start && p.own_plan) { const o = p.own_plan, left = Math.round((Date.parse(o.end) - Date.parse(new Date().toISOString().slice(0, 10))) / 864e5);
-    if (left < 0 && o.closes) return `<div class="note"><b>Your ${o.days} days ended on ${fdate(o.end)}.</b> The handouts and exams are closed. What you finished is kept. Start again to get a fresh ${o.days} days and carry on from where you stopped.<p style="margin:10px 0 0"><button class="btn" data-act="freerestart" data-id="${p.enrollment_id || p.id}">Start again</button></p></div>`;
+    if (left < 0 && o.closes) return `<div class="note"><b>Your ${o.days} days ended on ${fdate(o.end)}.</b> The handouts and exams are closed. What you finished is kept. If you need more time, <a href="#contact">contact the school</a>. We can give you fresh days to carry on from where you stopped.</div>`;
     return `<div class="note"><b>Your study plan:</b> ${fdate(o.start)} to ${fdate(o.end)}. ${left >= 0 ? `${left === 0 ? 'Today is your last day.' : `${left} day${left === 1 ? '' : 's'} left.`} Finish each course by the date shown below.${o.closes ? ` Everything closes at the end of ${fdate(o.end)}.` : ''}` : 'Your plan has ended, but this course stays open. Finish it soon.'}</div>`; }
   const r = p.run || p.run_info; if (!p.run_start) return '';
   const s = r && r.state, base = `<b>Your intake:</b> ${esc(p.run_label)}`;
   return `<div class="note">${base}. ${s === 'before' ? `Classes open on ${fdate(p.run_start)} (${r.days_to_start} day${r.days_to_start === 1 ? '' : 's'} to go).` : s === 'open' ? `${r.days_left} day${r.days_left === 1 ? '' : 's'} left. Finish all your courses and exams before ${fdate(p.run_end)}.` : s === 'ended' ? '<span class="err">Your intake has ended.</span> Join a later intake or ask the school to move you.' : ''}</div>`;
 };
-A.freerestart = async t => { if (!confirm('Start a fresh study period? What you have finished is kept.')) return; await api('free/restart', 'POST', {enrollment_id: Number(t.dataset.id)}); toast('Your new study days have started.'); render(true); };
 P.dashboard = async () => {
   if (!need()) return; if (user.role !== 'student') return go(user.role === 'director' ? 'director' : 'staff');
   const d = await api('learn/dashboard'); ST.dash = d;

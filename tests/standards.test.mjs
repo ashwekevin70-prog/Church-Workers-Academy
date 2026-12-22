@@ -144,12 +144,15 @@ test('the free course has its own 7-day study plan and pace from the day the stu
   let d = (await s('GET', 'learn/dashboard')).j, p = d.programmes.find(x => x.own_plan);
   assert.ok(p && p.own_plan, 'the free course shows a study plan'); assert.equal(p.own_plan.start, start); assert.equal(p.own_plan.end, end); assert.equal(p.own_plan.days, 7); assert.equal(p.own_plan.closes, true);
   assert.ok(p.pace, 'the free course has a pace'); assert.equal(p.pace.plan.length, p.pace.total, 'a finish-by date for each course');
-  assert.equal((await s('POST', 'free/restart', {enrollment_id: st.j.enrollment_id})).s, 409, 'no fresh start while the days are still running');
-  // after the 7 days the handouts close, and Start again gives a fresh 7 days
+  const adm = await adminLogin();
+  assert.equal((await adm('POST', `admin/enrollments/${st.j.enrollment_id}/fresh-days`, {})).s, 409, 'no fresh start while the days are still running');
+  // after the 7 days the handouts close; the student cannot restart, only the school can give fresh days
   run('UPDATE enrollments SET activated=? WHERE id=?', new Date(Date.now() - 9 * 864e5).toISOString().slice(0, 10) + ' 08:00:00', st.j.enrollment_id);
   const h = get('SELECT h.id FROM handouts h JOIN modules m ON m.id=h.module_id WHERE m.program_id=? ORDER BY m.pos,h.pos LIMIT 1', FREE.id);
   const closed = await s('GET', 'lc/handout/' + h.id); assert.equal(closed.s, 403); assert.match(closed.j.error, /days ended/);
-  assert.equal((await s('POST', 'free/restart', {enrollment_id: st.j.enrollment_id})).s, 200);
+  assert.equal((await s('POST', 'free/restart', {enrollment_id: st.j.enrollment_id})).s, 404, 'students have no Start again');
+  assert.equal((await s('POST', `admin/enrollments/${st.j.enrollment_id}/fresh-days`, {})).s >= 400, true, 'only the admin');
+  assert.equal((await adm('POST', `admin/enrollments/${st.j.enrollment_id}/fresh-days`, {})).s, 200);
   assert.equal((await s('GET', 'lc/handout/' + h.id)).s, 200, 'open again after a fresh start');
 });
 
