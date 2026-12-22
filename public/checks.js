@@ -1,0 +1,271 @@
+// Learning checks: handouts read in sections with checkpoint questions, the daily response, the timed scenario quiz,
+// the voice or written reflection at the end of each course, the Pastor's view, and the staff screens for all of it.
+(() => {
+'use strict';
+const {P, A, F, esc, fdate, md, api, view, toast, modal, closeModal, fld, sel, chk, go, tag, table, render} = window.CWA;
+const $ = s => document.querySelector(s), U = () => window.CWA.user();
+const S = {};
+const plural = (n, w) => `${n} ${w}${n == 1 ? '' : 's'}`;
+const words = s => (String(s || '').trim().match(/\S+/g) || []).length;
+const secs = n => n >= 60 ? `${Math.floor(n / 60)} min ${n % 60} s` : `${n} s`;
+const mins = m => m < 1 ? 'under a minute' : `${Math.round(m)} min`;
+const when = d => d ? new Date(d).toLocaleString('en-GB', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) : '';
+const STATUS = {pending: ['Waiting for tutor', 'amber'], done: ['Done', 'green'], not_done: ['Not done: please redo', 'red']};
+const stTag = s => s ? `<span class="tag ${STATUS[s][1]}">${STATUS[s][0]}</span>` : '';
+const wrap = (name, fn) => { const old = P[name]; P[name] = async (...a) => { await old(...a); try { await fn(...a); } catch (x) { console.error(x); } }; };
+
+// ================= the student: the course page =================
+wrap('course', async id => {
+  const c = (window.CWA.ST && window.CWA.ST.courses || []).find(x => x.id == id) || (await api('learn/courses')).find(x => x.id == id);
+  if (!c || !c.modules) return;
+  // the quiz button waits until every handout and daily response of the course is in
+  for (const m of c.modules) {
+    const b = document.querySelector(`button[data-act="quiz"][data-id="${m.id}"]`);
+    if (b && m.quiz_locked) b.outerHTML = `<span class="small muted">${esc(m.quiz_locked)}</span>`;
+    else if (b && m.timed) b.insertAdjacentHTML('afterend', ` <span class="small muted">${plural(m.quiz_count, 'question')}${m.quiz_minutes ? `, ${m.quiz_minutes} minutes` : ''}. Questions are drawn at random.</span>`);
+  }
+  if (!c.lc) return;
+  const app = $('#app'), h1 = app.querySelector('h1');
+  if (h1 && c.status === 'active') h1.insertAdjacentHTML('afterend', `<div class="card"><p class="small">Each course is taught in handouts. Read each handout section by section and answer the checkpoint questions. At the end, write your daily response. The next handout opens on the next school day. When a course's handouts are done, take the quiz and send your reflection.</p><p class="row"><a class="btn alt sm" href="#myrecord/${c.id}">My learning record</a><button class="btn alt sm" data-act="lcpastor" data-id="${c.id}">Share with my Pastor</button></p></div>`);
+  for (const m of c.modules) {
+    const box = document.querySelector(`details.mod[data-id="${m.id}"] .in`); if (!box || !m.lc) continue;
+    const l = m.lc, next = l.handouts.find(x => !x.read || !x.response);
+    let h = `<div class="card" style="margin:10px 0"><h4>Handouts</h4><p class="small muted">${l.finished} of ${l.total} read, ${l.responses} of ${l.total} daily responses sent.</p>`;
+    if (!l.total) h += '<p class="small muted">The handouts for this course are not ready yet.</p>';
+    h += `<ol class="lclist">${l.handouts.map(x => {
+      const st = x.read && x.response ? `<span class="tag green">Done</span>${x.response === 'not_done' ? ' <span class="tag red">Redo response</span>' : ''}` : x.opened ? '<span class="tag amber">In progress</span>' : x.can_open ? '<span class="tag">Ready</span>' : '<span class="tag">Locked</span>';
+      const btn = x.opened || x.can_open ? `<a class="btn sm ${x.read && x.response ? 'alt' : ''}" href="#handout/${x.id}">${x.opened ? (x.read && x.response ? 'Read again' : 'Continue') : 'Open'}</a>` : '';
+      return `<li><div class="row sp"><span>${esc(x.title)} ${st}</span>${btn}</div>${!x.opened && !x.can_open && x === next ? `<p class="small muted">${esc(x.why)}</p>` : ''}</li>`;
+    }).join('')}</ol></div>`;
+    h += reflectionBox(m, c);
+    const exam = box.querySelector('.card'); if (exam) exam.insertAdjacentHTML('beforebegin', h); else box.insertAdjacentHTML('afterbegin', h);
+  }
+});
+function reflectionBox(m, c) {
+  const l = m.lc, r = l.reflection;
+  let h = `<div class="card" style="margin:10px 0"><h4>End-of-course reflection</h4><p class="small"><b>${esc(l.reflect_prompt)}</b></p>`;
+  if (r) h += `<p class="small">Sent ${fdate(r.created)}: ${r.kind === 'voice' ? `voice note, ${secs(r.seconds)}` : `written, ${r.words} words`} ${stTag(r.status)}</p>${r.note ? `<p class="small"><b>Your tutor:</b> ${esc(r.note)}</p>` : ''}`;
+  if (c.status !== 'active' || (r && r.status !== 'not_done' && r.status !== 'pending')) return h + '</div>';
+  if (!l.all_in) return h + `<p class="small muted">You can send it when every handout of this course is read and each daily response is in.</p></div>`;
+  return h + `<p class="small muted">Record a voice note of 2 to 3 minutes (at least ${Math.round(l.voice_min)} seconds), or write at least ${l.written_words} words instead.${r ? ' Sending again replaces what you sent.' : ''}</p><p class="row"><button class="btn sm" data-act="lcrec" data-id="${m.id}">Record a voice note</button><button class="btn alt sm" data-act="lcwrite" data-id="${m.id}">Write it instead</button></p></div>`;
+}
+const findMod = id => { for (const c of (window.CWA.ST && window.CWA.ST.courses) || []) for (const m of c.modules || []) if (m.id == id) return m; };
+
+// ================= the student: reading a handout =================
+P.handout = async id => {
+  if (!U()) { location.hash = 'login'; return; }
+  let h; try { h = await api('lc/handout/' + id); } catch (x) { return view(`<p><a href="#learn">&larr; My learning</a></p><div class="card"><p>${esc(x.message)}</p></div>`); }
+  showHandout(h);
+};
+function showHandout(h) {
+  const secs = h.sections.map((s, i) => `<section class="card lcsec" id="sec${i + 1}"><p class="small muted">Section ${i + 1} of ${h.total_sections}</p>${md(s.body)}</section>`).join('');
+  const cps = h.waiting.map(x => `<form class="card lccp" data-form="lccp" data-id="${x.id}"><p class="small muted">Checkpoint</p><p><b>${esc(x.q)}</b></p>${x.kind === 'choice' ? x.options.map((o, k) => `<label class="chk"><input type="radio" name="answer" value="${k}" required> <span>${esc(o)}</span></label>`).join('') : fld('answer', 'Your answer', {area: 1, rows: 3, req: 1})}${x.tried ? '<p class="small err">Not quite. Read the section again and try once more.</p>' : ''}<p><button class="btn sm">Answer and continue</button></p></form>`).join('');
+  let end = '';
+  if (h.done_reading) {
+    const r = h.response;
+    if (r && r.status !== 'not_done') end = `<div class="card"><h3>Your daily response</h3><p class="small muted">${esc(h.reflect_q)}</p><div class="small" style="white-space:pre-wrap">${esc(r.body)}</div><p class="small">${plural(r.words, 'word')}, sent ${when(r.created)} ${stTag(r.status)}</p></div>`;
+    else if (!h.review) end = `<form class="card" data-form="lcresp" data-id="${h.id}"><h3>Daily response</h3>${r && r.note ? `<p class="small err"><b>Your tutor asked you to redo this:</b> ${esc(r.note)}</p>` : ''}<p><b>${esc(h.reflect_q)}</b></p>${fld('body', `Your response (at least ${h.min_words} words)`, {area: 1, rows: 8, req: 1, val: r ? r.body : ''})}<p class="small muted" id="lcwc">0 words</p><p><button class="btn">Send my response</button></p></form>`;
+    if (r && r.status !== 'not_done' && h.next) end += h.next.ok ? `<p><a class="btn" href="#handout/${h.next.id}">Next handout: ${esc(h.next.title)}</a></p>` : `<div class="note">${esc(h.next.why)}</div>`;
+    else if (r && !h.next) end += '<div class="note">This was the last handout of the programme.</div>';
+  }
+  view(`<p><a href="#course/${h.enrollment_id}">&larr; Back to the course</a></p><p class="small muted">${esc(h.module_title)}</p><h1>${esc(h.title)}</h1>${h.review ? '' : `<div class="prog"><i style="width:${Math.round(h.sections.length / h.total_sections * 100)}%"></i></div><p class="small muted">${h.sections.length} of ${h.total_sections} sections open. ${h.checkpoints ? `${h.answered} of ${h.checkpoints} checkpoints answered.` : ''}</p>`}${secs}${cps}${end}`);
+}
+F.lccp = async (d, f) => {
+  const r = await api('lc/checkpoint/' + f.dataset.id, 'POST', {answer: d.answer});
+  if (!r.correct) toast('Not quite. Read the section again and try once more.', true);
+  const y = window.scrollY; showHandout(r.handout);
+  const nx = r.correct && document.querySelector(`#sec${r.handout.sections.length}`); if (nx && r.handout.waiting.length !== undefined) nx.scrollIntoView({behavior: 'smooth', block: 'start'}); else window.scrollTo(0, y);
+};
+F.lcresp = async (d, f) => { const r = await api('lc/response/' + f.dataset.id, 'POST', {body: d.body}); toast('Your response is in. Thank you.'); showHandout(r.handout); };
+document.addEventListener('input', e => { if (e.target.closest && e.target.closest('form[data-form="lcresp"],form[data-form="lcwritten"]') && e.target.name === 'body') { const el = $('#lcwc'); if (el) el.textContent = plural(words(e.target.value), 'word'); } });
+
+// ================= the student: the timed quiz =================
+const oldQuiz = A.quiz;
+A.quiz = async t => {
+  const m = findMod(t.dataset.id); if (!m || !m.timed) return oldQuiz(t);
+  if (!confirm(`This quiz has ${plural(m.quiz_count, 'question')}${m.quiz_minutes ? ` and you have ${m.quiz_minutes} minutes. The time keeps running if you leave the page, and the quiz is sent by itself when time is up` : ''}. Start now?`)) return;
+  const s = await api(`lc/quiz/${m.id}/start`, 'POST', {});
+  modal(m.title + ': quiz', `<form data-form="lcquiz"><input type="hidden" name="module_id" value="${m.id}"><input type="hidden" name="session_id" value="${s.session_id}">${s.deadline ? '<p class="note" id="lctimer" aria-live="polite"></p>' : ''}${s.resumed ? '<p class="small muted">You started this quiz earlier. Carry on where you left off.</p>' : ''}<p class="small muted">Choose one answer for every question.</p>${s.questions.map((q, i) => `<fieldset style="border:0;padding:0;margin:12px 0"><legend><b>${i + 1}. ${esc(q.q)}</b></legend>${q.options ? q.options.map(o => `<label class="chk"><input type="radio" name="q${i}" value="${esc(o)}"> <span>${esc(o)}</span></label>`).join('') : `<input name="q${i}" aria-label="Answer ${i + 1}">`}</fieldset>`).join('')}<p><button class="btn">Submit answers</button></p></form>`);
+  clearInterval(S.timer);
+  if (s.deadline) {
+    const tick = () => {
+      const left = Math.max(0, Math.round((s.deadline - Date.now()) / 1000)), el = $('#lctimer'); if (!el) return clearInterval(S.timer);
+      el.textContent = `Time left: ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+      if (left <= 0) { clearInterval(S.timer); S.auto = true; const f = document.querySelector('form[data-form="lcquiz"]'); if (f) f.requestSubmit(); }
+    };
+    tick(); S.timer = setInterval(tick, 1000);
+  }
+};
+F.lcquiz = async (d, f) => {
+  const n = f.querySelectorAll('fieldset').length, answers = Array.from({length: n}, (_, i) => d['q' + i] || '');
+  if (!S.auto && answers.some(a => !a) && !confirm('Some questions have no answer. Submit anyway?')) return;
+  S.auto = false; clearInterval(S.timer);
+  const r = await api('learn/quiz', 'POST', {module_id: +d.module_id, session_id: +d.session_id, answers}); closeModal();
+  toast(r.late ? 'The time ran out before your answers arrived, so this attempt scored 0.' : `You scored ${r.pct}%, which is ${r.marks} out of ${r.max} marks.${r.wrong && r.wrong.length ? ' Questions to review: ' + r.wrong.join(', ') + '.' : ''} ${plural(r.left, 'attempt')} left.`, !!r.late);
+  await render(true);
+};
+
+// ================= the student: the reflection =================
+A.lcwrite = t => {
+  const m = findMod(t.dataset.id);
+  modal('Written reflection', `<form data-form="lcwritten" data-id="${m.id}"><p><b>${esc(m.lc.reflect_prompt)}</b></p>${fld('body', `Your reflection (at least ${m.lc.written_words} words)`, {area: 1, rows: 12, req: 1})}<p class="small muted" id="lcwc">0 words</p><p><button class="btn">Send my reflection</button></p></form>`);
+};
+F.lcwritten = async (d, f) => { await api(`lc/reflection/${f.dataset.id}/written`, 'POST', {body: d.body}); closeModal(); toast('Your reflection is in. Thank you.'); render(true); };
+A.lcrec = t => {
+  const m = findMod(t.dataset.id), can = !!(navigator.mediaDevices && window.MediaRecorder);
+  S.rec = {mod: m, blob: null, secs: 0};
+  modal('Voice note', `<p><b>${esc(m.lc.reflect_prompt)}</b></p><p class="small muted">Speak for 2 to 3 minutes. The least is ${m.lc.voice_min} seconds.</p>
+${can ? `<p class="row"><button type="button" class="btn" data-act="lcrecgo" id="lcrecbtn">Start recording</button><span id="lcrect" class="small" aria-live="polite"></span></p>` : '<p class="small">This browser cannot record here. Record a voice note on your phone and upload it below.</p>'}
+<div id="lcrecplay"></div><p class="small muted">Or upload a voice note you recorded elsewhere (MP3, M4A, OGG, AMR, WAV).</p><input type="file" accept="audio/*" id="lcrecfile">
+<p id="lcrecst" class="small"></p><p><button type="button" class="btn" data-act="lcrecsend" id="lcrecsend" disabled>Send my voice note</button></p>`);
+};
+A.lcrecgo = async t => {
+  const R = S.rec;
+  if (R.mr && R.mr.state === 'recording') { R.mr.stop(); return; }
+  let stream; try { stream = await navigator.mediaDevices.getUserMedia({audio: true}); } catch { return toast('The microphone could not be opened. Allow the microphone, or upload a recording instead.', true); }
+  const type = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4', 'audio/webm'].find(x => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(x)) || '';
+  const parts = []; R.mr = new MediaRecorder(stream, type ? {mimeType: type, audioBitsPerSecond: 32000} : {}); R.start = Date.now();
+  R.mr.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
+  R.mr.onstop = () => {
+    stream.getTracks().forEach(x => x.stop()); clearInterval(R.tick); R.secs = Math.round((Date.now() - R.start) / 1000);
+    R.blob = new Blob(parts, {type: R.mr.mimeType || 'audio/webm'}); t.textContent = 'Record again';
+    $('#lcrecplay').innerHTML = `<audio controls src="${URL.createObjectURL(R.blob)}"></audio>`; ready();
+  };
+  R.mr.start(1000); t.textContent = 'Stop recording';
+  R.tick = setInterval(() => { const s = Math.round((Date.now() - R.start) / 1000); $('#lcrect').textContent = `Recording ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; if (s >= 300) R.mr.stop(); }, 500);
+};
+const ready = () => {
+  const R = S.rec, min = R.mod.lc.voice_min, ok = R.blob && R.secs >= min, st = $('#lcrecst');
+  st.innerHTML = !R.blob ? '' : ok ? `<span class="ok">${Math.floor(R.secs / 60)} min ${R.secs % 60} s. Listen to it, then send it.</span>` : `<span class="err">This is ${R.secs} seconds. Please speak for at least ${min} seconds.</span>`;
+  $('#lcrecsend').disabled = !ok;
+};
+document.addEventListener('change', e => {
+  if (e.target.id !== 'lcrecfile' || !e.target.files[0] || !S.rec) return;
+  const f = e.target.files[0], a = new Audio(), url = URL.createObjectURL(f);
+  a.preload = 'metadata'; a.onloadedmetadata = () => { S.rec.blob = f; S.rec.secs = Math.round(a.duration) || 0; $('#lcrecplay').innerHTML = `<audio controls src="${url}"></audio>`; ready(); };
+  a.onerror = () => toast('That file could not be played. Try an MP3 or M4A recording.', true); a.src = url;
+});
+A.lcrecsend = async t => {
+  const R = S.rec; if (!R || !R.blob) return; t.disabled = true; $('#lcrecst').textContent = 'Sending, please wait...';
+  try { await api(`lc/reflection/${R.mod.id}?seconds=${R.secs}`, 'PUT', R.blob); closeModal(); toast('Your voice note is in. Thank you.'); render(true); }
+  catch (x) { $('#lcrecst').innerHTML = `<span class="err">${esc(x.message)}</span>`; t.disabled = false; }
+};
+
+// ================= the student: sharing progress with the Pastor =================
+A.lcpastor = async t => {
+  const id = t.dataset.id, r = await api('lc/pastor/' + id), l = r.link;
+  modal('Share with my Pastor', `<p class="small">Your Pastor can open a private page that shows your progress: handouts read, checkpoints, daily responses, quiz scores, reflections and dates. Nobody can change anything from it.</p>
+<form data-form="lcpastor" data-id="${id}">${chk('show_reflections', 'Also let my Pastor read my daily responses and reflections', l && l.show_reflections)}<p><button class="btn">${l ? 'Save' : 'Make the link'}</button></p></form>
+${l ? `<div class="card"><p class="small"><b>Your link</b></p><p><input readonly value="${esc(l.url)}" onclick="this.select()" aria-label="Link for your Pastor"></p><p class="row"><button class="btn alt sm" data-act="lccopy" data-v="${esc(l.url)}">Copy link</button><button class="btn alt sm" data-act="lcpastorrenew" data-id="${id}">Make a new link</button><button class="btn alt sm" data-act="lcpastoroff" data-id="${id}">Turn the link off</button></p><p class="small muted">A new link stops the old one working.</p></div>` : ''}`);
+};
+F.lcpastor = async (d, f) => { await api('lc/pastor/' + f.dataset.id, 'POST', {show_reflections: !!d.show_reflections}); toast('Saved.'); A.lcpastor({dataset: {id: f.dataset.id}}); };
+A.lcpastorrenew = async t => { if (!confirm('Make a new link? The old link will stop working.')) return; const cur = document.querySelector('form[data-form="lcpastor"] input[name=show_reflections]'); await api('lc/pastor/' + t.dataset.id, 'POST', {renew: true, show_reflections: !!(cur && cur.checked)}); A.lcpastor(t); };
+A.lcpastoroff = async t => { if (!confirm('Turn the link off? Your Pastor will no longer be able to open it.')) return; await api('lc/pastor/' + t.dataset.id, 'DELETE'); closeModal(); toast('The link is off.'); };
+A.lccopy = async t => { try { await navigator.clipboard.writeText(t.dataset.v); toast('Link copied.'); } catch { toast('Select the link and copy it.', true); } };
+
+// ================= the learning record (student, staff and Pastor) =================
+function recordHtml(r, o = {}) {
+  const s = r.summary, flag = (on, txt) => on ? ` <span class="tag red">${txt}</span>` : '';
+  const head = `<div class="grid g2">${[[`${s.finished} of ${s.handouts}`, 'handouts read'], [`${s.answered} of ${s.checkpoints}`, 'checkpoints answered'], [`${s.responses} of ${s.handouts}`, 'daily responses'], [`${s.courses_done} of ${s.courses}`, 'courses complete'], [s.quizzes, 'quizzes taken'], [s.reflections, 'reflections sent']].map(x => `<div class="card stat"><b>${x[0]}</b><span class="muted small">${x[1]}</span></div>`).join('')}</div>${o.flags !== false && (s.fast || s.short) ? `<div class="note">${s.fast ? `${plural(s.fast, 'handout')} finished in under ${r.fast_minutes} minutes. ` : ''}${s.short ? `${plural(s.short, 'daily response')} under ${r.short_words} words.` : ''}</div>` : ''}`;
+  const courses = r.courses.map(m => `<details class="mod"><summary><span>${esc(m.title)}</span>${m.done_at ? '<span class="tag green">Complete</span>' : ''}</summary><div class="in">
+${m.handouts.length ? table(['Handout', 'Opened', 'Finished', 'Checkpoints', 'Daily response'], m.handouts.map(h => [esc(h.title), when(h.opened_at), h.finished_at ? when(h.finished_at) + (h.minutes != null ? ` (${mins(h.minutes)})` : '') + flag(h.fast, 'Fast') : '', h.checkpoints ? `${h.answered} of ${h.checkpoints}${h.answered ? `, ${h.first_try} right first time` : ''}` : '', h.response ? `${when(h.response.created)}, ${plural(h.response.words, 'word')}${flag(h.response.short, 'Short')} ${stTag(h.response.status)}` : ''])) : '<p class="small muted">No handouts in this course yet.</p>'}
+${m.handouts.some(h => h.response && h.response.body) ? `<h4>Daily responses</h4>${m.handouts.filter(h => h.response && h.response.body).map(h => `<div class="card"><p class="small muted">${esc(h.title)}</p><div class="small" style="white-space:pre-wrap">${esc(h.response.body)}</div></div>`).join('')}` : ''}
+${m.handouts.some(h => h.answers && h.answers.length) ? `<h4>Checkpoint answers</h4>${m.handouts.filter(h => h.answers && h.answers.length).map(h => `<div class="card small"><p class="muted">${esc(h.title)}</p>${h.answers.map(a => `<p><b>${esc(a.q)}</b><br>${esc(a.answer)}${a.correct === true ? ' <span class="tag green">Right</span>' : a.correct === false ? ' <span class="tag red">Wrong</span>' : ''}${a.tries > 1 ? ` (${a.tries} tries)` : ''}</p>`).join('')}</div>`).join('')}` : ''}
+<p class="small"><b>Quiz:</b> ${m.quiz.length ? m.quiz.map(q => `${q.pct}% (${fdate(q.created)})`).join(', ') : 'not taken yet'}</p>
+<p class="small"><b>Reflection:</b> ${m.reflection ? `${m.reflection.kind === 'voice' ? `voice note, ${secs(m.reflection.seconds)}` : `written, ${plural(m.reflection.words, 'word')}`}, ${fdate(m.reflection.created)} ${stTag(m.reflection.status)}` : 'not sent yet'}</p>
+${m.reflection && m.reflection.has_audio && o.audio ? `<audio controls preload="none" src="${o.audio(m.reflection.id)}"></audio>` : ''}${m.reflection && m.reflection.body ? `<div class="card small" style="white-space:pre-wrap">${esc(m.reflection.body)}</div>` : ''}
+</div></details>`).join('');
+  return head + courses;
+}
+P.myrecord = async id => {
+  if (!U()) { location.hash = 'login'; return; }
+  const r = await api('lc/mine/' + id);
+  view(`<p><a href="#course/${id}">&larr; Back to the course</a></p><h1>My learning record</h1><p class="muted">${esc(r.programme)}</p>${recordHtml(r, {flags: false, audio: rid => `/api/lc/reflection/${rid}/audio`})}`);
+};
+P.pastor = async token => {
+  let r; try { r = await api('lc/view/' + token); } catch (x) { return view(`<div class="card"><h1>Learning record</h1><p>${esc(x.message)}</p></div>`); }
+  view(`<h1>${esc(r.name)}</h1><p class="muted">${esc(r.programme)}${r.run_start ? `, intake ${fdate(r.run_start)} to ${fdate(r.run_end)}` : ''}</p><p class="small muted">This is a read-only record shared by the student. ${r.show_reflections ? 'The student has chosen to let you read their responses and reflections.' : 'The student has kept their written responses and reflections private.'}</p>${recordHtml(r, {audio: rid => `/api/lc/view/${token}/audio/${rid}`})}`);
+};
+
+// ================= staff: review lists, flags and settings =================
+P.lcadmin = async () => {
+  const tab = S.tab || 'responses', st = S.st || 'pending', admin = U().role === 'admin';
+  const tabs = [['responses', 'Daily responses'], ['reflections', 'Reflections'], ['flags', 'Flags']].concat(admin ? [['settings', 'Settings']] : []);
+  const bar = `<div class="chips" style="margin-bottom:12px">${tabs.map(x => `<button class="${x[0] === tab ? 'on' : ''}" data-act="lctab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+  const stbar = counts => `<div class="chips" style="margin-bottom:12px">${[['pending', 'To review'], ['done', 'Done'], ['not_done', 'Not done']].map(x => `<button class="${x[0] === st ? 'on' : ''}" data-act="lcst" data-v="${x[0]}">${x[1]} (${(counts || {})[x[0]] || 0})</button>`).join('')}</div>`;
+  const head = `<h1>Learning checks</h1>${bar}`;
+  if (tab === 'responses') {
+    const r = await api('staff/lc/responses?status=' + st);
+    return view(head + stbar(r.counts) + (r.items.map(x => `<div class="card"><div class="row sp"><b><a href="#lcrecord/${x.enrollment_id}">${esc(x.name)}</a></b><span class="small muted">${when(x.created)}</span></div><p class="small muted">${esc(x.programme)} | ${esc(x.course)} | ${esc(x.handout)}</p><div style="white-space:pre-wrap">${esc(x.body)}</div><p class="small">${plural(x.words, 'word')}${x.minutes != null ? `. Handout read in ${mins(x.minutes)}` : ''} ${x.short ? '<span class="tag red">Short</span> ' : ''}${x.minutes != null && x.minutes < r.fast_minutes ? '<span class="tag red">Fast</span> ' : ''}${stTag(x.status)}</p>${x.note ? `<p class="small"><b>Note:</b> ${esc(x.note)}</p>` : ''}<p class="row"><button class="btn sm" data-act="lcmark" data-k="responses" data-id="${x.id}" data-v="done">Done</button><button class="btn alt sm" data-act="lcmark" data-k="responses" data-id="${x.id}" data-v="not_done">Not done</button></p></div>`).join('') || '<p class="muted">Nothing here.</p>'));
+  }
+  if (tab === 'reflections') {
+    const r = await api('staff/lc/reflections?status=' + st);
+    return view(head + stbar(r.counts) + (r.items.map(x => `<div class="card"><div class="row sp"><b><a href="#lcrecord/${x.enrollment_id}">${esc(x.name)}</a></b><span class="small muted">${when(x.created)}</span></div><p class="small muted">${esc(x.programme)} | ${esc(x.course)}</p>${x.kind === 'voice' ? `<audio controls preload="none" src="/api/lc/reflection/${x.id}/audio"></audio><p class="small">Voice note, ${secs(x.seconds)}</p>` : `<div style="white-space:pre-wrap">${esc(x.body)}</div><p class="small">Written, ${plural(x.words, 'word')}</p>`}<p>${stTag(x.status)}</p>${x.note ? `<p class="small"><b>Note:</b> ${esc(x.note)}</p>` : ''}<p class="row"><button class="btn sm" data-act="lcmark" data-k="reflections" data-id="${x.id}" data-v="done">Done</button><button class="btn alt sm" data-act="lcmark" data-k="reflections" data-id="${x.id}" data-v="not_done">Not done</button></p></div>`).join('') || '<p class="muted">Nothing here.</p>'));
+  }
+  if (tab === 'flags') {
+    const r = await api('staff/lc/flags');
+    return view(head + `<p class="small muted">Students who finished a handout in under ${r.fast_minutes} minutes, or sent daily responses under ${r.short_words} words.</p>` + table(['Student', 'Programme', 'Fast handouts', 'Short responses'], r.items.map(x => [`<a href="#lcrecord/${x.enrollment_id}">${esc(x.name)}</a>`, esc(x.programme), x.fast, x.short])));
+  }
+  const s = await api('admin/lc/settings'), days = s.days.split(',').map(Number);
+  view(head + `<form class="card" data-form="lcset"><h3>Programmes that use learning checks</h3>${s.programmes.map(p => chk('p' + p.id, esc(p.title), p.lc)).join('')}
+<h3>Handouts</h3>${fld('per_day', 'Handouts a student may open each day', {type: 'number', val: s.per_day, req: 1})}<p class="small"><b>Days on which a new handout opens</b></p><div data-multi>${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map((d, i) => chk('d' + i, d, days.includes(i))).join('')}</div>
+${fld('min_words', 'Least number of words in a daily response', {type: 'number', val: s.min_words, req: 1})}${fld('reflect_q', 'Daily response question (used when a handout has none of its own)', {area: 1, rows: 2, val: s.reflect_q})}
+${fld('fast_minutes', 'Flag a handout finished in under this many minutes', {type: 'number', val: s.fast_minutes})}${fld('sample', 'Share of daily responses tutors review (percent)', {type: 'number', val: s.sample, hint: 'Responses not picked are marked Done automatically.'})}
+<h3>End-of-course reflection</h3>${fld('reflect_prompt', 'Reflection prompt (used when a course has none of its own)', {area: 1, rows: 2, val: s.reflect_prompt})}${fld('voice_min', 'Shortest voice note (seconds)', {type: 'number', val: s.voice_min})}${fld('written_words', 'Least number of words in a written reflection', {type: 'number', val: s.written_words})}${fld('voice_sample', 'Share of reflections tutors review (percent)', {type: 'number', val: s.voice_sample, hint: 'Reflections not picked are marked Done automatically.'})}
+<p><button class="btn">Save settings</button></p></form>`);
+  S.progs = s.programmes;
+};
+A.lctab = t => { S.tab = t.dataset.v; S.st = 'pending'; render(); };
+A.lcst = t => { S.st = t.dataset.v; render(); };
+A.lcmark = async t => {
+  let note = '';
+  if (t.dataset.v === 'not_done') { note = prompt('Tell the student in a sentence what to do again. They will get this by email.'); if (note === null) return; }
+  await api(`staff/lc/${t.dataset.k}/${t.dataset.id}`, 'POST', {status: t.dataset.v, note}); toast('Marked.'); render(true);
+};
+F.lcset = async d => {
+  const days = [0, 1, 2, 3, 4, 5, 6].filter(i => d['d' + i]).join(',');
+  await api('admin/lc/settings', 'PUT', {...d, days});
+  for (const p of S.progs || []) if (!!d['p' + p.id] !== !!p.lc) await api(`admin/programs/${p.id}/lc`, 'PUT', {on: !!d['p' + p.id]});
+  toast('Saved.'); render();
+};
+P.lcrecord = async id => {
+  const r = await api('staff/lc/record/' + id);
+  view(`<p><a href="#lcadmin">&larr; Learning checks</a></p><h1>${esc(r.name)}</h1><p class="muted">${esc(r.student_no || '')} | ${esc(r.programme)}${r.run_start ? ` | intake ${fdate(r.run_start)} to ${fdate(r.run_end)}` : ''}</p>${recordHtml(r, {audio: rid => `/api/lc/reflection/${rid}/audio`})}`);
+};
+
+// ================= staff: handouts, checkpoints and quiz settings for one course =================
+P.lcmod = async id => {
+  const m = await api('staff/lc/modules/' + id); S.mod = m;
+  view(`<p><a href="#manage">&larr; Programmes</a></p><p class="small muted">${esc(m.program.title)}</p><h1>${esc(m.title)}</h1>${m.program.lc ? '' : '<div class="note">Learning checks are off for this programme, so students do not see these handouts yet. Switch them on in Learning checks &gt; Settings.</div>'}
+<form class="card" data-form="lcmodset" data-id="${m.id}"><h3>Quiz and reflection</h3><p class="small muted">The question bank has ${plural(m.bank, 'question')} (edit it on the Exams screen). Keep 2 to 3 times as many questions in the bank as each student is given, so students get different sets.</p>${fld('quiz_draw', 'Questions drawn for each student (0 means all)', {type: 'number', val: m.quiz_draw})}${fld('quiz_minutes', 'Time limit in minutes (0 means no limit)', {type: 'number', val: m.quiz_minutes})}${fld('reflect_prompt', 'Reflection prompt for this course (leave empty to use the school\u2019s)', {area: 1, rows: 2, val: m.reflect_prompt, ph: m.default_prompt})}<p><button class="btn sm">Save</button></p></form>
+<div class="row sp"><h2>Handouts</h2><span class="row"><button class="btn sm" data-act="lchnew">Add a handout</button>${m.has_pdf ? '<button class="btn alt sm" data-act="lchpdf">Add from the course PDF</button>' : ''}</span></div>
+<p class="small muted">Start each section with a line beginning with two hashes and a space, for example <code>## Why order matters</code>. Checkpoints appear after the section you choose.</p>
+${m.handouts.map((h, i) => `<details class="mod" data-id="h${h.id}" ${S.openH == h.id ? 'open' : ''}><summary><span>${i + 1}. ${esc(h.title)} <span class="small muted">(${plural(h.sections.length, 'section')}, ${plural(h.checkpoints.length, 'checkpoint')}${h.opened ? `, opened by ${plural(h.opened, 'student')}` : ''})</span></span></summary><div class="in">
+<p class="row"><button class="btn alt sm" data-act="lchedit" data-id="${h.id}">Edit text</button><button class="btn alt sm" data-act="lchmove" data-id="${h.id}" data-v="up">Move up</button><button class="btn alt sm" data-act="lchmove" data-id="${h.id}" data-v="down">Move down</button>${h.opened ? '' : `<button class="btn alt sm" data-act="lchdel" data-id="${h.id}">Delete</button>`}</p>
+<p class="small"><b>Daily response question:</b> ${esc(h.reflect_q || m.default_q)}</p>
+<h4>Checkpoints</h4>${h.checkpoints.map(x => `<div class="card small"><p><b>After section ${x.after}</b> (${esc(h.sections[x.after - 1] || '')}): ${esc(x.q)}</p>${x.kind === 'choice' ? `<ol>${x.options.map((o, k) => `<li>${esc(o)}${k === x.answer ? ' <span class="tag green">Right answer</span>' : ''}</li>`).join('')}</ol>${x.answer < 0 ? '<p class="muted">No single right answer: any choice continues.</p>' : ''}` : '<p class="muted">Short answer</p>'}<p class="row"><button class="btn alt sm" data-act="lccpedit" data-h="${h.id}" data-id="${x.id}">Edit</button><button class="btn alt sm" data-act="lccpmove" data-h="${h.id}" data-id="${x.id}" data-v="up">Up</button><button class="btn alt sm" data-act="lccpmove" data-h="${h.id}" data-id="${x.id}" data-v="down">Down</button><button class="btn alt sm" data-act="lccpdel" data-h="${h.id}" data-id="${x.id}">Delete</button></p></div>`).join('') || '<p class="small muted">No checkpoints yet. Add 2 or 3.</p>'}
+<p><button class="btn sm" data-act="lccpnew" data-h="${h.id}">Add a checkpoint</button></p></div></details>`).join('') || '<p class="muted">No handouts yet.</p>'}`);
+};
+const hForm = h => `<form data-form="lch" data-id="${h ? h.id : ''}">${fld('title', 'Handout title', {req: 1, val: h && h.title})}${fld('body', 'Handout text', {area: 1, rows: 18, val: h && h.body, hint: 'Begin each section with ## and a space.'})}${fld('reflect_q', 'Daily response question (leave empty to use the school\u2019s)', {area: 1, rows: 2, val: h && h.reflect_q, ph: S.mod.default_q})}<p><button class="btn">Save handout</button></p></form>`;
+A.lchnew = () => modal('Add a handout', hForm(null));
+A.lchedit = t => { S.openH = +t.dataset.id; modal('Edit handout', hForm(S.mod.handouts.find(x => x.id == t.dataset.id))); };
+F.lch = async (d, f) => {
+  if (f.dataset.id) { const r = await api('staff/lc/handouts/' + f.dataset.id, 'PUT', d); toast(`Saved. ${plural(r.sections, 'section')}.`); }
+  else { const r = await api(`staff/lc/modules/${S.mod.id}/handouts`, 'POST', d); S.openH = r.id; toast('Handout added.'); }
+  closeModal(); render();
+};
+A.lchpdf = async () => { if (!confirm('Copy the text of this course\u2019s PDF into a new handout? You can then split it into sections and handouts.')) return; const r = await api(`staff/lc/modules/${S.mod.id}/handouts`, 'POST', {from_pdf: true}); S.openH = r.id; toast('Handout added from the PDF. Edit it to add section headings.'); render(); };
+A.lchmove = async t => { await api(`staff/lc/handouts/${t.dataset.id}/move`, 'POST', {dir: t.dataset.v}); render(); };
+A.lchdel = async t => { if (!confirm('Delete this handout and its checkpoints?')) return; await api('staff/lc/handouts/' + t.dataset.id, 'DELETE'); render(); };
+const cpForm = (h, x) => `<form data-form="lccp2" data-h="${h.id}" data-id="${x ? x.id : ''}">${sel('after', 'Show it after section', h.sections.map((s, i) => [i + 1, `${i + 1}. ${s}`]), x ? x.after : 1)}${sel('kind', 'Type', [['choice', 'Multiple choice'], ['short', 'Short answer']], x ? x.kind : 'choice')}${fld('q', 'Question', {area: 1, rows: 3, req: 1, val: x && x.q})}${fld('options', 'Answers, one on each line (multiple choice only)', {area: 1, rows: 5, val: x ? x.options.join('\n') : ''})}${fld('answer', 'Number of the right answer (1, 2, 3...). Leave empty if any answer may continue.', {type: 'number', val: x && x.answer >= 0 ? x.answer + 1 : ''})}<p><button class="btn">Save checkpoint</button></p></form>`;
+A.lccpnew = t => { const h = S.mod.handouts.find(x => x.id == t.dataset.h); S.openH = h.id; modal('Add a checkpoint', cpForm(h, null)); };
+A.lccpedit = t => { const h = S.mod.handouts.find(x => x.id == t.dataset.h); S.openH = h.id; modal('Edit checkpoint', cpForm(h, h.checkpoints.find(x => x.id == t.dataset.id))); };
+F.lccp2 = async (d, f) => {
+  const b = {...d, after: +d.after, answer: d.answer === '' ? '' : +d.answer - 1};
+  if (f.dataset.id) await api('staff/lc/checkpoints/' + f.dataset.id, 'PUT', b); else await api(`staff/lc/handouts/${f.dataset.h}/checkpoints`, 'POST', b);
+  closeModal(); toast('Checkpoint saved.'); render();
+};
+A.lccpmove = async t => { S.openH = +t.dataset.h; await api(`staff/lc/checkpoints/${t.dataset.id}/move`, 'POST', {dir: t.dataset.v}); render(); };
+A.lccpdel = async t => { if (!confirm('Delete this checkpoint? Students\u2019 answers to it are removed too.')) return; S.openH = +t.dataset.h; await api('staff/lc/checkpoints/' + t.dataset.id, 'DELETE'); render(); };
+F.lcmodset = async (d, f) => { await api('staff/lc/modules/' + f.dataset.id, 'PUT', {quiz_draw: +d.quiz_draw || 0, quiz_minutes: +d.quiz_minutes || 0, reflect_prompt: d.reflect_prompt}); toast('Saved.'); };
+})();

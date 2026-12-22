@@ -14,6 +14,7 @@ import {examLive, instalmentsOn, firstPart, gradeOf, classOf, courseResult, tran
 
 import {runsOn, upcomingRuns, findRun, runState, runLabel, todayISO, classesLine} from '../lib/runs.js';
 import {isOpen, closedError} from './waitlist.js';
+import {lcOn, courseChecks, quizGate} from '../lib/checks.js';
 const pg = q => { const l = intOr(q.limit, 30, 1, 100); return {limit: l, offset: intOr(q.page, 0, 0, 1e6) * l}; };
 
 export default function (r) {
@@ -142,12 +143,13 @@ export default function (r) {
         const qb = Object.fromEntries(all('SELECT module_id,MAX(pct) b,COUNT(*) n FROM quiz_attempts WHERE enrollment_id=? GROUP BY module_id', e.id).map(x => [x.module_id, x]));
         const wb = Object.fromEntries(all('SELECT module_id,MAX(score) b,COUNT(*) n,SUM(score IS NULL) pend FROM submissions WHERE enrollment_id=? GROUP BY module_id', e.id).map(x => [x.module_id, x]));
         const progRow = get('SELECT * FROM programs WHERE id=?', e.program_id), PASS = progRow.pass_mark;
-        out.grading = progRow.grading; out.cert_kind = progRow.cert_kind;
+        out.grading = progRow.grading; out.cert_kind = progRow.cert_kind; out.lc = lcOn(progRow);
         out.modules = all('SELECT * FROM modules WHERE program_id=? ORDER BY pos', e.program_id).map(m => {
           const cs = courseScore(e.id, m, progRow);
           return {
             id: m.id, pos: m.pos, title: m.title, term: m.term, credits: m.credits, notes: m.notes, has_pdf: !!(m.handout_file || m.handout_url), video: embedUrl(m.video_url), live: m.live_url,
-            quiz: examLive(m) ? quizForStudent(m.quiz) : quizForStudent(''), needs_work: cs.items.length ? 1 : 0, test_ready: examLive(m), pass_mark: PASS, audio: !!m.audio_url, done: done.has(m.id),
+            quiz: examLive(m) && !(m.quiz_draw || m.quiz_minutes) ? quizForStudent(m.quiz) : [], timed: !!(m.quiz_draw || m.quiz_minutes), quiz_minutes: m.quiz_minutes || 0, quiz_count: examLive(m) ? Math.min(m.quiz_draw || 1e9, quizForStudent(m.quiz).length) : 0,
+            quiz_locked: e.status === 'active' ? quizGate(e, m, progRow) : '', lc: out.lc ? courseChecks(e, m) : null, needs_work: cs.items.length ? 1 : 0, test_ready: examLive(m), pass_mark: PASS, audio: !!m.audio_url, done: done.has(m.id),
             quiz_best: cs.exam_pct, quiz_tries: cs.exam_tries, exam_marks: cs.exam, exam_max: cs.exam_max,
             assignments: cs.items.map(x => ({no: x.no, title: x.title, brief: x.brief, marks: x.marks, best: x.best, pending: x.pending, tries: x.tries})),
             score: {total: cs.total, max: cs.max, pct: cs.pct, assignments: cs.assignments, assignments_max: cs.assignments_max},
@@ -245,11 +247,19 @@ export default function (r) {
     const e = activeEnr(c.u.id, m.program_id);
     const max = intOr(setting('quiz_attempts', '3'), 3, 1, 20), n = get('SELECT COUNT(*) AS n FROM quiz_attempts WHERE enrollment_id=? AND module_id=?', e.id, m.id).n;
     if (n >= max) bad(`You have used all ${max} attempts for this exam. Ask your lecturer for another chance.`);
-    const pct = gradeQuiz(m.quiz, Array.isArray(c.b.answers) ? c.b.answers : []);
+    const gate = quizGate(e, m, get('SELECT * FROM programs WHERE id=?', m.program_id)); if (gate) bad(gate, 403);
+    // a drawn or timed quiz is graded against the questions this student was given, in the order they were given
+    let raw = m.quiz, answers = Array.isArray(c.b.answers) ? c.b.answers : [], late = false;
+    if (m.quiz_draw || m.quiz_minutes) {
+      const s = get('SELECT * FROM quiz_sessions WHERE id=? AND enrollment_id=? AND module_id=? AND finished=0', intOr(c.b.session_id, 0), e.id, m.id); if (!s) bad('This quiz is no longer open. Please start it again.', 409);
+      raw = s.items; if (s.deadline && Date.now() > s.deadline + 90e3) { answers = []; late = true; }
+      run('UPDATE quiz_sessions SET finished=1 WHERE id=?', s.id);
+    }
+    const pct = gradeQuiz(raw, answers);
     run('INSERT INTO quiz_attempts(enrollment_id,module_id,pct) VALUES(?,?,?)', e.id, m.id, pct);
     logEvent(c.u, 'exam', `${m.title}: ${pct}%`, {ref: 'module:' + m.id, ip: c.ip});
     const examMax = m.grading === 'exam_only' ? 100 : MARKS.exam;
-    return {pct, passed: m.grading === 'exam_only' ? true : pct >= m.pass_mark, marks: Math.round(pct * examMax) / 100, max: examMax, grade: m.grading === 'exam_only' ? (gradeOf(pct).gp ? gradeOf(pct) : {letter: 'Keep studying', gp: 0}) : undefined, left: max - n - 1, pass_mark: m.pass_mark, wrong: pct >= m.pass_mark ? [] : wrongQuestions(m.quiz, Array.isArray(c.b.answers) ? c.b.answers : [])};
+    return {pct, passed: m.grading === 'exam_only' ? true : pct >= m.pass_mark, marks: Math.round(pct * examMax) / 100, max: examMax, grade: m.grading === 'exam_only' ? (gradeOf(pct).gp ? gradeOf(pct) : {letter: 'Keep studying', gp: 0}) : undefined, left: max - n - 1, pass_mark: m.pass_mark, wrong: pct >= m.pass_mark ? [] : wrongQuestions(raw, answers), late};
   });
   r('POST', 'learn/submit', 'any', c => {
     throttle('sb:' + c.u.id, 20, 3600e3);
