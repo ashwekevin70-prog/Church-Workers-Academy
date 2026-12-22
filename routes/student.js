@@ -297,7 +297,7 @@ export default function (r) {
     if (cert.status === 'revoked') bad('This certificate was revoked: ' + (cert.reason || 'please contact the school'), 403);
     const p = get('SELECT title,level,cert_kind FROM programs WHERE id=?', e.program_id);
     const sno = get('SELECT student_no FROM users WHERE id=?', c.u.id).student_no;
-    return {name: c.u.name, student_no: sno, programme: p.title, level: p.level, serial: cert.serial, date: cert.issued, modules_completed: progressOf(e.id, e.program_id).total, signer_name: setting('cert_signer_name', ''), signer_title: setting('cert_signer_title', ''), has_logo: !!setting('brand_logo'), has_sig: !!setting('brand_signature'), has_bg: !!setting('brand_certbg'), kind: p.cert_kind, title: setting('cert_title', ''), text: setting('cert_text', ''), footer: setting('cert_footer', ''), site_name: setting('site_name', 'Church Workers Academy')};
+    return {name: c.u.name, student_no: sno, programme: p.title, level: p.level, serial: cert.serial, date: cert.issued, modules_completed: progressOf(e.id, e.program_id).total, signer_name: setting('cert_signer_name', ''), signer_title: setting('cert_signer_title', ''), has_logo: !!setting('brand_logo'), has_sig: !!setting('brand_signature'), has_bg: !!setting('brand_certbg'), kind: p.cert_kind, classification: p.cert_kind === 'attendance' ? null : ((transcriptData(c.u.id).items.find(x => x.id === e.id) || {}).classification || null), title: setting('cert_title', ''), text: setting('cert_text', ''), footer: setting('cert_footer', ''), site_name: setting('site_name', 'Church Workers Academy')};
   });
 
   // ----- board -----

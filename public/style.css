@@ -449,3 +449,6 @@ h1.htitle{color:var(--hblue-ink)}
 @page att{size:A4 landscape;margin:8mm}
 @media print{.cert-att{page:att;max-width:none;border-color:#303394;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}.cert-att .ca-in{padding:12px 30px 10px}.ca-logo{width:72px;height:72px;margin-bottom:6px}.ca-sub{margin-bottom:6px}.cert-att h1{font-size:34px;margin:2px 0 8px}.ca-name{font-size:30px}.ca-prog{font-size:19px;margin-bottom:8px}.ca-sig img,.ca-gap{height:40px}.ca-qr img{width:76px;height:76px}.ca-foot{margin-top:4px}}
 .lcsec p{margin:0 0 1.05em}.lcsec p:last-child{margin-bottom:0}
+.ca-class{margin:-4px 0 18px;font:italic 600 18px/1.3 var(--serif);color:#14284b;letter-spacing:.02em}
+.cert-att.done .ca-in{border-width:1px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #303394}
+@media print{.ca-class{font-size:16px;margin-bottom:8px}}
