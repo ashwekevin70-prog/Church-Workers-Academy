@@ -29,6 +29,7 @@ export function graduationStatus(e) {
 }
 
 // ---------- the student dashboard ----------
+const longDate = d => { const t = new Date(String(d).slice(0, 10) + 'T00:00:00Z'); return isNaN(t) ? String(d) : t.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}); };
 export function dashboardFor(uid) {
   const u = get('SELECT id,name,known_as,student_no FROM users WHERE id=?', uid);
   const tr = transcriptData(uid), trBy = Object.fromEntries(tr.items.map(i => [i.id, i]));
@@ -49,7 +50,7 @@ export function dashboardFor(uid) {
     // the one thing the student should do next
     let next = null; const rs = runState(e);
     if (e.status === 'pending_payment') next = {text: 'Pay your tuition to confirm your place', href: '#pay/' + e.id};
-    else if (e.status === 'active' && rs.state === 'before') next = {text: `Your classes open on ${e.run_start}. Be ready.`, href: null};
+    else if (e.status === 'active' && rs.state === 'before') next = {text: `Your classes open on ${longDate(e.run_start)}. Be ready.`, href: null};
     else if (e.status === 'active' && rs.state === 'ended') next = {text: 'Your intake has ended. Ask the school to move you to a later intake.', href: '#contact'};
     else if (e.status === 'active') {
       const c = courses.find(x => !x.done);

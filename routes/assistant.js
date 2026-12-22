@@ -2,7 +2,7 @@
 // The rules and the knowledge live in lib/assistant.js.
 import {get, all, run} from '../lib/db.js';
 import {bad, v, setting, setSetting, hit, intOr, audit, sha, callName} from '../lib/core.js';
-import {assistOn, aiReady, LIMITS, LESSON_TOPIC, askAI, localAnswer, forgetKnowledge} from '../lib/assistant.js';
+import {assistOn, aiReady, LIMITS, LESSON_TOPIC, askAI, matches, sure, factAnswer, forgetKnowledge} from '../lib/assistant.js';
 import {dashboardFor} from './academic.js';
 import {lcOn, courseChecks} from '../lib/checks.js';
 import {todayISO} from '../lib/runs.js';
@@ -58,15 +58,26 @@ export const lessonQuestion = q => new RegExp(`\\b(${BOOKS})\\s+\\d+(:\\d+)?`, '
   || /\b(answers?|solution|correct option|right option)\b[^.?]*\b(checkpoint|quiz|exam|test|question|assignment|handout)\b/i.test(q)
   || /\b(explain|summari[sz]e|meaning of|what does)\b[^.?]*\b(handout|lesson|lecture|passage|topic|chapter)\b/i.test(q)
   || /\b(write|do)\b[^.?]*\b(my )?(daily response|reflection|assignment)\b(?! .*\b(how|where|when)\b)/i.test(q) && !/\b(how|where|when|can i)\b/i.test(q);
+// the reply without AI: {a, more} where more are "Did you mean" questions to tap
 function builtIn(q, u) {
-  if (lessonQuestion(q)) return LESSON_TOPIC;
+  if (lessonQuestion(q)) return {a: LESSON_TOPIC};
   if (u && u.role === 'student' && /\b(next|what (should|do) i do|todo|to do)\b/i.test(q)) {
     let d; try { d = dashboardFor(u.id); } catch {}
     const p = d && d.programmes.find(x => x.next_action);
-    if (p) return `Your next step in ${p.title}:\n\n${p.next_action.text}${p.next_action.href ? `\n\n[Open it here](${p.next_action.href})` : ''}`;
+    if (p) return {a: `Your next step in **${p.title}**:\n\n${p.next_action.text}${p.next_action.href ? `\n\n[Open it here](${p.next_action.href})` : ''}${p.run && p.run.state === 'before' ? `\n\nUntil then:\n1. Read and accept the [Student Rules](#rules).\n2. Check your details on [Profile](#profile).\n3. On the first day, open your [Dashboard](#dashboard) to start.` : ''}`};
   }
-  const a = localAnswer(q);
-  return a ? `**${a.q}**\n\n${a.a}` : 'Sorry, I do not have an answer for that.\n\n1. Look on [Help](#help) for common questions.\n2. Or write to the school on [Contact us](#contact). We will reply.\n\nI can only help with Church Workers Academy and this website.';
+  // when will I graduate: from the student's own intake and progress
+  if (u && u.role === 'student' && /\b(graduat\w*|finish|complete|how long|end)\b/i.test(q) && !/\b(course|handout|quiz|exam) \d/i.test(q)) {
+    let d; try { d = dashboardFor(u.id); } catch {}
+    const ps = d ? d.programmes.filter(x => x.status === 'active' || x.status === 'pending_payment') : [];
+    if (ps.length) return {a: ps.map(p => `**${p.title}**\n\n${p.status === 'pending_payment' ? '1. Pay your tuition to confirm your place. See your [Dashboard](#dashboard).\n2. ' : '1. '}${p.run_label ? `Your intake runs from **${p.run_label.replace(' to ', '** to **')}**. That is 21 days.` : 'Your intake dates are on your [Dashboard](#dashboard).'}\n${p.status === 'pending_payment' ? '3' : '2'}. You have finished **${p.progress.done} of ${p.progress.total}** courses. Finish them all before your intake ends.\n${p.status === 'pending_payment' ? '4' : '3'}. Then do the other steps in [Graduation requirements](#page/graduation-requirements).`).join('\n\n')};
+  }
+  const f = factAnswer(q); if (f) return {a: f};
+  const m = matches(q);
+  if (sure(m)) return {a: `**${m[0].it.q}**\n\n${m[0].it.a}`};
+  const seen = new Set(), more = m.filter(x => x.cover >= 0.35 && !seen.has(x.it.q) && seen.add(x.it.q)).slice(0, 3).map(x => x.it.q);
+  if (more.length) return {a: 'I am not sure what you mean. Did you mean one of these? Tap one, or ask in other words.', more};
+  return {a: 'Sorry, I do not have an answer for that.\n\n1. Look on [Help](#help) for common questions.\n2. Or write to the school on [Contact us](#contact). We will reply.\n\nI can only help with Church Workers Academy and this website.'};
 }
 
 export default function assistantRoutes(r) {
@@ -86,15 +97,15 @@ export default function assistantRoutes(r) {
       hist.push({role, text});
     }
     if (hist.length && hist[hist.length - 1].role !== 'assistant') hist.pop();
-    let a = '', src = 'local';
+    let a = '', src = 'local', more;
     if (aiReady() && hit('as:all', L.all, 86400e3)) {
       try { a = (await askAI({question: q, history: hist, personal: personalFor(c.u)})).text; src = 'ai'; }
       catch (e) { console.error('assistant:', e.message); }
     }
-    if (!a) a = builtIn(q, c.u);
+    if (!a) ({a, more} = builtIn(q, c.u));
     run('INSERT INTO assist_log(user_id,who,q,a,src) VALUES(?,?,?,?,?)', c.u ? c.u.id : null, c.u ? '' : sha('as' + c.ip).slice(0, 12), q, a, src);
     if (Math.random() < 0.02) run("DELETE FROM assist_log WHERE created < datetime('now','-90 days')");
-    return {a, src};
+    return more ? {a, src, more} : {a, src};
   });
 
   r('GET', 'admin/assist', ADMIN, () => {

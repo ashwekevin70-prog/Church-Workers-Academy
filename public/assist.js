@@ -40,6 +40,8 @@ function draw() {
   const name = U() ? (U().known_as || String(U().name || '').split(' ')[0]) : '';
   let h = `<div class="msg bot">${md(`Hello${name ? ' ' + name : ''}. I can help with ${U() && U().role === 'student' ? 'your courses, what to do next, ' : ''}admissions, fees, exams, certificates and where to find things on this site. What would you like to know?`)}</div>`;
   h += S.msgs.map(m => `<div class="msg ${m.role === 'user' ? 'me' : 'bot'}">${m.role === 'user' ? esc(m.text).replace(/\n/g, '<br>') : md(m.text)}</div>`).join('');
+  const last = S.msgs[S.msgs.length - 1];
+  if (!S.busy && last && last.more) h += `<div class="asksug">${last.more.map(s => `<button type="button" data-act="asksug">${esc(s)}</button>`).join('')}</div>`;
   if (S.busy) h += '<div class="msg bot typing" aria-label="Writing an answer"><i></i><i></i><i></i></div>';
   else if (!S.msgs.length) h += `<div class="asksug">${S.cfg.suggestions.map(s => `<button type="button" data-act="asksug">${esc(s)}</button>`).join('')}</div>`;
   log.innerHTML = h; log.scrollTop = log.scrollHeight;
@@ -47,7 +49,7 @@ function draw() {
 async function send(q) {
   q = String(q || '').trim(); if (!q || S.busy) return;
   const history = S.msgs.slice(-8); S.msgs.push({role: 'user', text: q}); S.busy = true; $('#askq').value = ''; draw();
-  try { const r = await api('assist', 'POST', {q, history}); S.msgs.push({role: 'assistant', text: r.a}); }
+  try { const r = await api('assist', 'POST', {q, history}); S.msgs.push({role: 'assistant', text: r.a, ...(r.more ? {more: r.more.slice(0, 3)} : {})}); }
   catch (x) { S.msgs.push({role: 'assistant', text: x.message || 'Something went wrong. Please try again, or see [Help](#help).'}); }
   S.busy = false; save(); draw(); const i = $('#askq'); if (i) i.focus();
 }

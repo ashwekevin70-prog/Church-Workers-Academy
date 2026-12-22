@@ -60,6 +60,19 @@ test('it explains words on the site in simple steps, and never helps with lesson
   assert.notEqual((await v('POST', 'assist', {q: 'How do I send my daily response?'})).j.a, AS.LESSON_TOPIC);
 });
 
+test('the free helper answers from real records, and asks instead of guessing', async () => {
+  const v = client();
+  const ask = async q => (await v('POST', 'assist', {q})).j;
+  assert.match((await ask('What programmes do you offer?')).a, /We offer \d+ programmes/);
+  assert.match((await ask('When is the next intake?')).a, /next intakes/);
+  assert.match((await ask('How long is the course?')).a, /21 days/);
+  assert.match((await ask('Can I use the certificate to get a job?')).a, /#page\/accreditation/);
+  assert.match((await ask('What is the pass mark?')).a, /pass mark/i);
+  assert.doesNotMatch((await ask('how do i contact you')).a, /Profile/);
+  const unsure = await ask('who are the lecturers'); assert.ok(!unsure.more || unsure.more.length <= 3);
+  assert.match((await ask('who is the founder')).a, /do not have an answer/);
+});
+
 test('a student asking what to do next gets their own next step', async () => {
   const {s} = await student('next');
   const r = (await s('POST', 'assist', {q: 'What should I do next?'})).j;
