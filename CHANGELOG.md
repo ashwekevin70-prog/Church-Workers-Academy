@@ -15,6 +15,7 @@
 
 ### More Help questions
 - 17 new questions on the FAQ page, written from the school's own policies: programme length, paying in instalments, refunds, the pastor's recommendation, earlier training, exam and assignment tries, being sick on exam day, falling behind, the end of an intake, what you need to graduate, the video review, printed certificates, access after graduating, what to study next, the free course certificate and the WhatsApp number.
+- Two more: who founded the school (Kevin Ashwe, Senior Pastor of Gracedale Church, Abuja, Nigeria) and live classes (none for now).
 - On a live site only the questions the FAQ does not already have are added, once, so the administrator's own edits stay.
 
 ### Learning checks for every programme

@@ -70,7 +70,11 @@ test('the free helper answers from real records, and asks instead of guessing', 
   assert.match((await ask('What is the pass mark?')).a, /pass mark/i);
   assert.doesNotMatch((await ask('how do i contact you')).a, /Profile/);
   const unsure = await ask('who are the lecturers'); assert.ok(!unsure.more || unsure.more.length <= 3);
-  assert.match((await ask('who is the founder')).a, /do not have an answer/);
+  const v2 = client(), ask2 = async q => (await v2('POST', 'assist', {q})).j; // a second visitor: one asks at most 8 a minute
+  assert.match((await ask2('who is the founder')).a, /Kevin Ashwe/);
+  assert.match((await ask2('are there live classes')).a, /No, not for now/);
+  assert.match((await ask2('is there a zoom class')).a, /No, not for now/);
+  assert.doesNotMatch((await ask2('how much is foundations of church work')).a, /Kevin/);
 });
 
 test('a student asking what to do next gets their own next step', async () => {
