@@ -78,6 +78,8 @@ jobs:
             WHATSAPP=${{ vars.WHATSAPP }}
             PAYSTACK_SECRET=${{ secrets.PAYSTACK_SECRET }}
             BREVO_API_KEY=${{ secrets.BREVO_API_KEY }}
+            ANTHROPIC_API_KEY=${{ secrets.ANTHROPIC_API_KEY }}
+            ASSIST_MODEL=${{ vars.ASSIST_MODEL }}
             SES_REGION=${{ vars.SES_REGION || 'us-east-1' }}
             SES_ACCESS_KEY_ID=${{ secrets.SES_ACCESS_KEY_ID }}
             SES_SECRET_ACCESS_KEY=${{ secrets.SES_SECRET_ACCESS_KEY }}

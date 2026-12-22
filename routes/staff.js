@@ -180,6 +180,7 @@ export default function (r) {
   r('POST', 'admin/programs', ADMIN, c => {
     const f = progFields({active: true, auto_admit: true, auto_cert: true, ...c.b}); if (f.title.length < 3) bad('Give the programme a title');
     const id = Number(run('INSERT INTO programs(level,title,duration,fee,about,active,auto_admit,require_docs,pass_mark,auto_cert,prereq_id,cert_kind,grading,audience,entry,outcomes,assessment,award,pos) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,(SELECT COALESCE(MAX(pos),0)+1 FROM programs))', f.level, f.title, f.duration, f.fee, f.about, f.active, f.auto_admit, f.require_docs, f.pass_mark, f.auto_cert, f.prereq_id, f.cert_kind, f.grading, f.audience, f.entry, f.outcomes, f.assessment, f.award).lastInsertRowid);
+    if (setting('lc_new', '1') === '1') run('UPDATE programs SET lc=1 WHERE id=?', id); // new programmes use learning checks too
     bust(); audit(c.u.id, 'program-create', 'prog:' + id, f.title); return {id};
   });
   r('PUT', 'admin/programs/:id', ADMIN, c => {

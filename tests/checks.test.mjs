@@ -134,7 +134,7 @@ test('the course stays incomplete until the reflection is in and marked Done; tu
   assert.equal((await s('POST', `lc/reflection/${M}/written`, {body: essay(300)})).s, 409, 'not before the handouts are done');
   await finishHandouts(s, e);
   let p = await s('POST', 'learn/progress', {module_id: M}); assert.equal(p.s, 400); assert.match(p.j.error, /reflection/);
-  assert.equal((await s('POST', `lc/reflection/${M}/written`, {body: essay(100)})).s, 400, 'a written reflection needs 250 words');
+  assert.equal((await s('POST', `lc/reflection/${M}/written`, {body: essay(100)})).s, 400, 'a written reflection needs 120 words');
   assert.equal((await s('POST', `lc/reflection/${M}/written`, {body: essay(260)})).s, 200);
   p = await s('POST', 'learn/progress', {module_id: M}); assert.equal(p.s, 400); assert.match(p.j.error, /waiting for your tutor/);
   const list = (await admin('GET', 'staff/lc/reflections?status=pending')).j, x = list.items.find(i => i.enrollment_id === e.id); assert.ok(x);

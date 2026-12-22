@@ -31,7 +31,7 @@ wrap('course', async id => {
     const box = document.querySelector(`details.mod[data-id="${m.id}"] .in`); if (!box || !m.lc) continue;
     const l = m.lc, next = l.handouts.find(x => !x.read || !x.response);
     let h = `<div class="card" style="margin:10px 0"><h4>Handouts</h4><p class="small muted">${l.finished} of ${l.total} read, ${l.responses} of ${l.total} daily responses sent.</p>`;
-    if (!l.total) h += '<p class="small muted">The handouts for this course are not ready yet.</p>';
+    if (!l.total) h += '<p class="small muted">This course has no handouts in sections yet. Study the lesson notes and materials below, then send your reflection when you finish.</p>';
     h += `<ol class="lclist">${l.handouts.map(x => {
       const st = x.read && x.response ? `<span class="tag green">Done</span>${x.response === 'not_done' ? ' <span class="tag red">Redo response</span>' : ''}` : x.opened ? '<span class="tag amber">In progress</span>' : x.can_open ? '<span class="tag">Ready</span>' : '<span class="tag">Locked</span>';
       const btn = x.opened || x.can_open ? `<a class="btn sm ${x.read && x.response ? 'alt' : ''}" href="#handout/${x.id}">${x.opened ? (x.read && x.response ? 'Read again' : 'Continue') : 'Open'}</a>` : '';

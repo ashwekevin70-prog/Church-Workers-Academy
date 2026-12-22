@@ -337,7 +337,7 @@ export default function (r) {
     if (!days.length) bad('Choose at least one day on which handouts open');
     setSetting('lc_per_day', intOr(b.per_day, 1, 1, 20)); setSetting('lc_days', [...new Set(days)].sort().join(','));
     setSetting('lc_min_words', intOr(b.min_words, 80, 10, 1000)); setSetting('lc_fast_minutes', intOr(b.fast_minutes, 5, 0, 240));
-    setSetting('lc_voice_min', intOr(b.voice_min, 90, 10, 600)); setSetting('lc_written_words', intOr(b.written_words, 250, 50, 3000));
+    setSetting('lc_voice_min', intOr(b.voice_min, 90, 10, 600)); setSetting('lc_written_words', intOr(b.written_words, 120, 50, 3000));
     setSetting('lc_sample', intOr(b.sample, 100, 0, 100)); setSetting('lc_voice_sample', intOr(b.voice_sample, 100, 0, 100));
     if (v(b.reflect_q, 600).length >= 10) setSetting('lc_reflect_q', v(b.reflect_q, 600));
     if (v(b.reflect_prompt, 600).length >= 10) setSetting('lc_reflect_prompt', v(b.reflect_prompt, 600));

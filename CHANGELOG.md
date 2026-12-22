@@ -2,13 +2,25 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Help assistant
+- An **Ask** button on every page opens a chat box. It answers questions about the Academy only: programmes, admissions, fees, intakes, exams, certificates, policies, and where to find things in the portal. Anything outside the school gets a short reply saying so.
+- For a signed-in student it also knows their own programme, progress and next step, and links straight to the right screen. It never sees other students.
+- With `ANTHROPIC_API_KEY` set in GitHub Secrets, Claude writes the answers from the school's own pages. Without it, answers come from the Help questions and a built-in guide to the portal.
+- Admin > Site > Help assistant: switch it on or off, set daily limits for students, visitors and the whole school, and read the questions people ask (kept 90 days).
+- The privacy policy now says what the assistant sends to the AI provider.
+
+### Learning checks for every programme
+- Learning checks are now on for every programme, including new ones. A programme can still be switched off in Learning checks > Settings.
+- A course with no handouts in sections yet still asks for the end-of-course reflection.
+- A written reflection now needs 120 words, not 250.
+
 ### Learning checks
 - Switch them on for a programme in Admin > Academics > Learning checks > Settings. Programmes that stay off work as before.
 - **Handouts in sections.** Each course is taught in handouts that open in the portal. A line starting with "## " begins a new section. In Programmes, edit a course and choose "Handouts and checkpoints" to add, edit and reorder handouts. A course's PDF text can be copied in as a starting point.
 - **Checkpoint questions.** Multiple choice or short answer, placed after the section you choose. The next section stays locked until the student answers. A wrong choice must be tried again. Every answer is kept with its date and time.
 - **Daily response.** After the last section, one reflection question (each handout can have its own). There's a minimum length (80 words to start). The next handout opens only after the response is in, on the next school day: one handout a day, Monday to Saturday. The admin can change the number per day and the days.
 - **Scenario quiz.** Each course can draw a set number of questions at random from its question bank, shuffle the answers for each student, and set a time limit. When the time is up the quiz is sent by itself. With learning checks on, the quiz opens only after every handout and daily response of the course is in.
-- **End-of-course reflection.** A voice note recorded in the browser or uploaded from a phone (at least 90 seconds), or a written reflection (at least 250 words). The course stays incomplete until it is sent and marked Done.
+- **End-of-course reflection.** A voice note recorded in the browser or uploaded from a phone (at least 90 seconds), or a written reflection (at least 120 words). The course stays incomplete until it is sent and marked Done.
 - **Tutor review.** Lists of daily responses and reflections to mark Done or Not done. Not done needs a note, which the student gets by email, and the student can then redo the work. The admin sets what share of the work tutors review; the rest is marked Done at once. Lecturers see only their own programmes.
 - **Progress record and flags.** For each student: handouts opened and finished, checkpoints, daily responses, quiz scores, reflections and their dates. A student who finishes a handout in under 5 minutes, or writes very short responses, is flagged.
 - **Pastor's view.** A student can make a private read-only link for their Pastor. It shows the progress record. The written responses and reflections are shown only if the student ticks the box. The student can make a new link or turn it off at any time.

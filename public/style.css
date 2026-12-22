@@ -328,3 +328,33 @@ input,select,textarea{scroll-margin-top:110px}
 .outcomes li{margin:6px 0}
 /* home page figures */
 .homefig{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 32px;margin:32px 0 8px;padding:18px 0 0;border-top:1px solid var(--line)}.homefig div{display:flex;flex-direction:column-reverse}.homefig dd{margin:0;font-family:var(--serif);font-size:2.2rem;font-weight:700;line-height:1.1;color:var(--pri)}.homefig dt{color:var(--mute);font-size:14.5px;margin-top:4px}
+/* help assistant: the Ask button and the chat box */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#askbtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0));z-index:11;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--pri);color:var(--onpri);font:600 15px var(--sans);box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer}
+#askbtn:hover{background:var(--pri2)}
+#askbtn:focus-visible,#askbox button:focus-visible,#askq:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#wa:not([hidden]) ~ #askbtn{bottom:calc(68px + env(safe-area-inset-bottom,0))}
+#askbox{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0));z-index:40;width:380px;max-width:calc(100vw - 28px);height:min(560px,calc(100vh - 28px));display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+#askbox header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:12px 14px;background:var(--pri);color:var(--onpri);border-radius:7px 7px 0 0}
+#askbox header div{display:flex;flex-direction:column;gap:2px}
+#askbox header .small{opacity:.85}
+.askx{background:none;border:0;color:inherit;font-size:26px;line-height:1;width:44px;height:44px;margin:-8px -8px 0 0;cursor:pointer}
+.asklog{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.msg{max-width:88%;padding:9px 12px;border-radius:10px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.msg p{margin:0 0 6px}.msg p:last-child{margin:0}.msg ul,.msg ol{margin:4px 0;padding-left:20px}
+.msg.bot{align-self:flex-start;background:var(--sky);border-bottom-left-radius:3px}
+.msg.me{align-self:flex-end;background:var(--pri);color:var(--onpri);border-bottom-right-radius:3px}
+.msg.typing{display:flex;gap:4px;padding:13px 14px}
+.msg.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:askdot 1s infinite ease-in-out}
+.msg.typing i:nth-child(2){animation-delay:.15s}.msg.typing i:nth-child(3){animation-delay:.3s}
+@keyframes askdot{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.asksug{display:flex;flex-wrap:wrap;gap:6px}
+.asksug button{min-height:36px;padding:6px 11px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--pri);font:500 14px var(--sans);cursor:pointer;text-align:left}
+.asksug button:hover{background:var(--sky)}
+#askform{display:flex;gap:8px;align-items:flex-end;padding:10px 12px;border-top:1px solid var(--line)}
+#askq{flex:1;resize:none;min-height:44px;max-height:120px;padding:10px 12px;font:15px var(--sans);border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+#askform .btn{min-height:44px}
+.askfoot{margin:0;padding:0 12px 10px;color:var(--mute)}
+.linkbtn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}
+@media (max-width:640px){#askbox{right:0;left:0;bottom:0;width:100%;max-width:100%;height:85vh;height:85dvh;border-radius:12px 12px 0 0}#askbox header{border-radius:11px 11px 0 0}}
+@media print{#askbtn,#askbox{display:none}}
