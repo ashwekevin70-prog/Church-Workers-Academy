@@ -2,6 +2,9 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Handout 21 names the right certificate
+- Handout 21 now says the free course gives a certificate of attendance, the same as the certificate itself. The live handout is changed only if nobody has edited that sentence.
+
 ### Pastors can sign up their workers together
 - A new page, Sign up your workers (#group), for a Pastor who is signed in with a confirmed email. Choose the programme, write one worker a line (name, then email), and send. Up to 100 at a time. A worker already invited, or already holding a place, is skipped.
 - Each worker gets a private invitation by email. The link opens a short form with their name, church and Pastor filled in. They need no account. The email comes from the invitation, so nobody can apply in another person's name.
