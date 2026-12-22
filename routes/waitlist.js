@@ -1,5 +1,5 @@
 // Each programme is open for applications or closed. When it is closed, visitors see a short notice and can join its waiting list.
-// When the admin opens it again, one click emails everyone on the list that they can now apply (or start, for the free course).
+// When the admin opens it again, one click emails everyone on the list that they can now apply (the free course too).
 import {get, all, run} from '../lib/db.js';
 import {bad, v, isEmail, throttle, BASE, Raw, toCsv, audit, setSetting, botCheck, mailOk} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
@@ -13,7 +13,7 @@ export const closedNote = p => p.closed_note || (p.fee > 0
   ? 'This programme will soon be in session. Join the waiting list and we will email you as soon as applications open.'
   : 'We are preparing the next session of this course. Join the waiting list and we will email you as soon as enrolment opens.');
 export const closedError = p => bad(p.fee > 0 ? `Applications for ${p.title} are not open yet. You can join the waiting list on the programme page and we will email you when they open.` : `The next session of ${p.title} opens soon. Join the waiting list and we will email you as soon as enrolment opens.`, 403);
-const link = p => `${BASE}/#${p.fee > 0 ? 'apply/' + p.id : 'free'}`;
+const link = p => `${BASE}/#apply/${p.id}`;
 
 export default function (r) {
   r('POST', 'waitlist', null, async c => {
@@ -63,7 +63,7 @@ export default function (r) {
     const l = all('SELECT id,name,email FROM waitlist WHERE program_id=? AND notified_at IS NULL', p.id);
     const s = p.fee > 0 ? `Applications are open: ${p.title}` : `${p.title} is open again`;
     for (const x of l) {
-      notify(x, s, `Dear ${x.name},\n\nGood news. You asked us to tell you when ${p.title} opens. ${p.fee > 0 ? 'Applications are now open.' : 'The course is open again and it is free.'}\n\nUse the button below to ${p.fee > 0 ? 'apply' : 'start'}.`, {text: p.fee > 0 ? 'Apply now' : 'Start the free course', url: link(p)});
+      notify(x, s, `Dear ${x.name},\n\nGood news. You asked us to tell you when ${p.title} opens. ${p.fee > 0 ? 'Applications are now open.' : 'The course is open again and it is free. Apply for your place and we will send you the next step.'}\n\nUse the button below to apply.`, {text: 'Apply now', url: link(p)});
       run('UPDATE waitlist SET notified_at=CURRENT_TIMESTAMP WHERE id=?', x.id);
     }
     audit(c.u.id, 'waitlist-notify', 'prog:' + p.id, String(l.length)); return {sent: l.length};

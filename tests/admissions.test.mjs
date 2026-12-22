@@ -87,10 +87,10 @@ test('signed-in students wait for approval too, unless the admin turned on autom
   assert.equal(a.s, 200); assert.equal(a.j.status, 'submitted');
 });
 
-test('an existing account cannot be taken over through the public form, and the free course needs no application', async () => {
+test('an existing account cannot be taken over through the public form, and the free course is by application too', async () => {
   const r = await client()('POST', 'admissions/apply', form({email: 'free1@t.org'})); assert.equal(r.s, 409);
   const free = get('SELECT id FROM programs WHERE fee=0 AND active=1 LIMIT 1');
-  if (free) assert.equal((await client()('POST', 'admissions/apply', form({program_id: free.id}))).s, 400);
+  if (free) { const fa = await client()('POST', 'admissions/apply', form({program_id: free.id, run: ''})); assert.equal(fa.s, 200, JSON.stringify(fa.j)); assert.equal(fa.j.status, 'submitted', 'approval is off here, so the free course waits for the admissions team too'); assert.equal(fa.j.free, true); }
   assert.equal((await client()('POST', 'admissions/apply', form({consent: false}))).s, 400);
 });
 

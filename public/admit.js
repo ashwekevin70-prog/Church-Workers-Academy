@@ -1,7 +1,7 @@
 // Admissions pages: the public application, the prospectus, the private payment page and
 // "choose your password" for new students. Applicants have no account: they apply, the prospectus comes
 // to their email, the school approves them (or the admin turns on automatic approval in Settings),
-// they pay from a private link and then receive their login details. The free course stays instant.
+// they pay from a private link and then receive their login details. The free course is by application too, with nothing to pay.
 (() => {
 'use strict';
 const {P, A, F, esc, money, fdate, api, view, toast, go, fld, sel, chk} = window.CWA;
@@ -32,13 +32,13 @@ P.register = async () => {
   await oldRegister(); if (U()) return;
   const h = $('#app h1'); if (!h) return;
   h.textContent = 'Create a free account';
-  h.insertAdjacentHTML('afterend', '<p class="muted">A free account opens the free course at once. For a certificate or diploma programme, <a href="#apply">apply for admission</a> instead. You receive your login details after you are admitted and have paid.</p>');
+  h.insertAdjacentHTML('afterend', '<p class="muted">With an account you can apply from your portal, sign up your workers as a Pastor, and give. To study, <a href="#apply">apply for admission</a>, the free course too. New students receive their login details when they are admitted.</p>');
 };
 
 // ---------- the waiting list of a programme that is closed for now ----------
 P.waitlist = async id => {
   const p = await api('programs/' + Number(id)), u = U();
-  if (p.admission !== 'waitlist') return go(p.fee > 0 ? 'apply/' + p.id : 'free');
+  if (p.admission !== 'waitlist') return go('apply/' + p.id);
   view(`<p><a href="#programmes">&larr; All programmes</a></p><h1>${esc(p.title)}</h1><p><span class="tag amber">Opening soon</span></p><div class="card"><p>${esc(window.CWA.closedNote(p))}</p></div>
 <h2>Join the waiting list</h2><form class="card" data-form="waitjoin" novalidate><p class="reqnote"><span class="req">*</span> Required</p><input type="hidden" name="program_id" value="${p.id}">${fld('name', 'Full name', {req: 1, val: u ? u.name : '', attrs: 'autocomplete="name" maxlength="100"'})}${fld('email', 'Email', {type: 'email', req: 1, val: u ? u.email : '', attrs: 'autocomplete="email" autocapitalize="off" spellcheck="false"', hint: 'We email you here as soon as it opens.'})}${fld('phone', 'Phone or WhatsApp number (optional)', {type: 'tel', val: u ? u.phone || '' : ''})}${countrySel(u ? u.country || '' : '', false)}${fld('church', 'Your church (optional)', {val: u ? u.church || '' : ''})}${chk('consent', 'I agree to the <a href="#page/privacy" target="_blank">Privacy Policy</a>.', false, true)}${C().turnstile ? `<div class="cf-turnstile" data-sitekey="${esc(C().turnstile)}" style="margin-top:10px"></div>` : ''}<p><button class="btn">Join the waiting list</button></p></form>
 <p class="small">See the <a href="#programme/${p.id}">programme details</a> or <a href="#programmes">other programmes</a>.</p>`);
@@ -58,7 +58,7 @@ P.apply = async pid => {
   if (U()) return oldApply(pid);
   const c = C();
   if (!c.intake_open) return view('<h1>Applications are closed right now</h1><div class="card"><p>We open applications again before the next intake. Read the <a href="#prospectus">prospectus</a> in the meantime, or <a href="#info">ask us to tell you</a> when they open.</p></div>');
-  const paid = (await api('programs')).filter(p => p.fee > 0), shut = paid.find(p => p.id == pid && p.admission === 'waitlist'); if (shut) return go('waitlist/' + shut.id);
+  const paid = (await api('programs')).sort((a, b) => (a.fee > 0) - (b.fee > 0)), shut = paid.find(p => p.id == pid && p.admission === 'waitlist'); if (shut) return go('waitlist/' + shut.id);
   const ps = paid.filter(p => p.admission !== 'waitlist'), first = ps.some(p => p.id == pid) ? pid : '';
   if (!ps.length) return view('<h1>Apply for admission</h1><div class="card"><p>No programme is open for applications right now. Choose a <a href="#programmes">programme</a> and join its waiting list. We will email you as soon as applications open.</p></div>');
   const runs = c.runs_on && c.runs && c.runs.length ? c.runs : null;
@@ -67,13 +67,15 @@ P.apply = async pid => {
 <h3>About you</h3>${fld('name', 'Full name', {req: 1, attrs: 'autocomplete="name" maxlength="100"', hint: 'As it should appear on your certificate.'})}${fld('email', 'Email', {type: 'email', req: 1, attrs: 'autocomplete="email" autocapitalize="off" spellcheck="false"', hint: 'Your prospectus, decision and login details come to this address.'})}${fld('phone', 'Phone or WhatsApp number', {type: 'tel', req: 1, attrs: 'autocomplete="tel"'})}${countrySel('')}${fld('state', 'State or city (optional)')}
 <h3 style="margin-top:20px">Your church and ministry</h3>${fld('church', 'Your church', {req: 1})}${fld('pastor_name', 'Your pastor’s name', {req: 1})}${fld('pastor_phone', 'Your pastor’s phone (optional)', {type: 'tel'})}${fld('role_text', 'Your role in church', {req: 1, ph: 'For example usher, cell leader, pastor'})}${sel('years', 'Years serving in ministry', [['', 'Choose'], ...opt(['Less than 1', '1 to 2', '3 to 5', '6 to 10', 'More than 10'])])}
 <h3 style="margin-top:20px">Education</h3>${sel('education', 'Highest education', [['', 'Choose'], ...opt(['Secondary school', 'Diploma or OND', 'Bachelor’s degree', 'Master’s or higher', 'Other'])])}
-<h3 style="margin-top:20px">Programme</h3>${ps.length ? sel('program_id', 'Programme', [['', 'Choose a programme'], ...ps.map(p => [p.id, `${p.title} (${money(p.fee)})`])], first, {req: 1}) : '<p class="err">No programme is open for applications right now.</p>'}<p class="small muted" id="pnote"></p>${runs ? sel('run', 'Intake you want to join (each programme lasts 21 days)', runs.map(r => [r.start, r.label + (r.open ? ' (open now, join by ' + fdate(r.join_until) + ')' : '') + (r.scholarship ? ` | ${r.scholarship.percent}% scholarship` : '')]), '', {req: 1}) : ''}
+<h3 style="margin-top:20px">Programme</h3>${ps.length ? sel('program_id', 'Programme', [['', 'Choose a programme'], ...ps.map(p => [p.id, `${p.title} (${p.fee > 0 ? money(p.fee) : 'Free'})`])], first, {req: 1}) : '<p class="err">No programme is open for applications right now.</p>'}<p class="small muted" id="pnote"></p>${runs ? '<div id="runbox">' + sel('run', 'Intake you want to join (each programme lasts 21 days)', runs.map(r => [r.start, r.label + (r.open ? ' (open now, join by ' + fdate(r.join_until) + ')' : '') + (r.scholarship ? ` | ${r.scholarship.percent}% scholarship` : '')]), '', {req: 1}) + '</div>' : ''}
 <h3 style="margin-top:20px">How you qualify</h3>${sel('route', 'Entry route', [['prerequisite', 'I completed the programme before this one (or this is the first one)'], ['rpl', 'Recognition of Prior Learning (experience, no certificate)']])}<div id="rpl" hidden>${fld('rpl_portfolio', 'Your service and training so far', {area: 1, rows: 3, ph: 'Where you have served, for how long, and any training you have had.'})}<p class="small muted">We will ask for a letter from your pastor or overseer, and you sit a short placement assessment.</p></div>
 <h3 style="margin-top:20px">Your story</h3>${fld('testimony', 'Why do you want to study?', {area: 1, rows: 3, req: 1})}${sel('heard', 'How did you hear about us?', [['', 'Choose'], ...opt(['WhatsApp', 'My church', 'A friend', 'Facebook or Instagram', 'YouTube', 'Google search', 'Other'])])}
 <div style="margin-top:20px">${chk('confirm', 'I confirm that the information I have given is true.', false, true)}${chk('consent', 'I agree to the <a href="#page/privacy" target="_blank">Privacy Policy</a> and <a href="#page/terms" target="_blank">Terms</a>.', false, true)}</div>${c.turnstile ? `<div class="cf-turnstile" data-sitekey="${esc(c.turnstile)}" style="margin-top:10px"></div>` : ''}
 <p><button class="btn cta">Send my application</button></p></form>
-${paid.length > ps.length ? `<p class="small">Only the programmes open for applications are listed. Others are opening soon: <a href="#programmes">see all programmes</a> and join a waiting list.</p>` : ''}<p class="small">Already a student? <a href="#login">Log in</a> and apply from your portal. Only want the free course? <a href="#free">Start it here</a>, no application needed.</p>`);
-  const note = () => { const p = ps.find(x => x.id == $('#f_program_id').value), n = $('#pnote'); if (n) n.textContent = !p ? '' : [p.prereq ? `Comes after ${p.prereq}. We check this before admission.` : '', p.require_docs ? 'This programme asks for credentials. We will email you about them.' : ''].filter(Boolean).join(' '); };
+${paid.length > ps.length ? `<p class="small">Only the programmes open for applications are listed. Others are opening soon: <a href="#programmes">see all programmes</a> and join a waiting list.</p>` : ''}<p class="small">Already a student? <a href="#login">Log in</a> and apply from your portal. Want to begin free? Choose the free course in the list above. A Pastor with several workers? <a href="#group">Sign them up together</a>.</p>`);
+  const note = () => { const p = ps.find(x => x.id == $('#f_program_id').value), n = $('#pnote'), rb = $('#runbox');
+    if (rb) { const free = !!p && !(p.fee > 0); rb.hidden = free; rb.querySelector('select').required = !free; }
+    if (n) n.textContent = !p ? '' : [!(p.fee > 0) ? 'The free course has nothing to pay. Your login details come by email when you are admitted.' : '', p.prereq ? `Comes after ${p.prereq}. We check this before admission.` : '', p.require_docs ? 'This programme asks for credentials. We will email you about them.' : ''].filter(Boolean).join(' '); };
   const pr = $('#f_program_id'); if (pr) { pr.addEventListener('change', note); note(); }
   $('#f_route').addEventListener('change', e => { $('#rpl').hidden = e.target.value !== 'rpl'; });
   turnstile();
@@ -86,10 +88,67 @@ F.admit = async (d, f) => {
   if (!d.confirm) throw new Error('Please confirm that the information you gave is true');
   if (!d.consent) throw new Error('Please accept the Privacy Policy and Terms to continue');
   const r = await api('admissions/apply', 'POST', {...d, program_id: +d.program_id});
-  view(`<h1>Thank you. Your application is in.</h1>${journey(r.status === 'approved' ? 3 : 2)}<div class="card">${r.status === 'approved'
+  view(`<h1>Thank you. Your application is in.</h1>${r.free ? '' : journey(r.status === 'approved' ? 3 : 2)}<div class="card">${r.free ? freeThanks(r) : r.status === 'approved'
     ? `<p>You meet the requirements for <b>${esc(r.programme)}</b>, so you are admitted. We have emailed you the prospectus and a private link to pay your tuition.</p><p>As soon as you have paid, your login details for the student portal come to the same email.</p>`
     : `<p>We have emailed you our prospectus. Our admissions team now reviews your application for <b>${esc(r.programme)}</b> and emails you the decision, usually within a few working days.</p>${r.needs_docs ? '<p>This programme asks for credentials. We will tell you by email what to send.</p>' : ''}<p>When you are admitted, we email you a private link to pay. Your login details follow as soon as you have paid.</p>`}
 ${r.track ? `<p>Follow your application at any time from <a href="#track/${esc(r.track)}">your private tracking page</a>. The link is also in your email. Keep it to yourself.</p>` : ''}<p class="small muted">Nothing in your inbox after ten minutes? Look in your spam folder, then <a href="#contact">contact us</a>.</p><p><a class="btn" href="#prospectus">Read the prospectus</a> <a class="btn alt" href="#free">Try the free course</a></p></div>`);
+};
+
+// what a free-course applicant sees after applying (from the form or from a Pastor's invitation)
+const freeThanks = r => r.status === 'approved'
+  ? (r.has_login ? `<p>You are admitted to <b>${esc(r.programme)}</b>. Sign in and start today.</p><p><a class="btn" href="#login">Sign in</a></p>` : `<p>You are admitted to <b>${esc(r.programme)}</b>. There is nothing to pay.</p><p>We have emailed you your login details. Choose your password with the button in that email. Your study days start on the day you choose it, so you lose no time.</p>`)
+  : `<p>Our admissions team now reviews your application for <b>${esc(r.programme)}</b> and emails you the decision, usually within a few working days. There is nothing to pay.</p>`;
+const paidThanks = r => r.status === 'approved'
+  ? `<p>You are admitted to <b>${esc(r.programme)}</b>.${r.paid ? ' Your place is already paid for. Your login details come to your email.' : ' We have emailed you a private link to pay your tuition. Your login details follow as soon as you have paid.'}</p>`
+  : `<p>Our admissions team now reviews your application for <b>${esc(r.programme)}</b> and emails you the decision, usually within a few working days.</p>`;
+
+// ---------- group sign-up: a Pastor puts forward a list of workers ----------
+const STAGE = {invited: ['Invited', 'amber'], applied: ['Applied', ''], admitted: ['Admitted', 'green'], 'to pay': ['Admitted, to pay', 'amber'], studying: ['Studying', 'green'], completed: ['Completed', 'green'], 'not admitted': ['Not admitted', '']};
+const PACE = {ahead: 'Ahead', on_track: 'On track', behind: 'Behind'};
+P.group = async () => {
+  const u = U();
+  const intro = '<h1>Sign up your workers</h1><p class="lede">Put forward your whole workforce at once. Each worker gets a private invitation by email and applies in a few minutes. You can then follow how each one is doing.</p>';
+  if (!u) return view(`${intro}<div class="card"><p>To keep the invitations safe, we ask Pastors to sign in first. It takes one minute.</p><p><a class="btn" href="#login">Sign in</a> <a class="btn alt" href="#register">Create an account</a></p></div><p class="small"><a href="#page/for-pastors">Why train your workers with us</a></p>`);
+  const [ps, gs] = await Promise.all([api('programs'), api('group/mine')]), open = ps.filter(p => p.admission !== 'waitlist').sort((a, b) => (a.fee > 0) - (b.fee > 0));
+  const bar = m => m.total ? `<span class="small muted">${m.done} of ${m.total} done${m.pace ? ', ' + esc(PACE[m.pace] || m.pace) : ''}</span>` : '';
+  view(`${intro}
+<form class="card" data-form="groupstart" novalidate><p class="reqnote"><span class="req">*</span> Required</p>${sel('program_id', 'Programme', [['', 'Choose a programme'], ...open.map(p => [p.id, `${p.title} (${p.fee > 0 ? money(p.fee) + ' each' : 'Free'})`])], '', {req: 1})}${fld('church', 'Your church', {req: 1, val: u.church || ''})}${fld('workers', 'Your workers, one a line: name, then email', {area: 1, rows: 8, req: 1, ph: 'Ada Obi, ada@example.org\nJohn Bello, john@example.org', hint: 'Up to 100 at a time. Each worker chooses whether you may see their progress. Their marks and messages stay private.'})}
+<p><button class="btn cta">Send the invitations</button></p><p class="small muted">For a paid programme, you can pay for the same workers after this. <a href="#page/for-pastors">Why train your workers with us</a>.</p></form>
+<div id="groupres"></div>
+<h2>Your workers</h2>${gs.length ? gs.map(g => `<div class="card"><div class="row sp"><h3>${esc(g.title)}</h3><span class="small muted">${esc(g.church)}, ${fdate(g.created)}</span></div><div class="scroll"><table><tr><th>Worker</th><th>Stage</th><th>Progress</th><th></th></tr>${g.members.map(m => `<tr><td>${esc(m.name)}<br><span class="small muted">${esc(m.email)}</span></td><td><span class="tag ${(STAGE[m.stage] || ['', ''])[1]}">${esc((STAGE[m.stage] || [m.stage])[0])}</span></td><td>${m.shared ? bar(m) || '<span class="small muted">Not started</span>' : m.stage === 'invited' ? '' : '<span class="small muted">Kept private</span>'}</td><td>${m.stage === 'invited' ? `<button class="btn sm alt" data-act="groupremind" data-id="${m.id}">Send again</button>` : ''}</td></tr>`).join('')}</table></div></div>`).join('') : '<p class="muted">No workers yet. When you send invitations, each worker appears here.</p>'}`);
+};
+F.groupstart = async d => {
+  if (!d.program_id) { $('#f_program_id').focus(); throw new Error('Choose a programme'); }
+  const r = await api('group/start', 'POST', {...d, program_id: +d.program_id});
+  toast(`${r.invited} invitation${r.invited === 1 ? '' : 's'} sent`);
+  await P.group();
+  $('#groupres').innerHTML = `<div class="note"><p><b>${r.invited} worker${r.invited === 1 ? '' : 's'} invited.</b> Each one has a private link by email. They appear below as they apply.${r.skipped.length ? ` We skipped ${r.skipped.length} who already had an invitation or a place.` : ''}</p>${r.paid ? `<p>Would you like to pay for them now? Each worker's place is then covered as soon as they are admitted.</p><p><button class="btn" data-act="grouppay" data-p="${r.group_id}">Pay for these ${r.invited} workers</button></p>` : ''}</div>`;
+  $('#groupres').dataset.emails = r.emails.join(' '); $('#groupres').dataset.prog = d.program_id;
+  $('#groupres').scrollIntoView({block: 'start'});
+};
+A.grouppay = async () => { const g = $('#groupres'), em = g.dataset.emails.split(' ').filter(Boolean); await F.sponsor({program_id: g.dataset.prog, seats: em.length, emails: em.join(' '), label: ''}); };
+A.groupremind = async t => { await api('group/remind/' + t.dataset.id, 'POST', {}); toast('Invitation sent again'); };
+
+// ---------- the worker's invitation ----------
+P.join = async key => {
+  let j; try { j = await api('join/' + encodeURIComponent(key || '')); } catch (e) { return view(`<h1>Your invitation</h1><div class="note">${esc(e.message)}</div>`); }
+  if (j.done) return view(`<h1>You have applied</h1><div class="card"><p>Thank you, ${esc(j.name)}. Your application for <b>${esc(j.programme)}</b> is in. Check your email for the next step.</p><p class="small muted">Nothing there? Look in your spam folder, then <a href="#contact">contact us</a>.</p></div>`);
+  if (!j.open) return view(`<h1>${esc(j.programme)}</h1><div class="card"><p>This programme is not open for applications right now. Keep this email. We will tell your Pastor when it opens.</p></div>`);
+  view(`<h1>Welcome, ${esc(j.name)}</h1><p class="lede">${esc(j.pastor || 'Your Pastor')} has put you forward for <b>${esc(j.programme)}</b>.${j.fee > 0 ? '' : ' It is free.'} Fill in this short form to take your place.</p>
+<form class="card" data-form="joinapply" novalidate><p class="reqnote"><span class="req">*</span> Required</p><input type="hidden" name="key" value="${esc(key)}">
+${fld('name', 'Full name', {req: 1, val: j.name, attrs: 'autocomplete="name" maxlength="100"', hint: 'As it should appear on your certificate.'})}<p class="small">Email: <b>${esc(j.email)}</b></p>${fld('phone', 'Phone or WhatsApp number', {type: 'tel', req: 1, attrs: 'autocomplete="tel"'})}${countrySel('')}
+${fld('church', 'Your church', {req: 1, val: j.church})}${fld('pastor_name', 'Your pastor’s name', {req: 1, val: j.pastor})}${fld('role_text', 'Your role in church', {req: 1, ph: 'For example usher, choir, media'})}${fld('testimony', 'Why do you want to study?', {area: 1, rows: 3, req: 1})}
+<div style="margin-top:16px">${chk('share', 'My Pastor may see how far I have got and whether I am keeping up. (Never my marks or messages.)', false)}${chk('confirm', 'I confirm that the information I have given is true.', false, true)}${chk('consent', 'I agree to the <a href="#page/privacy" target="_blank">Privacy Policy</a> and <a href="#page/terms" target="_blank">Terms</a>.', false, true)}</div>${C().turnstile ? `<div class="cf-turnstile" data-sitekey="${esc(C().turnstile)}" style="margin-top:10px"></div>` : ''}
+<p><button class="btn cta">Take my place</button></p></form>`);
+  turnstile();
+};
+F.joinapply = async (d, f) => {
+  const miss = [...f.querySelectorAll('[required]')].find(i => i.type === 'checkbox' ? !i.checked : !i.value.trim());
+  if (miss) { miss.focus(); throw new Error(miss.type === 'checkbox' ? 'Please tick the boxes at the end of the form' : 'Please fill in: ' + ((f.querySelector(`label[for="${miss.id}"]`) || {}).textContent || 'every required field')); }
+  const ts = f.querySelector('[name="cf-turnstile-response"]');
+  const r = await api('join/' + encodeURIComponent(d.key), 'POST', {...d, share: d.share ? 'yes' : 'no', confirm: !!d.confirm, consent: !!d.consent, 'cf-turnstile-response': ts ? ts.value : ''});
+  view(`<h1>Thank you. Your application is in.</h1><div class="card">${r.free ? freeThanks(r) : paidThanks(r)}${r.track ? `<p>Follow your application from <a href="#track/${esc(r.track)}">your private tracking page</a>. The link is also in your email.</p>` : ''}</div>`);
+  scrollTo(0, 0);
 };
 
 // ---------- the applicant's tracking page (the link in the "we received your application" email) ----------
@@ -159,7 +218,7 @@ ${h.statement ? `<p class="lede"><b>${esc(h.statement)}</b></p>` : ''}<p class="
 <h2>The Academy</h2><p>${esc(h.about || '')}</p>
 ${h.tracks && h.tracks.length ? `<h2>Five levels, one pathway</h2><div class="grid">${h.tracks.map(t => `<div class="card"><p class="small muted">${esc(t.level)}</p><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p><p class="small muted">${esc(t.who)}</p></div>`).join('')}</div>` : ''}
 <h2>Programmes and fees</h2><p>All fees are in US dollars and paid in full before classes open. Every programme lasts 21 days.</p>${Object.entries(byLevel).map(([lv, l]) => `<h3>${esc(cap(lv))}</h3><div class="scroll"><table><tr><th>Programme</th><th>Entry</th><th>Tuition</th></tr>${l.map(p => `<tr><td><a href="#programme/${p.id}">${esc(p.title)}</a></td><td>${p.prereq ? 'After ' + esc(p.prereq) : 'Open entry'}${p.require_docs ? '; credentials needed' : ''}</td><td>${money(p.fee)}</td></tr>`).join('')}</table></div>`).join('')}
-${c.repeat_percent ? `<p class="small muted">If you need to repeat a programme, the repeat fee is ${c.repeat_percent}% of the normal fee.</p>` : ''}${free ? `<p>Not ready to apply? <b>${esc(free.title)}</b> is free and opens at once. <a href="#free">Start it here</a>.</p>` : ''}
+${c.repeat_percent ? `<p class="small muted">If you need to repeat a programme, the repeat fee is ${c.repeat_percent}% of the normal fee.</p>` : ''}${free ? `<p>Not ready to apply? <b>${esc(free.title)}</b> is free, with nothing to pay. <a href="#apply/${free.id}">Apply for it here</a>.</p>` : ''}
 ${runs.length ? `<h2>Intakes</h2><ul class="plain">${runs.map(r => `<li><b>${esc(r.label)}</b>${r.open ? `: open now, join by ${fdate(r.join_until)}` : ''}${r.scholarship ? `, ${r.scholarship.percent}% scholarship` : ''}</li>`).join('')}</ul>` : ''}
 ${h.features && h.features.length ? `<h2>How studying works</h2><ul class="plain">${h.features.map(f => `<li><b>${esc(f.t)}.</b> ${esc(f.d)}</li>`).join('')}</ul><p>Everything is taught in English and fully online. You study on your phone or computer, take each exam when you are ready and see the result straight after it.</p>` : ''}
 <h2>How to join</h2>${journey(-1)}

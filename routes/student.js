@@ -9,7 +9,7 @@ import {paceOf} from './growth.js';
 import {donatePurposes} from './site.js';
 import {pageInfo, renderPage} from '../lib/pages.js';
 import {logEvent, logOnce} from '../lib/activity.js';
-import {autoApprove, sendReceived, alertAdmins} from '../lib/admissions.js';
+import {autoApprove, sendReceived, alertAdmins, approve} from '../lib/admissions.js';
 import {examLive, instalmentsOn, firstPart, gradeOf, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, moduleBlock, courseScore, assignmentsOf, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, paidUsd, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
 
 import {runsOn, upcomingRuns, findRun, runState, runLabel, todayISO, classesLine} from '../lib/runs.js';
@@ -31,7 +31,7 @@ export default function (r) {
   }, {raw: true});
   r('GET', 'docs', 'any', c => all('SELECT id,orig,mime,created FROM user_docs WHERE user_id=? ORDER BY id DESC', c.u.id));
 
-  // ----- the free public course: anyone with an account can start it at once -----
+  // ----- the free public course: by application, like every programme (one click for a signed-in student) -----
   r('POST', 'free/start', 'any', c => {
     if (c.u.role !== 'student') bad('Only students can take courses', 403);
     const prog = (c.b.program_id ? get('SELECT * FROM programs WHERE id=? AND active=1 AND fee=0', Number(c.b.program_id)) : get('SELECT * FROM programs WHERE active=1 AND fee=0 ORDER BY pos,id LIMIT 1')); if (!prog) bad('There is no free course open right now', 404);
@@ -39,11 +39,17 @@ export default function (r) {
     if (have) return {enrollment_id: have.id, status: have.status, existing: true};
     if (!isOpen(prog)) closedError(prog);
     throttle('fs:' + c.u.id, 10, 3600e3);
-    const enr = newEnrollment(c.u.id, prog); logEvent(c.u, 'apply', prog.title + ' (free course)', {ref: 'programme:' + prog.id, ip: c.ip});
-    // the free course welcome: the student's own 21-day study plan, and how learning checks work
-    const day = n => { const d = new Date(todayISO() + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}); };
-    const guide = lcGuide(prog), courses = get('SELECT COUNT(*) AS n FROM modules WHERE program_id=?', prog.id).n, win = LC(prog).window, days = win || 21;
-    notify(c.u, `Welcome to ${prog.title}`, `Welcome to ${prog.title}. The course is free, and you can start today.\n\nYour study plan: ${day(0)} to ${day(days - 1)}. That is ${days} days for ${courses} short course${courses === 1 ? '' : 's'}. Your dashboard shows the date to finish each one. ${win ? `Everything closes at the end of ${day(days - 1)}, so keep up each day.` : `If you need more time, the course stays open after the ${days} days.`}${guide ? '\n\n' + guide : ''}`, {text: 'Start learning', url: BASE + '/#dashboard'});
+    // the free programme is by application too: a signed-in student applies with one click, using the details on their account,
+    // and the programme's own approval settings decide whether they start now or wait for the admissions team
+    if (get("SELECT 1 AS ok FROM applications WHERE user_id=? AND program_id=? AND status='submitted'", c.u.id, prog.id)) return {status: 'submitted', existing: true};
+    const u = get('SELECT * FROM users WHERE id=?', c.u.id), reasons = [];
+    if (!prog.auto_admit) reasons.push('This programme needs staff approval');
+    if (!autoApprove()) reasons.push('Waiting for approval by the admissions team');
+    const appId = Number(run('INSERT INTO applications(user_id,program_id,intake,church,role_text,testimony,docs,reason,details) VALUES(?,?,?,?,?,?,?,?,?)', u.id, prog.id, '', u.church || '', v(c.b.role_text, 120), v(c.b.testimony, 3000) || 'Applied from the student portal', '[]', reasons.join('; '), JSON.stringify({country: u.country || '', source: 'portal'})).lastInsertRowid);
+    logEvent(c.u, 'apply', prog.title + ' (free course)', {ref: 'programme:' + prog.id, ip: c.ip});
+    alertAdmins(u, prog, reasons);
+    if (reasons.length) { sendReceived(u, prog, true); return {status: 'submitted'}; }
+    const enr = approve(get('SELECT * FROM applications WHERE id=?', appId));
     return {enrollment_id: enr.id, status: enr.status};
   });
   // a fresh study window for a free programme whose days have ended; finished work is kept

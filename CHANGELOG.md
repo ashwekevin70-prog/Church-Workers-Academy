@@ -2,6 +2,21 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Pastors can sign up their workers together
+- A new page, Sign up your workers (#group), for a Pastor who is signed in with a confirmed email. Choose the programme, write one worker a line (name, then email), and send. Up to 100 at a time. A worker already invited, or already holding a place, is skipped.
+- Each worker gets a private invitation by email. The link opens a short form with their name, church and Pastor filled in. They need no account. The email comes from the invitation, so nobody can apply in another person's name.
+- Each worker chooses whether their Pastor may see how far they have got and whether they are keeping up. The box starts unticked. Marks and messages are never shown.
+- The same page lists every worker: invited, applied, admitted, studying or completed, with progress for those who agreed. The Pastor can send an invitation again while the worker has not applied.
+- For a paid programme, the Pastor can pay for the same workers straight after. The paid place is used as soon as the worker is admitted, so the worker never sees a payment page.
+- Admission follows the programme's own approval settings, like any other application.
+
+### The free programme is by application
+- The free course now goes through the same application form as every programme, with nothing to pay. It is in the programme list on the form.
+- Approval follows the admin's settings: the programme's "approve automatically" box and the admissions setting. When both allow it, the applicant is admitted at once. Otherwise the admissions team decides.
+- When admitted, the student receives their login details and the welcome with how the learning checks work. The 7 days start on the day they choose their password, so no day is lost waiting for the email.
+- A signed-in student applies with one click on the free course page. The same approval rules apply.
+- Buttons that said "Start free" now say "Apply free" or lead to the free course page. Waiting-list emails point to the application form. The Admission Policy, the For Pastors page and the help assistant now say the free course is by application. Pages an admin has edited are left alone.
+
 ### FREE 105 Commitment and Dedication to God's Work is live: the free programme is complete
 - FREE 105 is now open in the free programme with its four handouts (Handouts 18 to 21: Waking Up from Shallow Service; The Cost of Half-Hearted Work; Staying Faithful When No One Sees; Recommitment: My Covenant of Commitment and Dedication), three checkpoint questions in each, and a daily response question for each. Handout 21 closes the whole programme and carries the Prayer of Recommitment, the Covenant (an invitation, not a requirement) and the 30-Day Dedication Plan.
 - The FREE 105 exam draws 20 of its 53 questions, 5 from each handout with at least one scenario question from each, and gives 25 minutes. The pass mark is 85%. A retake waits 2 hours.

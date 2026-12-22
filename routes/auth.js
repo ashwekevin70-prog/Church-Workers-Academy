@@ -103,8 +103,11 @@ export default function (r) {
   });
   r('POST', 'reset', null, async c => {
     const pw = String(c.b.password || ''); if (!pwOk(pw)) bad('Choose a password of 8 to 200 characters');
-    const id = useToken(c.b.token, 'reset');
-    run('UPDATE users SET pass=?,token_ver=token_ver+1,email_verified=1 WHERE id=?', await hashPw(pw), id); dropUser(id); return {ok: true};
+    const id = useToken(c.b.token, 'reset'), first = !get('SELECT pass FROM users WHERE id=?', id).pass;
+    run('UPDATE users SET pass=?,token_ver=token_ver+1,email_verified=1 WHERE id=?', await hashPw(pw), id); dropUser(id);
+    // a new student admitted to the free programme: the study days start today, when they can first sign in, so no day is lost waiting
+    if (first) run("UPDATE enrollments SET activated=? WHERE user_id=? AND status='active' AND run_start IS NULL AND program_id IN (SELECT id FROM programs WHERE fee=0)", now(), id);
+    return {ok: true};
   });
   r('POST', 'change-password', 'any', async c => {
     throttle('cp:' + c.u.id, 8, 3600e3);
