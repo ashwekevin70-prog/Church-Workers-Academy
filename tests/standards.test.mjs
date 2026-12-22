@@ -157,7 +157,7 @@ test('starting the free course sends a welcome email with the 7-day study plan a
   const {all: a, get: g} = await import('../lib/db.js'), {lcGuide, daysText} = await import('../lib/checks.js');
   const s = await reg('Free Welcome', 'freewelcome@example.org'); assert.equal((await s('POST', 'free/start', {})).s, 200);
   const m = a('SELECT subject,html FROM mail_outbox WHERE to_email=? ORDER BY id', 'freewelcome@example.org').find(x => x.subject.startsWith('Welcome to '));
-  assert.ok(m, 'a welcome email is sent'); assert.match(m.html, /Your study plan:/); assert.match(m.html, /7 days for 2 short courses/); assert.match(m.html, /try again 2 hours after your last attempt/); assert.match(m.html, /Everything closes at the end of/); assert.match(m.html, /3 new handouts a day, every day/); assert.match(m.html, /at least 50 words/); assert.match(m.html, /You need 85% to pass/); assert.doesNotMatch(m.html, /reflection/); assert.match(m.html, /#dashboard/);
+  assert.ok(m, 'a welcome email is sent'); assert.match(m.html, /Your study plan:/); assert.match(m.html, /7 days for 3 short courses/); assert.match(m.html, /try again 2 hours after your last attempt/); assert.match(m.html, /Everything closes at the end of/); assert.match(m.html, /3 new handouts a day, every day/); assert.match(m.html, /at least 50 words/); assert.match(m.html, /You need 85% to pass/); assert.doesNotMatch(m.html, /reflection/); assert.match(m.html, /#dashboard/);
   const p = g('SELECT * FROM programs WHERE fee=0 AND active=1 ORDER BY pos,id LIMIT 1');
   if (p.lc) assert.match(m.html, /learning checks/); else assert.doesNotMatch(m.html, /learning checks/);
   assert.match(lcGuide({lc: 1}), /Read the handout/); assert.equal(lcGuide({lc: 0}), '');
@@ -171,7 +171,7 @@ test('the free course: handouts three a day, a timed exam with an 85% pass mark,
   const s = await reg('Free Learner', 'freelearner@example.org'); const st = await s('POST', 'free/start', {}); assert.equal(st.s, 200, JSON.stringify(st.j)); const enr = st.j.enrollment_id;
   assert.equal((await s('POST', 'free/start', {})).j.existing, true, 'starting twice does not make a second place');
   let c = await course(s, enr); assert.equal(c.status, 'active'); assert.equal(c.grading, 'exam_only'); assert.equal(c.cert_kind, 'attendance'); assert.ok(c.modules.every(m => m.assignments.length === 0));
-  const m = c.modules[0]; assert.match(m.title, /^FREE 101/); assert.match(c.modules[1].title, /^FREE 102/); assert.equal(c.modules.length, 2, 'FREE 101 and FREE 102 are live for now');
+  const m = c.modules[0]; assert.match(m.title, /^FREE 101/); assert.match(c.modules[1].title, /^FREE 102/); assert.match(c.modules[2].title, /^FREE 103/); assert.equal(c.modules.length, 3, 'FREE 101, FREE 102 and FREE 103 are live for now');
   assert.equal((await s('POST', 'learn/submit', {module_id: m.id, body: 'hello there'})).s, 400, 'no written assignments in the free course');
   assert.equal((await s('POST', `lc/quiz/${m.id}/start`, {})).s, 403, 'the exam waits for the handouts');
   const hs = get('SELECT COUNT(*) n FROM handouts WHERE module_id=?', m.id).n; assert.equal(hs, 4);
@@ -214,6 +214,21 @@ test('the free course: handouts three a day, a timed exam with an 85% pass mark,
   assert.ok(Object.keys(per).every(g => scen[g] >= 1), 'at least one scenario question from each handout');
   r = (await s('POST', 'learn/quiz', {module_id: m2.id, session_id: q2.session_id, answers: items2.map(x => x.answer)})).j; assert.equal(r.pct, 100);
   assert.equal((await s('POST', 'learn/progress', {module_id: m2.id})).s, 200);
+  c = await course(s, enr); assert.equal(c.status, 'active', 'the programme is not finished until FREE 103 is done too');
+  // FREE 103: four handouts (13 in all, so they open on Day 5), then 20 questions in 25 minutes, five from each handout
+  const m3 = c.modules[2], ids3 = all('SELECT id FROM handouts WHERE module_id=? ORDER BY pos', m3.id).map(x => x.id); assert.equal(ids3.length, 4);
+  run('UPDATE enrollments SET activated=? WHERE id=?', new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 19).replace('T', ' '), enr);
+  for (const id of ids3.slice(0, 3)) await readOne(id);
+  assert.equal((await s('GET', 'lc/handout/' + ids3[3])).s, 403, 'Day 4 opens twelve handouts in all');
+  run('UPDATE enrollments SET activated=? WHERE id=?', new Date(Date.now() - 4 * 864e5).toISOString().slice(0, 19).replace('T', ' '), enr);
+  await readOne(ids3[3]);
+  const q3 = (await s('POST', `lc/quiz/${m3.id}/start`, {})).j; assert.equal(q3.questions.length, 20); assert.equal(q3.minutes, 25);
+  const bank3 = JSON.parse(get('SELECT quiz FROM modules WHERE id=?', m3.id).quiz), byQ3 = new Map(bank3.map(x => [x.q, x]));
+  const items3 = JSON.parse(get('SELECT items FROM quiz_sessions WHERE id=?', q3.session_id).items), per3 = {}, scen3 = {};
+  for (const x of items3) { const b = byQ3.get(x.q); per3[b.g] = (per3[b.g] || 0) + 1; if (b.s) scen3[b.g] = (scen3[b.g] || 0) + 1; }
+  assert.deepEqual(Object.values(per3), [5, 5, 5, 5], 'five questions from each of the four handouts'); assert.ok(Object.keys(per3).every(g => scen3[g] >= 1), 'a scenario question from each handout');
+  r = (await s('POST', 'learn/quiz', {module_id: m3.id, session_id: q3.session_id, answers: items3.map(x => x.answer)})).j; assert.equal(r.pct, 100);
+  assert.equal((await s('POST', 'learn/progress', {module_id: m3.id})).s, 200);
   c = await course(s, enr); assert.equal(c.status, 'completed'); const cert = (await s('GET', 'learn/certificate/' + enr)).j; assert.equal(cert.kind, 'attendance');
   const ft = (await s('GET', 'learn/transcript')).j.items[0].modules; assert.equal(ft[0].score, 90);
   const v = (await client()('GET', 'verify/' + cert.serial)).j; assert.equal(v.valid, true); assert.equal(v.kind, 'attendance');
@@ -313,7 +328,7 @@ test('donations: purposes, messages, receipts and the public impact figures', as
 
 test('shutdown', () => srv.close());
 
-test('the free course is loaded from lib/free: FREE 101 and FREE 102 handouts, checkpoints in place, the exam banks and the 7-day rules', async () => {
+test('the free course is loaded from lib/free: FREE 101, FREE 102 and FREE 103 handouts, checkpoints in place, the exam banks and the 7-day rules', async () => {
   const {get: g, all: a} = await import('../lib/db.js'), {FREE_COURSE, FREE_PLAN} = await import('../lib/free-course.js'), {sectionsOf, LC} = await import('../lib/checks.js');
   const p = g('SELECT * FROM programs WHERE title=?', FREE_COURSE.title); assert.equal(p.lc, 1);
   assert.deepEqual(LC(p) && [LC(p).per_day, LC(p).min_words, LC(p).window, LC(p).reflect, LC(p).exam_pass, LC(p).exam_gap_hours], [3, 50, 7, false, true, 2]);
@@ -339,7 +354,16 @@ test('the free course is loaded from lib/free: FREE 101 and FREE 102 handouts, c
   assert.deepEqual(hs2.map(h => h.title), FREE_COURSE.modules[1].handouts.map(h => h.title)); assert.equal(hs2[0].title, 'Saved to Serve: What Christian Service Is');
   for (const h of hs2) { assert.doesNotMatch(h.body, /@checkpoint|Daily Response|\\\*/); assert.equal(a('SELECT 1 FROM checkpoints WHERE handout_id=?', h.id).length, 3); }
   assert.match(sectionsOf(hs2[0].body)[a('SELECT after FROM checkpoints WHERE handout_id=? ORDER BY pos', hs2[0].id)[0].after - 1], /## The Bible's Words for Service/);
-  assert.match(p.about, /FREE 101 and FREE 102 are open now/);
+  // FREE 103: four handouts and a 52-question bank, 20 drawn, 25 minutes
+  const m3 = g('SELECT * FROM modules WHERE program_id=? AND title LIKE ?', p.id, 'FREE 103%'); assert.equal(m3.quiz_draw, 20); assert.equal(m3.quiz_minutes, 25);
+  const bank3 = JSON.parse(m3.quiz); assert.equal(bank3.length, 52); assert.ok(bank3.every(q => q.options.length === 4 && q.options.includes(q.answer)));
+  assert.equal(bank3.filter(q => q.s).length, 20, '20 scenario questions'); assert.ok(bank3.every((q, i) => q.g === 'Handout ' + (Math.floor(i / 13) + 10)));
+  assert.match(bank3[0].answer, /^"This thing is too heavy for thee/); assert.match(bank3[51].answer, /^No; reporting danger/);
+  const hs3 = a('SELECT * FROM handouts WHERE module_id=? ORDER BY pos', m3.id); assert.equal(hs3.length, 4);
+  assert.deepEqual(hs3.map(h => h.title), FREE_COURSE.modules[2].handouts.map(h => h.title)); assert.equal(hs3[3].title, 'Guarding Unity');
+  for (const h of hs3) { assert.doesNotMatch(h.body, /@checkpoint|Daily Response|\\\*/); assert.equal(a('SELECT 1 FROM checkpoints WHERE handout_id=?', h.id).length, 3); }
+  assert.match(sectionsOf(hs3[0].body)[a('SELECT after FROM checkpoints WHERE handout_id=? ORDER BY pos', hs3[0].id)[0].after - 1], /## Two Are Better Than One/);
+  assert.match(p.about, /FREE 101, FREE 102 and FREE 103 are open now/);
 });
 
 test('a live school gets each new free course once, without touching students or edited text', async () => {
@@ -355,7 +379,7 @@ test('a live school gets each new free course once, without touching students or
   assert.equal(freeAddCourses(), 1, 'FREE 102 is added');
   const n2 = g('SELECT id FROM modules WHERE program_id=? AND title LIKE ?', p.id, 'FREE 102%'); assert.ok(n2);
   assert.equal(a('SELECT id FROM handouts WHERE module_id=?', n2.id).length, 5);
-  const q = g('SELECT * FROM programs WHERE id=?', p.id); assert.match(q.about, /FREE 101 and FREE 102 are open now/); assert.equal(JSON.parse(q.lc_rules).exam_gap_hours, 2);
+  const q = g('SELECT * FROM programs WHERE id=?', p.id); assert.match(q.about, /FREE 101, FREE 102 and FREE 103 are open now/); assert.equal(JSON.parse(q.lc_rules).exam_gap_hours, 2);
   assert.equal(g('SELECT activated FROM enrollments WHERE id=?', e).activated, '2026-12-20 08:00:00', 'a student part way through keeps their days');
   // once added, it is not added again, even if the admin removes it; an edited description is left alone
   r('UPDATE modules SET program_id=? WHERE id=?', -p.id - 1000, n2.id); r('UPDATE programs SET about=? WHERE id=?', 'Our own words', p.id);

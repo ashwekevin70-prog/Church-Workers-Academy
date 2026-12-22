@@ -2,6 +2,12 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### FREE 103 Working Together as a Team is live
+- FREE 103 is now open in the free programme with its four handouts (Handouts 10 to 13: One Body, Many Members; Being a Good Team Member; Working Under Leaders; Guarding Unity), three checkpoint questions in each, and a daily response question for each.
+- The FREE 103 exam draws 20 of its 52 questions, 5 from each handout with at least one scenario question from each, and gives 25 minutes. The pass mark is 85%. A retake waits 2 hours, as in FREE 101 and FREE 102.
+- With 13 handouts now in the programme at 3 a day, a student who keeps up finishes the FREE 103 handouts on Day 5.
+- On the live site FREE 103 is added once on the next start. Students already in the free course keep their days. The programme description changes to "FREE 101, FREE 102 and FREE 103 are open now" only if nobody has edited it.
+
 ### FREE 102 Introduction to Christian Service is live
 - FREE 102 is now open in the free programme with its five handouts (Handouts 5 to 9: Saved to Serve, Service as Worship, How to Serve, They Served, The Reward of Service), three checkpoint questions in each, and a daily response question for each.
 - The FREE 102 exam draws 25 of its 65 questions and gives 30 minutes. The pass mark is 85%.
