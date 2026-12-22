@@ -4,6 +4,7 @@
 
 ### Learning checks and a study plan for the free course
 - Learning checks are switched on for the free course. Each course's own text becomes its handout: the student reads it, sends a daily response, takes the exam, then gives the end-of-course reflection. Admin can switch it off in Learning checks.
+- Each free handout has three checkpoint questions at the end of the reading: two short real-life situations with multiple choice, and one short answer in the student's own words. They can be edited in Admin > Learning checks.
 - The free course has no intake, so each student gets their own 21-day study plan from the day they start: a finish-by date for each course, the pace tag for staff, and the kind reminder when they fall behind. The course stays open after the 21 days.
 
 ### Admin email for each new application

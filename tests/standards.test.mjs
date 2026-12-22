@@ -266,3 +266,13 @@ test('learning checks are switched on once for the free course, using its own co
   for (const m of mods) { const h = a('SELECT title,body FROM handouts WHERE module_id=?', m.id); assert.equal(h.length, 1); assert.equal(h[0].body, m.notes); assert.doesNotMatch(h[0].title, /^FREE/); }
   assert.equal(freeChecksOn(), false, 'it runs only once'); assert.equal(a('SELECT h.id FROM handouts h JOIN modules m ON m.id=h.module_id WHERE m.program_id=?', p.id).length, mods.length);
 });
+
+test('the free course handouts get their checkpoint questions once, at the end of each reading', async () => {
+  const {freeCheckpointsOn, get: g, all: a} = await import('../lib/db.js'), {FREE_COURSE} = await import('../lib/free-course.js');
+  assert.equal(freeCheckpointsOn(), 9, 'three checkpoints for each of the three handouts');
+  const p = g('SELECT id FROM programs WHERE title=?', FREE_COURSE.title), cps = a('SELECT c.* FROM checkpoints c JOIN handouts h ON h.id=c.handout_id JOIN modules m ON m.id=h.module_id WHERE m.program_id=?', p.id);
+  assert.equal(cps.length, 9); assert.ok(cps.every(c => c.after === 1));
+  for (const c of cps.filter(c => c.kind === 'choice')) { const o = JSON.parse(c.options); assert.equal(o.length, 3); assert.ok(c.answer >= 0 && c.answer < 3); }
+  assert.equal(cps.filter(c => c.kind === 'short').length, 3);
+  assert.equal(freeCheckpointsOn(), 0, 'it runs only once');
+});
