@@ -2,6 +2,12 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### FREE 104 Finding Your Place in the Local Church is live
+- FREE 104 is now open in the free programme with its four handouts (Handouts 14 to 17: God Gives Every Member a Place; Discovering Your Gifts; The Departments and What They Need; How to Start and Grow Where You Serve), three checkpoint questions in each, and a daily response question for each.
+- The FREE 104 exam draws 20 of its 52 questions, 5 from each handout with at least one scenario question from each, and gives 25 minutes. The pass mark is 85%. A retake waits 2 hours.
+- With 17 handouts now in the programme at 3 a day, a student who keeps up opens the last FREE 104 handout on Day 6.
+- On the live site FREE 104 is added once on the next start. Students already in the free course keep their days. The programme description changes to "FREE 101, FREE 102, FREE 103 and FREE 104 are open now" only if nobody has edited it.
+
 ### FREE 103 Working Together as a Team is live
 - FREE 103 is now open in the free programme with its four handouts (Handouts 10 to 13: One Body, Many Members; Being a Good Team Member; Working Under Leaders; Guarding Unity), three checkpoint questions in each, and a daily response question for each.
 - The FREE 103 exam draws 20 of its 52 questions, 5 from each handout with at least one scenario question from each, and gives 25 minutes. The pass mark is 85%. A retake waits 2 hours, as in FREE 101 and FREE 102.
