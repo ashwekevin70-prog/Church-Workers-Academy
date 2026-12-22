@@ -102,6 +102,13 @@ test('a refusal from the AI becomes the school-only reply', async () => {
   finally { delete process.env.ANTHROPIC_API_KEY; }
 });
 
+test('the cheaper Haiku model is sent no fallback setting, which it does not accept', async () => {
+  let b, h; process.env.ANTHROPIC_API_KEY = 'k'; process.env.ASSIST_MODEL = 'claude-haiku-5-5';
+  try { await AS.askAI({question: 'How do I pay?', history: [], personal: 'x', fetchImpl: async (u, o) => { b = JSON.parse(o.body); h = o.headers; return new Response(JSON.stringify({stop_reason: 'end_turn', content: [{type: 'text', text: 'ok'}]}), {status: 200}); }}); }
+  finally { delete process.env.ANTHROPIC_API_KEY; delete process.env.ASSIST_MODEL; }
+  assert.equal(b.model, 'claude-haiku-5-5'); assert.equal(b.fallbacks, undefined); assert.equal(h['anthropic-beta'], undefined);
+});
+
 test('limits: visitors can be asked to sign in, and the admin manages the settings', async () => {
   const st = await student('lim');
   assert.equal((await st.s('GET', 'admin/assist')).s, 403);
