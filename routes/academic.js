@@ -76,7 +76,7 @@ export function dashboardFor(uid) {
     // the one thing the student should do next
     let next = null; const rs = runState(e);
     if (e.status === 'pending_payment') next = {text: 'Pay your tuition to confirm your place', href: '#pay/' + e.id, button: 'Pay my tuition'};
-    else if (e.status === 'active' && rs.state === 'before') next = {text: `Your classes open on ${longDate(e.run_start)}. Be ready.`, href: null, wait: true};
+    else if (e.status === 'active' && rs.state === 'before') next = {text: `Your lessons open on ${longDate(e.run_start)}. Until then, read the Student Rules and get to know the portal.`, href: null, wait: true};
     else if (e.status === 'active' && rs.state === 'ended') next = {text: 'Your intake has ended. Ask the school to move you to a later intake.', href: '#contact', button: 'Contact the school'};
     else if (e.status === 'active') next = nextStep(e, get('SELECT * FROM programs WHERE id=?', e.program_id), courses);
     const latest = courses.filter(c => c.done && c.grade).slice(-5).reverse();

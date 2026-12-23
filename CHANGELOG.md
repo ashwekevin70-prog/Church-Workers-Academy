@@ -2,6 +2,13 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Paid programmes: clearer emails from application to first login
+- The application form tells paid applicants the tuition and that nothing is paid until they are admitted.
+- An applicant admitted at once is told so in the first email, and told to look for the payment email, instead of "We will email you shortly".
+- The admission email gives the intake dates, says how to use a scholarship or sponsorship code, and links the Refund Policy. The payment page links it too.
+- The login email now explains how the programme works (online at your own times, the number of courses, the pass mark, finishing within the intake, questions through Messages) and what is needed before graduation (Student Rules and the video review).
+- "Classes" is replaced with "lessons" in these messages, with the dates the lessons open and close. Before the intake starts, the dashboard suggests reading the Student Rules.
+
 ### Free course: a clearer way in
 - The free course page opens with "At a glance": cost, length, what to do each day, exams, deadline, what you receive, the Student Rules, and what you need. The Apply button sits right under it. The figures come from the course's own settings.
 - On the application form, choosing the free course hides the Pay step and the entry route, which do not apply to it.

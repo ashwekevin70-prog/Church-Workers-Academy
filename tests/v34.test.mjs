@@ -57,7 +57,7 @@ test('the dashboard tells the student their next action and the date to finish e
   assert.match(p.next_action.text, /^\S/); assert.match(p.next_action.href, new RegExp(`^#(course/${e.id}/\\d+|handout/\\d+)$`)); assert.ok(p.next_action.button, 'with a button label'); assert.ok(p.next_action.by, 'with the date to aim for');
   assert.ok(p.courses.every(c => c.target), 'every course has a finish-by date'); assert.equal(p.courses[p.courses.length - 1].target, plus(26));
   run('UPDATE enrollments SET run_start=?,run_end=? WHERE id=?', plus(5), plus(34), e.id);
-  p = (await s('GET', 'learn/dashboard')).j.programmes[0]; assert.match(p.next_action.text, /classes open on/); assert.equal(p.next_action.href, null);
+  p = (await s('GET', 'learn/dashboard')).j.programmes[0]; assert.match(p.next_action.text, /lessons open on/); assert.equal(p.next_action.href, null);
   run('UPDATE enrollments SET run_start=?,run_end=? WHERE id=?', plus(-40), plus(-10), e.id);
   p = (await s('GET', 'learn/dashboard')).j.programmes[0]; assert.match(p.next_action.text, /intake has ended/);
 });

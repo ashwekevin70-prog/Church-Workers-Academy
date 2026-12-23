@@ -366,7 +366,7 @@ P.course = async id => {
   if (!need()) return; const [eid, focus] = String(id).split('/'); const cs = await api('learn/courses'); ST.courses = cs; const c = cs.find(x => x.id == eid);
   if (!c) return view('<div class="card"><p class="err">Programme not found.</p><p><a href="#dashboard">Back to the dashboard</a></p></div>');
   const back = '<p class="crumb"><a href="#dashboard">&larr; Dashboard</a></p>';
-  if (!c.modules && c.locked) return view(`${back}<div class="card"><h1>${esc(c.title)}</h1>${runLine(c)}<p>${c.locked === 'before' ? 'Your classes open when your intake starts.' : 'Your intake is over, so the classes are closed.'}</p></div>`);
+  if (!c.modules && c.locked) return view(`${back}<div class="card"><h1>${esc(c.title)}</h1>${runLine(c)}<p>${c.locked === 'before' ? 'Your lessons open when your intake starts.' : 'Your intake is over, so the classes are closed.'}</p></div>`);
   if (!c.modules) return view(`${back}<div class="card"><h1>${esc(c.title)}</h1><p>This programme is not open yet (${esc(c.status.replace('_', ' '))}).</p>${c.status === 'pending_payment' ? `<a class="btn cta" href="#pay/${c.id}">Pay my tuition</a>` : ''}</div>`);
   const cur = c.modules.find(x => !x.done), pct = c.total ? Math.round(c.done / c.total * 100) : 0, g = c.graduation;
   const openId = focus ? Number(focus) : cur && cur.id;
