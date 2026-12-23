@@ -1,6 +1,6 @@
 # CWS 122 quiz bank, from the Google Doc "CWA CWS 122 Quiz Bank and Answer Key".
 # Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
-# "@group:" starts the questions of one handout, so each sitting takes 5 from each; "@scenarios:" is exactly how many of those 5 are scenarios.
+# "@group:" starts the questions of one handout, so each sitting takes the same number from each; "@scenarios:" is exactly how many of those are scenarios.
 
 @group: Handout 47
 @scenarios: 2
@@ -94,7 +94,7 @@ C Announce the problem to the people nearby
 D Stay at their own post and tell their leader or the welcome team about the gap
 
 @group: Handout 48
-@scenarios: 2
+@scenarios: 1
 
 16 D What does "they filled them up to the brim" (John 2:7) teach about carrying out instructions?
 A Always do more than you are asked, even if it means changing the instruction
@@ -185,7 +185,7 @@ C "Can't you read the sign? Move."
 D Nothing, and let the member sit there to avoid a scene
 
 @group: Handout 49
-@scenarios: 2
+@scenarios: 1
 
 31 A What does Meshullam repairing "over against his chamber" (Nehemiah 3:30) teach?
 A No role is too small to be assigned and finished; even someone with only a room built his section
@@ -275,90 +275,179 @@ B Complain about the greeters in the workers' group chat
 C Stop pointing out first-time visitors to anyone
 D Raise it with his own head of department, who will take it to the other head; do not fight it out on duty
 
+@group: Handout 49A
+@scenarios: 2
+
+46 D In Numbers 3:25-37, God named even the cords and pins each Levite family kept. What does this teach?
+A Only great items like the ark really mattered
+B The Levites could choose what they wanted to care for
+C Small items should be thrown away when they wear out
+D Every item in God's house, however small, should have a keeper and be cared for
+
+47 A What did Hezekiah do in the first month of his reign (2 Chronicles 29:3)?
+A He opened the doors of the house of the LORD and repaired them
+B He built a new palace for himself
+C He went out to war
+D He raised a special offering for the king
+
+48 B "They set the house of God in his state, and strengthened it" (2 Chronicles 24:13) teaches that:
+A Repairs should be avoided to save money
+B Maintenance keeps the house as God meant it to be, and is not a waste of money
+C Only new buildings honour God
+D Anyone may do any repair, trained or not
+
+49 C What does Handout 49A say to do with a cable that has exposed wire?
+A Wrap it in tape and keep using it
+B Hide it under the carpet
+C Take it out of use, label it faulty and report it the same day
+D Use it only for short services
+
+50 D Deuteronomy 22:8 commanded a battlement on the roof "that thou bring not blood upon thine house." What is the principle for workers?
+A Church roofs must always be flat
+B Only builders are responsible for safety
+C God will protect people whatever we do
+D If you can see a danger and can prevent it, you are responsible for preventing it or reporting it
+
+51 A Why did Jesus refuse to throw Himself from the pinnacle of the temple (Matthew 4:5-7)?
+A Trusting God never means putting yourself in danger and expecting Him to rescue you: "Thou shalt not tempt the Lord thy God."
+B Because He was afraid of heights
+C Because the angels were not present
+D Because the temple was closed that day
+
+52 B "We made our prayer unto our God, and set a watch against them day and night" (Nehemiah 4:9) shows that:
+A Prayer makes precautions unnecessary
+B Prayer and practical precaution belong together
+C Guards are more important than prayer
+D Only leaders need to pray about safety
+
+53 C Which conditions surrounded the fall of Eutychus in Acts 20:7-9?
+A An empty room in the afternoon
+B A broken staircase
+C A crowded upper room with many lights, a long meeting at night, and a young man sitting in a window
+D A storm that blew him out of the house
+
+54 B True or false: According to Handout 49A, a near miss does not need to be reported, because nobody was hurt.
+A True
+B False
+
+55 A True or false: In an emergency evacuation, workers should not go back into the building until those in charge say it is safe.
+A True
+B False
+
+56 D* Before the service, Bisi notices that extra chairs added for a big crowd are blocking a fire exit. What should she do?
+A Leave it, because the hall is full
+B Lock the exit so that nobody uses it
+C Wait until after the service to mention it
+D Clear the exit at once and tell her head of department, because every exit must stay clear however full the hall
+
+57 A* A microphone on the sound desk keeps crackling. A worker says, "I will open it and fix the wiring myself." What does Handout 49A teach?
+A Do not improvise repairs: label it faulty, set it aside and report it to the technical team
+B Fix it quickly before the service starts
+C Keep using it and turn the volume down
+D Throw it away without telling anyone
+
+58 B* During a long night programme in a hot hall, an elderly member faints near the back. What should an usher do?
+A Give her medicine from his own bag
+B Call the first aid team and the person in charge, keep people back, and give first aid only within his training
+C Carry on, so as not to disturb the service
+D Gather people round her to pray loudly
+
+59 C* A hospitality volunteer adds to the food an ingredient she does not know. Which Bible story warns about this?
+A Hezekiah's repair of the doors
+B The battlement on the roof
+C "Death in the pot" (2 Kings 4:38-41): wild gourds were shred into the pottage "for they knew them not."
+D Joash's chest for the offering
+
+60 D* After a service, a child nearly fell from a loose balcony rail, but an usher caught her. What should be done?
+A Say nothing, because she was not hurt
+B Blame the child's parents in front of others
+C Close the balcony without telling anyone why
+D Report it as a near miss within 24 hours and report the rail, and because it involves a child, tell the Pastor or the safeguarding person at once
+
 @group: Handout 50
 @scenarios: 1
 
-46 A What did Jesus mean by "My meat is to do the will of him that sent me, and to finish his work" (John 4:34)?
+61 A What did Jesus mean by "My meat is to do the will of him that sent me, and to finish his work" (John 4:34)?
 A Doing and finishing the Father's work nourished and strengthened Him
 B He was not hungry because He had already eaten
 C Finishing work is a heavy burden every worker must carry
 D His disciples had failed to bring Him any food
 
-47 A In John 17:4, Jesus said "I have finished the work which thou gavest me to do." What does "which thou gavest me" teach a worker?
+62 A In John 17:4, Jesus said "I have finished the work which thou gavest me to do." What does "which thou gavest me" teach a worker?
 A Finish the work you were given, not every possible work
 B Take on every task you see in the Church
 C Only Pastors are given work by God
 D Work is finished when you feel tired
 
-48 C What does the Greek word *tetelestai* ("It is finished," John 19:30) suggest?
+63 C What does the Greek word *tetelestai* ("It is finished," John 19:30) suggest?
 A Almost done, with a little left for others
 B Given up because the task was too hard
 C Completed and standing completed, a word used for a debt paid in full
 D Postponed until a later time
 
-49 D What does "fulfil" (*pleroo*) mean in Colossians 4:17, "take heed to the ministry which thou hast received in the Lord, that thou fulfil it"?
+64 D What does "fulfil" (*pleroo*) mean in Colossians 4:17, "take heed to the ministry which thou hast received in the Lord, that thou fulfil it"?
 A To feel fulfilled and happy in your ministry
 B To find a better ministry than the one you received
 C To announce your ministry to the Church
 D To fill it up to the full: to do the whole of it, to the end
 
-50 C What did Nehemiah do after the wall was finished (Nehemiah 7:1-3)?
+65 C What did Nehemiah do after the wall was finished (Nehemiah 7:1-3)?
 A He held a feast and sent everyone home
 B He went back to Persia at once
 C He set up the doors, appointed porters, singers and Levites, and arranged when the gates opened and the watches
 D He began building a second wall
 
-51 B What does "Gather up the fragments that remain, that nothing be lost" (John 6:12) teach about tasks?
+66 B What does "Gather up the fragments that remain, that nothing be lost" (John 6:12) teach about tasks?
 A Food should never be shared with large crowds
 B The last part of a task, the close-down, matters to the Lord
 C Leftovers should be given only to the disciples
 D Miracles do not need any follow-up
 
-52 B According to Exodus 40:33-34, what happened after "Moses finished the work"?
+67 B According to Exodus 40:33-34, what happened after "Moses finished the work"?
 A The people began to murmur against Moses
 B A cloud covered the tent and the glory of the LORD filled the tabernacle
 C Moses took a long rest from all work
 D The workers were told to start again
 
-53 D What are the three debrief questions taught in Handout 50?
+68 D What are the three debrief questions taught in Handout 50?
 A Who was late? Who was absent? Who should be corrected?
 B How many came? How much was given? When do we close?
 C Who did well? Who failed? Who should be removed?
 D What went well? What did not go well? What will we do differently next time?
 
-54 B According to Handout 50, the crown of righteousness in 2 Timothy 4:8 is only for apostles like Paul.
+69 B According to Handout 50, the crown of righteousness in 2 Timothy 4:8 is only for apostles like Paul.
 A True
 B False
 
-55 A Samuel finished his season of leadership by inviting the people to say whose ox or ass he had taken, offering to restore anything he owed (1 Samuel 12:3).
+70 A Samuel finished his season of leadership by inviting the people to say whose ox or ass he had taken, offering to restore anything he owed (1 Samuel 12:3).
 A True
 B False
 
-56 A* The service has ended. Brother Kunle's part of the duty is done, and his friends are leaving. The hall still needs chairs stacked, lights switched off and lost property collected. What should he do?
+71 A* The service has ended. Brother Kunle's part of the duty is done, and his friends are leaving. The hall still needs chairs stacked, lights switched off and lost property collected. What should he do?
 A Stay for close-down, help pack away and do or confirm the last-out check, then join the debrief
 B Leave with his friends, since his part is done
 C Switch off the lights while people are still packing so everyone leaves
 D Leave the work for the next team on Wednesday
 
-57 B* After service, a visitor asked Sister Amaka for prayer and a call this week. Amaka is not in the follow-up team. What should she do before she leaves?
+72 B* After service, a visitor asked Sister Amaka for prayer and a call this week. Amaka is not in the follow-up team. What should she do before she leaves?
 A Remember it and call when she has time
 B Write it down and hand it to the follow-up or prayer team by role, or report it to her head
 C Do nothing, because it is not her department
 D Post the visitor's request in the general workers' group
 
-58 C* At the debrief, a worker begins, "Brother X is always late and lazy." What does Handout 50 say debriefs should do instead?
+73 C* At the debrief, a worker begins, "Brother X is always late and lazy." What does Handout 50 say debriefs should do instead?
 A Let everyone add their own complaints about Brother X
 B Remove Brother X from the rota immediately
 C Speak about actions, not people: no blaming and no gossip, with the aim to improve, not to accuse
 D End the debrief without prayer
 
-59 A* Brother Musa has started three projects in his department this year and finished none. What is the best advice from Handout 50?
+74 A* Brother Musa has started three projects in his department this year and finished none. What is the best advice from Handout 50?
 A Count the cost before saying yes, and for each unfinished task decide with his head to finish it, hand it over or be released properly
 B Start a fourth project to show his commitment
 C Leave them unfinished, since starting shows willingness
 D Quietly stop serving so nobody notices
 
-60 C* Sister Efe will step down from the children's ministry for six months because of a new baby. What should she do?
+75 C* Sister Efe will step down from the children's ministry for six months because of a new baby. What should she do?
 A Stop coming without telling anyone
 B Keep the children's register at home until she returns
 C Tell her head early and agree the timing, hand over every open task, return keys and records, and stay planted in the Church

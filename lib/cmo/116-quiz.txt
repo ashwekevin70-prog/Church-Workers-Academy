@@ -1,6 +1,6 @@
 # CWS 116 quiz bank, from the Google Doc "CWA CWS 116 Quiz Bank and Answer Key".
 # Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
-# "@group:" starts the questions of one handout, so each sitting takes 5 from each; "@scenarios:" is exactly how many of those 5 are scenarios.
+# "@group:" starts the questions of one handout, so each sitting takes the same number from each; "@scenarios:" is exactly how many of those are scenarios.
 
 @group: Handout 21
 @scenarios: 2
@@ -94,7 +94,7 @@ C Delegated authority is still divine authority; ignoring a departmental leader 
 D You should obey only when you agree with the instruction
 
 @group: Handout 22
-@scenarios: 2
+@scenarios: 1
 
 16 A What is the main difference between Orpah and Ruth in Ruth 1:14?
 A Orpah kissed Naomi and returned; Ruth clave to her (dabaq, clung and was joined fast)
@@ -185,7 +185,7 @@ C Announce it in the department group and invite others to come
 D Leave first and explain later if anyone asks
 
 @group: Handout 23
-@scenarios: 2
+@scenarios: 1
 
 31 B In Habakkuk 2:2, who runs with the vision?
 A Only the prophet who received it
@@ -363,3 +363,92 @@ A Say "I have served for years, I know what I am doing"
 B Refuse to answer until the Pastor is present
 C Complain to the other ushers about being questioned
 D Explain calmly from the beginning, in order, naming who was with you, and ask whether you should do it differently next time
+
+@group: Handout 24A
+@scenarios: 2
+
+61 D Paul left Titus in Crete to set things in order and ordain elders "as I had appointed thee" (Titus 1:5). What does this teach about the leaders between a worker and the Pastor?
+A They have no authority of their own
+B They may do whatever they think best
+C They lead only when the Pastor is absent
+D Their authority is delegated: they carry a real charge from the one who appointed them
+
+62 A In Ruth 2:4-7, Ruth asked permission to glean from:
+A The servant set over the reapers
+B Boaz himself
+C Naomi
+D The other gleaners in the field
+
+63 B What did the servant set over the reapers tell Boaz about Ruth?
+A That she was a stranger who should be sent away
+B That she had continued from the morning until then, resting only a little: a good report of her diligence
+C That she had complained about the work
+D That she had taken more than her share
+
+64 C In 1 Samuel 18:5, David "went out whithersoever Saul sent him, and behaved himself wisely." What was the result?
+A He was made king at once
+B Saul's servants refused to work with him
+C He was accepted in the sight of all the people, and also in the sight of Saul's servants
+D He was sent away from the court
+
+65 D What did Paul tell the Corinthians about Timothy in 1 Corinthians 16:10-11?
+A Test him to see whether he is mature enough
+B Obey him only if he is older than you
+C Write to me whenever he makes a mistake
+D "See that he may be with you without fear... Let no man therefore despise him."
+
+66 A Acts 15:24 ("to whom we gave no such commandment") warns workers against:
+A Claiming an instruction from a leader that the leader did not give
+B Asking leaders questions
+C Reporting back to leaders after duty
+D Following written instructions
+
+67 B Which kind of concern does Handout 24A say must be reported straight away to the Pastor or the person named for safeguarding, and never kept quiet?
+A A disagreement about the rota
+B Anything that suggests a child or a vulnerable adult is being harmed, sexual misconduct, or a crime
+C An idea for opening a side door earlier
+D A teammate who is often a few minutes late
+
+68 C The daughters of Zelophehad said their father "was not in the company of them that gathered themselves together against the LORD in the company of Korah" (Numbers 27:3). Why did this matter?
+A It proved that their father had never sinned
+B It showed that they wanted to lead the tribe
+C It separated their concern from rebellion: they were for the house, not against its leaders
+D It was a warning to Moses
+
+69 A True or false: According to Numbers 36:10, the daughters of Zelophehad accepted the further ruling Moses gave and did as the LORD commanded.
+A True
+B False
+
+70 B True or false: Handout 24A teaches that when two leaders give you different instructions, you should obey the one you prefer.
+A True
+B False
+
+71 D* A new head of ushering, younger than most of the team, gives an instruction. A senior usher sighs loudly and says, "We have never done it like that." What does Handout 24A teach?
+A Senior workers should overrule new leaders
+B The senior usher should take her ideas straight to the Pastor
+C She should stop serving until the new leader learns
+D Do not despise or undermine a younger leader: follow the instruction and offer experience privately to make the leader stronger
+
+72 A* A unit leader says, "The Pastor said all choir members must stay until 9 pm tonight." It sounds strange to you. What is the right response?
+A Thank him and confirm it with your head of department, so that the whole team does the same thing
+B Refuse, and tell the choir to ignore him
+C Post in the group chat to ask whether it is true
+D Go home quietly without saying anything
+
+73 B* During an emergency, the head of security tells you to move people away from the stairs, but your head of department told you to stay at the side door. What should you do?
+A Argue about whose department it is
+B Follow the person directing the emergency for people's safety, then tell your head of department afterwards
+C Stay at the side door whatever happens
+D Leave the building at once
+
+74 C* Your head of department corrects you harshly in front of the team. What is the right first step?
+A Complain in the department group chat
+B Leave the department at once
+C Check your heart, then speak to them privately and humbly about what happened, without attacking their character
+D Report them to the Pastor before speaking to them
+
+75 D* Kunle disagreed with the new rota and raised it once with his head of department, who kept the rota. What should he do now?
+A Raise it at every meeting until it changes
+B Ask other workers to sign a letter against it
+C Serve less often in protest
+D Follow the decision gladly and keep his place

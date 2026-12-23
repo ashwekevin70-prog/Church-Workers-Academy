@@ -6,7 +6,7 @@ import {notify, notifyMany, mailEnabled, mailVia, sesLastError, sesOn, sesTest} 
 import {pushTo} from '../lib/push.js';
 import {scope, canProg, staffIds, newEnrollment, awardLine, giveAward, applyIntakeAward, awardUsed, validQuiz, validAssignments, assignmentsOf, progressOf, tryIssue, newPayment, settle, recipients, pushIds, feeFor, firstPart} from '../lib/domain.js';
 import {windowEnd, LC} from '../lib/checks.js';
-import {classesLine, runsOn, upcomingRuns, findRun, anyRun, runState, runLabel, runPattern, validPattern, joinDays, todayISO} from '../lib/runs.js';
+import {classesLine, runsOn, upcomingRuns, findRun, anyRun, runState, runLabel, runPattern, validPattern, joinDays, todayISO, runFor} from '../lib/runs.js';
 import {bust} from './auth.js';
 import {paceOf} from './growth.js';
 import {logEvent} from '../lib/activity.js';
@@ -186,17 +186,17 @@ export default function (r) {
 
   // ----- programmes and modules -----
   r('GET', 'staff/programs', STAFF, c => all(`SELECT * FROM programs p WHERE 1=1${scope(c.u, 'p.id')} ORDER BY pos,id`).map(p => ({...p, modules: all("SELECT id,pos,title,term,credits,handout_file,handout_url,video_url,audio_url,live_url,needs_work,notes,preview,assignments,exam_src,exam_note,CASE WHEN quiz='' THEN 0 ELSE json_array_length(quiz) END AS exam_questions FROM modules WHERE program_id=? ORDER BY pos", p.id).map(m => ({...m, assignment_list: assignmentsOf(m, p)}))})));
-  const progFields = b => ({level: ['free', 'certificate', 'diploma', 'advanced diploma', 'executive diploma'].includes(b.level) ? b.level : 'certificate', title: v(b.title, 140), duration: v(b.duration, 40), fee: intOr(b.fee, 0, 0, 1e8), about: v(b.about, 6000), active: +!!b.active, auto_admit: +!!b.auto_admit, require_docs: +!!b.require_docs, pass_mark: intOr(b.pass_mark, 85, 1, 100), auto_cert: +!!b.auto_cert, prereq_id: b.prereq_id ? Number(b.prereq_id) : null, cert_kind: b.cert_kind === 'attendance' ? 'attendance' : 'completion', grading: b.grading === 'exam_only' ? 'exam_only' : 'full', audience: v(b.audience, 600), entry: v(b.entry, 600), outcomes: v(b.outcomes, 3000), assessment: v(b.assessment, 600), award: v(b.award, 600)});
+  const progFields = b => ({level: ['free', 'certificate', 'diploma', 'advanced diploma', 'executive diploma'].includes(b.level) ? b.level : 'certificate', title: v(b.title, 140), duration: v(b.duration, 40), run_days: intOr(b.run_days, 0, 0, 366), fee: intOr(b.fee, 0, 0, 1e8), about: v(b.about, 6000), active: +!!b.active, auto_admit: +!!b.auto_admit, require_docs: +!!b.require_docs, pass_mark: intOr(b.pass_mark, 85, 1, 100), auto_cert: +!!b.auto_cert, prereq_id: b.prereq_id ? Number(b.prereq_id) : null, cert_kind: b.cert_kind === 'attendance' ? 'attendance' : 'completion', grading: b.grading === 'exam_only' ? 'exam_only' : 'full', audience: v(b.audience, 600), entry: v(b.entry, 600), outcomes: v(b.outcomes, 3000), assessment: v(b.assessment, 600), award: v(b.award, 600)});
   r('POST', 'admin/programs', ADMIN, c => {
     const f = progFields({active: true, auto_admit: true, auto_cert: true, ...c.b}); if (f.title.length < 3) bad('Give the programme a title');
-    const id = Number(run('INSERT INTO programs(level,title,duration,fee,about,active,auto_admit,require_docs,pass_mark,auto_cert,prereq_id,cert_kind,grading,audience,entry,outcomes,assessment,award,pos) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,(SELECT COALESCE(MAX(pos),0)+1 FROM programs))', f.level, f.title, f.duration, f.fee, f.about, f.active, f.auto_admit, f.require_docs, f.pass_mark, f.auto_cert, f.prereq_id, f.cert_kind, f.grading, f.audience, f.entry, f.outcomes, f.assessment, f.award).lastInsertRowid);
+    const id = Number(run('INSERT INTO programs(level,title,duration,run_days,fee,about,active,auto_admit,require_docs,pass_mark,auto_cert,prereq_id,cert_kind,grading,audience,entry,outcomes,assessment,award,pos) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,(SELECT COALESCE(MAX(pos),0)+1 FROM programs))', f.level, f.title, f.duration, f.run_days, f.fee, f.about, f.active, f.auto_admit, f.require_docs, f.pass_mark, f.auto_cert, f.prereq_id, f.cert_kind, f.grading, f.audience, f.entry, f.outcomes, f.assessment, f.award).lastInsertRowid);
     if (setting('lc_new', '1') === '1') run('UPDATE programs SET lc=1 WHERE id=?', id); // new programmes use learning checks too
     bust(); audit(c.u.id, 'program-create', 'prog:' + id, f.title); return {id};
   });
   r('PUT', 'admin/programs/:id', ADMIN, c => {
     const id = Number(c.p[0]); if (!get('SELECT id FROM programs WHERE id=?', id)) bad('Not found', 404);
     const f = progFields(c.b); if (f.title.length < 3) bad('Give the programme a title'); if (f.prereq_id === id) f.prereq_id = null;
-    run('UPDATE programs SET level=?,title=?,duration=?,fee=?,about=?,active=?,auto_admit=?,require_docs=?,pass_mark=?,auto_cert=?,prereq_id=?,cert_kind=?,grading=?,audience=?,entry=?,outcomes=?,assessment=?,award=? WHERE id=?', f.level, f.title, f.duration, f.fee, f.about, f.active, f.auto_admit, f.require_docs, f.pass_mark, f.auto_cert, f.prereq_id, f.cert_kind, f.grading, f.audience, f.entry, f.outcomes, f.assessment, f.award, id);
+    run('UPDATE programs SET level=?,title=?,duration=?,run_days=?,fee=?,about=?,active=?,auto_admit=?,require_docs=?,pass_mark=?,auto_cert=?,prereq_id=?,cert_kind=?,grading=?,audience=?,entry=?,outcomes=?,assessment=?,award=? WHERE id=?', f.level, f.title, f.duration, f.run_days, f.fee, f.about, f.active, f.auto_admit, f.require_docs, f.pass_mark, f.auto_cert, f.prereq_id, f.cert_kind, f.grading, f.audience, f.entry, f.outcomes, f.assessment, f.award, id);
     bust(); audit(c.u.id, 'program-edit', 'prog:' + id, f.title); return {ok: true};
   });
   r('POST', 'staff/programs/:id/modules', STAFF, c => {
@@ -263,9 +263,9 @@ export default function (r) {
   r('PUT', 'admin/pages/:s', ADMIN, c => { const slug = c.p[0]; if (!/^[a-z0-9-]{2,30}$/.test(slug)) bad('Bad page name'); run('INSERT INTO pages(slug,title,body) VALUES(?,?,?) ON CONFLICT(slug) DO UPDATE SET title=excluded.title,body=excluded.body', slug, v(c.b.title, 140) || slug, v(c.b.body, 20000)); audit(c.u.id, 'page-edit', slug); return {ok: true}; });
   // move a student to another intake: they keep all their progress. This is also how a student whose run ended is given another chance.
   r('POST', 'admin/enrollments/:id/run', ADMIN, c => {
-    const e = get('SELECT e.*,p.title FROM enrollments e JOIN programs p ON p.id=e.program_id WHERE e.id=?', Number(c.p[0])); if (!e) bad('Not found', 404);
+    const e = get('SELECT e.*,p.title,p.run_days FROM enrollments e JOIN programs p ON p.id=e.program_id WHERE e.id=?', Number(c.p[0])); if (!e) bad('Not found', 404);
     if (!['active', 'repeat', 'pending_payment'].includes(e.status)) bad('Only a student who is still studying can be moved', 409);
-    const to = anyRun(c.b.run_start); if (!to) bad('Choose an intake that has not finished');
+    const to = runFor(e, anyRun(c.b.run_start)); if (!to) bad('Choose an intake that has not finished');
     tx(() => { run('UPDATE enrollments SET run_start=?,run_end=? WHERE id=?', to.start, to.end, e.id); if (e.status === 'repeat') run("UPDATE enrollments SET status='active' WHERE id=?", e.id); });
     applyIntakeAward(get('SELECT * FROM enrollments WHERE id=?', e.id));
     const u = get('SELECT id,name,email FROM users WHERE id=?', e.user_id); notify(u, 'Your intake has changed', `You have been moved to the intake of ${e.title} from ${runLabel(to.start, to.end)}. Your earlier progress is kept.`, {text: 'Open my classes', url: BASE + '/#dashboard'});

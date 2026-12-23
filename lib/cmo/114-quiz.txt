@@ -1,6 +1,6 @@
 # CWS 114 quiz bank, from the Google Doc "CWA CWS 114 Quiz Bank and Answer Key".
 # Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
-# "@group:" starts the questions of one handout, so each sitting takes 5 from each; "@scenarios:" is exactly how many of those 5 are scenarios.
+# "@group:" starts the questions of one handout, so each sitting takes the same number from each; "@scenarios:" is exactly how many of those are scenarios.
 
 @group: Handout 13
 @scenarios: 2
@@ -92,7 +92,7 @@ C The cleaner should leave cleaning and start preaching to receive the Spirit.
 D Only those on the platform can be filled with the Spirit.
 
 @group: Handout 14
-@scenarios: 2
+@scenarios: 1
 
 16 C In Romans 12:8, Paul says the giver should give "with simplicity". The Greek word haplotes means:
 A Giving only small amounts.
@@ -152,12 +152,6 @@ D Making rules so that people can be pushed around.
 A True
 B False
 
-26 A* While ushering at the back during a service, Kelechi senses that God may be saying something about the evening programme. What should he do, based on Handout 14?
-A Keep his post, pray, write it down if needed, and take it humbly to his head of department or the Pastor at the right time, then leave it with them.
-B Walk to the front and announce it immediately.
-C Share it with the ushers around him during the service.
-D Ignore it, because ushers cannot hear from God.
-
 27 D* A choir member tells the choir, "The Lord told me we should rehearse on Fridays, not Saturdays," and asks them to follow her instead of the choir leader. Which misuse of gifts from Handout 14 is this?
 A Godly authority, because she said the Lord told her.
 B Display, because she wants to sing solos.
@@ -182,92 +176,187 @@ B Busyness that neglects people.
 C Using giving to gain influence.
 D Flattery and shallow comfort.
 
-@group: Handout 15
+@group: Handout 14A
 @scenarios: 2
 
-31 D In Romans 12:3, "to think soberly" translates sophroneo, which means:
+26 A* While ushering at the back during a service, Kelechi senses that God may be saying something about the evening programme. What should he do, based on Handout 14A?
+A Keep his post, pray, write it down if needed, and take it humbly to his head of department or the Pastor at the right time, then leave it with them.
+B Walk to the front and announce it immediately.
+C Share it with the ushers around him during the service.
+D Ignore it, because ushers cannot hear from God.
+
+31 D In 1 Corinthians 12:7, the Greek present tense of "is given" teaches that:
+A The gifts were given once in Corinth and then stopped.
+B Only apostles receive manifestations of the Spirit.
+C A believer receives one gift for life and owns it like a tool.
+D The manifestation of the Spirit keeps on being given in the Church today.
+
+32 A Pastor Kevin Ashwe groups the nine manifestations of the Spirit as:
+A Gifts that reveal, gifts of power and gifts of utterance.
+B Gifts of leaders, gifts of members and gifts of visitors.
+C Old covenant gifts, new covenant gifts and future gifts.
+D Public gifts, private gifts and secret gifts.
+
+33 B According to Handout 14A, the difference between a word of wisdom and a word of knowledge is that:
+A A word of wisdom is natural and a word of knowledge is spiritual.
+B A word of wisdom shows what to do, while a word of knowledge shows what is.
+C They are the same gift with two different names.
+D A word of wisdom is for Pastors and a word of knowledge is for members.
+
+34 C The word of knowledge Ananias received in Acts 9:10-12 was:
+A Vague, so that he had to guess what God meant.
+B Given only to impress him with God's power.
+C Very specific (the street, the house, the name) and given for an assignment.
+D A warning that he should keep away from Saul.
+
+35 D Handout 14A teaches that the discerning of spirits is:
+A The ability to see the faults in other people.
+B A strong feeling that you do not like someone.
+C Permission to call people who disagree with you demonic.
+D Perceiving what spirit is at work behind a person, word or situation, and it is careful and slow to act.
+
+36 A "Gifts of healing" in 1 Corinthians 12:9 is plural in both words in Greek (charismata iamaton). This suggests:
+A Many healings and many ways God heals, with no one person holding every kind of healing.
+B That only two people in a church can pray for the sick.
+C That healing stopped after the apostles died.
+D That healing must be paid for by those who receive it.
+
+37 B True or false: Handout 14A teaches that a worker may tell a sick member to stop taking medicine if the member has faith for healing.
+A True
+B False
+
+38 B When Agabus prophesied that Paul would be bound at Jerusalem (Acts 21:10-14), the believers:
+A Proved that the word was false.
+B Applied a true word wrongly, by begging Paul not to go.
+C Obeyed the word correctly by staying silent.
+D Ignored the word completely.
+
+39 C The three steps that Pastor Kevin Ashwe says must be kept separate when a person senses something from God are:
+A Pray, Fast and Announce.
+B Hear, Tell and Act.
+C Received, Interpreted and Applied.
+D Sense, Share and Repeat.
+
+40 A True or false: According to 1 Corinthians 14:27-28, if there is no interpreter, a person with a message in tongues should keep silence in the church and speak to himself and to God.
+A True
+B False
+
+41 D* During worship, a member of the media team feels strongly that the Spirit is moving and wants to change the screens and cut the next song. What should he do, based on Handout 14A?
+A Change the plan himself, because the Spirit is moving.
+B Switch off the screens until the leaders notice.
+C Walk to the pulpit to tell the Pastor during worship.
+D Keep to the service order and follow the worship leader and service coordinator, who signal any changes.
+
+42 A* After service, a sister tells Chiamaka, "The Lord showed me that you must marry Brother Tunde before Easter. Do not tell your Pastor yet." What should Chiamaka do?
+A Thank her, write it down, not act on it, and take it to her Pastor, because it breaks the boundaries on personal words.
+B Obey quickly, because it is a word from the Lord.
+C Keep it secret, as she was told.
+D Rebuke the sister publicly in the next service.
+
+43 B* An usher at the door senses that a visitor is carrying a heavy burden. What is the right response?
+A Tell the visitor exactly what he "saw" about her.
+B Welcome her warmly, pray silently, and quietly tell the follow-up team or the head of department so that someone can care for her.
+C Announce it from the platform so the church can pray.
+D Ignore it, because ushers are not meant to sense such things.
+
+44 C* A prayer team member says, "I could not help myself; the Spirit made me shout out a word in the middle of the Pastor's sermon." Which truth from Handout 14A answers this?
+A The Spirit always overrides a person's will.
+B Anything spoken during a sermon must be from God.
+C "The spirits of the prophets are subject to the prophets": the person is in control, so "I could not help myself" is a sign against a word, not for it.
+D Only the Pastor can ever hear from God in a service.
+
+45 D* A worker in the healing prayer line tells a sick woman, "You are still sick because you did not give enough in the offering." What is wrong with this?
+A Nothing is wrong, because giving brings healing.
+B He should have told her she lacked faith instead.
+C He should have asked for the offering before praying.
+D It breaks the healing rules: never blame the sick and never link healing to money.
+
+@group: Handout 15
+@scenarios: 1
+
+46 D In Romans 12:3, "to think soberly" translates sophroneo, which means:
 A To think very little of oneself.
 B To avoid thinking about one's gifts.
 C To think only of what others think of you.
 D To be of sound mind and think clearly about oneself, without exaggeration in either direction.
 
-32 B Which of these is NOT one of the five paths of discovery taught in Handout 15?
+47 B Which of these is NOT one of the five paths of discovery taught in Handout 15?
 A Prayer.
 B Choosing the department where you will be seen most.
 C Affirmation from mature believers and leaders.
 D Experience in serving.
 
-33 B In Acts 6:3, "look ye out among you" translates episkeptomai, which means:
+48 B In Acts 6:3, "look ye out among you" translates episkeptomai, which means:
 A To vote quickly without knowing the people.
 B To look carefully, to inspect, to examine.
 C To choose the richest members.
 D To look away from the problem.
 
-34 B In Acts 6, the Church chose the seven, and then:
+49 B In Acts 6, the Church chose the seven, and then:
 A The seven appointed themselves.
 B The apostles appointed them, praying and laying their hands on them.
 C The widows chose who would serve them.
 D The Grecians and the Hebrews took turns.
 
-35 A What do Stephen and Philip show, based on Handout 15?
+50 A What do Stephen and Philip show, based on Handout 15?
 A Larger gifts were revealed while they were faithful in a practical place of service.
 B Spirit-filled people should refuse practical work.
 C Serving tables kept them from ever preaching.
 D Only the apostles could do miracles.
 
-36 B According to 2 Timothy 1:6, 1 Timothy 4:14 and 1 Timothy 1:18, Timothy's gift came and was confirmed:
+51 B According to 2 Timothy 1:6, 1 Timothy 4:14 and 1 Timothy 1:18, Timothy's gift came and was confirmed:
 A Alone, by reading books in a room.
 B Through Paul's hands, with the laying on of hands of the presbytery and with prophecies, in relationship with his spiritual father and the order of the Church.
 C By being elected by the congregation.
 D Only after Paul had died.
 
-37 C In 1 Samuel 16:18, the servant described David in several ways. Which did Handout 15 call the most important of all?
+52 C In 1 Samuel 16:18, the servant described David in several ways. Which did Handout 15 call the most important of all?
 A "Cunning in playing."
 B "A comely person."
 C "And the LORD is with him."
 D "A man of war."
 
-38 A According to the frustration table in Handout 15, a worker who is most frustrated when people know the truth but are not living it may carry the gift of:
+53 A According to the frustration table in Handout 15, a worker who is most frustrated when people know the truth but are not living it may carry the gift of:
 A Exhortation.
 B Giving.
 C Leading.
 D Serving.
 
-39 D "The child Samuel ministered unto the LORD before Eli" is given in Handout 15 as an example of:
+54 D "The child Samuel ministered unto the LORD before Eli" is given in Handout 15 as an example of:
 A The place of fit.
 B The place of need only.
 C A worker who had moved every month.
 D The place of training.
 
-40 B True or false: Handout 15 teaches that the nine manifestations of the Spirit should be scored in the Spiritual Gifts and Service Inventory in the same way as the other areas.
+55 B True or false: Handout 15 teaches that the nine manifestations of the Spirit should be scored in the Spiritual Gifts and Service Inventory in the same way as the other areas.
 A True
 B False
 
-41 D* Femi's inventory shows teaching as his highest area. When he shares it, his head of department says, "Serve in hospitality a while longer first." What is the best response?
+56 D* Femi's inventory shows teaching as his highest area. When he shares it, his head of department says, "Serve in hospitality a while longer first." What is the best response?
 A Lobby another leader to put him in children's church.
 B Stop serving until he is placed in teaching.
 C Start his own Bible study in the church without telling anyone.
 D Thank her, ask what she would like to see him grow in, keep serving faithfully, and not go around her.
 
-42 B* A worker has joined four departments in six months and left each one when it became boring. Which mistake from Handout 15 is this?
+57 B* A worker has joined four departments in six months and left each one when it became boring. Which mistake from Handout 15 is this?
 A Waiting forever.
 B Moving every month: restlessness hides gifts, while faithfulness reveals them.
 C Thinking too lowly of oneself.
 D Refusing to pray.
 
-43 C* A young member says, "I will not serve until I am completely sure what my gift is." What does Handout 15 teach?
+58 C* A young member says, "I will not serve until I am completely sure what my gift is." What does Handout 15 teach?
 A He is right to wait until a test names his gift.
 B He should only serve in the department his friends are in.
 C Serve now. The person who waits to be certain of their gift before using it will wait indefinitely; gifts are discovered by serving.
 D He should wait until the Pastor gives him a title.
 
-44 A* Tunde loves music and insists he must be in the choir. Several leaders, separately, have told him he struggles to sing in tune, and that he shines when caring for new members. What does Handout 15 say?
+59 A* Tunde loves music and insists he must be in the choir. Several leaders, separately, have told him he struggles to sing in tune, and that he shines when caring for new members. What does Handout 15 say?
 A Passion must be tested by the other paths; he may be mistaking interest for gift and should receive the counsel of mature leaders.
 B Passion alone proves a gift, so the leaders are wrong.
 C He should leave the church and find one that accepts him in the choir.
 D He should ignore all feedback about his gift.
 
-45 C* A Spirit-filled, well-educated worker is asked to help with food distribution at the welfare programme. She says, "This is beneath my spiritual level." What is the best answer from Handout 15?
+60 C* A Spirit-filled, well-educated worker is asked to help with food distribution at the welfare programme. She says, "This is beneath my spiritual level." What is the best answer from Handout 15?
 A She is right; spiritual people should only do spiritual work.
 B Only new members should serve tables.
 C In Acts 6 men "full of the Holy Ghost and wisdom" served tables, and Stephen and Philip's larger gifts were revealed while they were faithful there.
@@ -276,89 +365,89 @@ D She should serve only if she is paid.
 @group: Handout 16
 @scenarios: 1
 
-46 B In the parable of the talents, the phrase "delivered unto them his goods" (Matthew 25:14) teaches that:
+61 B In the parable of the talents, the phrase "delivered unto them his goods" (Matthew 25:14) teaches that:
 A The servants could do whatever they liked with the money.
 B The talents remained the master's; the servants were stewards, not owners.
 C The master gave the same amount to every servant.
 D The master never expected anything back.
 
-47 D The master said "Well done, thou good and faithful servant" to both the five-talent and the two-talent servant. This shows that:
+62 D The master said "Well done, thou good and faithful servant" to both the five-talent and the two-talent servant. This shows that:
 A The two-talent servant should have made ten talents.
 B Only the five-talent servant was truly faithful.
 C The master did not care about results.
 D The reward is for faithfulness in proportion to what was received, not for the size of the result.
 
-48 D "For unto every one that hath shall be given, and he shall have abundance: but from him that hath not shall be taken away even that which he hath" (Matthew 25:29) teaches that:
+63 D "For unto every one that hath shall be given, and he shall have abundance: but from him that hath not shall be taken away even that which he hath" (Matthew 25:29) teaches that:
 A Rich people will always get richer.
 B Gifts never change in size.
 C God takes gifts away from people who make mistakes.
 D A gift that is used grows, and a gift that is buried shrinks and can be lost.
 
-49 C The word "fear" in 2 Timothy 1:7 is deilia, which means:
+64 C The word "fear" in 2 Timothy 1:7 is deilia, which means:
 A The reverent fear of the Lord.
 B Respect for leaders.
 C Timidity, cowardice, shrinking back.
 D Carefulness in handling money.
 
-50 A The word "exercised" in Hebrews 5:14 is gumnazo, which teaches that:
+65 A The word "exercised" in Hebrews 5:14 is gumnazo, which teaches that:
 A Spiritual senses grow strong by repeated use, like training in a gymnasium.
 B Workers should go to the gym before service.
 C Gifts are fully developed the moment they are received.
 D Exercise is more important than prayer.
 
-51 A What gap did Apollos have before Aquila and Priscilla taught him (Acts 18:25)?
+66 A What gap did Apollos have before Aquila and Priscilla taught him (Acts 18:25)?
 A He knew only the baptism of John.
 B He was not mighty in the scriptures.
 C He was not fervent in the spirit.
 D He was afraid to speak in public.
 
-52 C In 2 Corinthians 10:13, "the measure of the rule which God hath distributed to us" uses the word kanon, which means:
+67 C In 2 Corinthians 10:13, "the measure of the rule which God hath distributed to us" uses the word kanon, which means:
 A A church law.
 B A weapon of war.
 C A measuring line, the area God has marked out for a person.
 D A list of the best gifts.
 
-53 C "Be clothed with humility" (1 Peter 5:5) uses the word egkomboomai, which pictures:
+68 C "Be clothed with humility" (1 Peter 5:5) uses the word egkomboomai, which pictures:
 A Wearing royal robes.
 B Hiding oneself from others.
 C Tying something on, like the apron a servant tied on before working.
 D Changing clothes for every service.
 
-54 D King Uzziah was "marvellously helped, till he was strong". What did he then do that "appertaineth not" to him (2 Chronicles 26:18)?
+69 D King Uzziah was "marvellously helped, till he was strong". What did he then do that "appertaineth not" to him (2 Chronicles 26:18)?
 A He built towers in Jerusalem.
 B He loved farming.
 C He sought God in the days of Zechariah.
 D He went into the temple of the LORD to burn incense upon the altar of incense.
 
-55 B True or false: In 1 Corinthians 13:1-3, Paul speaks only about the gift of tongues.
+70 B True or false: In 1 Corinthians 13:1-3, Paul speaks only about the gift of tongues.
 A True
 B False
 
-56 D* Amaka has a strong voice but refuses every invitation to lead a song. She says, "If I make a mistake, people will talk about me." Based on Handout 16, what should she hear?
+71 D* Amaka has a strong voice but refuses every invitation to lead a song. She says, "If I make a mistake, people will talk about me." Based on Handout 16, what should she hear?
 A She is wise to bury her gift so that she never makes a mistake.
 B She should wait until she is perfect before singing.
 C She should only sing where nobody knows her.
 D God has not given the spirit of fear but of power, love and a sound mind; she should prepare, start, and ask her leader for honest private feedback.
 
-57 B* A worker keeps saying, "Why does Brother Emeka always get chosen to lead the team?" Which face of comparison is this, and what is Jesus' answer?
+72 B* A worker keeps saying, "Why does Brother Emeka always get chosen to lead the team?" Which face of comparison is this, and what is Jesus' answer?
 A Pride, comparison looking down, like the Pharisee.
 B Envy, comparison looking up, like Saul who "eyed David"; Jesus says, "What is that to thee? follow thou me" (John 21:22).
 C Healthy ambition that should be encouraged.
 D Feedback that the leaders must act on at once.
 
-58 A* A long-serving teacher is told privately by a younger member that a Scripture in his lesson was explained wrongly. What is the best response, based on Handout 16?
+73 A* A long-serving teacher is told privately by a younger member that a Scripture in his lesson was explained wrongly. What is the best response, based on Handout 16?
 A Like Apollos, receive it humbly, check it against the Word and thank the person; receiving correction increases usefulness.
 B Tell the younger member that he is too young to correct an elder.
 C Ignore it, because long service means he cannot be wrong.
 D Correct the younger member publicly in the next class.
 
-59 C* After a powerful time of worship, members crowd around the worship leader saying, "You are the best worship leader in the city!" What should she do, based on Handout 16?
+74 C* After a powerful time of worship, members crowd around the worship leader saying, "You are the best worship leader in the city!" What should she do, based on Handout 16?
 A Accept the praise, because she has earned it.
 B Ask for a bigger role because of her popularity.
 C Give the glory straight back to God and stay humble; Herod was struck "because he gave not God the glory" (Acts 12:23).
 D Tell them the other singers are not as good.
 
-60 B* A gifted and successful worker begins making decisions that belong to the Pastor and becomes angry when his head of department corrects him. Which Bible person from Handout 16 does this most resemble?
+75 B* A gifted and successful worker begins making decisions that belong to the Pastor and becomes angry when his head of department corrects him. Which Bible person from Handout 16 does this most resemble?
 A Apollos, who received correction humbly.
 B Uzziah, whose heart was lifted up when he was strong, who went beyond his place and was angry when corrected.
 C The two-talent servant, who was faithful with what he had.

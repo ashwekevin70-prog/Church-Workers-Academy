@@ -2,6 +2,15 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Programme 1 has 54 handouts and runs for 11 weeks
+- Four new handouts, each with three checkpoints and a daily response: 14A The Nine Manifestations of the Spirit (CWS 114), 24A Working Under Other Leaders and Raising Concerns the Right Way (CWS 116, now its last handout), 29A The Worker Who Feeds on the Word (CWS 118; Handout 29 is now The Worker Who Prays) and 49A Caring for Church Property, Equipment and Safety on Duty (CWS 122).
+- The changed Handouts 14, 15, 16, 24, 29 to 32, 47, 49 and 50 are loaded. The four quiz banks now have 75 questions each: still 20 a sitting in 30 minutes, 4 from each handout and exactly 7 scenario questions.
+- The CWS 114, 116, 118 and 122 course pages, sessions, Scriptures and outcomes follow the new assignment sheets. CWS 114 is due 7 days after Handout 16; CWS 116, 118 and 122 are due 14 days after Handouts 24A, 32 and 50.
+- A programme can now have its own intake length (Admin > Programmes > edit). The Certificate in Ministry Operations is set to 77 days (11 weeks): 9 weeks of handouts, one a day from Monday to Saturday, then the last quizzes and assignments. It still starts on the usual intake days. Students already in a CMO intake that has not ended get the longer dates.
+- The daily handout limit goes back to 1 where it still holds the value the site set (5). A limit the admin set is left alone.
+- On a school loaded before this change, only text still exactly as first loaded is replaced. Handouts, checkpoints, quizzes, assignments and course pages that staff edited are kept. Checkpoints are changed in place, so students' answers stay linked.
+- The site no longer says every programme lasts 21 days. The intake picker shows the day each intake starts.
+
 ### CWS 122 How to Serve in God's House is loaded: the CMO is complete
 - The twelfth and last course of the Certificate in Ministry Operations: Handouts 47 to 50 (Preparing for Duty; Taking and Carrying Out Instructions; Reporting, Handover and Teamwork on Duty; Finishing Tasks Well), each with three checkpoints and a daily response question.
 - The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.
