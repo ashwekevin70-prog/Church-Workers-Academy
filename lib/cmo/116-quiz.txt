@@ -1,0 +1,365 @@
+# CWS 116 quiz bank, from the Google Doc "CWA CWS 116 Quiz Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout, so each sitting takes 5 from each; "@scenarios:" is exactly how many of those 5 are scenarios.
+
+@group: Handout 21
+@scenarios: 2
+
+1 D In Jeremiah 3:15, the Hebrew word translated "pastors" (ro'eh) comes from a root that means:
+A To rule over a city
+B To judge between people
+C To speak on behalf of a king
+D To feed, tend or pasture a flock
+
+2 C According to Jeremiah 3:15, God's Pastors feed His people with:
+A Wealth and prosperity
+B Signs and wonders
+C Knowledge and understanding
+D Rules and regulations
+
+3 D What do the stories of Saul (Acts 9) and Cornelius (Acts 10) teach about how God works?
+A God always bypasses human leaders when He wants to speak
+B Angels, not people, preach the gospel
+C God only works through people who are already apostles
+D God sends people to the ones He has prepared to minister to them; His method is people
+
+4 A The Hebrew word kabod, translated "honour", comes from a root that means:
+A To be heavy or weighty, so honour gives weight to a person
+B To be quiet in someone's presence
+C To bow down to the ground
+D To be afraid of someone
+
+5 D Why does "double honour" in 1 Timothy 5:17-18 include material care?
+A Because elders were paid double what workers earned
+B Because honour in the Bible never includes respect
+C Because the verse is only about giving to the poor
+D Paul explains it with the ox that must not be muzzled and the labourer who is worthy of his reward
+
+6 A In 1 Thessalonians 5:13, "esteem them very highly" translates huperekperissou, which means:
+A Beyond all measure, the same word used for what God is able to do in Ephesians 3:20
+B A little more than usual
+C Only when they deserve it
+D In private but not in public
+
+7 D Hebrews 13 tells the church to do three things towards its leaders. They are:
+A Pay them, praise them and promote them
+B Judge them, test them and replace them
+C Follow them, fear them and flatter them
+D Remember them, obey them and greet them (verses 7, 17 and 24)
+
+8 C What did Shem and Japheth do that Ham did not do (Genesis 9:20-27)?
+A They told the whole family what had happened
+B They refused to speak to their father again
+C They covered their father's nakedness instead of exposing it to others
+D They took over the vineyard
+
+9 B True or false: In Scripture, honour that costs nothing is the fullest form of honour, so a worker's support for the Pastor should never include giving.
+A True
+B False
+
+10 B Which statement about honour is correct, according to Handout 21?
+A Honour means pretending the Pastor never makes mistakes
+B Honour never requires a worker to hide abuse, serious sin or harm to others; such matters go to the right oversight
+C Honour includes worshipping the man of God
+D Honour is the same as flattery
+
+11 D* During a break, a fellow worker jokes loudly about the Pastor's preaching style, and others laugh. What is the best response?
+A Laugh along so you do not seem proud
+B Report the worker to the whole department group chat
+C Say nothing now and tell the Pastor exactly who laughed
+D Decline to join in, and gently say you would rather not speak about the Pastor that way, offering to take any real concern to the right leader
+
+12 D* You have benefited greatly from your Pastor's ministry, but you have never said thank you. What does Handout 21 recommend?
+A Wait for the Pastor's birthday and send a general greeting
+B Thank the Pastor publicly in a way that draws attention to yourself
+C Assume your Pastor already knows you are grateful
+D Thank your Pastor for something specific, in person or by a short message, saying what it did for you
+
+13 A* A worker says, "I learn more from preachers online than from my own Pastor, so I do not take Sunday seriously." Which teaching from Handout 21 best answers this?
+A You may have ten thousand instructors, but not many fathers; let other voices add to your Pastor's work, never compete with it
+B Online preachers should be banned for all church members
+C The worker should leave and join the online ministry
+D It does not matter where a worker is fed, as long as they are fed
+
+14 B* A new member asks you whether giving to support the Pastor is biblical. Which answer best reflects Handout 21?
+A No. Pastors should never receive material support
+B Yes. Scripture teaches that those who preach the gospel should live of the gospel (1 Corinthians 9:14), and believers give through the channels the Local Church has set
+C Only if the Pastor asks for it personally
+D Only when the church has money left over
+
+15 C* Your head of department is younger than you. You honour the senior Pastor but often ignore the head of department's instructions. What does Handout 21 teach?
+A Honour is only for the senior Pastor
+B Age decides who should be honoured
+C Delegated authority is still divine authority; ignoring a departmental leader is indirectly ignoring the Pastor
+D You should obey only when you agree with the instruction
+
+@group: Handout 22
+@scenarios: 2
+
+16 A What is the main difference between Orpah and Ruth in Ruth 1:14?
+A Orpah kissed Naomi and returned; Ruth clave to her (dabaq, clung and was joined fast)
+B Orpah wept but Ruth did not
+C Orpah was loyal and Ruth was not
+D Ruth went back to Moab and Orpah stayed
+
+17 B The Hebrew word chesed, which stands behind loyalty in the book of Ruth, means:
+A A feeling of excitement at the start of something
+B Steadfast covenant love and faithfulness that keeps its commitment
+C Fear of a leader
+D Duty performed only when it is convenient
+
+18 A Ittai the Gittite is an example of:
+A Loyalty in the leader's worst season, even though he was new ("thou camest but yesterday")
+B Disloyalty through stealing hearts
+C A counsellor who joined the conspiracy
+D A man who cursed David and threw stones
+
+19 B Which person in David's crisis was his trusted counsellor yet joined Absalom's conspiracy?
+A Hushai
+B Ahithophel
+C Ittai
+D Zadok
+
+20 D The Greek word hupotasso (submit) was a military word meaning:
+A To surrender to an enemy
+B To be made a slave
+C To lose your personality
+D To arrange under, to take your place in ranks under a commander
+
+21 D In Hebrews 13:17, "obey" translates peitho and "submit yourselves" translates hupeiko. The difference is:
+A There is no difference between the two words
+B Obey is for members and submit is for Pastors
+C Submit means to agree with every decision
+D Obey is following from trust (action); submit is yielding and stopping resistance (attitude)
+
+22 A True or false: According to Handout 22, workers as well as leaders can manipulate, for example by threatening to leave, flattering, or giving a leader half the facts.
+A True
+B False
+
+23 A Which is an example of godly, Holy Spirit led control in Scripture?
+A Nehemiah shutting the gates of Jerusalem on the Sabbath to protect the holiness of God's day
+B Delilah pressing Samson daily until he told his secret
+C Haman giving the king a half-truth to get a decree
+D Ziba bringing a false report about his master
+
+24 C What did Daniel do when he could not in conscience eat the king's meat (Daniel 1)?
+A He refused publicly and stirred others to rebel
+B He ate the food secretly and said nothing
+C He made a respectful request to the official in charge and offered a test as an alternative
+D He complained to the other captives about the king
+
+25 B According to Handout 22, what was the first stage of disloyalty in Absalom's life?
+A Stealing the hearts of the people at the gate
+B A seed of offence that he nursed in secret
+C Preparing chariots and fifty men
+D Declaring "Absalom reigneth in Hebron"
+
+26 A* A worker is added to a private WhatsApp group where members of the department criticise the Pastor's decisions. What should the worker do?
+A Decline to be part of it, say so kindly, and suggest taking any real concern to the head of department or Pastor
+B Stay silent in the group so as to know what people are saying
+C Join the criticism to be accepted
+D Screenshot everything and post it in the main church group
+
+27 B* Your head of department asks you to change how the offering trays are passed. You think the old way was better, but it is not a matter of sin. What is the right response?
+A Keep doing it the old way quietly
+B Ask to understand, share your view once respectfully, then follow the decision fully
+C Tell the other workers the new way is foolish
+D Refuse until the Pastor personally explains it
+
+28 A* A worker says, "The Lord told me I do not need to follow the department's rota anymore." Which teaching from Handout 22 applies?
+A Using "God told me" to override order and escape instruction is a form of manipulation and a "spiritual" excuse
+B A worker who hears God never needs to submit to leaders
+C The head of department should change the rota for everyone
+D Submission means never thinking for yourself
+
+29 A* A long-serving worker has quietly held a grievance for years over a decision the Pastor made, and has recently started missing workers' meetings without explanation. Based on Handout 22, what is happening and what should they do?
+A Seeds of disloyalty (offence and withdrawal) are growing; they should bring the hurt to God now and speak to their leader
+B Nothing is wrong; long-serving workers can come when they like
+C They should gather others who share the grievance
+D They should leave the church immediately without telling anyone
+
+30 B* You believe God is leading you to join another Local Church in a new city. According to Handout 22, how should a loyal worker leave?
+A Stop coming without a word
+B Speak to your Pastor first, hand over duties properly, do not take others with you, and leave no trail of complaints
+C Announce it in the department group and invite others to come
+D Leave first and explain later if anyone asks
+
+@group: Handout 23
+@scenarios: 2
+
+31 B In Habakkuk 2:2, who runs with the vision?
+A Only the prophet who received it
+B "He that readeth it": the vision is given to a leader and carried by many
+C Only the elders of the city
+D Nobody; the vision is only to be written down
+
+32 D What did God tell Moses to do with the memorial of the victory over Amalek (Exodus 17:14)?
+A Hide it from the people
+B Give it only to Aaron
+C Burn it after the battle
+D "Rehearse it in the ears of Joshua", passing the experience and vision to the one who would carry it on
+
+33 A What did Aaron and Hur do before they held up Moses' hands (Exodus 17:12)?
+A They took a stone and put it under him so he could sit
+B They built an altar
+C They fought in the valley with Joshua
+D They went to call the elders
+
+34 C In Philippians 1:7, Paul says the Philippians were "partakers of my grace". How did they become partakers?
+A By reading his letters only
+B By being born in Philippi
+C By sharing in his bonds and in the defence and confirmation of the gospel
+D By paying a fee to his ministry
+
+35 C According to Numbers 11:16-17, why could the seventy elders now bear the burden of the people with Moses?
+A God gave each of them a new spirit of their own
+B They were trained in management skills
+C God took of the spirit that was upon Moses and put it upon them
+D They were chosen by drawing lots
+
+36 B What did Paul say Timothy would do for the Corinthians (1 Corinthians 4:17)?
+A Replace Paul as their apostle
+B "Bring you into remembrance of my ways which be in Christ"
+C Start a new church in Corinth
+D Collect money for Paul
+
+37 C Joab is an example in Handout 23 of:
+A A worker who refused to fight
+B A faithful counsellor who stayed by the stuff
+C A committed, effective worker who kept running his own agenda against his leader's heart
+D A new worker who showed great loyalty
+
+38 C In Amos 3:3, the Hebrew word for "agreed" (ya'ad) means:
+A To argue until one side wins
+B To travel in silence
+C To meet by appointment, to have arranged to go together
+D To be related by blood
+
+39 B True or false: According to 1 Samuel 30:24, those who stayed by the stuff received a smaller share than those who went down to the battle.
+A True
+B False
+
+40 A What is the lesson of Ahimaaz in 2 Samuel 18:19-30?
+A He ran ahead eagerly but had no message, so his speed was useless
+B He was too slow and missed the battle
+C He refused to carry any message
+D He carried a false report on purpose
+
+41 C* You lead a cell group. You begin teaching your own strong opinions on matters your Pastor has not taught, and the members start quoting you more than the Pastor. What does Handout 23 say about this?
+A This is good leadership and should continue
+B The members should be told to leave the Pastor and follow you
+C It is a sign of a private vision; a likeminded worker teaches what the Pastor teaches and builds people's love for the house, not attachment to themselves
+D It does not matter what is taught in a small group
+
+42 B* You have a good idea for a new outreach. What should you do according to Handout 23?
+A Start it immediately with a few friends and tell the Pastor later
+B Bring it to your leader, let leadership weigh it, and if it is approved, carry it inside the vision of the house
+C Drop it because ideas are not welcome
+D Announce it in church so the Pastor has to approve it
+
+43 C* A worker in the sanitation team feels their work is unimportant compared with those who preach and lead worship. Which teaching best encourages them?
+A Only front-line ministry has a reward
+B They should ask to move to the choir
+C David's statute: those who stay by the stuff share alike with those who go down to the battle (1 Samuel 30:24)
+D Sanitation work is not part of the vision
+
+44 B* The Pastor has set a new direction for the church. A long-serving worker preferred the old way and keeps saying, "This is not how we used to do it." What does Handout 23 recommend?
+A Keep resisting until the Pastor returns to the old way
+B Lay the old picture before God and offer their experience in support of where God is taking the house now, like Barnabas
+C Start a separate meeting for those who prefer the old way
+D Leave the department quietly
+
+45 B* A new worker asks what their duty has to do with the church's vision. What is the best answer, using Handout 23?
+A Tell them the vision is only the Pastor's concern
+B Explain the vision in one sentence, your department's part in it, and how their serving helps the Pastor carry what God gave the house
+C Tell them to read the church website
+D Tell them duties and vision are not related
+
+@group: Handout 24
+@scenarios: 1
+
+46 B The New Testament phrase for giving account, apodidomi logon, literally means:
+A To keep a secret
+B To give back a word, to render an account
+C To make a promise
+D To ask a question
+
+47 D What does Galatians 2:2 show about Paul?
+A He refused to be accountable to anyone
+B He reported only to his own disciples
+C He never travelled to Jerusalem
+D Even after fourteen years of ministry, he laid his gospel before the leaders in Jerusalem
+
+48 C In Luke 16:1-2, the steward was accused of:
+A Stealing a large sum of money
+B Refusing to work
+C Wasting (diaskorpizo, scattering) his master's goods
+D Lying about his age
+
+49 A When the apostles returned to Jesus in Mark 6:30, they told Him:
+A All things, both what they had done and what they had taught
+B Only their successes
+C Only the problems they faced
+D Nothing, because He already knew
+
+50 A What did Jesus say to the apostles right after they reported (Mark 6:31)?
+A "Come ye yourselves apart into a desert place, and rest a while"
+B "Go out again at once"
+C "Why did you not do more?"
+D "Tell no man what you have done"
+
+51 C When Peter was questioned about going to Cornelius (Acts 11), he:
+A Refused to answer because he was the leading apostle
+B Blamed Cornelius
+C Rehearsed the matter from the beginning, in order, and named six brethren who were with him
+D Left Jerusalem in offence
+
+52 A True or false: According to Handout 24, a leader checking your work, counting with you or asking for your register is godly oversight and spiritual safety, not an insult.
+A True
+B False
+
+53 A On the Decision Ladder, "Rung 2, Recommend and Wait" means:
+A You propose what to do and wait for approval before acting
+B You decide and act, then inform your leader
+C You decide alone and report only at the regular review
+D You gather facts and someone else decides without your view
+
+54 B True or false: In a duty report, it is good practice to include personal, medical or pastoral details about people in the department group chat so that everyone can pray.
+A True
+B False
+
+55 B In the parable of the talents (Matthew 25), how did the faithful servants give account?
+A They described the master as a hard man
+B They named what was given and said "behold", showing what they had gained
+C They blamed their fear
+D They asked for more time
+
+56 D* During the service you notice a difference between the offering count and the figure written on the envelope. What should you do?
+A Correct the figure yourself so the record looks right
+B Ignore it if the amount is small
+C Discuss it with other workers to see what they think
+D Report it the same day to the right leader; money irregularities are always referred
+
+57 C* A child tells you something on duty that makes you worried about their safety at home. According to Handout 24, what should you do?
+A Visit the family yourself to find out the truth
+B Wait to see if it happens again
+C Report it at once to the person your Local Church has named for safeguarding, and do not investigate it yourself
+D Share it in the department chat so others can watch the child
+
+58 C* On duty you accidentally damaged the projector cable, and nobody saw. What should you do?
+A Hide the cable and say nothing
+B Blame the previous team
+C Report the mistake to your leader, say what happened and what you have done, and ask how to put it right
+D Wait until someone asks
+
+59 D* There is no time for a written report after a busy service. How can you still report, according to Handout 24?
+A Skip the report this week
+B Send a voice note to the whole church group
+C Report only if your leader asks you
+D Give a short spoken report using "Done, Issue, Need"
+
+60 D* Your head of department asks why you moved two ushers from the left aisle during the service. You feel accused. What is the best response?
+A Say "I have served for years, I know what I am doing"
+B Refuse to answer until the Pastor is present
+C Complain to the other ushers about being questioned
+D Explain calmly from the beginning, in order, naming who was with you, and ask whether you should do it differently next time

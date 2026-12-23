@@ -2,6 +2,15 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### CWS 116 Working and Walking with Your Pastor and Leaders is loaded
+- A sixth course in the Certificate in Ministry Operations: Handouts 21 to 24 (Honouring the Pastor God Gave You; Loyalty and Submission; Carrying the Vision with Your Pastor; Accountability to Leadership), with their checkpoints (Handout 23 has two) and daily response questions.
+- The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.
+- The assignment (the Honour and Support Plan and two duty reports, 40 marks) is due by the last day of the intake. A second duty that falls after the intake is reported after the course to the head of department.
+- The programme now reads CWS 111-116, 6 courses and 18 credit units.
+
+### Every CMO course fits the 21-day intake
+- The daily handout limit rises with the number of handouts, so every handout opens within the first two weeks of school days and the third week is left for the last quizzes and assignments. With 24 handouts it is 2 a day. A limit the admin has set is left alone.
+
 ### CWS 115 assignment fits the 21-day intake
 - The marked part (the Personal Punctuality Plan, the log so far, a short reflection and a line from the head of department) is due by the last day of the intake.
 - Keeping the log for four full weeks is now the student's commitment after the course, reviewed with their head of department. It is not marked and does not hold up the certificate.

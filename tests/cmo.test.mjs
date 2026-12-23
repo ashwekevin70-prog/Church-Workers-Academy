@@ -8,6 +8,14 @@ import {cleanExam} from '../lib/exams.js';
 const c = CMO_COURSES.find(x => x.code === 'CWS 111');
 const shuffle = a => [...a].sort(() => Math.random() - 0.5);
 
+test('with the daily limit the site sets, every CMO handout opens in the first two weeks of a 21-day intake, whatever the start day', () => {
+  const total = CMO_COURSES.reduce((a, x) => a + x.handouts.length, 0), perDay = Math.ceil(total / 12);
+  for (let start = 0; start < 7; start++) {
+    let opened = 0, day = 0;
+    while (opened < total) { if (CMO_RULES.days.includes((start + day) % 7)) opened += perDay; day++; }
+    assert.ok(day <= 14, `starting on day ${start} of the week the last handout opens on day ${day}`);
+  }
+});
 test('CWS 111 has four handouts, three checkpoints each, and a daily response question', () => {
   assert.equal(c.handouts.length, 4);
   for (const h of c.handouts) { assert.equal(h.checkpoints.length, 3); assert.ok(h.reflect_q.length > 20); assert.ok(!/Checkpoint \d \(answer/.test(h.body)); }
@@ -48,6 +56,16 @@ test('CWS 115 has Handouts 17 to 20, each with three checkpoints and a daily res
   for (let i = 0; i < 30; i++) { const x = drawExam(d.quiz, 20, shuffle); assert.equal(x.filter(q => q.s).length, 7); }
   assert.equal(d.assignments.reduce((a, x) => a + x.marks, 0), 40);
   assert.match(d.assignments[0].brief, /last day of your intake/); assert.doesNotMatch(d.assignments[0].brief, /31 days/, 'the marked part fits inside the intake');
+});
+test('CWS 116 has Handouts 21 to 24 with their checkpoints (two in Handout 23) and a 60-question bank with the same build', () => {
+  const d = CMO_COURSES.find(x => x.code === 'CWS 116');
+  assert.deepEqual(d.handouts.map(h => h.title), ['Honouring the Pastor God Gave You', 'Loyalty and Submission', 'Carrying the Vision with Your Pastor', 'Accountability to Leadership']);
+  assert.deepEqual(d.handouts.map(h => h.checkpoints.length), [3, 3, 2, 3]);
+  for (const h of d.handouts) { assert.ok(h.reflect_q); assert.ok(!h.body.includes('\\.')); }
+  assert.equal(d.quiz.length, 60); assert.equal(d.quiz.filter(q => q.s).length, 20);
+  for (const g of ['Handout 21', 'Handout 22', 'Handout 23', 'Handout 24']) assert.equal(d.quiz.filter(q => q.g === g).length, 15);
+  for (let i = 0; i < 30; i++) { const x = drawExam(d.quiz, 20, shuffle); assert.equal(x.filter(q => q.s).length, 7); }
+  assert.equal(d.assignments.reduce((a, x) => a + x.marks, 0), 40); assert.match(d.assignments[0].brief, /last day of your intake/);
 });
 test('the CWS 111 bank has 60 questions, 15 per handout, 20 scenarios and 5 true or false', () => {
   assert.equal(c.quiz.length, 60);
