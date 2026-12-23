@@ -8,7 +8,7 @@ export const DEFAULT_HOME = {
   statement: 'Trained workers. Strong leaders. Healthy churches.',
   headline: 'Equipping those who serve the local church.',
   sub: 'Practical biblical education and professional ministry training for church workers, ministry leaders and pastors.',
-  about: 'Church Workers Academy is the flagship online campus of The School of the Local Church. We exist because a church is only as well served as its workers, its leaders and its pastors are trained. Our students are the people who keep the local church running week after week, and we give them sound biblical teaching, practical skill and a recognised record of what they have learned. You study online, on your phone or computer, inside an intake, and every programme ends in assessed work and a certificate that can be verified.',
+  about: 'Church Workers Academy is the flagship online campus of The School of the Local Church. We exist because a church is only as well served as its workers, its leaders and its pastors are trained. Our students are the people who keep the local church running week after week, and we give them sound biblical teaching, practical skill and a recognised record of what they have learned. You study online, on your phone or computer, inside a 21-day intake, and every programme ends in assessed work and a certificate that can be verified.',
   tracks: [
     {level: 'Level 100', title: 'Church Workers', text: 'Training for faithful, productive and effective church workers. Certificate in Ministry Operations, Diploma in Specialized Ministry, Advanced Diploma in Ministry Practice.', who: 'For new converts, volunteers and department heads.'},
     {level: 'Level 200', title: 'Church Leaders', text: 'Training for departmental, branch and ministry leaders. Certificate in Christian Leadership Foundations, Diploma in Strategic Ministry Leadership, Advanced Diploma in Organizational Leadership.', who: 'For cell leaders, elders, deacons, administrators and branch leaders.'},
@@ -20,7 +20,7 @@ export const DEFAULT_HOME = {
     {t: 'Choose', d: 'Pick the programme for your level of service.'},
     {t: 'Apply', d: 'Fill in one application form. Our prospectus comes to your email straight away.'},
     {t: 'Be admitted and pay', d: 'When you are admitted, pay your tuition from the private link we send you. Your login details follow at once.'},
-    {t: 'Study', d: 'Your lessons open on the first day of your intake. Take each exam when you are ready and see the result straight after it.'}
+    {t: 'Study', d: 'Your lessons open on the first day of your 21-day intake. Take each exam when you are ready and see the result straight after it.'}
   ],
   features: [
     {t: 'Lecture notes', d: 'Read every handout online, on any device. Handouts are view-only.'},

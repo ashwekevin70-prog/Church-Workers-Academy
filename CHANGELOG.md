@@ -2,7 +2,13 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
-### Programme 1 has 54 handouts and runs for 11 weeks
+### Programme 1 fits the 21-day intake again
+- The Certificate in Ministry Operations runs in the 21-day intake: three handouts a day, every day of the week, so all 54 are open by day 18 and the last days are left for the last quiz and assignment.
+- CWS 114, 116, 118 and 122 assignments are due by the last day of the intake. The practical days that do not fit (the second duty report in CWS 116, the rest of the two-week record in CWS 118) continue after the course and go to the head of department; they are not marked. The CWS 118 record starts the day Handout 29 opens.
+- The due sentences in Handouts 16, 24A, 32 and 50 and on the four course pages are changed on the site (lib/cmo/due-21.json); the Google Docs are unchanged. On the live site they change only where the old sentence is still there.
+- The intake length setting per programme stays (Admin > Programmes > edit), set to 0 for the CMO, so it uses the intake dates.
+
+### Programme 1 has 54 handouts (briefly set to 11 weeks)
 - Four new handouts, each with three checkpoints and a daily response: 14A The Nine Manifestations of the Spirit (CWS 114), 24A Working Under Other Leaders and Raising Concerns the Right Way (CWS 116, now its last handout), 29A The Worker Who Feeds on the Word (CWS 118; Handout 29 is now The Worker Who Prays) and 49A Caring for Church Property, Equipment and Safety on Duty (CWS 122).
 - The changed Handouts 14, 15, 16, 24, 29 to 32, 47, 49 and 50 are loaded. The four quiz banks now have 75 questions each: still 20 a sitting in 30 minutes, 4 from each handout and exactly 7 scenario questions.
 - The CWS 114, 116, 118 and 122 course pages, sessions, Scriptures and outcomes follow the new assignment sheets. CWS 114 is due 7 days after Handout 16; CWS 116, 118 and 122 are due 14 days after Handouts 24A, 32 and 50.
