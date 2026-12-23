@@ -20,7 +20,7 @@ export const DEFAULT_HOME = {
     {t: 'Choose', d: 'Pick the programme for your level of service.'},
     {t: 'Apply', d: 'Fill in one application form. Our prospectus comes to your email straight away.'},
     {t: 'Be admitted and pay', d: 'When you are admitted, pay your tuition from the private link we send you. Your login details follow at once.'},
-    {t: 'Study', d: 'Your classes open on the first day of your 21-day intake. Take each exam when you are ready and see the result straight after it.'}
+    {t: 'Study', d: 'Your lessons open on the first day of your 21-day intake. Take each exam when you are ready and see the result straight after it.'}
   ],
   features: [
     {t: 'Lecture notes', d: 'Read every handout online, on any device. Handouts are view-only.'},

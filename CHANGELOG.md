@@ -2,6 +2,12 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Lessons, not classes; pay before you enter the portal
+- The policy and help pages, emails and portal say "lessons" instead of "classes".
+- Every place that said tuition is paid "before classes open" now says it is paid before you can enter the student portal and begin your studies.
+- "Class leader", the Student Rules for live classes, and the FAQ about live classes keep their wording.
+- The live site's pages change only at these exact phrases, so edits made in Admin stay.
+
 ### Paid programmes: clearer emails from application to first login
 - The application form tells paid applicants the tuition and that nothing is paid until they are admitted.
 - An applicant admitted at once is told so in the first email, and told to look for the payment email, instead of "We will email you shortly".

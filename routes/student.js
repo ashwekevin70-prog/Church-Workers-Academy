@@ -89,7 +89,7 @@ export default function (r) {
     }
     const enr = newEnrollment(u.id, prog, false, '', chosen); logEvent(u, 'apply', prog.title + (enr.status === 'active' ? ' (admitted)' : ' (admitted, to pay)'), {ref: 'programme:' + prog.id, ip: c.ip});
     run("UPDATE applications SET status='approved',enrollment_id=? WHERE id=?", enr.id, appId);
-    if (enr.status === 'pending_payment') notify(u, 'You qualify. Pay to start', `You qualify for ${prog.title}.${enr.award ? ' ' + awardLine(enr.award) : ''} Pay the tuition of ${money(enr.amount_due - enr.amount_paid)} to confirm your place. Your classes open on the first day of your intake.`, {text: 'Pay and start', url: BASE + '/#pay/' + enr.id});
+    if (enr.status === 'pending_payment') notify(u, 'You qualify. Pay to start', `You qualify for ${prog.title}.${enr.award ? ' ' + awardLine(enr.award) : ''} Pay the tuition of ${money(enr.amount_due - enr.amount_paid)} to confirm your place. Once it is paid, your lessons open in the portal on the first day of your intake.`, {text: 'Pay and start', url: BASE + '/#pay/' + enr.id});
     else if (enr.award) notify(u, 'You are admitted, with a scholarship', `You are admitted to ${prog.title}. ${awardLine(enr.award)} ${classesLine(enr)}`, {text: 'Open my classes', url: BASE + '/#dashboard'});
     return {status: 'approved', enrollment_id: enr.id, pay: enr.status === 'pending_payment', amount: enr.amount_due - enr.amount_paid, active: enr.status === 'active', scholarship: enr.award ? {percent: enr.award.percent, covered: enr.award.covered} : null};
   });

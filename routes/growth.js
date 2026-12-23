@@ -64,7 +64,7 @@ export function nudgeTick() {
     const u = get('SELECT id,name,known_as,email,email_optin FROM users WHERE id=? AND active=1', e.user_id); if (!u) continue;
     run('UPDATE enrollments SET nudged_at=? WHERE id=?', Date.now(), e.id);
     const w = windowOf(e), intake = p.days_left != null && w ? (p.days_left >= 0 ? ` Your ${w.own ? 'study plan' : 'intake'} ends on ${w.end} (${p.days_left} day${p.days_left === 1 ? '' : 's'} left), so each course you finish this week counts.` : ` Your study plan ended on ${w.end}, but the course is still open. Finish it this week.`) : ' Even one lesson this week keeps you moving.';
-    if (u.email_optin) notify(u, 'Your classes are waiting for you', `Peace, ${callName(u)}. You have finished ${done} of ${total} courses in ${e.title}.${intake} If something is in the way, reply to this email or ask your class leader.`, {text: 'Continue learning', url: BASE + '/#learn'});
+    if (u.email_optin) notify(u, 'Your lessons are waiting for you', `Peace, ${callName(u)}. You have finished ${done} of ${total} courses in ${e.title}.${intake} If something is in the way, reply to this email or ask your class leader.`, {text: 'Continue learning', url: BASE + '/#learn'});
     ids.push(u.id);
   }
   if (ids.length) pushTo(ids).catch(() => {});
@@ -79,7 +79,7 @@ export function intakeReminders() {
     if (!total || done >= total) continue;
     const u = get('SELECT id,name,known_as,email,email_optin FROM users WHERE id=? AND active=1', e.user_id); if (!u) continue;
     const todo = all('SELECT m.title FROM modules m WHERE m.program_id=? AND m.id NOT IN (SELECT module_id FROM progress WHERE enrollment_id=?) ORDER BY m.pos', e.program_id, e.id).map(x => x.title);
-    if (u.email_optin) notify(u, left === 0 ? 'Your intake ends today' : `${left} day${left === 1 ? '' : 's'} left in your intake`, `Peace, ${callName(u)}. Your intake of ${e.title} ends on ${e.run_end}. You have finished ${done} of ${total} courses. Still to finish: ${todo.slice(0, 6).join('; ')}. Your assignments and exams must be done before the intake ends, because the classes close after that. If you cannot finish, tell the school now.`, {text: 'Continue learning', url: BASE + '/#learn'});
+    if (u.email_optin) notify(u, left === 0 ? 'Your intake ends today' : `${left} day${left === 1 ? '' : 's'} left in your intake`, `Peace, ${callName(u)}. Your intake of ${e.title} ends on ${e.run_end}. You have finished ${done} of ${total} courses. Still to finish: ${todo.slice(0, 6).join('; ')}. Your assignments and exams must be done before the intake ends, because the lessons close after that. If you cannot finish, tell the school now.`, {text: 'Continue learning', url: BASE + '/#learn'});
     ids.push(u.id);
   }
   if (ids.length) pushTo(ids).catch(() => {});
