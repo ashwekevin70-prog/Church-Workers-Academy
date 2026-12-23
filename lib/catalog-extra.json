@@ -24,7 +24,8 @@
     "CWS 118": {"d": "Service is only as strong as the altar behind it. This course builds the worker's private life with God: prayer, the Word, fasting, rekindling a fire that has cooled and serving for many years without wearing out, so that the work never runs on human strength alone.", "o": ["Keep the four times of prayer and a daily habit of reading, meditating on and obeying the Word", "Fast wisely and safely, and prepare spiritually before big programmes", "Recognise the signs of a cooling altar and return to your first love", "Share the load, rest, keep order at home and renew your strength so you finish well"]},
     "CWS 119": {"d": "The heart of the programme, with six sessions. Gifting opens doors; character keeps them open. This course covers integrity, honesty with money, purity, the tongue, confidentiality, commitment and dedication, diligence, excellence over mediocrity, teachability and a right attitude in service.", "o": ["Keep integrity and purity when no one is watching", "Handle church money and property honestly and openly", "Guard your tongue and keep what you are told in confidence", "Serve with commitment and dedication, not as a hobby", "Do the work diligently and with excellence, without making excellence an idol", "Keep a teachable heart and a right attitude in service"]},
     "CWS 120": {"d": "Every worker will be corrected, will meet conflict and will be tempted to take offence. This course teaches how to receive correction well, how to refuse the bait of offence, how to settle conflict the Bible way, and how to forgive and stay planted.", "o": ["Receive correction from the Pastor and leaders as love, and know what never to do when corrected", "Recognise how offence grows in a worker and refuse its bait", "Settle conflict through the steps of Matthew 18, with the right words for a hard conversation", "Forgive from the heart, restore in meekness, take a grievance through the right channel and stay planted"]},
-  "CWS 121": {
+    "CWS 121": {"d": "Every person who walks into the church is someone God sent. This course teaches courtesy, first impressions, patience, handling complaints and serving difficult, grieving and joyful people with honour.", "o": ["See every person as someone God sent, and serve without partiality", "Make a warm first impression and walk a new person through their first visit", "Handle a complaint with patience and a soft answer, and know what goes straight to a leader", "Serve difficult, grieving and joyful people, and give honour where it is due"]},
+  "CWS 125": {
    "d": "The ministry of helps is a God-ordained office that releases the pastor and the gifted to do what only they can do. This course teaches how a helps ministry is structured, how it communicates and how its members work as one team.",
    "o": [
     "Defend the ministry of helps from Scripture",
@@ -32,7 +33,7 @@
     "Apply sound communication practice between departments"
    ]
   },
-  "CWS 122": {
+  "CWS 126": {
    "d": "Churches grow in proportion to the quality of the workforce serving them. This course compares a growth-producing workforce with a growth-hindering one and teaches workers to measure and improve their own contribution.",
    "o": [
     "Identify the traits of growth-producing and growth-hindering workers",
@@ -40,7 +41,7 @@
     "Explain how united workers create corporate momentum"
    ]
   },
-  "CWS 123": {
+  "CWS 127": {
    "d": "A structured Bible course that grounds the worker in the grace, vision and disciplines of the house. It ties the individual worker to the vision of the senior leadership and deals with the character flaws that hinder the anointing.",
    "o": [
     "Articulate the vision and mandate of your local church",
@@ -48,7 +49,7 @@
     "Identify and begin to overcome character weaknesses that undermine ministry"
    ]
   },
-  "CWS 124": {
+  "CWS 128": {
    "d": "Each student chooses one specialization and studies it in depth. The sessions follow a common pattern so that every specialty is taught to the same standard, using the Academy's own training manual for that department. This is the course that makes the program a true Diploma in Specialized Ministry.",
    "o": [
     "Describe the calling, standards and procedures of the chosen department",
@@ -395,7 +396,7 @@
     "Show a life of reliable, faithful and teachable service"
    ],
    "g": [
-    "Completion of all 10 courses (30 credit units)",
+    "Completion of all 11 courses (33 credit units)",
     "A grade of at least 85 percent in every course",
     "Submission of every final project",
     "Good standing in conduct and in the local church"

@@ -1,0 +1,365 @@
+# CWS 121 quiz bank, from the Google Doc "CWA CWS 121 Quiz Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout, so each sitting takes 5 from each; "@scenarios:" is exactly how many of those 5 are scenarios.
+
+@group: Handout 43
+@scenarios: 2
+
+1 C According to Handout 43, why can a worker say that "no one arrives at a Church service by accident"?
+A Because the follow-up team has invited every person who comes
+B Because only members are allowed to attend a Church service
+C Because Jesus said no man can come to Him except the Father draw him (John 6:44), so every person has already been drawn by God
+D Because visitors usually plan their first visit many weeks ahead
+
+2 A What is the difference between greeting and receiving, as Pastor Kevin Ashwe teaches it?
+A Greeting is casual and can happen anywhere; receiving is intentional and takes responsibility for the person's comfort, understanding and spiritual journey
+B Greeting is for members and receiving is only for first-time visitors
+C Greeting is done by ushers and receiving is done only by the Pastor
+D There is no real difference; both words mean saying hello
+
+3 C In Matthew 25:31-46, what was surprising about the people on the left hand (the goats)?
+A They had attacked and robbed the poor
+B They had served Jesus faithfully but were still rejected
+C They never refused Jesus to His face; they simply overlooked people in need, and that neglect was counted as neglecting Him
+D They knew it was Jesus and refused Him on purpose
+
+4 B What does the word "least" (elachistos) in Matthew 25:40 point to, according to Handout 43?
+A The newest workers in a department
+B The smallest, the one at the bottom of every list: the test of service is how we treat those who can do nothing for us
+C People who give the least in the offering
+D Members who attend church the least often
+
+5 C Hebrews 13:1-2 places two loves side by side. What are they?
+A Love for God and love for the Pastor
+B Love for children and love for the elderly
+C Brotherly love (philadelphia) for the family of God, and love of strangers (philoxenia), translated "to entertain strangers"
+D Love for the church building and love for the programmes
+
+6 D According to Handout 43, how do most churches lose visitors?
+A By preaching sermons that are too long
+B By asking visitors to give in the offering
+C By having too many workers at the gate
+D Not usually by rudeness but by forgetfulness: workers are busy with their own people and duties, and the stranger is simply not noticed
+
+7 A What does the Greek word proslambano ("receive") in Romans 15:7 mean?
+A To take someone to yourself, to bring them into your company and care, not merely to tolerate them
+B To record a person's name in the church register
+C To test whether a person is strong in the faith before accepting them
+D To greet a person once at the door
+
+8 B What does "respect of persons" (prosopolempsia) in James 2:1 literally mean?
+A Showing honour to elders and leaders
+B Receiving the face: judging people by outward appearance
+C Respecting the privacy of every person
+D Treating every person exactly the same in every way
+
+9 C In Luke 7:44-46, which three ordinary courtesies did Simon the Pharisee fail to give Jesus?
+A No seat, no food and no blessing
+B No invitation, no music and no gift
+C No water for His feet, no kiss of greeting and no oil for His head
+D No bread, no wine and no lamp
+
+10 A True or false: According to Handout 43, giving honour to elders, the Pastor or visiting ministers is not partiality, because honour lifts someone up without pushing anyone down, while partiality lifts some by pushing others down.
+A True
+B False
+
+11 B* A man arrives at church in dirty clothes and with a strong smell. Two workers at the door look at each other and one says quietly, "Put him at the back." What does Handout 43 teach you to do?
+A Seat him at the back so that members are not uncomfortable
+B Receive him with full dignity, give him a good seat, and quietly refer any real need to the welfare team
+C Ask him politely to come back when he has washed
+D Let him stand by the door so he can leave easily
+
+12 A* A wealthy businessman and a poor elderly woman arrive at the same time. Your friend rushes to receive the businessman. What should you do?
+A Make sure the elderly woman is received with the same warmth and a good seat, and treat both with courtesy without showing respect of persons
+B Join your friend in receiving the businessman, since he may help the church
+C Tell the elderly woman to wait until the businessman is seated
+D Ignore both and let them find their own seats
+
+13 B* A member who stopped coming to church two years ago walks in on Sunday. A worker shouts, "Long time! Where have you been?" What would have been a better welcome?
+A Ask them quietly why they left before you seat them
+B Receive them warmly like the father in Luke 15, for example "It is so good to see you, you are welcome," without questions about the past
+C Remind them of the importance of faithful attendance
+D Tell the Pastor at once so that the Pastor can question them
+
+14 D* During children's church, a child tells you that an adult at home hurts them. What should you do?
+A Promise to keep it secret so the child trusts you
+B Go and confront the adult after the service
+C Ask the child many detailed questions to find out who did it
+D Stay calm, listen, believe them, tell them it is not their fault, do not promise secrecy, write down what they said and report to the safeguarding lead the same day
+
+15 A* A teenager sits alone at the back every week and leaves as soon as the service ends. No one has ever spoken to them. What does Handout 43 teach?
+A See the unseen: notice them, greet them warmly and make sure they are received and connected, not only the obvious first-timers
+B Leave them alone because they clearly want to be left alone
+C Report them to security because their behaviour is unusual
+D Wait for the youth leader to deal with it, since it is not your department
+
+@group: Handout 44
+@scenarios: 2
+
+16 A Pastor Kevin Ashwe writes that "the hospitality team preaches the first sermon every Sunday." What does he mean?
+A Visitors decide within minutes, before any song or sermon, so workers' conduct, smiles and readiness speak about God first
+B Greeters should preach to visitors at the gate
+C The first service of the day should be led by the hospitality team
+D Workers should hand every visitor a printed sermon
+
+17 D In Genesis 18:1-8, what did Abraham promise his guests, and what did he actually give them?
+A He promised a feast and gave only water
+B He promised a place to sleep and gave a meal instead
+C He promised nothing and gave them money for the journey
+D He promised "a morsel of bread" and gave cakes of fine meal, a tender and good calf, butter and milk
+
+18 B Abraham "sat in the tent door in the heat of the day" (Genesis 18:1). What does this teach a worker?
+A Rest when the weather is hot and let others receive people
+B Be in position at your post, watching, even at an inconvenient and uncomfortable time
+C Only receive people at times that suit you
+D Stay inside out of sight until people call for you
+
+19 B What does the Greek word philophron ("courteous" in 1 Peter 3:8) mean?
+A Strict and formal in following protocol
+B Friendly-minded, kindly disposed: a warm and gracious mind that shows in small things
+C Wealthy and well-dressed
+D Quiet and shy with strangers
+
+20 C What do Julius the centurion (Acts 27:3) and Publius of Malta (Acts 28:7) teach church workers?
+A Only Roman officials need to be courteous
+B Courtesy is a custom of other nations, not of the Church
+C Even men who did not know God treated Paul with courtesy, so those who serve in God's house should be courteous all the more
+D Prisoners and shipwrecked people should not expect kindness
+
+21 B In Colossians 4:5, what does "redeeming the time" (exagorazo) mean for a worker with a visitor?
+A Start the service exactly on time
+B Buy up the opportunity before it passes: you may have only a few seconds with a visitor, so use them well
+C Shorten the greeting so that you can go and sit down
+D Collect the visitor's details as quickly as possible
+
+22 B According to Handout 44, "given to hospitality" in Romans 12:13 translates dioko. What does it mean?
+A To give money for hospitality
+B To pursue or chase after: do not wait for hospitality to happen, go after the stranger
+C To leave hospitality to the hospitality department
+D To be hospitable only when you have enough
+
+23 C Which of these is the correct order of the first-visit path in Trained to Serve?
+A Invite, Greet, Guide, Thank, Help, Introduce, Follow up
+B Greet, Invite, Follow up, Guide, Help, Thank, Introduce
+C Greet, Guide, Help, Introduce, Invite, Thank, Follow up
+D Guide, Greet, Introduce, Follow up, Thank, Help, Invite
+
+24 B True or false: According to Handout 44, the best practice is to ask every visitor to fill in a welcome card at the door before they sit down, so that no details are lost.
+A True
+B False
+
+25 B What should a worker do with the information on a visitor's welcome card?
+A Keep the phone number to call the visitor privately later
+B Hand it only to the team the Church has assigned for follow-up and use it only for church purposes
+C Share it in the workers' group chat so everyone can welcome them
+D Use it to invite the visitor to your business or event
+
+26 A* A first-time visitor asks you where the children's class is. You are busy talking to another worker. What should you do?
+A Stop your conversation, greet the visitor warmly and walk them to the class, explaining clearly how pickup works
+B Point in the direction of the class and continue your conversation
+C Tell them to ask the children's workers
+D Tell them to wait until you finish talking
+
+27 A* An elderly man arrives a few minutes after the service has started. Which response best fits Handout 44?
+A "You are welcome, Sir. Please come in, let me find you a good seat," and guide him gently to an easy seat
+B "You are late, Sir. Please wait at the back until the prayer is over."
+C "The service has started. There are no more seats."
+D Say nothing and let him find his own seat
+
+28 D* You are greeting at the door when a mother arrives with a small child. How should you greet the child?
+A Greet only the mother, since the child cannot understand
+B Pat the child on the head while talking to the mother
+C Take the child straight to the children's class without telling the mother how pickup works
+D Bend or kneel to the child's eye level, speak directly to the child warmly, and help the parent with safe check-in
+
+29 D* A visitor in a wheelchair arrives at the entrance. What does Handout 44 teach you to do first?
+A Grab the wheelchair and push it quickly to a seat
+B Speak to the person's companion instead of to them
+C Tell them to wait until the ushers are free
+D Ask "How may I help?" before helping, speak to the person directly, and guide them to an accessible seat
+
+30 D* After the service, a fellow worker shows you a photo they took of a first-time visitor and says they will post it on the church page. What should you say?
+A Post it quickly so the visitor feels celebrated
+B Post it but do not include the visitor's name
+C Send it to the visitor's friends first
+D Do not post it without the visitor's permission and the Church's consent process; a visitor's face and story are a trust
+
+@group: Handout 45
+@scenarios: 2
+
+31 D In Acts 6:1-7, how did the apostles handle the first complaint in the Church?
+A They told the Grecians to stop murmuring
+B They ignored it because it came as murmuring
+C They defended the Hebrew workers who were serving the food
+D They took it seriously, did not take sides, admitted the widows were neglected and solved the real problem through the right people
+
+32 D In 1 Thessalonians 5:14, the "feebleminded" are oligopsuchos. Who are they, and what do they need?
+A The unruly, who need to be warned
+B People with no education, who need teaching
+C The sick, who need medicine
+D The small-souled or fainthearted, who are easily discouraged; they need comfort
+
+33 A The Hebrew phrase for "longsuffering" ('erek 'appayim) is literally "long of nostrils." What does this picture?
+A Anger pictured as heat in the nose: a longsuffering person takes a great deal to burn, while a short-tempered person flares quickly
+B A person who breathes deeply when praying
+C A person who can smell trouble from far away
+D A proud person who holds their nose high
+
+34 B According to James 1:20, why must a worker be slow to wrath when someone complains?
+A Because anger makes the worker tired
+B Because "the wrath of man worketh not the righteousness of God": anger never produces a godly result
+C Because the Pastor may see the worker get angry
+D Because the person complaining may report the worker
+
+35 C According to Handout 45, how does "discretion" (sekel) in Proverbs 19:11 help a worker defer anger?
+A Discretion means keeping quiet and never answering
+B Discretion means reporting every complaint to the Pastor at once
+C Insight into what is really behind a person's anger lengthens the worker's fuse: "Often their pain has nothing to do with you"
+D Discretion means choosing which people to serve
+
+36 D When the men of Ephraim complained to Gideon (Judges 8:1-3), what did Gideon do?
+A He defended himself and blamed them for not coming
+B He fought them and many died
+C He ignored them and continued his journey
+D He made himself small and them great, honouring their part in the victory, and their anger was abated
+
+37 D What was the result of Jephthah's defensive answer when Ephraim complained to him (Judges 12)?
+A Ephraim apologised and joined his army
+B Their anger was abated toward him
+C He was removed as judge of Israel
+D War between brothers in which forty-two thousand Ephraimites fell
+
+38 C What did Abigail say to David that took responsibility for peace's sake (1 Samuel 25:24)?
+A "Nabal was right, and you are wrong"
+B "Go away, or I will call the servants"
+C "Upon me, my lord, upon me let this iniquity be"
+D "It is not my business what my husband said"
+
+39 A What does each letter of LEARN stand for?
+A Listen, Empathise, Apologise, Resolve or refer, Note and follow up
+B Look, Explain, Answer, Remind, Notify
+C Listen, Explain, Argue, Report, Note
+D Learn, Encourage, Accept, Repeat, Next
+
+40 B True or false: According to Handout 45, empathising with a person who complains means agreeing that they are right and that the worker or department was wrong.
+A True
+B False
+
+41 A* A ten-year member is angry because an usher asked her to move from her usual seat for a visitor. She is speaking loudly. What should you do first?
+A Listen without interrupting, acknowledge how she feels, apologise for the experience without blaming the usher, and offer her a good seat
+B Explain that visitors are more important than members
+C Tell her to calm down because she is disturbing the service
+D Agree that the usher was wrong and promise the usher will be punished
+
+42 C* A father complains that his son came out of children's church with a bruise and nobody told him what happened. What does Handout 45 teach?
+A Tell him children fall all the time and it is nothing serious
+B Promise him the teacher will be removed from the department
+C Listen and apologise, take him at once to the children's leader so it is recorded on the incident form, and if there is any sign the child was harmed by someone, report to the safeguarding lead the same day
+D Investigate yourself by questioning the other children
+
+43 C* A member complains to you that the Pastor is proud because he did not greet her. What should you do?
+A Agree with her, since you have noticed it too
+B Defend the Pastor strongly and tell her she is wrong
+C Listen without agreeing or arguing, ask if she would like it passed on, and refer it to your head of department, without gossiping or adding your own opinion
+D Tell your friends in the workers' chat what she said
+
+44 A* A visitor says angrily, "I filled a card three weeks ago and nobody called me." Which answer best follows LEARN?
+A "I am so sorry. That should not have happened," then take their details again and give them to the follow-up leader that same day
+B "Sorry, but the follow-up team is very busy."
+C "It's not my department. You will have to ask them."
+D "Are you sure you filled the card properly?"
+
+45 B* During a complaint, a member tells you that she is afraid to go home because her husband threatens her. What should you do?
+A Tell her to pray about it and go home
+B Treat it as more than an ordinary complaint: listen calmly, do not promise secrecy, and report it to your leader or safeguarding lead the same day; if she is in immediate danger, call emergency services
+C Promise to keep it between the two of you
+D Go and speak to her husband yourself after the service
+
+@group: Handout 46
+@scenarios: 1
+
+46 D In 2 Timothy 2:24, the servant of the Lord must be "gentle" (epios). Where else does Paul use this word?
+A Of how soldiers must obey their commanders
+B Of how Jesus overturned the tables in the temple
+C Of how Moses spoke to Pharaoh
+D Of how he treated the Thessalonians, "as a nurse cherisheth her children" (1 Thessalonians 2:7)
+
+47 D According to 2 Timothy 2:26, what may be true of the difficult person who opposes you?
+A They are always rebels who should be removed from the church
+B They are probably more spiritual than the worker
+C They should be ignored until they change
+D They may be caught in the snare of the devil, so the goal is their recovery, not the worker's victory
+
+48 B Which of these is godly firmness, as Handout 46 teaches it?
+A "Sit wherever you like," while the reserved row is meant for the elderly
+B "I am sorry, this row is reserved. Let me find you a very good seat here."
+C "Can't you read? Get up from there."
+D Ignoring the person until they move on their own
+
+49 B In Luke 6:32-34, Jesus asks three times, "What thank have ye?" What is His point?
+A Workers should always expect to be thanked
+B Serving people who love and thank you is ordinary, since sinners do it too; the Kingdom test is serving the unthankful, hoping for nothing again
+C Workers should only serve people who are grateful
+D Thanksgiving should be said after every service
+
+50 D Why did Jesus weep at the grave of Lazarus, according to Handout 46?
+A He did not know He could raise Lazarus
+B He was angry that Mary blamed Him
+C He wept to show the people how to pray
+D He was moved by the grief of Mary and the people; presence and compassion came even before the miracle He was about to do
+
+51 C What did Job's friends do right at first (Job 2:11-13)?
+A They explained the reason for his suffering
+B They told him his children had sinned
+C They came by appointment, wept with him and sat with him seven days without speaking, because they saw his grief was very great
+D They brought him money to rebuild his house
+
+52 A True or false: According to Handout 46, Jesus wept at the grave of Lazarus even though He knew He was about to raise him from the dead.
+A True
+B False
+
+53 C Which of these does Handout 46 say a worker should NOT say to a grieving person?
+A "I am so sorry."
+B "Tell me about her. What was she like?"
+C "Everything happens for a reason."
+D "Can I bring food on Thursday?"
+
+54 B True or false: According to Handout 46, when visiting a sick member in hospital, it is good for a worker to go alone and stay as long as possible to show love.
+A True
+B False
+
+55 A In 3 John 6, Gaius brought ministers forward "after a godly sort" (axios tou theou). What does this mean?
+A Worthily of God: receiving God's servants in a way that befits the God who sent them
+B Cheaply, so that the church saves money
+C Only after the ministers had proved themselves
+D With great noise and publicity
+
+56 C* A member who often disrupts the service begins shouting and walks towards the platform during the sermon. What should you do?
+A Shout at the person to sit down at once
+B Grab the person and pull them back to their seat
+C Follow your Church's procedure: alert the head usher and security quietly, guide the person out gently if possible, and let trained workers handle it
+D Ignore it, since it is the Pastor's problem
+
+57 B* You are at a condolence visit. The widow says, "If God loved us, why did He take my husband?" What is the best response?
+A Explain that God knows best and she should stop crying
+B Do not rebuke or explain; sit with her, say you are so sorry and that you are praying for her, and offer practical help
+C Ask whether her husband had unconfessed sin
+D Tell her she must be strong for the children
+
+58 C* At a church wedding, guests begin spraying money on the couple and some falls to the floor. What should a worker do?
+A Pick up the money alone and hand it to the family later
+B Leave it on the floor for anyone to take
+C Follow the Church's money rules: gather it only with a second person, count it together and record it, as the Church directs
+D Keep some as payment for serving at the event
+
+59 A* You are assigned as aide to a visiting minister. A member asks you for the minister's phone number and hotel. What should you do?
+A Politely decline, keep the minister's details and schedule confidential, and refer the request to the protocol lead or Pastor
+B Give the number, since the member is a faithful giver
+C Give the hotel but not the phone number
+D Ask the minister in public whether you may share it
+
+60 A* A member tells you quietly at a hospital visit that they feel they cannot go on and have thought about ending their life. What should you do?
+A Take it seriously: do not leave them alone, listen calmly, tell your Pastor or leader at once and call emergency services if there is immediate danger
+B Tell them to pray harder and change the subject
+C Promise to keep it a secret between you
+D Leave quickly so that a professional can handle it later

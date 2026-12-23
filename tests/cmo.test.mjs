@@ -106,6 +106,16 @@ test('CWS 120 has Handouts 39 to 42 (Handout 40 has two checkpoints, as written)
   const page = fs.readFileSync(new URL('../lib/courses/CWS-120.md', import.meta.url), 'utf8');
   assert.ok(!/forum/i.test(page));
 });
+test('CWS 121 has Handouts 43 to 46, a 60-question bank, and its service days fit inside the intake', () => {
+  const d = CMO_COURSES.find(x => x.code === 'CWS 121');
+  assert.deepEqual(d.handouts.map(h => h.title), ['Every Person Is Someone God Sent', 'First Impressions and Courtesy', 'Patience and Handling Complaints', 'Difficult People, Grief and Joy']);
+  for (const h of d.handouts) { assert.equal(h.checkpoints.length, 3); assert.ok(h.reflect_q); assert.ok(!/forum|\u2022/i.test(h.body)); }
+  assert.equal(d.quiz.length, 60); assert.equal(d.quiz.filter(q => q.s).length, 20);
+  for (let i = 0; i < 30; i++) { const x = drawExam(d.quiz, 20, shuffle); assert.equal(x.filter(q => q.s).length, 7); }
+  assert.match(d.assignments[0].brief, /last day of your intake/);
+  const page = fs.readFileSync(new URL('../lib/courses/CWS-121.md', import.meta.url), 'utf8');
+  assert.ok(!/forum|14 days after Handout 46/i.test(page));
+});
 test('the CWS 111 bank has 60 questions, 15 per handout, 20 scenarios and 5 true or false', () => {
   assert.equal(c.quiz.length, 60);
   assert.equal(c.quiz.filter(q => q.s).length, 20);

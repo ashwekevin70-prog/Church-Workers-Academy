@@ -2,6 +2,14 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### CWS 121 Serving People Well is loaded, and the Diploma moves to CWS 125-128
+- An eleventh course in the Certificate in Ministry Operations: Handouts 43 to 46 (Every Person Is Someone God Sent; First Impressions and Courtesy; Patience and Handling Complaints; Difficult People, Grief and Joy), each with three checkpoints and a daily response question.
+- The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.
+- The assignment (My Service Day Record, 40 marks) now fits the intake: the three service days can be any days served from when Handout 43 opens, and it is due by the last day of the intake. Its "took part in the forum" checklist line is left out.
+- The safeguarding rules, the "straight to a leader" list, the Complaint Response Card and the sample record show as proper lists.
+- The Diploma in Specialized Ministry used CWS 121-124, so its courses are now CWS 125-128, on the site and in the catalogue, and CWS 121 and 122 belong to the CMO as planned.
+- The programme now reads CWS 111-121, 11 courses and 33 credit units.
+
 ### Staff can open and edit every course
 - A new Courses page (first under Academics, and under Teaching for lecturers) lists every programme, its courses and their handouts, with Open and Edit buttons. A lecturer sees only the programmes they teach.
 - Open shows a handout as students read it, with the blue heading band, but with every section open, each checkpoint where students meet it, the right answer marked, and the daily response question. Previous and next buttons move through the programme, and Edit text changes the handout from there.
