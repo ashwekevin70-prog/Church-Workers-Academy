@@ -2,6 +2,9 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Applicants are told the programmes are intensive
+- The application forms, the programmes and fees list, How to join, the academic structure page, each programme page and the help assistant now say: "Our programmes are intensive. Plan to study every day of your intake."
+
 ### Programme 1 fits the 21-day intake again
 - The Certificate in Ministry Operations runs in the 21-day intake: three handouts a day, every day of the week, so all 54 are open by day 18 and the last days are left for the last quiz and assignment.
 - CWS 114, 116, 118 and 122 assignments are due by the last day of the intake. The practical days that do not fit (the second duty report in CWS 116, the rest of the two-week record in CWS 118) continue after the course and go to the head of department; they are not marked. The CWS 118 record starts the day Handout 29 opens.
