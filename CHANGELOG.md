@@ -2,6 +2,13 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### CWS 120 Handling Correction, Conflict and Offences is loaded
+- A tenth course in the Certificate in Ministry Operations: Handouts 39 to 42 (Receiving Correction Well; Offence: The Bait of the Enemy; Settling Conflict the Bible Way; Forgiveness, Restoration and Staying Planted), with their checkpoints (Handout 40 has two, as written) and daily response questions.
+- The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.
+- The assignment (the Resolution Plan and Offence Check, 40 marks) is due 7 days after Handout 42, inside the intake. Its "took part in the forum" checklist line is left out.
+- Safety boxes with inline bullets now show as proper lists.
+- The programme now reads CWS 111-120, 10 courses and 30 credit units.
+
 ### CWS 119 The Character and Attitude of a Church Worker is loaded
 - A ninth course in the Certificate in Ministry Operations, and the first with six handouts: 33 to 38 (Integrity and Purity; Honesty With Money and Church Property; The Tongue and Confidentiality; Commitment and Dedication; Diligence and Excellence Over Mediocrity; A Teachable Heart and a Right Attitude), each with three checkpoints and a daily response question.
 - The 90-question quiz bank: 30 per sitting in 45 minutes, 5 from each handout, exactly 10 scenario questions.

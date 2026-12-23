@@ -1,0 +1,365 @@
+# CWS 120 quiz bank, from the Google Doc "CWA CWS 120 Quiz Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout, so each sitting takes 5 from each; "@scenarios:" is exactly how many of those 5 are scenarios.
+
+@group: Handout 39
+@scenarios: 2
+
+1 A In 2 Timothy 3:16, Scripture is profitable "for reproof, for correction." According to Handout 39, what is the difference between the two Greek words?
+A Reproof (elegmos) shows where a person went wrong; correction (epanorthosis) sets them upright again
+B Reproof is for leaders and correction is for members
+C Reproof is gentle and correction is harsh
+D Both words mean punishment for sin and nothing more
+
+2 C What does the word "brutish" in Proverbs 12:1 ("he that hateth reproof is brutish") describe?
+A A person who is very strong and hardworking
+B A worker who corrects others too harshly
+C The mind of an animal that cannot reason about itself and only reacts
+D Someone who is shy and does not speak up
+
+3 A Proverbs 15:32 says "he that heareth reproof getteth understanding." According to the handout, what does the Hebrew literally say?
+A He acquires a heart: every correction received well adds something to the inner person
+B He gains a higher position in the Church
+C He becomes able to correct everyone else
+D He learns to avoid people who correct him
+
+4 A Hebrews 12:5 names two wrong responses to the Lord's chastening. What are they?
+A Despising it (treating it lightly) and fainting under it (collapsing and giving up)
+B Crying about it and praying about it
+C Asking questions about it and writing it down
+D Telling the Pastor about it and telling the team about it
+
+5 D According to Hebrews 12:7-8 as taught in Handout 39, what does it mean if a worker is never corrected at all?
+A It proves that the worker is spiritually mature
+B It shows the worker has a special anointing
+C It means the leaders are afraid of the worker's gift
+D It is a cause for concern, because chastening is a sign of sonship and of being received
+
+6 A When Samuel corrected Saul in 1 Samuel 15, which of these did Saul do?
+A He claimed he had obeyed, blamed the people and asked to be honoured before the elders
+B He fell on his face, confessed at once and accepted every consequence
+C He kept Samuel close as his trusted counsellor afterwards
+D He thanked Samuel and asked how to put things right
+
+7 D What did David say when Nathan told him "Thou art the man" (2 Samuel 12:7, 13)?
+A "The woman tempted me, and Joab arranged the rest"
+B "Please do not tell the elders of Israel"
+C "Who sent you to judge the king?"
+D "I have sinned against the LORD," without excuse or blame
+
+8 C In Psalm 141:5, David says "let the righteous smite me; it shall be a kindness." What does the handout say the word "kindness" is in Hebrew?
+A Shalom, peace between neighbours
+B Musar, the rod of punishment
+C Chesed, the loyal covenant love of God
+D Ba'ar, the mind of an animal
+
+9 C What are Pastor Kevin Ashwe's five steps for receiving correction, in order?
+A Pray, Defend, Explain, Agree, Move on
+B Thank, Apologise, Leave, Return, Serve
+C Listen, Thank, Ask, Pray, Change
+D Ask, Argue, Accept, Report, Forget
+
+10 A True or false: According to Handout 39, Jesus' words "Judge not" in Matthew 7:1-5 forbid hypocritical, self-righteous judgment, not all correction, because He told us to remove the beam first "and then shalt thou see clearly to cast out the mote."
+A True
+B False
+
+11 A* Your head of department corrects you in front of the team for arriving late three Sundays in a row. You feel embarrassed. What should you do?
+A Receive it calmly without arguing, say you understand, put it right, and if you feel it should have been private, raise that later privately and respectfully
+B Leave the rehearsal at once so that the team can see you were hurt
+C Point out that two other workers were also late, so it is unfair to single you out
+D Ask to move to another department where the leader is gentler
+
+12 D* A worker who has served for fifteen years is corrected by a head of department who is much younger and newer. What does Handout 39 teach the senior worker to do?
+A Remind the younger leader that they were trained by the senior worker
+B Refuse to receive it until the Pastor confirms it
+C Accept it outwardly but keep doing things the old way
+D Receive it, remembering that God used the boy Samuel to bring a word to Eli, and that truth does not need grey hair to be true
+
+13 A* After being corrected, a worker posts on her WhatsApp status: "Some people love to put others down to look important." She names nobody. What does the handout say about this?
+A It is still public defiance, because everyone knows who it is about; she should remove it and speak privately if needed
+B It is acceptable because she did not name the person
+C It is a healthy way of expressing feelings
+D It is only wrong if the head of department sees it
+
+14 C* A worker is sure that a correction he received was based on wrong information. According to Handout 39, what is the right first step after he has calmed down and prayed?
+A Ask two friends in the department whether they agree the correction was unfair
+B Go straight to the Pastor to complain about the head of department
+C Go to the person privately and respectfully, share what happened from his side, and listen to their answer
+D Stay away from duty until the head of department apologises
+
+15 B* A leader tells a young worker that to keep her role she must meet him alone late at night, and calls this "spiritual training." What does Handout 39 teach?
+A She should submit, because workers must obey their leaders
+B This is not correction or training at all; she should refuse and report it at once to the Pastor or another senior leader, or to the board if it involves the Pastor
+C She should forgive and forget it to protect the Church's name
+D She should discuss it in the department group chat to warn others
+
+@group: Handout 40
+@scenarios: 2
+
+16 D In Luke 17:1, Jesus said, "It is impossible but that offences will come." What does Handout 40 say this means for a worker?
+A Offences only come to workers who are not spiritual enough
+B A worker should leave any Church where offences happen
+C Offences will stop once the Church is well organised
+D Offences are certain as long as imperfect people serve together, so a mature worker expects them and prepares their heart
+
+17 B What did the Greek word skandalon (offence) first mean?
+A A wall built around a city
+B The bait stick of a trap, which sprang the trap when touched
+C A loud argument in a public place
+D A heavy stone used for grinding grain
+
+18 B According to Handout 40, why did Jesus place the parable of the servant who expects no thanks (Luke 17:7-10) right after His teaching on offence?
+A To show that masters should never thank their servants
+B Much offence comes from feeling owed thanks or recognition; seeing yourself as a servant doing your duty guards against it
+C To teach that workers should not serve on Sundays
+D To show that prayer is more important than service
+
+19 D Pastor Kevin Ashwe writes that "offence begins where..." what?
+A Correction begins
+B Friendship begins
+C Prayer ends
+D Expectation ends
+
+20 D In the eight stages of offence, which stage does the handout say is where most offences are won or lost?
+A Stage 1, the event itself
+B Stage 6, the wall
+C Stage 8, the exit or revolt
+D Stage 2, the story: the meaning we give the event and the motive we assume
+
+21 B Proverbs 18:19 says the contentions of an offended brother are "like the bars of a castle." What does the handout say this teaches?
+A Offended people should be locked out of the Church
+B The bars are on the inside: the offended person locks themselves in, and only they can open the door
+C Leaders must break down the door by force
+D Castles are a picture of strong unity in the Church
+
+22 B What did Haman say about all his wealth and honour in Esther 5:13, and what does it teach about offence?
+A "I have more than I need": wealth protects a person from offence
+B "All this availeth me nothing, so long as I see Mordecai": one offence can cancel out every blessing in a person's eyes
+C "The king loves me": favour with leaders prevents offence
+D "I forgive Mordecai": forgiveness brings great reward
+
+23 A When John the Baptist sent from prison to ask, "Art thou he that should come?", what did Jesus say at the end of His answer?
+A "Blessed is he, whosoever shall not be offended in me"
+B "Tell John to stop doubting and be silent"
+C "John is no longer my forerunner"
+D "I will come and release John tomorrow"
+
+24 B When many disciples went back and Jesus asked the Twelve, "Will ye also go away?", what was Peter's answer?
+A "We understood everything You taught today"
+B "Lord, to whom shall we go? thou hast the words of eternal life"
+C "We will stay if You explain the hard saying"
+D "We will go and bring the others back"
+
+25 B True or false: According to Handout 40, Proverbs 19:11 ("it is his glory to pass over a transgression") means that every offence, including abuse, theft and other crimes, should be quietly covered for the sake of peace.
+A True
+B False
+
+26 B* A fellow usher walked past you on Sunday without greeting you. By Monday you have decided she did it deliberately because she has never liked you. What does Handout 40 advise?
+A Stop greeting her too, so that she knows how it feels
+B Separate what happened from the story you have told yourself, and choose the kindest reasonable explanation until you know more
+C Tell the other ushers so they can watch how she treats people
+D Report her to the Pastor for rudeness
+
+27 C* A worker comes to you and says, "Let me tell you what our coordinator did to me." What does the handout suggest you say?
+A "Go on, I always knew there was something wrong with that coordinator"
+B "Let us gather the others and go to the Pastor together"
+C "That sounds painful. Have you spoken to them about it? Would you like to pray about how to do that?"
+D "Just ignore it and leave the department"
+
+28 C* A singer was not chosen to lead the Christmas song, though she had led it for three years. She tells herself, "They don't value me," and begins to skip rehearsals. Which stage has her offence reached, and what is the first step to take the bait out?
+A The event; she should wait for the music director to apologise
+B The wall; she should leave the choir and join another department
+C Withdrawal; she should name the offence honestly before God, check what she expected and what she has assumed, and return to rehearsals
+D The root; she should announce her feelings to the whole choir
+
+29 A* A worker says, "Every time I see Brother A on the rota, my whole Sunday is ruined. Nothing else matters." Which Bible example in Handout 40 fits this?
+A Haman, who said all his blessings availed him nothing while he saw Mordecai at the gate
+B Onesiphorus, who sought Paul out in Rome
+C Peter, who said "to whom shall we go?"
+D The seven thousand who did not bow to Baal
+
+30 D* A worker has prayed for years for a job and a marriage while serving faithfully, and is now cold and critical towards the Pastor and the Church. What does Handout 40 suggest may be happening?
+A The Pastor has failed the worker and should be replaced
+B The worker should move to a Church that promises quicker results
+C The worker should stop praying because it has not worked
+D The worker may really be offended with God, and the offence is coming out sideways; they should bring their honest questions to God as John the Baptist did
+
+@group: Handout 41
+@scenarios: 2
+
+31 D According to Pastor Kevin Ashwe's teaching in Handout 41, what does a disagreement (where nobody has sinned) need?
+A A Matthew 18 confrontation with witnesses
+B Church discipline and removal from the role
+C A report to the police
+D Listening, a clear decision by the right leader, and acceptance of that decision
+
+32 D Which kind of trouble is never handled as an ordinary conflict or by private reconciliation?
+A A disagreement about seating latecomers
+B A hurtful remark made during rehearsal
+C Two departments arguing over who calls new visitors
+D Harm to a child or vulnerable person, or a crime, which must be reported at once
+
+33 C According to James 4:1, where do "wars and fightings among you" come from?
+A From the Pastor's decisions
+B From the size of the Church
+C From desires within us that war in our members
+D From the devil alone, with no part played by us
+
+34 D Matthew 5:23-24 and Matthew 18:15 look at conflict from opposite sides. What do they have in common?
+A In both, you wait for the other person to come to you
+B In both, you go straight to the Pastor
+C In both, you pray about it but never speak to the person
+D In both, you are the one who must go to the other person
+
+35 C The word "be reconciled" in Matthew 5:24 is diallasso. What does the handout say it means?
+A One person giving in completely to the other
+B Forgetting that the wrong ever happened
+C A mutual change, two people turning back towards each other
+D Paying a fine to the person you hurt
+
+36 C According to Handout 41, why is it important that Matthew 18:15-17 sits between the parable of the lost sheep and the parable of the unforgiving servant?
+A It shows the steps are only for unbelievers
+B It shows the steps are optional for church workers
+C It shows the steps are a rescue mission to gain a brother, carried out by people ready to forgive, not a court case to win
+D It shows that only Pastors may use the steps
+
+37 B True or false: According to Handout 41, telling two friends about a conflict counts as step 2 of Matthew 18 ("take with thee one or two more").
+A True
+B False
+
+38 B In Acts 15:39, the contention between Paul and Barnabas was "so sharp." The Greek word paroxusmos also appears in Hebrews 10:24. What does that teach?
+A That sharp contention is always a sin
+B The same strong feeling that divides people can be turned to "provoke unto love and to good works"
+C That Paul and Barnabas never spoke again
+D That strong feelings have no place in ministry
+
+39 A True or false: According to Handout 41, years after the quarrel over John Mark, Paul wrote, "Take Mark, and bring him with thee: for he is profitable to me for the ministry" (2 Timothy 4:11).
+A True
+B False
+
+40 A In Philippians 4:2-3, how did Paul deal with Euodias and Syntyche?
+A He besought each of them equally, asked them to be of the same mind in the Lord, and asked a true yokefellow to help them
+B He took Euodias' side because she was the senior worker
+C He removed both of them from the Church
+D He told them to settle it in a public meeting
+
+41 B* You have had a cold relationship with a fellow worker for months. On Sunday morning, as you prepare to lead worship, the Holy Spirit reminds you that she has something against you. What does Matthew 5:23-24 teach?
+A Ignore it until after the programme, then forget about it
+B Settle in your heart that you will go to her, and go at the first right opportunity, preferably before you serve; reconciliation comes before your gift
+C Wait for her to come and apologise first
+D Ask the music director to remove her from the team
+
+42 C* Two workers in the media team disagree about where to place the cameras. Nobody has sinned, but the argument is getting heated. What should they do?
+A Begin the steps of Matthew 18 against each other
+B Each set up their cameras their own way
+C Treat it as a disagreement: take it to the head of department, and both accept the decision
+D Ask the congregation to vote on it
+
+43 A* A young worker in Children's Church tells you a senior worker has touched a child inappropriately. Someone suggests she should "go to him privately first, as Matthew 18 says." What does Handout 41 teach?
+A She must not go alone; the matter must be reported at once to the Pastor and, as the law requires, to the proper authorities
+B She should follow Matthew 18 and speak to him privately first
+C She should keep quiet to protect the Church's name
+D She should post a warning in the parents' group chat
+
+44 A* You go privately to a fellow worker about a hurt, but he will not listen. What is the next biblical step?
+A Ask a mature, fair-minded leader, such as your head of department, to sit with you both, telling him beforehand
+B Tell the rest of the team what he did
+C Stop speaking to him for good
+D Post the matter on social media without names
+
+45 B* In a hard conversation you want to name a hurt. Which of these is the best way to begin, according to Handout 41?
+A "You always humiliate people, and everybody is saying it."
+B "When you said in front of the team that I never get anything right, I felt embarrassed. I may have misunderstood, so I wanted to ask you."
+C "The Holy Spirit told me that you have a problem with me."
+D "No offence, but you are very rude."
+
+@group: Handout 42
+@scenarios: 1
+
+46 D When Peter asked if he should forgive "till seven times," Jesus answered "seventy times seven." What did He mean?
+A Forgive exactly 490 times and then stop
+B Forgive only those who apologise seventy times
+C Forgiveness is only for serious offences
+D Stop counting: forgiveness is a way of life, not a number to reach
+
+47 B In the parable of Matthew 18:23-35, how did the two debts compare?
+A Both owed the same amount
+B The servant owed an unpayable ten thousand talents; his fellowservant owed a payable hundred pence
+C The fellowservant owed far more than the servant
+D Neither of them owed anything; it was a misunderstanding
+
+48 B According to Handout 42, what does "delivered him to the tormentors" teach about unforgiveness?
+A Unforgiving people should be handed to the police
+B The unforgiving person becomes the prisoner; unforgiveness torments the one who holds it
+C The king was cruel and unjust
+D Forgiveness is impossible for some people
+
+49 A Pastor Kevin Ashwe writes, "You forgive the arsonist. You do not give him..." what?
+A Matches
+B Your house
+C A second chance
+D Your Bible
+
+50 B True or false: According to Handout 42, once you have forgiven someone who abused a child, you should not report it, because reporting would show that you have not really forgiven.
+A True
+B False
+
+51 B What does the Greek word charizomai, used in Ephesians 4:32 ("forgiving one another"), teach about forgiveness?
+A It is a payment the offender must make first
+B It is a gift of grace given freely, not earned by the offender
+C It is a legal verdict given by a judge
+D It is the same as forgetting what happened
+
+52 A Which of these is in Paul's list of things to "put away" in Ephesians 4:31?
+A Bitterness, wrath, anger, clamour, evil speaking and malice
+B Kindness, tenderness and forgiveness
+C Prayer, fasting and giving
+D Correction, rebuke and exhortation
+
+53 C Why did Joseph test his brothers before revealing himself to them (Genesis 42 to 44)?
+A He wanted to punish them as they had punished him
+B He did not recognise them at first
+C He had let go of revenge, but trust is rebuilt by evidence; he wanted to see whether they had changed
+D Pharaoh ordered him to test them
+
+54 D In Galatians 6:1, the word "restore" is katartizo. What does Handout 42 say it was used for?
+A Building a new house from the foundation
+B Throwing away what is broken
+C Punishing a servant who failed
+D Mending fishing nets and setting a broken bone: careful, patient repair
+
+55 C According to Handout 42, what is the right channel for a grievance about the Pastor's own conduct?
+A A post on social media
+B A meeting of workers without the leaders' knowledge
+C The Church's board, elders or the Pastor's spiritual covering
+D An anonymous letter to the congregation
+
+56 D* A worker says, "I have forgiven my head of department, so I can never raise my concern about how the duty rota is unfair." What does Handout 42 teach?
+A She is right; forgiveness means staying silent about everything
+B She should raise it in the department WhatsApp group
+C She should stop forgiving so that she can raise the concern
+D Forgiving does not mean never raising a concern; she can raise it without bitterness through the right channel
+
+57 C* You need to apologise to a fellow worker for speaking harshly to her in front of the team. Which apology fits Handout 42?
+A "Sorry if you were offended by what I said."
+B "I'm sorry, but you also provoked me."
+C "When I spoke harshly to you in front of the team, I was wrong. I know it embarrassed you. I'm sorry. Will you forgive me?"
+D "Let us just forget about it; we are fine now, right?"
+
+58 A* A fellow worker who fell into sin has been restored to service by the Pastor after a season. Some workers keep reminding others of what he did. What does Handout 42 teach?
+A Welcome him back and "confirm your love toward him" (2 Corinthians 2:8), so that he is not swallowed up with overmuch sorrow
+B Keep a distance until he proves himself for many years
+C Tell new workers what he did so they are careful
+D Ask the Pastor to remove him again
+
+59 B* A worker is hurt because her idea for the youth programme was rejected, and she is planning to move to another Church next month. What does Handout 42 suggest she does first?
+A Leave quietly without telling anyone
+B Ask honestly whether she is leaving because of an unforgiven hurt, speak to the person and her Pastor, and not leave in offence
+C Take the youth who agree with her to the new Church
+D Stay but refuse to take part in any youth programme
+
+60 C* Hannah was provoked by Peninnah year after year and then wrongly rebuked by Eli, who thought she was drunk. What did she do, according to Handout 42?
+A She stopped going to Shiloh and prayed at home instead
+B She argued angrily with Eli and left the temple
+C She kept going to the house of the LORD, poured out her heart to God and answered Eli with honour, and received a blessing
+D She told everyone in Shiloh what Peninnah had done

@@ -97,6 +97,15 @@ test('CWS 119 has six handouts (33 to 38) and a 90-question bank: 30 a sitting, 
   assert.equal(d.quiz_draw, 30); assert.equal(d.quiz_minutes, 45);
   for (let i = 0; i < 30; i++) { const x = drawExam(d.quiz, 30, shuffle); assert.equal(x.length, 30); assert.equal(x.filter(q => q.s).length, 10); for (let n = 33; n <= 38; n++) assert.equal(x.filter(q => q.g === 'Handout ' + n).length, 5); }
 });
+test('CWS 120 has Handouts 39 to 42 (Handout 40 has two checkpoints, as written) and a 60-question bank', () => {
+  const d = CMO_COURSES.find(x => x.code === 'CWS 120');
+  assert.deepEqual(d.handouts.map(h => h.checkpoints.length), [3, 2, 3, 3]);
+  for (const h of d.handouts) { assert.ok(h.reflect_q); assert.ok(!/forum|\u2022/i.test(h.body), 'no forum, no inline bullets'); }
+  assert.equal(d.quiz.length, 60); assert.equal(d.quiz.filter(q => q.s).length, 20);
+  for (let i = 0; i < 30; i++) { const x = drawExam(d.quiz, 20, shuffle); assert.equal(x.filter(q => q.s).length, 7); }
+  const page = fs.readFileSync(new URL('../lib/courses/CWS-120.md', import.meta.url), 'utf8');
+  assert.ok(!/forum/i.test(page));
+});
 test('the CWS 111 bank has 60 questions, 15 per handout, 20 scenarios and 5 true or false', () => {
   assert.equal(c.quiz.length, 60);
   assert.equal(c.quiz.filter(q => q.s).length, 20);
