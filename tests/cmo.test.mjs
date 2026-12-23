@@ -1,0 +1,41 @@
+// CWS 111 in the Certificate in Ministry Operations: its handouts, checkpoints, quiz bank and draw, loaded from lib/cmo/.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {CMO_COURSES, CMO_RULES} from '../lib/cmo-course.js';
+import {drawExam} from '../lib/checks.js';
+import {cleanExam} from '../lib/exams.js';
+
+const c = CMO_COURSES.find(x => x.code === 'CWS 111');
+const shuffle = a => [...a].sort(() => Math.random() - 0.5);
+
+test('CWS 111 has four handouts, three checkpoints each, and a daily response question', () => {
+  assert.equal(c.handouts.length, 4);
+  for (const h of c.handouts) { assert.equal(h.checkpoints.length, 3); assert.ok(h.reflect_q.length > 20); assert.ok(!/Checkpoint \d \(answer/.test(h.body)); }
+});
+test('the CWS 111 bank has 60 questions, 15 per handout, 20 scenarios and 5 true or false', () => {
+  assert.equal(c.quiz.length, 60);
+  assert.equal(c.quiz.filter(q => q.s).length, 20);
+  assert.equal(c.quiz.filter(q => q.options.length === 2).length, 5);
+  for (const g of ['Handout 1', 'Handout 2', 'Handout 3', 'Handout 4']) assert.equal(c.quiz.filter(q => q.g === g).length, 15);
+  for (const q of c.quiz) assert.ok(q.options.includes(q.answer));
+});
+test('each sitting takes 5 from each handout, with exactly 2 scenarios from Handouts 1 to 3 and 1 from Handout 4 (7 in all)', () => {
+  for (let i = 0; i < 50; i++) {
+    const d = drawExam(c.quiz, c.quiz_draw, shuffle);
+    assert.equal(d.length, 20);
+    for (const [g, sc] of [['Handout 1', 2], ['Handout 2', 2], ['Handout 3', 2], ['Handout 4', 1]]) {
+      assert.equal(d.filter(q => q.g === g).length, 5);
+      assert.equal(d.filter(q => q.g === g && q.s).length, sc);
+    }
+  }
+});
+test('editing the bank in the admin keeps each question\'s handout and scenario marks', () => {
+  const kept = cleanExam(c.quiz);
+  assert.equal(kept.length, 60);
+  assert.deepEqual(kept.map(q => [q.g, !!q.s, q.sn || 0]), c.quiz.map(q => [q.g, !!q.s, q.sn || 0]));
+});
+test('the CMO rules follow the plan: one handout a day, Monday to Saturday, 80 words, voice note, 85% quiz', () => {
+  assert.deepEqual(CMO_RULES, {per_day: 1, days: [1, 2, 3, 4, 5, 6], min_words: 80, reflect: true, exam_pass: true});
+  assert.equal(c.quiz_draw, 20); assert.equal(c.quiz_minutes, 30);
+  assert.equal(c.assignments.reduce((t, a) => t + a.marks, 0), 40);
+});

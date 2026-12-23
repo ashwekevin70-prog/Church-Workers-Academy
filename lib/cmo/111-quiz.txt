@@ -1,0 +1,365 @@
+# CWS 111 quiz bank, from the Google Doc "CWA CWS 111 Quiz Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout, so each sitting takes 5 from each; "@scenarios:" is exactly how many of those 5 are scenarios.
+
+@group: Handout 1
+@scenarios: 2
+
+1 C According to John 15:16, what is the order of what Jesus did for His disciples?
+A They chose Him first, and then He ordained them.
+B He ordained them only after they had proved themselves.
+C He chose them, ordained them and sent them to bear fruit.
+D They volunteered, and He accepted their offer.
+
+2 C The Greek word kaleo, from which the Bible's word for a calling comes, means:
+A To volunteer freely.
+B To be promoted to a higher office.
+C To call aloud, summon or invite by name.
+D To be paid for a service.
+
+3 B The three movements of God's call taught in Handout 1 are:
+A Trained, tested and promoted.
+B Called, graced and sent.
+C Volunteered, accepted and rewarded.
+D Saved, baptised and ordained.
+
+4 B In Ephesians 4:12, "perfecting" (katartismos) comes from the same word used in Matthew 4:21 for:
+A Casting nets.
+B Mending nets.
+C Building a house.
+D Anointing a king.
+
+5 B According to Ephesians 4:11-12, who does "the work of the ministry"?
+A Only ordained ministers.
+B The saints, equipped by the ministry gifts Christ gave.
+C Only the Pastor.
+D Only heads of department.
+
+6 A The word "manifold" in 1 Peter 4:10 (poikilos) teaches that:
+A God's grace comes in many colours and kinds.
+B Only a few believers receive gifts.
+C Speaking gifts are greater than serving gifts.
+D Gifts are given according to seniority.
+
+7 A In Romans 12:1, the motive Paul gives for presenting our bodies to God is:
+A The mercies of God.
+B The fear of punishment.
+C The command of the Law.
+D The reward of a position.
+
+8 B True or false: According to Handout 1, a worker who joined a department because the Pastor asked them is not truly called.
+A True
+B False
+
+9 C In Mark 10:42-45, Jesus taught that in His Kingdom greatness is measured by:
+A How many people serve you.
+B How long you have served.
+C How many people you serve.
+D The title you hold.
+
+10 A True or false: Handout 1 teaches that what started your service decides what can stop it.
+A True
+B False
+
+11 B* Kunle joined the choir because his friend Ade was a member. After a quarrel with Ade, Kunle says he will stop coming to rehearsals. Based on Handout 1, what is the best counsel?
+A Leave the choir, since his reason for joining is gone.
+B Settle the quarrel, and recognise that God, not Ade, placed him in the choir, so he should keep serving.
+C Move to another department where Ade is not.
+D Stay away until Ade apologises.
+
+12 A* A new worker in the children's church says, "I can't teach. Others are better than me, so I will just watch." What does Handout 1 teach?
+A Every believer has received a gift; God qualifies the called, so start where you are placed and learn.
+B Wait until you feel fully confident before serving.
+C Leave teaching to those with degrees.
+D Serve only when the Pastor personally calls you.
+
+13 A* A member says, "I am a minister too, so I don't need anyone overseeing my work in the media department." Which response fits Handout 1?
+A Every believer is a minister, but every minister is equipped and overseen by the leaders God set in the Church.
+B He is right, since ministry is for everyone.
+C Only the Pastor is a minister, so he is wrong.
+D Ministers need oversight only when they preach.
+
+14 D* On a rainy Sunday, an usher feels like staying home because "it's only volunteering." Which response fits the called servant in the table of Handout 1?
+A He stays home, since volunteers can stop when they like.
+B He comes late to avoid the rain.
+C He sends a message to his leader after the service.
+D He draws on grace and goes to his post, because God sent him there.
+
+15 B* A skilled sound engineer refuses to train younger members in case they replace him. According to 1 Peter 4:10-11 as taught in Handout 1, he has:
+A Wisely protected his position.
+B Forgotten that he is a steward of God's grace and that gifts flow through us to others.
+C Shown a spirit of excellence.
+D Obeyed the Pastor's wishes.
+
+@group: Handout 2
+@scenarios: 2
+
+16 A In 1 Corinthians 4:1, "ministers" translates huperetes, a word used for:
+A An under-rower or attendant who serves under the direction of another.
+B The ruler of a city.
+C A priest at the altar.
+D A wealthy patron.
+
+17 D The word oikonomos (steward) describes:
+A The owner of a house.
+B A labourer hired for one day.
+C A judge in the city gate.
+D The manager of a household who manages what belongs to another.
+
+18 A What one thing does 1 Corinthians 4:2 say is required in stewards?
+A That a man be found faithful.
+B That he be highly gifted.
+C That he be popular.
+D That he be well educated.
+
+19 C Why did Joseph refuse Potiphar's wife (Genesis 39:8-9)?
+A He was afraid of being caught.
+B Potiphar was watching him.
+C She was the one thing his master had not given him, and it would be sin against God.
+D He was hoping for a promotion.
+
+20 D In Luke 12:45, the unfaithful steward began to go wrong when he:
+A Stole money from the house.
+B Struck his master.
+C Left the house without permission.
+D Said in his heart, "My lord delayeth his coming."
+
+21 B "Their portion of meat in due season" (Luke 12:42) teaches that faithfulness means:
+A Giving extra food to your friends.
+B Doing the right work, in the right measure, at the right time.
+C Eating before others do.
+D Serving only on special days.
+
+22 D The three tests of faithfulness in Luke 16:10-12 are:
+A Prayer, fasting and giving.
+B Attendance, punctuality and dress.
+C Singing, preaching and teaching.
+D Little things, money, and another man's work.
+
+23 A "Eyeservice" in Colossians 3:22 means:
+A Working only while you are being watched.
+B Serving with your eyes closed in prayer.
+C Watching over other people's work.
+D Keeping an eye on church property.
+
+24 B True or false: According to Handout 2, the Pastor owns the Local Church he leads.
+A True
+B False
+
+25 D The rule Handout 2 gives against both owner thinking and hireling thinking is:
+A Own both the house and the responsibility.
+B Own nothing and care for nothing.
+C Leave all responsibility to the leaders.
+D Own the responsibility, but never own the house.
+
+26 A* The head of ushers is travelling. Some ushers suggest they can come late because "nobody is checking." Based on Luke 12:42-46, this is:
+A The thinking of the steward who said "my lord delayeth," so they should keep the same standard.
+B Acceptable, since the leader is away.
+C Fine if the service usually starts late anyway.
+D A matter only for the head of ushers to worry about.
+
+27 B* Grace was given money to buy cleaning materials and has some change left. Nobody has asked about it. What does Handout 2 teach her to do?
+A Keep it as transport money.
+B Return the change with the receipt, because faithfulness with money is the test for the true riches.
+C Spend it on a gift for the team.
+D Keep it unless someone asks.
+
+28 C* A long-serving keyboardist says, "Nobody plays my keyboard. This is my instrument." Which mindset is this?
+A Steward thinking.
+B Hireling thinking.
+C Owner thinking.
+D Kingdom thinking.
+
+29 C* After a programme, a worker notices broken chairs and walks past saying, "It's not mine." Which mindset is this?
+A Owner thinking.
+B Good stewardship.
+C Hireling thinking.
+D Humility.
+
+30 D* A member shares a private family struggle with a worker in the follow-up team. Later, friends ask the worker what is going on. According to Handout 2, the worker should:
+A Share it as a prayer request with everyone.
+B Post it in the department group chat.
+C Tell only close friends.
+D Keep the confidence, because information is a stewardship.
+
+@group: Handout 3
+@scenarios: 2
+
+31 D In Galatians 2:9, James, Cephas and John "seemed to be pillars." The word stulos means:
+A The gate of a city.
+B A decorated lamp.
+C A foundation stone under the ground.
+D A column that holds up a building.
+
+32 C Revelation 3:12 promises the overcomer that he will be made a pillar in the temple of God and:
+A He shall rule over ten cities.
+B He shall never be corrected.
+C He shall go no more out.
+D He shall be seen by all.
+
+33 B The helpers of the war came to David at Ziklag:
+A After he had become king.
+B While he still kept himself close because of Saul, in the hard season.
+C When he had riches to share.
+D Straight after his victory over Goliath.
+
+34 C The men of Issachar were known for:
+A Their great wealth.
+B Being as swift as roes on the mountains.
+C Understanding of the times, to know what Israel ought to do.
+D Using both the right hand and the left.
+
+35 C Amasai's words, "Thine are we, David, and on thy side," show:
+A Flattery of a leader.
+B Fear of David.
+C Covenant loyalty.
+D A desire for reward.
+
+36 D Who repaired the dung gate in Nehemiah 3:14?
+A Eliashib the high priest.
+B Baruch the son of Zabbai.
+C Shallum and his daughters.
+D Malchiah, a ruler.
+
+37 C Meshullam repaired "over against his chamber" (Nehemiah 3:30). The lesson is:
+A Only rich people can build.
+B Work only near your own house.
+C No section of the work is too small.
+D Rooms are more important than walls.
+
+38 B In Romans 16:2, Phebe is called a "succourer" (prostatis), which means:
+A A preacher.
+B One who stands by and supports others.
+C A ruler of the church.
+D A traveller.
+
+39 B True or false: According to Handout 3, Romans 16 shows that faithful workers are always named publicly in their Local Church.
+A True
+B False
+
+40 B Samson pulling down the pillars (Judges 16:29-30) is used in Handout 3 to teach that:
+A Pillars are dangerous and should be avoided.
+B When a pillar falls, much falls with it, so those who carry weight must guard their hearts.
+C Strong people should leave the church.
+D Church buildings are not important.
+
+41 B* Your church is young and meets in a rented hall with no generator. A friend invites you to a large church where "everything works." Which mark of the helpers of the war applies?
+A They could use both the right hand and the left.
+B They came and stayed in the hard season.
+C They were as swift as roes.
+D They had understanding of the times.
+
+42 A* A worker who is an accountant by profession is asked to help clear the compound before a programme and says, "This is not my profession." Which lesson from Nehemiah 3 applies?
+A The goldsmiths and perfumers did heavy, unfamiliar work on the wall.
+B Everyone should serve only in their profession.
+C Skilled people should only supervise.
+D Rulers never do manual work.
+
+43 D* Two workers in the sanitation team keep asking when they will be made coordinators, but they avoid cleaning the toilets. Which shift do they most need?
+A From visiting to being planted.
+B From spectator to stakeholder.
+C From convenience to covenant.
+D From seeking titles to seeking responsibility.
+
+44 B* A long-serving choir leader is offended and plans to leave, saying several choir members will follow. Based on When Pillars Fall, the right counsel is:
+A Leave quietly and take the members along.
+B Settle the offence and stay steady, because a pillar who falls brings others down.
+C Start a new choir elsewhere.
+D Stop coming but keep the title.
+
+45 D* An usher sees a visitor struggling to find a seat while others are busy. Nobody assigned this to him. What does shift 4 teach?
+A Wait for the head usher's instruction.
+B Ignore it, since it is not his section.
+C Tell the visitor to wait.
+D See what needs doing and do it, and ask if unsure whether it is his place.
+
+@group: Handout 4
+@scenarios: 1
+
+46 C In Exodus 17:10, Joshua fought Amalek "as Moses had said to him." This shows that a faithful assistant:
+A Questions every instruction.
+B Prefers to pray rather than fight.
+C Obeys instructions promptly.
+D Waits to be thanked first.
+
+47 D Exodus 33:11 says Joshua "departed not out of the tabernacle." Handout 4 uses this to show the difference between:
+A Prayer and fasting.
+B Youth and old age.
+C Moses and Aaron.
+D Presence and availability.
+
+48 A When Joshua said, "My lord Moses, forbid them" (Numbers 11:28), Moses corrected him because:
+A His loyalty had become jealousy.
+B Eldad and Medad were false prophets.
+C Joshua was too young to speak.
+D Moses wanted to be the only prophet.
+
+49 C Joshua 1:1 calls Joshua "Moses' minister." Joshua 24:29 calls him:
+A The king of Israel.
+B The high priest.
+C The servant of the LORD.
+D The prophet of God.
+
+50 A Elisha slew the oxen and boiled their flesh with the instruments (1 Kings 19:21). This teaches:
+A Cutting off the way back and serving with both feet in.
+B Wasting resources.
+C Rejecting one's family.
+D That farming is sinful.
+
+51 C Elisha's request for a "double portion" was:
+A A request for twice Elijah's fame.
+B A request for twice the money.
+C The firstborn's inheritance: the grace to carry on the work.
+D A request for a higher position than Elijah's.
+
+52 D Gehazi used his master's name to:
+A Heal Naaman.
+B Raise the Shunammite's son.
+C Call down fire.
+D Collect gifts that Elisha had refused.
+
+53 C The word isopsuchos ("likeminded," Philippians 2:20) means:
+A Highly educated.
+B Very young.
+C Equal-souled, of the same soul.
+D Quick to speak.
+
+54 B The word eritheia ("strife," Philippians 2:3) refers to:
+A Holy zeal.
+B Selfish ambition and self-seeking rivalry.
+C Spiritual warfare.
+D Praying in tongues.
+
+55 B True or false: Handout 4 teaches that every desire to grow or lead is selfish ambition.
+A True
+B False
+
+56 A* Femi, an assistant coordinator, hears members complain about the coordinator. He nods and says, "If I were in charge, it wouldn't be like this." Whose pattern is he following?
+A Absalom at the gate.
+B Timothy.
+C Joshua.
+D John the Baptist.
+
+57 D* A visitor whose request the Pastor declined offers a worker a private "thank you" gift. The worker plans to accept it secretly. Which warning applies?
+A Elisha's double portion.
+B Joshua's availability.
+C Timothy's good report.
+D The Gehazi spirit: what your leader refuses, you also refuse.
+
+58 A* Another worker is appointed head of department instead of you. Which response shows a Kingdom assignment rather than selfish ambition?
+A Rejoice, support the new head and keep serving faithfully.
+B Withdraw until you are recognised.
+C Tell others the choice was unfair.
+D Serve less until the Pastor notices.
+
+59 B* Your head of department sends you to represent the department at a meeting. Following Timothy's example (1 Corinthians 4:17), you should:
+A Present your own ideas as the department's position.
+B Carry and represent your leader's ways and vision, not your own.
+C Say nothing at the meeting.
+D Present yourself as the next leader.
+
+60 A* Before a big programme, friends tell a worker, "Why stay till midnight setting up? Others will do it." Which example applies?
+A Elisha saying "hold ye your peace" and refusing to leave.
+B Gehazi running after Naaman.
+C Absalom at the gate.
+D Joshua's jealousy for Moses.

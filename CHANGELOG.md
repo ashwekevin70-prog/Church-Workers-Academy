@@ -2,6 +2,16 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### CWS 111 Understanding Service in God's House is loaded
+- The Certificate in Ministry Operations has its first full course, from the Academy's Google Docs: four handouts (Called to Serve; Stewards, Not Owners; Pillars in God's House; Learning from Faithful Assistants), each with three checkpoints and a daily response question.
+- The quiz bank has 60 questions. Each student gets 20 in 30 minutes: 5 from each handout, with exactly 2 scenario questions from Handouts 1 to 3 and 1 from Handout 4. True or false questions are supported.
+- The course assignment is the Personal Service Covenant (40 marks). The course page carries the full assignment guide, the sample covenant, how it is marked, the voice note guide and the completion checklist.
+- The end-of-course voice note uses the course's own prompt.
+- Learning checks are on for the programme with the CMO Plan's rules: one handout a day, Monday to Saturday, a daily response of at least 80 words, a voice note at the end of each course, and 85% in each quiz. Rules the admin has already set are kept.
+- On a live school the old CWS 111 becomes the new course in place, so its id and any marks stay. A title, outline or quiz someone has edited is not replaced.
+- Editing an exam in the admin now keeps which handout each question belongs to, so the draw still takes the same number from each handout. An exam can have up to 100 questions.
+- The last "Classes open" messages in the portal now say "Lessons open".
+
 ### Lessons, not classes; pay before you enter the portal
 - The policy and help pages, emails and portal say "lessons" instead of "classes".
 - Every place that said tuition is paid "before classes open" now says it is paid before you can enter the student portal and begin your studies.

@@ -311,7 +311,7 @@ const runLine = p => {
     return `<div class="note"><b>Your study plan:</b> ${fdate(o.start)} to ${fdate(o.end)}. ${left >= 0 ? `${left === 0 ? 'Today is your last day.' : `${left} day${left === 1 ? '' : 's'} left.`} Finish each course by the date shown below.${o.closes ? ` Everything closes at the end of ${fdate(o.end)}.` : ''}` : 'Your plan has ended, but this course stays open. Finish it soon.'}</div>`; }
   const r = p.run || p.run_info; if (!p.run_start) return '';
   const s = r && r.state, base = `<b>Your intake:</b> ${esc(p.run_label)}`;
-  return `<div class="note">${base}. ${s === 'before' ? `Classes open on ${fdate(p.run_start)} (${r.days_to_start} day${r.days_to_start === 1 ? '' : 's'} to go).` : s === 'open' ? `${r.days_left} day${r.days_left === 1 ? '' : 's'} left. Finish all your courses and exams before ${fdate(p.run_end)}.` : s === 'ended' ? '<span class="err">Your intake has ended.</span> Join a later intake or ask the school to move you.' : ''}</div>`;
+  return `<div class="note">${base}. ${s === 'before' ? `Lessons open on ${fdate(p.run_start)} (${r.days_to_start} day${r.days_to_start === 1 ? '' : 's'} to go).` : s === 'open' ? `${r.days_left} day${r.days_left === 1 ? '' : 's'} left. Finish all your courses and exams before ${fdate(p.run_end)}.` : s === 'ended' ? '<span class="err">Your intake has ended.</span> Join a later intake or ask the school to move you.' : ''}</div>`;
 };
 P.dashboard = async () => {
   if (!need()) return; if (user.role !== 'student') return go(user.role === 'director' ? 'director' : 'staff');
