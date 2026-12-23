@@ -39,6 +39,15 @@ test('CWS 114 has Handouts 13 to 16, each with three checkpoints, and a 60-quest
   for (let i = 0; i < 30; i++) { const x = drawExam(d.quiz, 20, shuffle); assert.equal(x.filter(q => q.s).length, 7); }
   assert.equal(d.assignments.reduce((a, x) => a + x.marks, 0), 40);
 });
+test('CWS 115 has Handouts 17 to 20, each with three checkpoints and a daily response, and a 60-question bank with the same build', () => {
+  const d = CMO_COURSES.find(x => x.code === 'CWS 115');
+  assert.deepEqual(d.handouts.map(h => h.title), ['God Is a God of Order', 'Why the Assembly Matters', 'Excuses Are Expensive', 'Punctuality, the Rota and Reliability']);
+  for (const h of d.handouts) { assert.equal(h.checkpoints.length, 3); assert.ok(h.reflect_q); }
+  assert.equal(d.quiz.length, 60); assert.equal(d.quiz.filter(q => q.s).length, 20);
+  for (const g of ['Handout 17', 'Handout 18', 'Handout 19', 'Handout 20']) assert.equal(d.quiz.filter(q => q.g === g).length, 15);
+  for (let i = 0; i < 30; i++) { const x = drawExam(d.quiz, 20, shuffle); assert.equal(x.filter(q => q.s).length, 7); }
+  assert.equal(d.assignments.reduce((a, x) => a + x.marks, 0), 40);
+});
 test('the CWS 111 bank has 60 questions, 15 per handout, 20 scenarios and 5 true or false', () => {
   assert.equal(c.quiz.length, 60);
   assert.equal(c.quiz.filter(q => q.s).length, 20);

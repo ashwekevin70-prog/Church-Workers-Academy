@@ -146,7 +146,7 @@ Planted people flourish. Visitors pass through.
 
 ## Learn church order and discipline
 
-This subject is so important that we teach a full course on it. Church Order and Attendance Discipline is one of the three courses in our [Certificate in Ministry Operations](/programmes), the first programme for every church worker at Church Workers Academy.
+This subject is so important that we teach a full course on it. Church Attendance, Order and Punctuality is one of the courses in our [Certificate in Ministry Operations](/programmes), the first programme for every church worker at Church Workers Academy.
 
 In it you will study the heavenly pattern of order, the risks of disorder and rebellion, how the assembly works as one body, and how to overcome the excuses that keep workers away. For your final project, you will keep a three-week attendance and punctuality log and write a short reflection on what you learned about yourself.
 

@@ -2,6 +2,12 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### CWS 115 Church Attendance, Order and Punctuality is loaded
+- A fifth course in the Certificate in Ministry Operations, taking in the old CWS 113 Church Order and Attendance Discipline: Handouts 17 to 20 (God Is a God of Order; Why the Assembly Matters; Excuses Are Expensive; Punctuality, the Rota and Reliability), each with three checkpoints and a daily response question.
+- The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.
+- The course assignment is the Four-Week Attendance and Punctuality Log (40 marks), with the log, the sample reflection, the voice note guide and the checklist on the course page.
+- The programme now reads CWS 111-115, 5 courses and 15 credit units. Three blog articles about order and attendance now name this course.
+
 ### CWS 114 Understanding Spiritual Gifts for Service is loaded
 - A new fourth course in the Certificate in Ministry Operations: Handouts 13 to 16 (The Divine Source of Gifts; Kinds of Gifts and What They Are For; Discovering Your Gift and Your Place of Service; Stirring, Growing and Using Your Gift), each with three checkpoints and a daily response question.
 - The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.

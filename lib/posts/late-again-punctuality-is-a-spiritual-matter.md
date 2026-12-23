@@ -89,7 +89,7 @@ Be faithful with your minutes. God sees, and He rewards faithfulness in small th
 
 ## Train Workers Who Keep Time
 
-This is what we teach at Church Workers Academy. **Church Order and Attendance Discipline** is part of the [Certificate in Ministry Operations](/programmes), our first programme for every church worker. It covers God's pattern of order, the risks of disorder, and overcoming the excuses we make for being absent.
+This is what we teach at Church Workers Academy. **Church Attendance, Order and Punctuality** is part of the [Certificate in Ministry Operations](/programmes), our first programme for every church worker. It covers God's pattern of order, why the assembly matters, the excuses we make for being absent, and a personal plan to be on time.
 
 It takes 21 days, is fully online and needs no previous training. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 

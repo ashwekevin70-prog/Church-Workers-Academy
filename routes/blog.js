@@ -256,6 +256,10 @@ export function ensureFirstPost() {
 }
 // earlier versions of seeded articles: a copy still in one of these words is brought up to date; a copy the admin edited is left alone
 const OLD = {
+  // these named the old CWS 113 Church Order and Attendance Discipline, now CWS 115
+  'how-we-behave-in-the-house-of-god': ['a93d81819df30c04b8dcea633b2f42d161053b029aaa070c34a5ee7f122f8483'],
+  'is-church-attendance-compulsory': ['0fa1f64f5e38be5922a7f426b89370dbb9a31c12c94801cb9521cbb3076cc110'],
+  'late-again-punctuality-is-a-spiritual-matter': ['0f281a8924b5b8598bfb2d5290ca890d449ed325a29fdf38a68fb1358df237f8'],
   // these named the first CMO courses by their old titles (before CWS 111 and CWS 112 were rewritten in December 2026)
   'young-people-are-workers-now': ['0eecff150b2947c609a93b70f9014da276397140520977d54ee8e778aa04628c'],
   'qualities-of-a-faithful-church-worker': ['a1994e998408b11bb350f97d05c29f6581483e7818fd29aa68d87da49f4baab7'],
