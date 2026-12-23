@@ -2,6 +2,10 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### CWS 115 assignment fits the 21-day intake
+- The marked part (the Personal Punctuality Plan, the log so far, a short reflection and a line from the head of department) is due by the last day of the intake.
+- Keeping the log for four full weeks is now the student's commitment after the course, reviewed with their head of department. It is not marked and does not hold up the certificate.
+
 ### CWS 115 Church Attendance, Order and Punctuality is loaded
 - A fifth course in the Certificate in Ministry Operations, taking in the old CWS 113 Church Order and Attendance Discipline: Handouts 17 to 20 (God Is a God of Order; Why the Assembly Matters; Excuses Are Expensive; Punctuality, the Rota and Reliability), each with three checkpoints and a daily response question.
 - The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.
