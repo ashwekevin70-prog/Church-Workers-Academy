@@ -244,7 +244,7 @@ P.runs = async () => {
   const [s, r, aw] = await Promise.all([api('admin/settings'), api('admin/runs'), api('admin/awards')]);
   const awFor = start => aw.filter(a => a.run_start === start && a.status === 'active');
   const md = x => { const [m, d] = x.split('-'); return `${+d} ${['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m]}`; };
-  view(`<h1>Intakes</h1><p class="muted">Every programme lasts 21 days. Students join one intake; their classes, assignments and exam are open only while it lasts.</p>
+  view(`<h1>Intakes</h1><p class="muted">Every programme lasts 21 days. Students join one intake; their lessons, assignments and exam are open only while it lasts.</p>
 <h2>Who is in each intake</h2>${table(['Intake', 'Studying', 'Waiting to pay', 'Programmes', 'Scholarship'], r.runs.map(x => [`<b>${esc(x.label)}</b>${x.open ? ' <span class="tag">open now</span>' : ''}`, x.active, x.to_pay, esc(Object.entries(x.programmes).map(([k, n]) => k + ' (' + n + ')').join(', ') || 'None yet'),
   `${awFor(x.start).map(a => `<span class="tag green">${a.percent}% ${a.places == null ? 'everyone' : a.used + ' of ' + a.places}</span> `).join('')}<button class="btn alt sm" data-act="award" data-start="${esc(x.start)}" data-label="${esc(x.label)}">Give a scholarship</button>`]))}
 <h2>Intake scholarships</h2>${aw.length ? aw.map(a => `<div class="card"><div class="row sp"><h3 style="margin:0">${esc(a.label)}: ${a.percent}% of tuition</h3>${a.status === 'active' ? '<span class="tag green">Open</span>' : '<span class="tag">Stopped</span>'}</div>

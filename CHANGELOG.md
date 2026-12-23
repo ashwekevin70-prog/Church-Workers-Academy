@@ -2,6 +2,13 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Programme pages: graduation list, wording and small fixes
+- Every paid programme's graduation list now includes accepting the Student Rules and an accepted video review, as the Graduation Requirements policy says.
+- "Lecture ... forum discussion" and "classes" are replaced with how study really works: online, at the student's own times, with questions to the lecturer through Messages.
+- Programme pages say "Courses" instead of "Modules".
+- Hidden blank characters at the start of list items are removed.
+- The Certificate in Ministry Operations no longer asks applicants to upload documents, since it needs no earlier training.
+
 ### The free course: pass mark and exam notes
 - The free course's exam result now says "Passed" or "Not yet passed". Before, a student who scored 75% failed (85% is needed) but was told "Credit".
 - The Assessment policy no longer lists grade bands of 60, 70 and 80 percent for the free course. It now gives the 85 percent pass mark, the retake rule and "no grades". The free course no longer adds to the cumulative GPA, since it counts towards no qualification.
