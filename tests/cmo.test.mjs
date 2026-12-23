@@ -1,6 +1,7 @@
 // CWS 111 in the Certificate in Ministry Operations: its handouts, checkpoints, quiz bank and draw, loaded from lib/cmo/.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {CMO_COURSES, CMO_RULES} from '../lib/cmo-course.js';
 import {drawExam} from '../lib/checks.js';
 import {cleanExam} from '../lib/exams.js';
@@ -75,6 +76,17 @@ test('CWS 117 has Handouts 25 to 28, three checkpoints each, and a 60-question b
   for (const g of ['Handout 25', 'Handout 26', 'Handout 27', 'Handout 28']) assert.equal(d.quiz.filter(q => q.g === g).length, 15);
   for (let i = 0; i < 30; i++) { const x = drawExam(d.quiz, 20, shuffle); assert.equal(x.filter(q => q.s).length, 7); }
   assert.equal(d.assignments.reduce((a, x) => a + x.marks, 0), 40);
+});
+test('CWS 118 has Handouts 29 to 32, three checkpoints each, a 60-question bank, and an assignment due inside the intake', () => {
+  const d = CMO_COURSES.find(x => x.code === 'CWS 118');
+  assert.deepEqual(d.handouts.map(h => h.title), ['The Worker Who Prays and Feeds on the Word', 'Fasting and Spiritual Preparation', 'Rekindling the Fire', 'Serving for Many Years Without Wearing Out']);
+  for (const h of d.handouts) { assert.equal(h.checkpoints.length, 3); assert.ok(h.reflect_q); assert.ok(!/forum/i.test(h.body), 'no course forum'); }
+  assert.equal(d.quiz.length, 60); assert.equal(d.quiz.filter(q => q.s).length, 20);
+  for (const g of ['Handout 29', 'Handout 30', 'Handout 31', 'Handout 32']) assert.equal(d.quiz.filter(q => q.g === g).length, 15);
+  for (let i = 0; i < 30; i++) { const x = drawExam(d.quiz, 20, shuffle); assert.equal(x.filter(q => q.s).length, 7); }
+  assert.match(d.assignments[0].brief, /last day of your intake/);
+  const page = fs.readFileSync(new URL('../lib/courses/CWS-118.md', import.meta.url), 'utf8');
+  assert.ok(!/14 days after Handout 32/.test(page) && !/forum/i.test(page));
 });
 test('the CWS 111 bank has 60 questions, 15 per handout, 20 scenarios and 5 true or false', () => {
   assert.equal(c.quiz.length, 60);

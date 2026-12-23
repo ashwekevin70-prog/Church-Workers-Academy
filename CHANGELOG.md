@@ -2,6 +2,13 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### CWS 118 The Worker's Altar is loaded
+- An eighth course in the Certificate in Ministry Operations: Handouts 29 to 32 (The Worker Who Prays and Feeds on the Word; Fasting and Spiritual Preparation; Rekindling the Fire; Serving for Many Years Without Wearing Out), each with three checkpoints and a daily response question.
+- The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.
+- The assignment (the Worker's Altar Plan and Two-Week Record, 40 marks) now fits the intake: the record starts when Handout 29 opens, at least 7 days are sent by the last day of the intake, and the rest of the 14 days and the second check-in are kept after the course and are not marked.
+- The handouts' own "Forum Question" sections are left out, as with the other courses.
+- The programme now reads CWS 111-118, 8 courses and 24 credit units.
+
 ### CWS 117 Unity and Teamwork Among Church Workers is loaded
 - A seventh course in the Certificate in Ministry Operations: Handouts 25 to 28 (One Body, Many Members; The Enemies of Unity; Building Together: How Church Teams Work; Being a Team Player), each with three checkpoints and a daily response question. The sample team covenant in Handout 28 shows as a numbered box.
 - The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.

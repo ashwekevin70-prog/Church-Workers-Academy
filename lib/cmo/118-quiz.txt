@@ -1,0 +1,365 @@
+# CWS 118 quiz bank, from the Google Doc "CWA CWS 118 Quiz Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout, so each sitting takes 5 from each; "@scenarios:" is exactly how many of those 5 are scenarios.
+
+@group: Handout 29
+@scenarios: 2
+
+1 B In Genesis 26:25, Isaac did three things in a set order. What was the order, and what does it teach a worker?
+A He dug a well, pitched his tent, then built an altar: provision comes before worship
+B He built an altar, pitched his tent, then dug a well: a walk with God comes before home and work
+C He pitched his tent, dug a well, then built an altar: settle first, then seek God
+D He built a well, an altar and a tent at the same time: order does not matter
+
+2 D What does Elijah repairing "the altar of the LORD that was broken down" (1 Kings 18:30) teach about a worker's prayer life?
+A Old altars should be abandoned and new ones built in a different place
+B Fire falls on any altar whether it is repaired or not
+C Only prophets need an altar; workers need only a rota
+D An altar that was once used can fall apart through neglect, and it must be repaired before God's fire falls
+
+3 B According to Pastor Kevin Ashwe's teaching on Acts 6:2-4, why was the first department in the Church created?
+A So that the apostles could control the money of the church
+B So that the apostles could give themselves continually to prayer and to the ministry of the word
+C So that the widows could choose their own leaders
+D So that the seven could replace the apostles as preachers
+
+4 C In Luke 18:1, Jesus said men ought always to pray "and not to faint." What does the handout say about the word "faint"?
+A It means to fall down physically during long prayer meetings
+B It refers only to fasting for long periods
+C It means to lose heart or give up, the same word Paul uses for "be not weary" in Galatians 6:9, so prayerlessness and fainting go together
+D It means that prayer should be short so that people do not get tired
+
+5 A What does "pray without ceasing" (1 Thessalonians 5:17) mean, according to the handout?
+A Living in unbroken awareness of God and turning to Him often, with set times of prayer that feed it
+B Speaking prayer words aloud every second of the day
+C Praying only during church services
+D Replacing all set prayer times with short prayers during the day
+
+6 C Which Bible picture does the handout give for silent prayer while a worker is on duty?
+A Daniel, who prayed three times a day with his windows open
+B The leper who returned to give thanks
+C Nehemiah, who "prayed to the God of heaven" between the king's question and his answer (Nehemiah 2:4)
+D Epaphras, who laboured fervently in prayer
+
+7 B What does Matthew 5:23-24 teach a worker about coming to the altar?
+A Bring your gift first, and deal with relationships later
+B If you remember that a brother has something against you, leave your gift, go and be reconciled first, then come and offer it
+C Relationships do not affect worship
+D Only the Pastor needs to be reconciled before a service
+
+8 C The Hebrew word hagah, translated "meditate" in Joshua 1:8, is also used for:
+A Emptying the mind of all thoughts
+B Reading many chapters quickly
+C A lion growling over its prey and a dove cooing, so meditation means holding a verse and turning it over, saying it to yourself again and again
+D Memorising the whole book of the law in one day
+
+9 B What did the Bereans do, according to Acts 17:11?
+A They rejected Paul's teaching because it was new
+B They received the word with all readiness of mind and searched the scriptures daily, whether those things were so
+C They believed everything without checking the Scriptures
+D They argued with Paul publicly until he left
+
+10 A True or false: According to Handout 29, the sons of Eli worked at the altar every day but "knew not the LORD" (1 Samuel 2:12), which shows that a worker can keep serving after they have stopped knowing God personally.
+A True
+B False
+
+11 C* You arrive at church on Sunday and realise you left home in a rush without praying. Your department prayer begins in two minutes. What is the best response?
+A Skip the department prayer since your heart is not ready
+B Pretend you prayed and say nothing
+C Quietly commit yourself to God now, join the department prayer with your whole heart, and plan to pray at home before you leave next Sunday
+D Ask to be excused from duty for the day
+
+12 B* Your head of department asks you to lead the five-minute prayer before duty. You have never prayed aloud in front of others. What does the handout advise?
+A Refuse, because only experienced people should pray aloud
+B Use the simple pattern (thanksgiving, surrender, the people, the service, protection, closing) and pray sincerely; a short, sincere prayer is better than a long, impressive one
+C Pray for twenty minutes so that it sounds spiritual
+D Read a prayer from your phone without thinking about the people
+
+13 D* A fellow usher is upset with you after a disagreement last Sunday. Today you are both on duty and the service is about to start. What does Handout 29 teach you to do?
+A Ignore it; feelings do not matter on duty
+B Ask your HOD to put them on another door
+C Tell other ushers what happened so they understand
+D Go to them before duty if you can, make it right humbly, and then serve beside them with a clear heart (Matthew 5:23-24)
+
+14 A* You serve in the media department and are always watching the screens during the sermon. You realise you have not truly received the Word for months. What should you do?
+A Talk to your HOD about the rota so you sit under the Word regularly, and listen to the recordings of the messages you miss
+B Accept that media workers do not need to receive the Word
+C Leave the media department
+D Stop watching the screens during the sermon without telling anyone
+
+15 A* A worker says, "I have served here for fifteen years. I know the order of service by heart, so I don't need to pray before duty." Which response best fits Handout 29?
+A The danger of long service is serving from memory instead of from the altar; even experienced workers need to pray, like the boy Samuel who ministered unto the LORD
+B Experienced workers are right; prayer is for new workers
+C They should stop serving until they feel like praying
+D Prayer only matters for preachers and choir members
+
+@group: Handout 30
+@scenarios: 2
+
+16 A Why does it matter that Jesus said "when ye fast" in Matthew 6:16, rather than "if ye fast"?
+A Jesus placed fasting beside giving and prayer as a normal, expected part of a disciple's life
+B It shows that fasting is optional for most believers
+C It means fasting was only for the Old Testament
+D It shows that only apostles should fast
+
+17 D In Matthew 6:16, the phrase "they have their reward" means:
+A God will reward them twice
+B Their reward is kept in heaven for later
+C They will be rewarded openly by the church
+D They have been paid in full: people's notice is all the reward they will get, like a receipt marked paid
+
+18 C What did Ezra do straight after the fast at the river of Ahava (Ezra 8:24-34)?
+A He dismissed the priests, since prayer had made planning unnecessary
+B He asked the king for soldiers after all
+C He chose trustworthy priests, weighed and counted the silver, gold and vessels, charged them to keep watch, and had everything weighed and recorded on arrival
+D He divided the treasure among the people for safety
+
+19 B Why was Ezra "ashamed to require of the king a band of soldiers" (Ezra 8:22)?
+A The king had refused to give soldiers before
+B He had told the king that God's hand was upon those who seek Him, so his actions had to agree with his testimony
+C Soldiers were too expensive for the journey
+D Ezra did not know any soldiers
+
+20 A What does Acts 13:2-3 show about fasting at Antioch?
+A They fasted while ministering to the Lord, the Holy Ghost spoke, and they fasted and prayed again before sending Barnabas and Saul
+B They fasted only once, after Paul and Barnabas returned
+C They fasted instead of ministering to the Lord
+D Only Barnabas and Saul fasted; the others did not
+
+21 D In Isaiah 58:3-4, why did God not accept the people's fasting?
+A They fasted for too many days
+B They drank water during the fast
+C They fasted in secret instead of in public
+D They fasted while pursuing their own pleasure, driving their workers hard, quarrelling and being violent
+
+22 B Which of these is part of "the fast that I have chosen" in Isaiah 58:6-7?
+A To bow the head like a bulrush and spread sackcloth
+B To undo the heavy burdens, deal bread to the hungry and not hide yourself from your own flesh
+C To make your voice heard on high
+D To fast as long as possible to prove devotion
+
+23 D According to Handout 30, who should call a fast for the whole church or workforce?
+A Any worker who feels led may announce it to everyone
+B The newest members, so they grow quickly
+C Nobody; corporate fasting is not biblical
+D The Pastor, or leaders under the Pastor's direction, as Ezra, Esther and Jehoshaphat proclaimed fasts for their people
+
+24 D Which statement about the absolute fast (no food and no water) matches Handout 30?
+A It is the best fast for every worker every week
+B It should last at least twenty-one days
+C It is safe for children
+D It is rare, short and only for a true crisis, and never for anyone with a health condition, pregnancy, breastfeeding, the elderly or a worker standing long hours in heat
+
+25 B True or false: According to Handout 30, a worker who takes regular medication should stop the medicine during a fast so that the fast is complete.
+A True
+B False
+
+26 A* You are fasting on a Sunday, and a member at the door is rude to you. You feel yourself becoming irritable. What does Handout 30 teach?
+A Stay gentle and patient; if fasting is making you harsh with people, lighten or adjust your fast, because God's chosen fast makes us kinder
+B Tell the member you are fasting so they understand your mood
+C Leave your post until the fast is over
+D Answer sharply; fasting gives you spiritual authority
+
+27 B* Before a big convention, a worker in your department announces in the WhatsApp group that God has told everyone in the department to do a seven-day absolute fast. The Pastor has not called any fast. What is the right response?
+A Everyone should obey immediately
+B Do not follow it as a department fast; gently point out that corporate fasts are called by the Pastor, and let the head of department raise it with the Pastor
+C Do the fast secretly without telling anyone
+D Publicly accuse the worker of false prophecy in the group
+
+28 C* A pregnant worker in your team feels guilty because she cannot join the church's three-day food fast. What should you encourage her to do?
+A Fast anyway, because faith overrides health
+B Stay away from the prayer meetings until the fast is over
+C Speak to her doctor, choose a safe form of self-denial such as a media fast, and join the prayer times; God receives a fast offered within the limits He places on our bodies
+D Hide from the Pastor so nobody notices
+
+29 A* Your finance team fasted and prayed before the anniversary thanksgiving. Afterwards one member says, "We have prayed, so we do not need two people to count the offering." What does Ezra 8 teach?
+A Fasting does not replace godly order; like Ezra, who fasted and then weighed and recorded everything, you still count with two people and record it
+B Prayer makes counting unnecessary
+C Only the most spiritual person should count alone
+D Counting the offering shows a lack of faith
+
+30 B* You are on a personal fast and feel dizzy and very weak while standing on ushering duty. What should you do?
+A Keep standing, because breaking the fast would be failure
+B Sit down, eat or drink something light, tell your head of department, and seek medical help if it does not pass quickly
+C Tell nobody and hope it passes
+D Drive home immediately on your own
+
+@group: Handout 31
+@scenarios: 2
+
+31 C According to Leviticus 6:12 and Handout 31, why do most workers lose their fire?
+A Because God puts the fire out when they make mistakes
+B Because the fire only lasts for the first year of service
+C Not through one dramatic moment, but through many mornings without bringing wood: daily prayer and the Word slip away
+D Because only Pastors are meant to keep the fire
+
+32 C What did the priests do with the ashes on the altar (Leviticus 6:10-11), and what does it picture?
+A They left them on the altar to show how much had been offered
+B They mixed them into the next offering
+C They removed them in linen garments and carried them outside the camp to a clean place, picturing dealing properly with yesterday's failures, hurts and offences
+D They gave them to the people as a blessing
+
+33 B What did Jesus praise about the church at Ephesus in Revelation 2:2-3?
+A Their great love for one another, which had grown stronger
+B Their works, labour, patience, refusal to bear evil, testing of false apostles and labouring without fainting
+C Their wealth and large buildings
+D Their tolerance of false teachers
+
+34 A What three steps did Jesus give the church at Ephesus in Revelation 2:5?
+A Remember from where you have fallen, repent, and do the first works
+B Rest, relax and wait for feelings to return
+C Build, grow and expand
+D Leave, find a new church and start again
+
+35 A In Malachi 1:13, what did the priests say about their service, and what followed?
+A They called it "a weariness" and snuffed at it, and then brought torn, lame and sick offerings
+B They called it a joy and brought their best offerings
+C They refused to serve at all
+D They asked for more days of service
+
+36 A In Ezekiel 44, what was the difference between the Levites who went astray and the sons of Zadok?
+A The Levites still ministered to the house and the people but could not come near to God; the sons of Zadok came near to minister unto Him
+B The Levites were removed from all service; the sons of Zadok were made kings
+C There was no difference; both served the same way
+D The sons of Zadok kept the gates and the Levites became priests
+
+37 D How did Jesus rekindle the cold hearts of the two disciples on the road to Emmaus (Luke 24)?
+A He rebuked them harshly for leaving Jerusalem
+B He gave them new positions among the apostles
+C He told them to rest at home for a month
+D He opened the Scriptures to them and revealed Himself at the table, and their hearts burned and they returned to Jerusalem
+
+38 A In Psalm 51:12, what did David ask God to restore?
+A The joy of His salvation
+B His salvation, which he had lost
+C His throne and his army
+D His reputation among the people
+
+39 C The phrase "stir up the gift of God" in 2 Timothy 1:6 pictures:
+A Starting a completely new gift from nothing
+B Arguing until people accept your gift
+C Fanning embers that have died down back into flame; the gift is still there and can be rekindled
+D Hiding a gift until it is needed
+
+40 A True or false: According to Handout 31, when Jacob returned to Bethel he renamed the place El-bethel, "the God of the house of God," showing a move from being amazed at the house to being focused on the God of the house.
+A True
+B False
+
+41 C* A choir member tells you, "I still sing every Sunday, but I feel nothing for God any more. I just do it." What is the best first step from Handout 31?
+A Tell them to stop singing until the feeling comes back
+B Tell the whole choir so everyone can watch them
+C Encourage them to remember how God first called them, to repent honestly of whatever replaced Him, and to return to the first works, and offer to pray with them
+D Tell them that feelings are not important and nothing needs to change
+
+42 D* A worker in your department has seemed deeply low for several weeks. They say they feel hopeless and have stopped eating properly. What does Handout 31 advise?
+A Tell them to fast for seven days to break the spirit of heaviness
+B Tell them they simply need to pray more
+C Leave them alone, since it is a private matter
+D Treat it as more than a cold altar: encourage them to speak to the Pastor and see a doctor, and get urgent help if they are in danger of harming themselves
+
+43 D* You realise that you used to arrive early to pray in the auditorium before service, but you stopped two years ago. Your love for God has cooled since then. What do Revelation 2:5 and Handout 31 say to do?
+A Wait until you feel your first love again before changing anything
+B Find a different department where you will feel excited
+C Accept that the first love only lasts for new believers
+D Do the first works again: return to arriving early to pray, without waiting to feel your first love first, because love follows obedience
+
+44 C* You once led worship with power, but after being criticised you stopped using your gift and now only sit in the choir. What does 2 Timothy 1:6 call you to do?
+A Bury the gift, because it caused you pain
+B Start leading worship in another church without telling your Pastor
+C Stir up the gift: pray over it, deal with the hurt, stay close to those God used to release it, and ask your leaders for a way to use it again within the order of the house
+D Wait for someone to apologise before you serve again
+
+45 C* A long-serving worker is faithful at the gate every Sunday and helpful to everyone, but privately admits they never pray or read the Bible any more. Which passage from Handout 31 speaks most directly to this?
+A Psalm 133: unity is like oil on Aaron's beard
+B Nehemiah 4:6: the people had a mind to work
+C Ezekiel 44: it is possible to minister to the house and the people and still not come near to God
+D Matthew 25:21: well done, good and faithful servant
+
+@group: Handout 32
+@scenarios: 1
+
+46 C What did Jethro mean when he told Moses, "Thou wilt surely wear away" (Exodus 18:18)?
+A Moses would be removed from leadership by God
+B Moses was lazy and needed to work harder
+C Moses would slowly wither from carrying a load too heavy for one person, and the people would be worn out too
+D The people would rebel against Moses
+
+47 D What was the result of sharing the load in Exodus 18:23?
+A Moses would lose his authority over Israel
+B The people would no longer need God
+C Moses would retire from leadership
+D Moses would be able to endure, and all the people would go to their place in peace
+
+48 B Galatians 6:2 says "bear ye one another's burdens" and 6:5 says "every man shall bear his own burden." How does the handout explain this?
+A The two verses contradict each other
+B Two different words are used: each worker carries their own normal pack, and the team shares the heavy load that is too much for one person
+C Leaders carry everyone's burdens and workers carry none
+D Only verse 5 applies to church workers
+
+49 D In Mark 6:31, why did Jesus tell the apostles to "come ye yourselves apart into a desert place, and rest a while"?
+A They had refused to minister to the crowds
+B They needed to plan a bigger programme
+C They had sinned and needed to be separated
+D There were so many coming and going that they had no leisure even to eat, after their mission and the news of John's death
+
+50 A What does Exodus 34:21 ("in earing time and in harvest thou shalt rest") teach church workers?
+A Rest was commanded even in the busiest seasons, so big programme seasons are no exception
+B Rest is only for quiet seasons
+C Farmers did not need to rest
+D Rest should be avoided during harvest
+
+51 B In Matthew 11:29-30, why did Jesus offer a yoke to tired people?
+A A yoke was a sign of punishment for laziness
+B Rest is not the absence of work but working with Him under His yoke, which fits well and whose burden is light
+C He wanted them to carry more weight than before
+D A yoke meant they would never have to work again
+
+52 B What does the order "mount up... run... walk" in Isaiah 40:31 picture, according to Handout 32?
+A Workers should always be flying high spiritually
+B Different seasons of service: soaring seasons, busy running seasons, and long ordinary walking seasons, with strength promised for each
+C Walking is a sign of spiritual failure
+D Only young workers receive strength
+
+53 D What does Song of Solomon 1:6 ("mine own vineyard have I not kept") teach a church worker?
+A Workers should never help other people
+B Church work is more important than family
+C Vineyards should be kept by Pastors only
+D It is possible to look after everyone else's vineyard and neglect your own home, health and family
+
+54 B True or false: According to Handout 32, a worker who quietly stops coming to duty without telling anyone has said "not now" in a godly way.
+A True
+B False
+
+55 A True or false: According to Handout 32, the Levites stopped the heavy work of carrying the tabernacle at fifty but continued to minister with their brethren and keep the charge (Numbers 8:25-26).
+A True
+B False
+
+56 A* You serve in three departments, lead a cell group and have just been asked to join the anniversary planning committee. Your spouse has complained that you are never home. What is the best response?
+A Ask the five questions, talk with your spouse, take your load audit to your HOD, and say "not now" to the committee while agreeing which roles to hand over properly
+B Accept the committee role, because saying no is unspiritual
+C Quietly stop attending two of your departments
+D Tell your spouse that church must always come first
+
+57 B* You are a nurse, and your new shift pattern means you work most Sunday mornings. What does Handout 32 advise?
+A Leave the workforce, since you cannot serve on Sunday mornings
+B Tell your head of department your shift dates and agree a rota that fits, such as serving at a midweek programme or a second service
+C Skip work to keep your Sunday duty
+D Say nothing and miss duties when shifts clash
+
+58 A* After a two-week convention in which you served every day, you feel exhausted. The next programme is a normal Sunday. What does Handout 32 suggest?
+A Ask your HOD for a short agreed rest from extra duties, worship and receive on your Sunday off, and return strengthened, as the apostles rested and then served again
+B Disappear for a month without telling anyone
+C Keep serving every day, because rest is laziness
+D Resign from your department
+
+59 C* You are a head of department and notice that the same three workers do almost everything while others do little. Which response best fits Exodus 18 and Handout 32?
+A Leave it, since the three never complain
+B Give the three workers even more, since they are reliable
+C Rotate duties fairly, train newer workers to share the load, and protect the rest of the faithful few
+D Publicly rebuke the workers who do little
+
+60 D* An older worker who has ushered for thirty years can no longer stand for long hours. They feel useless and plan to stop serving. What does Handout 32 encourage?
+A Keep standing for long hours to prove faithfulness
+B Stop coming to church, since their service is over
+C Demand a front seat as a reward for long service
+D Change the kind of service, not leave God's house: move into mentoring, prayer and training, like the Levites at fifty and Barzillai who sent Chimham forward
