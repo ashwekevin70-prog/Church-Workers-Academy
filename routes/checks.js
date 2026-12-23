@@ -79,7 +79,7 @@ export default function (r) {
   const ownHandout = (c, write) => {
     const h = get('SELECT h.*,m.program_id,m.title AS module_title FROM handouts h JOIN modules m ON m.id=h.module_id WHERE h.id=?', Number(c.p[0])); if (!h) bad('Not found', 404);
     const prog = get('SELECT * FROM programs WHERE id=?', h.program_id); if (!lcOn(prog)) bad('Not found', 404);
-    if (c.u.role !== 'student') bad('Only students read handouts here. Staff can see them in the course editor.', 403);
+    if (c.u.role !== 'student') bad('Only students read handouts here. Staff can open them under Academics > Courses.', 403);
     if (!write) { const done = get("SELECT * FROM enrollments WHERE user_id=? AND program_id=? AND status='completed' ORDER BY id DESC", c.u.id, h.program_id); if (done && hasAccess(c.u.id, h.program_id)) return {h, prog, e: done, review: true}; }
     const e = activeEnr(c.u.id, h.program_id), w = windowEnd(e);
     if (write && w && todayISO() > w) bad(`Your ${LC(prog).window} days ended on ${w}. The handouts are closed.`, 403);
@@ -243,15 +243,33 @@ export default function (r) {
   r('GET', 'staff/lc/modules/:id', STAFF, c => {
     const m = modOr404(c), p = get('SELECT id,title,lc FROM programs WHERE id=?', m.program_id), s = LC();
     const bank = pj(m.quiz || '[]', []);
-    return {id: m.id, title: m.title, program: p, quiz_draw: m.quiz_draw, quiz_minutes: m.quiz_minutes, reflect_prompt: m.reflect_prompt, default_prompt: s.reflect_prompt, default_q: s.reflect_q, bank: Array.isArray(bank) ? bank.length : 0, has_pdf: !!m.handout_file,
+    return {id: m.id, title: m.title, notes: m.notes || '', program: p, quiz_draw: m.quiz_draw, quiz_minutes: m.quiz_minutes, reflect_prompt: m.reflect_prompt, default_prompt: s.reflect_prompt, default_q: s.reflect_q, bank: Array.isArray(bank) ? bank.length : 0, has_pdf: !!m.handout_file,
       handouts: handoutsOfModule(m.id).map(h => ({id: h.id, pos: h.pos, title: h.title, body: h.body, reflect_q: h.reflect_q, sections: sectionsOf(h.body).map(sectionTitle), opened: get('SELECT COUNT(*) n FROM handout_state WHERE handout_id=?', h.id).n,
         checkpoints: checkpointsOf(h.id).map(x => ({id: x.id, after: x.after, pos: x.pos, kind: x.kind, q: x.q, options: opts(x), answer: x.answer}))}))};
+  });
+  // every course a staff member may teach or manage, with its handouts, for the Courses page
+  r('GET', 'staff/lc/courses', STAFF, c => all('SELECT id,title,lc,active FROM programs ORDER BY pos,id').filter(p => canProg(c.u, p.id)).map(p => ({...p,
+    modules: all('SELECT id,pos,title,quiz FROM modules WHERE program_id=? ORDER BY pos,id', p.id).map(m => {
+      const hs = handoutsOfModule(m.id), bank = pj(m.quiz || '[]', []);
+      return {id: m.id, pos: m.pos, title: m.title, bank: Array.isArray(bank) ? bank.length : 0, handouts: hs.map(h => ({id: h.id, title: h.title, checkpoints: checkpointsOf(h.id).length}))};
+    })})));
+  // a handout as the student reads it, but whole: every section open and each checkpoint where it falls, with its answer
+  r('GET', 'staff/lc/handouts/:id/view', STAFF, c => {
+    const h = handoutOr404(c), m = get('SELECT id,title,program_id,notes FROM modules WHERE id=?', h.module_id), p = get('SELECT id,title FROM programs WHERE id=?', m.program_id);
+    const list = handoutsOfProgram(m.program_id), i = list.findIndex(x => x.id === h.id), inMod = list.filter(x => x.module_id === h.module_id), s = LC({id: m.program_id});
+    const near = x => x ? {id: x.id, title: x.title} : null;
+    return {id: h.id, title: h.title, body: h.body, reflect_q: h.reflect_q, module_id: m.id, module_title: m.title, programme: p.title, program_id: p.id,
+      session: inMod.findIndex(x => x.id === h.id) + 1, sessions: inMod.length, number: i + 1, default_q: s.reflect_q,
+      sections: sectionsOf(h.body).map((b, k) => ({title: sectionTitle(b, k), body: b})),
+      checkpoints: checkpointsOf(h.id).map(x => ({id: x.id, after: x.after, kind: x.kind, q: x.q, options: opts(x), answer: x.answer})),
+      prev: near(list[i - 1]), next: near(list[i + 1])};
   });
   const hFields = b => { const title = v(b.title, 160); if (title.length < 2) bad('Give the handout a title'); return {title, body: v(b.body, 200000), reflect_q: v(b.reflect_q, 600)}; };
   r('PUT', 'staff/lc/modules/:id', STAFF, c => {
     const m = modOr404(c), draw = intOr(c.b.quiz_draw, 0, 0, 200), mins = intOr(c.b.quiz_minutes, 0, 0, 300);
     run('UPDATE modules SET quiz_draw=?,quiz_minutes=?,reflect_prompt=? WHERE id=?', draw, mins, v(c.b.reflect_prompt, 600), m.id); audit(c.u.id, 'lc-module', 'mod:' + m.id, `draw ${draw}, ${mins} min`); return {ok: true};
   });
+  r('PUT', 'staff/lc/modules/:id/notes', STAFF, c => { const m = modOr404(c); run('UPDATE modules SET notes=? WHERE id=?', v(c.b.notes, 200000), m.id); audit(c.u.id, 'lc-course-page', 'mod:' + m.id); return {ok: true}; });
   r('POST', 'staff/lc/modules/:id/handouts', STAFF, c => {
     const m = modOr404(c); let f;
     if (c.b.from_pdf) { const text = handoutText(m); if (!text.trim()) bad('No text could be read from this course\u2019s PDF. Paste the handout text instead.'); f = {title: v(c.b.title, 160) || m.title, body: text.slice(0, 200000), reflect_q: ''}; }

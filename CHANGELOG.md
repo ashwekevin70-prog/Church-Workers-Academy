@@ -2,6 +2,12 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Staff can open and edit every course
+- A new Courses page (first under Academics, and under Teaching for lecturers) lists every programme, its courses and their handouts, with Open and Edit buttons. A lecturer sees only the programmes they teach.
+- Open shows a handout as students read it, with the blue heading band, but with every section open, each checkpoint where students meet it, the right answer marked, and the daily response question. Previous and next buttons move through the programme, and Edit text changes the handout from there.
+- The course editor now shows the course page students see (the guide, the assignment and the checklist), and staff can edit it there.
+- A staff member who follows a student's handout link gets this view instead of an error.
+
 ### CWS 120 Handling Correction, Conflict and Offences is loaded
 - A tenth course in the Certificate in Ministry Operations: Handouts 39 to 42 (Receiving Correction Well; Offence: The Bait of the Enemy; Settling Conflict the Bible Way; Forgiveness, Restoration and Staying Planted), with their checkpoints (Handout 40 has two, as written) and daily response questions.
 - The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.

@@ -232,6 +232,29 @@ test('a lecturer or admin replies to a checkpoint answer, a daily response and a
   assert.equal((await lect('DELETE', 'staff/lc/reply/' + get("SELECT id FROM lc_replies WHERE as_role='admin' AND enrollment_id=?", e.id).id)).s, 404, 'a lecturer cannot remove the admin\'s reply');
   assert.equal((await lect('DELETE', 'staff/lc/reply/' + last.id)).s, 200);
 });
+test('staff open any course: every handout whole with its checkpoints and answers, and edit the course page; students and other lecturers cannot', async () => {
+  const list = (await admin('GET', 'staff/lc/courses')).j, p = list.find(x => x.id === PID);
+  assert.ok(p && p.modules.find(m => m.id === M).handouts.some(h => h.id === H1 && h.checkpoints === 2));
+  const v = (await admin('GET', `staff/lc/handouts/${H1}/view`)).j;
+  assert.deepEqual(v.sections.map(x => x.title), ['One', 'Two', 'Three'], 'every section is open');
+  assert.equal(v.checkpoints.find(x => x.id === CP1).answer, 1, 'the right answer is shown to staff');
+  assert.equal(v.next.id, H2); assert.equal(v.reflect_q, 'What will you change this week?');
+  const old = get('SELECT notes FROM modules WHERE id=?', M).notes;
+  assert.equal((await admin('PUT', `staff/lc/modules/${M}/notes`, {notes: '## Guide\nRead this first.'})).s, 200);
+  assert.equal((await admin('GET', `staff/lc/modules/${M}`)).j.notes, '## Guide\nRead this first.');
+  run('UPDATE modules SET notes=? WHERE id=?', old, M);
+  const {s} = await student('peek');
+  assert.notEqual((await s('GET', `staff/lc/handouts/${H1}/view`)).s, 200, 'a student cannot see the checkpoint answers');
+  assert.notEqual((await s('GET', 'staff/lc/courses')).s, 200);
+  assert.notEqual((await s('PUT', `staff/lc/modules/${M}/notes`, {notes: 'x'})).s, 200);
+  const lect = client(), email = `lectv${Date.now()}@t.org`;
+  assert.equal((await admin('POST', 'admin/lecturers', {name: 'View Lecturer', email, password: 'password123', programs: [2]})).s, 200);
+  run('UPDATE users SET pass=? WHERE email=?', await hashPw('password123'), email);
+  assert.equal((await lect('POST', 'lecturer-login', {email, password: 'password123'})).s, 200);
+  assert.equal((await lect('GET', `staff/lc/handouts/${H1}/view`)).s, 403);
+  assert.ok(!(await lect('GET', 'staff/lc/courses')).j.some(x => x.id === PID), 'a lecturer sees only the programmes they teach');
+});
+
 test('a programme with learning checks off works as before', async () => {
   assert.equal((await admin('PUT', `admin/programs/${PID}/lc`, {on: false})).s, 200);
   const {s, e} = await student('off');
