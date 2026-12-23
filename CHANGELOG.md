@@ -2,6 +2,12 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### CWS 119 The Character and Attitude of a Church Worker is loaded
+- A ninth course in the Certificate in Ministry Operations, and the first with six handouts: 33 to 38 (Integrity and Purity; Honesty With Money and Church Property; The Tongue and Confidentiality; Commitment and Dedication; Diligence and Excellence Over Mediocrity; A Teachable Heart and a Right Attitude), each with three checkpoints and a daily response question.
+- The 90-question quiz bank: 30 per sitting in 45 minutes, 5 from each handout, exactly 10 scenario questions.
+- The assignment (the Self-Assessment and 30-Day Growth Plan, 40 marks) is due 7 days after Handout 38, inside the intake; the 30 days of living the plan come after and are not marked.
+- The programme now reads CWS 111-119, 9 courses and 27 credit units. With 38 handouts, students may open 4 a day.
+
 ### CWS 118 The Worker's Altar is loaded
 - An eighth course in the Certificate in Ministry Operations: Handouts 29 to 32 (The Worker Who Prays and Feeds on the Word; Fasting and Spiritual Preparation; Rekindling the Fire; Serving for Many Years Without Wearing Out), each with three checkpoints and a daily response question.
 - The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.
