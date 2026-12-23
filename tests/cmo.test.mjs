@@ -21,6 +21,15 @@ test('CWS 112 has Handouts 5 to 8, each with three checkpoints, and a 60-questio
   for (let i = 0; i < 30; i++) { const x = drawExam(d.quiz, 20, shuffle); assert.equal(x.filter(q => q.s).length, 7); }
   assert.ok(!d.handouts.some(h => /If you lead others If you/.test(h.body)), 'box titles stand apart from their text');
 });
+test('CWS 113 has Handouts 9 to 12, each with three checkpoints, and a 60-question bank with the same build', () => {
+  const d = CMO_COURSES.find(x => x.code === 'CWS 113');
+  assert.deepEqual(d.handouts.map(h => h.title), ['What the Church Is', 'No Christian Walks Alone', 'Heaven\'s Embassy: Oversight and the Pastor\'s Office', 'Vision, Structure and the Traditions of the House']);
+  for (const h of d.handouts) assert.equal(h.checkpoints.length, 3);
+  assert.equal(d.quiz.length, 60); assert.equal(d.quiz.filter(q => q.s).length, 20);
+  for (const g of ['Handout 9', 'Handout 10', 'Handout 11', 'Handout 12']) assert.equal(d.quiz.filter(q => q.g === g).length, 15);
+  for (let i = 0; i < 30; i++) { const x = drawExam(d.quiz, 20, shuffle); assert.equal(x.filter(q => q.s).length, 7); }
+  assert.equal(d.assignments.reduce((a, x) => a + x.marks, 0), 40);
+});
 test('the CWS 111 bank has 60 questions, 15 per handout, 20 scenarios and 5 true or false', () => {
   assert.equal(c.quiz.length, 60);
   assert.equal(c.quiz.filter(q => q.s).length, 20);

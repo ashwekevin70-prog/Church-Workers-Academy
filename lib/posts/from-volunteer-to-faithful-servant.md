@@ -135,7 +135,7 @@ In 21 days, studying online in your own time, you will cover three courses:
 
 1. **Understanding Service in God’s House:** God’s call to serve, stewards not owners, from volunteer to Kingdom servant, and learning from faithful assistants.
 2. **Acceptable and Rewardable Service:** service God accepts, exposing wrong motives, God’s reward for hidden labour, and how not to grow weary in well doing.
-3. **Church Order and Attendance Discipline:** the heavenly pattern of order and how to overcome excuses for absence.
+3. **Understanding Your Local Church:** what the Church is, why no Christian walks alone, the Pastor’s office, and the vision, structure and traditions of the house.
 
 Each course is biblical, practical and assessed, so what you learn shows up in how you serve.
 

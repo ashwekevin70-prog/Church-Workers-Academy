@@ -1,0 +1,365 @@
+# CWS 113 quiz bank, from the Google Doc "CWA CWS 113 Quiz Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout, so each sitting takes 5 from each; "@scenarios:" is exactly how many of those 5 are scenarios.
+
+@group: Handout 9
+@scenarios: 2
+
+1 A The Greek word ekklesia, translated "church", comes from two words meaning:
+A "Out of" and "to call": the called-out assembly.
+B "Holy" and "house": a holy building.
+C "Lord" and "word": the Lord's teaching.
+D "Many" and "together": a large crowd.
+
+2 B In Acts 19:32, 39 and 41, Luke uses the word ekklesia (translated "assembly") for:
+A The temple of Diana in Ephesus.
+B The town assembly of the people of Ephesus.
+C The synagogue where Paul preached.
+D A church meeting in a believer's house.
+
+3 B According to Handout 9, the English word "church" descends from the Greek kuriakon, which means:
+A A meeting hall.
+B Belonging to the Lord.
+C A holy mountain.
+D A council of elders.
+
+4 C Pastor Kevin Ashwe teaches: "The universal Church is where you belong by salvation. The Local Church is where you function by..."
+A Attendance.
+B Birth.
+C Commitment.
+D Invitation.
+
+5 D In 1 Corinthians 1:2, the phrase "with all that in every place call upon the name of Jesus Christ our Lord" shows:
+A That Corinth was the head of all the churches.
+B That Paul was not writing to any particular church.
+C That the Corinthian church had many branches.
+D That the Local Church at Corinth was joined to every true assembly everywhere.
+
+6 C According to Handout 9, the picture of "the gates of hell" in Matthew 16:18 shows that:
+A The Church must hide behind strong gates.
+B The devil attacks the Church through its gates.
+C Gates defend, so hell is on the defence while the Church advances.
+D The Church will one day be shut out of heaven.
+
+7 D Which of these is NOT one of the six marks of every true Local Church taught in Handout 9?
+A Recognised leadership.
+B The ordinances of baptism and the Lord's Supper.
+C Mutual accountability through the "one another" commands.
+D A large building of its own.
+
+8 B From Acts 2:47, "the Lord added to the church daily such as should be saved", Handout 9 teaches that:
+A Growth depends only on clever strategies.
+B The Lord adds people to a Church that is ready to receive them, and every worker helps make it ready.
+C Workers have no part in the growth of the Church.
+D The Church should wait for people without doing anything.
+
+9 B True or false: Handout 9 teaches that the universal Church is more spiritual than the Local Church, so a believer may choose one instead of the other.
+A True
+B False
+
+10 A True or false: Although the Corinthian assembly had divisions and disorder, Paul still addressed it as "the church of God which is at Corinth."
+A True
+B False
+
+11 B* After service, an usher sweeps the hall carefully but walks past a visitor who is crying in the corner. Which wrong picture of the Church from Handout 9 is showing in her service?
+A The Church as a political platform.
+B The Church as just a building.
+C The Church as a personality cult.
+D The Church as only a soul-winning centre.
+
+12 C* A protocol worker uses his access to members and visiting ministers to sell his products after every service. Which wrong picture of the Church does this show?
+A The Church as a social club.
+B The Church as a miracle centre.
+C The Church as a marketplace.
+D The Church as an optional extra.
+
+13 A* A worker who has served for fifteen years says, "It is just another Sunday. I have done this a thousand times." What does Handout 9 warn this worker about?
+A Familiarity: the house has become ordinary, and they should ask the Lord to renew their wonder.
+B Weariness: they should stop serving for a year.
+C Pride: they should step down from their department.
+D Nothing: long service means they no longer need teaching.
+
+14 C* A choir member who sees many weaknesses from the inside says, "This is not a real church any more." Which response best fits Handout 9?
+A She is right; once a church has problems it stops being a church.
+B She should move to a church that has no weaknesses.
+C Like Corinth and the seven churches of Revelation, an imperfect church is still the Church of God; respond with faithfulness and take real problems to the right person.
+D She should share the weaknesses with members so they know the truth.
+
+15 A* A new member tells a greeter, "I only come here for my miracle. Once I get it, I will move on." What should the greeter gently help him understand, according to Handout 9?
+A The Local Church is not a miracle centre; seek first the Kingdom, come to know God, be built up and serve, and miracles follow.
+B He is right to come only for a miracle.
+C He should go to a different church that does more miracles.
+D Miracles are not real, so he should stop expecting one.
+
+@group: Handout 10
+@scenarios: 2
+
+16 C In Romans 12:5, "every one members one of another" means:
+A Every believer is the whole body of Christ.
+B Members should stay away from one another.
+C You belong to the other believers, and they belong to you.
+D Only leaders are members of the body.
+
+17 D In Ephesians 2:19, the Greek word paroikos (translated "foreigners") describes:
+A A soldier on guard at the gate.
+B A member of the household.
+C A teacher of the law.
+D A resident alien living in a place without the rights of a citizen.
+
+18 A In Ephesians 2:19, the Greek word oikeios (translated "of the household") means:
+A A member of the family household.
+B A stranger passing through.
+C A servant hired for a day.
+D A guest at a wedding.
+
+19 A In 1 Corinthians 12:24, "God hath tempered the body together" uses sunkerannumi, which means:
+A To mix or blend together into one life.
+B To cut apart into separate pieces.
+C To rank members by importance.
+D To test by fire.
+
+20 B In Acts 2:42, "continued stedfastly" (proskartereo) means:
+A To attend from time to time.
+B To be devoted to something and persist in it with strength.
+C To argue and debate.
+D To sit quietly without taking part.
+
+21 A When Saul "assayed to join himself to the disciples" (Acts 9:26), the word "join" (kollao) means:
+A To glue or cleave to.
+B To look at from a distance.
+C To visit for a short time.
+D To lead and command.
+
+22 D When the disciples in Jerusalem were afraid of Saul, who brought him to the apostles?
+A Ananias.
+B Silas.
+C Peter.
+D Barnabas.
+
+23 C Handout 10 uses Proverbs 18:1 (NKJV) to teach that:
+A A man who isolates himself becomes wise.
+B A man who stays alone has more time to pray.
+C "A man who isolates himself seeks his own desire."
+D A man who leaves the church finds peace.
+
+24 B According to Handout 10 and Mark 4:16-17, the cure for a worker who began with gladness but has no root is:
+A More enthusiasm and excitement.
+B Roots: being planted, not more enthusiasm.
+C More programmes in the church.
+D Moving to a new church.
+
+25 A True or false: According to Handout 10, Jesus spoke the words "where two or three are gathered together in my name" (Matthew 18:20) while teaching about Church discipline.
+A True
+B False
+
+26 C* A member tells you, "I am the temple of the Holy Spirit, so I do not need to go to church." Which answer best fits Handout 10?
+A He is right, because his body is a temple.
+B He should build a small temple in his house.
+C In 1 Corinthians 3:16 Paul says to the whole Church "ye are the temple of God"; the "ye" is plural, so the gathered Church is God's temple.
+D He only needs to attend on special occasions.
+
+27 A* Ifeoma serves faithfully every Sunday but never attends Bible study, the prayer meeting or her house fellowship. What does Handout 10 warn about her situation?
+A A worker who only works and is never fed or watched over in the house will soon be dry.
+B She is doing well because serving is more important than being fed.
+C She should stop serving and only attend.
+D Only leaders need Bible study and prayer meetings.
+
+28 C* You notice that a teenager who used to come every week has missed church for three weeks. Following Handout 10, what should you do?
+A Wait until they come back on their own.
+B Mention their absence in the department WhatsApp group.
+C Pray for them, reach out kindly, and inform your head of department or the follow-up team.
+D Remove their name from the register.
+
+29 B* A believer has been in hospital for several months and cannot attend any church. How does Handout 10 describe this situation?
+A Principled independence that the Church should respect.
+B A providential hindrance, not principled independence; the Church should reach out to them.
+C A sign that they have backslidden.
+D Proof that believers do not need a Local Church.
+
+30 C* A worker serves in your church on Sundays but says her heart really belongs to another assembly she visits midweek. What does Handout 10 teach about this?
+A It is good to belong to as many churches as possible.
+B It does not matter where a worker's heart is.
+C A worker must be planted before helping others to be planted; keeping one foot elsewhere models rootlessness.
+D She should serve in both churches equally.
+
+@group: Handout 11
+@scenarios: 2
+
+31 C "We are ambassadors for Christ" (2 Corinthians 5:20) uses presbeuo, which comes from presbus, meaning:
+A A young soldier.
+B A messenger boy.
+C An old or senior man.
+D A foreign trader.
+
+32 A In Philippians 3:20, "our conversation is in heaven", the word politeuma means:
+A Citizenship or commonwealth.
+B Polite speech.
+C Political party.
+D A private prayer.
+
+33 B Of the three New Testament words for the Pastor's office, which one highlights care: feeding, leading and protecting the flock?
+A Presbuteros (elder).
+B Poimen (shepherd or Pastor).
+C Episkopos (overseer).
+D Diakonos (deacon).
+
+34 C In Acts 20:17 and 28, the same group of men at Ephesus are called:
+A Apostles, prophets and evangelists.
+B Deacons, ushers and singers.
+C Elders, overseers and shepherds.
+D Elders only, never overseers.
+
+35 D According to Acts 20:28, who made the elders of Ephesus overseers?
+A A vote of the congregation.
+B The church board.
+C Paul alone.
+D The Holy Ghost.
+
+36 A In 1 Peter 5:3, "Neither as being lords over God's heritage" uses katakurieuo, which means:
+A To domineer, ruling over people for one's own sake.
+B To lead by example.
+C To feed the flock.
+D To give account to God.
+
+37 D In Hebrews 13:17, "they watch for your souls" uses agrupneo, which means:
+A To look from a high tower.
+B To count the sheep.
+C To keep a written record.
+D To be sleepless, to lie awake.
+
+38 D In Titus 1:5, "set in order the things that are wanting" uses epidiorthoo, which means:
+A To pull down and rebuild.
+B To appoint a new apostle.
+C To collect an offering.
+D To set straight what still needs straightening.
+
+39 C According to 2 Corinthians 10:8, the authority the Lord gave Paul was given:
+A For his personal benefit.
+B To be used only in emergencies.
+C For edification, and not for destruction.
+D So that no one could question him.
+
+40 B True or false: Handout 11 teaches that because some leaders have abused authority, the right answer is to reject pastoral authority.
+A True
+B False
+
+41 A* After service you see a man going from member to member asking for money for a "business opportunity". According to Handout 11, what should you do?
+A Kindly stop it on church grounds if your role allows, inform your leader at once, and do not broadcast it.
+B Announce a warning in the members' WhatsApp group.
+C Confront him loudly so everyone knows.
+D Ignore it, since it is not your business.
+
+42 B* A tired greeter answers a visitor curtly at the door. What does the embassy picture in Handout 11 teach her?
+A It does not matter how greeters speak, as long as the service is good.
+B Visitors judge the Church, and sometimes God, by how its "staff" treat them; she represents heaven at the door.
+C Greeters represent only themselves, not the Church.
+D The visitor should have come at a better time.
+
+43 D* Emeka disagrees with an ordinary decision of his head of department and goes straight to the Senior Pastor about it. What does Handout 11 teach?
+A He was right to go straight to the top.
+B He should complain to the other workers first.
+C He should leave the department without saying anything.
+D Speak to the head of department first, respectfully; if it is not settled, ask how to take it further, and do not skip the line.
+
+44 D* During a service, an usher notices an adult behaving in a way that puts a child at risk. According to Handout 11, what should the usher do?
+A Wait until the end of the service, then mention it to a friend.
+B Say nothing, because it is not the usher's department.
+C Post about it on social media to warn others.
+D Protect the child, stay with them or bring another responsible adult, and inform the Pastor or the person named by the Church immediately.
+
+45 A* A long-serving worker who grew up with the Pastor speaks of him casually and treats his instructions as suggestions. Which teaching from Handout 11 applies most?
+A Familiarity, as at Nazareth, where a prophet was without honour in his own country (Mark 6:4-5).
+B The hireling who runs when the wolf comes.
+C The rulers of tens in Exodus 18.
+D The embassy's passport office.
+
+@group: Handout 12
+@scenarios: 1
+
+46 B In Proverbs 29:18, the Hebrew word for vision, chazon, means:
+A A written plan made in a committee.
+B A seeing or revelation: something God shows.
+C A dream about money.
+D A building project.
+
+47 A In Acts 16:9-10, the change from "a vision appeared to Paul" to "the Lord had called us" shows that:
+A God gives a vision to a man and fulfils it through a people.
+B Paul did not really see the vision.
+C Every member should receive a different vision for the house.
+D Only Paul was called to Macedonia.
+
+48 B In Matthew 14:19 the bread went from Jesus to the disciples and from the disciples to the multitude. Handout 12 uses this to teach that workers are:
+A The source of the vision.
+B The middle, through whom the vision reaches the people.
+C Spectators of the miracle.
+D The ones who decide the vision.
+
+49 A Pastor Kevin Ashwe teaches that structure and system are different. A system answers which question?
+A How: what steps happen, in what order, who does each, by when, and how it is checked.
+B Who reports to whom.
+C Which departments exist.
+D Who has authority to decide what.
+
+50 B In 2 Chronicles 31:12-13, the overseers who handled the offerings served "under the hand of":
+A Moses and Aaron.
+B Cononiah and Shimei his brother.
+C Nehemiah and Ezra.
+D Solomon and Hiram.
+
+51 B The Greek word paradosis, translated "tradition" and "ordinances", means:
+A Something invented on a whim.
+B Something handed over.
+C A rule that can never be explained.
+D A punishment for disorder.
+
+52 D Of the three kinds of tradition in Handout 12, which one is the faith once delivered to the saints that every Local Church must guard?
+A Traditions of the house.
+B Traditions of men.
+C Traditions of the department.
+D Apostolic tradition.
+
+53 D In 1 Kings 10:4-5, among the things that moved the queen of Sheba were:
+A The size of Solomon's army.
+B The height of the city walls.
+C The gold in Solomon's treasury alone.
+D "The sitting of his servants, and the attendance of his ministers, and their apparel."
+
+54 C In 1 Corinthians 14:40, "decently" translates euschemonos, which means:
+A Quickly and without delay.
+B Quietly and without music.
+C In a seemly, becoming, beautiful way.
+D Only when the Pastor is present.
+
+55 B True or false: According to Handout 12, Jesus condemned all tradition, including holy customs.
+A True
+B False
+
+56 B* A new usher says, "Why must ushers arrive one hour before service? That is just tradition. I will come when the service starts." What does Handout 12 teach?
+A He is right, because all traditions are traditions of men.
+B This is a tradition of the house that serves order; keep it from the heart, and ask to understand it in the right place and spirit.
+C He should change the time for himself.
+D He should complain about it to the members.
+
+57 A* A choir member creates a private WhatsApp group for "our people" in the choir, without the choir director's knowledge. Which rule from Handout 12 is she breaking?
+A Do not create your own lines.
+B Work across departments through the leaders.
+C Small matters at your level, great matters upward.
+D Know the vision for the year.
+
+58 C* In the middle of a service, your department needs extra chairs that the sanitation team keeps. Following Handout 12, what should you do?
+A Take the chairs from their store without asking.
+B Shout across the hall to the sanitation team.
+C Ask through your head of department, or follow the process your Church has agreed.
+D Leave the visitors standing and complain afterwards.
+
+59 D* The Pastor prayerfully changes the time workers' prayer begins. A long-serving head of department quietly keeps the old time in her department. What does Handout 12 teach her?
+A She is right to protect the old tradition.
+B Each department should choose its own prayer time.
+C She should debate the change with her team.
+D Follow the new order with grace; holding on to an old house tradition after it has been changed is a danger of long service.
+
+60 D* A visitor asks a worker why your Church holds communion on the first Sunday of every month. What is the best response, based on Handout 12?
+A Say, "That is just how we do it," and walk away.
+B Tell the visitor that churches which do it differently are wrong.
+C Tell the visitor you do not know and do not care.
+D Explain kindly what the tradition serves, from the Word where you can, without looking down on churches that do it differently.

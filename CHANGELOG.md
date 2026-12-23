@@ -2,6 +2,12 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### CWS 113 Understanding Your Local Church is loaded
+- Handouts 9 to 12 (What the Church Is; No Christian Walks Alone; Heaven's Embassy: Oversight and the Pastor's Office; Vision, Structure and the Traditions of the House), each with three checkpoints and a daily response question, from the Academy's Google Docs.
+- The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.
+- The course assignment is My Local Church Profile (40 marks). The course page carries the full guide, the sample profile, how it is marked, the voice note guide and the checklist.
+- It takes the place of the old CWS 113 Church Order and Attendance Discipline, which the twelve-course plan moves to CWS 115.
+
 ### CWS 112 Acceptable and Rewardable Service is loaded
 - Handouts 5 to 8 (Not All Service Is Accepted; Exposing Wrong Motives; Hidden Labour and God's Reward; Be Not Weary in Well Doing), each with three checkpoints and a daily response question, from the Academy's Google Docs.
 - The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.

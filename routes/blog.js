@@ -262,7 +262,7 @@ const OLD = {
   'why-god-rejects-some-service': ['94a9ad5b2653b7adeb09b47d086d7c24fd923cabee9c944d2fac7861a4fdaf26'],
   'your-labour-is-not-in-vain': ['c1f64dcf23e0dcd0da70100d4f9d5e2336a19ecb967423fa4a85519a14ec8f71'],
   'offended-in-the-house': ['233b0f5c371a9ede6e18d55df951f5b34b5efd2af7bfa7893bacab88a46ec22c'],
-  'from-volunteer-to-faithful-servant': ['bca1ef664be19102662d565caffa9eddaeeeb9703ac4f92801d260827a8381b7'],
+  'from-volunteer-to-faithful-servant': ['f7ff01ce9ba252da84f657d4da657e5e960a62c0708b6b83d99a15723ea6b003', 'bca1ef664be19102662d565caffa9eddaeeeb9703ac4f92801d260827a8381b7'],
   [FIRST.slug]: ['37c52ef631a90ff3896e4a7bda0b4d719e31107bf82f791f7e4f569f44faf70a'],
   // Know Your Church and Pastor before each part ended with the Academy advert, then before parts 2 to 7 had their own intro
   'know-your-church-and-pastor-1-doctrines': ['74bfd7719dbbd76d1e6ebe0629f2f9d0194d2228c569d9207d2ce2503d40f6d2'],
