@@ -86,6 +86,9 @@ const ALLOWED = new Set([
   "routes/staff.js :: scope(c.u, 'p.id')",
   "routes/staff.js :: scope(u, 'e.program_id')",
   "routes/student.js :: boardWhere",
+  "routes/checks.js :: has",
+  "routes/checks.js :: from",
+  "routes/checks.js :: st === 'replied' ? has : notHas",
 ]);
 const files = [...fs.readdirSync(path.join(ROOT, 'lib')).filter(f => f.endsWith('.js')).map(f => 'lib/' + f), ...fs.readdirSync(path.join(ROOT, 'routes')).filter(f => f.endsWith('.js')).map(f => 'routes/' + f), 'server.js'];
 const SQL = /^\s*(SELECT|INSERT|UPDATE|DELETE|WITH|PRAGMA|VACUUM|ATTACH|CREATE|ALTER|DROP)\b/; // a template that starts like a statement

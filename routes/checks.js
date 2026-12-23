@@ -40,8 +40,15 @@ function streamFile(c, file, mime) {
   return new Raw({status: 206, type: mime, stream: fs.createReadStream(f, {start, end}), headers: {...h, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': String(end - start + 1)}});
 }
 
+// ---------- replies: a lecturer or admin writes back to a student's checkpoint answer, daily response or reflection ----------
+// kind 'checkpoint' points at cp_answers by (enrollment_id, checkpoint_id); 'response' and 'reflection' at their own row ids.
+// A reply sent as the admin shows as "Admin"; one sent as a lecturer shows the lecturer's name.
+export const REPLY_KINDS = {checkpoint: 'checkpoint answer', response: 'daily response', reflection: 'end-of-course reflection'};
+export const repliesOf = (enrId, kind, ref) => all('SELECT r.id,r.body,r.as_role,r.author_id,r.created,u.name FROM lc_replies r LEFT JOIN users u ON u.id=r.author_id WHERE r.enrollment_id=? AND r.kind=? AND r.ref_id=? ORDER BY r.id', enrId, kind, ref)
+  .map(x => ({id: x.id, body: x.body, as: x.as_role === 'admin' ? 'admin' : 'lecturer', name: x.as_role === 'admin' ? '' : (x.name || ''), author_id: x.author_id, created: x.created}));
+
 // ---------- the progress record: staff, the student and (if invited) the Pastor see the same facts ----------
-export function recordOf(enrId, {texts = false, answers = false} = {}) {
+export function recordOf(enrId, {texts = false, answers = false, replies = false} = {}) {
   const e = get('SELECT e.*,p.title AS ptitle,p.lc,p.pass_mark,u.name,u.student_no FROM enrollments e JOIN programs p ON p.id=e.program_id JOIN users u ON u.id=e.user_id WHERE e.id=?', enrId); if (!e) return null;
   const s = LC({id: e.program_id}), short = Math.ceil(s.min_words * 1.25);
   const mods = all('SELECT m.*,(SELECT done_at FROM progress x WHERE x.enrollment_id=? AND x.module_id=m.id) AS done_at FROM modules m WHERE m.program_id=? ORDER BY m.pos,m.id', enrId, e.program_id).map(m => {
@@ -51,13 +58,13 @@ export function recordOf(enrId, {texts = false, answers = false} = {}) {
       const mins = st ? minutesBetween(st.opened_at, st.finished_at) : null;
       return {id: h.id, title: h.title, opened_at: st ? st.opened_at : null, finished_at: st ? st.finished_at : null, minutes: mins,
         fast: mins != null && s.fast_minutes > 0 && mins < s.fast_minutes, checkpoints: cps.length, answered: ans.length, first_try: ans.filter(a => a.tries === 1 && (a.kind === 'short' || a.right < 0 || a.correct === 1)).length,
-        answers: answers ? ans.map(a => ({q: a.q, kind: a.kind, answer: a.kind === 'choice' ? (opts(a)[Number(a.answer)] ?? a.answer) : a.answer, correct: a.kind === 'choice' && a.right >= 0 ? !!a.correct : null, tries: a.tries, at: a.at})) : undefined,
-        response: r ? {id: r.id, created: r.created, words: r.words, status: r.status, note: r.note, short: r.words < short, body: texts ? r.body : undefined} : null};
+        answers: answers ? ans.map(a => ({id: a.checkpoint_id, replies: replies ? repliesOf(enrId, 'checkpoint', a.checkpoint_id) : undefined, q: a.q, kind: a.kind, answer: a.kind === 'choice' ? (opts(a)[Number(a.answer)] ?? a.answer) : a.answer, correct: a.kind === 'choice' && a.right >= 0 ? !!a.correct : null, tries: a.tries, at: a.at})) : undefined,
+        response: r ? {id: r.id, created: r.created, words: r.words, status: r.status, note: r.note, short: r.words < short, body: texts ? r.body : undefined, replies: replies ? repliesOf(enrId, 'response', r.id) : undefined} : null};
     });
     const quiz = all('SELECT pct,created FROM quiz_attempts WHERE enrollment_id=? AND module_id=? ORDER BY id', enrId, m.id);
     const ref = reflectionOf(enrId, m.id);
     return {id: m.id, title: m.title, done_at: m.done_at, handouts, quiz, quiz_best: quiz.length ? Math.max(...quiz.map(q => q.pct)) : null,
-      reflection: ref ? {id: ref.id, kind: ref.kind, created: ref.created, status: ref.status, note: ref.note, seconds: ref.seconds, words: ref.words, has_audio: !!ref.file, body: texts && ref.kind === 'written' ? ref.body : undefined} : null};
+      reflection: ref ? {id: ref.id, kind: ref.kind, created: ref.created, status: ref.status, note: ref.note, seconds: ref.seconds, words: ref.words, has_audio: !!ref.file, body: texts && ref.kind === 'written' ? ref.body : undefined, replies: replies ? repliesOf(enrId, 'reflection', ref.id) : undefined} : null};
   });
   const hs = mods.flatMap(m => m.handouts);
   return {enrollment_id: e.id, name: e.name, student_no: e.student_no, programme: e.ptitle, status: e.status, run_start: e.run_start, run_end: e.run_end, lc: !!e.lc, pass_mark: e.pass_mark,
@@ -91,7 +98,9 @@ export default function (r) {
       waiting: review ? [] : rs.waiting.map(x => ({id: x.id, kind: x.kind, q: x.q, options: x.kind === 'choice' ? opts(x) : undefined, tried: rs.ans[x.id] ? rs.ans[x.id].tries : 0})),
       checkpoints: rs.cps.length, answered: answered.length,
       done_reading: review || rs.done_reading, reflect_q: h.reflect_q || s.reflect_q, min_words: s.min_words,
-      response: resp ? {body: resp.body, words: resp.words, status: resp.status, note: resp.note, created: resp.created} : null,
+      response: resp ? {body: resp.body, words: resp.words, status: resp.status, note: resp.note, created: resp.created, replies: repliesOf(e.id, 'response', resp.id)} : null,
+      replies: all('SELECT a.checkpoint_id,a.answer,c.q,c.kind,c.options FROM cp_answers a JOIN checkpoints c ON c.id=a.checkpoint_id WHERE a.enrollment_id=? AND c.handout_id=? AND EXISTS(SELECT 1 FROM lc_replies r WHERE r.enrollment_id=a.enrollment_id AND r.kind=\'checkpoint\' AND r.ref_id=a.checkpoint_id) ORDER BY c.after,c.pos,c.id', e.id, h.id)
+        .map(a => ({q: a.q, answer: a.kind === 'choice' ? (opts(a)[Number(a.answer)] ?? a.answer) : a.answer, replies: repliesOf(e.id, 'checkpoint', a.checkpoint_id)})),
       next: next ? {id: next.id, title: next.title, ...(review ? {ok: true} : canOpen(e, next, list))} : null};
   };
   r('GET', 'lc/handout/:id', 'any', c => {
@@ -200,7 +209,7 @@ export default function (r) {
   });
   r('GET', 'lc/mine/:id', 'any', c => {
     const e = get('SELECT id FROM enrollments WHERE id=? AND user_id=?', Number(c.p[0]), c.u.id); if (!e) bad('Not found', 404);
-    return recordOf(e.id, {texts: true});
+    return recordOf(e.id, {texts: true, answers: true, replies: true});
   });
 
   // ---------- the Pastor's view: a private read-only link the student shares ----------
@@ -298,7 +307,7 @@ export default function (r) {
       FROM daily_responses r JOIN enrollments e ON e.id=r.enrollment_id JOIN users u ON u.id=e.user_id JOIN handouts h ON h.id=r.handout_id JOIN modules m ON m.id=h.module_id JOIN programs p ON p.id=e.program_id
       LEFT JOIN handout_state hs ON hs.enrollment_id=r.enrollment_id AND hs.handout_id=r.handout_id
       WHERE r.sampled=1 AND r.status=? AND (?=1 OR e.program_id IN (SELECT program_id FROM staff_programs WHERE user_id=?)) ORDER BY CASE WHEN ?='pending' THEN julianday(r.created) ELSE -julianday(r.created) END LIMIT ? OFFSET ?`, st, ALL(c.u), c.u.id, st, l, o)
-      .map(x => ({...x, short: x.words < short, minutes: minutesBetween(x.opened_at, x.finished_at)}));
+      .map(x => ({...x, short: x.words < short, minutes: minutesBetween(x.opened_at, x.finished_at), replies: repliesOf(x.enrollment_id, 'response', x.id)}));
     return {counts, items, fast_minutes: LC().fast_minutes};
   });
   const decide = (table, label) => c => {
@@ -319,13 +328,51 @@ export default function (r) {
     const counts = Object.fromEntries(all('SELECT r.status,COUNT(*) n FROM reflections r JOIN enrollments e ON e.id=r.enrollment_id WHERE r.sampled=1 AND (?=1 OR e.program_id IN (SELECT program_id FROM staff_programs WHERE user_id=?)) GROUP BY r.status', ALL(c.u), c.u.id).map(x => [x.status, x.n]));
     const items = all(`SELECT r.id,r.kind,r.seconds,r.words,r.body,r.status,r.note,r.created,(r.file<>'') AS has_audio,e.id AS enrollment_id,u.name,u.student_no,m.title AS course,p.title AS programme
       FROM reflections r JOIN enrollments e ON e.id=r.enrollment_id JOIN users u ON u.id=e.user_id JOIN modules m ON m.id=r.module_id JOIN programs p ON p.id=e.program_id
-      WHERE r.sampled=1 AND r.status=? AND (?=1 OR e.program_id IN (SELECT program_id FROM staff_programs WHERE user_id=?)) ORDER BY CASE WHEN ?='pending' THEN julianday(r.created) ELSE -julianday(r.created) END LIMIT ? OFFSET ?`, st, ALL(c.u), c.u.id, st, l, o);
+      WHERE r.sampled=1 AND r.status=? AND (?=1 OR e.program_id IN (SELECT program_id FROM staff_programs WHERE user_id=?)) ORDER BY CASE WHEN ?='pending' THEN julianday(r.created) ELSE -julianday(r.created) END LIMIT ? OFFSET ?`, st, ALL(c.u), c.u.id, st, l, o)
+      .map(x => ({...x, replies: repliesOf(x.enrollment_id, 'reflection', x.id)}));
     return {counts, items};
   });
   r('POST', 'staff/lc/reflections/:id', STAFF, decide('reflections', 'end-of-course reflection'));
+  // written checkpoint answers, for a lecturer or admin to read and reply to: 'open' has no reply yet, 'replied' has one
+  r('GET', 'staff/lc/answers', STAFF, c => {
+    const st = c.q.status === 'replied' ? 'replied' : 'open', [l, o] = page(c.q);
+    const has = "EXISTS(SELECT 1 FROM lc_replies r WHERE r.enrollment_id=a.enrollment_id AND r.kind='checkpoint' AND r.ref_id=a.checkpoint_id)";
+    const notHas = 'NOT ' + has; // fixed text only: nothing a person sends goes into the query except through ? placeholders
+    const from = `FROM cp_answers a JOIN checkpoints c ON c.id=a.checkpoint_id JOIN handouts h ON h.id=c.handout_id JOIN modules m ON m.id=h.module_id
+      JOIN enrollments e ON e.id=a.enrollment_id JOIN users u ON u.id=e.user_id JOIN programs p ON p.id=e.program_id
+      WHERE c.kind='short' AND (?=1 OR e.program_id IN (SELECT program_id FROM staff_programs WHERE user_id=?))`;
+    const counts = get(`SELECT SUM(CASE WHEN ${has} THEN 0 ELSE 1 END) AS open, SUM(CASE WHEN ${has} THEN 1 ELSE 0 END) AS replied ${from}`, ALL(c.u), c.u.id);
+    const items = all(`SELECT a.enrollment_id,a.checkpoint_id,a.answer,a.at,c.q,u.name,u.student_no,h.title AS handout,m.title AS course,p.title AS programme ${from} AND ${st === 'replied' ? has : notHas}
+      ORDER BY CASE WHEN ?='open' THEN julianday(a.at) ELSE -julianday(a.at) END LIMIT ? OFFSET ?`, ALL(c.u), c.u.id, st, l, o)
+      .map(x => ({...x, replies: repliesOf(x.enrollment_id, 'checkpoint', x.checkpoint_id)}));
+    return {counts: {open: counts.open || 0, replied: counts.replied || 0}, items};
+  });
+  // send a reply. An admin chooses to sign it as the admin or as a lecturer; a lecturer always signs as a lecturer.
+  r('POST', 'staff/lc/reply', STAFF, c => {
+    throttle('lcrp:' + c.u.id, 200, 3600e3);
+    const kind = Object.hasOwn(REPLY_KINDS, c.b.kind) ? c.b.kind : bad('Choose what you are replying to');
+    const ref = Number(c.b.ref_id), body = v(c.b.body, 2000); if (body.length < 2) bad('Write your reply');
+    let x;
+    if (kind === 'checkpoint') x = get('SELECT a.enrollment_id,e.user_id,e.program_id,h.id AS handout_id,h.title FROM cp_answers a JOIN checkpoints c ON c.id=a.checkpoint_id JOIN handouts h ON h.id=c.handout_id JOIN enrollments e ON e.id=a.enrollment_id WHERE a.enrollment_id=? AND a.checkpoint_id=?', Number(c.b.enrollment_id), ref);
+    else if (kind === 'response') x = get('SELECT r.enrollment_id,e.user_id,e.program_id,h.id AS handout_id,h.title FROM daily_responses r JOIN enrollments e ON e.id=r.enrollment_id JOIN handouts h ON h.id=r.handout_id WHERE r.id=?', ref);
+    else x = get('SELECT r.enrollment_id,e.user_id,e.program_id,NULL AS handout_id,m.title FROM reflections r JOIN enrollments e ON e.id=r.enrollment_id JOIN modules m ON m.id=r.module_id WHERE r.id=?', ref);
+    if (!x || !canProg(c.u, x.program_id)) bad('Not found', 404);
+    const as = c.u.role === 'admin' && c.b.as === 'admin' ? 'admin' : 'lecturer';
+    const id = Number(run('INSERT INTO lc_replies(enrollment_id,kind,ref_id,author_id,as_role,body,created) VALUES(?,?,?,?,?,?,?)', x.enrollment_id, kind, ref, c.u.id, as, body, now()).lastInsertRowid);
+    const u = get('SELECT id,name,email FROM users WHERE id=?', x.user_id), who = as === 'admin' ? 'The Academy admin' : `Your lecturer, ${c.u.name}`;
+    if (u) notify(u, `${as === 'admin' ? 'The admin' : 'Your lecturer'} replied to your ${REPLY_KINDS[kind]}`, `${who} replied to your ${REPLY_KINDS[kind]} for "${x.title}":\n\n${body}`,
+      {text: x.handout_id ? 'Open the handout' : 'Open my learning', url: BASE + (x.handout_id ? '/#handout/' + x.handout_id : '/#learn')});
+    audit(c.u.id, 'lc-reply', `${kind}:${x.enrollment_id}:${ref}`); return {ok: true, id};
+  });
+  // the writer of a reply, or an admin, can take it back
+  r('DELETE', 'staff/lc/reply/:id', STAFF, c => {
+    const x = get('SELECT r.*,e.program_id FROM lc_replies r JOIN enrollments e ON e.id=r.enrollment_id WHERE r.id=?', Number(c.p[0]));
+    if (!x || !canProg(c.u, x.program_id) || (x.author_id !== c.u.id && c.u.role !== 'admin')) bad('Not found', 404);
+    run('DELETE FROM lc_replies WHERE id=?', x.id); audit(c.u.id, 'lc-reply-delete', 'reply:' + x.id); return {ok: true};
+  });
   r('GET', 'staff/lc/record/:id', STAFF, c => {
     const e = get('SELECT id,program_id FROM enrollments WHERE id=?', Number(c.p[0])); if (!e || !canProg(c.u, e.program_id)) bad('Not found', 404);
-    return recordOf(e.id, {texts: true, answers: true});
+    return recordOf(e.id, {texts: true, answers: true, replies: true});
   });
   // students whose work came in too fast or too short, across the programmes this person teaches
   r('GET', 'staff/lc/flags', STAFF, c => {

@@ -72,12 +72,13 @@ function showHandout(h) {
   let end = '';
   if (h.done_reading) {
     const r = h.response;
-    if (r && r.status !== 'not_done') end = `<div class="card"><h3>Your daily response</h3><p class="small muted">${esc(h.reflect_q)}</p><div class="small" style="white-space:pre-wrap">${esc(r.body)}</div><p class="small">${plural(r.words, 'word')}, sent ${when(r.created)} ${stTag(r.status)}</p></div>`;
+    if (r && r.status !== 'not_done') end = `<div class="card"><h3>Your daily response</h3><p class="small muted">${esc(h.reflect_q)}</p><div class="small" style="white-space:pre-wrap">${esc(r.body)}</div><p class="small">${plural(r.words, 'word')}, sent ${when(r.created)} ${stTag(r.status)}</p>${replyList(r.replies)}</div>`;
     else if (!h.review) end = `<form class="card" data-form="lcresp" data-id="${h.id}"><h3>Daily response</h3>${r && r.note ? `<p class="small err"><b>Your tutor asked you to redo this:</b> ${esc(r.note)}</p>` : ''}<p><b>${esc(h.reflect_q)}</b></p>${fld('body', `Your response (at least ${h.min_words} words)`, {area: 1, rows: 8, req: 1, val: r ? r.body : ''})}<p class="small muted" id="lcwc">0 words</p><p><button class="btn">Send my response</button></p></form>`;
     if (r && r.status !== 'not_done' && h.next) end += h.next.ok ? `<p><a class="btn" href="#handout/${h.next.id}">Next handout: ${esc(h.next.title)}</a></p>` : `<div class="note">${esc(h.next.why)}</div>`;
     else if (r && !h.next) end += '<div class="note">This was the last handout of the programme.</div>';
   }
-  view(`<p><a href="#course/${h.enrollment_id}/${h.module_id}">&larr; Back to the course</a></p>${handoutHead(h)}<h1 class="htitle">${esc(h.title)}</h1>${h.review ? '' : `<div class="prog"><i style="width:${Math.round(h.sections.length / h.total_sections * 100)}%"></i></div><p class="small muted">${h.sections.length} of ${h.total_sections} sections open. ${h.checkpoints ? `${h.answered} of ${h.checkpoints} checkpoints answered.` : ''}</p>`}${secs}${cps}${end}`);
+  const reps = (h.replies || []).length ? `<div class="card"><h3>Replies to your checkpoint answers</h3>${h.replies.map(a => `<p class="small"><b>${esc(a.q)}</b></p><div class="small muted" style="white-space:pre-wrap">${esc(a.answer)}</div>${replyList(a.replies)}`).join('')}</div>` : '';
+  view(`<p><a href="#course/${h.enrollment_id}/${h.module_id}">&larr; Back to the course</a></p>${handoutHead(h)}<h1 class="htitle">${esc(h.title)}</h1>${h.review ? '' : `<div class="prog"><i style="width:${Math.round(h.sections.length / h.total_sections * 100)}%"></i></div><p class="small muted">${h.sections.length} of ${h.total_sections} sections open. ${h.checkpoints ? `${h.answered} of ${h.checkpoints} checkpoints answered.` : ''}</p>`}${secs}${cps}${reps}${end}`);
 }
 F.lccp = async (d, f) => {
   const r = await api('lc/checkpoint/' + f.dataset.id, 'POST', {answer: d.answer});
@@ -172,17 +173,23 @@ A.lcpastorrenew = async t => { if (!confirm('Make a new link? The old link will 
 A.lcpastoroff = async t => { if (!confirm('Turn the link off? Your Pastor will no longer be able to open it.')) return; await api('lc/pastor/' + t.dataset.id, 'DELETE'); closeModal(); toast('The link is off.'); };
 A.lccopy = async t => { try { await navigator.clipboard.writeText(t.dataset.v); toast('Link copied.'); } catch { toast('Select the link and copy it.', true); } };
 
+// ================= replies from a lecturer or admin =================
+const replyList = (rs, staff) => (rs || []).map(x => `<div class="lcreply"><p class="small"><b>${x.as === 'admin' ? 'Admin' : `Lecturer${x.name ? ': ' + esc(x.name) : ''}`}</b> <span class="muted">${when(x.created)}</span>${staff && (x.author_id === U().id || U().role === 'admin') ? ` <button class="btn alt sm" data-act="lcreplydel" data-id="${x.id}">Remove</button>` : ''}</p><div class="small" style="white-space:pre-wrap">${esc(x.body)}</div></div>`).join('');
+const replyForm = (kind, enr, ref) => `<details class="lcreplyf"><summary class="small">Reply to the student</summary><form data-form="lcreply" data-k="${kind}" data-e="${enr}" data-r="${ref}">${fld('body', 'Your reply', {area: 1, rows: 3, req: 1, hint: 'The student sees it under their answer and gets it by email.'})}${U().role === 'admin' ? sel('as', 'Reply as', [['admin', 'Admin'], ['lecturer', 'Lecturer']], 'admin') : ''}<p><button class="btn sm">Send reply</button></p></form></details>`;
+F.lcreply = async (d, f) => { await api('staff/lc/reply', 'POST', {kind: f.dataset.k, enrollment_id: +f.dataset.e, ref_id: +f.dataset.r, body: d.body, as: d.as}); toast('Reply sent.'); render(true); };
+A.lcreplydel = async t => { if (!confirm('Remove this reply? The student will no longer see it.')) return; await api('staff/lc/reply/' + t.dataset.id, 'DELETE'); toast('Removed.'); render(true); };
+
 // ================= the learning record (student, staff and Pastor) =================
 function recordHtml(r, o = {}) {
   const s = r.summary, flag = (on, txt) => on ? ` <span class="tag red">${txt}</span>` : '';
   const head = `<div class="grid g2">${[[`${s.finished} of ${s.handouts}`, 'handouts read'], [`${s.answered} of ${s.checkpoints}`, 'checkpoints answered'], [`${s.responses} of ${s.handouts}`, 'daily responses'], [`${s.courses_done} of ${s.courses}`, 'courses complete'], [s.quizzes, 'quizzes taken'], [s.reflections, 'reflections sent']].map(x => `<div class="card stat"><b>${x[0]}</b><span class="muted small">${x[1]}</span></div>`).join('')}</div>${o.flags !== false && (s.fast || s.short) ? `<div class="note">${s.fast ? `${plural(s.fast, 'handout')} finished in under ${r.fast_minutes} minutes. ` : ''}${s.short ? `${plural(s.short, 'daily response')} under ${r.short_words} words.` : ''}</div>` : ''}`;
   const courses = r.courses.map(m => `<details class="mod"><summary><span>${esc(m.title)}</span>${m.done_at ? '<span class="tag green">Complete</span>' : ''}</summary><div class="in">
 ${m.handouts.length ? table(['Handout', 'Opened', 'Finished', 'Checkpoints', 'Daily response'], m.handouts.map(h => [esc(h.title), when(h.opened_at), h.finished_at ? when(h.finished_at) + (h.minutes != null ? ` (${mins(h.minutes)})` : '') + flag(h.fast, 'Fast') : '', h.checkpoints ? `${h.answered} of ${h.checkpoints}${h.answered ? `, ${h.first_try} right first time` : ''}` : '', h.response ? `${when(h.response.created)}, ${plural(h.response.words, 'word')}${flag(h.response.short, 'Short')} ${stTag(h.response.status)}` : ''])) : '<p class="small muted">No handouts in this course yet.</p>'}
-${m.handouts.some(h => h.response && h.response.body) ? `<h4>Daily responses</h4>${m.handouts.filter(h => h.response && h.response.body).map(h => `<div class="card"><p class="small muted">${esc(h.title)}</p><div class="small" style="white-space:pre-wrap">${esc(h.response.body)}</div></div>`).join('')}` : ''}
-${m.handouts.some(h => h.answers && h.answers.length) ? `<h4>Checkpoint answers</h4>${m.handouts.filter(h => h.answers && h.answers.length).map(h => `<div class="card small"><p class="muted">${esc(h.title)}</p>${h.answers.map(a => `<p><b>${esc(a.q)}</b><br>${esc(a.answer)}${a.correct === true ? ' <span class="tag green">Right</span>' : a.correct === false ? ' <span class="tag red">Wrong</span>' : ''}${a.tries > 1 ? ` (${a.tries} tries)` : ''}</p>`).join('')}</div>`).join('')}` : ''}
+${m.handouts.some(h => h.response && h.response.body) ? `<h4>Daily responses</h4>${m.handouts.filter(h => h.response && h.response.body).map(h => `<div class="card"><p class="small muted">${esc(h.title)}</p><div class="small" style="white-space:pre-wrap">${esc(h.response.body)}</div>${replyList(h.response.replies, o.staff)}${o.staff ? replyForm('response', r.enrollment_id, h.response.id) : ''}</div>`).join('')}` : ''}
+${m.handouts.some(h => h.answers && h.answers.length) ? `<h4>Checkpoint answers</h4>${m.handouts.filter(h => h.answers && h.answers.length).map(h => `<div class="card small"><p class="muted">${esc(h.title)}</p>${h.answers.map(a => `<p><b>${esc(a.q)}</b><br>${esc(a.answer)}${a.correct === true ? ' <span class="tag green">Right</span>' : a.correct === false ? ' <span class="tag red">Wrong</span>' : ''}${a.tries > 1 ? ` (${a.tries} tries)` : ''}</p>${replyList(a.replies, o.staff)}${o.staff && a.kind === 'short' ? replyForm('checkpoint', r.enrollment_id, a.id) : ''}`).join('')}</div>`).join('')}` : ''}
 <p class="small"><b>Quiz:</b> ${m.quiz.length ? m.quiz.map(q => `${q.pct}% (${fdate(q.created)})`).join(', ') : 'not taken yet'}</p>
 <p class="small"><b>Reflection:</b> ${m.reflection ? `${m.reflection.kind === 'voice' ? `voice note, ${secs(m.reflection.seconds)}` : `written, ${plural(m.reflection.words, 'word')}`}, ${fdate(m.reflection.created)} ${stTag(m.reflection.status)}` : 'not sent yet'}</p>
-${m.reflection && m.reflection.has_audio && o.audio ? `<audio controls preload="none" src="${o.audio(m.reflection.id)}"></audio>` : ''}${m.reflection && m.reflection.body ? `<div class="card small" style="white-space:pre-wrap">${esc(m.reflection.body)}</div>` : ''}
+${m.reflection && m.reflection.has_audio && o.audio ? `<audio controls preload="none" src="${o.audio(m.reflection.id)}"></audio>` : ''}${m.reflection && m.reflection.body ? `<div class="card small" style="white-space:pre-wrap">${esc(m.reflection.body)}</div>` : ''}${m.reflection ? replyList(m.reflection.replies, o.staff) + (o.staff ? replyForm('reflection', r.enrollment_id, m.reflection.id) : '') : ''}
 </div></details>`).join('');
   return head + courses;
 }
@@ -198,18 +205,23 @@ P.pastor = async token => {
 
 // ================= staff: review lists, flags and settings =================
 P.lcadmin = async () => {
-  const tab = S.tab || 'responses', st = S.st || 'pending', admin = U().role === 'admin';
-  const tabs = [['responses', 'Daily responses'], ['reflections', 'Reflections'], ['flags', 'Flags']].concat(admin ? [['settings', 'Settings']] : []);
+  const tab = S.tab || 'answers', st = S.st || 'pending', admin = U().role === 'admin';
+  const tabs = [['answers', 'Checkpoint answers'], ['responses', 'Daily responses'], ['reflections', 'Reflections'], ['flags', 'Flags']].concat(admin ? [['settings', 'Settings']] : []);
   const bar = `<div class="chips" style="margin-bottom:12px">${tabs.map(x => `<button class="${x[0] === tab ? 'on' : ''}" data-act="lctab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
   const stbar = counts => `<div class="chips" style="margin-bottom:12px">${[['pending', 'To review'], ['done', 'Done'], ['not_done', 'Not done']].map(x => `<button class="${x[0] === st ? 'on' : ''}" data-act="lcst" data-v="${x[0]}">${x[1]} (${(counts || {})[x[0]] || 0})</button>`).join('')}</div>`;
   const head = `<h1>Learning checks</h1>${bar}`;
+  if (tab === 'answers') {
+    const ast = S.ast || 'open', r = await api('staff/lc/answers?status=' + ast);
+    const abar = `<div class="chips" style="margin-bottom:12px">${[['open', 'To reply'], ['replied', 'Replied']].map(x => `<button class="${x[0] === ast ? 'on' : ''}" data-act="lcast" data-v="${x[0]}">${x[1]} (${r.counts[x[0]] || 0})</button>`).join('')}</div>`;
+    return view(head + `<p class="small muted">What students wrote at the checkpoints in their handouts. Reply to encourage, correct or ask them to think further.</p>` + abar + (r.items.map(x => `<div class="card"><div class="row sp"><b><a href="#lcrecord/${x.enrollment_id}">${esc(x.name)}</a></b><span class="small muted">${when(x.at)}</span></div><p class="small muted">${esc(x.programme)} | ${esc(x.course)} | ${esc(x.handout)}</p><p class="small"><b>${esc(x.q)}</b></p><div style="white-space:pre-wrap">${esc(x.answer)}</div>${replyList(x.replies, true)}${replyForm('checkpoint', x.enrollment_id, x.checkpoint_id)}</div>`).join('') || '<p class="muted">Nothing here.</p>'));
+  }
   if (tab === 'responses') {
     const r = await api('staff/lc/responses?status=' + st);
-    return view(head + stbar(r.counts) + (r.items.map(x => `<div class="card"><div class="row sp"><b><a href="#lcrecord/${x.enrollment_id}">${esc(x.name)}</a></b><span class="small muted">${when(x.created)}</span></div><p class="small muted">${esc(x.programme)} | ${esc(x.course)} | ${esc(x.handout)}</p><div style="white-space:pre-wrap">${esc(x.body)}</div><p class="small">${plural(x.words, 'word')}${x.minutes != null ? `. Handout read in ${mins(x.minutes)}` : ''} ${x.short ? '<span class="tag red">Short</span> ' : ''}${x.minutes != null && x.minutes < r.fast_minutes ? '<span class="tag red">Fast</span> ' : ''}${stTag(x.status)}</p>${x.note ? `<p class="small"><b>Note:</b> ${esc(x.note)}</p>` : ''}<p class="row"><button class="btn sm" data-act="lcmark" data-k="responses" data-id="${x.id}" data-v="done">Done</button><button class="btn alt sm" data-act="lcmark" data-k="responses" data-id="${x.id}" data-v="not_done">Not done</button></p></div>`).join('') || '<p class="muted">Nothing here.</p>'));
+    return view(head + stbar(r.counts) + (r.items.map(x => `<div class="card"><div class="row sp"><b><a href="#lcrecord/${x.enrollment_id}">${esc(x.name)}</a></b><span class="small muted">${when(x.created)}</span></div><p class="small muted">${esc(x.programme)} | ${esc(x.course)} | ${esc(x.handout)}</p><div style="white-space:pre-wrap">${esc(x.body)}</div><p class="small">${plural(x.words, 'word')}${x.minutes != null ? `. Handout read in ${mins(x.minutes)}` : ''} ${x.short ? '<span class="tag red">Short</span> ' : ''}${x.minutes != null && x.minutes < r.fast_minutes ? '<span class="tag red">Fast</span> ' : ''}${stTag(x.status)}</p>${x.note ? `<p class="small"><b>Note:</b> ${esc(x.note)}</p>` : ''}<p class="row"><button class="btn sm" data-act="lcmark" data-k="responses" data-id="${x.id}" data-v="done">Done</button><button class="btn alt sm" data-act="lcmark" data-k="responses" data-id="${x.id}" data-v="not_done">Not done</button></p>${replyList(x.replies, true)}${replyForm('response', x.enrollment_id, x.id)}</div>`).join('') || '<p class="muted">Nothing here.</p>'));
   }
   if (tab === 'reflections') {
     const r = await api('staff/lc/reflections?status=' + st);
-    return view(head + stbar(r.counts) + (r.items.map(x => `<div class="card"><div class="row sp"><b><a href="#lcrecord/${x.enrollment_id}">${esc(x.name)}</a></b><span class="small muted">${when(x.created)}</span></div><p class="small muted">${esc(x.programme)} | ${esc(x.course)}</p>${x.kind === 'voice' ? `<audio controls preload="none" src="/api/lc/reflection/${x.id}/audio"></audio><p class="small">Voice note, ${secs(x.seconds)}</p>` : `<div style="white-space:pre-wrap">${esc(x.body)}</div><p class="small">Written, ${plural(x.words, 'word')}</p>`}<p>${stTag(x.status)}</p>${x.note ? `<p class="small"><b>Note:</b> ${esc(x.note)}</p>` : ''}<p class="row"><button class="btn sm" data-act="lcmark" data-k="reflections" data-id="${x.id}" data-v="done">Done</button><button class="btn alt sm" data-act="lcmark" data-k="reflections" data-id="${x.id}" data-v="not_done">Not done</button></p></div>`).join('') || '<p class="muted">Nothing here.</p>'));
+    return view(head + stbar(r.counts) + (r.items.map(x => `<div class="card"><div class="row sp"><b><a href="#lcrecord/${x.enrollment_id}">${esc(x.name)}</a></b><span class="small muted">${when(x.created)}</span></div><p class="small muted">${esc(x.programme)} | ${esc(x.course)}</p>${x.kind === 'voice' ? `<audio controls preload="none" src="/api/lc/reflection/${x.id}/audio"></audio><p class="small">Voice note, ${secs(x.seconds)}</p>` : `<div style="white-space:pre-wrap">${esc(x.body)}</div><p class="small">Written, ${plural(x.words, 'word')}</p>`}<p>${stTag(x.status)}</p>${x.note ? `<p class="small"><b>Note:</b> ${esc(x.note)}</p>` : ''}<p class="row"><button class="btn sm" data-act="lcmark" data-k="reflections" data-id="${x.id}" data-v="done">Done</button><button class="btn alt sm" data-act="lcmark" data-k="reflections" data-id="${x.id}" data-v="not_done">Not done</button></p>${replyList(x.replies, true)}${replyForm('reflection', x.enrollment_id, x.id)}</div>`).join('') || '<p class="muted">Nothing here.</p>'));
   }
   if (tab === 'flags') {
     const r = await api('staff/lc/flags');
@@ -226,6 +238,7 @@ ${fld('fast_minutes', 'Flag a handout finished in under this many minutes', {typ
 };
 A.lctab = t => { S.tab = t.dataset.v; S.st = 'pending'; render(); };
 A.lcst = t => { S.st = t.dataset.v; render(); };
+A.lcast = t => { S.ast = t.dataset.v; render(); };
 A.lcmark = async t => {
   let note = '';
   if (t.dataset.v === 'not_done') { note = prompt('Tell the student in a sentence what to do again. They will get this by email.'); if (note === null) return; }
@@ -239,7 +252,7 @@ F.lcset = async d => {
 };
 P.lcrecord = async id => {
   const r = await api('staff/lc/record/' + id);
-  view(`<p><a href="#lcadmin">&larr; Learning checks</a></p><h1>${esc(r.name)}</h1><p class="muted">${esc(r.student_no || '')} | ${esc(r.programme)}${r.run_start ? ` | intake ${fdate(r.run_start)} to ${fdate(r.run_end)}` : ''}</p>${recordHtml(r, {audio: rid => `/api/lc/reflection/${rid}/audio`})}`);
+  view(`<p><a href="#lcadmin">&larr; Learning checks</a></p><h1>${esc(r.name)}</h1><p class="muted">${esc(r.student_no || '')} | ${esc(r.programme)}${r.run_start ? ` | intake ${fdate(r.run_start)} to ${fdate(r.run_end)}` : ''}</p>${recordHtml(r, {staff: true, audio: rid => `/api/lc/reflection/${rid}/audio`})}`);
 };
 
 // ================= staff: handouts, checkpoints and quiz settings for one course =================

@@ -2,6 +2,14 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Replies to students' learning checks
+- Learning checks has a new first tab, Checkpoint answers. It lists what students wrote at the written checkpoints, split into To reply and Replied.
+- A lecturer or admin can reply to a checkpoint answer, a daily response or an end-of-course reflection, not only mark it Done or Not done. An admin chooses to reply as the Admin or as a Lecturer; a lecturer always replies as a lecturer.
+- The student sees the reply under their answer in the handout and in their learning record, and gets it by email. A lecturer sees only the programmes they teach, and can remove their own replies; an admin can remove any.
+
+### No course forum
+- The school has no course forum, so the forum question boxes, the forum line in each course checklist, and the forum in the study and grading notes are gone from CWS 111 to 116. Copies already on the site lose those lines only.
+
 ### CWS 116 Working and Walking with Your Pastor and Leaders is loaded
 - A sixth course in the Certificate in Ministry Operations: Handouts 21 to 24 (Honouring the Pastor God Gave You; Loyalty and Submission; Carrying the Vision with Your Pastor; Accountability to Leadership), with their checkpoints (Handout 23 has two) and daily response questions.
 - The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.

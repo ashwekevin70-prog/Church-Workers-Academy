@@ -452,3 +452,7 @@ h1.htitle{color:var(--hblue-ink)}
 .ca-class{margin:-4px 0 18px;font:italic 600 18px/1.3 var(--serif);color:#14284b;letter-spacing:.02em}
 .cert-att.done .ca-in{border-width:1px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #303394}
 @media print{.ca-class{font-size:16px;margin-bottom:8px}}
+/* replies from a lecturer or admin under a student's answer */
+.lcreply{border-left:3px solid var(--pri);background:var(--sky);padding:8px 12px;margin:10px 0;border-radius:0 8px 8px 0}
+.lcreply p{margin:0 0 4px}
+.lcreplyf{margin-top:10px}.lcreplyf summary{cursor:pointer;font-weight:600;color:var(--pri);min-height:44px;display:flex;align-items:center}

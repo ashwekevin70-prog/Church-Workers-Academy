@@ -205,6 +205,33 @@ test('staff see the full record and the flags; a lecturer from another programme
   assert.equal((await lect('GET', `staff/lc/modules/${M}`)).s, 403);
 });
 
+test('a lecturer or admin replies to a checkpoint answer, a daily response and a reflection; the student sees who replied', async () => {
+  const {s, e} = await student('reply'); await finishHandouts(s, e);
+  const open = (await admin('GET', 'staff/lc/answers?status=open&limit=200')).j;
+  const mine = open.items.find(x => x.enrollment_id === e.id && x.checkpoint_id === CP2); assert.ok(mine, 'the written checkpoint answer is waiting for a reply');
+  assert.ok(!open.items.some(x => x.enrollment_id === e.id && x.checkpoint_id === CP1), 'multiple-choice answers are marked by the site, so they are not listed');
+  assert.equal((await admin('POST', 'staff/lc/reply', {kind: 'checkpoint', enrollment_id: e.id, ref_id: CP2, body: '', as: 'admin'})).s, 400, 'a reply needs words');
+  assert.equal((await admin('POST', 'staff/lc/reply', {kind: 'checkpoint', enrollment_id: e.id, ref_id: CP2, body: 'Well said. Now try it on Sunday.', as: 'admin'})).s, 200);
+  const r = get('SELECT id FROM daily_responses WHERE enrollment_id=? LIMIT 1', e.id);
+  assert.equal((await admin('POST', 'staff/lc/reply', {kind: 'response', ref_id: r.id, body: 'Thank you for this honest response.', as: 'lecturer'})).s, 200);
+  assert.ok((await admin('GET', 'staff/lc/answers?status=replied&limit=200')).j.items.some(x => x.enrollment_id === e.id && x.checkpoint_id === CP2), 'it moves to Replied');
+  const h = (await s('GET', 'lc/handout/' + H1)).j;
+  assert.equal(h.replies.length, 1); assert.equal(h.replies[0].replies[0].as, 'admin'); assert.equal(h.replies[0].replies[0].name, '', 'a reply as the admin does not show a name');
+  assert.equal(h.response.replies[0].as, 'lecturer'); assert.ok(h.response.replies[0].name, 'a reply as a lecturer shows the name');
+  const rec = (await s('GET', 'lc/mine/' + e.id)).j; assert.ok(rec.courses[0].handouts[0].answers.some(a => a.replies && a.replies.length), 'the student sees replies in the learning record');
+  // a lecturer of another programme can neither see nor reply; a lecturer always signs as a lecturer
+  const lect = client(), email = `lectr${Date.now()}@t.org`;
+  assert.equal((await admin('POST', 'admin/lecturers', {name: 'Reply Lecturer', email, password: 'password123', programs: [2]})).s, 200);
+  run('UPDATE users SET pass=? WHERE email=?', await hashPw('password123'), email);
+  assert.equal((await lect('POST', 'lecturer-login', {email, password: 'password123'})).s, 200);
+  assert.ok(!(await lect('GET', 'staff/lc/answers?status=replied&limit=200')).j.items.some(x => x.enrollment_id === e.id));
+  assert.equal((await lect('POST', 'staff/lc/reply', {kind: 'checkpoint', enrollment_id: e.id, ref_id: CP2, body: 'Hello'})).s, 404);
+  const lid = get('SELECT id FROM users WHERE email=?', email).id; run('INSERT INTO staff_programs(user_id,program_id) VALUES(?,?)', lid, PID);
+  assert.equal((await lect('POST', 'staff/lc/reply', {kind: 'checkpoint', enrollment_id: e.id, ref_id: CP2, body: 'Good work.', as: 'admin'})).s, 200);
+  const last = get("SELECT * FROM lc_replies WHERE author_id=? ORDER BY id DESC", lid); assert.equal(last.as_role, 'lecturer', 'a lecturer cannot sign as the admin');
+  assert.equal((await lect('DELETE', 'staff/lc/reply/' + get("SELECT id FROM lc_replies WHERE as_role='admin' AND enrollment_id=?", e.id).id)).s, 404, 'a lecturer cannot remove the admin\'s reply');
+  assert.equal((await lect('DELETE', 'staff/lc/reply/' + last.id)).s, 200);
+});
 test('a programme with learning checks off works as before', async () => {
   assert.equal((await admin('PUT', `admin/programs/${PID}/lc`, {on: false})).s, 200);
   const {s, e} = await student('off');
