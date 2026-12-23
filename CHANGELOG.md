@@ -2,6 +2,12 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### CWS 117 Unity and Teamwork Among Church Workers is loaded
+- A seventh course in the Certificate in Ministry Operations: Handouts 25 to 28 (One Body, Many Members; The Enemies of Unity; Building Together: How Church Teams Work; Being a Team Player), each with three checkpoints and a daily response question. The sample team covenant in Handout 28 shows as a numbered box.
+- The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.
+- The assignment (the Unity Mending Plan and Team Player Self-Check, 40 marks) is due 7 days after Handout 28, inside the intake.
+- The programme now reads CWS 111-117, 7 courses and 21 credit units. With 28 handouts, students may open 3 a day.
+
 ### Replies to students' learning checks
 - Learning checks has a new first tab, Checkpoint answers. It lists what students wrote at the written checkpoints, split into To reply and Replied.
 - A lecturer or admin can reply to a checkpoint answer, a daily response or an end-of-course reflection, not only mark it Done or Not done. An admin chooses to reply as the Admin or as a Lecturer; a lecturer always replies as a lecturer.

@@ -1,0 +1,365 @@
+# CWS 117 quiz bank, from the Google Doc "CWA CWS 117 Quiz Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout, so each sitting takes 5 from each; "@scenarios:" is exactly how many of those 5 are scenarios.
+
+@group: Handout 25
+@scenarios: 2
+
+1 B The Hebrew word echad in Deuteronomy 6:4 ("The LORD our God is one LORD") is also used in Genesis 2:24 ("one flesh"). What does this show about unity?
+A Echad always means a single person standing alone
+B Echad can describe a oneness made of more than one, so unity does not mean sameness
+C Echad means that God has no distinct Persons
+D Echad is only used for numbers when counting objects
+
+2 A According to Pastor Kevin Ashwe's teaching on the Godhead as the first model of team ministry, which three truths does the Godhead show?
+A Unity does not remove individuality; roles do not create superiority; function requires coordination
+B Leaders are superior; workers are inferior; everyone must be the same
+C Unity requires uniformity; roles must rotate; nobody should lead
+D Teams need no structure; gifts are equal; coordination is optional
+
+3 D In Psalm 133, the word translated "dwell" (yashab) means:
+A To visit briefly at a special programme
+B To argue until everyone agrees
+C To travel from place to place
+D To sit down, settle and remain, so unity is a settled way of living together, not a visit
+
+4 A The same Hebrew verb, yarad (to go down), is used three times in Psalm 133. What does this teach?
+A The blessing flows downward from the head to the whole body, so what God pours on the head reaches the hem
+B The blessing stays only on the leader
+C Unity is something that goes down and gets weaker over time
+D Workers must go down to the lowest posts to be blessed
+
+5 C How many times did Jesus ask the Father for the unity of His people in John 17, and why, according to the handout?
+A Once, so that the disciples would feel comfortable
+B Twice, so that the church would grow rich
+C Four times (verses 11, 21, 22 and 23), so that the world may believe and know that the Father sent Him
+D Seven times, so that leaders would never be questioned
+
+6 C Genesis 11:6 and the "one accord" passages in Acts teach that:
+A Any agreement among workers is always from God
+B Unity is weak and achieves very little
+C Oneness is powerful for good or evil, so true unity must be gathered around Christ, the Word and the vision of the house
+D God is against all unity among people
+
+7 D Which of these is NOT one of the seven "ones" in Ephesians 4:4-6?
+A One body
+B One hope
+C One baptism
+D One department
+
+8 C What is the difference between Ephesians 4:3 and Ephesians 4:13, according to the handout?
+A Verse 3 is for leaders and verse 13 is for members
+B Verse 3 talks about unity and verse 13 about division
+C We keep the unity of the Spirit that is already given (4:3), and grow together toward the unity of the faith (4:13)
+D There is no difference; both describe uniformity
+
+9 C In 1 Corinthians 12:25, the word "schism" (schisma) is the same word Jesus used in Matthew 9:16 for:
+A A building with strong foundations
+B A crown given to faithful servants
+C A tear in cloth that is made worse when it is pulled
+D A seed that grows into a great tree
+
+10 B True or false: According to Handout 25, unity in God's house means that every worker should become the same in age, taste, temperament and way of doing things.
+A True
+B False
+
+11 C* Your department has workers from several tribes. During duty, two workers keep speaking a language that the others on the team do not understand, and the others feel left out. What is the best response?
+A Form your own group with people who speak your language
+B Complain about them to other departments
+C Kindly suggest that on duty the team speaks a language everyone understands, so that nobody is shut out
+D Stop serving with that team
+
+12 B* A teammate who joined after you is praised in the workers' meeting and given a post you had hoped for. Which response shows 1 Corinthians 12:26 ("rejoice with it")?
+A Stay quiet and avoid them for a few weeks
+B Congratulate them sincerely and offer to help them succeed in the new post
+C Tell others that you deserved the post more
+D Ask the head of department why you were overlooked, in front of the team
+
+13 D* Some workers in your department agree among themselves to resist a change the Pastor has announced, and they ask you to join them. They say, "We are united on this." What should you remember?
+A Unity always comes first, so you should join them
+B Say nothing and let them decide for you
+C Join them, but do not tell anyone you did
+D Agreement against the vision of the house is the unity of Babel, not Psalm 133; raise any concern properly and refuse the agreement
+
+14 A* A teammate has been absent for two Sundays and has not answered messages in the team chat. What does "the same care one for another" call you to do?
+A Call or visit them, pray for them, and let the head of department know if they need more care
+B Post in the group chat asking if anyone knows what is wrong with them
+C Wait until they come back and then ask why they were absent
+D Assume they have left and remove them from the rota yourself
+
+15 A* An older worker says the young people on the team are careless, and a young worker says the older ones are too slow. You are asked for your view. Which answer best fits Handout 25?
+A Both groups belong to one body and one Lord; honour the older, make room for the younger, and learn from each other
+B The older workers are always right because they have served longer
+C The younger workers are always right because they are faster
+D It is best to separate the team by age
+
+@group: Handout 26
+@scenarios: 2
+
+16 C How did Paul learn about the divisions in Corinth, and what does it teach?
+A He read about it in a public letter; problems should be published
+B He heard rumours in the market; it is fine to repeat rumours
+C Members of Chloe's household reported it to him openly; a proper report goes upward to someone who can deal with it
+D An angel told him; workers should never report problems
+
+17 C In 1 Corinthians 3:3, the three words "envying, and strife, and divisions" show:
+A Three unrelated sins that never lead to each other
+B Three marks of a spiritually mature church
+C A progression: envy in the heart becomes strife in the words and then division in the team
+D Three duties a worker must perform
+
+18 D The word translated "strife" in James 3:14 (eritheia) first described work done for hire. It came to mean:
+A Hard work and diligence in ministry
+B Praying with fasting
+C Patience in suffering
+D Selfish ambition: canvassing for position and building a party for yourself
+
+19 A Which of these is one of the marks of the wisdom that is from above in James 3:17?
+A Easy to be intreated: willing to be persuaded and open to reason
+B Quick to win every argument
+C Always insisting on every right
+D Partial to your own friends
+
+20 B In Proverbs 6:16-19, why is "he that soweth discord among brethren" placed last?
+A Because it is the least serious of the seven
+B The list builds to a climax, and the sower of discord uses the other six as his tools
+C Because it only applies to leaders
+D Because it was added later and is not part of the list
+
+21 B What three things did Abram do to stop the strife between his herdmen and Lot's herdmen (Genesis 13:8-9)?
+A He fired the herdmen, took the best land and left Lot
+B He refused the strife, gave the reason ("we be brethren") and gave way by letting Lot choose first
+C He ignored it and hoped it would end by itself
+D He asked the herdmen to vote on who was right
+
+22 D In the parable of the workers in the vineyard (Matthew 20:1-16), why did the early workers murmur?
+A Because they were paid less than they agreed
+B Because the work was too hard
+C Because the householder refused to pay anyone
+D Not because they were underpaid, but because someone else received grace; the householder asked, "Is thine eye evil, because I am good?"
+
+23 D The Greek words in Philippians 2:14, goggusmos and dialogismos, mean:
+A Loud singing and joyful shouting
+B Prayer and fasting
+C Teaching and preaching
+D A low muttering under the breath, and inner reasonings and arguments that keep going
+
+24 A True or false: Moses told Israel that their murmurings were not against him and Aaron, but against the LORD (Exodus 16:8).
+A True
+B False
+
+25 D What is the main difference between a clique and a side group, according to Handout 26?
+A There is no difference between them
+B A clique is always good and a side group is always approved by the Pastor
+C A side group is a prayer meeting the church has organised
+D A clique is a closed circle of friends that shuts others out; a side group is organised apart from the leaders and builds a second loyalty
+
+26 B* You are added to a new WhatsApp group by some members of your department. The group is "for some of us" to discuss department matters, and the head of department is not in it. What should you do?
+A Stay in the group silently so you know what is happening
+B Politely ask to be excused, say department matters belong with the head of department or the department's own platform, and leave the group
+C Add more members so that it becomes bigger than the official group
+D Screenshot the messages and send them to everyone
+
+27 C* After service, a teammate says to you, "I should not say this, but have you heard what happened with Brother K?" What is the best response?
+A "Tell me quickly before the others come."
+B "I heard something too; let me tell you my side."
+C "I would rather not hear this unless we are going to help. Have you spoken to him, or to our leader?"
+D "Let us post a prayer request about it in the group."
+
+28 B* While on duty with you, a fellow usher learns that a child in the church may be being harmed at home. She says, "I do not want to gossip, so I will keep quiet." What should she do?
+A Keep quiet to avoid gossip
+B Report it at once to the head of department or Pastor through the right channel; reporting possible harm is protection, not gossip
+C Tell the other ushers so they can watch the family
+D Confront the family herself after service
+
+29 C* A disagreement between two singers about who should lead a song begins to get loud during the pre-service rehearsal. You are the worker standing nearest. What reflects Proverbs 17:14 and Abram's example?
+A Take one side loudly so the argument ends faster
+B Walk away and tell others about it
+C Calmly suggest they settle the song for today and talk it through after service, then make sure the talk happens
+D Record it on your phone in case it is needed later
+
+30 C* A new worker in your department often arrives late and forgets small tasks, but loves the work. A senior worker says, "She is an enemy of unity." Which response fits Handout 26?
+A Agree and ask the leader to remove her at once
+B Ignore her until she learns by herself
+C She is more likely "willing but weak"; she needs patience, training and encouragement, not suspicion
+D Warn other members to stay away from her
+
+@group: Handout 27
+@scenarios: 2
+
+31 A What did the people answer when Nehemiah shared the vision in Nehemiah 2:17-18?
+A "Let us rise up and build," and they strengthened their hands for this good work
+B "Let the leaders build it"
+C "We will think about it"
+D "It is too much for us"
+
+32 A In Nehemiah 3, the work began and ended at the sheep gate (3:1 and 3:32). What does this teach a church team?
+A The work is not finished until every section joins the next and the circle closes
+B Only the sheep gate mattered
+C Each group should start wherever it likes
+D The leaders should do all the building
+
+33 D What does Nehemiah 3:27 show about the Tekoites, whose nobles had refused to work (3:5)?
+A They also refused to work
+B They left the city
+C They attacked the nobles
+D The ordinary people of Tekoa repaired another piece, doing a double section, so faithfulness does not depend on others
+
+34 D Nehemiah 4:9 says, "we made our prayer unto our God, and set a watch against them day and night." What does this teach?
+A Prayer alone is enough, so planning is unnecessary
+B Planning alone is enough, so prayer is unnecessary
+C Watching is the leader's job only
+D A team needs both prayer and practical arrangements
+
+35 B According to Ecclesiastes 4:8 and the handout, why should every key post have a "second"?
+A So that workers can compete for the post
+B So that the work survives sickness, travel or promotion, and no worker labours alone without end
+C So that the leader can remove the first person
+D So that nobody has to work at all
+
+36 D In Numbers 4:32, God said, "by name ye shall reckon the instruments of the charge of their burden." What does this teach about team handovers?
+A Only the leader needs to know where equipment is
+B Equipment does not matter in spiritual work
+C Every worker should keep equipment at home
+D Equipment should be clearly assigned and checked, so nothing is lost when the work passes on
+
+37 D Which of these is part of the eight-part briefing taught in Handout 27?
+A Gossip: news about members
+B Complaints: what everyone dislikes about the leaders
+C Rankings: who is the most important worker
+D Posts: who is where, and who is the second for each key post
+
+38 A What made the disciples' conversation in Mark 9:28-29 a good model for a team debrief?
+A It was private, it asked an honest question ("Why could not we?"), and it produced a lesson for next time
+B It was held in front of the crowd to shame them
+C It blamed the father of the boy
+D It avoided talking about what went wrong
+
+39 B True or false: According to Acts 6, serving tables was a lesser work than the ministry of the word, so the seven men chosen were less important than the apostles.
+A True
+B False
+
+40 B In Acts 6, all seven men chosen had Greek names. What lesson does the handout draw from this?
+A Only Greek speakers can serve tables
+B Wise solutions give a voice to the group that felt neglected
+C The apostles disliked the Hebrews
+D Names do not matter in the church
+
+41 B* At the altar call last Sunday, the screens went dark and the front lights stayed off because the media team did not know when it would happen. You are an usher. What is the best step before next Sunday?
+A Blame the media team in the workers' group chat
+B Suggest that ushers and media agree the cue for special moments at the briefing, with one named contact on each side
+C Bring your own torch and ignore the media team
+D Tell the Pastor the media team is useless
+
+42 A* You must leave the children's church halfway through the second service because of an emergency. What does a good team handover include?
+A Tell the person taking over what has been done, what is still open, the equipment, any child or parent needing attention, and what to do first
+B Leave quietly so the children are not disturbed
+C Send a message after you leave saying you had to go
+D Ask a child to tell the next teacher
+
+43 A* After a big programme, your team meets to look back. One worker starts complaining about the protocol department and the hospitality team. What should the debrief do?
+A Gently bring it back to facts, causes and changes for next time, and agree on what to report, without turning it into gossip about other departments
+B Let everyone say what they dislike about other departments
+C End the debrief immediately and never hold one again
+D Write a list of the protocol team's mistakes and post it
+
+44 C* Your department has no briefing before duty. Everyone just arrives and starts. You have learned the eight-part briefing. What is the right way to bring it in?
+A Start holding your own briefing with some workers without telling the leader
+B Refuse to serve until there is a briefing
+C Raise it respectfully with your head of department and offer to help, then follow their decision
+D Complain to other departments that your leader is disorganised
+
+45 B* Your church has grown, and first-time visitors' cards are often lost between the greeters and the follow-up team. Following Acts 6, what is the best approach?
+A Let each team keep doing it its own way
+B Name a clear person responsible for the seam, agree one system for the cards, and handle the matter openly with the leaders
+C Stop collecting first-timers' details
+D Let the two teams argue it out until one wins
+
+@group: Handout 28
+@scenarios: 1
+
+46 B What were the disciples arguing about on the road in Mark 9:33-34?
+A Who should carry the money bag
+B Who should be the greatest
+C Where they should sleep that night
+D Which town they should visit next
+
+47 C Jesus answered the disciples' argument by saying:
+A "The oldest among you shall be the greatest"
+B "Let the most gifted among you lead the others"
+C "If any man desire to be first, the same shall be last of all, and servant of all"
+D "Greatness is not important in the kingdom"
+
+48 C In Mark 9:38-40, John said they had stopped a man "because he followeth not us." What did Jesus teach?
+A Only the twelve could cast out devils
+B The man should have joined their group first
+C "Forbid him not... he that is not against us is on our part"; do not treat fellow servants as rivals
+D John was right to stop him
+
+49 A In Philippians 2:3, the word "vainglory" (kenodoxia) literally means:
+A Empty glory: wanting to be thought important
+B Great glory that comes from God
+C Glory given by the Pastor
+D The glory of heaven
+
+50 D Why does Handout 28 say that "esteem" (hegeomai) in Philippians 2:3 is a decision?
+A It means a feeling that comes and goes
+B It only applies to leaders
+C It means to flatter people
+D It means to consider or count, so a worker chooses to treat others as more important even when they do not feel it
+
+51 B How did Epaphroditus show Philippians 2:4, "look... on the things of others"?
+A He refused to visit Paul
+B When he was sick nearly to death, he was troubled because the church had heard he was sick
+C He asked the church to pay him
+D He took Paul's place as apostle
+
+52 C The word "condescend" in Romans 12:16 (sunapago) literally means to be carried away together with. The same verb is used of:
+A Paul being carried up into the third heaven
+B Philip being carried away by the Spirit
+C Barnabas being carried away with Peter's withdrawal at Antioch (Galatians 2:13)
+D Lazarus being carried by the angels
+
+53 D Which three directions of honour does Pastor Kevin Ashwe teach in Effective Team Spirit in God's House?
+A Only upward to leaders
+B Only toward people who honour you first
+C Inward to yourself, outward to visitors and upward to God only
+D Upward to leaders, sideward to fellow workers, and downward to new and weaker members
+
+54 A True or false: Joab sent for David to take Rabbah so that the city would not be called after Joab's own name (2 Samuel 12:28).
+A True
+B False
+
+55 B True or false: According to Handout 28, a team covenant replaces the church's rules and the head of department's authority.
+A True
+B False
+
+56 B* A newer worker on your team is chosen to lead the department's part in the end-of-year programme, a role you have done before. What does being a team player beside others look like?
+A Wait to see them fail so the leader learns
+B Congratulate them, offer your experience and support, and help them succeed
+C Do your part slowly so they look bad
+D Tell others you should have been chosen
+
+57 A* You lead a small shift of sound technicians. The service went very well, and the Pastor thanks you publicly. What should a team player who leads others do?
+A Give the credit to the team and name what they did, then thank them personally
+B Accept the praise and say nothing about the team
+C Tell the Pastor that you did most of the work
+D Ask for a bigger title
+
+58 A* You ask a teammate to score you on the Team Player Self-Check, and they give you 0 on "I give credit to others in public." You feel hurt. What is the right response?
+A Thank them, do not argue, and gently ask what they have noticed so you can grow
+B Score them low in return
+C Tell them they do not know you well
+D Stop speaking to them
+
+59 A* You have served as a lead usher for years. This year the head of department asks you to serve in the car park instead, out of sight. What attitude reflects Jonathan's armourbearer and the supporting roles in Scripture?
+A Serve gladly where you are appointed, knowing God sees and the team depends on it
+B Refuse until you are given your old post
+C Serve, but complain to others every week
+D Stop attending workers' meetings
+
+60 B* A teammate snaps at you sharply during a busy duty. Afterwards, you are tempted to answer them the same way next week. What does 1 Peter 3:9 teach?
+A Pay them back so they learn their lesson
+B Do not render railing for railing; answer with blessing, and talk with them calmly if needed
+C Report them to everyone in the team
+D Avoid them permanently

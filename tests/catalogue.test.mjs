@@ -12,13 +12,13 @@ const {all, get} = await import('../lib/db.js');
 const srv = await start(0);
 (await import('../lib/core.js')).setSetting('admissions_auto', '1'); // these tests apply as signed-in students and expect the place at once
 
-test('the real catalogue: 11 programmes, 51 courses, five levels', () => {
+test('the real catalogue: 11 programmes, 52 courses, five levels', () => {
   const progs = all('SELECT * FROM programs WHERE fee>0 ORDER BY pos,id');
   assert.equal(progs.length, 11, 'eleven main programmes');
   const mods = progs.flatMap(p => all('SELECT * FROM modules WHERE program_id=? ORDER BY pos', p.id).map(m => ({...m, programme: p.title})));
-  assert.equal(mods.length, 51, 'fifty-one courses (the CMO now has six)');
+  assert.equal(mods.length, 52, 'fifty-two courses (the CMO now has seven)');
   assert.ok(progs.every(p => all('SELECT 1 FROM modules WHERE program_id=?', p.id).length >= 3), 'every programme has at least three courses');
-  const codes = mods.map(m => (/^[A-Z]{3} \d{3}/.exec(m.title) || [])[0]); assert.ok(codes.every(Boolean), 'every course title starts with a course code'); assert.equal(new Set(codes).size, 51, 'course codes are unique');
+  const codes = mods.map(m => (/^[A-Z]{3} \d{3}/.exec(m.title) || [])[0]); assert.ok(codes.every(Boolean), 'every course title starts with a course code'); assert.equal(new Set(codes).size, 52, 'course codes are unique');
   assert.deepEqual(all('SELECT d.name,COUNT(*) AS n FROM programs p JOIN departments d ON d.id=p.department_id WHERE p.fee>0 GROUP BY d.name ORDER BY d.name').map(x => x.name), ['Church Growth', 'Church Leaders', 'Church Workers', 'Executive Leadership', 'Pastors'], 'the five levels');
   assert.equal(get("SELECT COUNT(*) AS n FROM programs WHERE grading='exam_only'").n, 1, 'one free course');
 });
