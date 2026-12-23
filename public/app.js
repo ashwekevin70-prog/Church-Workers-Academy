@@ -323,7 +323,7 @@ P.dashboard = async () => {
   // one card per programme: progress, days left, and the single next thing to do. Everything else is on the programme page.
   const left = p => { const o = p.own_plan, r = p.run || {};
     if (p.status !== 'active') return '';
-    if (o) { const n = Math.round((Date.parse(o.end) - Date.parse(new Date().toISOString().slice(0, 10))) / 864e5); return n < 0 ? (o.closes ? 'Study days ended' : '') : n === 0 ? 'Last day today' : `${n} day${n === 1 ? '' : 's'} left`; }
+    if (o) { const n = Math.round((Date.parse(o.end) - Date.parse(new Date().toISOString().slice(0, 10))) / 864e5); return n < 0 ? (o.closes ? 'Study days ended' : '') : n === 0 ? 'Last day today' : `${n + 1} days left, including today`; }
     return r.state === 'open' ? `${r.days_left} day${r.days_left === 1 ? '' : 's'} left` : r.state === 'before' ? `Opens ${fdate(p.run_start)}` : ''; };
   const one = p => {
     const g = p.graduation, pr = p.progress, nx = p.next_action, go2 = `#course/${p.enrollment_id}`, l = left(p);

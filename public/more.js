@@ -220,8 +220,20 @@ P.free = async () => {
   const fc = SITE().free; if (!fc) return view('<div class="card"><h1>Free course</h1><p>There is no free course open right now. See our <a href="#programmes">programmes</a>.</p></div>');
   const p = await api('programs/' + fc.id), u = U();
   if (p.admission === 'waitlist') return view(`<h1>${esc(p.title)}</h1><p><span class="tag green">Free</span> <span class="tag amber">Next session opening soon</span></p><div class="card"><p>${esc(window.CWA.closedNote(p))}</p><p><a class="btn" href="#waitlist/${p.id}">Join the waiting list</a> <a class="btn alt" href="#programmes">See the programmes</a></p></div>`);
-  view(`<h1>${esc(p.title)}</h1><p><span class="tag green">Free</span> <span class="tag">Certificate of attendance</span></p><p>${esc(p.about || '')}</p>
-<div class="card"><h3>What is inside</h3><ul>${(p.modules || []).map(m => `<li>${esc(m.title)}</li>`).join('')}</ul><p class="small muted">Read the notes online, then take a short digital exam. The system marks and grades it straight away. There are no written assignments.</p></div>
+  const r = p.rules || {}, days = r.window || 7, applyBtn = u && u.role === 'student' ? `<button class="btn cta" data-act="freestart">Apply now</button>` : u ? '' : `<a class="btn cta" href="#apply/${p.id}">Apply for the free course</a>`;
+  const glance = [
+    ['Cost', 'Free. There is nothing to pay, now or later.'],
+    ['Length', `${days} days, counted from the day you choose your password. Start any day: there is no intake to wait for.`],
+    ['Each day', `Open up to ${r.per_day || 3} handouts. Read each one, answer its checkpoint questions, and write a daily response of at least ${r.min_words || 50} words.`],
+    ['Exams', `One short digital exam at the end of each course, marked at once. The pass mark is ${p.pass_mark || 85}%.${r.exam_gap_hours ? ` If you do not pass, you may try again ${r.exam_gap_hours} hours after your last attempt.` : ''} There are no written assignments.`],
+    ['Deadline', `Everything closes at the end of day ${days}. Keep up each day.`],
+    ['You receive', 'A certificate of attendance, signed and with a number anyone can check.'],
+    ['Before you finish', 'Accept the Student Rules from your dashboard. Your certificate needs it.'],
+    ['You need', 'A phone or computer with internet, an email address, and enough English to read and write short answers.']];
+  view(`<h1>${esc(p.title)}</h1><p><span class="tag green">Free</span> <span class="tag">${days} days</span> <span class="tag">Certificate of attendance</span></p>
+<div class="card"><h2 style="margin-top:0">At a glance</h2><dl class="glance">${glance.map(([k, t]) => `<dt>${k}</dt><dd>${t}</dd>`).join('')}</dl>${applyBtn ? `<p>${applyBtn}</p>` : ''}</div>
+<h2>About the course</h2><p>${esc(p.about || '')}</p>
+<div class="card"><h3>What is inside</h3><ul>${(p.modules || []).map(m => `<li>${esc(m.title)}</li>`).join('')}</ul><p class="small muted">Read the handouts online, then take a short digital exam for each course. The system marks it straight away.</p></div>
 <h2>How to join</h2><div class="card"><p>The course is free, but places are by application, like every programme of the Academy. Fill in one short form. When you are admitted, your login details come by email. Your study days start on the day you choose your password.</p>
 ${u && u.role === 'student' ? `<p><button class="btn cta" data-act="freestart">Apply now</button></p><p class="small muted">You are signed in, so we use the details on your account.</p>` : u ? '<p class="note">Staff accounts cannot take courses. Use a student account.</p>' : `<p><a class="btn cta" href="#apply/${p.id}">Apply for the free course</a></p><p class="small muted">Already a student? <a href="#login">Log in</a> first, then come back and apply with one click.</p>`}</div>
 <p class="small">A Pastor with several workers? <a href="#group">Sign them up together</a> and follow their progress.</p>`);

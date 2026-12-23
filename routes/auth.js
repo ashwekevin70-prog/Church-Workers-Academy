@@ -10,6 +10,7 @@ import {startSession, logEvent} from '../lib/activity.js';
 import {siteInfo} from './site.js';
 import {fill, POLICIES} from '../lib/content.js';
 import {qrSvg} from '../lib/qr.js';
+import {LC} from '../lib/checks.js';
 import {b32enc as enc} from '../lib/core.js';
 
 import {runsOn, upcomingRuns, runLabel, todayISO} from '../lib/runs.js';
@@ -107,7 +108,9 @@ export default function (r) {
     run('UPDATE users SET pass=?,token_ver=token_ver+1,email_verified=1 WHERE id=?', await hashPw(pw), id); dropUser(id);
     // a new student admitted to the free programme: the study days start today, when they can first sign in, so no day is lost waiting
     if (first) run("UPDATE enrollments SET activated=? WHERE user_id=? AND status='active' AND run_start IS NULL AND program_id IN (SELECT id FROM programs WHERE fee=0)", now(), id);
-    return {ok: true};
+    // only for the first password of a student (the link came to their own email), so the page can sign them straight in
+    const who = first && get('SELECT email,role FROM users WHERE id=?', id);
+    return who && who.role === 'student' ? {ok: true, email: who.email} : {ok: true};
   });
   r('POST', 'change-password', 'any', async c => {
     throttle('cp:' + c.u.id, 8, 3600e3);
@@ -159,8 +162,9 @@ export default function (r) {
   // public content
   r('GET', 'programs', null, () => cached('programs', 30000, () => all('SELECT p.id,p.level,p.title,p.duration,p.fee,p.about,p.auto_admit,p.require_docs,p.prereq_id,p.admission,p.closed_note,q.title AS prereq FROM programs p LEFT JOIN programs q ON q.id=p.prereq_id WHERE p.active=1 ORDER BY p.pos,p.id')));
   r('GET', 'programs/:id', null, c => {
-    const p = get('SELECT p.id,p.level,p.title,p.duration,p.fee,p.about,p.auto_admit,p.require_docs,p.pass_mark,p.admission,p.closed_note,p.grading,p.cert_kind,p.audience,p.entry,p.outcomes,p.assessment,p.award,q.title AS prereq FROM programs p LEFT JOIN programs q ON q.id=p.prereq_id WHERE p.id=? AND p.active=1', Number(c.p[0])); if (!p) bad('Programme not found', 404);
-    return {...p, facts: programFacts(p), modules: all('SELECT pos,title FROM modules WHERE program_id=? ORDER BY pos', p.id)};
+    const p = get('SELECT p.id,p.level,p.title,p.duration,p.fee,p.about,p.auto_admit,p.require_docs,p.pass_mark,p.admission,p.closed_note,p.grading,p.cert_kind,p.audience,p.entry,p.outcomes,p.assessment,p.award,p.lc,q.title AS prereq FROM programs p LEFT JOIN programs q ON q.id=p.prereq_id WHERE p.id=? AND p.active=1', Number(c.p[0])); if (!p) bad('Programme not found', 404);
+    const {lc, ...pub} = p, s = lc ? LC({id: p.id}) : null;
+    return {...pub, rules: s && {per_day: s.per_day, min_words: s.min_words, window: s.window, exam_gap_hours: s.exam_gap_hours, exam_pass: s.exam_pass}, facts: programFacts(p), modules: all('SELECT pos,title FROM modules WHERE program_id=? ORDER BY pos', p.id)};
   });
   r('GET', 'pages/:s', null, c => {
     const p = get('SELECT slug,title,body FROM pages WHERE slug=?', c.p[0]); if (!p) bad('Page not found', 404);

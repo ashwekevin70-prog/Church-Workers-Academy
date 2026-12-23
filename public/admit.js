@@ -12,7 +12,7 @@ const COUNTRIES = ["Afghanistan", "Åland Islands", "Albania", "Algeria", "Ameri
 const countrySel = (val, req = true) => sel('country', 'Country', [['', 'Choose your country'], ...opt(COUNTRIES)], val, {req});
 window.CWA.countrySel = countrySel;
 const STEPS = [['Apply', 'One form, about ten minutes.'], ['Prospectus', 'Sent to your email at once.'], ['Admission', 'Our team reviews your application.'], ['Pay', 'From the private link we email you.'], ['Study', 'Your login details arrive by email.']];
-const journey = now => `<ol class="journey">${STEPS.map((s, i) => `<li class="${i === now ? 'now' : i < now ? 'done' : ''}"><b>${s[0]}</b> <span>${s[1]}</span></li>`).join('')}</ol>`;
+const journey = now => `<ol class="journey" id="journey">${STEPS.map((s, i) => `<li data-step="${i}" class="${i === now ? 'now' : i < now ? 'done' : ''}"><b>${s[0]}</b> <span>${s[1]}</span></li>`).join('')}</ol>`;
 const turnstile = () => {
   const c = C(); if (!c.turnstile) return;
   if (!document.getElementById('ts-js')) { const s = document.createElement('script'); s.id = 'ts-js'; s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'; s.async = true; document.head.appendChild(s); }
@@ -25,7 +25,7 @@ P.login = async () => {
   await oldLogin(); if (U()) return;
   const extra = $('#app form[data-form=login] p.small');
   if (extra) extra.innerHTML = '<a href="#forgot">Forgot your password?</a> | New here? <a href="#apply">Apply for admission</a> | <a href="#free">Free course</a> | <a href="#lecturer-login">Lecturer portal</a>';
-  const h = $('#app h1'); if (h) h.insertAdjacentHTML('afterend', '<p class="small muted">Applied recently? Your login details come by email after you are admitted and have paid.</p>');
+  const h = $('#app h1'); if (h) h.insertAdjacentHTML('afterend', '<p class="small muted">Applied recently? Your login details come by email once you are admitted (for a paid programme, once you have paid).</p>');
 };
 const oldRegister = P.register;
 P.register = async () => {
@@ -68,13 +68,19 @@ P.apply = async pid => {
 <h3 style="margin-top:20px">Your church and ministry</h3>${fld('church', 'Your church', {req: 1})}${fld('pastor_name', 'Your pastor’s name', {req: 1})}${fld('pastor_phone', 'Your pastor’s phone (optional)', {type: 'tel'})}${fld('role_text', 'Your role in church', {req: 1, ph: 'For example usher, cell leader, pastor'})}${sel('years', 'Years serving in ministry', [['', 'Choose'], ...opt(['Less than 1', '1 to 2', '3 to 5', '6 to 10', 'More than 10'])])}
 <h3 style="margin-top:20px">Education</h3>${sel('education', 'Highest education', [['', 'Choose'], ...opt(['Secondary school', 'Diploma or OND', 'Bachelor’s degree', 'Master’s or higher', 'Other'])])}
 <h3 style="margin-top:20px">Programme</h3>${ps.length ? sel('program_id', 'Programme', [['', 'Choose a programme'], ...ps.map(p => [p.id, `${p.title} (${p.fee > 0 ? money(p.fee) : 'Free'})`])], first, {req: 1}) : '<p class="err">No programme is open for applications right now.</p>'}<p class="small muted" id="pnote"></p>${runs ? '<div id="runbox">' + sel('run', 'Intake you want to join (each programme lasts 21 days)', runs.map(r => [r.start, r.label + (r.open ? ' (open now, join by ' + fdate(r.join_until) + ')' : '') + (r.scholarship ? ` | ${r.scholarship.percent}% scholarship` : '')]), '', {req: 1}) + '</div>' : ''}
-<h3 style="margin-top:20px">How you qualify</h3>${sel('route', 'Entry route', [['prerequisite', 'I completed the programme before this one (or this is the first one)'], ['rpl', 'Recognition of Prior Learning (experience, no certificate)']])}<div id="rpl" hidden>${fld('rpl_portfolio', 'Your service and training so far', {area: 1, rows: 3, ph: 'Where you have served, for how long, and any training you have had.'})}<p class="small muted">We will ask for a letter from your pastor or overseer, and you sit a short placement assessment.</p></div>
+<div id="qualify"><h3 style="margin-top:20px">How you qualify</h3>${sel('route', 'Entry route', [['prerequisite', 'I completed the programme before this one (or this is the first one)'], ['rpl', 'Recognition of Prior Learning (experience, no certificate)']])}<div id="rpl" hidden>${fld('rpl_portfolio', 'Your service and training so far', {area: 1, rows: 3, ph: 'Where you have served, for how long, and any training you have had.'})}<p class="small muted">We will ask for a letter from your pastor or overseer, and you sit a short placement assessment.</p></div></div>
 <h3 style="margin-top:20px">Your story</h3>${fld('testimony', 'Why do you want to study?', {area: 1, rows: 3, req: 1})}${sel('heard', 'How did you hear about us?', [['', 'Choose'], ...opt(['WhatsApp', 'My church', 'A friend', 'Facebook or Instagram', 'YouTube', 'Google search', 'Other'])])}
 <div style="margin-top:20px">${chk('confirm', 'I confirm that the information I have given is true.', false, true)}${chk('consent', 'I agree to the <a href="#page/privacy" target="_blank">Privacy Policy</a> and <a href="#page/terms" target="_blank">Terms</a>.', false, true)}</div>${c.turnstile ? `<div class="cf-turnstile" data-sitekey="${esc(c.turnstile)}" style="margin-top:10px"></div>` : ''}
 <p><button class="btn cta">Send my application</button></p></form>
 ${paid.length > ps.length ? `<p class="small">Only the programmes open for applications are listed. Others are opening soon: <a href="#programmes">see all programmes</a> and join a waiting list.</p>` : ''}<p class="small">Already a student? <a href="#login">Log in</a> and apply from your portal. Want to begin free? Choose the free course in the list above. A Pastor with several workers? <a href="#group">Sign them up together</a>.</p>`);
   const note = () => { const p = ps.find(x => x.id == $('#f_program_id').value), n = $('#pnote'), rb = $('#runbox');
-    if (rb) { const free = !!p && !(p.fee > 0); rb.hidden = free; rb.querySelector('select').required = !free; }
+    const free = !!p && !(p.fee > 0);
+    if (rb) { rb.hidden = free; rb.querySelector('select').required = !free; }
+    // the free course: nothing to pay and no entry route, so those parts are not shown
+    const q = $('#qualify'); if (q) q.hidden = free;
+    const pay = document.querySelector('#journey [data-step="3"]'); if (pay) pay.hidden = free;
+    const adm = document.querySelector('#journey [data-step="2"] span'); if (adm) adm.textContent = free ? 'Usually at once for the free course.' : 'Our team reviews your application.';
+    const st = document.querySelector('#journey [data-step="4"] span'); if (st) st.textContent = free ? 'Your login details arrive by email. Your study days start when you choose your password.' : 'Your login details arrive by email.';
     if (n) n.textContent = !p ? '' : [!(p.fee > 0) ? 'The free course has nothing to pay. Your login details come by email when you are admitted.' : '', p.prereq ? `Comes after ${p.prereq}. We check this before admission.` : '', p.require_docs ? 'This programme asks for credentials. We will email you about them.' : ''].filter(Boolean).join(' '); };
   const pr = $('#f_program_id'); if (pr) { pr.addEventListener('change', note); note(); }
   $('#f_route').addEventListener('change', e => { $('#rpl').hidden = e.target.value !== 'rpl'; });
@@ -91,12 +97,12 @@ F.admit = async (d, f) => {
   view(`<h1>Thank you. Your application is in.</h1>${r.free ? '' : journey(r.status === 'approved' ? 3 : 2)}<div class="card">${r.free ? freeThanks(r) : r.status === 'approved'
     ? `<p>You meet the requirements for <b>${esc(r.programme)}</b>, so you are admitted. We have emailed you the prospectus and a private link to pay your tuition.</p><p>As soon as you have paid, your login details for the student portal come to the same email.</p>`
     : `<p>We have emailed you our prospectus. Our admissions team now reviews your application for <b>${esc(r.programme)}</b> and emails you the decision, usually within a few working days.</p>${r.needs_docs ? '<p>This programme asks for credentials. We will tell you by email what to send.</p>' : ''}<p>When you are admitted, we email you a private link to pay. Your login details follow as soon as you have paid.</p>`}
-${r.track ? `<p>Follow your application at any time from <a href="#track/${esc(r.track)}">your private tracking page</a>. The link is also in your email. Keep it to yourself.</p>` : ''}<p class="small muted">Nothing in your inbox after ten minutes? Look in your spam folder, then <a href="#contact">contact us</a>.</p><p><a class="btn" href="#prospectus">Read the prospectus</a> <a class="btn alt" href="#free">Try the free course</a></p></div>`);
+${r.track ? `<p>Follow your application at any time from <a href="#track/${esc(r.track)}">your private tracking page</a>. The link is also in your email. Keep it to yourself.</p>` : ''}<p class="small muted">Nothing in your inbox after ten minutes? Look in your spam folder, then <a href="#contact">contact us</a>.</p><p>${r.free ? '<a class="btn" href="#free">See how the free course works</a>' : '<a class="btn" href="#prospectus">Read the prospectus</a> <a class="btn alt" href="#free">Try the free course</a>'}</p></div>`);
 };
 
 // what a free-course applicant sees after applying (from the form or from a Pastor's invitation)
 const freeThanks = r => r.status === 'approved'
-  ? (r.has_login ? `<p>You are admitted to <b>${esc(r.programme)}</b>. Sign in and start today.</p><p><a class="btn" href="#login">Sign in</a></p>` : `<p>You are admitted to <b>${esc(r.programme)}</b>. There is nothing to pay.</p><p>We have emailed you your login details. Choose your password with the button in that email. Your study days start on the day you choose it, so you lose no time.</p>`)
+  ? (r.has_login ? `<p>You are admitted to <b>${esc(r.programme)}</b>. Sign in and start today.</p><p><a class="btn" href="#login">Sign in</a></p>` : `<p>You are admitted to <b>${esc(r.programme)}</b>. There is nothing to pay.</p><p>We have emailed you your login details.</p><h3>What happens next</h3><ol><li>Open the email <b>Your login details for Church Workers Academy</b>.</li><li>Press <b>Choose my password</b>. The link works once and lasts 14 days.</li><li>Your portal opens. Your study days start that day, so choose it when you are ready to study every day.</li></ol>`)
   : `<p>Our admissions team now reviews your application for <b>${esc(r.programme)}</b> and emails you the decision, usually within a few working days. There is nothing to pay.</p>`;
 const paidThanks = r => r.status === 'approved'
   ? `<p>You are admitted to <b>${esc(r.programme)}</b>.${r.paid ? ' Your place is already paid for. Your login details come to your email.' : ' We have emailed you a private link to pay your tuition. Your login details follow as soon as you have paid.'}</p>`
@@ -202,7 +208,9 @@ P.reset = t => pwForm(t, false);
 P.welcome = t => pwForm(t, true);
 F.reset = async d => {
   if (d.password !== d.password2) throw new Error('The two passwords are different. Please type them again.');
-  await api('reset', 'POST', {token: d.token, password: d.password});
+  const r = await api('reset', 'POST', {token: d.token, password: d.password});
+  // the first password: sign the new student straight in, so the portal opens as the page promised
+  if (d.first && r.email) { try { await api('login', 'POST', {email: r.email, password: d.password}); toast('Password saved. Welcome to your portal.'); location.hash = '#dashboard'; location.reload(); return; } catch {} }
   toast(d.first ? 'Password saved. Log in with your email and new password.' : 'Password saved. Please log in.'); go('login');
 };
 

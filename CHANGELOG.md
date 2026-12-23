@@ -2,6 +2,15 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Free course: a clearer way in
+- The free course page opens with "At a glance": cost, length, what to do each day, exams, deadline, what you receive, the Student Rules, and what you need. The Apply button sits right under it. The figures come from the course's own settings.
+- On the application form, choosing the free course hides the Pay step and the entry route, which do not apply to it.
+- After applying, a free applicant sees three steps: open the login email, choose a password, start.
+- A free applicant admitted at once gets "You are admitted to the free course" instead of "We will email you shortly".
+- Choosing the first password now opens the portal at once, instead of asking the student to log in again.
+- The dashboard counts today among the days left ("7 days left, including today").
+- The login email reminds students to accept the Student Rules.
+
 ### Programme pages: graduation list, wording and small fixes
 - Every paid programme's graduation list now includes accepting the Student Rules and an accepted video review, as the Graduation Requirements policy says.
 - "Lecture ... forum discussion" and "classes" are replaced with how study really works: online, at the student's own times, with questions to the lecturer through Messages.
