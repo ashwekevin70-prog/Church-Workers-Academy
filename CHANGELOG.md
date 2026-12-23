@@ -2,6 +2,14 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### CWS 112 Acceptable and Rewardable Service is loaded
+- Handouts 5 to 8 (Not All Service Is Accepted; Exposing Wrong Motives; Hidden Labour and God's Reward; Be Not Weary in Well Doing), each with three checkpoints and a daily response question, from the Academy's Google Docs.
+- The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.
+- The course assignment is the Motive Audit and Three Corrective Actions (40 marks). The course page carries the full guide, the sample audit, how it is marked, the voice note guide and the checklist.
+- Boxes with a heading (a script for bringing a new idea, if you lead others, when you are carrying too much and the rest) show the heading in bold.
+- The CWS 111 course page shows its sample covenant part by part.
+- Six blog articles now name the first two courses by their new titles. Articles an admin has edited are left alone.
+
 ### CWS 111 Understanding Service in God's House is loaded
 - The Certificate in Ministry Operations has its first full course, from the Academy's Google Docs: four handouts (Called to Serve; Stewards, Not Owners; Pillars in God's House; Learning from Faithful Assistants), each with three checkpoints and a daily response question.
 - The quiz bank has 60 questions. Each student gets 20 in 30 minutes: 5 from each handout, with exactly 2 scenario questions from Handouts 1 to 3 and 1 from Handout 4. True or false questions are supported.

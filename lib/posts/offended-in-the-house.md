@@ -97,7 +97,7 @@ Flourishing comes from being planted. A tree that keeps getting uprooted never b
 
 ## Train Workers Who Stay Planted
 
-This is what we teach at Church Workers Academy. **Principles of Acceptable and Rewardable Service** is part of the [Certificate in Ministry Operations](/programmes), our first programme for every church worker. It deals with right and wrong motives, God's reward system, and guarding your heart against offence and weariness.
+This is what we teach at Church Workers Academy. **Acceptable and Rewardable Service** is part of the [Certificate in Ministry Operations](/programmes), our first programme for every church worker. It deals with right and wrong motives, how God rewards hidden labour, and how to keep going without growing weary.
 
 It takes 21 days, is fully online and needs no previous training. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 

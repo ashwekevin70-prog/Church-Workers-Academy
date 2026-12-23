@@ -133,8 +133,8 @@ At Church Workers Academy, this is exactly where training begins. Our first prog
 
 In 21 days, studying online in your own time, you will cover three courses:
 
-1. **Foundations of Faithful Ministry Service:** from volunteer to faithful kingdom servant, and the heart of a servant.
-2. **Principles of Acceptable and Rewardable Service:** right and wrong motives, God's reward system, and guarding your heart against offence and weariness.
+1. **Understanding Service in God’s House:** God’s call to serve, stewards not owners, from volunteer to Kingdom servant, and learning from faithful assistants.
+2. **Acceptable and Rewardable Service:** service God accepts, exposing wrong motives, God’s reward for hidden labour, and how not to grow weary in well doing.
 3. **Church Order and Attendance Discipline:** the heavenly pattern of order and how to overcome excuses for absence.
 
 Each course is biblical, practical and assessed, so what you learn shows up in how you serve.

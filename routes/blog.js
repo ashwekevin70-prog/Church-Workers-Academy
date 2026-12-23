@@ -256,6 +256,13 @@ export function ensureFirstPost() {
 }
 // earlier versions of seeded articles: a copy still in one of these words is brought up to date; a copy the admin edited is left alone
 const OLD = {
+  // these named the first CMO courses by their old titles (before CWS 111 and CWS 112 were rewritten in December 2026)
+  'young-people-are-workers-now': ['0eecff150b2947c609a93b70f9014da276397140520977d54ee8e778aa04628c'],
+  'qualities-of-a-faithful-church-worker': ['a1994e998408b11bb350f97d05c29f6581483e7818fd29aa68d87da49f4baab7'],
+  'why-god-rejects-some-service': ['94a9ad5b2653b7adeb09b47d086d7c24fd923cabee9c944d2fac7861a4fdaf26'],
+  'your-labour-is-not-in-vain': ['c1f64dcf23e0dcd0da70100d4f9d5e2336a19ecb967423fa4a85519a14ec8f71'],
+  'offended-in-the-house': ['233b0f5c371a9ede6e18d55df951f5b34b5efd2af7bfa7893bacab88a46ec22c'],
+  'from-volunteer-to-faithful-servant': ['bca1ef664be19102662d565caffa9eddaeeeb9703ac4f92801d260827a8381b7'],
   [FIRST.slug]: ['37c52ef631a90ff3896e4a7bda0b4d719e31107bf82f791f7e4f569f44faf70a'],
   // Know Your Church and Pastor before each part ended with the Academy advert, then before parts 2 to 7 had their own intro
   'know-your-church-and-pastor-1-doctrines': ['74bfd7719dbbd76d1e6ebe0629f2f9d0194d2228c569d9207d2ce2503d40f6d2'],

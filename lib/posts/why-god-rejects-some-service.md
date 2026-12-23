@@ -89,7 +89,7 @@ This is not meant to make you afraid. It is meant to make you careful. God wants
 
 ## Train Workers Whose Service Is Accepted
 
-This is what we teach at Church Workers Academy. **Principles of Acceptable and Rewardable Service** is part of the [Certificate in Ministry Operations](/programmes), our first programme for every church worker. It covers right and wrong motives, God's reward system and how to serve in a way God accepts.
+This is what we teach at Church Workers Academy. **Acceptable and Rewardable Service** is part of the [Certificate in Ministry Operations](/programmes), our first programme for every church worker. It covers service that God accepts, how to find and remove wrong motives, how God rewards hidden labour, and how to keep going without growing weary.
 
 It takes 21 days, is fully online and needs no previous training. Not ready yet? Begin with our free course, [Introduction to Serving in the Local Church](/#free).
 
