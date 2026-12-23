@@ -15,8 +15,9 @@ const DAY = 864e5;
 // ---- pace: a gentle target of one course every N days (admin can change N in Settings) ----
 export const paceDays = () => intOr(setting('pace_days', '14'), 14, 3, 60);
 // The day each course should be finished by, spread evenly over the student's 21-day intake (shown on the dashboard as the study plan).
-// The window a student's pace is measured in: their intake, or for the free course (which has no intakes) their own 21 days from
-// the day they started. The free course is never closed at the end of its window; the window only sets the study plan and the pace.
+// The window a student's pace is measured in: their intake, or for the free course (which has no intakes) their own days from the day
+// they started. A programme with its own window in its rules (the free course: 7 days) closes at the end of it; FREE_DAYS is only a
+// fallback for a free programme with no window set.
 export const FREE_DAYS = 21;
 export function windowOf(e) {
   if (!e) return null;

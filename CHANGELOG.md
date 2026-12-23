@@ -2,6 +2,11 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### The free course: pass mark and exam notes
+- The free course's exam result now says "Passed" or "Not yet passed". Before, a student who scored 75% failed (85% is needed) but was told "Credit".
+- The Assessment policy no longer lists grade bands of 60, 70 and 80 percent for the free course. It now gives the 85 percent pass mark, the retake rule and "no grades". The free course no longer adds to the cumulative GPA, since it counts towards no qualification.
+- The FREE 101 exam note now gives the time limit and the retake rule, like the other four courses.
+
 ### Every certificate signed by Kevin Ashwe
 - Every certificate now carries Kevin Ashwe's own signature, built into the site, above his name. It is there from the moment a certificate is issued, with nothing to upload.
 - The new design is the only certificate design. The old layout, the certificate background upload and the old title and wording settings are removed, and any signature uploaded before is cleared. The free programme always gives a Certificate of Attendance and every other programme a Certificate of Completion.

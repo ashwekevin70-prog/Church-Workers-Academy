@@ -10,7 +10,7 @@ import {donatePurposes} from './site.js';
 import {pageInfo, renderPage} from '../lib/pages.js';
 import {logEvent, logOnce} from '../lib/activity.js';
 import {autoApprove, sendReceived, alertAdmins, approve} from '../lib/admissions.js';
-import {examLive, instalmentsOn, firstPart, gradeOf, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, moduleBlock, courseScore, assignmentsOf, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, paidUsd, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
+import {examLive, instalmentsOn, firstPart, gradeOf, examOnlyGrade, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, moduleBlock, courseScore, assignmentsOf, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, paidUsd, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
 
 import {graduationStatus} from './academic.js';
 import {runsOn, upcomingRuns, findRun, runState, runLabel, todayISO, classesLine} from '../lib/runs.js';
@@ -274,7 +274,7 @@ export default function (r) {
     logEvent(c.u, 'exam', `${m.title}: ${pct}%`, {ref: 'module:' + m.id, ip: c.ip});
     const examMax = m.grading === 'exam_only' ? 100 : MARKS.exam;
     const mustPass = m.grading !== 'exam_only' || LC({id: m.program_id}).exam_pass;
-    return {pct, passed: mustPass ? pct >= m.pass_mark : true, pass_mark: mustPass ? m.pass_mark : null, marks: Math.round(pct * examMax) / 100, max: examMax, grade: m.grading === 'exam_only' ? (gradeOf(pct).gp ? gradeOf(pct) : {letter: 'Keep studying', gp: 0}) : undefined, left: max - n - 1, pass_mark: m.pass_mark, wrong: pct >= m.pass_mark ? [] : wrongQuestions(raw, answers), late};
+    return {pct, passed: mustPass ? pct >= m.pass_mark : true, pass_mark: mustPass ? m.pass_mark : null, marks: Math.round(pct * examMax) / 100, max: examMax, grade: m.grading === 'exam_only' ? examOnlyGrade(pct, m.pass_mark) : undefined, left: max - n - 1, pass_mark: m.pass_mark, wrong: pct >= m.pass_mark ? [] : wrongQuestions(raw, answers), late};
   });
   r('POST', 'learn/submit', 'any', c => {
     throttle('sb:' + c.u.id, 20, 3600e3);
