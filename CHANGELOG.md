@@ -2,6 +2,12 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### CWS 114 Understanding Spiritual Gifts for Service is loaded
+- A new fourth course in the Certificate in Ministry Operations: Handouts 13 to 16 (The Divine Source of Gifts; Kinds of Gifts and What They Are For; Discovering Your Gift and Your Place of Service; Stirring, Growing and Using Your Gift), each with three checkpoints and a daily response question.
+- The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.
+- The course assignment is the Gifts and Placement Worksheet (40 marks), with the full guide, the sample worksheet, the voice note guide and the checklist on the course page.
+- The programme now reads CWS 111-114, 4 courses and 12 credit units, and its graduation requirements say all 4 courses.
+
 ### CWS 113 Understanding Your Local Church is loaded
 - Handouts 9 to 12 (What the Church Is; No Christian Walks Alone; Heaven's Embassy: Oversight and the Pastor's Office; Vision, Structure and the Traditions of the House), each with three checkpoints and a daily response question, from the Academy's Google Docs.
 - The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.
