@@ -1,0 +1,365 @@
+# CWS 122 quiz bank, from the Google Doc "CWA CWS 122 Quiz Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout, so each sitting takes 5 from each; "@scenarios:" is exactly how many of those 5 are scenarios.
+
+@group: Handout 47
+@scenarios: 2
+
+1 B In 1 Chronicles 9:28, the Levites brought the ministering vessels "in and out by tale." What does this teach a worker preparing for duty?
+A Tell stories to the team while you set up the hall
+B Check your equipment before duty and check it back after, so that nothing in God's house goes missing
+C Only senior workers should be allowed to touch equipment
+D Equipment should be bought new for every major programme
+
+2 D What does the phrase "for all manner of measure and size" (1 Chronicles 23:29) teach about preparation?
+A Workers should be chosen by their height and build
+B Every department must have the same number of workers
+C The Levites were mainly responsible for building the temple walls
+D God's house has standards, and a worker prepares to the standard set, not anyhow
+
+3 C In Luke 12:35, what did "let your loins be girded about" mean in the time of Jesus?
+A Wear the department uniform on special Sundays only
+B Fast before every important duty
+C Tuck your long robe into your belt so you are ready to work or move
+D Stand still at the door until the Pastor arrives
+
+4 A Why does Handout 47 point out that the unprepared servant in Luke 12:47 "prepared not himself, neither did according to his will"?
+A Because failure to prepare comes before failure to obey; preparation is part of obedience
+B Because preparation matters only for leaders, not for ordinary workers
+C Because God punishes workers who arrive a few minutes late
+D Because the servant did not know his lord's will
+
+5 B Which list gives the Five Preparations taught in Handout 47?
+A Prayer, fasting, giving, singing and reading
+B Spirit, body, dress, tools and knowledge
+C Arrive, pray, brief, set up and serve
+D Hear, clarify, write, do and report back
+
+6 A What does the bronze laver of Exodus 30:19-20 teach about preparing your spirit for duty?
+A Come to God's service clean: confess and settle what needs settling before you serve
+B Every worker must wash the church floor before service
+C Only priests are allowed to serve in the Local Church today
+D Washing your hands is enough preparation for duty
+
+7 C What did Jonathan's words in 1 Samuel 14:29-30 teach about preparing your body?
+A Workers should never fast before Sunday duty under any circumstances
+B Saul's oath was a good example of spiritual preparation
+C A faint, hungry worker serves with less strength; rest and eat before a long duty
+D Food should be shared among workers during the sermon
+
+8 B According to Handout 47, a worker with a fever or something that could spread to children should come to duty anyway, because faithfulness means never missing a duty.
+A True
+B False
+
+9 C What does "Alas, master! for it was borrowed" (2 Kings 6:5) teach about the tools used in God's house?
+A Workers should buy their own tools so they do not have to borrow
+B Lost equipment will always be recovered by a miracle
+C They are not yours; treat them with care as borrowed things and report any loss or damage
+D Tools should be lent freely to members for personal use
+
+10 A Which is the correct order of the Sunday Rhythm?
+A Arrive, pray, brief, set up, serve, hand over, close down, debrief, report
+B Pray, arrive, set up, brief, serve, report, debrief, close down, hand over
+C Arrive, set up, serve, pray, brief, hand over, report, debrief, close down
+D Brief, arrive, pray, serve, set up, close down, hand over, report, debrief
+
+11 C* It is Saturday night. Brother Kunle sees in the department group that tomorrow is a dedication Sunday with a guest minister, and that ushers should wear white. His white shirt is unwashed. What should he do?
+A Come in his usual clothes, since dress is not about style
+B Stay at home because he is not properly dressed
+C Prepare tonight: wash or find a suitable white shirt, read the rest of the message, and ask his head tonight if anything is unclear
+D Ignore the message because it came late on Saturday
+
+12 D* At the briefing, the head usher mentions that today the front two rows on the left are reserved for the dedication families. Sister Amaka is posted on the left aisle. What should she do at the briefing?
+A Wait until the service starts to ask which rows were meant
+B Leave the briefing early to start seating people
+C Assume it is the same as last week and not note anything
+D Listen for what is different, note her post and the reserved rows, ask if anything is unclear, then go to her post
+
+13 A* Brother Dapo arrives 20 minutes late because his car broke down, and the doors open in 10 minutes. His area is not set up. What is the best response?
+A Tell his head at once, then do the essentials that protect people first (fire exits, first aid box, children's sign-in) and never skip a safety step
+B Set up the decorations first so the hall looks ready
+C Quietly take a seat in the congregation since he is late anyway
+D Rush through set-up and skip checking the fire exits to save time
+
+14 B* Sister Zainab, a children's teacher, finishes setting up her room ten minutes before the doors open. What should she do next, according to Handout 47?
+A Wait for her head to come and check whether she is ready
+B Report "ready" to her head, and tell her head at once of anything that could not be made ready
+C Leave the room and go to the main hall for worship
+D Begin rearranging other departments' areas while she waits
+
+15 D* During worship, an usher at the side door sees that the welcome desk across the hall has no one at it. What should the usher do?
+A Leave the side door unattended and go to run the welcome desk
+B Ignore it because it is not their department
+C Announce the problem to the people nearby
+D Stay at their own post and tell their leader or the welcome team about the gap
+
+@group: Handout 48
+@scenarios: 2
+
+16 D What does "they filled them up to the brim" (John 2:7) teach about carrying out instructions?
+A Always do more than you are asked, even if it means changing the instruction
+B Servants should taste what they carry before taking it to a leader
+C Instructions should be carried out only when they make sense to you
+D Do the instruction fully, not halfway, even when it is heavy and repetitive
+
+17 D In John 2:9, who knew where the wine had come from?
+A The governor of the feast
+B The bridegroom
+C The guests at the wedding
+D The servants which drew the water
+
+18 D Which question did Abraham's servant ask before he set out (Genesis 24:5)?
+A How much will I be paid for this journey?
+B May I choose a wife for Isaac from the Canaanites?
+C Can someone else go in my place?
+D What if the woman will not be willing to follow me; must I bring your son back there?
+
+19 A What did Abraham's servant say when food was set before him in Laban's house (Genesis 24:33)?
+A I will not eat, until I have told mine errand
+B I am too tired to speak until I have eaten
+C Let me rest ten days before I tell you why I came
+D I will eat first and explain tomorrow
+
+20 A Which are the five steps for any instruction taught in Handout 48?
+A Hear, clarify, write, do, report back
+B Listen, empathise, apologise, resolve, note
+C Arrive, pray, brief, set up, serve
+D Hear, decide, delegate, check, forget
+
+21 D What does the second son in Matthew 21:28-31 ("I go, sir: and went not") teach?
+A Saying no to a leader is always worse than not doing the task
+B Only the first son was respectful to his father
+C Workers should never answer a leader with "I go, sir"
+D A polite, quick yes is not obedience; obedience is doing it
+
+22 C In 1 Samuel 15, what did Saul do with the instruction to utterly destroy Amalek?
+A He refused to go to battle at all
+B He carried out every part of it exactly as Samuel said
+C He destroyed what was vile and spared Agag and the best, then reported that he had performed the commandment
+D He destroyed the best and kept only what was vile
+
+23 C What does "to obey is better than sacrifice" (1 Samuel 15:22) mean on a service day?
+A Workers should stop giving offerings and only obey instructions
+B Sacrifice is never pleasing to God
+C Good extras a worker enjoys do not replace the task they were actually given
+D Leaders should be obeyed even when they ask for sin
+
+24 B What did the centurion mean when he said "I am a man under authority, having soldiers under me" (Matthew 8:9)?
+A He was too important to obey anyone
+B His authority to give instructions came from living under authority himself
+C He wanted Jesus to come to his house to prove His power
+D Soldiers should obey only officers they like
+
+25 A According to Exodus 39:43, Moses looked upon all the work and, when it had been done as the LORD commanded, he blessed the workers.
+A True
+B False
+
+26 A* The head usher tells Brother Musa, "Close the doors at the start of the sermon." There are three doors. What should Musa do first?
+A Ask which doors and whether anyone should stay at them, then repeat the instruction back
+B Close all three doors and lock them
+C Close whichever door is nearest to him
+D Wait to see what the other ushers do
+
+27 C* Sister Efe was asked to call five new visitors this week. She reached three; two numbers did not go through. What should she report?
+A "Done," since she made the calls
+B Nothing, until she has reached all five
+C "I reached three. Two numbers did not go through; I will try again tomorrow and let you know by evening."
+D "The numbers were wrong," and close the matter
+
+28 D* A worker is told by one leader to keep a row for the choir, and a few minutes later another leader tells him to seat members there. What should he do?
+A Follow whichever leader is more senior in age
+B Follow the second instruction because it came last, without saying anything
+C Tell the members that the leaders cannot agree
+D Politely tell the second leader about the first instruction, and if they still differ, ask his head of department which to follow
+
+29 B* A worker in the offering team is told by someone senior, "Count this alone quickly and do not record it tonight." What should the worker do?
+A Obey, because the person is senior
+B Respectfully decline, keep the two-person count and recording rule, and refer it at once to the head of finance or the Pastor
+C Count it alone but record it the next day
+D Discuss the instruction in the department group chat
+
+30 B* A member insists on sitting in the row reserved for elderly members, saying, "I know the Pastor." What should the usher say?
+A "Since you know the Pastor, you can sit there."
+B "I understand. I have been asked to keep these seats for our elderly members. Let me find you a very good seat just here."
+C "Can't you read the sign? Move."
+D Nothing, and let the member sit there to avoid a scene
+
+@group: Handout 49
+@scenarios: 2
+
+31 A What does Meshullam repairing "over against his chamber" (Nehemiah 3:30) teach?
+A No role is too small to be assigned and finished; even someone with only a room built his section
+B Only people with large houses were allowed to build
+C Meshullam refused to build because he had no house
+D Rooms were more important than walls in Nehemiah's day
+
+32 D Which of these is one of the four lessons Pastor Kevin Ashwe draws from Nehemiah 3?
+A Every builder chose any section they liked
+B The priests supervised everyone and built nothing themselves
+C The wall was built mainly by hired workers from outside
+D Visible boundaries: each group could see where its work ended and the next began
+
+33 A Which list gives the eight parts of a job description in Pastor Kevin Ashwe's template?
+A Role title, purpose, reports to, main duties, time commitment, standards, reports, limits of authority
+B Name, age, salary, title, office, phone, email, signature
+C Vision, mission, values, budget, rota, uniform, prayers, rewards
+D Hear, clarify, write, do, report back, debrief, close down, follow up
+
+34 D According to Trained to Serve, which of these is one of the three checks a worker should make on their own job description?
+A Does it give me more authority than my teammates?
+B Is my title better than last year's?
+C Can I change my limits when I am under pressure?
+D Am I actually doing what it says?
+
+35 C What does "according to the writing of David" (2 Chronicles 35:4) show about how the Levites served?
+A They could serve only if they were able to read
+B They were told to write a new procedure for every feast
+C They followed written procedures handed down, which is what an SOP is
+D David wrote songs for them to sing at every gate
+
+36 B What does Saul's statement "I forced myself therefore, and offered a burnt offering" (1 Samuel 13:12) teach about limits?
+A A worker may do the leader's part whenever the leader is late
+B Pressure is not permission; if you must force yourself past a limit, stop and wait or refer
+C Saul was right to act because the people were scattering
+D Limits apply only when there is no pressure
+
+37 B What are the five marks of a good report taught in Handout 49?
+A Long, detailed, private, positive and polite
+B Factual, short, timely, specific and honest
+C Spiritual, encouraging, brief, signed and stamped
+D Accurate, anonymous, delayed, general and kind
+
+38 A How did the ten spies' "evil report" (Numbers 13:32-33) go wrong?
+A It began with facts, then mixed in fear, exaggeration and feelings presented as facts
+B It was too short and left out the giants
+C It praised the land too highly
+D It was given only to Moses and not to the people
+
+39 B According to Handout 49, a child's disclosure of harm should be written in the general duty report so that the whole department knows about it.
+A True
+B False
+
+40 B What does 2 Chronicles 35:15 teach about teamwork on duty?
+A The porters left their gates to help the singers
+B The porters kept their gates because the Levites prepared for them; departments keep their posts by serving one another
+C Each department should work alone without depending on others
+D Singers were more important than porters at the Passover
+
+41 B* Write the strong version of this report line: "The mic was bad." Which is best?
+A "The media team did not do their job today."
+B "The lapel microphone cut out three times during the sermon. Battery was replaced at 9:15 a.m."
+C "The mic was very, very bad."
+D "There were some sound issues as usual."
+
+42 C* First service is ending. Brother Tobi has been at the main door. A lady has asked to see the Pastor after service, and the right-side door does not close fully. His replacement has not arrived yet. What should he do?
+A Leave the post and text the replacement the details
+B Hand over only the attendance figure and go
+C Stay at his post until the next person arrives, then hand over what happened, what is open, equipment status, special instructions and who to contact
+D Ask a member to stand at the door until the replacement comes
+
+43 B* The head of children's ministry is late. Parents are queuing, and only one adult is in the children's room. A father says, "Just take my child; I'm in a hurry." What should the worker do?
+A Take the child, since the father gave permission
+B Keep the two-adult rule and the sign-in procedure; wait for or call another adult and the head rather than take the child alone
+C Sign the child in without a tag to save time
+D Send the father to leave the child in the main hall
+
+44 C* Sister Ifeoma is moving to another city next month and will leave the media department. What is the best way to hand over her role?
+A Keep the contact list so she can help remotely when needed
+B Stop coming quietly once she starts packing
+C Tell her head early, write a handover note (duties, procedures, contacts, equipment, open matters, lessons), return all keys and equipment, and keep back nothing the next person needs
+D Show the new person only the tasks she enjoyed
+
+45 D* An usher and a greeter keep disagreeing at the door about who should take first-time visitors to the welcome desk. What should the usher do?
+A Argue it out with the greeter at the door until it is settled
+B Complain about the greeters in the workers' group chat
+C Stop pointing out first-time visitors to anyone
+D Raise it with his own head of department, who will take it to the other head; do not fight it out on duty
+
+@group: Handout 50
+@scenarios: 1
+
+46 A What did Jesus mean by "My meat is to do the will of him that sent me, and to finish his work" (John 4:34)?
+A Doing and finishing the Father's work nourished and strengthened Him
+B He was not hungry because He had already eaten
+C Finishing work is a heavy burden every worker must carry
+D His disciples had failed to bring Him any food
+
+47 A In John 17:4, Jesus said "I have finished the work which thou gavest me to do." What does "which thou gavest me" teach a worker?
+A Finish the work you were given, not every possible work
+B Take on every task you see in the Church
+C Only Pastors are given work by God
+D Work is finished when you feel tired
+
+48 C What does the Greek word *tetelestai* ("It is finished," John 19:30) suggest?
+A Almost done, with a little left for others
+B Given up because the task was too hard
+C Completed and standing completed, a word used for a debt paid in full
+D Postponed until a later time
+
+49 D What does "fulfil" (*pleroo*) mean in Colossians 4:17, "take heed to the ministry which thou hast received in the Lord, that thou fulfil it"?
+A To feel fulfilled and happy in your ministry
+B To find a better ministry than the one you received
+C To announce your ministry to the Church
+D To fill it up to the full: to do the whole of it, to the end
+
+50 C What did Nehemiah do after the wall was finished (Nehemiah 7:1-3)?
+A He held a feast and sent everyone home
+B He went back to Persia at once
+C He set up the doors, appointed porters, singers and Levites, and arranged when the gates opened and the watches
+D He began building a second wall
+
+51 B What does "Gather up the fragments that remain, that nothing be lost" (John 6:12) teach about tasks?
+A Food should never be shared with large crowds
+B The last part of a task, the close-down, matters to the Lord
+C Leftovers should be given only to the disciples
+D Miracles do not need any follow-up
+
+52 B According to Exodus 40:33-34, what happened after "Moses finished the work"?
+A The people began to murmur against Moses
+B A cloud covered the tent and the glory of the LORD filled the tabernacle
+C Moses took a long rest from all work
+D The workers were told to start again
+
+53 D What are the three debrief questions taught in Handout 50?
+A Who was late? Who was absent? Who should be corrected?
+B How many came? How much was given? When do we close?
+C Who did well? Who failed? Who should be removed?
+D What went well? What did not go well? What will we do differently next time?
+
+54 B According to Handout 50, the crown of righteousness in 2 Timothy 4:8 is only for apostles like Paul.
+A True
+B False
+
+55 A Samuel finished his season of leadership by inviting the people to say whose ox or ass he had taken, offering to restore anything he owed (1 Samuel 12:3).
+A True
+B False
+
+56 A* The service has ended. Brother Kunle's part of the duty is done, and his friends are leaving. The hall still needs chairs stacked, lights switched off and lost property collected. What should he do?
+A Stay for close-down, help pack away and do or confirm the last-out check, then join the debrief
+B Leave with his friends, since his part is done
+C Switch off the lights while people are still packing so everyone leaves
+D Leave the work for the next team on Wednesday
+
+57 B* After service, a visitor asked Sister Amaka for prayer and a call this week. Amaka is not in the follow-up team. What should she do before she leaves?
+A Remember it and call when she has time
+B Write it down and hand it to the follow-up or prayer team by role, or report it to her head
+C Do nothing, because it is not her department
+D Post the visitor's request in the general workers' group
+
+58 C* At the debrief, a worker begins, "Brother X is always late and lazy." What does Handout 50 say debriefs should do instead?
+A Let everyone add their own complaints about Brother X
+B Remove Brother X from the rota immediately
+C Speak about actions, not people: no blaming and no gossip, with the aim to improve, not to accuse
+D End the debrief without prayer
+
+59 A* Brother Musa has started three projects in his department this year and finished none. What is the best advice from Handout 50?
+A Count the cost before saying yes, and for each unfinished task decide with his head to finish it, hand it over or be released properly
+B Start a fourth project to show his commitment
+C Leave them unfinished, since starting shows willingness
+D Quietly stop serving so nobody notices
+
+60 C* Sister Efe will step down from the children's ministry for six months because of a new baby. What should she do?
+A Stop coming without telling anyone
+B Keep the children's register at home until she returns
+C Tell her head early and agree the timing, hand over every open task, return keys and records, and stay planted in the Church
+D Ask a friend to take her place without telling the head

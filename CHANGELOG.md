@@ -2,6 +2,13 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### CWS 122 How to Serve in God's House is loaded: the CMO is complete
+- The twelfth and last course of the Certificate in Ministry Operations: Handouts 47 to 50 (Preparing for Duty; Taking and Carrying Out Instructions; Reporting, Handover and Teamwork on Duty; Finishing Tasks Well), each with three checkpoints and a daily response question.
+- The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.
+- The assignment (My Duty Portfolio, 40 marks) is due by the last day of the intake, not 14 days after Handout 50. Its "took part in the forum" checklist line is left out, and so is "forum participation" in the programme weighting in Handout 50.
+- Handouts 24, 32 and 46 still said their assignments were "due 14 days after this handout". They now match their assignment pages, on the site too, wherever staff have not edited the sentence.
+- The programme now reads CWS 111-122, 12 courses and 36 credit units, with 5 handouts a day.
+
 ### See it as a student
 - Academics > Courses (Teaching > Courses for a lecturer) has a **See it as a student** button on each programme. It moves you into your own practice student account, enrolled free in that programme with no intake dates, so you meet the dashboard, the course path, the handouts, the locks, the daily limits, the checkpoints and the quiz exactly as a student does.
 - A red bar stays at the top of every page while you are in it, with **Back to staff**, which returns you to your own account without signing in again.
