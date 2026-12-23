@@ -456,3 +456,5 @@ h1.htitle{color:var(--hblue-ink)}
 .lcreply{border-left:3px solid var(--pri);background:var(--sky);padding:8px 12px;margin:10px 0;border-radius:0 8px 8px 0}
 .lcreply p{margin:0 0 4px}
 .lcreplyf{margin-top:10px}.lcreplyf summary{cursor:pointer;font-weight:600;color:var(--pri);min-height:44px;display:flex;align-items:center}
+#pvbar{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;padding:8px 16px;background:var(--burg);color:#fff;font-weight:600;font-size:.95rem}
+#pvbar .btn{background:#fff;color:var(--burg);border-color:#fff}

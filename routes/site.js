@@ -73,8 +73,8 @@ export function homeFigures(fresh = false) {
   if (!fresh && setting('show_figures', '1') !== '1') return [];
   if (fresh || !figCache.v || Date.now() - figCache.t > 600e3) {
     figCache = {t: Date.now(), v: {
-      students: get("SELECT COUNT(DISTINCT e.user_id) AS n FROM enrollments e JOIN users u ON u.id=e.user_id WHERE e.status IN ('active','completed') AND u.role='student' AND u.removed_at IS NULL").n,
-      countries: get("SELECT COUNT(DISTINCT lower(trim(u.country))) AS n FROM enrollments e JOIN users u ON u.id=e.user_id WHERE e.status IN ('active','completed') AND u.role='student' AND u.removed_at IS NULL AND trim(COALESCE(u.country,''))<>''").n,
+      students: get("SELECT COUNT(DISTINCT e.user_id) AS n FROM enrollments e JOIN users u ON u.id=e.user_id WHERE e.status IN ('active','completed') AND u.role='student' AND u.preview_of IS NULL AND u.removed_at IS NULL").n,
+      countries: get("SELECT COUNT(DISTINCT lower(trim(u.country))) AS n FROM enrollments e JOIN users u ON u.id=e.user_id WHERE e.status IN ('active','completed') AND u.role='student' AND u.preview_of IS NULL AND u.removed_at IS NULL AND trim(COALESCE(u.country,''))<>''").n,
       graduates: get("SELECT COUNT(DISTINCT user_id) AS n FROM certificates WHERE status='valid'").n}};
   }
   const v = figCache.v, label = {students: 'students enrolled', countries: 'countries', graduates: 'graduates with a certificate'};

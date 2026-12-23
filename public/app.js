@@ -99,6 +99,7 @@ Object.assign(CWA, {humanBox, humanLoad, api, view, toast, modal, closeModal, fl
 const STAFFP = new Set(['staff', 'applications', 'students', 'student', 'grading', 'announce', 'manage', 'lecturers', 'academic', 'runs', 'readiness', 'backups', 'content', 'payments', 'settings', 'audit', 'inbox', 'questions', 'codes', 'scholarships', 'behind', 'tmadmin', 'director', 'exams', 'exam', 'site', 'shop', 'donations', 'studentact', 'blogadmin', 'waitlistadmin', 'reviewsadmin', 'suggestadmin', 'visitors', 'lcadmin', 'lcmod', 'lcrecord', 'lccourses', 'lcview', 'assistadmin']);
 let staffReady = null;
 const loadStaff = () => staffReady || (staffReady = new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/staff.js'; s.onload = ok; s.onerror = () => no(new Error('Could not load the staff tools')); document.head.appendChild(s); }));
+A.pvback = async () => { try { await api('preview/back', 'POST'); } catch (e) { toast(e.message, true); await refreshMe(); location.hash = '#login'; return; } await refreshMe(); location.hash = '#lccourses'; };
 async function refreshMe() { try { user = await api('me'); } catch { user = null; } chrome(); }
 CWA.refreshMe = refreshMe;
 CWA.reloadConfig = async () => { try { cfg = await api('config'); } catch {} chrome(); };
@@ -107,6 +108,10 @@ const need = () => { if (user) return true; try { sessionStorage.next = location
 
 function chrome(cur) {
   cur = cur || (location.hash.slice(1) || 'home').split('/')[0];
+  // the student view: a lecturer or admin inside their practice student account sees this bar on every page
+  let pv = $('#pvbar');
+  if (user && user.preview_of) { if (!pv) { pv = document.createElement('div'); pv.id = 'pvbar'; pv.setAttribute('role', 'status'); pv.innerHTML = '<span>You are seeing the portal as a student. Nothing you do here reaches real students.</span><button class="btn sm" data-act="pvback">Back to staff</button>'; document.body.prepend(pv); } }
+  else if (pv) pv.remove();
   let items;
   const G = (label, list) => ({label, list});   // a drop-down group of links
   if (user && user.role === 'director') {

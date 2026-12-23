@@ -4,7 +4,9 @@ import {get, all, run} from '../lib/db.js';
 import {programFacts, bad, v, isEmail, esc, authUser, setting, hashPw, checkPw, needsRehash, sign, cookieFor, clearCookie, dropUser, makeToken, useToken, throttle, hit, safeEq, adminPath, totp, totpOk, totpStep, b32enc, Raw, intOr, BASE, now, audit, botCheck, mailOk} from '../lib/core.js';
 import {mailEnabled, notify} from '../lib/mail.js';
 import {vapidPublic} from '../lib/push.js';
-import {paystackOn, devPay, payCurrency, ngnRate, isAlumni, boardWhere, isStudent, instalmentsOn, POLICY, publicRuns} from '../lib/domain.js';
+import {paystackOn, devPay, payCurrency, ngnRate, isAlumni, boardWhere, isStudent, instalmentsOn, POLICY, publicRuns, canProg, newEnrollment} from '../lib/domain.js';
+import {SECURE} from '../lib/core.js';
+import {PREVIEW_MAIL} from '../lib/mail.js';
 import crypto from 'node:crypto';
 import {startSession, logEvent} from '../lib/activity.js';
 import {siteInfo} from './site.js';
@@ -18,8 +20,9 @@ const publicCache = new Map();
 export const cached = (k, ms, fn) => { const c = publicCache.get(k); if (c && Date.now() - c.t < ms) return c.v; const val = fn(); publicCache.set(k, {v: val, t: Date.now()}); return val; };
 export const bust = () => publicCache.clear();
 
+const staffCookie = (tok, age) => `cwa_staff=${tok}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${age}${SECURE ? '; Secure' : ''}`;
 export function meOf(id) {
-  const u = get('SELECT id,name,known_as,email,role,email_verified,phone,country,church,bio,email_optin,board_seen,totp_on,student_no FROM users WHERE id=?', id);
+  const u = get('SELECT id,name,known_as,email,role,email_verified,phone,country,church,bio,email_optin,board_seen,totp_on,student_no,preview_of FROM users WHERE id=?', id);
   const alumni = isAlumni(id), student = isStudent(id);
   const staff = u.role !== 'student';
   const unread = staff ? 0 : get(`SELECT COUNT(*) AS n FROM announcements a WHERE a.id>? AND ${boardWhere}`, u.board_seen, +student, +alumni, id).n;
@@ -85,7 +88,28 @@ export default function (r) {
     if (!hit('adm:' + c.ip, 30, 3600e3) || !safeEq(c.p[0], adminPath())) bad('Not found', 404);
     return doLogin(c, ['admin'], {ipMax: 8, emailMax: 8, lockMin: 30});
   });
-  r('POST', 'logout', null, c => { if (c.u) logEvent(c.u, 'logout', '', {ip: c.ip}); c.headers['Set-Cookie'] = clearCookie(); return {ok: true}; });
+  r('POST', 'logout', null, c => { if (c.u) logEvent(c.u, 'logout', '', {ip: c.ip}); c.headers['Set-Cookie'] = [clearCookie(), staffCookie('', 0)]; return {ok: true}; });
+  // See it as a student: a lecturer or admin moves into their own practice student account, enrolled free in the programme
+  // chosen, with no intake dates, so they meet every page, lock and checkpoint as a student does. Their staff sign-in is
+  // kept in a second cookie, and preview/back returns to it. No mail is ever sent to the practice account.
+  r('POST', 'preview/start', ['lecturer', 'admin'], c => {
+    const prog = get('SELECT * FROM programs WHERE id=?', Number(c.b.program_id)); if (!prog) bad('Choose a programme', 404);
+    if (!canProg(c.u, prog.id)) bad('This programme is not open to your account.', 403);
+    const email = `preview-${c.u.id}${PREVIEW_MAIL}`;
+    if (!get('SELECT id FROM users WHERE email=?', email)) run("INSERT INTO users(name,email,role,email_verified,consent_at,preview_of) VALUES(?,?,'student',1,CURRENT_TIMESTAMP,?)", `${c.u.name} (student view)`, email, c.u.id);
+    const s = get('SELECT id,token_ver,role FROM users WHERE email=? AND preview_of=?', email, c.u.id); if (!s) bad('The student view could not be opened.', 409);
+    if (!get("SELECT 1 AS ok FROM enrollments WHERE user_id=? AND program_id=? AND status IN ('active','completed')", s.id, prog.id)) newEnrollment(s.id, prog, true, 'Student view for staff', null);
+    const m = /(?:^|;\s*)cwa=([^;]+)/.exec(c.req.headers.cookie || '');
+    c.headers['Set-Cookie'] = [cookieFor(sign(s), 'student'), staffCookie(m[1], 8 * 3600)];
+    logEvent(c.u, 'student_view', prog.title, {ip: c.ip});
+    return {ok: true};
+  });
+  r('POST', 'preview/back', null, c => {
+    const m = /(?:^|;\s*)cwa_staff=([^;]+)/.exec(c.req.headers.cookie || ''), staff = m && authUser({headers: {cookie: 'cwa=' + m[1]}});
+    if (!staff || staff.role === 'student' || (c.u && c.u.preview_of !== staff.id)) bad('Please sign in again.', 401);
+    c.headers['Set-Cookie'] = [cookieFor(m[1], staff.role), staffCookie('', 0)];
+    return {ok: true, role: staff.role};
+  });
   r('POST', 'logout-all', 'any', c => { run('UPDATE users SET token_ver=token_ver+1 WHERE id=?', c.u.id); dropUser(c.u.id); c.headers['Set-Cookie'] = clearCookie(); return {ok: true}; });
   r('GET', 'me', 'any', c => meOf(c.u.id));
   r('PUT', 'me', 'any', c => {

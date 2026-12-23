@@ -2,6 +2,12 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### See it as a student
+- Academics > Courses (Teaching > Courses for a lecturer) has a **See it as a student** button on each programme. It moves you into your own practice student account, enrolled free in that programme with no intake dates, so you meet the dashboard, the course path, the handouts, the locks, the daily limits, the checkpoints and the quiz exactly as a student does.
+- A red bar stays at the top of every page while you are in it, with **Back to staff**, which returns you to your own account without signing in again.
+- Each staff member has one practice account, kept between visits. It gets no email, and it is left out of the student list, the student counts and the home page figures.
+- A lecturer can only open the programmes they teach.
+
 ### CWS 121 Serving People Well is loaded, and the Diploma moves to CWS 125-128
 - An eleventh course in the Certificate in Ministry Operations: Handouts 43 to 46 (Every Person Is Someone God Sent; First Impressions and Courtesy; Patience and Handling Complaints; Difficult People, Grief and Joy), each with three checkpoints and a daily response question.
 - The 60-question quiz bank: 20 per sitting in 30 minutes, 5 from each handout, exactly 7 scenario questions.

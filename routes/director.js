@@ -14,7 +14,7 @@ const sum = (rows, key = 'n') => rows.reduce((t, r) => t + (Number(r[key]) || 0)
 
 export function overview() {
   const t = {
-    students: get("SELECT COUNT(*) AS n FROM users WHERE role='student' AND active=1").n,
+    students: get("SELECT COUNT(*) AS n FROM users WHERE role='student' AND active=1 AND preview_of IS NULL").n,
     active: get("SELECT COUNT(*) AS n FROM enrollments WHERE status='active'").n,
     graduates: get("SELECT COUNT(DISTINCT user_id) AS n FROM certificates WHERE status='valid'").n,
     certificates: get("SELECT COUNT(*) AS n FROM certificates WHERE status='valid'").n,
@@ -35,7 +35,7 @@ export function overview() {
   const out_ = get("SELECT COALESCE(SUM((p.fee*v.percent+99)/100),0) AS n FROM vouchers v JOIN programs p ON p.id=v.program_id WHERE v.status='unused'").n;
   const fund = {purpose: fundPurpose, raised, awarded: award, balance: raised - award, codes_outstanding: out_, requests_waiting: get("SELECT COUNT(*) AS n FROM scholarship_requests WHERE status='pending'").n};
   const ms = months(12), by = (sql, key = 'm') => Object.fromEntries(all(sql).map(r => [r[key], r]));
-  const stu = by("SELECT substr(created,1,7) AS m,COUNT(*) AS n FROM users WHERE role='student' GROUP BY m"), enr = by('SELECT substr(created,1,7) AS m,COUNT(*) AS n FROM enrollments GROUP BY m'), grad = by("SELECT substr(issued,1,7) AS m,COUNT(*) AS n FROM certificates WHERE status='valid' GROUP BY m");
+  const stu = by("SELECT substr(created,1,7) AS m,COUNT(*) AS n FROM users WHERE role='student' AND preview_of IS NULL GROUP BY m"), enr = by('SELECT substr(created,1,7) AS m,COUNT(*) AS n FROM enrollments GROUP BY m'), grad = by("SELECT substr(issued,1,7) AS m,COUNT(*) AS n FROM certificates WHERE status='valid' GROUP BY m");
   const rev = {}; for (const r of all("SELECT substr(paid_at,1,7) AS m,kind,SUM(amount) AS n FROM payments WHERE status='paid' GROUP BY m,kind")) (rev[r.m] ||= {})[r.kind] = r.n;
   const trend = ms.map(m => ({month: m, students: (stu[m] || {}).n || 0, enrolments: (enr[m] || {}).n || 0, graduates: (grad[m] || {}).n || 0, tuition: ((rev[m] || {}).tuition || 0) + ((rev[m] || {}).sponsor || 0), gifts: (rev[m] || {}).gift || 0}));
   const programmes = all("SELECT p.id,p.title,p.level,p.fee,p.active,p.grading,(SELECT COUNT(*) FROM enrollments e WHERE e.program_id=p.id AND e.status IN ('active','completed','repeat','revoked')) AS started,(SELECT COUNT(*) FROM enrollments e WHERE e.program_id=p.id AND e.status='active') AS active_n,(SELECT COUNT(*) FROM enrollments e WHERE e.program_id=p.id AND e.status='completed') AS completed,(SELECT ROUND(AVG(a.pct),1) FROM quiz_attempts a JOIN modules m ON m.id=a.module_id WHERE m.program_id=p.id) AS avg_exam,(SELECT COUNT(*) FROM submissions s JOIN modules m ON m.id=s.module_id WHERE m.program_id=p.id AND s.score IS NULL) AS to_grade FROM programs p ORDER BY p.pos,p.id").map(p => ({...p, completion: p.started ? Math.round(p.completed / p.started * 100) : null}));

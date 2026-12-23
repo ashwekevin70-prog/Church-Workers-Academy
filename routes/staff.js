@@ -74,8 +74,8 @@ export default function (r) {
     const sc0 = c.u.role === 'admin' ? '' : ` AND EXISTS(SELECT 1 FROM enrollments e WHERE e.user_id=u.id${scope(c.u, 'e.program_id')})`;
     // removed students are kept on record but hidden from the normal list; the administrator can show them with ?show=removed or ?show=all
     const show = c.u.role === 'admin' ? v(c.q.show, 10) : '', sc = sc0 + (show === 'all' ? '' : show === 'removed' ? ' AND u.removed_at IS NOT NULL' : ' AND u.removed_at IS NULL');
-    const items = all(`SELECT u.id,u.name,u.email,u.created,u.removed_at,u.removed_reason,(SELECT COUNT(*) FROM enrollments e WHERE e.user_id=u.id AND e.status='active') AS active_n,(SELECT COUNT(*) FROM certificates x WHERE x.user_id=u.id AND x.status='valid') AS grads FROM users u WHERE u.role='student' AND (u.name LIKE ? OR u.email LIKE ?)${sc} ORDER BY u.id DESC LIMIT ? OFFSET ?`, like, like, limit, offset);
-    return {items, total: get(`SELECT COUNT(*) AS n FROM users u WHERE u.role='student' AND (u.name LIKE ? OR u.email LIKE ?)${sc}`, like, like).n};
+    const items = all(`SELECT u.id,u.name,u.email,u.created,u.removed_at,u.removed_reason,(SELECT COUNT(*) FROM enrollments e WHERE e.user_id=u.id AND e.status='active') AS active_n,(SELECT COUNT(*) FROM certificates x WHERE x.user_id=u.id AND x.status='valid') AS grads FROM users u WHERE u.role='student' AND u.preview_of IS NULL AND (u.name LIKE ? OR u.email LIKE ?)${sc} ORDER BY u.id DESC LIMIT ? OFFSET ?`, like, like, limit, offset);
+    return {items, total: get(`SELECT COUNT(*) AS n FROM users u WHERE u.role='student' AND u.preview_of IS NULL AND (u.name LIKE ? OR u.email LIKE ?)${sc}`, like, like).n};
   });
   r('GET', 'staff/students/:id', STAFFD, c => {
     const id = Number(c.p[0]), u = get('SELECT id,name,known_as,email,student_no,phone,country,church,created,email_verified,active,removed_at,removed_reason FROM users WHERE id=?', id); if (!u) bad('Not found', 404);
@@ -336,7 +336,7 @@ export default function (r) {
   r('GET', 'admin/payments', ADMIN, c => { const {limit, offset} = pg(c.q); return all("SELECT p.id,p.kind,p.amount,p.ref,p.status,p.provider,p.created,p.paid_at,p.purpose,p.enrollment_id,COALESCE(u.name,p.name) AS name,COALESCE(u.email,p.email) AS email FROM payments p LEFT JOIN users u ON u.id=p.user_id WHERE p.status IN ('paid','refunded') ORDER BY p.id DESC LIMIT ? OFFSET ?", limit, offset); });
   r('GET', 'admin/export/:s', ADMIN, c => {
     const k = c.p[0], file = {
-      students: () => toCsv(['id', 'name', 'email', 'phone', 'church', 'country', 'joined'], all("SELECT id,name,email,phone,church,country,created FROM users WHERE role='student'").map(x => Object.values(x))),
+      students: () => toCsv(['id', 'name', 'email', 'phone', 'church', 'country', 'joined'], all("SELECT id,name,email,phone,church,country,created FROM users WHERE role='student' AND preview_of IS NULL").map(x => Object.values(x))),
       applications: () => toCsv(['id', 'name', 'email', 'programme', 'intake', 'church', 'status', 'created'], all('SELECT a.id,u.name,u.email,p.title,a.intake,a.church,a.status,a.created FROM applications a JOIN users u ON u.id=a.user_id JOIN programs p ON p.id=a.program_id').map(x => Object.values(x))),
       payments: () => toCsv(['ref', 'kind', 'name', 'email', 'amount', 'provider', 'paid_at'], all("SELECT p.ref,p.kind,COALESCE(u.name,p.name),COALESCE(u.email,p.email),p.amount,p.provider,p.paid_at FROM payments p LEFT JOIN users u ON u.id=p.user_id WHERE p.status='paid'").map(x => Object.values(x))),
       grades: () => toCsv(['student', 'email', 'programme', 'module', 'score', 'graded'], all('SELECT u.name,u.email,p.title,m.title,s.score,s.graded_at FROM submissions s JOIN enrollments e ON e.id=s.enrollment_id JOIN users u ON u.id=e.user_id JOIN modules m ON m.id=s.module_id JOIN programs p ON p.id=m.program_id WHERE s.score IS NOT NULL').map(x => Object.values(x)))}[k];
