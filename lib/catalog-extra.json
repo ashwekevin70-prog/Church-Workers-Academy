@@ -27,7 +27,7 @@
     "CWS 121": {"d": "Every person who walks into the church is someone God sent. This course teaches courtesy, first impressions, patience, handling complaints and serving difficult, grieving and joyful people with honour.", "o": ["See every person as someone God sent, and serve without partiality", "Make a warm first impression and walk a new person through their first visit", "Handle a complaint with patience and a soft answer, and know what goes straight to a leader", "Serve difficult, grieving and joyful people, and give honour where it is due"]},
     "CWS 122": {"d": "The practical close of the programme. It shows the worker how to prepare for duty, take and carry out instructions, report, work as a team on duty and finish every task well.", "o": ["Prepare spirit, body, dress, tools and knowledge before duty, and follow the Sunday rhythm", "Receive an instruction, clarify it, write it down, carry it out and report back", "Read a job description, keep to your limits, write a duty report and hand over without dropping anything", "Care for church property and equipment, see and prevent hazards, and report incidents and near misses", "Finish every task well: close down, debrief, report and follow up"]},
   "CWS 125": {
-   "d": "The ministry of helps is a God-ordained office that releases the pastor and the gifted to do what only they can do. This course teaches how a helps ministry is structured, how it communicates and how its members work as one team.",
+   "d": "The ministry of helps is a God-ordained work that releases the Pastor and the gifted to do what only they can do. Programme 1 taught the worker to serve well; this course teaches how a whole helps ministry is built, how it frees the oversight, how roles are matched to people, and how departments work together as one service.",
    "o": [
     "Defend the ministry of helps from Scripture",
     "Describe how helps workers free the senior pastor for prayer, the Word and leadership",
@@ -35,7 +35,7 @@
    ]
   },
   "CWS 126": {
-   "d": "Churches grow in proportion to the quality of the workforce serving them. This course compares a growth-producing workforce with a growth-hindering one and teaches workers to measure and improve their own contribution.",
+   "d": "Churches grow in proportion to the quality of the workforce serving them. This course compares a growth-producing workforce with a growth-hindering one, teaches the worker to grow in capacity and to take responsible initiative, and shows how to measure and improve their own contribution.",
    "o": [
     "Identify the traits of growth-producing and growth-hindering workers",
     "Set personal performance standards for excellence and proactivity",
@@ -43,11 +43,11 @@
    ]
   },
   "CWS 127": {
-   "d": "A structured Bible course that grounds the worker in the grace, vision and disciplines of the house. It ties the individual worker to the vision of the senior leadership and deals with the character flaws that hinder the anointing.",
+   "d": "A structured Bible course that grounds the worker in the grace and vision of the house, in the right handling of Scripture and in the core doctrines of the faith, and deals with the weaknesses that hinder the anointing.",
    "o": [
-    "Articulate the vision and mandate of your local church",
-    "Practise prayer, Word study and fasting on a weekly rhythm",
-    "Identify and begin to overcome character weaknesses that undermine ministry"
+    "Align your service with the vision and mandate of your Local Church",
+    "Study the Bible rightly and state the core doctrines every church worker should know",
+    "Recognise and deal with weaknesses that hinder the anointing"
    ]
   },
   "CWS 128": {
@@ -57,6 +57,9 @@
     "Perform the core tasks of the department to a measurable standard",
     "Work with other departments to deliver a seamless service"
    ]
+  },
+  "CWS 129": {
+   "d": "The spiritual side of departmental work. Every structure in the house has a spiritual side and a physical side. CWS 128 trains the physical side of the department; this course lays the spiritual side over it, so that the worker serves with the anointing and with order, neither all method nor everything spiritualized."
   },
   "CWS 131": {
    "d": "Department heads multiply their impact by entrusting work to others. This course teaches how to delegate without losing accountability, design reporting lines and develop the people under their care.",
@@ -475,12 +478,15 @@
    "why": "Moving from 'Operations' to 'Specialized Ministry' tells the student that they are moving from general volunteering to a specific, skilled role such as media, hospitality, music, evangelism or follow-up, where teamwork and vision alignment are mandatory.",
    "o": [
     "Describe the scriptural basis and operating framework of the ministry of helps",
-    "Measure and improve personal contribution to church growth",
-    "Align personal service with the vision and mandate of the church",
-    "Perform the core tasks of one chosen specialization to a measurable standard"
+    "Explain how helps workers free the Pastor for prayer, the Word and leadership, and how departments work together as one service",
+    "Measure and improve their personal contribution to church growth",
+    "Align their service with the vision and mandate of their Local Church",
+    "Study the Bible rightly and state the core doctrines every church worker should know",
+    "Recognise and deal with weaknesses that hinder the anointing",
+    "Perform the core tasks of one chosen specialization to a measurable standard, and work with other departments to deliver a seamless service"
    ],
    "g": [
-    "Completion of all 4 courses (12 credit units)",
+    "Completion of all 5 courses (15 credit units)",
     "A grade of at least 85 percent in every course",
     "Submission of every final project",
     "Completion of three weeks of supervised service in the chosen specialization",

@@ -1,0 +1,739 @@
+# CWS 127 quiz bank, from the Google Doc "CWA CWS 127 Quiz Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout, and "@take:" is how many each sitting takes from it; "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 14
+@scenarios: 2
+@take: 3
+
+1 D In 1 Corinthians 15:10 Paul says, "his grace which was bestowed upon me was not in vain; but I laboured more abundantly than they all." What does Handout 14 teach from this verse?
+A Grace replaces hard work, so a worker who has the grace no longer needs to prepare for duty
+B Grace is given only to apostles, so ordinary workers must rely on their own strength alone
+C Grace comes as a reward to those who labour most, so the busiest worker earns the most grace
+D Grace is the power to do more and to do it without pride, so it is never an excuse for careless work
+
+2 C In Numbers 11:17 God said, "I will take of the spirit which is upon thee, and will put it upon them." What does Handout 14 say this phrase teaches?
+A Moses chose which elders would receive his spirit and handed it out to them himself
+B The seventy elders received a new spirit of their own that was unlike the spirit on Moses
+C It is the LORD who takes and the LORD who gives; the grace is God's, not the man's
+D Moses lost part of his own anointing so that the elders could share in what he had
+
+3 B The Hebrew word *nuach* is used both in Numbers 11:25 ("when the spirit rested upon them") and in 2 Kings 2:15 ("The spirit of Elijah doth rest on Elisha"). What does it mean?
+A To fall suddenly and leave again, so grace visits a worker once and then departs
+B To rest, settle and remain, so grace is meant to settle on a worker and stay
+C To speak loudly in public, so grace is proved by how loudly a worker can pray
+D To be divided into parts, so grace is shared out equally to every person present
+
+4 D Elisha asked for "a double portion" of Elijah's spirit, in Hebrew *pi shenayim*. According to Handout 14, what does the phrase point to?
+A Twice as many miracles as Elijah, so he asked to become more famous than his master
+B Two separate mantles, so he asked to carry both Elijah's ministry and a new one of his own
+C A share for himself and the fifty sons of the prophets, so he asked on behalf of the school
+D The portion of the firstborn son (Deuteronomy 21:17), so he asked as a son and heir of the work
+
+5 A After he took up the mantle, Elisha smote the waters and said, "Where is the LORD God of Elijah?" (2 Kings 2:14). What lesson does Handout 14 draw from his words?
+A He called on Elijah's God, not on Elijah; the man was the channel and God was the source
+B He doubted that God was still with him, so the waters parted only by the power of the mantle
+C He called on the spirit of Elijah himself, showing that the prophet had become his source
+D He was searching for Elijah's body, as the sons of the prophets did in the mountains
+
+6 A What did Barnabas see when he came to the Church at Antioch in Acts 11:23, and what does Handout 14 teach from it?
+A He "had seen the grace of God"; the grace on a house is visible and a wise worker learns to see it
+B He saw that the Church had no order, so he set up departments before he would preach to them
+C He saw that the believers were only Jews, so he went to Tarsus to find a Greek congregation
+D He saw a large new building, which showed that the Church in Antioch carried great grace
+
+7 A In Mark 6:1-6 the people of Nazareth said, "From whence hath this man these things?" and then "they were offended at him." What does Handout 14 say this shows about familiarity?
+A Familiarity does not deny the grace; it sees it and refuses it, and soon turns into offence and unbelief
+B Familiarity always denies the grace, because the people never saw any wisdom or mighty works in Him
+C Familiarity is harmless, because the power of Jesus changed and became weaker in His own country
+D Familiarity only affects strangers, because people who know a man well always honour him the most
+
+8 A In Romans 1:11 Paul wanted to impart a spiritual gift "to the end ye may be established." The Greek word is *sterizo*. What does Handout 14 say this shows about the purpose of impartation?
+A It is meant to make the believer firm and strong, not weak and dependent on the minister
+B It is meant to keep the believer close to the minister, so that they always need him
+C It is meant to establish a new Church in Rome under Paul's own name and authority
+D It is meant to replace the study of Scripture, so the believer need not read for himself
+
+9 D Pastor Kevin Ashwe writes, "Grace is the fuel. Systems are the engine. Both are necessary." What does Handout 14 teach from this?
+A A department that has strong grace does not need order, because the anointing will manage everything
+B A department that has good systems does not need to pray, because the engine can run without fuel
+C A department should choose either grace or systems, because the two cannot work together in one house
+D A department needs both the grace of the house and good order, rotas and written steps; neither replaces the other
+
+10 B True or false: According to Handout 14, the fifty sons of the prophets who "stood to view afar off" received the same grace as Elisha, because they knew what God was about to do.
+A True
+B False
+
+11 B* An usher who has served for many years now checks his phone during the sermon and often says, "I knew the Pastor long before all this." He no longer expects to receive anything in services. What does Handout 14 call this, and what should he do?
+A It is maturity; long-serving workers have already received everything and need not listen any more
+B It is familiarity; like Elisha he should put off the old familiarity, become hungry again and receive with faith
+C It is discernment; he should share what he knows of the Pastor's past with the newer workers
+D It is tiredness; he should stop serving for some months and attend another Church for a change
+
+12 C* A worker in the media team tells others, "Our Pastor cannot make a mistake. Whatever he says is God, so we never need to check anything." What response best fits Handout 14?
+A Agree with her, because honouring the man of God means receiving everything without any testing
+B Warn her that the Pastor is only a man, so his preaching need not be received with faith at all
+C Honour the grace on the Pastor, but follow him as he follows Christ and test all things by the Word
+D Report her to the whole department group chat so that everyone can correct her in public
+
+13 C* A choir member is hurt after a change of post and decides, "I will just come on Sundays and watch from the back from now on." According to Handout 14, what should she do?
+A Stand afar off for a season, because distance will heal the offence and keep the grace flowing to her
+B Tell other choir members about the hurt so that they can stand with her against the decision
+C Settle the offence quickly, pray, and speak privately to the right leader so the door to grace stays open
+D Leave quietly for another Church, because grace cannot be found where she has been offended
+
+14 C* A new worker in the protocol team wants to understand the grace and calling of her Church. Which approach does Handout 14 recommend?
+A Ask older members about the Pastor's private life and family, so she can learn the real story of the house
+B Visit several other Churches to compare them, and choose the grace she likes best for her department
+C Look through the seven windows, such as the founding word shared publicly, the repeated testimonies and the people God sends
+D Wait until a prophet visits and tells her, because a worker cannot see the grace of the house herself
+
+15 A* A follow-up worker says, "Our house carries a strong anointing, so we do not need call records, rotas or written steps. God will keep the people." What does Handout 14 teach?
+A Grace is the fuel and systems are the engine; the grace of the house must be carried through good order
+B He is right, because written steps and records quench the Spirit and turn the Church into a machine
+C He is right, because only Churches without anointing need follow-up systems to keep their people
+D He is wrong, because systems are more important than grace, so prayer for the people can be dropped
+
+@group: Handout 15
+@scenarios: 2
+@take: 3
+
+16 C In Proverbs 29:18, "Where there is no vision, the people perish," what does Handout 15 say the Hebrew word *para* ("perish") means?
+A To grow weak and die slowly, as the people did in the wilderness for forty years
+B To be scattered abroad among the nations, as Israel was in the Babylonian captivity
+C To let loose and cast off restraint, as Israel did at the golden calf in Exodus 32:25
+D To fall asleep and become idle, as the disciples did in the garden of Gethsemane
+
+17 B According to Handout 15, what does the second half of Proverbs 29:18, "but he that keepeth the law, happy is he," teach about the vision of a Church?
+A The law of Moses has passed away, so a Church should now be led by vision instead of Scripture
+B Vision and the written Word belong together, so a Church's vision always sits under Scripture
+C Only the Pastor needs to keep the law, while the workers only need to follow the vision
+D The vision of a Church is a new revelation that may go beyond what the Bible teaches
+
+18 D Handout 15 explains five words: vision, mission, mandate, values and the goals of the year. What is the mandate?
+A The steady weekly work that every Church does, such as reaching, teaching and caring
+B The few ways of behaving that the Church will not compromise, even when it costs
+C The one thing the Church will give itself to this year, written as a vision sentence
+D The specific charge God has given this particular house, which He has not given every house
+
+19 C What does Handout 15 draw from Galatians 2:7-9, where the gospel of the uncircumcision was committed to Paul and the gospel of the circumcision to Peter?
+A Paul and Peter preached two different gospels, so each Church may choose which gospel to preach
+B Peter was greater than Paul, so a younger Church must always copy the mandate of an older one
+C One gospel can come with different charges, received from God and honoured without competition
+D The apostles argued over who should lead, so mandates usually cause division in the Church
+
+20 D According to Pastor Kevin Ashwe's teaching in Handout 15, what is the year's vision sentence?
+A A new lasting vision that replaces the old one, so that the Church changes direction every year
+B A list of every programme the Church will hold in the year, with dates and costs for each one
+C A private target for each worker, which he sets for himself and keeps from the department
+D One stage on the road to the lasting vision, the one thing God wants the Church to give itself to that year
+
+21 C What is a "done sentence" as taught in Handout 15?
+A A sentence the worker writes after duty to say he has finished, such as "I came and I served today"
+B A sentence the Pastor says to close a programme, such as "It is finished, let us go home in peace"
+C One line that says what will be true when a goal is reached, such as "Every visitor is recorded and contacted"
+D A sentence of praise for workers who reach their goals, such as "Well done, you have done your best"
+
+22 B In Habakkuk 2:3, two different Hebrew words stand behind the English word "tarry." What does Handout 15 say they teach?
+A The vision will be late in God's eyes (*mahah*), so we must hurry it along by our own effort (*achar*)
+B The vision may linger in our eyes (*mahah*), but it will not be late beyond God's appointed time (*achar*)
+C The first word means the vision has failed (*mahah*), and the second means a new one will replace it (*achar*)
+D Both words mean the same thing, to stop completely, so the vision will not come in our lifetime at all
+
+23 A In Acts 26:16, the Lord appointed Paul "a minister and a witness." What does the Greek word *huperetes* ("minister") show, according to Handout 15?
+A Paul was first an attendant serving under another's direction, so a heavenly vision is carried by servants
+B Paul was a ruler over all the Churches, so a heavenly vision is carried only by those in high office
+C Paul was a paid official of the temple, so a heavenly vision is carried by those who receive a salary
+D Paul was a writer of letters, so a heavenly vision is carried only by those who can teach in writing
+
+24 D In Nehemiah's work against the builders' enemies, what picture does Handout 15 use from Nehemiah 4:17 for how a worker guards the vision?
+A Every one stopped building until the enemies left: the worker must wait until there is no opposition
+B Every one left the wall to fight in the field: the worker must leave his post to fight every critic
+C Every one hid inside his house until the danger passed: the worker must keep the vision to himself
+D Every one wrought in the work with one hand and held a weapon with the other: one hand builds, the other guards
+
+25 A True or False: According to Handout 15, the order in which a Church shares things is part of the wisdom of leadership, so a worker who is not told first should not take it as rejection.
+A True
+B False
+
+26 D* At the start of the year, the Church announces the year's vision sentence: "This year, we will win, keep and train 100 new people." Chidi, an usher, says, "The vision has changed again; last year it was about home cells." What does Handout 15 teach him?
+A The Church has truly changed its direction, so he should wait a few months to see whether it will last
+B The lasting vision must be rewritten every year, so he should ask the Pastor for the new vision statement
+C Yearly sentences are only for the leaders, so he should keep serving exactly as he did last year
+D The year's sentence is one stage on the road to the lasting vision, which has not changed, so he should run with this year's stage
+
+27 A* A media worker returns from a conference and wants his department to start five new projects he saw there at once. None of them was planned for this year. Using Handout 15, what is the right way forward?
+A Write the ideas down and bring them through his head of department to be tested against the house's vision and mandate
+B Start the projects quietly with a few friends in the department, and show the Pastor once they are working
+C Drop all the ideas, because ideas from outside the Church can never be useful to any department at all
+D Tell the department the Church is behind other Churches, so that the workers will push the leaders to act
+
+28 B* During a long season, the Church's building project seems stalled. A fellow worker begins to serve carelessly and speak harshly to others, saying, "Nothing is moving anyway." Which Bible picture from Handout 15 fits his attitude, and what is the faithful response?
+A The people who said "Let us rise up and build"; keep complaining until the leaders finally start building
+B The servant who said "My lord delayeth his coming" and smote his fellowservants; keep serving as one who expects the Master
+C Abraham who went out not knowing whither he went; leave the Church and look for one where things move faster
+D Joseph whose dreams came true at once; expect the building to be finished soon and stop doing his duty
+
+29 C* Amaka is writing her One-Page Vision Summary for the assignment. She wants to add the Church's private building fund figures that a friend told her, and a paragraph on how she thinks the Pastor should run the Church. What does Handout 15 say she should do?
+A Include both, because the summary is meant to show that she knows more about the Church than other workers
+B Include the figures but leave out the paragraph, because figures make the summary look more accurate
+C Leave both out, use only what the Church has published, write with honour, and check the summary with her head of department
+D Send the summary straight to the Pastor without her head of department, so that he can answer her suggestions
+
+30 A* At a full Sunday service, a mother arrives late with a sick child. The ushering rota and steps do not say what to do in such a case, and the head of department is busy elsewhere. Using the "commander's intent" teaching in Handout 15, what should the usher do?
+A Ask what would serve the vision of the house here, act within his lane to help her with care, and report it afterwards
+B Do nothing, because the written steps do not cover the case and he must not act without an instruction
+C Leave his post to look for the head of department, even if that leaves the door and the aisle unattended
+D Tell her the service is full and ask her to come back next week, because the rota does not allow for her
+
+@group: Handout 16
+@scenarios: 1
+@take: 4
+
+31 A In 2 Timothy 2:15, "rightly dividing the word of truth," what does the Greek word *orthotomeo* mean, according to Handout 16?
+A To cut straight, to handle correctly, like a road cut straight or material cut exactly along the line
+B To divide the Bible into the parts we like and the parts we may safely leave aside in our teaching
+C To speak loudly and boldly, so that every hearer in the congregation can hear the Word clearly
+D To memorise the Word quickly, so that a worker can quote many verses without opening the Bible
+
+32 A According to Handout 16, what do 2 Timothy 2:14-18 and 2:24-25 show about rightly dividing the Word?
+A It needs both accuracy and the right spirit: not striving about words, but being gentle, apt to teach and meek
+B It needs only accuracy, because a worker who quotes every verse correctly cannot handle the Word wrongly
+C It needs only zeal, because a worker who is fervent will always understand the Word without careful study
+D It needs only boldness, because the servant of the Lord must strive and win every argument about words
+
+33 B In what languages was the Bible first written, according to Handout 16?
+A The Old Testament in Greek with a few portions in Latin, and the New Testament mainly in Hebrew
+B The Old Testament mainly in Hebrew with a few portions in Aramaic, and the New Testament in Greek
+C The whole Bible in Aramaic, and it was later turned into Hebrew and Greek by the early Church
+D The Old Testament in Latin and Hebrew, and the New Testament in Aramaic and the English of 1611
+
+34 D What does Handout 16 teach about the chapters and verses in our Bibles?
+A They were written by the apostles and prophets themselves, so a meaning always begins and ends with a verse
+B They were added by the King James translators in 1611, and they are part of the inspired text of Scripture
+C They were added by the early Church councils to show which verses carry more authority than the others
+D They were added long after the books were written; use them to find the place, but read the thought to its end
+
+35 C In the KJV, Philippians 4:6 says, "Be careful for nothing." What did the word "careful" mean in 1611?
+A Cautious and watchful
+B Generous and giving
+C Anxious, full of worry
+D Lazy and unconcerned
+
+36 C Nehemiah 8:8 says, "they read in the book in the law of God distinctly, and gave the sense, and caused them to understand the reading." What three things does Handout 16 say this asks of a worker who explains the Word?
+A Read the text as fast as possible, give your own opinion of it, and move on before the people grow tired of it
+B Read only the key verse, tell a long story about yourself, and leave the people to find the meaning at home
+C Read the text clearly and accurately, explain its meaning in words the hearers know, and do not stop until they understand
+D Read the text in a version nobody else uses, explain it in difficult words, and let only the leaders understand it
+
+37 D What are the three steps of Bible study taught in Handout 16, and what question does each ask?
+A Apply (how will I obey it?), Observe (what does it say?), Interpret (what does it mean?)
+B Pray (what do I want?), Prophesy (what will happen?), Preach (what will I tell others?)
+C Memorise (can I quote it?), Translate (can I change it?), Teach (who needs to hear it?)
+D Observe (what does it say?), Interpret (what does it mean?), Apply (how will I obey it?)
+
+38 A Luke 24:27 says that Jesus, "beginning at Moses and all the prophets, he expounded unto them in all the scriptures the things concerning himself." Which rule of interpretation does Handout 16 draw from this verse?
+A Keep Christ at the centre, because the whole Bible points to Him
+B Read only the Gospels, because the Old Testament has passed away
+C Read the Old Testament only for its history, not for its message
+D Find a hidden code in every detail, whether the text supports it or not
+
+39 A In Acts 17:11 the Bereans "received the word with all readiness of mind, and searched the scriptures daily, whether those things were so." What does Handout 16 say was the result of their searching?
+A Many of them believed: their searching led to faith, not to fault-finding
+B Many of them left the Church, because their searching found faults in Paul
+C Many of them became teachers at once, without needing to learn from anyone
+D Many of them argued with Paul in public until he agreed to change his message
+
+40 B According to Handout 16, a worker who examines a teaching by Scripture, as the Bereans did, may share his or her doubts about the Pastor's message in the department group chat so that other workers can examine it too.
+A True
+B False
+
+41 B* A worker in the media team is preparing slides for Sunday. The Pastor will read a verse from the KJV, but the worker finds a modern version that "sounds nicer" and wants to put that one on the screen without asking. What should the worker do?
+A Show the modern version, because the congregation will enjoy the nicer wording more than the words the Pastor reads
+B Show the version the Pastor is reading from, check the reference and words before service, and change nothing to fit the slide
+C Leave the verse off the screen altogether, because questions about versions are too difficult for a media worker
+D Show three different versions on the screen at once, so that each member can choose whatever wording they like best
+
+42 D* In a cell meeting, a member uses Philippians 4:13 to say that a believer can win any contest and get any job he or she wants. The cell leader, a worker, has studied Handout 16. What is the best way for the leader to respond?
+A Tell the member before everyone that he is a false teacher and must stop attending the cell until he has been corrected
+B Agree with the member, because any meaning that encourages people and builds their faith must be the right meaning
+C Change the subject at once, because questions about what a verse means should never be discussed in a cell meeting
+D Gently read Philippians 4:11-13 with the group and show that in context it is strength to be content and faithful in every condition
+
+43 B* A child in the Sunday School class asks the teacher a hard question about a Bible verse, and the teacher does not know the answer. What does Handout 16 teach the teacher to do?
+A Give the child the first answer that comes to mind, because a teacher must never be seen to lack an answer
+B Say honestly that she wants to give a right answer, study it, ask the superintendent or Pastor, and come back to the child
+C Tell the child that such questions show a lack of faith, and that good children do not ask hard questions
+D Search online for any preacher who has a video on the verse and give the child whatever that preacher says
+
+44 D* A fellow usher says to you after service, "Our Pastor's message was wrong; see what this online preacher says about the same passage." According to Handout 16, what should you do?
+A Watch the video together at once and agree that whichever of the two preachers sounds more convincing must be the right one
+B Forward the video to the department group chat so that all the ushers can decide together whether the Pastor was wrong
+C Report the usher to the whole congregation as a rebel, without first speaking or praying with the usher at all
+D Refuse to compare the Pastor with someone online behind his back, study the passage in context together, point to asking Pastor privately, and pray
+
+45 A* A worker on the welfare and catering team is so busy preparing for a big programme that she has stopped reading her Bible and is complaining that the other workers in the service are not helping her. She studies Luke 10:38-42. Which application best fits the meaning Handout 16 gives?
+A Hear the Word before she serves, ask her team lead for help directly and kindly, and stop complaining about those who are worshipping
+B Stop serving in the catering team altogether, because Luke 10 teaches that serving in the Church is only a waste of time
+C Keep serving without the Word until the programme is over, because Jesus praised Martha for all her much serving
+D Tell the Pastor publicly that the workers in the service are lazy, as Martha told Jesus to correct her sister Mary
+
+@group: Handout 17
+@scenarios: 1
+@take: 4
+
+46 D In 2 Timothy 3:16, "All scripture is given by inspiration of God," what does the Greek word *theopneustos* mean, according to Handout 17?
+A God-inspiring: Scripture stirs our feelings the way a good song or speech does
+B God-approved: the Church examined human writings and declared them to be holy
+C God-explained: the Holy Spirit helps each reader understand what is written
+D God-breathed: Scripture was breathed out by God and came from His mouth
+
+47 C In 2 Peter 1:21 holy men "spake as they were moved by the Holy Ghost." What picture does Handout 17 give for the word "moved" (*pheromenoi*)?
+A A scribe copying dictation word for word, so the writers fell into a trance and wrote like typing machines
+B A traveller choosing his own road, so the writers decided what to say and God approved it afterwards
+C A ship carried along by the wind, as in Acts 27:15, so the writers were carried by the Holy Spirit while using their own styles
+D A builder adding new rooms to a house, so each writer added his own ideas to what earlier writers began
+
+48 B What is the difference between general revelation and special revelation, as taught in Handout 17?
+A General revelation is given only to Pastors and prophets; special revelation is given to every person through the stars, the seasons and the conscience
+B General revelation through creation and conscience shows that God exists and is powerful; special revelation through the prophets, Christ and Scripture shows the way of salvation
+C General revelation is the Old Testament and special revelation is the New Testament, so the Old Testament no longer has authority for believers
+D General revelation tells people how to be saved; special revelation only adds extra details about heaven for those who are already mature
+
+49 D Handout 17 distinguishes revelation, inspiration and illumination. What is illumination?
+A God breathing out new Scripture through a prophet in the Church today
+B The Church deciding which books should be added to the Bible next
+C A worker receiving a feeling that is more reliable than the written Word
+D The Holy Spirit opening our understanding to receive and obey what is already written
+
+50 C What lesson does Handout 17 draw from the man of God from Judah in 1 Kings 13?
+A He refused to listen to an old prophet who brought a true word, and he died; we must always obey every prophet who claims an angel spoke
+B He ate bread at Bethel because he was hungry after his journey, and God forgave him; feelings may guide us when God's word is unclear
+C He believed a later "word" from an old prophet that contradicted what God had already said, and he died; no word may contradict God's word
+D He returned home by the same way he came, and a lion met him there; God judges workers who change the order of a programme
+
+51 D In 2 Timothy 3:17 Scripture makes the man of God "perfect, throughly furnished unto all good works." What do *artios* and *exartizo* mean?
+A Sinless and flawless, so that the worker never makes a mistake again
+B Famous and honoured, so that the worker is respected in the Church
+C Rich and prosperous, so that the worker lacks no money for the work
+D Fit and complete, and fully equipped like a ship supplied for a voyage
+
+52 B According to Handout 17, which of these attributes belongs to God alone and is not shared with us in any measure?
+A Holiness, being set apart from sin
+B Being everywhere present (omnipresent)
+C Faithfulness, always keeping His word
+D Mercy, holding back deserved punishment
+
+53 C In Deuteronomy 6:4, "The LORD our God is one LORD," what does Handout 17 teach about the Hebrew word *echad*?
+A It means three, so Deuteronomy 6:4 is really saying that the LORD our God is three separate Gods who agree together in everything
+B It means alone, so Deuteronomy 6:4 proves that God is one Person who appears sometimes as Father, Son or Spirit in different ages
+C It means one, and it can carry a unity made of more than one, as in "one flesh" (Genesis 2:24); it fits the Trinity but does not prove it alone
+D It means first, so Deuteronomy 6:4 teaches that the Father is the first and greatest God, and the Son and the Spirit come after Him
+
+54 C What does Handout 17 point out about the word "name" in Matthew 28:19?
+A It is plural, "in the names," showing that Christians baptize into three separate Gods who work as a team
+B It is missing from the oldest Bibles, so the Church added it later to support the doctrine of the Trinity
+C It is singular, "in the name," yet it names the Father, the Son and the Holy Ghost: one God, three Persons
+D It refers only to Jesus, showing that the Father and the Holy Ghost are titles for the one Person of Jesus
+
+55 B True or false: According to Handout 17, a prophecy, dream or vision that contradicts the Bible should still be obeyed if the person who brings it is known to be anointed.
+A True
+B False
+
+56 B* A worker on the media team is preparing lyrics for Sunday and notices that one line of a popular new song teaches something that disagrees with Scripture about God. What should he do, according to Handout 17?
+A Put the lyrics on the screen as they are, because songs are for worship and doctrine does not really matter in music
+B Quietly bring it humbly to his head of department before the service, so that it can be checked and corrected in order
+C Change the line himself on the screen during the service without telling anyone, because he knows the right doctrine
+D Announce to the congregation during worship that the song is wrong, so that everyone can learn from the mistake
+
+57 A* During a prayer meeting, a member of the prayer team tells a married woman, "God told me that you must leave your husband and join another Church." What should a worker who has studied Handout 17 do?
+A Not let the word be spread or acted on, and report it to the head of department or Pastor at once so that it can be tested by Scripture and order
+B Encourage the woman to obey quickly, because God still speaks and we must never quench the Spirit or despise prophesyings
+C Share it on the department WhatsApp group so that the whole team can pray about it and decide together what God is saying
+D Tell the prayer team member that prophecy has ceased today, because the canon is closed and God no longer speaks to anyone
+
+58 A* In the children's class a seven-year-old asks the teacher, "Who made God?" Which answer best follows Handout 17?
+A "Nobody made God. He made everything and has always been there, from everlasting to everlasting (Psalm 90:2), and He loves you."
+B "That is a question for grown-ups. Sit down quietly now and colour your picture, and we will talk about it when you are older."
+C "God was made by the angels a very long time ago, before the world began, and then He created everything else in the world."
+D "God made Himself one day when He decided to exist, and after that He started making the heavens and the earth and people."
+
+59 D* A new convert in the follow-up class says, "I am confused. Are you Christians worshipping three Gods?" What is the best response, based on Handout 17?
+A Explain that God is like water, ice and steam, one Person who changes form, so there is no real difference between the Father, Son and Spirit
+B Explain that the Father is the real God, while Jesus and the Holy Spirit are His most powerful helpers whom He created before the world
+C Explain that it is a mystery we should never talk about, so the convert should stop asking questions and simply attend the services
+D Explain that we worship one God (Deuteronomy 6:4) who is the Father, the Son and the Holy Spirit, as seen together at Jesus' baptism (Matthew 3:16-17)
+
+60 D* An usher with many years of service tells younger workers, "That part of the Bible is not for today. Ignore it." The verse he means is a plain command that the Bible itself does not set aside. What does Handout 17 teach about this?
+A Long-serving workers have earned the right to decide which parts of the Bible apply, so younger workers should follow his experience without question
+B Some parts of the Bible are human ideas and not God's Word, so mature workers are right to help younger ones separate the two kinds of verses
+C The canon is closed, so no part of the Bible can be applied today; only new revelations given to the Church now can guide workers in their duty
+D Saying a plain command no longer applies, when the Bible itself does not say so, is taking away from the Word; long-serving workers must test what they teach
+
+@group: Handout 18
+@scenarios: 1
+@take: 4
+
+61 C In John 1:14, "the Word was made flesh, and dwelt among us." According to Handout 18, what does the Greek word *skenoo* ("dwelt") picture?
+A Building a stone palace, to show that the Son came to rule over Israel as an earthly king
+B Passing through quickly, to show that the Son only visited the earth for a short season
+C Pitching a tent, as God dwelt in the tabernacle among Israel, so the Son came to live among us
+D Hiding in secret, to show that the Son kept His glory from every person who saw Him
+
+62 B Handout 18 explains that Romans 3:25 calls Christ a "propitiation" (*hilasterion*). Which other use of this word does the handout give, and what does it teach?
+A Hebrews 9:5 uses it for "the candlestick": Christ is the light that shines in the holy place
+B Hebrews 9:5 uses it for "the mercyseat": the place of judgment became the place of mercy
+C Hebrews 9:5 uses it for "the shewbread": Christ is the bread that feeds the priests daily
+D Hebrews 9:5 uses it for "the golden pot": Christ is the manna that fell in the wilderness
+
+63 B Which statement best matches how Handout 18 teaches divine healing?
+A Healing is provided in the atonement, so a believer who keeps taking medicine after prayer shows that their faith is weak
+B Healing is provided in the atonement (Matthew 8:16-17); we pray in faith and in order, and never speak against doctors or medicine
+C Healing ended with the apostles, so the Church today should only send the sick to hospital and should not pray for them
+D Healing is provided in the atonement, and a worker may promise a sick person that they will be healed by a certain day
+
+64 B According to Handout 18, what does the Greek word *elegcho* ("reprove") in John 16:8 mean, and what does it teach the worker?
+A To comfort and encourage; the Holy Spirit only comforts, so the worker should never mention sin to anyone
+B To convict and bring into the light; the Holy Spirit convicts, so the worker presents the truth and never pressures
+C To punish and destroy; the Holy Spirit judges sinners now, so the worker should warn people with frightening words
+D To count and record; the Holy Spirit keeps a list of sins, so the worker should write down what people confess
+
+65 C Which list from Handout 18 shows that the Holy Spirit is a Person and not a force?
+A He is described as wind (Acts 2:2), fire (Acts 2:3), oil (1 Samuel 16:13) and water (John 7:38), which are all forces
+B He was poured out (Acts 2:17), fell on people (Acts 10:44) and filled them (Acts 2:4), as power fills a machine
+C He teaches (John 14:26), speaks (Acts 13:2), decides "as he will" (1 Corinthians 12:11) and can be grieved (Ephesians 4:30)
+D He came after Jesus left (John 16:7), stays for a season (John 14:16) and departs from a believer each time they sin
+
+66 A Romans 8:26 says "the Spirit also helpeth our infirmities." What does the Greek word *sunantilambanomai* ("helpeth") picture, according to Handout 18?
+A Taking hold of a load together with you when you do not know how to pray
+B Taking the whole load away so that you never need to pray for yourself again
+C Watching from a distance and writing down whether you prayed well or badly
+D Speaking for you only after you have first learnt the right words to pray
+
+67 C Which account in Acts does Handout 18 use to show most clearly that people can believe and be baptised in water before they receive the Holy Spirit?
+A Caesarea (Acts 10:44-46): the Holy Ghost fell on Cornelius and his household before any of them had heard the word preached
+B Jerusalem (Acts 2:1-4): the disciples received the Holy Ghost before any of them had ever met or believed in Jesus Christ
+C Samaria (Acts 8:14-17): they had believed and been baptised, but the Holy Ghost "was fallen upon none of them" until Peter and John prayed
+D Damascus (Acts 9:17): Saul received the Holy Ghost first and only believed in Jesus three years later in Arabia
+
+68 C Handout 18 contrasts Judas and Peter. What is the difference between remorse and repentance (*metanoia*) that it teaches?
+A Remorse is a deeper sorrow than repentance, so Judas was truly repentant while Peter only felt sorry for a short time
+B Remorse and repentance mean the same thing; the only difference is that Peter wept in public while Judas wept alone
+C Remorse (*metamelomai*) regrets the consequences and runs from God, like Judas; repentance turns back to God and bears fruit, like Peter
+D Repentance is only a feeling at the altar, while remorse is the change of life that follows over the next few months
+
+69 B In Titus 3:5, the memory verse, what do the Greek words *palingenesia* ("regeneration") and *anakainosis* ("renewing") mean?
+A A ceremony of joining a Church, and keeping the rules of that Church, the same word used for church order in 1 Corinthians 14
+B A new birth or new genesis, and being made new, the same word used for "the renewing of your mind" in Romans 12:2
+C A reward for good works, and becoming older and wiser, the same word used for the elders appointed in Titus 1:5
+D Being washed in a river, and repeating the washing every year, the same word used for John's baptism in Matthew 3:6
+
+70 A True or false: Handout 18 teaches that assurance of salvation rests on the Word of God, the witness of the Spirit and the evidence of a changed life, and that the Word comes first because feelings rise and fall.
+A True
+B False
+
+71 A* At the end of a service, a man the usher Tunde has been seating for months tells him, "I think Jesus was a great prophet and a good teacher, but I cannot say He is God." Following Handout 18, what is Tunde's best response?
+A Answer gently that Jesus forgave sins and accepted worship, so He is either Lord or not good, show John 20:28, and offer to take him to the counselling unit
+B Agree that "prophet and good teacher" is close enough, since arguing about Jesus could make the man leave the Church
+C Tell the man firmly that his religion is false and that people who believe such things will never be welcome here
+D Ignore the comment, because only the Pastor is allowed to talk about who Jesus is with members and visitors
+
+72 B* During an altar call for the baptism in the Holy Spirit, a prayer team worker sees a new believer who has asked but has not spoken in tongues. Another worker begins to shout into her ear and tells her to repeat sounds quickly. What should the prayer team worker do, following Handout 18?
+A Join the other worker and shout louder, because the louder the prayer, the sooner the Holy Spirit will come on her
+B Pray quietly with faith, encourage her to keep asking and yielding (Luke 11:13), take her details for follow-up, and quietly tell the team leader
+C Tell the new believer that she has probably not received because of a hidden sin, and that she should fast first
+D Send her back to her seat quickly, since people who do not speak at once usually are not meant to receive the Spirit
+
+73 D* A faithful choir member who has served for twelve years tells a fellow worker privately, "I sometimes wonder whether I am saved. I hope my service counts." What should the fellow worker do, following Handout 18?
+A Assure him that twelve years of faithful service in the choir is more than enough to show that God has accepted him
+B Tell him that if he is unsure, he should serve even harder this year, so that God will be pleased and give him peace
+C Tell the other choir members about his doubt so that the whole department can watch him and pray for him openly
+D Read 1 John 5:11-13 with him, show that salvation rests on having the Son and not on service, offer to pray, and encourage him to see the Pastor
+
+74 C* A member of the welfare team visits a sister who is sick and has been prayed for. The sister asks, "Should I stop my drugs now, to show my faith?" What should the worker say, following Handout 18?
+A Tell her to stop the drugs at once, because continuing them after prayer will cancel the healing God has started
+B Tell her that her sickness has lasted because she gave too little, and that a large offering will bring the healing
+C Pray with her in faith, and tell her to keep following her doctor's treatment, since that decision belongs to her and her doctor
+D Refuse to pray with her at all, because praying for the sick is only for the Pastor and never for any other worker
+
+75 C* In the counselling unit, a worker leads a young woman to Christ after the Sunday service. She prays sincerely and is ready to go home. Following Handout 18, what should the worker do next?
+A Thank her and let her go home, since she has prayed the prayer and the work of the counselling unit is now complete
+B Tell her she is not truly saved until she has been baptised in water and has joined the workforce of the Church
+C Give her assurance from 1 John 5:11-13, record her details the same day, introduce her to follow-up, and invite her to the new converts class
+D Ask her to tell the whole congregation everything she confessed at the altar, so that her testimony is complete
+
+@group: Handout 19
+@scenarios: 1
+@take: 4
+
+76 D According to Handout 19, which statement correctly describes what Christ is to the Church?
+A He is its Founder, but the apostles are now its Head and the Church is owned by its leaders and members
+B He is its foundation, but each local Church is built by its Pastor and belongs to the people who began it
+C He is its Head in heaven, but on earth the Church is a voluntary club that Christians may join if they wish
+D He is its Founder and Builder, its foundation, its Head, and its owner who purchased it with His own blood
+
+77 D Why does Handout 19 call water baptism and the Lord's Supper "ordinances"?
+A Because the early Church decided on them; they are customs that each Church may keep or drop as it chooses
+B Because they give grace by themselves; the water and the bread have power to save anyone who receives them
+C Because only leaders take part in them; ordinary members watch them as a reminder of what their leaders do
+D Because Christ Himself commanded them; they are acts of obedience that picture the gospel, and neither one saves
+
+78 B In Matthew 28:19, "baptizing them," what does the Greek word *baptizo* mean, and what formula did the Lord give?
+A To sprinkle or pour a little water; baptising "in the name of the Church and of the apostles of Christ"
+B To dip, plunge or immerse; baptising "in the name of the Father, and of the Son, and of the Holy Ghost"
+C To wash the hands before prayer; baptising "in the name of the Pastor who receives the new convert"
+D To make a promise before witnesses; baptising "in the name of the Holy Ghost" alone, as in the gospels
+
+79 D According to Romans 6:3-4 and Colossians 2:12 as taught in Handout 19, what does water baptism picture?
+A The washing away of sin by the water itself, so that the person is saved at the moment the water touches them
+B Joining a particular Church as a member, so that the person may hold office and vote in its business meetings
+C The baptism in the Holy Spirit with speaking in tongues, which always happens as the person comes out of the water
+D Burial with Christ into death and rising with Him to walk in newness of life, received through faith in God's power
+
+80 C In 1 Corinthians 11:26, "ye do shew the Lord's death till he come," what does the word "shew" (*katangello*) teach about the Lord's Supper?
+A The elements must be shown to the whole congregation before anyone is allowed to eat or drink them
+B Only those who can explain the meaning of the cross in public are allowed to share in the table
+C Every communion service proclaims or announces the death of Christ, so the table preaches the gospel
+D The death of Christ is repeated again in the bread and the cup each time the Church shares them
+
+81 A In 1 Corinthians 11:27, what does Handout 19 say the word "unworthily" (*anaxios*) describes?
+A The manner of eating, such as coming carelessly, unrepentant or divided from the brethren, not the worth of the person
+B The worth of the person, so only believers who have never failed God since their salvation may take the elements
+C The kind of bread used, so the table is spoiled if the Church uses ordinary bread instead of special bread
+D The size of the congregation, so communion is unworthy if it is shared in a small gathering or in a home
+
+82 B Handout 19 teaches three tenses of sanctification. Which is correct?
+A Earned by good works, kept by attending services, and lost forever the first time a believer falls into any sin
+B Set apart at salvation, growing in holiness now through the Spirit and the Word, and made perfect at Christ's coming
+C Received at water baptism, increased by fasting alone, and completed when a worker is given a leadership office
+D Only future, since believers cannot be holy now, so holiness in this life is not expected of church workers
+
+83 D In 1 Thessalonians 4:17, "caught up together with them in the clouds," what does the Greek word *harpazo* mean?
+A To wait patiently for a long time, the word used for believers who sleep in the grave until the last day
+B To go out slowly in a procession, the word used for the Church leaving the earth over many years
+C To be judged and rewarded, the word used for believers standing before the judgment seat of Christ
+D To seize, snatch or catch away suddenly and with strength, the word from which the teaching of the rapture comes
+
+84 D What is the main difference between the judgment seat of Christ and the great white throne, as taught in Handout 19?
+A At the judgment seat believers find out whether they are saved; at the great white throne the angels are judged for their works and given their crowns
+B At the judgment seat the unsaved are given a second chance to believe; at the great white throne believers receive their rewards and crowns for their service
+C At the judgment seat only Pastors and leaders are judged; at the great white throne ordinary members are judged for how often they came to church
+D At the judgment seat believers' works are judged for reward or loss; at the great white throne the unsaved dead are judged and those not in the book of life are cast into the lake of fire
+
+85 B True or false: According to Handout 19, a worker who feels unworthy should stay away from the Lord's table until he or she feels good enough, because Paul says "let a man examine himself."
+A True
+B False
+
+86 C* During a communion service, a new visitor sitting near Ngozi, an usher, whispers, "Should I take this? I am not sure I am a Christian." What should Ngozi do?
+A Hand the visitor the bread and cup at once, because refusing anyone at the table would make them feel unwelcome
+B Tell the visitor firmly that unbelievers eat damnation to themselves, so they should leave the hall immediately
+C Gently say that the table is for those who trust in Christ, that the visitor is welcome to pray quietly, and offer that someone will talk with them after the service
+D Ignore the question and keep serving, because explaining the table is only the work of the Pastor on the platform
+
+87 A* Tunde serves on the communion team. On Sunday morning he has a bad cough and a fever, but he wants to keep his record of never missing duty. According to Handout 19, what should he do?
+A Tell his head of department and step aside from handling the elements that day, because hygiene and the care of the people come first
+B Serve as usual but cough away from the trays, because a faithful worker never misses a duty for any reason
+C Stay at home without telling anyone, because a sick worker does not need to inform the department
+D Serve as usual and pray over the elements, because the bread and cup cannot carry any sickness to anyone
+
+88 C* At an open-air baptism by a river, several children from candidates' families are playing at the water's edge while the adults watch the service. What should a worker do, according to Handout 19?
+A Leave them alone, because their parents are present somewhere in the crowd and will see if anything happens
+B Ask the children to sit in the water to watch closely, so that they learn about baptism while they play
+C Make sure the children are supervised and kept away from the water at once, since children must never be unsupervised near water
+D Wait until the service ends and then announce that parents should keep their children away from rivers
+
+89 A* A member tells Esther, a Sunday School teacher, that a preacher on social media has announced the exact date Jesus will return this year, and the member is frightened. What should Esther say?
+A That Jesus is surely coming and we must be ready daily, but He said no one knows the day or hour, so we do not follow date-setters; she can also talk with the Pastor
+B That the date is probably right, since the signs of Matthew 24 are clear, so the member should stop working and wait for that day
+C That the return of Christ is only a picture of death and not a real event, so there is nothing to fear from such preachers
+D That she should argue with the preacher online and gather other members to prove from charts that the date is wrong
+
+90 B* A worker in the media team says, "I serve well on Sunday, so what I watch on my phone and say in my office during the week is my private business." How does Handout 19 answer him?
+A He is right, because sanctification only applies to what a worker does inside the church building on service days
+B Holiness is God's will on duty and off duty; the vessel that is cleansed is "meet for the master's use," so private life matters to his service
+C He is right, because the judgment seat of Christ looks only at how many hours a worker served, not at his private life
+D He should simply stop serving, because no one who has ever struggled in private can ever be used by God again
+
+@group: Handout 20
+@scenarios: 1
+@take: 4
+
+91 B In Proverbs 3:9, "Honour the LORD with thy substance, and with the firstfruits of all thine increase," what does Handout 20 say the Hebrew word *reshith* ("firstfruits") teaches a worker?
+A God receives only what is left over after the household has paid for all of its needs that month
+B God receives the first and best portion of every increase, not the leftover after every other need is met
+C God receives a gift only from farm produce, so it does not apply to a salary or a business profit
+D God receives the largest single gift a worker gives in a year, whatever time of the year it comes
+
+92 C According to Handout 20, which two people tithed before the law of Moses was given?
+A Moses, who gave tithes to Aaron, and Joshua, who vowed the tenth at Jericho in Canaan
+B Noah, who gave tithes after the flood, and Joseph, who vowed the tenth in Egypt in famine
+C Abraham, who gave tithes to Melchizedek, and Jacob, who vowed the tenth at Bethel
+D David, who gave tithes to Nathan, and Solomon, who vowed the tenth at the temple dedication
+
+93 A What does Hebrews 7:8 teach about who receives the tithe, as explained in Handout 20?
+A Men that die receive tithes on earth, but behind them Christ, of whom it is witnessed that He lives, receives them
+B Only the Levites may receive tithes, so the tithe ended when the temple in Jerusalem was destroyed
+C The tithe is received by the angels of God, who record it in heaven and send blessings back in return
+D Each believer receives back his own tithe from God at the end of the year, multiplied a hundred times
+
+94 A According to Handout 20, why does a New Testament worker tithe from honour and faith rather than from fear of the curse in Malachi 3:9?
+A Christ has redeemed us from the curse of the law (Galatians 3:13), so we tithe as redeemed children who honour and trust our Father
+B Malachi was written to the Gentile churches, so the curse was only meant for unbelievers who refused to give
+C The curse in Malachi 3:9 was removed when the people of Israel finished building the second temple
+D God no longer cares whether believers tithe, so the warning in Malachi has no meaning for anyone today
+
+95 D In 1 Chronicles 29:3, David gave his "own proper good." What is the Hebrew word Handout 20 gives for it, and why is it significant?
+A *Chinnam*, something freely given; the same word Araunah used when he offered David the threshing floor
+B *Terumah*, a lifted portion; the same word used of the offerings the Levites carried on their shoulders
+C *Neder*, a promise to God; the same word Jacob used when he vowed the tenth to God at Bethel
+D *Segullah*, a special personal treasure; the same word God used of Israel as His peculiar treasure (Exodus 19:5)
+
+96 A According to Handout 20, what is the difference between the tithe and a personal gift to the Pastor?
+A The tithe belongs to the Lord and goes into the storehouse through the Church's system; a personal gift is the member's own honour, given in addition
+B The tithe is the member's own honour to the Pastor; a personal gift belongs to the Lord and goes to the building fund
+C There is no difference, so a member may hand part of the tithe to the Pastor as a gift whenever the member wishes
+D The tithe is only for workers; a personal gift is only for members who do not yet serve in any department
+
+97 D In Philippians 4:17 Paul wrote, "Not because I desire a gift: but I desire fruit that may abound to your account." What does Handout 20 say this shows?
+A Paul was asking the Philippians to open a bank account for him so that they could send gifts more often
+B Paul was warning the Philippians that he would keep a record of every member who failed to give to him
+C Paul was teaching that only gifts above a certain amount would be credited to anyone before God
+D Paul did not want the gift for himself; he wanted the fruit of their giving credited to their own account before God
+
+98 C In 2 Samuel 24:24 David refused to offer what cost him "nothing" (*chinnam*). According to Handout 20, what was later built on Araunah's threshing floor?
+A Nehemiah built the wall of Jerusalem there, beginning at the sheep gate beside the threshing floor
+B Jeroboam built an altar there for the golden calf, so that Israel would not go up to Jerusalem
+C Solomon built the house of the LORD there, on Mount Moriah, in the place David had prepared (2 Chronicles 3:1)
+D David built his own palace there, and the ark of God stayed in a tent at Gibeon all his days
+
+99 B In Luke 16:1 the steward was accused of having "wasted" his master's goods. What does Handout 20 say about the Greek word *diaskorpizo*?
+A It means to steal secretly, and Luke uses the same word of Judas taking money from the bag (John 12:6)
+B It means to scatter abroad, and Luke uses the same word of the prodigal son who wasted his substance (Luke 15:13)
+C It means to lend for profit, and Luke uses the same word of the servant who buried his talent in the earth
+D It means to give generously, and Luke uses the same word of the widow who cast in her two mites
+
+100 B True or false: According to Handout 20, a worker who is trusted by the Church may count the offering alone if the second counter is late, as long as they write down the total.
+A True
+B False
+
+101 B* Kelechi, a choir member, filled a pledge card for the building project during an emotional programme. Months later he has paid nothing, and he now avoids the finance desk. According to Handout 20, what should he do?
+A Keep avoiding the finance desk, because a pledge made in an emotional programme does not really count before God
+B Confess any carelessness to God, speak honestly and privately with the person appointed for pledges, give a realistic plan, and keep it
+C Ask the choir leader to announce in service that his pledge has been cancelled, so that nobody waits for it
+D Borrow the full amount from a colleague at once, so that nobody in the Church finds out that he delayed
+
+102 A* A new member tells an usher, "If I give Pastor a big gift, I think I will be made a leader quickly." According to Handout 20, how should the usher respond?
+A Thank the member for wanting to honour the Pastor, explain that positions come by faithfulness and character, not gifts, and promise nothing for the Pastor
+B Tell the member that a large gift will certainly help, and offer to carry it to the Pastor's house personally
+C Rebuke the member loudly in front of others, so that everyone in the hall learns not to think that way
+D Tell the member that giving to a Pastor is always wrong and that only the tithe is acceptable to God
+
+103 B* After a service, a fellow media worker asks the financial secretary's assistant, "How much did Brother Musa give for the project?" According to Handout 20, what should the assistant say?
+A Share the figure quietly, because the person asking is also a worker in the Church and can be trusted
+B Kindly decline: what people give is between them and God, the records stay with the finance team, and change the subject
+C Share only whether the amount was large or small, since giving a general idea is not the same as an amount
+D Promise to check the records and send the figure later privately, so that the conversation can end politely
+
+104 B* A sick member asks a welfare worker, "If I sow a big seed this Sunday, will God heal me?" According to Handout 20, what is the right answer?
+A Yes, the bigger the seed, the faster the healing, so they should give as much as they possibly can this Sunday
+B Healing is provided in Christ's atonement and received by faith; it is never bought with an offering, so pray with them and point them to God's Word
+C No, God does not heal anyone today, so they should only give if they want to and look for medical help
+D Tell them to give exactly the amount the welfare worker suggests, because a specific amount brings a specific miracle
+
+105 D* Ngozi, a long-serving greeter, says, "I gave so much when this Church started that I don't need to give or sacrifice any more." According to Handout 20, what does her attitude need?
+A She is right, because long-serving workers have already paid their share and newer workers should now carry it
+B She should stop serving entirely until she feels like giving again, so that her service is not mixed with resentment
+C She should ask the Church to publish a record of her past sacrifices, so that her early labour is properly honoured
+D She should keep giving and sacrificing with joy, avoid treating past sacrifice as entitlement, and teach newer workers by example
+
+@group: Handout 21
+@scenarios: 1
+@take: 4
+
+106 D God commanded about the holy anointing oil, "Upon man's flesh shall it not be poured" (Exodus 30:32). What does Handout 21 say this teaches a worker?
+A The anointing is only for Pastors and priests, so a worker in a department should not expect the Spirit's power
+B Oil must never be used in prayer for the sick today, because it was only allowed in the tabernacle of Moses
+C The anointing comes through good works, so a worker must first become perfect before the Spirit rests on them
+D The anointing rests on a consecrated life to serve God, not on a life that uses it to feed pride, appetite, money or self
+
+107 B After a night with a harlot, Samson still carried the gates of Gaza to the top of a hill (Judges 16:1-3). What lesson does Handout 21 draw from this?
+A God does not mind small sins in a person with a great anointing, as long as the work of deliverance keeps going on
+B Never measure your standing with God by what your gift can still do, because a gift can keep working while the life is wrong
+C The strength of a worker proves that God has already forgiven every sin, so there is no need to confess anything
+D Samson had broken none of his vows yet, so his strength showed that he was still walking closely with the LORD
+
+108 B In 1 Samuel 15:12, "he set him up a place," Handout 21 says the Hebrew word is *yad*. What did Saul do, and what does it reveal?
+A He built an altar to the LORD on the day of victory, showing that he had obeyed every part of the command given to him
+B He set up a monument for himself on the day he disobeyed, showing that the disobedient heart and the self-glorifying heart are one
+C He set up a camp for the army at Carmel, showing that he was a careful king who planned well for his soldiers' needs
+D He built a house for Samuel at Gilgal, showing that he honoured the prophet more than any king before him had done
+
+109 B What did Saul finally name as the root of his partial obedience in 1 Samuel 15:24, and where had the same root shown earlier?
+A "I loved the spoil of Amalek"; the same greed made him take the treasures of the Philistines in 1 Samuel 14:30-32
+B "I feared the people, and obeyed their voice"; the same fear made him offer the sacrifice himself in 1 Samuel 13:11-12
+C "I was weary of the war"; the same tiredness made him send the army home early from the battle in 1 Samuel 11:11
+D "I trusted my own wisdom"; the same pride made him refuse to consult Samuel about the kingdom in 1 Samuel 9:6-10
+
+110 A When Gehazi said, "as the LORD liveth, I will run after him" (2 Kings 5:20), what does Handout 21 point out about his words?
+A He borrowed the very words of Elisha's holy oath in 5:16 to swear to his own greed, covering carnal desire with spiritual words
+B He was making a vow of thanksgiving to God for Naaman's healing, which Elisha later praised as true devotion
+C He was repeating a prayer for Naaman's safe journey home, which shows that he cared about the new convert
+D He was obeying an instruction Elisha had whispered to him, so the leprosy that followed was undeserved
+
+111 B In 2 Timothy 4, Paul uses the verb *agapao* ("love") in verse 8 and in verse 10. What does Handout 21 teach from this?
+A Demas stopped loving altogether and became cold, while those who love His appearing feel strong emotions every day
+B Those who "love his appearing" and Demas who "loved this present world" both loved deeply; the difference was the object of their love
+C The verb is used only for the love of God, so Demas must still have loved Christ when he departed to Thessalonica
+D Paul uses two different verbs, one for godly love and one for worldly love, to show that Demas never truly loved
+
+112 D Hebrews 12:1 speaks of "the sin which doth so easily beset us." What does the Greek word *euperistatos* picture, according to Handout 21?
+A A sin that stands far off from you, like an enemy army that waits outside the walls of a city
+B A sin that only attacks once in a lifetime, like a storm that comes suddenly and never returns
+C A sin that other people commit against you, like a stone thrown at a runner by the watching crowd
+D A sin that easily wraps around you, like a long robe that tangles the legs of a runner in a race
+
+113 A In James 1:14-15, which stage does Handout 21 call "the last easy place to stop," and what happened at that stage in Gehazi's fall?
+A Conception (*sullambano*), when desire and the will join in a decision: "As the LORD liveth, I will run after him"
+B Death (*apokueo*), when the end comes: Gehazi went out from Elisha's presence a leper as white as snow
+C Full growth (*apoteleo*), when the sin is covered: Gehazi hid the silver in the house and lied to Elisha
+D Sin born (*tikto*), when the act is done: Gehazi took two talents of silver and two changes of garments
+
+114 A Galatians 5:16 and 5:25 both say "walk," but Handout 21 shows two different Greek words. What is the difference?
+A *Peripateo* (5:16) is to conduct your life step by step; *stoicheo* (5:25) is to walk in line, keeping in step with the Spirit
+B *Peripateo* (5:16) is to run a race quickly; *stoicheo* (5:25) is to stand still and wait for the Spirit to move
+C *Peripateo* (5:16) is to walk alone in private; *stoicheo* (5:25) is to walk only in public services of the Church
+D *Peripateo* (5:16) is to walk under the law; *stoicheo* (5:25) is to walk free of every rule and every structure
+
+115 A True or false: In his book How to Run a Local Church: Set in Order, Pastor Kevin Ashwe writes, "Forgiveness is given at once when there is repentance. Trust is rebuilt over time."
+A True
+B False
+
+116 D* Emeka serves in the media team and operates the sound desk well every Sunday. Over some months a habit of watching pornography late at night has grown, and he tells himself, "God is still using me, so it cannot be that bad." What should he do?
+A Keep serving quietly and pray harder on his own, since the sound still works well and nobody in the team has noticed the problem
+B Confess it in the department WhatsApp group so that everyone can pray, and then carry on with his duty as if nothing had changed
+C Leave the media team and move to another Church where nobody knows him, so that he can make a fresh start without any accountability
+D See the Samson trap: confess it to God, tell his Pastor or a same-sex accountability partner, cut off the supply, and step back if the Pastor guides
+
+117 C* Chioma is on duty as an usher. A wealthy and well-known member arrives late and insists on a front seat that the seating order keeps for others, warning that he will "remember this." Chioma fears offending him. What should she do?
+A Give him the front seat quietly, because offending an important member could make him leave and the Church would lose his support
+B Argue with him at the door until he agrees, and then tell the other ushers about his behaviour after the service is over
+C Kindly keep the standard, seat him in the best available place by the same rules, and trust the LORD rather than fear man
+D Leave her post and ask another usher to deal with him, so that she does not have to make any decision herself
+
+118 C* Ifeanyi has served faithfully on the counting team for years. Under pressure at home, he is tempted to "borrow" some of the offering for a few days and return it, and he notices that money has started to pull at his heart. What does Handout 21 teach him to do?
+A Take only a small amount and write himself a private note to return it, since his long service shows that he can be trusted
+B Ask one other counter to cover for him and promise to repay both of them as soon as his business improves
+C Refuse at once, stay inside the Church's controls and the two-person count, and tell his Pastor so he can be kept from money for a season
+D Stop giving his own tithe for a while to save the money, and keep counting as usual so that nobody suspects any difficulty
+
+119 C* A worker in the children's department confides in you that he struck a child in his class in anger last Sunday, and he begs you to keep it secret because he has already confessed it to God. What should you do?
+A Keep it secret as he asked, because he has confessed to God and telling anyone would destroy his ministry in the Church
+B Speak to the child's parents yourself and settle the matter privately with them, so that the Church is not disturbed by it
+C Pray with him without judging, but refuse to keep it secret: it is reported at once to the Pastor and, where the law requires, the authorities
+D Tell the other workers in the department so that they can watch him closely, but do not involve the Pastor in the matter
+
+120 A* Ngozi confessed a serious sin to her Pastor and stepped back from duty. Three weeks later she feels forgiven and demands to return to her old role at once, saying she will join another Church if she is not restored immediately. What does Handout 21 teach?
+A Forgiveness is at once but trust is rebuilt in stages: she keeps attending, accepts care, and returns when the Pastor judges it right
+B Since God has forgiven her, the Church must give her the old role back at once, or it is refusing to forgive as God does
+C She should leave for another Church at once, because a fresh place is the quickest and most honest way to be fully restored
+D She should stop attending services until she is restored, so that her presence does not remind anyone of what happened

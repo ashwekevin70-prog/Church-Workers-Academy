@@ -1,0 +1,647 @@
+# CWS 126 quiz bank, from the Google Doc "CWA CWS 126 Quiz Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout, and "@take:" is how many each sitting takes from it; "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 7
+@scenarios: 2
+@take: 5
+
+1 A According to Handout 7, what changed in the words Luke used for growth once the seven were appointed in Acts 6 and the apostles were free for prayer and the ministry of the word?
+A Before Acts 6 Luke mostly says "added," but after the workforce was set in order he writes "multiplied in Jerusalem greatly"
+B Before Acts 6 Luke mostly says "multiplied," but after the seven were chosen he only writes that a few were "added"
+C Luke stops recording numbers after Acts 6, because the apostles decided that counting people was a sign of pride
+D Luke uses the same word "added" all through Acts, because the growth of the Church never changed its pace at all
+
+2 C In Galatians 6:4, "Let every man prove his own work," the Greek word for "prove" is *dokimazo*. What does Handout 7 say it means?
+A To compare one worker with another to see who is better
+B To announce your good work so that the whole team can see it
+C To test something in order to approve it, as metal is tested
+D To hide a fault until the head of department finds it out
+
+3 D In Acts 16:5 the churches were "established in the faith, and increased in number daily." What does the Greek word *stereoo* ("established") mean, and where else does Luke use it?
+A To add many people at once; Luke uses it in Acts 2:41 of the three thousand souls added on one day
+B To scatter abroad; Luke uses it in Acts 8:1 of the believers who were scattered after Stephen died
+C To speak boldly; Luke uses it in Acts 4:31 of the believers who spoke the word of God with boldness
+D To make firm, solid or strong; Luke uses it in Acts 3:7 of the lame man whose ankle bones received strength
+
+4 A In Matthew 9:37-38, what did Jesus say was the bottleneck, and what happened in the very next verse (Matthew 10:1)?
+A The labourers were few; then He called the twelve and gave them power, so those told to pray became the labourers
+B The harvest was not yet ripe; then He sent the twelve home to wait until the people were ready to receive them
+C The people were too hard to reach; then He told the twelve to leave the cities and go only to the desert places
+D The money was too little; then He sent the twelve to gather offerings before they could begin to preach the word
+
+5 D In Luke 5:4-7, "their net brake." What lesson does Pastor Kevin Ashwe draw from the broken net?
+A The problem was the harvest, because God sent more fish than He had promised and so the net could not hold them
+B The problem was Peter's doubt, because he said they had toiled all night, and so the Lord broke the net to teach him
+C The problem was the partners in the other ship, who came too late and so let the great catch slip back into the sea
+D The problem was not the harvest, which was God's promise fulfilled; the problem was the capacity of their equipment
+
+6 D According to the size stages in Handout 7, what is the worker mainly asked for when a Church has 50 to 200 people?
+A To be willing: show up, serve wherever needed and do almost everything from memory, since everyone knows everyone
+B To train trainers: raise people who can train others, work from written handbooks and be ready to be sent elsewhere
+C To lead other leaders: head a senior team and oversee departments with sub-teams across several services or sites
+D To be organised: keep a rota, follow written steps, keep simple records, report and finish tasks without being chased
+
+7 C In Isaiah 54:2, God says "lengthen thy cords, and strengthen thy stakes." How does Handout 7 explain cords and stakes?
+A Cords are the old workers who built the Church; stakes are the new workers who must be brought in to replace them
+B Cords are the money the Church raises; stakes are the buildings the Church owns, and both must grow at the same pace
+C Cords are reach (more people, programmes and visitors); stakes are strength (training, systems, trained workers, prayer)
+D Cords are the Pastor's preaching; stakes are the members' giving, and the tent stands only when both are increased
+
+8 A In The Productive Workforce, Pastor Kevin Ashwe defines a productive workforce using three words. What are they?
+A Developed, deployed and devoted
+B Gifted, talented and admired
+C Busy, present and always available
+D Loyal, senior and well known
+
+9 B Isaiah 54:1 speaks to a barren woman who had no children yet, and then 54:2 tells her to enlarge her tent. What order of growth does Handout 7 draw from this?
+A The tent was enlarged only after the children had come, so a Church should wait for growth before it prepares
+B The command to prepare came before the children arrived: we prepare for what God has promised before we see it
+C The woman was told to stop singing and start building, so praise must give way to work when growth is near
+D The children came because the woman worked hard alone, so growth depends on one person's effort and sacrifice
+
+10 A True or False: Handout 7 teaches that a Season Two worker keeps the love, prayer and sacrifice of Season One, but channels that sacrifice through order, so that the work no longer depends on one tired person.
+A True
+B False
+
+11 B* In a department meeting, a fellow worker says, "Our Church is fine as it is. We do not need to change anything." According to Handout 7, which response is best?
+A Tell the worker in front of the team that this attitude is the reason the Church has stopped growing for years
+B Agree with gratitude for what God has done, recall that the Lord adds daily, and suggest strengthening one thing that would break first
+C Stay silent in the meeting, then tell other workers afterwards that this worker is against the Pastor's vision
+D Agree that nothing needs to change, since a Church that is fine for its members has already done its work well
+
+12 A* In the media team, only one worker knows how to set up the sound desk. The steps are in that worker's head, and the answer to every question is "Ask me, I know how it is done." What does Handout 7 teach that worker to do?
+A Write the setup steps down simply as a checklist and train at least one other person, so the work goes on when they are absent
+B Keep the steps private, because the department depends on them and sharing the knowledge would weaken their position
+C Leave the department so that the others are forced to learn the desk for themselves by trial and error on Sundays
+D Ask the head of department to stop all new services, since the desk cannot run without the one worker who knows it
+
+13 A* Visitors keep coming to a Church but few return. A worker on the follow-up team says, "The devil is fighting us," and sees no need to check whether visitors are being called. What balance does Handout 7 teach?
+A Pray and also do the work, like Nehemiah's builders who made their prayer and set a watch, and check that visitors are followed up
+B Stop following up visitors and give the time to prayer alone, because a spiritual problem cannot have a physical answer
+C Ignore the spiritual side completely, because spiritual warfare is not real and only the follow-up records matter
+D Blame the city and the economy, because other churches in the same place cannot be growing if the climate is hard
+
+14 C* An usher reports to the head of department after a programme: "I was in church from morning till evening, and we were very busy." Using the fruit test in Handout 7, what kind of report shows progress and not only motion?
+A "I have served in this department for ten years, so the head of department knows my work is always done well"
+B "I stood at my post the whole day without sitting down once, even though nobody came to my section to be seated"
+C "Every visitor in my section was welcomed, recorded and handed to follow-up, and the hall was cleared by the agreed hour"
+D "We were busier than the other departments, and I think we worked harder than any other team in the Church"
+
+15 B* While filling in Part A, the Growth Readiness Check, a worker wants to write the names of slack workers beside each low score and add comments about the head of department's home life. What does the workbook rule say?
+A Write the names so that the head of department knows exactly who is causing the low scores in the department
+B Look only at your own work and your department's arrangement; do not name or score other workers or pry into your leaders
+C Score the head of department's home life as well, because a leader's private life affects the whole team's work
+D Share the completed workbook in the team group chat, so that every worker can see the scores and the names given
+
+@group: Handout 8
+@scenarios: 1
+@take: 4
+
+16 B Handout 8 stresses that the twelve spies were "every one a ruler among them" (Numbers 13:2). What lesson does it draw from this for workers who have served for some time?
+A Senior workers are always protected from wrong attitudes, so only new workers need to watch what they say in the department
+B Position does not protect a worker from a growth-hindering attitude, and the more trusted you are, the further your report travels
+C Leaders should never be sent on hard assignments, because a trusted worker who fails will lose their position in the house
+D Rulers are expected to give gloomy reports, so their words should be ignored until the Pastor has checked every fact
+
+17 A According to Handout 8, what did the report of the ten spies and the report of Joshua and Caleb have in common, and where did they differ?
+A Both agreed on the facts about the land, the people and the walls; they differed in the measure used: themselves or the LORD
+B Both agreed that the land was poor and the people weak; they differed only on how many soldiers they would need for the war
+C Both hid the giants from the people to avoid fear; they differed on whether the fruit of the land should be shown to Moses
+D Both agreed the people should return to Egypt; they differed on which captain should lead the nation back through the desert
+
+18 D Numbers 13:30 says Caleb "stilled the people before Moses." The Hebrew word is *hasah*. What does it mean, and what does the handout say it shows?
+A To shout down or overpower; Caleb raised his voice above the ten, so faith must always be louder than fear
+B To gather or assemble; Caleb called a rival meeting of his own tribe, so faith must find its own audience
+C To weep or mourn; Caleb cried before the people all night, so faith is shown mainly by grief over unbelief
+D To hush or bring to silence; Caleb quieted the people in the presence of Moses, so faith spoke within order
+
+19 D In Numbers 13:30 Caleb said, "we are well able to overcome it." The Hebrew is the doubled word *yakol nukal*. What does the handout say the doubling expresses?
+A Doubt and caution: "we may be able" or "we could try," leaving room to turn back if the battle goes badly
+B Humility and weakness: "we are hardly able" or "we are only just able," because the giants were so strong
+C Delay and patience: "we shall be able later" or "we will be ready in time," after more spies are sent
+D Strength and certainty: "we can surely prevail" or "we are fully able," not "we might manage"
+
+20 B What does Rahab's testimony in Joshua 2:9-11 reveal about the second half of Numbers 13:33, "and so we were in their sight"?
+A The people of the land truly saw Israel as grasshoppers, so the ten spies were right to warn the nation not to go up
+B The people of the land had feared Israel since the Red Sea; the spies only guessed, so the grasshopper was in their own eyes
+C The people of the land had never heard of Israel at all, so they could not have had any opinion about the spies
+D The people of the land admired the ten spies for their caution, so they decided to make peace with Israel at once
+
+21 D The Report Test warns against two wrong reports. Which are they?
+A The long report that wastes the leader's time, and the short report that leaves out some of the numbers from the service
+B The written report sent in the department chat, and the spoken report given face to face after the service has ended
+C The late report given after the service, and the early report given before the head of department has asked for it
+D The evil report that leaves God out and adds fear, and the flattering report that says "Peace, peace; when there is no peace"
+
+22 C According to Handout 8, what are the four parts of a faithful report?
+A Problem, blame, warning and request
+B Greeting, story, feeling and complaint
+C Facts, need, faith and proposal
+D Facts, opinion, prayer and silence
+
+23 C In Matthew 25:21 and 23, what does the handout notice about the words spoken to the five-talent and the two-talent servants?
+A The five-talent servant received greater praise, so the measure is how much more a worker produces than everyone else
+B The two-talent servant was corrected for gaining less, so the measure is reaching the same result as the most gifted
+C They received the same words almost word for word, so the measure is faithfulness with what each was given, not comparison
+D Neither servant was praised until the third servant had been judged, so the measure is how well a worker avoids failure
+
+24 C Proverbs 24:32 shows four movements of the man who walked past the field of the slothful. What are they, and what did he not do?
+A He saw, laughed, called his friends and reported it; he did not take any lesson for his own field or vineyard
+B He saw, rebuilt the wall, pulled the thorns and left; he did not stop to think about how the field was ruined
+C He saw, considered it well, looked upon it and received instruction; he did not mock or expose the slothful man
+D He saw, complained to the elders, waited and judged; he did not speak to anyone who could repair the broken wall
+
+25 B True or False: Handout 8 teaches that the failure of the ten spies was that they saw and reported the giants and the walled cities, because a worker of faith should not notice problems.
+A True
+B False
+
+26 B* Only four of the ten ushers came on Sunday and the side aisles were not covered. A usher wants to post in the department chat, "Nobody is committed in this department. It is always the same few of us suffering." From Handout 8, what should he do instead?
+A Post the message anyway, because it is the truth, and the absent ushers need to feel ashamed in front of the whole team
+B Give his head of department a faithful report: the numbers, the need for eight, a word of faith, and a proposal of what he will do
+C Say nothing at all to anyone, because reporting a shortage would show a lack of faith and discourage the head of department
+D Tell his family and friends at home how tired he is, so that the pressure is released without troubling the department
+
+27 C* After a planning meeting, a fellow worker says to you, "We are a small department. We can never manage a programme this size." From Handout 8, what is the best response?
+A Rebuke the worker sharply in front of others, so that everyone in the department knows that grasshopper talk is not allowed
+B Agree that the department is too small, and quietly decide to serve less at the programme so that you are not overworked
+C Agree that it is hard, refuse to say "we cannot," and suggest you take it to your head of department with a proposal and pray together
+D Report the worker to the Pastor immediately, so that the worker can be removed from the department before the programme
+
+28 C* A gifted keyboard player in the music team arrives ten minutes late most Sundays. He says, "When I arrive, I bring what the team needs, so the time does not matter." What does Handout 8 teach him?
+A He is right, because a gifted worker is more valuable than a punctual one, and the team should simply start without him
+B He should stop playing the keyboard at once, because a worker who is late even once is not fit to serve in the music team
+C Lateness is a little fox that spoils the vine; time is part of the gift, so he should set an earlier arrival time and keep it
+D He is right as long as he plays well, because the congregation only notices the music and never notices who was late
+
+29 C* A worker in the sanctuary team notices that the store room of another department is in disorder. She wants to take photos and share them in the workers' group to show how careless they are. What does Handout 8 teach her?
+A Share the photos, because exposing the disorder publicly is the fastest way to make the other department change
+B Go into the store room and rearrange everything herself, without asking anyone, so that the department is corrected
+C Learn from the field without mocking or exposing anyone, start with her own area, and do what is in her lane
+D Collect a list of every careless worker she can find, so that the Pastor has evidence against the other department
+
+30 D* A worker in the follow-up team compares herself with a more gifted colleague and says, "I will never hear 'well done' from God. I can only call a few visitors each week." What does Handout 8 say to her?
+A She is right, because only the most gifted worker in a department will hear "well done," so she should accept a lower reward
+B She should stop calling visitors and leave follow-up to the gifted colleague, because her few calls make no real difference
+C She should try to take over the gifted colleague's visitors, because God measures workers only by the number they reach
+D The two-talent servant heard the same words as the five; be faithful with what God gave you, because the few things grow capacity for many
+
+@group: Handout 9
+@scenarios: 2
+@take: 4
+
+31 D In Handout 9, Pastor Kevin Ashwe says, "Loyalty without capacity is a beautiful vehicle with no engine." What does the handout say such a vehicle cannot do?
+A It cannot be admired by the members, so a loyal worker who never grows is soon forgotten by the whole Church
+B It cannot stay parked in front of the church, so a loyal worker who never grows will always leave the house
+C It cannot be washed and polished, so a loyal worker who never grows always looks careless in their service
+D It cannot carry anyone up a hill or travel to a new city, so it fails when the work goes somewhere it has never been
+
+32 A In Acts 6:3 the seven were to be "full of the Holy Ghost and wisdom." What does the handout call these two things?
+A The two wings of effective ministry: spiritual depth and practical capacity
+B The two pathways of every worker: the upgrade and the exit
+C The two tests of every worker: punctuality and presence
+D The two marks of every leader: a title and a large team
+
+33 C In the Three Cs from How to Run a Local Church, what extra question does capacity ask that character and competence do not?
+A Whether the person is faithful, truthful and clean with money and people
+B Whether the person can do the work of the role or learn it quickly
+C Whether the person has the time, health and family season to carry more
+D Whether the person has served in the department for at least five years
+
+34 B In Proverbs 24:10, "If thou faint in the day of adversity, thy strength is small," what do the Hebrew words *tsarah* and *tsar* show?
+A Adversity is a punishment from God, and fainting there shows a hidden sin
+B Adversity is a narrow place, and fainting there shows that the strength is narrow
+C Adversity is a passing storm, and fainting there shows a lack of rest only
+D Adversity is a test of money, and fainting there shows a love of riches
+
+35 B In 1 Chronicles 12:32, what does the handout say "all their brethren were at their commandment" teaches?
+A Their brothers obeyed them because Issachar sent more fighting men to Hebron than any other tribe of Israel
+B Their brothers moved when they spoke, because years of being right about what ought to be done had earned trust
+C Their brothers feared them because David had given them the highest titles and ranks in his whole army
+D Their brothers followed them because they were the oldest men in Israel and had always held command
+
+36 B In 1 Chronicles 12:38 the men "could keep rank" and "came with a perfect heart." What does the handout say these two phrases show together?
+A Skill and wealth standing side by side in the same men
+B Capacity and loyalty standing side by side in the same men
+C Age and experience standing side by side in the same men
+D Prayer and fasting standing side by side in the same men
+
+37 D In 2 Kings 6:5 the young man cried, "Alas, master! for it was borrowed." What does the handout mean by "borrowed capacity"?
+A Using the department's equipment only on special programmes, and keeping your own tools for normal services
+B Taking a role from another department for a season, and returning to your own department when it is over
+C Asking the Church for money to buy tools for your role, and paying it back when your income improves
+D Doing a role well only while an experienced worker stands beside you, and failing when that worker is absent
+
+38 D In 2 Timothy 2:15, which Greek word does the handout give for "approved," and what does it mean?
+A *spoudazo*: be diligent, make every effort and be earnest in work
+B *orthotomeo*: to cut straight and handle the work correctly
+C *ergates*: a worker or labourer sent into the harvest field
+D *dokimos*: approved after testing, like a coin tested and found true
+
+39 D What are the four stages of training given in Handout 9, in the right order?
+A Watch; show; hand it over; do it together
+B Read; listen; test; give a certificate
+C Hand it over; watch; show; do it together
+D Show; do it together; watch; hand it over
+
+40 B True or False: Handout 9 teaches that a worker who never rests grows in capacity faster, because capacity grows under load and not in comfort.
+A True
+B False
+
+41 A* An usher has served faithfully for many years. When the department brings in new training, he sits at the back and says, "I know all this. We have always done it this way." What does Handout 9 say to him?
+A Be first to sign up for training, do not be offended by new standards, and choose the upgrade over the exit
+B His years of service mean he has earned the right to skip new training, as long as he keeps coming on duty
+C He should move to another department where the old ways are still used, so that his loyalty is not wasted
+D He should keep quiet in training but carry on his own way, since the old way was right and still works
+
+42 A* A worker in the media team accidentally damages a borrowed cable during a programme. She is afraid of what her head of department will think. What should she do, according to Handout 9?
+A Tell her head of department at once, say plainly what happened, say sorry, say what she has done, and ask what to do next
+B Replace the cable quietly with her own money before anyone notices, so the head of department never needs to know
+C Wait until the next team meeting and mention it among other matters, so that it does not look like a big problem
+D Stop using any department equipment from now on, so that she never risks damaging the house's property again
+
+43 B* A worker asks his head of department to train him to lead the gallery team. He is told, "You are not ready yet." What is the right response, according to the handout?
+A List all he has done for the department so far, so that the leader can see that the decision was unfair to him
+B Thank the leader, ask what readiness would look like and which capacity to grow first, keep serving, and agree a review time
+C Go to another department where he can be given the leading role at once, since a title shows growth to everyone
+D Tell a few trusted friends in the team that the leader is unfair, so that they can pray about the matter with him
+
+44 C* A children's worker notices that the children's hall is full by 9:15 every Sunday and some families are turned away. She is not the head of department. What does Handout 9 teach her to do?
+A Open a second class on her own the next Sunday, since a worker with understanding of the times does not need to wait
+B Say nothing, because only the head of department and the Pastor are allowed to notice what the growing Church needs
+C Like Issachar and the sons of the prophets, say it plainly, bring a wise proposal to her head of department, and carry her own part
+D Tell the parents after service that the department is failing them, so that pressure builds for a quick change
+
+45 D* A willing worker already serves in two departments, works long hours and cares for a young family. She is asked to join a third team and wants to say yes. What does Handout 9 teach her?
+A A willing heart is all that matters, so she should say yes at once and trust that God will find the hours for her
+B She should say yes and then quietly miss some duties in each department, so that no single team carries all the loss
+C She should leave all three departments, because a worker with a young family cannot serve in God's house at all
+D Saying yes to everything is not faithfulness; she should check her time capacity and say "not now" with honour if her season has no room
+
+@group: Handout 10
+@scenarios: 1
+@take: 4
+
+46 D Proverbs 6:7 says the ant has "no guide, overseer, or ruler." Which three Hebrew words does Handout 10 give for these?
+A *qayits* (summer), *qatsir* (harvest) and *atsel* (sluggard)
+B *qum* (arise), *banah* (build) and *chazaq* (strengthen)
+C *ulay* (perhaps), *ma'tsor* (restraint) and *lev* (heart)
+D *qatsin* (chief), *shoter* (officer) and *moshel* (ruler)
+
+47 B According to Handout 10, what are the two engines that move the ant, and so the faithful worker?
+A The voice of a strong leader standing over her and the fear of what will happen if the work is not done
+B What is inside (a heart that owns the work) and the rhythm of the season (a system that tells what is due and when)
+C The praise of the other ants around her and the reward she expects to receive at the end of the harvest
+D Natural strength in the body and the help of many other ants carrying the same load beside her
+
+48 A In Romans 12:11, "Not slothful in business; fervent in spirit," what do *okneros*, *spoude* and *zeo* mean?
+A *okneros*: hesitant, held back; *spoude*: eagerness, earnest diligence; *zeo*: to boil, to be hot
+B *okneros*: wicked, rebellious; *spoude*: trade, business dealings; *zeo*: to rest, to be calm
+C *okneros*: proud, self-seeking; *spoude*: wisdom, careful planning; *zeo*: to shine, to be bright
+D *okneros*: weak, unable; *spoude*: wealth, gain in commerce; *zeo*: to sing, to rejoice aloud
+
+49 C In 2 Corinthians 8:16-17, Titus went "of his own accord" (*authairetos*). What does Handout 10 say his example shows?
+A Titus refused to wait for Paul's instruction, which shows that a driven worker should act without any leader's word
+B Titus went only because Paul commanded him, which shows that real initiative is simply obeying every instruction given
+C Initiative and order met in one man: he went eagerly by his own choice, and he also accepted the exhortation and was sent
+D Titus went alone in secret, which shows that the best initiative is the one that no leader in the Church knows about
+
+50 A Why does Handout 10 say Jonathan's initiative at Michmash was not reckless?
+A He acted within his commission as a commander, submitted the move to God with a sign, and did not go alone
+B He waited for Saul's written order, gathered the whole army first, and attacked only when victory was certain
+C He told his father every detail, asked Samuel to pray, and sent the six hundred men ahead of him up the rock
+D He was the king's son, so every move he made was approved, whatever he did and whoever he told about it
+
+51 B What phrase does Handout 10 use for the lesson the Local Church adds to Jonathan's example?
+A Speed to move. Silence to protect.
+B Courage to act. Wisdom to inform.
+C Faith to start. Freedom to finish.
+D Zeal to win. Credit to share.
+
+52 B What are the five steps of the Initiative Path drawn from Nehemiah 1 and 2?
+A Complain, Gather support, Announce, Act alone, Wait for praise from the leaders
+B See, Pray, Plan, Propose (or act if it is in your lane), Rise and build (then report)
+C Wait, Be reminded, Ask again, Do the minimum, Report only if somebody asks
+D Plan, Announce, Build, Pray, Report the result to the whole Church in service
+
+53 C Nehemiah told the people of "the hand of my God" and "the king's words" (Nehemiah 2:18). What does Handout 10 say these two show?
+A That Nehemiah trusted God more than the king, so the king's letters did not really matter to the work
+B That a worker should quote both the Bible and a leader to win every argument in the department
+C Both sides of initiative: the spiritual (God's favour) and the order (the authority of the one over him)
+D That Nehemiah needed the king only for money, while God gave him the authority to lead the people
+
+54 A In the teaching on Initiative at Every Rung, what does initiative look like on the Look and Report rung?
+A Reporting early, accurately and through the right person, such as reporting a roof leak on Tuesday when first seen
+B Fixing the problem yourself at once, even when it is not yours, and telling the head only if it goes wrong
+C Saying nothing until Sunday, because a matter that is not yours to decide gives you no initiative to take
+D Telling other workers about the problem first, so that enough people agree before the head hears of it
+
+55 B True or False: Handout 10 teaches that reminding is wrong in itself, and that a good worker should feel disgraced whenever a leader reminds them of a duty.
+A True
+B False
+
+56 B* A media worker always serves well, but every week the head has to call her twice before she confirms her Sunday duty. She says, "If it is important, they will call me." From Handout 10, what should she do?
+A Nothing, because confirming duty is the head's job, and as long as she arrives on Sunday the calls do not matter
+B Stop making her head her alarm clock: read the rota, put her dates down, and confirm her duty before she is asked
+C Ask the head to call her three times instead of twice, so that she never misses a duty she has been given
+D Leave the media team, because a worker who needs reminding has no place in a department of the Church
+
+57 C* A greeter notices that visitors who arrive late are not welcomed, because all the greeters go into the hall when the service starts. Changing the greeters' rota is the head's decision. What does the Initiative Path teach her to do?
+A Change the rota herself that same Sunday and tell the other greeters to follow it, since the need is clearly real
+B Raise it in the Church group chat so that the Pastor and all the members can see that the greeters are failing
+C Pray, count the late arrivals over a few Sundays, then bring a written proposal to the head and wait for the answer
+D Say nothing, because the rota is not hers to change, so the late visitors are not her concern at all
+
+58 B* An usher brings a well-prepared idea for a new seating plan to his head of department. The head listens and says, "Not now." What does Handout 10 teach him to do next?
+A Share the idea with other ushers to gather support, so that the head will see how many people agree with him
+B Accept it without sulking, keep serving faithfully, and raise it again respectfully at a fitting time if things change
+C Use the new seating plan anyway on Sunday, since he knows it is better and the visitors will benefit from it
+D Stop bringing ideas to the head for good, since a "not now" shows that his initiative is not wanted in the team
+
+59 D* A worker in Children's Church sees something that makes him concerned for a child's safety. He wants to find out more by himself before troubling anyone. What does Handout 10 say he must do?
+A Question the child and the parents quietly first, so that he has all the facts ready before he reports anything
+B Tell the other teachers so they can watch the child closely, and report only if the concern happens a second time
+C Wait until the next leaders' meeting, so that the matter can be discussed calmly with the whole department present
+D Not investigate or tell others, but report at once to the Pastor or the person named, and to the authorities where the law requires
+
+60 D* A worker has served in the sanctuary team for fifteen years, longer than the head of department. She often changes the arrangement "because that is how we did it," and tells the head afterwards, if at all. What does Handout 10 say to her?
+A Her long service has earned her the right to decide alone in every lane, as long as the sanctuary looks right
+B She should stop taking any initiative at all, since a senior worker only confuses the newer workers in the team
+C She should keep the changes to herself, because a head who is newer than her cannot understand the sanctuary
+D Like Titus, a senior worker still accepts the exhortation: seniority gives wisdom to offer, but does not make a reserved matter hers
+
+@group: Handout 11
+@scenarios: 2
+@take: 5
+
+61 A In Numbers 1:2, God commanded, "Take ye the sum." What does the Hebrew phrase *nasa rosh* literally mean, and what does Handout 11 say it teaches?
+A "Lift up the head": each person was lifted up and seen, so God's counting raises people and does not reduce them to a figure
+B "Weigh the silver": each family paid a fixed price, so God's counting was mainly a way of collecting money for the work
+C "Mark the strong": only the mightiest men were counted, so God's counting was meant to show the size of Israel's army
+D "Gather the tribes": the people were called to one place, so God's counting was a way of holding a national assembly
+
+62 B According to Handout 11, what made David's census in 2 Samuel 24 sinful when Moses' census in Numbers 1 was obedience?
+A The method used: David counted the people by tribes and families, while Moses counted every person by name and head
+B The heart behind it: David counted, without God asking, to know his strength, in pride and trust in men rather than God
+C The timing of it: David counted in a time of peace, while God only allows His people to be counted in a time of war
+D The person sent: David gave the task to Joab, while God had said that only the priests could ever number Israel
+
+63 A In Galatians 6:4, "let every man prove his own work," the Greek word for "prove" is *dokimazo*. What does it mean?
+A To test something in order to approve it, as metal is tested
+B To compare one worker with another to see who is better
+C To announce your good work so that others can praise it
+D To punish a worker whose work is found to be weak or late
+
+64 A Galatians 6:2 says "Bear ye one another's burdens" and 6:5 says "every man shall bear his own burden." How does Handout 11 explain the two Greek words?
+A *Baros* (6:2) is a heavy weight too much for one, which we help carry; *phortion* (6:5) is each person's own pack
+B *Phortion* (6:2) is a heavy weight too much for one, which we help carry; *baros* (6:5) is each person's own pack
+C *Baros* (6:2) is a light load of daily tasks; *phortion* (6:5) is the burden of sin that only Christ can carry away
+D *Baros* and *phortion* mean exactly the same thing, so Paul is simply repeating his point in two different ways
+
+65 D In Luke 14:28, the builder "counteth the cost." What does Handout 11 say about the Greek word *psephizo*?
+A It means to guess or estimate, from *psephos*, a quick glance, because builders judged the cost by sight alone
+B It means to pray or seek God, from *psephos*, an altar stone, because builders prayed before laying foundations
+C It means to borrow or lend, from *psephos*, a coin, because builders raised money from friends before starting
+D It means to count or calculate, from *psephos*, a small stone or pebble, because people counted with pebbles
+
+66 A Standard 3, Finished Work, uses John 17:4: "I have finished the work which thou gavest me to do." What three parts of a finished task does the handout draw from it?
+A It was given clearly, finished to the agreed standard by the agreed point, and reported so the leader knows it is done
+B It was chosen freely, started with great energy, and shared on social media so the whole Church can see it
+C It was planned alone, finished as quickly as possible, and kept quiet so that the worker is not seen to boast
+D It was given to a team, finished by whoever was free that day, and checked later by the Pastor in person
+
+67 B Standard 2, Punctuality and Readiness, uses Luke 12:35: "Let your loins be girded about, and your lights burning." What does the handout say this picture teaches?
+A Punctuality means arriving early enough to choose the best seat in the hall before the members come in
+B Punctuality means arriving ready: prayed up, dressed in the agreed way, with your tools and briefing, already in place
+C Punctuality means leaving the service quickly at the end so that the worker can rest before the next duty
+D Punctuality matters only for the head of department, who must open the building before the other workers
+
+68 D In the colour scale of Handout 11, what does amber mean and what should the worker do?
+A Off track (usually a 1 or 2): tell the head of department honestly, ask for help, and make it one of your targets
+B On track (usually a 4 or 5 with evidence): give thanks, keep doing it, and help someone else grow in that standard
+C Not scored yet (no record was kept): leave the standard blank until the next quarterly review with the Pastor
+D At risk (usually a 3, or a 4 that is slipping or lacks evidence): pay attention now and choose one action this week
+
+69 D In 2 Corinthians 13:5, the word "reprobates" is *adokimos*. What does Handout 11 say it means?
+A Never tested at all, because the person refused to serve in the Church
+B Tested and approved with honour, the highest grade a worker can receive
+C Praised by other people for work that God Himself has not yet seen
+D Tested and not approved, rejected after the test: the opposite of *dokimazo*
+
+70 B True or False: According to Handout 11, a worker may give himself a score of 5 on a standard because he feels faithful, even if he has no record to show it.
+A True
+B False
+
+71 B* A worker in the follow-up team was given ten first-timers and called six within 48 hours. Before her monthly review, she is tempted to write "followed up 10" so that she looks faithful. What does Handout 11 teach her to do?
+A Write ten, because she plans to call the other four soon, and the head of department only needs the final figure
+B Write six, because an inflated number is a false balance (Proverbs 11:1); report the honest red and ask for help
+C Write nothing at all, because spiritual service cannot be measured and records only bring pressure on workers
+D Write eight, as a fair middle figure, so that she is neither too hard on herself nor too proud before her leader
+
+72 A* A worker scored himself 4 on Presence, but his head of department scores him 2 at the review. He feels hurt. According to the handout's script, what should he say and do?
+A Thank the HOD, ask what they have seen, listen fully without defending himself, take the score and agree one action
+B Show the HOD that other workers come less often than he does, so that his score of 4 can be seen to be fair
+C Accept the score quietly in the meeting, then tell other workers after the service that the HOD is unfair to him
+D Ask the HOD to change the score to 3, as a fair middle point, so that both of them can feel they were right
+
+73 A* A sound worker in the media team says, "At least I come more often than some of the others, so my presence is fine." What does Handout 11 teach about this way of measuring?
+A It is measuring by comparison, which 2 Corinthians 10:12 calls unwise; he should ask if he was at every duty on his rota
+B It is right, because a worker is faithful as long as he does better than the weakest workers in his department
+C It is right, because comparing workers is the main purpose of the Ten Workforce Standards and the scorecard
+D It is wrong only because media workers are not measured on presence, since their work is done behind the scenes
+
+74 C* An usher who has served for fifteen years says, "I have served this Church for years. Why should I now keep a record?" What does Handout 11 say to him?
+A He is right, because records are meant only for new workers, and long service already proves that a worker is faithful
+B He should leave the department, because a worker who has served so long cannot learn to keep a simple record
+C Years of service are a treasure but not this year's faithfulness; younger workers are watching, and he is best placed to train someone
+D He should keep a record only of his greens, since his long service means he no longer has any reds to report
+
+75 D* A worker writes her 90-day target as "Improve my follow-up." What does Handout 11 teach her to do with it?
+A Keep it short and general, such as "Improve my follow-up," so that she cannot fail and the target always stays green
+B Make it a promise to work harder, such as "I will try my best in follow-up," so that her effort can be seen by all
+C Leave the target to her head of department, since a worker should never set targets for her own service
+D Rewrite it as a done sentence, such as "Every first-timer given to me is called within 48 hours, and the outcome is reported"
+
+@group: Handout 12
+@scenarios: 1
+@take: 4
+
+76 C According to Handout 12, what is momentum in a Church workforce?
+A The excitement a department feels before one large programme, which carries it for the rest of the year
+B The speed at which one gifted worker can finish many tasks without needing the help of the team
+C The building force of many workers moving the same direction, consistently, so each week starts ahead of the last
+D The number of activities a department runs in a month, whether or not they are finished or built on
+
+77 B In Nehemiah 4:6, the Hebrew behind "the people had a mind to work" is *lev la'asot*. What does it literally mean?
+A The people had strength to build
+B The people had a heart to do
+C The people had wisdom to plan
+D The people had money to spend
+
+78 C In Leviticus 26:8, five chase a hundred and a hundred put ten thousand to flight. What does the handout say this arithmetic shows?
+A Numbers do not matter to God, so a department should never try to grow beyond five faithful workers
+B Each worker always does exactly the same amount of work, so twenty times more workers do twenty times more
+C Agreement multiplies: each person's share rose from one to twenty to one to a hundred as the united company grew
+D The larger a company becomes, the smaller each person's share, so big departments need fewer committed workers
+
+79 C What condition does Leviticus 26:3 place on the multiplying promise of Leviticus 26:8?
+A "If ye gather together in one place at the appointed time"
+B "If ye bring all the tithes into the storehouse"
+C "If ye walk in my statutes, and keep my commandments, and do them"
+D "If ye choose out able men from among the people"
+
+80 A Jesus said, "if two of you shall agree" (Matthew 18:19). The Greek word for "agree" is *sumphoneo*. What does it mean?
+A To sound together, like instruments in one symphony
+B To argue until one person wins the point
+C To keep silent and let the leader decide
+D To do exactly the same task side by side
+
+81 B In Acts 2:46, the believers continued "with one accord." Which Greek word does the handout give for "with one accord"?
+A *proskartereo*
+B *homothumadon*
+C *plethuno*
+D *prostithemi*
+
+82 C In Judges 5:15-16, what does the handout say Reuben's example teaches about momentum?
+A Reuben was too far beyond Jordan to hear the call, so distance is a fair reason to stay away from the work
+B Reuben carried the battle for the other tribes, so one strong tribe can always make up for the rest
+C Good intentions and long discussions do not move the work: Reuben had great thoughts of heart but stayed among the sheepfolds
+D Reuben stayed in ships to protect the nation's trade, so private business is part of serving God's house
+
+83 B Which of these is one of the seven Momentum Leaks named in Handout 12?
+A The early worker, who arrives before the duty time and so makes others feel they should come early too
+B The hoarded skill, where only one person can do a task, so the work stops when they are away
+C The trained worker, who learns a new skill and then wants to use it in the department
+D The praying worker, who asks the team to pray before duty and so delays the start of setting up
+
+84 B According to Nehemiah 4:14-15, what are the four steps for restoring momentum after a setback?
+A Find who caused the setback; announce it to the team; lower the standard; wait for a better season
+B Look and rise up; remember the Lord; remember who you serve; return, all of you, each to your own work
+C Stop the work for a month; hold a long meeting; write a new plan; bring in workers from outside
+D Pray alone in secret; tell nobody what happened; work twice as hard yourself; finish the wall alone
+
+85 B True or False: Handout 12 teaches that the 10X culture for a worker means working until you collapse, because ordinary effort produces ordinary results.
+A True
+B False
+
+86 A* A worker on the ushering team arrives twenty minutes late one Sunday without telling anyone. He says, "It only affects me." From Handout 12, what is the best response to his thinking?
+A Slack is never only his own: the usher beside him, the head usher, visitors, greeters and new timers all pay for those twenty minutes
+B He is right, because each worker answers only for their own post, so lateness is a private matter between him and God
+C He is right as long as he stays later at the end of the service to make up the twenty minutes he missed at the start
+D He is right, because a strong team should be able to cover any gap without anyone noticing the difference at all
+
+87 C* A worker in the media team cannot come for her duty on Sunday because of a family matter. What should she do, according to the teaching on Momentum Leaks?
+A Stay silent so as not to trouble anyone, and explain on Monday when the service is over and done
+B Send the slides to a friend in the choir and ask them to manage the media box alone without telling anyone
+C Tell her head of department as early as possible and help find cover, so she does not become a silent no-show
+D Post in the team group on Sunday morning that she will not come, and leave the team to sort it out
+
+88 B* A worker notices that his department has been slowing down for weeks: later arrivals, thinner preparation, and nobody saying anything. He is not the head of department. What does Handout 12 teach him to do?
+A Raise the matter in the team group chat so that everyone can see who is responsible for the decline
+B Speak privately and in honour to his head of department, include himself, and offer practical help to restore the rhythm
+C Say nothing, because only the head of department is allowed to notice when the team is drifting
+D Tell other workers after the service that the department is failing, so that pressure builds for change
+
+89 A* A senior worker has served in the welcome team for twelve years. She now arrives last because "I know what to do," and she does all the record keeping alone. What does Handout 12 say to her?
+A New workers copy what senior workers do, so she should set the pace again and train someone in the records
+B Her long service means she has earned the right to arrive last, as long as the records are kept well
+C She should keep the record keeping to herself, because nobody else will do it as carefully as she does
+D She should step down at once, because a worker who has served so long can no longer help the team
+
+90 C* After a sound failure ruined a programme, a department has talked about the problem for three weeks, blamed one worker, and stopped praying together. What does Handout 12 teach the team to do?
+A Keep discussing the failure until every worker agrees who was most to blame for what happened that day
+B Lower the standard for future programmes so that the team never risks another failure of that kind again
+C Learn from it once, remember the Lord in prayer, fix the arrangement, and each return quickly to their own post
+D Wait for the Pastor to restart the department, since a setback that large is not the workers' concern
+
+@group: Handout 13
+@scenarios: 1
+@take: 4
+
+91 D According to Handout 13, what are the four paths open to a worker when the Church grows past the way they work, and which one is wrong?
+A Stay, leave, complain or wait; only leaving the Church is wrong, because the other three keep the worker in the house
+B Be retrained, lead a new department, start a new branch, or rest; only resting is wrong, because workers must never stop
+C Receive a new leader, become the leader, share the leadership, or refuse it; only becoming the leader is wrong for a worker
+D Be retrained, receive a new leader, move to a different lane, or stand in the way; only standing in the way is wrong
+
+92 A In John 3:30, "He must increase," the Greek word for "must" is *dei*. What does the handout say it means?
+A Divine necessity: this is how God has ordered it, and it must be so
+B A polite wish: it would be good if things turned out this way
+C A sad surrender: John had lost his crowd and could do nothing else
+D A command to others: John was telling his disciples to follow Jesus
+
+93 A The Greek word for "decrease" in John 3:30 is *elattoo*. What does Handout 13 say John meant by it?
+A His place in the story would become less as Christ's grew, though he kept serving faithfully until his death
+B He would stop preaching and baptising at once, because his ministry had no more value after Jesus came
+C He would hand his disciples to Jesus and then go back home to live quietly as an ordinary private man
+D He would become weaker in spirit, because every worker loses grace when the crowds go to another
+
+94 B In Numbers 27:20, Moses was told to "put some of thine honour upon" Joshua. What does the Hebrew *hod* mean, and why was it shared?
+A A private blessing, given quietly so that Joshua would feel confident before he faced the people alone
+B Splendour or the visible weight of authority, shared publicly so that all the congregation would obey Joshua
+C A gift of money and land, handed over so that Joshua would have enough to support his household
+D A title of rank, given so that Joshua could stand above Eleazar the priest in all matters of worship
+
+95 D According to Handout 13, what four things did Israel promise Joshua in Joshua 1:16-17, which workers should give every leader their Pastor sets over them?
+A Silence, patience, private advice and a trial period
+B Loyalty to Moses, comparison, caution and a vote
+C Praise, gifts, public support and an annual review
+D Obedience, availability, transferred honour and prayer
+
+96 C Aquila and Priscilla expounded to Apollos "the way of God more perfectly" (Acts 18:26). What does the handout say *akribesteron* shows about Apollos?
+A It means more loudly or boldly: Apollos was too quiet, and Aquila and Priscilla taught him to preach with force
+B It means more briefly or simply: Apollos spoke too long, and he was taught to shorten his sermons for the people
+C It means more accurately or exactly: Apollos was not wrong but incomplete, and he received it from less known people
+D It means more privately or secretly: Apollos was told to stop teaching in public until he had been ordained
+
+97 A Second Samuel 23 says of Abishai and Benaiah, "he attained not unto the first three." What does Handout 13 draw from this?
+A The rank did not decide the honour; faithfulness in the lane did, for both are honoured by name in Scripture
+B Only the first three mighty men truly mattered to David, so workers should always aim for the highest rank
+C Abishai and Benaiah failed David in battle, so God recorded their names as a warning to unfaithful workers
+D Being outside the top rank means a worker's service is not recorded, so lower lanes should be left to others
+
+98 D In Pastor Kevin Ashwe's teaching on retraining, how does he describe most early workers who struggle with capacity?
+A Vessels that have served their purpose: faithful once, but now best released so new workers can come in
+B Builders of the past: honoured for their history, but no longer able to learn the systems of a larger Church
+C Helpers without gifts: willing in heart, but unable to grow, so they should be kept only in the simplest tasks
+D Gold that has not been refined: underdeveloped, not incapable, so the default is development, not disposal
+
+99 B Handout 13 quotes, "Fill the silence before gossip does," with Proverbs 26:20. What is the worker's part when they do not understand a change?
+A Share your questions in the team group chat, so that many workers can help one another work out the reason
+B Do not fill the silence with guesses; ask your leader directly, for where there is no talebearer, the strife ceaseth
+C Say nothing at all to anyone, including your leader, and wait until the change is explained in a service
+D Discuss it only with the workers who have served longest, since they will know best why the change was made
+
+100 B True or False: Handout 13 teaches that moving a faithful worker to a different lane is simply a polite way of releasing them.
+A True
+B False
+
+101 C* An usher who has served for fifteen years is asked to attend training on a new way of receiving and seating visitors. He says to another worker, "I trained half of these people. What will they teach me?" From Handout 13, what is the growing response?
+A Attend the training to be seen, but keep seating visitors the old way, since his long service has proved it works
+B Ask to be excused from the training, because a worker with fifteen years of service has already learnt enough
+C Attend with an open notebook, ask what excellent work now looks like, and use the new way in his role that month
+D Tell the trainer before the class that the new way is wrong, so that the others hear the voice of experience
+
+102 D* A new head of department is placed over the greeters. Some long-serving greeters begin saying after services, "They have pushed us aside." What does Handout 13 teach a long-serving greeter to do?
+A Join the others quietly, since they are old friends, but avoid saying anything negative in the new leader's hearing
+B Gather the old greeters to meet and agree on what they will accept, before any of them speaks to the new leader
+C Compare the new leader with the old one in front of the team, so that the new leader learns how things were done
+D Be a bridge: welcome the new leader privately, offer the history, and urge others to take concerns to the leader
+
+103 D* A worker in the media team hears a rumour that "they are going to remove all the old workers" after a restructuring. What should the worker do, according to Handout 13?
+A Pass it on as a question to two trusted friends, so that they can be ready in case it turns out true
+B Post it in the department group chat, so that the leaders see that workers are worried and explain
+C Keep it in mind and serve less from now on, so that it will not hurt as much if it turns out to be true
+D Stop it there and say, "I have not heard that from our leaders. Let us ask them, not each other"
+
+104 A* After a hard season, a worker who led the prayer team for years is asked to move to a role in the intercession group, and a younger worker is asked to coordinate the team. What does Handout 13 teach the older worker?
+A Receive it as an honour, hand over everything, train the successor well, and never speak of the move as a loss
+B Accept the new role in public, but keep the contacts and prayer lists, so the team still depends on the older worker
+C Ask to stay on as coordinator until the younger worker proves able, since a new lane is really a demotion
+D Step back from serving altogether, because a worker who is moved out of leadership has finished their season
+
+105 C* A worker missed several rehearsals and was left off the team for a large programme. She feels hurt and wants to explain to her head of department why the decision was unfair. What does Mark's example in Handout 13 teach her?
+A Argue the decision firmly in a meeting, because Mark only returned to Paul's team after defending himself well
+B Leave the department for another one, since Mark only grew after he moved permanently away from Paul's team
+C Take it as a season to grow, receive any mentor given, refuse bitterness, and let her record show the change
+D Accept that the decision is final for life, because a worker left off a team once is never trusted with it again

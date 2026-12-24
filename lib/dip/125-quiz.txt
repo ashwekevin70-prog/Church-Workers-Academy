@@ -1,0 +1,549 @@
+# CWS 125 quiz bank, from the Google Doc "CWA CWS 125 Quiz Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout, so each sitting takes the same number from each; "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 1
+@scenarios: 2
+
+1 B Handout 1 sets Exodus 18, Numbers 11 and Acts 6 side by side. In all three crises, what was God's answer to the overloaded leader?
+A A miracle that made the work lighter without anyone else helping
+B People already in the house, chosen and given authority or grace to carry part of the load
+C An instruction for the leader to rest and stop the work for a season
+D Trained workers brought in from another nation to manage the people
+
+2 B In Acts 6, what did the apostles keep for themselves when the seven were appointed?
+A The daily ministration to the widows
+B Prayer and the ministry of the word
+C The choosing of the seven, without the people taking any part
+D The handling of every complaint from the Grecians
+
+3 C The Hebrew word *kabed* ("heavy") links three passages about Moses. Which three?
+A His heavy heart in Exodus 3, his heavy tongue in Exodus 4 and his heavy rod in Exodus 14
+B The heavy tablets in Exodus 32, the heavy cloud in Exodus 40 and the heavy manna in Numbers 11
+C His heavy hands in Exodus 17:12, the heavy work of judging in Exodus 18:18, and the heavy burden of the people in Numbers 11:14
+D His heavy staff in Exodus 7, his heavy sandals in Exodus 3 and his heavy tent in Exodus 33
+
+4 C What does the repeated Hebrew word *levad* ("alone") in Exodus 18 and Numbers 11 teach, according to Handout 1?
+A That Moses preferred to work without others and God approved of it
+B That a leader should spend more time alone in prayer than with people
+C God's verdict on the one-man ministry: the leader's problem was that he was doing the work alone
+D That the people wanted Moses to be left alone by Jethro
+
+5 A In Deuteronomy 1:12 Moses named three weights a leader carries. What were they?
+A Cumbrance, burden and strife
+B Hunger, thirst and weariness
+C Enemies, sickness and poverty
+D Doubt, fear and shame
+
+6 A In 2 Timothy 4:11 Paul asked for Mark because "he is profitable to me for the ministry." What does the Greek *euchrestos eis diakonian* mean?
+A Useful for service
+B Famous among the churches
+C Able to preach in my place
+D Rich enough to support the ministry
+
+7 B What does the word "set" (*etheto*) in 1 Corinthians 12:28, "God hath set some in the church... helps," teach?
+A That helps was added by the apostles after the other gifts were given
+B That God Himself placed helps in the church, using the same verb as in 1 Corinthians 12:18 for setting the members in the body
+C That helpers must sit still and wait until they are called
+D That helps is a temporary gift that ended with the apostles
+
+8 D What does *antilepsis*, the word translated "helps" in 1 Corinthians 12:28, mean?
+A Standing at a distance and giving advice to the leader
+B Taking the leader's place so that he can stop working
+C Receiving help from others without giving anything back
+D Taking hold of a weight together with another, so that the weight is shared
+
+9 A Pastor Kevin Ashwe's teaching notes say: "The moment the ministry of helps ceases to be a help anymore, is the moment it..."
+A becomes a hindrance instead
+B must be handed to the Pastor
+C should be stopped for a season
+D needs a larger department
+
+10 A True or false: According to Handout 1, a ministry of helps needs both the structure of Exodus 18 (able people, layers, rules) and the grace of Numbers 11 (the spirit upon the helpers).
+A True
+B False
+
+11 C* A worker attends every service and wears the department badge, but often starts tasks and leaves the head of department to chase him, and brings every small matter to the Pastor. According to Handout 1, what is the best description of his service?
+A He is a model helper because he is present at every service
+B He should be given more responsibility so that he feels important
+C His help is adding weight to the leaders instead of lifting it, and he needs to finish tasks, settle what he is trusted to settle and report
+D His service is fine, because the Pastor is the one who should handle everything anyway
+
+12 D* You notice that your Pastor unlocks the building, switches on the power and fixes the sound before he preaches every Sunday. What does Handout 1 suggest this shows?
+A That the Pastor is too proud to let anyone help him
+B That the Pastor enjoys technical work and should be left to it
+C That the members should complain to the elders about the Pastor's habits
+D That no department yet owns the preparation of the building, and a trained team with keys, a checklist and a call time is needed
+
+13 D* A long-serving worker has watched the Church for years and can see where the weight keeps falling on the Pastor. According to Handout 1, what is the best way for her to act like Jethro?
+A Tell other members what she has seen so that pressure builds on the Pastor to change
+B Say nothing, because it is not a worker's place to notice such things
+C Take over the tasks herself without asking, since she knows the house well
+D Observe first, speak respectfully to the right leader, offer a better way, and leave the decision with the leader and with God
+
+14 C* Two workers in your department have stopped coming. One has gone on a work posting abroad; the other has drifted into a busy worldly lifestyle. Using 2 Timothy 4:9-17, how should your department think about them?
+A Both have forsaken the work and should be treated in exactly the same way
+B Neither absence matters, since the department still has other workers
+C Not every absence is the same: one is like Crescens and Titus, away on assignment, and the other is more like Demas, who loved this present world
+D Both should be publicly named so that others learn from them
+
+15 B* A new member says, "I only set up chairs and sweep. That is not real ministry." Which answer best reflects Handout 1?
+A "You are right. Real ministry is preaching, and you should aim for the pulpit."
+B "Supporting roles carry spiritual weight. God set helps in the church, and making ready the place where God meets His people is real ministry."
+C "It does not matter what you do as long as you attend on Sundays."
+D "Setting up chairs is only for new members until they find a better role."
+
+@group: Handout 2
+@scenarios: 2
+
+16 C What does the Greek prefix *sun* in the helper words mean?
+A Under or beneath
+B Before or ahead
+C With or together
+D Against or opposite
+
+17 A Which of these people is called *sunergos* (fellow labourer or helper) in the New Testament?
+A Priscilla and Aquila, "my helpers in Christ Jesus" (Romans 16:3)
+B Demas, "having loved this present world" (2 Timothy 4:10)
+C Diotrephes, "who loveth to have the preeminence" (3 John 9)
+D Alexander the coppersmith (2 Timothy 4:14)
+
+18 B Colossians 4:10-11 says Aristarchus, Marcus and Justus "have been a comfort unto me." What does Handout 2 say this teaches?
+A Helpers should only comfort new converts, not leaders
+B Helpers comfort the leader; the word is *paregoria*, from which we get a word for soothing medicine
+C Leaders should never admit that they need comfort
+D Comfort is the work of the Pastor and not of helpers
+
+19 B In 1 Chronicles 12:33, the men of Zebulun "could keep rank: they were not of double heart." Which helper word does Handout 2 connect this to?
+A *Koinonos*, the partner
+B *Sustratiotes*, the fellowsoldier
+C *Sundoulos*, the fellowservant
+D *Sunantilambanomai*, taking hold together
+
+20 C What was the first assignment Paul gave his "true yokefellow" in Philippians 4:2-3?
+A To collect money for Paul from the church at Philippi
+B To take Paul's place as leader of the church
+C To help Euodias and Syntyche, two women who had laboured with Paul, to come back to the same mind
+D To travel to Rome and visit Paul in prison
+
+21 A According to Handout 2, what three things do partners (*koinonoi*) share, as seen in Luke 5:7-10?
+A Ownership of the work, its risk and its harvest
+B A house, a family and a name
+C Their titles, their salaries and their offices
+D Only the profits, not the losses
+
+22 C In Matthew 18:28-33 and Matthew 24:48-51, what do Jesus' parables teach about fellowservants (*sundouloi*)?
+A Fellowservants may treat each other as they like, as long as they please the Master
+B A senior servant has the right to punish a junior servant
+C The Master sees and judges how one servant treats another
+D The Master does not care about relationships between servants
+
+23 C Why did the angel in Revelation 19:10 refuse John's worship?
+A Because John was not yet holy enough to worship
+B Because angels may only be worshipped in heaven
+C Because he was only a fellowservant, and worship belongs to God alone
+D Because the angel was a lesser angel and not an archangel
+
+24 B Romans 8:26 says "the Spirit also helpeth our infirmities." What is the Greek word for "helpeth," and what does it teach helpers?
+A *Sunergos*: the Spirit does all our work for us so that we can rest
+B *Sunantilambanomai*: the Spirit takes hold of our weakness with us from the other side, without taking prayer away from us
+C *Koinonos*: the Spirit shares our money and possessions
+D *Sundoulos*: the Spirit becomes our servant and obeys us
+
+25 B True or false: Handout 2 teaches that a partner who "initiates" may act around the leader and the order of the house if he believes he knows what is best.
+A True
+B False
+
+26 C* A gifted worker serves well whenever the Pastor is present, but becomes careless and critical when the Pastor is away. Which helper word does Handout 2 say he most needs to grow in?
+A *Koinonos*: he needs to give more money to the Church
+B *Sundoulos*: he needs to become the Pastor's personal servant
+C *Sunathleo* (and the fellowsoldier's single heart): serving the same way whether the leader is present or absent (Philippians 1:27)
+D None, because careful service is only needed when the Pastor is watching
+
+27 D* Two senior members of your department, who have served faithfully for years, have fallen out and no longer speak. You are close to both. What does Philippians 4:2-3 suggest your role could be?
+A To choose the one who is right and support her openly
+B To stay out of it, because helping others agree is the Pastor's job alone
+C To tell the whole department so that everyone can pray about it
+D To be like the true yokefellow and help them come back to the same mind in the Lord, through humble, private encouragement
+
+28 D* A head of department treats new workers harshly, speaks down to them and uses them for his personal errands. Which teaching from Handout 2 speaks most directly to this?
+A The partner teaching: the head of department owns the department and may use it as he likes
+B The soldier teaching: harshness is necessary for discipline in battle
+C The labourer teaching: new workers must labour for the senior workers
+D The fellowservant parables: everyone serves one Master, nobody on the team is another worker's personal slave, and the Master judges how His servants are treated
+
+29 D* A busy worker in the kitchen team has been so occupied with serving at every programme that she has stopped attending the services and prayer meetings herself. Which passage in Handout 2 speaks to her?
+A Priscilla and Aquila, who laid down their necks (Romans 16:4)
+B The men of Zebulun, who kept rank (1 Chronicles 12:33)
+C Titus, Paul's partner and fellowhelper (2 Corinthians 8:23)
+D Martha, "cumbered about much serving" (Luke 10:40): service that pulls her away from the feet of Jesus has lost its place
+
+30 C* Your department head says, "This is not just Pastor's vision. It is our vision. When the hard season comes, we will still be here." Which helper word is she living out most clearly?
+A *Sundoulos*: a fellowservant who refuses to take glory
+B *Sunantilambanomai*: the Holy Spirit helping our infirmities
+C *Koinonos*: a partner who shares the ownership of the vision and its hard seasons as well as its harvest
+D *Sunergos*: a worker who only labours when asked
+
+@group: Handout 3
+@scenarios: 2
+
+31 A In Acts 6:2 the apostles said, "It is not reason that we should leave the word of God, and serve tables." What does the word *areston* ("reason") mean?
+A Pleasing, fitting or right
+B Possible or allowed
+C Logical or sensible
+D Quick or convenient
+
+32 D According to Handout 3, which of these is something the Pastor keeps, not something the house lifts?
+A Setting up chairs and testing the sound
+B First contact with first-time visitors
+C Routine records and scheduling
+D Doctrine and the oversight of teaching
+
+33 A In 2 Samuel 21:15-17, after Abishai saved David, what did David's men say?
+A "Thou shalt go no more out with us to battle, that thou quench not the light of Israel"
+B "Thou art too old to lead us any longer; choose another king"
+C "We will fight only if thou goest before us"
+D "Let Abishai be king in thy place"
+
+34 D What did David do with the water his three mighty men brought from the well of Bethlehem (2 Samuel 23:15-17)?
+A He drank it and rewarded the men with land
+B He gave it to the priests for the tabernacle
+C He rebuked the men for disobeying his orders
+D He would not drink it, but poured it out unto the LORD
+
+35 A Which of these is one of the seven rules of lifting in Handout 3?
+A Offer, do not seize: a task comes off the Pastor's desk only when he agrees to release it
+B Take over any task you believe the Pastor is doing badly
+C Lift every matter, including the great ones, to protect the Pastor's time
+D Never report back once a task has been lifted, so as not to disturb the Pastor
+
+36 D In 2 Kings 4:27, what did Gehazi try to do, and what did Elisha say?
+A He tried to take the woman's money, and Elisha said, "Thy money perish with thee"
+B He tried to raise the child himself, and Elisha said, "Go thy way"
+C He tried to bring her to Elisha, and Elisha said, "Send her away"
+D He tried to thrust the grieving Shunammite away, and Elisha said, "Let her alone; for her soul is vexed within her"
+
+37 B The phrase "helping together" in 2 Corinthians 1:11 is the Greek *sunupourgeo*. What does the middle part, *hupo*, add?
+A Over or above: the church watches over the leader
+B Under or underneath: the praying church works underneath the leader, holding him up from below
+C Against: the church contends with the leader
+D After: the church prays only after the leader has finished
+
+38 A In Acts 28:15, what effect did the believers who came out to meet Paul at Appii forum and the Three Taverns have on him?
+A He "thanked God, and took courage"
+B He asked them to go back to Rome before him
+C He rebuked them for leaving their work
+D He preached to them and baptised them
+
+39 B According to Handout 3, what should a worker do if a serious concern is about the Pastor himself?
+A Keep it to yourself, because protecting your covering means never speaking of it
+B Take it to the oversight he answers to, such as the board, the elders or the denomination, in line with Church policy, without spreading it or burying it
+C Share it in the workers' group so that everyone can pray
+D Confront the Pastor in front of the congregation
+
+40 B True or false: According to Handout 3, protecting your covering means that a report of abuse or harm to a child may be delayed if it would embarrass the Church.
+A True
+B False
+
+41 B* Your department has noticed that the Pastor personally phones every first-time visitor each week. You believe the follow-up team could do this. According to Handout 3, what is the best next step?
+A Start phoning the visitors yourselves this week, so the Pastor no longer needs to
+B Prepare a clear offer (what you would do, who would own it, what you would decide and how you would report) and offer it through your head of department, accepting the Pastor's answer
+C Ask the visitors to stop expecting a call from the Pastor
+D Tell the congregation that the Pastor is too busy to make the calls
+
+42 B* A senior worker who is close to the Pastor begins deciding which members may see the Pastor, and tells a distressed widow, "The Pastor is too busy for this." What does Handout 3 say is happening?
+A The worker is protecting the Pastor's time exactly as Handout 3 teaches
+B Relief has become a wall: like Gehazi, the worker is keeping from the Pastor someone who may truly need him
+C The worker is right, because only great matters may reach the Pastor
+D The worker is building a healthy inner circle around the Pastor
+
+43 A* During a service, a worker overhears two members spreading a rumour about the Pastor. What does Handout 3 say a helper who protects his covering should do?
+A Refuse to receive or pass on the rumour, speak up fairly and with grace, and pray, while never hiding anything that is a genuine safeguarding or serious concern
+B Join the conversation to find out more details before deciding
+C Post a strong defence of the Pastor in the Church group chat
+D Ignore it, because helpers should stay out of such matters
+
+44 C* A head of usher offers to take over rota swaps so the Pastor is no longer called on Saturday nights. The Pastor agrees. At which rung of the Decision Ladder does the sample Lift List place this task, and what does that mean?
+A Rung 1, Look and Report: the head usher only reports problems and the Pastor still makes every swap
+B Reserved: only the Pastor may swap workers on the rota
+C Rung 3, Decide and Tell: the head usher decides and acts, then tells the Pastor, especially if a key post changed
+D Rung 4 for everything, including discipline of ushers
+
+45 C* A worker wants to encourage the Pastor and plans to give him a gift right before asking to be made head of department. What does Handout 3 say about this?
+A This is the best time to give a gift, because it shows commitment
+B Gifts should always be given secretly so nobody else knows
+C Encouragement is not a way to ask for favour; gifts are given openly and freely, never to gain position, influence or access
+D Gifts are not allowed for Pastors under any circumstances
+
+@group: Handout 4
+@scenarios: 2
+
+46 C In Romans 12:4, "all members have not the same office." What is the Greek word for "office," and what does it mean?
+A *Episkope*, a position of authority
+B *Topos*, a fixed seat or place
+C *Praxis*, a function or way of working
+D *Doxa*, a title of honour
+
+47 A Which of these is one of the eight areas of support in the support infrastructure of a Local Church?
+A Word and media
+B Personal ambition
+C Private business
+D Denominational politics
+
+48 A What are the six checks of the Role-Fit Grid in Handout 4?
+A Gift, grace, ability, a willing heart, faithfulness and availability
+B Age, education, wealth, family, title and appearance
+C Talent, popularity, confidence, voice, height and experience
+D Gift, status, friendship, seniority, income and location
+
+49 A Galatians 2:9 says James, Cephas and John "perceived the grace that was given unto me." What does Handout 4 say this teaches about placement?
+A Grace can be perceived by leaders, and Paul was placed according to the grace they saw
+B Grace is invisible and cannot guide placement
+C Only Paul could perceive his own grace
+D Leaders should ignore grace and place by experience alone
+
+50 D Nehemiah 13:13 says certain men were made treasurers over the treasuries. Why were they chosen?
+A Because they were the richest men in Jerusalem
+B Because they were related to Nehemiah
+C Because they had asked for the position
+D "For they were counted faithful"
+
+51 D In 1 Corinthians 16:12, how did Paul speak about Apollos, who could not come to Corinth "at this time"?
+A He rebuked Apollos publicly for unfaithfulness
+B He removed Apollos from the ministry
+C He hid the matter from the Corinthians
+D Plainly and with respect, trusting that he would come "when he shall have convenient time"
+
+52 D Which of the five placement decisions fits a worker who falls short only in ability, in a role that allows an assistant?
+A Redirect
+B Not yet
+C Place in a supporting role
+D Place and train
+
+53 D For which roles does Handout 4 say faithfulness must always score 3 and can never be traded for a high score elsewhere?
+A Only the role of head of department
+B Only roles on the platform that the congregation can see
+C No roles, because a strong gift can always make up for weak faithfulness
+D Roles that handle money, serve children or vulnerable adults, hold keys or keep confidential records
+
+54 A In Mark 10:40, Jesus told James and John that the seats on His right and left "shall be given to them for whom it is prepared." What does Handout 4 draw from this?
+A Placement is given, not grabbed; campaigning for a role is a wrong way to be placed
+B The most ambitious workers should be given the highest seats
+C Seats in the Church should be reserved for the families of leaders
+D Workers should ask boldly for the role they want
+
+55 B True or false: According to Handout 4, a worker who is able but not willing should be pressed into the role, because ability is what matters most.
+A True
+B False
+
+56 B* The children's Church is very short of teachers. A gifted, willing new member who loves children offers to teach this Sunday, but has not yet passed the Church's safeguarding checks. What does Handout 4 require?
+A Place her at once, because the need is great and she is gifted
+B Do not place her as a teacher until every safeguarding requirement is met; faithfulness and safeguarding for children's roles cannot be traded away
+C Place her alone in a small class where nobody will notice
+D Let her teach this Sunday and complete the checks next month
+
+57 B* A nursing mother who has served faithfully for years says she can now only serve once a month. What does Handout 4 recommend?
+A Remove her from the department because she cannot keep the weekly rota
+B Honour her season without shame, place her in a role that fits her time, keep her connected, and agree to talk again later
+C Keep her on the weekly rota and expect her to manage
+D Tell her that her commitment has dropped and she should pray about it
+
+58 B* A head of department places his cousin in the media team because he is family, though others are better fitted. Which wrong way of placing does this show, and what is the better way?
+A Placing by need alone; the better way is to wait until there is no need
+B Placing by friendship or family; the better way is to use the same grid for everyone and let another leader score close relatives
+C Placing by pressure; the better way is to ask the cousin's parents
+D There is nothing wrong, because family members are always more faithful
+
+59 D* A faithful worker has been head usher for fifteen years, but has grown tired, struggles with the new seating plan and has lost his joy. What does Handout 4 suggest?
+A He should be removed quietly from the rota without a word
+B He must stay head usher because of his long service
+C He should be corrected publicly so that others learn
+D The fit may now be wrong for his season; he could be moved with honour to a role that fits, and help train someone in his old role
+
+60 C* A quiet worker serves faithfully every week, never asks for a role, and is well spoken of by everyone in the department. Which Bible person in Handout 4 does she most resemble, and what does that suggest?
+A James and John, who asked for the best seats
+B Demas, who loved this present world
+C Timothy, who was "well reported of by the brethren" (Acts 16:2): leaders should notice such faithful workers when placing people
+D Gehazi, who pushed people away from his master
+
+@group: Handout 5
+@scenarios: 1
+
+61 A In Ephesians 4:16, what does the word "joint" (*haphe*) mean, and why does Handout 5 focus on it?
+A A point of contact where one part touches the next; most failures in a service happen at the joints between departments
+B A bone that holds the body upright; the strongest department holds the Church up
+C A meeting of the whole Church; the joint service is the most important service
+D A shared bank account; departments must share their money
+
+62 A In 2 Chronicles 35:15, why could the singers and the porters stay at their posts?
+A "For their brethren the Levites prepared for them"
+B Because the king had ordered everyone else to leave
+C Because there was no work to do that day
+D Because they refused to help anyone else
+
+63 C What are the five questions of the Handoff Standard in Handout 5?
+A Who is to blame, what it cost, who saw it, where it happened, and who will be punished
+B How long, how much, how many, how far, and how often
+C Who or what is passing, what they need to know, who owns it now, when and where, and was it received
+D Who is the leader, who is the helper, who is absent, who is late, and who is new
+
+64 D According to Handout 5, who may change the order of service once it has begun?
+A The service coordinator, whenever the time runs over
+B The head of any department that is not ready
+C The choir leader, if worship is going well
+D Only the Pastor, or the minister he has placed in charge of the service
+
+65 C Numbers 10:7 says, "When the congregation is to be gathered together, ye shall blow, but ye shall not sound an alarm." What lesson does Handout 5 draw?
+A Never use any signal when gathering people
+B Always sound an alarm to make sure people come quickly
+C Do not use urgent language or urgent channels for ordinary matters, or people will stop responding to real emergencies
+D Only the youngest priests should blow the trumpets
+
+66 D What does 1 Corinthians 14:8 warn, as used in Handout 5?
+A "Let your women keep silence in the churches"
+B "Let all things be done unto edifying"
+C "Forbid not to speak with tongues"
+D "If the trumpet give an uncertain sound, who shall prepare himself to the battle?"
+
+67 C According to Handout 5, what is a department group chat NOT for?
+A Rotas and reminders
+B Practical updates within the department
+C Complaints, corrections, gossip, confidential matters or decisions that belong to leaders
+D Sharing the time and place of the next department meeting
+
+68 D For tasks that touch more than one department, Pastor Kevin Ashwe teaches "one task, one owner." What three things should be written down?
+A The cost, the date and the reward
+B The leader, the deputy and the critic
+C The problem, the blame and the punishment
+D The owner, the helpers and those who must be informed
+
+69 C Which of these is one of the five rules for moving a matter up in Handout 5?
+A Always take every matter straight to the Pastor to be safe
+B Settle disagreements between departments in front of the congregation so everyone understands
+C If life or safety is at risk, act first to protect life, then tell the Pastor immediately
+D Wait for written permission before helping someone who has collapsed
+
+70 B True or false: According to Handout 5, a handoff between departments is complete as soon as you let go of the person, item or task.
+A True
+B False
+
+71 A* During a service, media and the choir disagree sharply about the volume during worship. What does Handout 5 say should happen?
+A The service coordinator decides for now, and the two heads review it afterwards, without arguing in front of the congregation
+B The choir leader and the sound engineer should settle it loudly on the spot
+C Each worker should adjust the volume as they think best
+D The congregation should be asked to vote on the volume
+
+72 B* A greeter warmly welcomes a first-time visitor at the door, then turns to the next person, leaving the visitor standing alone inside. Which joint failed, and what prevents it?
+A The security-to-greeter handoff; security should have escorted the visitor
+B The greeter-to-usher handoff; the greeter should walk the visitor to an usher and introduce them
+C The offering handoff; the visitor should be given an envelope
+D No joint failed, because the visitor was greeted
+
+73 B* The Pastor extends ministry time by twenty minutes. What should the service coordinator do, according to Handout 5?
+A Signal the Pastor to stop, because the run sheet must be kept exactly
+B Adjust the remaining items quietly and inform media, the children's leader and the ushers, including telling the children's Church so children are cared for
+C Do nothing, because each department will notice on its own
+D Announce to the congregation that the service is running late because of the Pastor
+
+74 A* A worker sends this message during a service: "There's a problem at the back." According to Handout 5, what is wrong with it?
+A It is an uncertain sound: it does not say who it is for, what is happening, where exactly, when, or what the receiver should do
+B It is too long and detailed for a live service
+C It should have been sent to the whole congregation
+D Nothing is wrong, because it alerts people that something is happening
+
+75 C* A child tells a children's worker during the service that an adult has hurt them. According to Handout 5, where must this go?
+A To the next meeting of heads of department for discussion
+B To the child's friends to find out if it is true
+C Straight to the safeguarding lead and the Pastor, the same day, in the way the Church and the law require
+D Nowhere, unless the child repeats it a second time
+
+@group: Handout 6
+@scenarios: 1
+
+76 D What did the men of Ephraim complain about in Judges 8:1?
+A That Gideon had taken too much of the spoil for himself
+B That Gideon had made an idol from the gold
+C That Gideon had refused to become their king
+D That Gideon had not called them when he went to fight the Midianites
+
+77 C How did Gideon turn away Ephraim's anger in Judges 8:2-3?
+A He threatened them with his three hundred men
+B He gave them all the spoil of the battle
+C He made himself small, honoured their part as greater than his own clan's, named their capture of Oreb and Zeeb, and gave God the glory
+D He ignored them until they went home
+
+78 D In Numbers 7:6-9, why did the sons of Kohath receive no wagons?
+A Because they had complained to Moses
+B Because they were the smallest family of Levites
+C Because the wagons had all been used by the princes
+D Because their service was to bear the holy things upon their shoulders
+
+79 A What does the name "Rehoboth" mean in Genesis 26:22, and what did Isaac say there?
+A Broad places or room; "For now the LORD hath made room for us"
+B Contention; "The water is ours"
+C Hostility; "Let us fight for this well"
+D Rest; "Here we will build a city"
+
+80 A In Luke 9:49, John said, "We forbad him, because he followeth not with us." What does Handout 6 say this word "us" revealed?
+A Department pride: the man was doing Jesus' work, but his fault in John's eyes was that he was not in John's group
+B That the man was a false teacher who should have been stopped
+C That John was protecting the man from danger
+D That only the twelve were allowed to cast out devils
+
+81 B In 2 Chronicles 29:34, what did the Levites do when the priests were too few to flay the offerings?
+A They told the priests it was not their job
+B They helped the priests "till the work was ended," and until the other priests had sanctified themselves
+C They took over the priesthood permanently
+D They sent the people home without sacrificing
+
+82 A Judges 5:23 says Meroz was cursed "because they came not to the help of the LORD." What does Handout 6 say this teaches?
+A Not helping is never neutral: refusing to help God's people in their battle is counted as refusing to help the LORD
+B Only towns that fought against Israel were cursed
+C God curses anyone who is too far away to help
+D Helping is optional as long as you do not oppose the work
+
+83 C According to 1 Corinthians 3:6-8, as taught in Handout 6, how should departments think about the credit for a person who becomes a faithful member?
+A The department that first brought the person should receive all the credit
+B The department with the most workers deserves the most credit
+C God gave the increase, every department receives its own reward for its own labour, and the planter and the waterer are one
+D Credit should be given only to the Pastor
+
+84 B Which of these is one of the two never-rules in the Department Peace Protocol?
+A Never talk directly to the head of the other department
+B Never settle a clash between departments in front of the congregation, during a service, or in a group chat
+C Never write down what has been agreed
+D Never ask the service coordinator for help
+
+85 A True or false: According to Handout 6, a worker belongs first to Christ, then to the Church, and only then to a department.
+A True
+B False
+
+86 D* Your department keeps saying, "Nobody told us," every time another department plans a programme. According to Handout 6, what should the Church do?
+A Ignore the complaints, since that department always complains
+B Remove the department from all programmes to avoid the problem
+C Tell the department to find out for itself in future
+D Change the system so that this department is included early, with clear and recorded invitations, rather than only answering each complaint
+
+87 B* The choir and the youth group both want the main hall on Saturday afternoons, and the quarrel has gone on for weeks. Which response best follows Handout 6?
+A The bigger group should get the hall because it has more members
+B The two heads talk privately and early, look at the shared calendar together, agree a pattern in writing, and ask the coordinator to settle anything they cannot agree
+C Each group should arrive earlier than the other to claim the hall first
+D The quarrel should be raised during the Sunday announcements so the congregation can decide
+
+88 D* The welcome team is very short for a big programme. A head of usher says, "We cannot release anyone. We need all our people." According to Handout 6, what is the better way?
+A Keep every usher, because a department head owns his workers
+B Invite the best welcome workers to leave and join the ushers
+C Put the same ushers on both rotas for the same service
+D Look on the things of others: agree through the heads to release a worker for that day, as the Levites helped the priests till the work was ended
+
+89 B* A head of department notices that the evangelism team brought a new convert, the follow-up team called him every week, and he has now joined the choir. At the leaders' meeting, the choir head says, "Our department has gained a new member." What would Handout 6 encourage instead?
+A Say nothing more, since the convert now belongs to the choir
+B Name and thank the other departments that played their part, remembering that God gave the increase and the planter and waterer are one
+C Ask the evangelism team to stop claiming credit
+D Report only the choir's success so the choir is encouraged
+
+90 B* A long-serving worker often tells new workers, "That other department has never helped us; do not trust them." What does Handout 6 ask of her?
+A To keep warning new workers so they are not disappointed
+B To lay down the old quarrel, stop passing it to newer workers, and be the senior worker who protects a culture of helps
+C To report the other department to the Pastor every week
+D To leave the Church, since the quarrel cannot be fixed

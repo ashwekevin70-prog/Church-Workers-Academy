@@ -2,6 +2,12 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### The Diploma in Specialized Ministry is loaded (CWS 125, 126, 127 and 129)
+- 26 handouts from the Academy's Google Docs: CWS 125 The Ministry of Helps (Handouts 1 to 6), CWS 126 Workforce Metrics (7 to 13), CWS 127 The Worker and the Word (14 to 21, the course's new name) and the new CWS 129 The Spirit-Filled Worker (28 to 32). Each has three checkpoints and a daily response, and each course has its quiz bank (90, 105, 120 and 75 questions), assignment and course page.
+- The Diploma runs in the 21-day intake, two handouts a day, every day of the week. The plan's "Day 24" became Day 21. Each quiz draws 30 questions in 45 minutes, taking from each handout exactly the number its quiz settings give (a new "@take:" line in the bank).
+- CWS 128, the Specialization Elective, keeps its outline until its track handouts, quiz bank and assignment are written. Until then a student goes from CWS 127 straight to CWS 129.
+- On a running school each course is loaded once. A course page is replaced only if it is still exactly the outline the site wrote, so a page an admin has edited stays as it is.
+
 ### The front page says the programmes are intensive
 - Under the headline: "Intensive 21-day programmes. Plan to study every day of your intake." The headline and text the admin edits are not touched. The search engine description now reads "intensive 21-day online certificate and diploma programmes".
 

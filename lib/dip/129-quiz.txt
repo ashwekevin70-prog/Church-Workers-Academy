@@ -1,0 +1,458 @@
+# CWS 129 quiz bank, from the Google Doc "CWA CWS 129 Quiz Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout, so each sitting takes the same number from each; "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 28
+@scenarios: 2
+
+1 C The first people in the Bible described as "filled" with the spirit (Exodus 28:3; 31:3) were craftsmen. What does Handout 28 say this settles for a church worker?
+A That only craftsmen and builders can be filled with the Spirit, so preaching and prayer need a different gift
+B That the filling of the Spirit in the Old Testament was only for skills, while today it is only for speaking
+C That the Holy Spirit is interested in practical work, so no honest task in a department is outside His help
+D That a worker must first master a craft before asking God to fill them with the Holy Spirit for service
+
+2 A Handout 28 explains three Greek words: *pimplemi*, *pleroo* and *pleres*. Which statement matches its teaching?
+A *Pimplemi* is a filling for the moment, *pleroo* is a filling that continues, and *pleres* is the settled condition of being full
+B *Pimplemi* is the new birth, *pleroo* is water baptism, and *pleres* is the baptism in the Holy Spirit with tongues
+C *Pimplemi* is used only of Jesus, *pleroo* only of the apostles, and *pleres* only of the seven deacons in Acts 6
+D *Pimplemi* means to empty, *pleroo* means to pour out, and *pleres* means to be filled with wine or strong drink
+
+3 B According to Handout 28, what are the ordinary evidences that follow "be filled with the Spirit" in Ephesians 5:19-21?
+A Shaking under the power, falling down in services, and speaking loudly so that everyone can see the anointing
+B Speaking and singing to the Lord, giving thanks always, and submitting yourselves one to another in the fear of God
+C Seeing visions every day, receiving words for members, and leading every service without needing any rehearsal
+D Fasting every week, praying all night, and refusing to take instructions from anyone who is not filled
+
+4 D What does Handout 28 draw from Acts 4:31, where the believers "were all filled with the Holy Ghost" after praying together?
+A A believer who needs to be filled again has lost the first filling through sin and must be baptised in water again
+B The filling at Pentecost was only a beginning, and the real baptism in the Holy Spirit came later in Acts 4
+C Only a whole Church praying together can be filled, so a worker should never ask to be filled alone
+D The same people filled at Pentecost were filled again for a new pressure, so a worker can be filled again this week
+
+5 A Exodus 31 gives Bezaleel three things together. Which three does Handout 28 name?
+A He was filled with the Spirit, given a pattern to follow, and given a sabbath rest
+B He was given gold, given a large army of workers, and given authority over Moses in the building
+C He was given a vision, given a prophetic word for Israel, and given freedom from the measurements
+D He was given wealth, given a title among the tribes, and given the priesthood after Aaron
+
+6 B Why does Handout 28 point to 1 Samuel 17:20, "David... left the sheep with a keeper"?
+A It shows that David disobeyed his father by leaving the sheep, and God still used him against Goliath
+B Even after the Spirit came upon him, David arranged a proper handover before going to his bigger assignment
+C It proves that shepherding is a lesser work, so an anointed person should leave practical duties to others
+D It shows that David had not yet been anointed, which is why he still cared about ordinary things like sheep
+
+7 C In Acts 6, the seven were "full" of four things. According to Handout 28, what were they?
+A Full of zeal, courage, knowledge and authority
+B Full of grace, joy, strength and riches
+C Full of the Holy Ghost, wisdom, faith and power
+D Full of prophecy, tongues, visions and dreams
+
+8 D Zechariah 4:10 says they "shall see the plummet in the hand of Zerubbabel". What lesson does Handout 28 draw from this?
+A The plummet was an idol that Zerubbabel had to throw away before the Spirit could finish the temple
+B The plummet shows that the temple was built by human might, which is why it was smaller than Solomon's
+C The plummet was a sign that Zerubbabel had stopped building and would leave the work to the prophets
+D God rejoices to see the builder with his measuring tool, so checking and doing the work right please Him
+
+9 A Luke 1:8-11 says Zacharias was serving "in the order (*taxis*) of his course" when an angel appeared. What does Handout 28 teach from it?
+A God often meets His workers at their posts while they serve in order, so you need not leave your duty to meet Him
+B Angels appear only to priests and ministers, so a department worker should not expect God to meet them at work
+C Zacharias broke the order of the temple by going in, and the angel came to correct him for it
+D A worker must leave the rota and wait alone in the sanctuary if they want a visitation from the Lord
+
+10 A True or false: Handout 28 teaches, from Zechariah 4, that the work is done "not by might, nor by power, but by my spirit", and yet with a plummet: the Spirit does not replace the plumb line, the SOP or the checklist.
+A True
+B False
+
+11 A* During setup, a fellow worker in the music team says, "We don't need to rehearse or follow the song list. The Holy Ghost will help us on Sunday." Based on Handout 28, what is the best response?
+A Agree that the Spirit will help, then explain that Bezaleel was filled and still kept a pattern, and invite them to pray and rehearse
+B Agree with them, cancel the rehearsal, and spend the whole time praying so that the Spirit can lead the songs
+C Tell them they are carnal and report them to the Pastor at once for refusing to be led by the Holy Spirit
+D Ignore them and rehearse alone, because people who talk like that should not be in the music department
+
+12 B* A Security worker feels uneasy about a stranger who keeps standing near the children's room. What does Handout 28 teach the worker to do?
+A Pray quietly and do nothing else, because a spiritual sense should be handled only in the spirit
+B Follow the safeguarding and security procedure at once, tell the security head and head of department, and pray as well
+C Go to the stranger and announce loudly that the Holy Spirit has shown that he has an evil spirit
+D Wait until after the service to see whether the feeling goes away before telling anyone about it
+
+13 B* Chika has ushered for twelve years and can do every duty from memory. She has stopped praying before service because "I know this work". What does Handout 28 say to her?
+A Her experience is now her anointing, so she can rely on it and leave prayer to the younger ushers
+B Long service does not make you full; staying filled does. Like the apostles in Acts 4:31, she should ask to be filled again
+C She should step down from ushering at once, because a worker who stops praying cannot be restored
+D She should move to the prayer department, because only prayer workers need to pray before service
+
+14 C* While praying at his post, a media worker senses a burden for sick people watching the stream. Following Handout 28, how should he handle it?
+A Take the microphone after the sermon and announce that God has shown him that some viewers are sick
+B Post it on the Church's social media page so that sick viewers can contact him for personal prayer
+C Pray, test it by the Word and by whether it builds up, note it in his journal and mention it quietly to his head of department
+D Ignore it completely, because media workers are not meant to sense anything in the Spirit during service
+
+15 D* A Finance team member says, "I count the offering alone because God sees my heart. Two counters is a sign of mistrust." What does Handout 28 teach?
+A That is right, because a Spirit-filled worker does not need procedures, only a clean heart before God
+B That is the first ditch: finance workers should drop prayer and focus only on counting accurately
+C That is acceptable, as long as the worker prays over the offering before and after counting it alone
+D That is the second ditch: the Spirit-filled way is two counters and proper records, done as worship in the fear of God
+
+@group: Handout 29
+@scenarios: 2
+
+16 B In Isaiah 50:4, "he wakeneth morning by morning, he wakeneth mine ear to hear as the learned." What does Handout 29 teach a worker from the order of this verse?
+A The tongue comes before the ear: a worker should speak boldly first and then wait to hear whether God agrees
+B The ear comes before the tongue: the word in season for Sunday is first heard from God in the mornings of the week
+C The verse is only about the prophets of Israel, so it has nothing to say to a worker serving at a post today
+D A worker should wake early on Sunday only, because that is the one morning when the anointing for duty is given
+
+17 B According to Handout 29, what is the Hebrew word behind "the tongue of the learned" in Isaiah 50:4, and what does it show?
+A *chakam lev*, "wise of heart": the anointed word comes from a worker with great natural skill in public speaking
+B *limmudim*, "the taught ones": the anointed word comes from a worker who is still being taught, not from a clever talker
+C *'ur*, "to wake": the anointed word comes only from a worker who has stayed awake all night in prayer before duty
+D *yarah*, "to teach": the anointed word comes only from Pastors and teachers, never from ordinary church workers
+
+18 D How does Handout 29 explain the difference between a word in season and a personal prophecy for a worker on duty?
+A A word in season is a prophecy given quietly; a personal prophecy is the same word given loudly in front of the whole congregation
+B A word in season is only for visitors; a personal prophecy is for members, and any worker on duty may give either one freely
+C A word in season is for Pastors alone; a personal prophecy may be given by any worker at the door, as long as it is short
+D A word in season is a short Scripture or kind word; a personal prophecy claims a message from God and is ministered in the Pastor's order
+
+19 B In 1 John 2:27 John writes, "ye need not that any man teach you." According to Handout 29, what does this mean in its context?
+A Believers no longer need Pastors or teachers at all, because the anointing within them teaches them everything directly
+B Believers did not need the seducers who had left with their new message; the anointing keeps them in what they heard from the beginning
+C Believers should stop attending Bible study and Sunday School, because private prayer is enough to learn the Word of God
+D Believers who have been baptised in the Holy Spirit may ignore correction from their leaders when they disagree with it
+
+20 C What does Handout 29 draw from the words "he hath put in his heart that he may teach" (Exodus 35:34)?
+A Bezaleel was given a teaching gift instead of skill, so he taught others while they did all the actual building work
+B Only Bezaleel was allowed to teach, so the other workers had to keep their skills to themselves and not train anyone
+C The Spirit who gave Bezaleel skill also gave him the desire to pass it on, so the anointing reproduces and trains others
+D Teaching is a separate calling from practical work, so a skilled worker should leave all training to the Pastor alone
+
+21 D From Numbers 11:17, 25, what does Handout 29 say the Spirit on the seventy elders was given for, and what does the NKJV reading of verse 25 show?
+A To replace Moses as leader; they prophesied every day afterwards, which proved that their anointing was greater than his
+B To prophesy over the people in the camp; they never carried any practical burden, because that was the work of the Levites
+C To judge Eldad and Medad; they prophesied against the two men, which proved that only those at the tabernacle had the Spirit
+D To bear the burden of the people with Moses; they prophesied once as a sign, but the lasting proof was the burden they carried
+
+22 C What does Handout 29 learn from Joshua's words "My lord Moses, forbid them" (Numbers 11:28)?
+A Joshua was wrong to speak to Moses at all; a worker who has a concern should keep quiet about it and never tell a leader
+B Joshua was completely right; a worker should always stop another worker who is used by God outside their own department
+C Joshua was right to bring the matter to his leader, but his jealousy for Moses' sake was wrong; a worker must not be jealous of grace on others
+D Joshua was testing Moses' humility; a worker should sometimes provoke a leader to see whether the leader is truly anointed
+
+23 B Matthew 6:1 says, "Take heed that ye do not your alms before men, to be seen of them." What Greek word does Handout 29 give for "to be seen", and what danger does it name?
+A *dunamis*, power and might, from which "dynamite" comes: the danger of serving with too much energy and too little rest
+B *theaomai*, to gaze on as a spectator, from which "theatre" comes: the danger of turning service into a performance
+C *epiginosko*, to know fully: the danger of knowing too much about members and spreading it in the department
+D *brabeuo*, to act as umpire: the danger of judging other workers and departments instead of serving in your own
+
+24 B According to Handout 29, what does 1 Peter 4:11, "if any man minister, let him do it as of the ability which God giveth," teach about practical service?
+A Practical service needs no spiritual help, because only those who speak the oracles of God need the strength of the Spirit
+B Practical service is meant to be done in God's strength (*ischus*), not our own, so that God in all things may be glorified
+C Practical service should match each worker's natural ability, so workers with little skill should not serve in the house of God
+D Practical service is rewarded by the praise of people, so workers should do their best when the congregation is watching
+
+25 B True or false: Handout 29 teaches that testing what you sense and bringing it to your head of department is a way of quenching the Spirit.
+A True
+B False
+
+26 B* Ifeoma, a greeter, notices a woman at the door with red eyes who sits alone at the back and does not sing. Ifeoma feels a strong burden for her. Following Handout 29, what is the best response?
+A Go to her and say, "The Lord shows me that your marriage is in trouble," so that she knows God sees her and can respond in faith
+B Pray, give a short welcome and one comforting Scripture without saying "God told me", offer the care team, and keep it confidential
+C Leave her alone completely, because a greeter's duty is only to stand at the door and say good morning to people as they arrive
+D Ask her quietly what is wrong at home, then share the matter in the greeters' group chat so that everyone can pray for her
+
+27 B* During a service, a member walks up to an usher at his post and says, "Brother, you are anointed. Please prophesy over me now." What does Handout 29 teach the usher to do?
+A Lay hands on her at once and speak whatever comes to mind, because refusing would quench the Spirit and disappoint the member
+B Stay warm, explain he is on duty and ministry is done by those the Pastor has set, pray briefly, and take her to the right team later
+C Tell her firmly that ushers do not pray for anybody and send her away, because an usher must never speak to members on duty
+D Agree to meet her privately after the service to prophesy over her, so that the Pastor and the altar team do not need to know
+
+28 D* A worker in the media and sound team feels a strong urge, in the middle of the service, to change the music cue and play a different song. It is not an emergency. What should he do?
+A Change the cue at once without asking anyone, because a strong urge during worship is always the leading of the Holy Spirit
+B Ignore the urge completely and never mention it, because a technical worker cannot receive anything from the Holy Spirit
+C Leave the sound desk and go to the platform to tell the congregation what he felt, so that they can respond to the Spirit
+D Test the urge, then bring it quietly to the person who leads the cues; if the answer is no, keep praying and follow the order with joy
+
+29 D* Chinedu, an experienced counter, has started to feel that he serves well only when the Pastor visits the counting room, and he is hurt when his team is not thanked. Using Handout 29, what is the right response?
+A Ask the Pastor to visit the counting room more often and thank the team publicly, because recognition is what keeps the anointing
+B Stop serving in the counting room for good, because a worker who has ever struggled with performance can never serve under grace
+C Ignore the feelings, because performance is only a danger for singers and preachers, not for workers who serve behind the scenes
+D Recognise the signs of performance, go back to the altar to be filled again, and serve "as of the ability which God giveth" whether seen or not
+
+30 D* A sanctuary keeper says, "When my head of department corrects me, I tell her I have my own anointing, because 1 John 2:27 says I need no man to teach me." How does Handout 29 answer her?
+A She is right, because the anointing within her is enough, and correction from a head of department only quenches the Spirit
+B She is right only if she has served longer than her head of department, because long service gives a worker her own anointing
+C She should leave the department and join another one, because a worker with her own anointing needs a leader who agrees with her
+D That is the independence John warned against; John himself was teaching, Christ gave leaders, and the true anointing makes us teachable
+
+@group: Handout 30
+@scenarios: 2
+
+31 A Handout 30 compares the gift of "discerning of spirits" (1 Corinthians 12:10) with the trained discernment of Hebrews 5:14. Which statement matches what it teaches?
+A The gift is given by the Spirit as He wills in a moment, while trained discernment is grown by every maturing believer through the Word, prayer and practice
+B The gift is only for Pastors, while trained discernment is only for workers in the prayer team and the security department of the Church
+C Trained discernment is given once at the baptism in the Holy Spirit, while the gift grows slowly in a worker through many years of service
+D The gift needs no testing because it comes straight from God, while trained discernment must always be tested by the leaders of the house
+
+32 D In 1 Corinthians 2:14-15 ("spiritually discerned") and Acts 17:11 (the Bereans "searched the scriptures daily"), the Greek word is *anakrino*. What does Handout 30 say this word shows about discernment?
+A Discernment is a sudden feeling in the spirit that must be obeyed at once, without asking any questions
+B Discernment belongs to the natural mind that has been trained by education, reading and long experience
+C Discernment means refusing every spiritual thing until a miracle has proved beyond doubt that it is true
+D Discernment examines and sifts a matter carefully, asking questions and looking into it before it decides
+
+33 B The word "prove" in 1 Thessalonians 5:21 is *dokimazo*. What picture does Handout 30 use to explain it?
+A A farmer weighing grain: whatever is heavy is good, and whatever is light is thrown away as evil
+B A goldsmith testing metal: what passes the test is held fast, and what fails is let go without regret
+C A builder laying stones: every stone must be in place before the gate of the city may be opened
+D Two counters checking money: nothing is accepted until both people have signed the record book
+
+34 D Hebrews 5:14 speaks of those "who by reason of use have their senses exercised". What does Handout 30 say "by reason of use" (*hexis*) teaches?
+A Discernment is a special anointing given once, so it cannot grow or change after a worker has first received it
+B Discernment is a strong feeling during worship, so it comes whenever emotions in the service are running high
+C Discernment comes with a title from the Pastor, so it is given when a worker is appointed to lead a department
+D Discernment is a settled habit formed by steady practice, so it is built over time and cannot be borrowed on the day of need
+
+35 A Handout 30 names three sources of what a worker may sense on duty. What are they?
+A The Holy Spirit, the worker's own spirit and soul, and evil spirits
+B The Holy Spirit, the angels, and the Pastor's prayers over the department
+C The worker's dreams, the worker's family, and the atmosphere of the town
+D Evil spirits, witches and charms, and the curses spoken by the enemies
+
+36 C Eli thought Hannah was drunk because "only her lips moved, but her voice was not heard" (1 Samuel 1:13-15). What lesson does Handout 30 draw for workers?
+A Correct anyone who prays silently, because prayer in the house of God must always be loud enough for all to hear
+B Leave all discernment to priests and Pastors, because a worker on duty can never see rightly in a service
+C Do not judge by outward appearance, because what looks like disorder may be a soul pouring itself out before the LORD
+D Remove anyone who weeps or rocks in a service, because strong emotion in prayer is a sign of drunkenness
+
+37 C In Nehemiah 6:10-13, Nehemiah "perceived that God had not sent him". By which three marks does Handout 30 say he recognised the false word?
+A It came at night, it was spoken by a priest, and it was given inside the temple instead of at the city gate
+B It was too short, it quoted no Scripture, and it came from a stranger whom Nehemiah had never met before
+C It made him afraid, it asked him to break God's order by going into the temple, and it would take him off the wall
+D It promised him wealth, it praised Tobiah and Sanballat, and it asked him to pay for the prophecy he received
+
+38 D What are the five steps of the Five S Testing Pathway, in the order Handout 30 gives them?
+A Search, Speak, Stop, Stay, Submit
+B Sense, Share, Stand, Shout, Settle
+C See, Say, Shield, Send, Sleep
+D Stop, Search, Submit, Speak, Stay
+
+39 A Which of these is one of the rules Handout 30 gives for writing a short discernment report?
+A Write what you saw separately from what you sensed, and describe behaviour without labelling the person
+B Write your conclusion first, so that leaders know at once what spirit was at work behind the person
+C Post the report in the workers' group chat, so that every worker can begin to pray about it at once
+D Name every member who was sitting nearby, so that the leaders can question each of them afterwards
+
+40 A True or false: Handout 30 teaches that a spiritual sense never replaces a physical safety step: if a worker senses danger, they act on the safety side at once, such as telling security or calling the first aider, and pray as well.
+A True
+B False
+
+41 C* During the sermon the sound cuts off twice. A media worker at the desk feels that "the devil is fighting this service." According to Handout 30, what should the worker do?
+A Announce over the backup microphone that the enemy is fighting the service, and lead the Church to bind it
+B Leave the desk and go to the prayer room to pray, trusting that the sound will come back on by itself
+C Check power, cables and settings by the department checklist, fix it quickly and quietly, and pray as well
+D Blame the worker who set up the cables in front of the team, so that the same mistake never happens again
+
+42 A* After service, a well-dressed visitor tells a protocol worker that God has sent him with a word for the Church. He asks to pray over members at the gate and to sell "anointed" oil. What should the protocol worker do?
+A Receive him with honour, explain that only those the Pastor invites minister in the house, and take his request to the Pastor's office
+B Let him pray over members briefly at the gate, because refusing a prophet could bring a curse on the Church and its workers
+C Tell him loudly in front of the members that he is a false prophet, and order him to leave the premises at once
+D Quietly buy one bottle of the oil from him, so that he leaves the premises happily without causing any trouble
+
+43 A* During the altar call, a woman near an usher falls and begins to shake. Another worker nearby says loudly, "It is a demon!" What does Handout 30 teach the usher to do?
+A Stay calm, make space, protect her dignity, check whether she is unwell and call the first aider, and follow the Pastor's lead
+B Hold her firmly to the floor and command the spirit to leave her at once, before it can spread to the people around her
+C Put something between her teeth to protect her tongue, and then ask the prayer team to cast the spirit out of her
+D Ask the members around her to film what is happening, so that the Pastor can watch it later and decide what it was
+
+44 B* A worker tells the Pastor, in private after service, about an unease she felt over a visitor's words to some members. The Pastor thanks her and says, "Keep praying." Nothing seems to change. According to Handout 30, what should she do?
+A Tell other workers that she warned the Pastor, so that they can keep watching the visitor too
+B Thank the Pastor, keep praying and serving faithfully, and bring it again only if new facts appear
+C Raise the matter with the Pastor every week until the Pastor finally agrees and takes action
+D Speak to the visitor herself, because someone has to act on what God has shown in the service
+
+45 D* A worker in the new timers department sees a stranger pulling new converts aside after the altar call, collecting their phone numbers and giving them cards for a meeting elsewhere. What should the worker do?
+A Rebuke the stranger publicly and pronounce God's judgment on him, as Paul did to Elymas the sorcerer
+B Do nothing, because new converts are free to attend any other meeting that they choose to go to
+C Post a warning with the stranger's description in the members' group chat so that everyone knows
+D Stay close to the new converts, keep them with the follow-up team, and quietly tell the head of new timers
+
+@group: Handout 31
+@scenarios: 2
+
+46 C Nehemiah 4:9 says, "we made our prayer unto our God, and set a watch against them day and night." What does Handout 31 teach from this verse?
+A It shows that prayer is enough on its own, so the watch was only set because the people were weak in faith that day
+B It shows that the watch was the real defence, and the prayer was a short custom that the builders said before work
+C It holds both sides in one verse: prayer is the spiritual side and the watch (*mishmar*, a guard post) is the physical side, done together
+D It shows that Nehemiah prayed first for many weeks and only set the watch once the wall was completely finished
+
+47 A In Ephesians 6:10, "be strong in the Lord," Handout 31 explains the Greek *endunamoo*. What does it teach about a worker's strength in warfare?
+A It means to be made strong; the form is passive, so it is strength received from the Lord, not strength the worker produces
+B It means to shout with force; the louder a worker prays on duty, the more of the Lord's strength is released into the service
+C It means to train the body; a worker becomes strong in warfare mainly by long fasting and many hours of standing in prayer
+D It means to be strong in yourself; God expects the worker to build up enough boldness before He will add His own power
+
+48 A Ephesians 6:18 says, "watching thereunto with all perseverance." According to Handout 31, what does *agrupneo* (watching) mean for a worker on duty?
+A To stay awake and alert, so the worker prays with eyes open and keeps watching the door, the child, the crowd and the work
+B To look for demons in the congregation, so the worker can point out every spirit that enters the hall during the service
+C To watch the clock during prayer, so that no worker prays for longer than the time written in the department briefing
+D To keep a vigil through the whole night before every service, so that the worker arrives having prayed without sleeping
+
+49 A Luke 10:19 uses two Greek words that the KJV translates "power." What is the difference, according to Handout 31?
+A "I give unto you power" is *exousia* (authority, delegated right); "all the power of the enemy" is *dunamis* (ability, force)
+B "I give unto you power" is *dunamis* (miracle power); "all the power of the enemy" is *exousia* (the right to rule the earth)
+C Both words are the same Greek word, *dunamis*, which shows that the believer and the enemy have exactly equal strength
+D "I give unto you power" is *kratos* (ruling power); "all the power of the enemy" is *ischus* (bodily strength in battle)
+
+50 D The centurion said, "I am a man under authority, having soldiers under me" (Matthew 8:9). What principle does Handout 31 draw from this?
+A Authority comes from rank and position, so the most senior worker in a department should lead every warfare prayer in the service
+B Authority is only for soldiers and rulers, so ordinary church workers should not expect to use the name of Jesus at all
+C Authority belongs to whoever has the most faith, so a worker with great faith may act alone without waiting for any leader
+D Authority flows through being under authority, so a worker who stands under the Pastor and the order of the house stands where God's authority flows
+
+51 D What does Handout 31 teach from the seven sons of Sceva in Acts 19:13-16?
+A They failed because they did not shout loudly enough, and the spirit was only stronger than them because they were few
+B They failed because they were Jews, which shows that only Gentile believers can carry authority over evil spirits today
+C They succeeded in casting out the spirit, which shows that any person who uses the name of Jesus has authority over devils
+D They used a borrowed formula without relationship with Jesus or being sent, and acting outside God's order left them "naked and wounded"
+
+52 C In 2 Corinthians 2:10-11 Paul urges forgiveness "lest Satan should get an advantage of us." What does Handout 31 teach about unforgiveness in a department?
+A It is only a matter of feelings, so it should be left alone until the two workers are moved to different departments
+B It is a sign of a demon in the worker, so the head of department should arrange deliverance before the next duty
+C It is one of the devil's devices; unforgiveness lets Satan take advantage (*pleonekteo*) of the whole team, so forgiving is itself warfare
+D It is a private matter that has no effect on the department, as long as each worker still does the duty on the rota
+
+53 C Shemaiah told Nehemiah, "Let us meet together in the house of God ... let us shut the doors" (Nehemiah 6:10). How did Nehemiah know God had not sent him?
+A Shemaiah spoke in a quiet voice instead of a loud one, and Nehemiah knew that true prophets always speak with great force
+B Shemaiah was not a priest, and Nehemiah knew that only priests were ever allowed to give any word from God to a leader
+C The word brought fear, would pull him from his post and lead him out of God's order, so he "perceived that God had not sent him"
+D An angel appeared to Nehemiah that night and told him plainly that Shemaiah had been paid by Tobiah and Sanballat
+
+54 B Nehemiah 4:18 says the builders had their swords girded by their side, "and so builded." What lesson does Handout 31 draw from "and so builded"?
+A The builders stopped building whenever they held their swords, so workers should leave their duty when they need to pray
+B The sword did not replace the trowel: workers keep building the physical work while keeping their spiritual weapon ready at their side
+C The sword was only for show, so workers should focus on the physical work and leave spiritual warfare to the Pastor alone
+D The builders finished the wall first and then took up swords, so prayer should come only after the work is all done
+
+55 B True or false: Handout 31 teaches that when the sound fails during the sermon, a worker should first treat it as a spiritual attack and pray against it before checking the power and cables.
+A True
+B False
+
+56 D* Chidi is an usher at the back of the hall. During worship he senses a heaviness near one of the doors and feels uneasy. Nobody else seems to notice. What should he do?
+A Leave his door and walk to the place to bind the spirit loudly, because a worker must deal with an attack the moment he senses it
+B Tell the members sitting near the door that the Church is under attack, so that they can join him in prayer against it at once
+C Say nothing to anyone and post about it in the department WhatsApp group after the service, so that others can share their views
+D Pray quietly at his post with eyes open, stay at the door, and tell his head of department what he sensed without naming or labelling anyone
+
+57 D* During the sermon the main mixer in the media booth cuts out. Another media worker shouts, "It is an attack!" and wants the team to stop everything and pray aloud against witches. What should the team do?
+A Stop all work and pray aloud against witches in the booth, because equipment failure in a sermon is always a spiritual attack
+B Leave the mixer off for the rest of the service, since praying over equipment that has been attacked will not make it work
+C Blame the worker who set up the mixer in front of everyone, since the failure must be caused by his hidden sin or curse
+D Check the power and cables by the SOP while praying quietly, report through the agreed channel, and treat a repeated pattern as a matter for the leaders
+
+58 A* During worship a woman near the children's department falls and begins to shake. A worker nearby says, "It is a demon," and wants to start casting it out. What should the workers do?
+A Check her safety and breathing, call the first aid team, alert the head of department, pray quietly, and leave any ministry to those the Pastor appoints
+B Gather round her and command the demon to leave loudly, because deliverance must happen at once wherever a spirit shows itself
+C Ignore her and carry on with their duties, because anything that happens during worship is the worship leader's responsibility
+D Hold her down firmly and pour anointing oil on her head, since this protects the children from whatever is troubling her
+
+59 C* Funmi is on duty at the gate as a greeter. A visitor tells her, "God has shown me danger is coming. Leave the gate now and come and pray with me in the car park." What should Funmi do?
+A Go with him at once to the car park, because a warning from God is more important than any post or department rota
+B Shout at him that he is a false prophet and ask the other greeters to send him out of the Church immediately
+C Thank him, stay at her post, refer him to the head of department or Pastor, and tell the security head at once if a real danger was described
+D Close the gate and tell the members arriving that danger is coming, so that they can go home quickly and stay safe
+
+60 A* Two choristers have held offence against each other for weeks and barely greet at rehearsal. One says, "This is just feelings, not spiritual warfare." What does Handout 31 teach?
+A Offence gives the devil a place (Ephesians 4:27) and an advantage (2 Corinthians 2:11); they should forgive, make peace, and seek help if it remains
+B It is only feelings, so the music director should simply arrange the rota so that the two choristers never serve on the same day
+C It is a demon in one of them, so the choir should fast and pray until the guilty chorister confesses in front of the whole team
+D It is a private matter, so the other choristers should take sides and support whichever one has served in the choir the longest
+
+@group: Handout 32
+@scenarios: 2
+
+61 C Handout 32 points out that Samuel said "God forbid that I should sin against the LORD in ceasing to pray for you" (1 Samuel 12:23) at a particular moment. What had the people just done?
+A They had built him a house at Ramah and honoured him as the greatest judge Israel had ever known
+B They had refused to fight the Philistines at Mizpeh until Samuel offered the sacrifice himself
+C They had set his way aside by asking for a king like all the nations, and now asked him to pray for them
+D They had chosen his sons to judge after him and asked him to bless the new arrangement in prayer
+
+62 C In 1 Samuel 12:23 Samuel added, "but I will teach you the good and the right way." What does Handout 32 say this teaches a department?
+A Teaching is more important than prayer, so a trained department no longer needs to pray for its workers
+B Only Pastors may teach, so a worker should pray for others and leave every form of guidance to the pulpit
+C Prayer and instruction go together: we pray for a worker by name and also train and guide them in the work
+D Prayer is enough by itself, because God will teach every new worker directly without any human trainer
+
+63 A Samuel mourned for Saul until God said, "How long wilt thou mourn for Saul... fill thine horn with oil, and go" (1 Samuel 16:1). What lesson does Handout 32 draw for department life?
+A Keep praying for a person who has been stepped back or has left, but do not use prayer to resist a decision of those set over the work
+B Stop praying at once for any worker who has left the department, because God has already rejected them
+C Keep praying until the Pastor reverses the decision, because persistent prayer can overrule any leader
+D Mourn for a worker who has left for at least a year before you welcome or train anyone new in their place
+
+64 A In Colossians 1:9 Paul says "since the day we heard it, do not cease to pray for you." How does Handout 32 apply "since the day we heard it" to a department?
+A When a new worker joins, begin praying for them by name from the day you hear their name, and keep on
+B Wait until a new worker has served faithfully for a few months before you begin to pray for them by name
+C Pray once for each new worker at their welcome, and then leave further prayer for them to the prayer team
+D Pray only for workers you have heard bad reports about, because the faithful ones do not need prayer
+
+65 B According to Handout 32, what did Paul ask for FIRST for the Colossians in Colossians 1:9-11?
+A Comfort in their trials, provision for their needs and protection from every enemy that troubled their city
+B Knowledge of God's will, wisdom, a worthy walk, fruit, growth, strength, endurance and joy, not first comfort or position
+C Positions of leadership in the Church, honour among the elders and a large building for their meetings
+D Healing for the sick among them, rain for their farms and favour with the rulers of the Roman province
+
+66 C When the Church prayed under threat in Acts 4:23-31, what did they ask God for, according to Handout 32?
+A That God would destroy the chief priests and elders who had threatened Peter and John that day
+B That the leaders would release them from the command, so that they could preach without any danger
+C Boldness to keep speaking His word and for God to stretch forth His hand, not for safety only
+D That God would hide them from the authorities until the persecution had passed and they were safe
+
+67 A Handout 32 quotes Pastor Kevin Ashwe on Psalm 127:1: "The Lord keeps it, and the watchman still wakes." What does this mean for a department such as security, media or finance?
+A Watch and pray together: keep every post, check and record as the SOP says, and depend on God to keep the work
+B Because the Lord keeps the city, a watchman who has prayed may rest at the post and leave the gate to God
+C Because the watchman wakes, the department can do without prayer as long as every checklist is complete
+D Only the security department needs Psalm 127:1, because the other departments do not watch over anything
+
+68 B Why does Handout 32 say Israel was defeated when they took the ark of the covenant into battle (1 Samuel 4:3)?
+A They carried the ark the wrong way, on a cart instead of on the shoulders of the Levites as the law required
+B They treated the ark like a charm, saying "it may save us," instead of turning to God in repentance and obedience
+C They took the ark too late, after the Philistines had already won the battle and taken the camp at Aphek
+D They left the ark at Shiloh, so God's presence was not with the army when they went out to the battle
+
+69 C What does Handout 32 say *Ebenezer* means, and how does a department build its own Ebenezer?
+A "House of bread"; a department gathers food after every programme and shares it among the workers on duty
+B "God is with us"; a department chooses a motto from Scripture and writes it on the wall of its meeting room
+C "Stone of help"; a department keeps a simple record of what it prayed for and what God did, and reads the answers back
+D "The LORD will provide"; a department sets money aside each month for the needs of its own members
+
+70 B True or false: According to Handout 32, keeping a prayer request in confidence means that a worker must never tell anyone, even when the request shows that a child is being harmed or that someone may harm themselves.
+A True
+B False
+
+71 B* During the weekly prayer of the choir, one chorister prays aloud, "Lord, You know how our leader keeps making unfair decisions; deal with those who have been unjust." What would Handout 32 teach about this kind of prayer?
+A It is honest intercession; the whole choir should agree with it so that God will act quickly in the matter
+B It is complaint in disguise; prayer should hold up the leader's hands, and any real concern goes privately and once to the right person
+C It is warfare prayer; the chorister should go further and bind the spirit behind the leader's decisions
+D It is acceptable only if the chorister names the leader, so that the others know exactly what to pray for
+
+72 C* Just before the service, the main microphone keeps cutting out. A media worker says, "This is an attack. Let us bind the witches over this equipment." What should the media team do, according to Handout 32?
+A Stop all checks and spend the time before service binding spirits over the equipment until it works
+B Announce to the congregation that the sound system has been attacked, so that everyone can pray against it
+C Check the cables, power and batteries and fix or report the fault, and pray for wisdom as they work, without fear
+D Pour anointing oil over the microphone and mixer at once, because oil will protect the equipment from faults
+
+73 A* In the ushering team's WhatsApp group, a worker posts: "Please pray for sister N., her marriage is breaking up and she told me everything last night." Based on Handout 32, what is the right response?
+A Gently remind the group that personal requests are shared only with permission, and pray privately instead
+B Thank the worker for being open, and ask for more details so that the team can pray with more accuracy
+C Forward the message to the Church's main group, so that the whole congregation can stand with the sister
+D Pray for the sister by name aloud at the next department prayer, so that everyone agrees for her marriage
+
+74 B* A new greeter has joined the team. She is shy, makes many mistakes and hardly speaks to visitors. How should a fellow worker pray and act, according to Handout 32?
+A Pray that the head of department will move her to another unit, since greeting clearly does not suit her
+B Pray in faith that God who began the good work will complete it, and greet her, stand near her and follow the training plan
+C Tell her what you sense in prayer about her private life so that she can deal with what is holding her back
+D Wait to pray for her until she has proved herself, since prayer for her is the trainer's duty, not yours
+
+75 D* The evangelism team faces hostility in a community where they hold outreach, and the members are discouraged. Using the Acts 4 pattern in Handout 32, what should the head of department do?
+A Cancel the outreach permanently, since hostility shows that God has closed that community to the gospel
+B Hold a long meeting to discuss the people who caused the hostility, and then pray against each one by name
+C Ask the team to pray only for safety, and avoid that community until the Pastor finds another team to go
+D Gather the team, report briefly, begin with God's sovereignty and Scripture, ask for boldness and God's hand, then agree practical steps
