@@ -2,6 +2,9 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### The front page says the programmes are intensive
+- Under the headline: "Intensive 21-day programmes. Plan to study every day of your intake." The headline and text the admin edits are not touched. The search engine description now reads "intensive 21-day online certificate and diploma programmes".
+
 ### Applicants are told the programmes are intensive
 - The application forms, the programmes and fees list, How to join, the academic structure page, each programme page and the help assistant now say: "Our programmes are intensive. Plan to study every day of your intake."
 
