@@ -7,7 +7,7 @@ const ADMIN = ['admin'];
 export const DEFAULT_HOME = {
   statement: 'Trained workers. Strong leaders. Healthy Churches.',
   headline: 'Equipping those who serve the local Church',
-  sub: 'You love God. Now learn to serve well. Practical biblical education and professional ministry training, online, for Church workers, ministry leaders and Pastors.',
+  sub: 'You love God. Now learn to serve well.\nPractical biblical education and professional ministry training, online, for Church workers, ministry leaders and Pastors.', // a new line starts a new paragraph
   about: 'Church Workers Academy is the flagship online campus of The School of the Local Church, an institution that equips workers, leaders and Pastors for effective service in the local Church. A Church is only as well served as its people are trained. Our students are the people who keep the local Church running week after week. We give them sound biblical teaching, practical skill and a marked record of what they have learned. You study online, on your phone or computer, inside a 21-day intake, and every programme ends in assessed work and a certificate anyone can check.',
   tracks: [
     {level: 'Level 100', title: 'Church Workers', text: 'Training for faithful, productive and effective Church workers. Certificate in Ministry Operations, Diploma in Specialized Ministry, Advanced Diploma in Ministry Practice.', who: 'For new converts, volunteers and department heads.'},
@@ -31,7 +31,8 @@ export const DEFAULT_HOME = {
 };
 // the first wording of the headline and introduction: a school that saved it unchanged gets the new wording above
 const EARLIER_SUBS = ['Practical biblical education and professional ministry training for Church workers, ministry leaders and Pastors.',
-  'Your workers love God. Now train them to serve well. Practical biblical education and professional ministry training, online, for Church workers, ministry leaders and Pastors.']; // also lines the school wrote, not edits
+  'Your workers love God. Now train them to serve well. Practical biblical education and professional ministry training, online, for Church workers, ministry leaders and Pastors.',
+  'You love God. Now learn to serve well. Practical biblical education and professional ministry training, online, for Church workers, ministry leaders and Pastors.']; // also lines the school wrote, not edits
 const FIRST_HOME = {headline: 'Equipping those who serve the local church.', sub: 'Practical biblical education and professional ministry training for church workers, ministry leaders and pastors.'};
 export const SOCIALS = [
   ['facebook', 'Facebook', 'https://facebook.com/'], ['instagram', 'Instagram', 'https://instagram.com/'], ['youtube', 'YouTube', 'https://youtube.com/@'],

@@ -283,7 +283,7 @@ P.prospectus = async () => {
   const byLevel = {}; for (const p of paid) (byLevel[p.level || 'Programmes'] = byLevel[p.level || 'Programmes'] || []).push(p);
   const cap = x => x.charAt(0).toUpperCase() + x.slice(1);
   view(`<div class="row sp"><h1>${esc(name)} prospectus</h1><button class="btn alt noprint" data-act="print">Print or save as PDF</button></div>
-${h.statement ? `<p class="lede"><b>${esc(h.statement)}</b></p>` : ''}<p class="lede">${esc(h.sub || '')}</p>
+${h.statement ? `<p class="lede"><b>${esc(h.statement)}</b></p>` : ''}${String(h.sub || '').split(/\n+/).map(x => `<p class="lede">${esc(x)}</p>`).join('')}
 <h2>The Academy</h2><p>${esc(h.about || '')}</p>
 ${h.tracks && h.tracks.length ? `<h2>Five levels, one pathway</h2><div class="grid">${h.tracks.map(t => `<div class="card"><p class="small muted">${esc(t.level)}</p><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p><p class="small muted">${esc(t.who)}</p></div>`).join('')}</div>` : ''}
 <h2>Programmes and fees</h2><p>All fees are in US dollars and paid in full before your intake starts. Every programme lasts 21 days. Our programmes are intensive. Plan to study every day of your intake.</p>${Object.entries(byLevel).map(([lv, l]) => `<h3>${esc(cap(lv))}</h3><div class="scroll"><table><tr><th>Programme</th><th>Entry</th><th>Tuition</th></tr>${l.map(p => `<tr><td><a href="#programme/${p.id}">${esc(p.title)}</a>${p.pitch ? `<br><span class="small">${esc(p.pitch.learn)}</span>` : ''}</td><td>${p.prereq ? 'After ' + esc(p.prereq) : 'Open entry'}${p.require_docs ? '; credentials needed' : ''}</td><td>${money(p.fee)}</td></tr>`).join('')}</table></div>`).join('')}

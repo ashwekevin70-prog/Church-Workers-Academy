@@ -3,6 +3,7 @@
 import {get, all, run} from '../lib/db.js';
 import {bad, v, isEmail, throttle, BASE, Raw, toCsv, audit, setSetting, botCheck, mailOk} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
+import {pitchMail} from '../lib/words.js';
 import {bust} from './auth.js';
 import {humanCheck} from './admissions.js';
 
@@ -30,7 +31,7 @@ export default function (r) {
     else {
       run('INSERT INTO waitlist(program_id,name,email,phone,country,church) VALUES(?,?,?,?,?,?)', p.id, name, email, v(b.phone, 40), v(b.country, 60), v(b.church, 120));
       const s = `You are on the waiting list: ${p.title}`;
-      if (mailOk(email)) notify({email, name}, s, `Dear ${name},\n\nThank you for your interest in ${p.title} at Church Workers Academy. You are now on the waiting list.\n\nWe will email you as soon as ${p.fee > 0 ? 'applications open' : 'the course opens again'}. You do not need to do anything until then.`);
+      if (mailOk(email)) notify({email, name}, s, `Dear ${name},\n\nThank you for your interest in ${p.title} at Church Workers Academy. You are now on the waiting list.${pitchMail(p.title)}\n\nWe will email you as soon as ${p.fee > 0 ? 'applications open' : 'the course opens again'}. You do not need to do anything until then.${p.fee > 0 ? `\n\nWant to begin now? Our free course, Introduction to Serving in the Local Church, costs nothing: ${BASE}/#free` : ''}`);
     }
     return {ok: true};
   });
@@ -63,7 +64,7 @@ export default function (r) {
     const l = all('SELECT id,name,email FROM waitlist WHERE program_id=? AND notified_at IS NULL', p.id);
     const s = p.fee > 0 ? `Applications are open: ${p.title}` : `${p.title} is open again`;
     for (const x of l) {
-      notify(x, s, `Dear ${x.name},\n\nGood news. You asked us to tell you when ${p.title} opens. ${p.fee > 0 ? 'Applications are now open.' : 'The course is open again and it is free. Apply for your place and we will send you the next step.'}\n\nUse the button below to apply.`, {text: 'Apply now', url: link(p)});
+      notify(x, s, `Dear ${x.name},\n\nGood news. You asked us to tell you when ${p.title} opens. ${p.fee > 0 ? 'Applications are now open.' : 'The course is open again and it is free. Apply for your place and we will send you the next step.'}${pitchMail(p.title)}\n\nUse the button below to apply.`, {text: 'Apply now', url: link(p)});
       run('UPDATE waitlist SET notified_at=CURRENT_TIMESTAMP WHERE id=?', x.id);
     }
     audit(c.u.id, 'waitlist-notify', 'prog:' + p.id, String(l.length)); return {sent: l.length};

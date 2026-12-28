@@ -9,6 +9,8 @@ const day = iso => { const [y, m, d] = iso.split('-').map(Number); return {y, m:
 const daysTo = iso => Math.round((new Date(iso + 'T00:00:00') - new Date().setHours(0, 0, 0, 0)) / 864e5);
 // "1 to 21 February", or "20 February to 12 March" when an intake runs into the next month
 const span = (r, short) => { const a = day(r.start), b = day(r.end); return a.m === b.m ? `${a.d} to ${b.d}${short ? '' : ' ' + a.m}` : `${a.d} ${a.m} to ${b.d} ${b.m}`; };
+// the line under the headline: each new line is its own paragraph, and the first of two stands out
+const lead = s => { const l = String(s || '').split(/\s*\n\s*/).filter(Boolean); return l.length < 2 ? esc(l[0] || '') : l.map((x, i) => i ? `<span>${esc(x)}</span>` : `<span class="h-say">${x.split(/(?<=[.!?])\s+/).map(y => `<b>${esc(y)}</b>`).join(' ')}</span>`).join(' '); };
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 // Who each level is for, in the visitor's own words, and the programmes at that level. They are found by title, because the
@@ -78,7 +80,7 @@ P.home = async () => {
   // a photograph uploaded in Admin > Site takes the place of the open Bible
   const photo = c.has_hero ? `class="h-ph h-own" aria-label="Church Workers Academy" style="background-image:url(/api/brand/hero?v=${encodeURIComponent(c.brand_ver || 0)})"` : 'class="h-ph" aria-label="An open Bible on a wooden table with coffee, yellow flowers and a notebook"';
   view(`<div class="nh">
-<section class="h-hero"><div role="img" ${photo}></div><div class="h-frame"><h1>${esc(h.headline.replace(/\.$/, ''))}</h1><p class="h-lead">${esc(h.sub)}</p><div class="h-acts"><a class="h-btn h-line" href="#apply">Apply for admission</a><a class="h-link" href="#free">Start with the free course</a></div></div></section>
+<section class="h-hero"><div role="img" ${photo}></div><div class="h-frame"><h1>${esc(h.headline.replace(/\.$/, ''))}</h1><p class="h-lead">${lead(h.sub)}</p><div class="h-acts"><a class="h-btn h-line" href="#apply">Apply for admission</a><a class="h-link" href="#free">Start with the free course</a></div></div></section>
 <div class="h-ways" role="group" aria-label="Two ways to begin"><a href="#finder"><b>I want to grow in my own service</b><span>Become a better equipped and more effective worker or leader.</span></a><a href="#page/for-pastors"><b>I want to train my workers</b><span>Equip your whole team with one link to share.</span></a></div>
 ${intake(c, fee)}
 <section class="h-about"><div class="h-in"><p class="h-verse" id="h-verse">${VISION.map((t, i) => `<span class="h-ln">${t.replace('trained', `<span class="h-r" style="--i:${i * 4}">trained</span>`)}</span>`).join(' ')}</p>

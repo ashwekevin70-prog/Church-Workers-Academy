@@ -240,7 +240,7 @@ export default function (r) {
     if (get('SELECT id FROM users WHERE email=?', email)) bad('That email is already registered', 409);
     const id = Number(run("INSERT INTO users(name,email,pass,role,email_verified,consent_at) VALUES(?,?,?,'lecturer',1,?)", name, email, await hashPw(rid(16)), now()).lastInsertRowid);
     setProgs(id, c.b.programs);
-    notify({name, email}, 'You have been invited to teach', 'You have been added as a lecturer at Church Workers Academy. Use the button to choose your password. The link works once and lasts 7 days.', {text: 'Set my password', url: BASE + '/#reset/' + makeToken(id, 'reset', 7 * 86400e3)});
+    notify({name, email}, 'You have been invited to teach', 'You have been added as a lecturer at Church Workers Academy. You will teach people who serve the local Church, so teach for the real work they do.\n\nUse the button to choose your password. The link works once and lasts 7 days.', {text: 'Set my password', url: BASE + '/#reset/' + makeToken(id, 'reset', 7 * 86400e3)});
     audit(c.u.id, 'lecturer-add', 'user:' + id, email); return {id};
   });
   r('PUT', 'admin/lecturers/:id', ADMIN, c => { const id = Number(c.p[0]); if (!get("SELECT id FROM users WHERE id=? AND role='lecturer'", id)) bad('Not found', 404); setProgs(id, c.b.programs); if (c.b.active != null) { run('UPDATE users SET active=?,token_ver=token_ver+1 WHERE id=?', +!!c.b.active, id); dropUser(id); } audit(c.u.id, 'lecturer-edit', 'user:' + id); return {ok: true}; });

@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import {get, all, run, tx, ROOT, db} from '../lib/db.js';
 import {bad, v, isEmail, intOr, now, BASE, throttle, saveStream, sniff, Raw, setting, setSetting, audit, toCsv, adminPath, adminPathLocked, rid} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
+import {pitchMail} from '../lib/words.js';
 import {hasAccess, canProg, scope, paystackOn, devPay, initPay, newPayment, ensureStudentNo, progressOf} from '../lib/domain.js';
 import {paceOf} from './growth.js';
 import {classesLine} from '../lib/runs.js';
@@ -110,7 +111,7 @@ export default function (r) {
       const n = get('SELECT * FROM enrollments WHERE id=?', e.id);
       if (n.amount_paid >= n.amount_due) { run("UPDATE enrollments SET status='active',activated=? WHERE id=?", now(), e.id); active = true; }
     });
-    if (active) { ensureStudentNo(c.u.id); notify(c.u, 'Your place is confirmed', `Your code covered your tuition. ${classesLine(get('SELECT * FROM enrollments WHERE id=?', e.id))}`, {text: 'Start learning', url: BASE + '/#course/' + e.id}); }
+    if (active) { ensureStudentNo(c.u.id); notify(c.u, 'Your place is confirmed', `Your code covered your tuition. Someone believes in the work you do, so give your studies your best.\n\n${classesLine(get('SELECT * FROM enrollments WHERE id=?', e.id))}`, {text: 'Start learning', url: BASE + '/#course/' + e.id}); }
     return {active, covered, remaining: Math.max(0, due - covered)};
   });
   r('POST', 'admin/vouchers', ADMIN, c => {
@@ -142,7 +143,7 @@ export default function (r) {
       const pct = intOr(c.b.percent, 100, 1, 100), code = mkCode();
       const vid = Number(run("INSERT INTO vouchers(code,program_id,sponsor_id,email,label,percent,status) VALUES(?,?,?,?,'Scholarship',?,'unused')", code, s.program_id, c.u.id, u.email, pct).lastInsertRowid);
       run("UPDATE scholarship_requests SET status='approved',note=?,voucher_id=?,decided_at=? WHERE id=?", note, vid, now(), s.id);
-      notify(u, 'Your scholarship is approved', `Good news. We will cover ${pct}% of your tuition for ${prog.title}.\n\nYour code: ${code}\n\nApply to the programme, then enter the code on the payment page.${note ? '\n\n' + note : ''}`, {text: 'Apply now', url: BASE + '/#apply'});
+      notify(u, 'Your scholarship is approved', `Good news. We will cover ${pct}% of your tuition for ${prog.title}.${pitchMail(prog.title)}\n\nYour code: ${code}\n\nApply to the programme, then enter the code on the payment page.${note ? '\n\n' + note : ''}`, {text: 'Apply now', url: BASE + '/#apply'});
     } else bad('Choose approve or decline');
     audit(c.u.id, 'scholarship-' + c.b.status, 'sch:' + s.id, note); return {ok: true};
   });

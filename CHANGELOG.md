@@ -2,6 +2,13 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### The line under the headline is in two parts
+- "You love God. Now learn to serve well." stands on its own, with what the Academy offers below it. In Admin, a new line in the introduction starts a new part.
+
+### The emails carry the same message as the site
+- Emails to applicants, students, invited workers, sponsors and givers say what the training does for the person. Links, dates, amounts and steps are unchanged.
+- A long link in an email no longer runs off the edge on a phone.
+
 ### The line under the headline speaks to the visitor
 - It now begins: You love God. Now learn to serve well.
 

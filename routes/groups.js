@@ -7,6 +7,7 @@ import {get, all, run, tx} from '../lib/db.js';
 import {bad, v, isEmail, setting, throttle, rid, mailOk, botCheck, Raw, BASE} from '../lib/core.js';
 import {qrSvg} from '../lib/qr.js';
 import {notify} from '../lib/mail.js';
+import {pitchMail} from '../lib/words.js';
 import {progressOf} from '../lib/domain.js';
 import {paceOf} from './growth.js';
 import {logEvent} from '../lib/activity.js';
@@ -15,7 +16,7 @@ import {isOpen, closedError} from './waitlist.js';
 
 const MAX = 100;
 const invite = (pastor, church, prog, m) => notify({email: m.email, name: m.name}, `${pastor.name} has put you forward for ${prog.title}`,
-  `${pastor.name}${church ? ' of ' + church : ''} has put you forward for ${prog.title} at Church Workers Academy.${prog.fee > 0 ? '' : ' The course is free.'}\n\nTo take your place, apply with the button below. It takes a few minutes. Your name and email are filled in for you.\n\nWhen you apply, you choose whether your Pastor may follow your progress. Your marks and messages always stay private.\n\nIf you do not know this Pastor, ignore this email and nothing more will happen.`,
+  `${pastor.name}${church ? ' of ' + church : ''} has put you forward for ${prog.title} at Church Workers Academy.${prog.fee > 0 ? '' : ' The course is free.'}\n\nThis is training for the work you do in your Church, or are about to begin. You study online, on your phone or computer.${pitchMail(prog.title)}\n\nTo take your place, apply with the button below. It takes a few minutes. Your name and email are filled in for you.\n\nWhen you apply, you choose whether your Pastor may follow your progress. Your marks and messages always stay private.\n\nIf you do not know this Pastor, ignore this email and nothing more will happen.`,
   {text: 'Apply now', url: BASE + '/#join/' + m.invite_key});
 
 // "Ada Obi, ada@example.org" or "ada@example.org Ada Obi", one worker a line

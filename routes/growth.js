@@ -64,7 +64,7 @@ export function nudgeTick() {
     const u = get('SELECT id,name,known_as,email,email_optin FROM users WHERE id=? AND active=1', e.user_id); if (!u) continue;
     run('UPDATE enrollments SET nudged_at=? WHERE id=?', Date.now(), e.id);
     const w = windowOf(e), intake = p.days_left != null && w ? (p.days_left >= 0 ? ` Your ${w.own ? 'study plan' : 'intake'} ends on ${w.end} (${p.days_left} day${p.days_left === 1 ? '' : 's'} left), so each course you finish this week counts.` : ` Your study plan ended on ${w.end}, but the course is still open. Finish it this week.`) : ' Even one lesson this week keeps you moving.';
-    if (u.email_optin) notify(u, 'Your lessons are waiting for you', `Peace, ${callName(u)}. You have finished ${done} of ${total} courses in ${e.title}.${intake} If something is in the way, reply to this email or ask your class leader.`, {text: 'Continue learning', url: BASE + '/#learn'});
+    if (u.email_optin) notify(u, 'Your lessons are waiting for you', `Peace, ${callName(u)}. You have finished ${done} of ${total} courses in ${e.title}.${intake}\n\nWhat you are learning is for real people in your Church, so do not stop here. One lesson today is enough to get moving again.\n\nIf something is in the way, reply to this email or ask your class leader.`, {text: 'Continue learning', url: BASE + '/#learn'});
     ids.push(u.id);
   }
   if (ids.length) pushTo(ids).catch(() => {});
@@ -134,7 +134,7 @@ export default function (r) {
     const prog = c.b.program_id ? get('SELECT title FROM programs WHERE id=?', Number(c.b.program_id)) : null;
     const body = ['REQUEST FOR INFORMATION', `Programme: ${prog ? prog.title : 'not sure yet'}`, `Church: ${v(c.b.church, 120) || '-'}`, `Role: ${v(c.b.role_text, 120) || '-'}`, `Phone / WhatsApp: ${v(c.b.phone, 40) || '-'}`, `Question: ${v(c.b.question, 1500) || '-'}`].join('\n');
     run('INSERT INTO messages(name,email,body) VALUES(?,?,?)', name, email, body);
-    if (mailOk(email)) notify({name, email}, 'We received your request', `Peace, ${callName({name})}. Thank you for your interest in Church Workers Academy. We have your request and will reply soon. You can also read the programmes and apply any time.`, {text: 'See programmes', url: BASE + '/#programmes'});
+    if (mailOk(email)) notify({name, email}, 'We received your request', `Peace, ${callName({name})}. Thank you for your interest in Church Workers Academy. We have your request and will reply soon.\n\nWe train the people who serve the local Church: workers, ministry leaders and Pastors. The teaching is biblical, practical and online.\n\nWhile you wait, you can read the programmes and apply any time. Not sure yet? Our free course, Introduction to Serving in the Local Church, is a good place to begin: ${BASE}/#free`, {text: 'See programmes', url: BASE + '/#programmes'});
     return {ok: true};
   });
 

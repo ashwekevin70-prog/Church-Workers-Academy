@@ -358,7 +358,7 @@ export default function (r) {
     if (x && x.confirmed_at && !x.stopped_at) return {ok: true, message: 'You are already signed up. New articles will come to your email.'};
     const t = x ? x.token : rid(16);
     if (x) run('UPDATE subscribers SET confirmed_at=NULL,stopped_at=NULL WHERE id=?', x.id); else run('INSERT INTO subscribers(email,token) VALUES(?,?)', email, t);
-    if (mailOk(email)) notify({email, name: ''}, 'Please confirm: new articles by email', 'Someone, we hope you, asked to get new articles from the Church Workers Academy blog at this address.\n\nPress the button to confirm. If it was not you, ignore this email and you will not hear from us.', {text: 'Yes, send me new articles', url: subLink('confirm', t)});
+    if (mailOk(email)) notify({email, name: ''}, 'Please confirm: new articles by email', 'Someone, we hope you, asked to get new articles from the Church Workers Academy blog at this address. They are practical, biblical articles for people who serve the local Church.\n\nPress the button to confirm. If it was not you, ignore this email and you will not hear from us.', {text: 'Yes, send me new articles', url: subLink('confirm', t)});
     return {ok: true, message: 'Almost done. Check your email and press the button to confirm.'};
   });
   r('GET', 'admin/subscribers', ADMIN, () => get("SELECT SUM(confirmed_at IS NOT NULL AND stopped_at IS NULL) AS active,SUM(confirmed_at IS NULL AND stopped_at IS NULL) AS waiting,SUM(stopped_at IS NOT NULL) AS stopped FROM subscribers"));
