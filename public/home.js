@@ -63,6 +63,9 @@ ${MENU.map(([t, l]) => `<details class="h-fold" open><summary>${t}</summary>${li
   fold();
 }
 
+// gentle movement, only for people who have not asked their device for less of it
+const moves = () => 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+const RISE = '.nh section:not(.h-hero) h2,.h-about figure,.h-pick,.h-free .h-pic,.h-steps li,.h-how figure,.h-cert .h-tx,.h-pas dl>div,.h-qa details';
 const plainHome = P.home; // shown only if the site's settings cannot be loaded
 let levels = [];
 P.home = async () => {
@@ -100,7 +103,13 @@ ${free ? `<section class="h-free"><div class="h-g"><div class="h-pic" role="img"
 <aside class="h-blog" id="h-blog" hidden></aside></div></section></div>`);
   footer(c);
   const v = $('#h-verse');
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion:reduce)').matches) { v.classList.add('anim'); new window.IntersectionObserver((e, o) => { if (e[0].isIntersecting) { v.classList.add('h-seen'); o.disconnect(); } }, {threshold: .4}).observe(v); }
+  if (moves()) {
+    v.classList.add('anim'); new window.IntersectionObserver((e, o) => { if (e[0].isIntersecting) { v.classList.add('h-seen'); o.disconnect(); } }, {threshold: .4}).observe(v);
+    // the opening settles once; each later part rises once as it comes into view. Parts already on the screen are left alone.
+    const hero = $('.h-hero'); if (window.scrollY < 100) { hero.classList.add('h-start'); void hero.offsetHeight; hero.classList.remove('h-start'); }
+    const o = new window.IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.remove('h-wait'); o.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+    document.querySelectorAll(RISE).forEach(x => { if (x.getBoundingClientRect().top > window.innerHeight) { x.classList.add('h-rise', 'h-wait'); o.observe(x); } });
+  }
   const clip = t => t.length > 140 ? t.slice(0, t.lastIndexOf(' ', 137)) + '...' : t;
   api('posts').then(r => { const b = $('#h-blog'); if (!b || !r.posts.length) return; b.hidden = false; b.innerHTML = `<h3>From the blog</h3><ul>${r.posts.slice(0, 3).map(x => `<li><a href="#post/${esc(x.slug)}"><b>${esc(x.title)}</b><p>${esc(clip(x.excerpt || ''))}</p></a></li>`).join('')}</ul><a class="h-link" href="#blog">Read the blog</a>`; }).catch(() => {});
   api('testimonies').then(t => { const b = $('#h-say'); if (!b || !t.length) return; b.innerHTML = `<section class="h-say"><div class="h-in"><h2>What students say</h2><ul>${t.slice(0, 3).map(x => `<li><figure><blockquote>${esc(x.quote)}</blockquote><figcaption>${esc(x.name)}${x.role_text ? ', ' + esc(x.role_text) : ''}${x.church ? ', ' + esc(x.church) : ''}</figcaption></figure></li>`).join('')}</ul><a class="h-link" href="#testimonies">Read more testimonies</a></div></section>`; }).catch(() => {});
@@ -109,6 +118,7 @@ A.hlevels = () => { const s = $('#h-levels'); if (!s) return window.CWA.go('prog
 const choose = i => {
   document.querySelectorAll('.h-tabs button').forEach((b, j) => { b.setAttribute('aria-selected', String(i === j)); b.tabIndex = i === j ? 0 : -1; });
   const p = $('#h-panel'); p.setAttribute('aria-labelledby', 'h-t' + i); p.innerHTML = panel(levels[i]);
+  if (moves()) { p.classList.add('h-wait'); void p.offsetHeight; p.classList.remove('h-wait'); }
 };
 document.addEventListener('click', e => { const b = e.target.closest('.h-tabs button'); if (b) choose(Number(b.dataset.v)); });
 document.addEventListener('keydown', e => {
