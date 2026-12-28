@@ -182,9 +182,9 @@ test('passwords, sessions, rate limits, 2-step, exports', async () => {
   assert.equal((await adminC('POST', '2fa/enable', {code: '000000'})).s, 400);
   assert.equal((await adminC('POST', '2fa/enable', {code: totp(s.j.secret)})).s, 200);
   const T = client(), AP = `a/${adminPath()}/login`; const l1 = await T('POST', AP, {email: 'admin@example.org', password: 'ChangeMe123!'}); assert.equal(l1.j.need_code, true);
-  assert.equal((await T('POST', AP, {email: 'admin@example.org', password: 'ChangeMe123!', code: totp(s.j.secret)})).s, 200);
+  const code = totp(s.j.secret); assert.equal((await T('POST', AP, {email: 'admin@example.org', password: 'ChangeMe123!', code})).s, 200);
   // a 2-step code works only once: the same code cannot sign in a second time
-  assert.equal((await client()('POST', AP, {email: 'admin@example.org', password: 'ChangeMe123!', code: totp(s.j.secret)})).s, 401, 'a used code is refused');
+  assert.equal((await client()('POST', AP, {email: 'admin@example.org', password: 'ChangeMe123!', code})).s, 401, 'a used code is refused');
   run('UPDATE users SET fail_count=0,locked_until=0 WHERE email=?', 'admin@example.org');
   const csv = await adminC('GET', 'admin/export/students'); assert.equal(csv.s, 200); assert.ok(csv.j.includes(`"'=HYPERLINK`), 'formula neutralised');
   const ex = await A('GET', 'me/export'); assert.equal(ex.s, 200); assert.equal(ex.j.user.email, 'a@t.org');

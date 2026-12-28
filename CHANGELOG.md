@@ -2,6 +2,9 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### The line under the headline speaks to the visitor
+- It now begins: You love God. Now learn to serve well.
+
 ### The free course keeps its first day
 - A student who starts the free course between midnight and 1 am, Nigerian time, now gets all 7 days. The start was counted as the day before.
 
