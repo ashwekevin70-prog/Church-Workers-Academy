@@ -2,6 +2,9 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### The free course keeps its first day
+- A student who starts the free course between midnight and 1 am, Nigerian time, now gets all 7 days. The start was counted as the day before.
+
 ### A clearer message on every page
 - Every programme now says what you will learn, what you will be ready to do and who it is for: on the home page, the Programmes page, its own page, the course finder, the prospectus and in search results.
 - The home page has two ways to begin (grow in my own service, or train my Church workers), what the local Church needs, why the Academy is different, and the School of the Local Church behind it.

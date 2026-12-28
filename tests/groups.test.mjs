@@ -46,7 +46,21 @@ test('the free course is by application: admitted at once when approval is autom
   run('UPDATE enrollments SET activated=? WHERE id=?', plus(-4) + ' 09:00:00', e.id);
   const tok = /#welcome\/([^"'<\s]+)/.exec(login.html)[1];
   assert.equal((await client()('POST', 'reset', {token: decodeURIComponent(tok), password: 'password123'})).s, 200);
-  assert.equal(get('SELECT activated FROM enrollments WHERE id=?', e.id).activated.slice(0, 10), R.todayISO());
+  assert.equal(get('SELECT activated FROM enrollments WHERE id=?', e.id).activated.slice(0, 10), new Date().toISOString().slice(0, 10));
+});
+
+test('a free course started just after midnight in Nigeria keeps all of its 7 days', async () => {
+  const {windowEnd, canOpen, handoutsOfProgram} = await import('../lib/checks.js'), {windowOf} = await import('../routes/growth.js');
+  assert.equal(R.dayOf('2026-12-28T23:30:00.000Z'), '2026-12-29'); assert.equal(R.dayOf('2026-12-28 23:30:00'), '2026-12-29');
+  assert.equal(R.dayOf('2026-12-28T22:59:00.000Z'), '2026-12-28'); assert.equal(R.dayOf('2026-12-28'), '2026-12-28'); assert.equal(R.dayOf(''), ''); assert.equal(R.dayOf('soon'), '');
+  const f = form(); await client()('POST', 'admissions/apply', f);
+  const id = get('SELECT e.id FROM enrollments e JOIN users u ON u.id=e.user_id WHERE u.email=?', f.email).id, list = handoutsOfProgram(FREE.id);
+  for (const at of ['2026-12-28T23:30:00.000Z', '2026-12-29T08:00:00.000Z']) { // 00:30 and 09:00 on 29 December in Nigeria: the same first day
+    run('UPDATE enrollments SET activated=? WHERE id=?', at, id); const e = get('SELECT * FROM enrollments WHERE id=?', id);
+    assert.equal(windowEnd(e), '2027-01-04', at); assert.deepEqual([windowOf(e).start, windowOf(e).end], ['2026-12-29', '2027-01-04'], at);
+    run('DELETE FROM handout_state WHERE enrollment_id=?', id);
+    assert.equal(canOpen(e, list[0], list, '2027-01-04').ok, true, 'the seventh day is open'); assert.equal(canOpen(e, list[0], list, '2027-01-05').wait, 'closed');
+  }
 });
 
 test('the free course follows the admin approval settings: it waits for review when they say so', async () => {
