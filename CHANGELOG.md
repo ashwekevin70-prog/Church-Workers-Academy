@@ -5,6 +5,8 @@
 ### The home page is shorter on phones
 - About 8 screens instead of 14. The empty space above the headline box is gone, and headings and gaps are smaller.
 - The footer groups open with a tap and the questions start closed. The later intakes, the free course lesson titles, the portal picture, the blog list and some longer text show on wider screens only. The computer page is the same.
+- The part for Pastors now says plainly what the Pastor does, what happens next and what it costs.
+- The home page and the FAQ now ask "Can I study from any country?" and no longer name one.
 - The line "The online school of the local Church" is taken out of the headline box.
 
 ### A new home page

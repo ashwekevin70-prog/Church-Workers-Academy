@@ -65,6 +65,8 @@
 
 .nh footer .h-fold{border:0}.nh .h-fold summary{font-weight:700;list-style:none;padding:0;pointer-events:none}.nh .h-fold summary::-webkit-details-marker{display:none}.nh .h-fold summary::after{content:none}
 
+.nh .h-say1{margin-top:18px;max-width:34em}
+
 /* phones: a short page. Smaller gaps and headings, and the details that have a page of their own are left to that page. */
 @media(max-width:700px){
 .nh .h-hero{min-height:0}.nh .h-frame{margin-top:20px;margin-bottom:20px}.nh .h-hero .h-ph{background-size:auto 170%;background-position:42% 62%}.nh .h-hero .h-ph::after{background:linear-gradient(rgba(12,18,34,.42),rgba(20,14,16,.62) 40%,rgba(26,12,10,.92)),rgba(15,22,40,.34)}
@@ -74,7 +76,7 @@
 .nh h2{font-size:30px}.nh .h-path .h-hd p,.nh .h-path .h-note,.nh .h-panel .h-for{display:none}.nh .h-pick{margin-top:20px;gap:14px}.nh .h-panel{padding:20px}.nh .h-prog{margin-top:14px}.nh .h-prog a{padding:12px 0}.nh .h-acts{margin-top:20px}
 .nh .h-free .h-pic{min-height:200px}.nh .h-free .h-five{display:none}.nh .h-free .h-big{font-size:46px}.nh .h-free .h-tx{padding-top:28px}
 .nh .h-how .h-g{margin-top:22px}.nh .h-how figure{display:none}.nh .h-steps li{padding:12px 0}
-.nh .h-pas .h-pic{display:none}.nh .h-pas dl{margin-top:20px;gap:14px}.nh .h-pas dd{display:none}.nh .h-pas dt{font-size:19px}
+.nh .h-pas .h-pic{display:none}.nh .h-pas dl{margin-top:22px;gap:16px}.nh .h-pas dd{margin-top:2px}.nh .h-pas dt{font-size:20px}
 .nh .h-qa .h-list{margin-top:20px}.nh .h-qa summary{padding-block:14px;font-size:19px}.nh .h-qa summary::after{top:8px}.nh .h-blog{display:none}
 .nh footer h2{font-size:34px}.nh footer .h-cols{margin-top:30px;padding-top:24px;gap:0}.nh footer .h-id{margin-bottom:20px}.nh footer .h-fold{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.28)}.nh .h-fold[open]{padding-bottom:12px}
 .nh .h-fold summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;margin:0;pointer-events:auto;cursor:pointer}.nh .h-fold summary::after{content:"+";font-weight:400;font-size:24px;line-height:1;color:#fff}.nh .h-fold[open] summary::after{content:"\2212"}
