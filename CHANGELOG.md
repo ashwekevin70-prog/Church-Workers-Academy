@@ -2,6 +2,9 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Stronger words on the home page
+- The Academy's vision takes the place of the verse. The line under the headline, the section after the vision, the free course, the certificate and the last heading are reworded to say why training matters. The second link at the top opens the free course.
+
 ### One link for a whole Church
 - A Pastor registers the Church once, on one form, and gets one link. The Pastor shares it on WhatsApp (or shows a code to scan) and each worker registers on their own phone in about two minutes. Nobody types a list. Inviting by email is still there, folded away.
 - The page shows who has registered, and progress for each worker who agrees. The Pastor can stop the link, get a new one, or take a person off the list.

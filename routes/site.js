@@ -7,7 +7,7 @@ const ADMIN = ['admin'];
 export const DEFAULT_HOME = {
   statement: 'Trained workers. Strong leaders. Healthy churches.',
   headline: 'Equipping those who serve the local Church',
-  sub: 'Practical biblical education and professional ministry training for Church workers, ministry leaders and Pastors.',
+  sub: 'Your workers love God. Now train them to serve well. Practical biblical education and professional ministry training, online, for Church workers, ministry leaders and Pastors.',
   about: 'Church Workers Academy is the flagship online campus of The School of the Local Church. We exist because a church is only as well served as its workers, its leaders and its pastors are trained. Our students are the people who keep the local church running week after week, and we give them sound biblical teaching, practical skill and a recognised record of what they have learned. You study online, on your phone or computer, inside a 21-day intake, and every programme ends in assessed work and a certificate that can be verified.',
   tracks: [
     {level: 'Level 100', title: 'Church Workers', text: 'Training for faithful, productive and effective church workers. Certificate in Ministry Operations, Diploma in Specialized Ministry, Advanced Diploma in Ministry Practice.', who: 'For new converts, volunteers and department heads.'},
@@ -30,6 +30,7 @@ export const DEFAULT_HOME = {
   ]
 };
 // the first wording of the headline and introduction: a school that saved it unchanged gets the new wording above
+const SECOND_SUB = 'Practical biblical education and professional ministry training for Church workers, ministry leaders and Pastors.'; // also a line the school wrote, not an edit
 const FIRST_HOME = {headline: 'Equipping those who serve the local church.', sub: 'Practical biblical education and professional ministry training for church workers, ministry leaders and pastors.'};
 export const SOCIALS = [
   ['facebook', 'Facebook', 'https://facebook.com/'], ['instagram', 'Instagram', 'https://instagram.com/'], ['youtube', 'YouTube', 'https://youtube.com/@'],
@@ -43,7 +44,7 @@ const json = (key, fallback) => { try { const j = JSON.parse(setting(key, '')); 
 
 export function homeContent() {
   const saved = json('home_json', {}), out = {};
-  for (const k of ['statement', 'headline', 'sub', 'about']) out[k] = typeof saved[k] === 'string' && saved[k].trim() && saved[k].trim() !== FIRST_HOME[k] ? saved[k] : DEFAULT_HOME[k];
+  for (const k of ['statement', 'headline', 'sub', 'about']) out[k] = typeof saved[k] === 'string' && saved[k].trim() && saved[k].trim() !== FIRST_HOME[k] && saved[k].trim() !== SECOND_SUB ? saved[k] : DEFAULT_HOME[k];
   for (const k of ['tracks', 'steps', 'features']) out[k] = DEFAULT_HOME[k].map((d, i) => { const s = Array.isArray(saved[k]) && saved[k][i] && typeof saved[k][i] === 'object' ? saved[k][i] : {}; return Object.fromEntries(Object.keys(d).map(f => [f, typeof s[f] === 'string' && s[f].trim() ? s[f] : d[f]])); });
   return out;
 }
