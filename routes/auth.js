@@ -1,3 +1,4 @@
+import {pitch} from '../lib/words.js';
 import fs from 'node:fs';
 import {humanCheck} from './admissions.js';
 import {get, all, run} from '../lib/db.js';
@@ -184,7 +185,7 @@ export default function (r) {
   r('POST', 'push/unsubscribe', 'any', c => { run('DELETE FROM push_subs WHERE endpoint=? AND user_id=?', v(c.b.endpoint, 600), c.u.id); return {ok: true}; });
 
   // public content
-  r('GET', 'programs', null, () => cached('programs', 30000, () => all('SELECT p.id,p.level,p.title,p.duration,p.fee,p.about,p.auto_admit,p.require_docs,p.prereq_id,p.admission,p.closed_note,q.title AS prereq FROM programs p LEFT JOIN programs q ON q.id=p.prereq_id WHERE p.active=1 ORDER BY p.pos,p.id')));
+  r('GET', 'programs', null, () => cached('programs', 30000, () => all('SELECT p.id,p.level,p.title,p.duration,p.fee,p.about,p.auto_admit,p.require_docs,p.prereq_id,p.admission,p.closed_note,q.title AS prereq FROM programs p LEFT JOIN programs q ON q.id=p.prereq_id WHERE p.active=1 ORDER BY p.pos,p.id').map(p => ({...p, pitch: pitch(p.title)}))));
   r('GET', 'programs/:id', null, c => {
     const p = get('SELECT p.id,p.level,p.title,p.duration,p.run_days,p.fee,p.about,p.auto_admit,p.require_docs,p.pass_mark,p.admission,p.closed_note,p.grading,p.cert_kind,p.audience,p.entry,p.outcomes,p.assessment,p.award,p.lc,q.title AS prereq FROM programs p LEFT JOIN programs q ON q.id=p.prereq_id WHERE p.id=? AND p.active=1', Number(c.p[0])); if (!p) bad('Programme not found', 404);
     const {lc, ...pub} = p, s = lc ? LC({id: p.id}) : null;

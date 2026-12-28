@@ -12,7 +12,7 @@ export const verifyMeta = () => {
   const g = setting('google_verify', ''), b = setting('bing_verify', '');
   return (g ? `<meta name="google-site-verification" content="${g}">` : '') + (b ? `<meta name="msvalidate.01" content="${b}">` : '');
 };
-export const DESCRIPTION = 'Church Workers Academy is the online campus of The School of the Local Church. It trains church workers, leaders and pastors through intensive 21-day online certificate and diploma programmes that are biblical, practical and assessed.';
+export const DESCRIPTION = 'Church Workers Academy equips Church workers, leaders and Pastors to serve well and lead well in the local Church. It is the online campus of The School of the Local Church, with intensive 21-day certificate and diploma programmes that are biblical, practical and assessed.';
 export const org = () => {
   const same = socialsOut().map(s => s.url).filter(Boolean);
   return {'@type': 'EducationalOrganization', '@id': BASE + '/#org', name: 'Church Workers Academy', alternateName: 'CWA', url: BASE + '/', logo: {'@type': 'ImageObject', url: BASE + '/icon-512.png', width: 512, height: 512},

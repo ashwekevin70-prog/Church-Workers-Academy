@@ -5,16 +5,16 @@ import {bad, v, setting, setSetting, audit, intOr} from '../lib/core.js';
 
 const ADMIN = ['admin'];
 export const DEFAULT_HOME = {
-  statement: 'Trained workers. Strong leaders. Healthy churches.',
+  statement: 'Trained workers. Strong leaders. Healthy Churches.',
   headline: 'Equipping those who serve the local Church',
   sub: 'Your workers love God. Now train them to serve well. Practical biblical education and professional ministry training, online, for Church workers, ministry leaders and Pastors.',
-  about: 'Church Workers Academy is the flagship online campus of The School of the Local Church. We exist because a church is only as well served as its workers, its leaders and its pastors are trained. Our students are the people who keep the local church running week after week, and we give them sound biblical teaching, practical skill and a recognised record of what they have learned. You study online, on your phone or computer, inside a 21-day intake, and every programme ends in assessed work and a certificate that can be verified.',
+  about: 'Church Workers Academy is the flagship online campus of The School of the Local Church, an institution that equips workers, leaders and Pastors for effective service in the local Church. A Church is only as well served as its people are trained. Our students are the people who keep the local Church running week after week. We give them sound biblical teaching, practical skill and a marked record of what they have learned. You study online, on your phone or computer, inside a 21-day intake, and every programme ends in assessed work and a certificate anyone can check.',
   tracks: [
-    {level: 'Level 100', title: 'Church Workers', text: 'Training for faithful, productive and effective church workers. Certificate in Ministry Operations, Diploma in Specialized Ministry, Advanced Diploma in Ministry Practice.', who: 'For new converts, volunteers and department heads.'},
+    {level: 'Level 100', title: 'Church Workers', text: 'Training for faithful, productive and effective Church workers. Certificate in Ministry Operations, Diploma in Specialized Ministry, Advanced Diploma in Ministry Practice.', who: 'For new converts, volunteers and department heads.'},
     {level: 'Level 200', title: 'Church Leaders', text: 'Training for departmental, branch and ministry leaders. Certificate in Christian Leadership Foundations, Diploma in Strategic Ministry Leadership, Advanced Diploma in Organizational Leadership.', who: 'For cell leaders, elders, deacons, administrators and branch leaders.'},
-    {level: 'Level 300', title: 'Pastors', text: 'Training for pastoral ministry, leadership and care. Certificate in Pastoral Ministry Foundations, Diploma in Pastoral Leadership and Care, Advanced Diploma in Pastoral Administration.', who: 'For senior pastors, overseers, ordained clergy and church planters.'},
-    {level: 'Level 400', title: 'Executive Leadership', text: 'One programme: the Executive Diploma in Pastoral Governance. Legal and spiritual oversight, finance, succession and vision.', who: 'For senior pastors and overseers.'},
-    {level: 'Level 500', title: 'Church Growth', text: 'One programme: the Executive Diploma in Church Growth. Soul winning and the practical issues of growing a healthy church.', who: 'For pastors and leaders who carry the growth of a church.'}
+    {level: 'Level 300', title: 'Pastors', text: 'Training for pastoral ministry, leadership and care. Certificate in Pastoral Ministry Foundations, Diploma in Pastoral Leadership and Care, Advanced Diploma in Pastoral Administration.', who: 'For Pastors, assistant Pastors, ordained clergy and Church planters.'},
+    {level: 'Level 400', title: 'Executive Leadership', text: 'One programme: the Executive Diploma in Pastoral Governance. Legal and spiritual oversight, finance, succession and vision.', who: 'For senior Pastors and overseers.'},
+    {level: 'Level 500', title: 'Church Growth', text: 'One programme: the Executive Diploma in Church Growth. Soul winning and the practical issues of growing a healthy Church.', who: 'For Pastors and leaders who carry the growth of a Church.'}
   ],
   steps: [
     {t: 'Choose', d: 'Pick the programme for your level of service.'},
@@ -64,7 +64,7 @@ function donateInfo() {
   const raised = get("SELECT COALESCE(SUM(amount),0) AS n,COUNT(DISTINCT lower(email)) AS donors FROM payments WHERE kind='gift' AND status='paid' AND purpose=?", donatePurposes()[0]);
   const all_ = get("SELECT COALESCE(SUM(amount),0) AS n,COUNT(DISTINCT lower(email)) AS donors FROM payments WHERE kind='gift' AND status='paid'");
   const places = get("SELECT COUNT(*) AS n FROM vouchers WHERE label='Scholarship' AND status IN ('used','unused')").n + get('SELECT COUNT(*) AS n FROM intake_award_uses').n;
-  return {intro: setting('donate_intro', 'Your gift helps a church worker who cannot afford tuition to train, and keeps our teaching free of charge for those who need it most. Every dollar is accounted for.'), thanks: setting('donate_thanks', 'Thank you. Your gift is already at work.'), purposes: donatePurposes(), amounts: donateAmounts(), bank: bank.account_number ? bank : null, impact: {scholarship_raised: raised.n, total_raised: all_.n, donors: all_.donors, places_funded: places}};
+  return {intro: (setting('donate_intro', '').trim() || 'Your gift helps train a Church worker who is willing to serve but cannot afford tuition. One trained worker strengthens a whole Church. Every dollar is accounted for.'), thanks: (setting('donate_thanks', '').trim() || 'Thank you. Your gift is already at work.'), purposes: donatePurposes(), amounts: donateAmounts(), bank: bank.account_number ? bank : null, impact: {scholarship_raised: raised.n, total_raised: all_.n, donors: all_.donors, places_funded: places}};
 }
 // the Academy's postal address and email, shown on the Contact page, in the footer and to search engines
 export const contactInfo = () => ({address: setting('contact_address', '24 Henry Nwachukwu Street, Bwari Extension, Bwari, Abuja, Nigeria'), email: setting('contact_email', 'admin@churchworkersacademy.com')});
@@ -93,7 +93,7 @@ export default function (r, bust = () => {}) {
     const saved = json('socials', {});
     homeFigures(true); const fv = figCache.v || {students: 0, countries: 0, graduates: 0};
     return {name: setting('site_name', 'Church Workers Academy'), home: homeContent(), show_figures: setting('show_figures', '1') === '1', figure_counts: fv, figure_min: FIGURE_MIN, defaults: DEFAULT_HOME, socials: Object.fromEntries(SOCIALS.map(([k]) => [k, saved[k] || ''])), social_labels: SOCIALS.map(([k, l, base]) => ({key: k, label: l, handle: !!base})),
-      donate: {intro: setting('donate_intro', ''), thanks: setting('donate_thanks', ''), purposes: donatePurposes().join('\n'), amounts: donateAmounts().join(', '), bank_name: setting('bank_name', ''), bank_account_name: setting('bank_account_name', ''), bank_account_number: setting('bank_account_number', '')},
+      donate: {intro: setting('donate_intro', ''), thanks: (setting('donate_thanks', '').trim() || ''), purposes: donatePurposes().join('\n'), amounts: donateAmounts().join(', '), bank_name: setting('bank_name', ''), bank_account_name: setting('bank_account_name', ''), bank_account_number: setting('bank_account_number', '')},
       cert: {footer: setting('cert_footer', '')}, contact: contactInfo(),
       uploads: {logo: !!setting('brand_logo', ''), signature: !!setting('brand_signature', ''), hero: !!setting('brand_hero', '')}};
   });

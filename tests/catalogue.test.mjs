@@ -67,8 +67,19 @@ test('every programme says who it is for, and shows its entry requirement and ou
   assert.equal(get('SELECT audience FROM programs WHERE id=?', one).audience, '');
   const base = 'http://127.0.0.1:' + srv.address().port;
   const html = await (await fetch(base + '/info/for-pastors')).text();
-  assert.match(html, /For pastors: train your workers/); assert.match(html, /How to send your workers/);
+  assert.match(html, /For Pastors: train your workers/); assert.match(html, /How to send your workers/);
   const two = get('SELECT id FROM programs WHERE fee>0 AND id<>? ORDER BY id LIMIT 1', one).id, pg = await (await fetch(base + '/p/' + two)).text(); assert.match(pg, /Who it is for/); assert.match(pg, /recommendation/); assert.doesNotMatch(pg, /content="\*\*/, 'no markdown in the description');
+});
+
+test('every programme and written page carries the Academy’s message, and an edited page is left alone', async () => {
+  const {PITCH, PAGE_WORDS, freshWords, honour} = await import('../lib/words.js'), db = await import('../lib/db.js');
+  for (const p of all('SELECT title FROM programs WHERE active=1')) assert.ok(PITCH[p.title] && PITCH[p.title].learn && PITCH[p.title].ready && PITCH[p.title].who, p.title);
+  const body = s => get('SELECT body FROM pages WHERE slug=?', s).body;
+  assert.match(body('about'), /^The usher at the door/); assert.match(body('about'), /do not claim outside accreditation/);
+  for (const [slug, , to] of PAGE_WORDS) assert.ok(body(slug).includes(honour(to).trim()), slug + ': ' + to.slice(0, 60));
+  assert.equal(honour('Your church and pastor. [See](/#page/for-pastors)\n> the church is the body'), 'Your Church and Pastor. [See](/#page/for-pastors)\n> the church is the body');
+  db.run("UPDATE pages SET body='Our own words' WHERE slug='about'"); db.run("DELETE FROM settings WHERE key='site_words_v1'"); freshWords(db);
+  assert.equal(body('about'), 'Our own words');
 });
 
 test('the Know Your Church and Pastor series arrives as seven drafts, listed nowhere and emailed to no one', async () => {

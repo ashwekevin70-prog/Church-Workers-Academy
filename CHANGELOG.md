@@ -2,6 +2,12 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### A clearer message on every page
+- Every programme now says what you will learn, what you will be ready to do and who it is for: on the home page, the Programmes page, its own page, the course finder, the prospectus and in search results.
+- The home page has two ways to begin (grow in my own service, or train my Church workers), what the local Church needs, why the Academy is different, and the School of the Local Church behind it.
+- About, For Pastors, Admissions, FAQ, Recognition, Pathway, Fees, Scholarships, Faculty, Contact, Help, Blog and the giving page speak to why training matters. Text an administrator has edited is not replaced.
+- The prospectus no longer mentions a 30-day intake, and no page says that students join from many countries.
+
 ### Stronger words on the home page
 - The Academy's vision takes the place of the verse. The line under the headline, the section after the vision, the free course, the certificate and the last heading are reworded to say why training matters. The second link at the top opens the free course.
 
