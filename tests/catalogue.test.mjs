@@ -179,4 +179,15 @@ test('policy pages say every programme is paid except the free course, and fees 
   for (const s of ['admissions', 'faq', 'terms', 'refunds', 'payments']) assert.doesNotMatch(body(s), /that can pay in US dollars|set and charged in US dollars|original payment method in US dollars/, s);
 });
 
+test('it helps a visitor choose a programme, asking first when it does not know them', async () => {
+  const {builtIn} = await import('../routes/assistant.js'), ask = q => builtIn(q, null);
+  const w = await ask('Which programme is right for me?'); assert.match(w.a, /How do you serve/); assert.equal(w.more.length, 4);
+  assert.match((await ask(w.more[0])).a, /Certificate in Ministry Operations/); const ld = (await ask(w.more[1])).a; assert.match(ld, /Leadership Foundations/); assert.match(ld, /needs the Diploma in Specialized Ministry first/); assert.match(ld, /beginning\*\* with \[Certificate in Ministry Operations/); assert.match(ld, /Recognition of Prior Learning/);
+  const p = await ask(w.more[2]); assert.match(p.a, /Pastoral Ministry Foundations/); assert.match(p.a, /\*\*Fee:\*\*/); assert.match(p.a, /#programme\/\d+/);
+  assert.match((await ask(w.more[3])).a, /free course/);
+  assert.match((await ask('I am an usher, which course should I take?')).a, /Ministry Operations/);
+  assert.doesNotMatch((await ask('I am a pastor, how do I register my workers?')).a, /I would begin with/);
+  assert.match((await ask('Good morning')).a, /welcome/i); assert.match((await ask('thank you')).a, /You are welcome/);
+});
+
 test('shutdown', () => { srv.close(); setTimeout(() => process.exit(0), 100); });

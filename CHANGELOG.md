@@ -2,6 +2,12 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### The help assistant works like a support team
+- It helps a visitor choose a programme, asks one short question when it needs to, and knows a student's application, payments, results and what is left before graduation.
+- When a person is needed, it prepares the message; the visitor or student reads it, changes it if they want and presses Send this to the school. It arrives in the Inbox and by email to the admins.
+- "Did this help?" under each answer. Admin > Help assistant shows the answers that did not help.
+- The privacy policy says what is sent to the AI provider.
+
 ### The line under the headline is in two parts
 - "You love God. Now learn to serve well." stands on its own, with what the Academy offers below it. In Admin, a new line in the introduction starts a new part.
 

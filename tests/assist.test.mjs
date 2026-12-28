@@ -87,6 +87,21 @@ test('the free helper answers from real records, and asks instead of guessing', 
   assert.doesNotMatch((await ask2('how much is foundations of church work')).a, /Kevin/);
 });
 
+test('a message is passed to the school, and only the person who asked can rate an answer', async () => {
+  const v = client(), r = (await v('POST', 'assist', {q: 'what colour is the school gate'})).j;
+  assert.equal(r.handover, 'what colour is the school gate'); assert.ok(r.id);
+  assert.equal((await client()('POST', 'assist/rate', {id: r.id, up: true})).s, 404); assert.equal((await v('POST', 'assist/rate', {id: r.id, up: false})).s, 200);
+  assert.equal(get('SELECT rating FROM assist_log WHERE id=?', r.id).rating, -1);
+  assert.equal((await v('POST', 'assist/send', {body: 'My gate question', name: 'Vi', email: 'nope'})).s, 400);
+  assert.equal((await v('POST', 'assist/send', {id: r.id, body: 'My gate question', name: 'Vi', email: 'vi@t.org'})).s, 200);
+  const m = get("SELECT * FROM messages WHERE email='vi@t.org'"); assert.match(m.body, /My gate question/); assert.match(m.body, /school gate/);
+  assert.ok(get("SELECT 1 AS ok FROM mail_outbox WHERE to_email='admin@example.org' AND subject='A message from the help assistant'"));
+  assert.doesNotMatch(get("SELECT html FROM mail_outbox WHERE to_email='vi@t.org'").html, /gate question/, 'typed text is never mailed to a typed address');
+  const {s, u} = await student('send'); assert.equal((await s('POST', 'assist/send', {body: 'Please move my intake', name: 'Someone', email: 'other@t.org'})).s, 200);
+  assert.ok(get('SELECT 1 AS ok FROM messages WHERE email=?', u.email), 'a signed-in person writes as themselves');
+  assert.equal((await (async () => (await client()('POST', 'assist', {q: 'Can I speak to a person?'})).j)()).a.includes('Send this to the school'), true);
+});
+
 test('a student asking what to do next gets their own next step', async () => {
   const {s} = await student('next');
   const r = (await s('POST', 'assist', {q: 'What should I do next?'})).j;
@@ -97,18 +112,20 @@ test('the AI gets the cached school knowledge, then only this person\u2019s deta
   const {s, u} = await student('ai'); const other = await student('other');
   let sent = null;
   globalThis.fetch = async (url, opt) => {
-    if (String(url).startsWith('https://api.anthropic.com/')) { sent = {url, opt, body: JSON.parse(opt.body)}; return new Response(JSON.stringify({stop_reason: 'end_turn', content: [{type: 'thinking', thinking: ''}, {type: 'text', text: 'Open [My learning](#learn) \u2014 or see [this](https://evil.example/x).'}], usage: {}}), {status: 200, headers: {'content-type': 'application/json'}}); }
+    if (String(url).startsWith('https://api.anthropic.com/')) { sent = {url, opt, body: JSON.parse(opt.body)}; return new Response(JSON.stringify({stop_reason: 'end_turn', content: [{type: 'thinking', thinking: ''}, {type: 'text', text: JSON.stringify({answer: 'Open [My learning](#learn) \u2014 or see [this](https://evil.example/x).', answered: true, follow_ups: ['How do exams work?', 'a', 'b', 'c'], handover: ''})}], usage: {}}), {status: 200, headers: {'content-type': 'application/json'}}); }
     return realFetch(url, opt);
   };
   process.env.ANTHROPIC_API_KEY = 'test-key';
   try {
     assert.equal((await s('GET', 'assist')).j.ai, true);
-    const r = (await s('POST', 'assist', {q: 'Where do I find my courses?', history: [{role: 'user', text: 'hi'}, {role: 'assistant', text: 'Hello'}]})).j;
+    const r = (await s('POST', 'assist', {q: 'Where do I find my courses?', page: '#reset/secret123', history: [{role: 'user', text: 'hi'}, {role: 'assistant', text: 'Hello'}]})).j;
     assert.equal(r.src, 'ai'); assert.equal(r.a, 'Open [My learning](#learn), or see this.', 'no em dash, no link to another site');
+    assert.deepEqual(r.more, ['How do exams work?', 'a', 'b']); assert.equal(r.handover, undefined);
     const b = sent.body;
+    assert.doesNotMatch(JSON.stringify(b), /secret123/, 'a private link is never sent'); assert.equal(b.output_config.format.type, 'json_schema');
     assert.equal(b.model, 'claude-opus-5-6'); assert.equal(sent.opt.headers['x-api-key'], 'test-key');
     assert.equal(b.system[0].cache_control.type, 'ephemeral'); assert.match(b.system[0].text, /Church Workers Academy/); assert.match(b.system[0].text, /How do I pay my tuition/);
-    assert.match(b.system[0].text, /simple, basic English/); assert.match(b.system[0].text, /numbered steps/); assert.match(b.system[0].text, /Bible passage/); assert.doesNotMatch(b.system[0].text, /Ada /, 'no student details in the shared, cached part');
+    assert.match(b.system[0].text, /Simple, basic English/); assert.match(b.system[0].text, /numbered steps/); assert.match(b.system[0].text, /Bible passage/); assert.doesNotMatch(b.system[0].text, /Ada /, 'no student details in the shared, cached part');
     assert.match(b.system[1].text, new RegExp(u.name.split(' ')[0])); assert.match(b.system[1].text, /#course\//);
     assert.doesNotMatch(b.system[1].text, new RegExp(other.u.name.split(' ')[1]), 'never another student');
     assert.deepEqual(b.messages.map(m => m.role), ['user', 'assistant', 'user']);
@@ -131,7 +148,7 @@ test('a refusal from the AI becomes the school-only reply', async () => {
 
 test('the cheaper Haiku model is sent no fallback setting, which it does not accept', async () => {
   let b, h; process.env.ANTHROPIC_API_KEY = 'k'; process.env.ASSIST_MODEL = 'claude-haiku-5-5';
-  try { await AS.askAI({question: 'How do I pay?', history: [], personal: 'x', fetchImpl: async (u, o) => { b = JSON.parse(o.body); h = o.headers; return new Response(JSON.stringify({stop_reason: 'end_turn', content: [{type: 'text', text: 'ok'}]}), {status: 200}); }}); }
+  try { await AS.askAI({question: 'How do I pay?', history: [], personal: 'x', fetchImpl: async (u, o) => { b = JSON.parse(o.body); h = o.headers; return new Response(JSON.stringify({stop_reason: 'end_turn', content: [{type: 'text', text: '{"answer":"ok","answered":true,"follow_ups":[],"handover":""}'}]}), {status: 200}); }}); }
   finally { delete process.env.ANTHROPIC_API_KEY; delete process.env.ASSIST_MODEL; }
   assert.equal(b.model, 'claude-haiku-5-5'); assert.equal(b.fallbacks, undefined); assert.equal(h['anthropic-beta'], undefined);
 });
