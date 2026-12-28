@@ -176,44 +176,8 @@ wrap('sponsor', async () => {
 ${l.length ? `<h2>How your sponsored workers are doing</h2><div class="scroll"><table><tr><th>Worker</th><th>Programme</th><th>Progress</th><th>Pace</th></tr>${l.map(x => `<tr><td>${esc(x.used_by_name || x.email || '')}</td><td>${esc(x.title)}</td><td>${x.progress_hidden ? '<span class="small muted">Not shared</span>' : x.total ? `${x.done}/${x.total}` : 'Not started'}</td><td>${x.progress_hidden ? '' : x.enr_status === 'completed' ? '<span class="tag green">Graduated</span>' : state[x.pace] || ''}</td></tr>`).join('')}</table></div>` : ''}`);
 });
 
-// ======================= home page you can edit, free course, donations =======================
+// ======================= the free course and donations (the home page is in home.js) =======================
 const SITE = () => (window.CWA.cfg() || {}).site || {};
-const clean = h => h;
-const oldHome = P.home;
-// The home page reads like the title page of a prospectus: the headline, and beside it the one thing a visitor needs in order
-// to act, the next intake, set as a printed notice. With a photograph uploaded (Admin > Site), the photograph takes that place
-// and the notice runs across the page below it.
-const daysTo = iso => Math.ceil((new Date(iso + 'T00:00:00') - new Date().setHours(0, 0, 0, 0)) / 864e5);
-const noticeOf = (c, fee, wide) => {
-  const r = c.runs_on && c.runs && c.runs[0], plural = n => `${n} day${n === 1 ? '' : 's'}`;
-  let title, when, left, btn = '<a class="btn cta" href="#apply">Apply for this intake</a>';
-  if (r) { const d = daysTo(r.start); title = r.open ? 'The intake is open' : 'Next intake'; when = r.label; left = r.open ? `You can still join until ${fdate(r.join_until)}.` : d > 0 ? `Starts in ${plural(d)}. Apply now and your place is ready on day one.` : '';
-    if (r.scholarship) { const s = r.scholarship; left = `<b class="award-line">${s.percent === 100 ? 'Full scholarship' : s.percent + '% scholarship'} for this intake${s.places_left != null ? `: ${s.places_left} place${s.places_left === 1 ? '' : 's'} left` : ''}.</b> ` + left; } }
-  else if (c.next_intake && c.next_intake.date && daysTo(c.next_intake.date) >= 0) { const d = daysTo(c.next_intake.date); title = esc(c.next_intake.label || 'Next intake'); when = fdate(c.next_intake.date); left = d ? `Starts in ${plural(d)}.` : 'Starts today.'; }
-  else { title = 'Apply for the next intake'; when = 'Six intakes a year'; left = 'Choose your intake when you apply. Our prospectus comes to your email at once.'; btn = '<a class="btn cta" href="#apply">Apply now</a>'; }
-  const facts = `<dl><dt>Length</dt><dd>21 days per programme</dd><dt>Pace</dt><dd>Intensive: plan to study every day of your intake</dd>${fee ? `<dt>Tuition</dt><dd>From ${money(fee)}</dd>` : ''}<dt>Taught in</dt><dd>English, fully online</dd><dt>Free course</dt><dd><a href="#free">No fee. Apply today</a></dd></dl>`;
-  return `<aside class="notice${wide ? ' wide' : ''}" aria-label="${title}"><h2>${title}</h2><p class="when">${esc(when)}</p>${left ? `<p class="left">${left}</p>` : ''}${btn}${wide ? '' : facts}</aside>`;
-};
-P.home = async () => {
-  const h = SITE().home, free = SITE().free, c = C(); if (!h) return oldHome();
-  const progs = await api('programs').catch(() => []), fees = progs.map(p => p.fee).filter(f => f > 0), fee = fees.length ? Math.min(...fees) : 0;
-  const photo = c.has_hero ? `<figure><img src="/api/brand/hero?v=${esc(c.brand_ver || 0)}" alt="Students of the Academy" width="800" height="600" fetchpriority="high"></figure>` : '';
-  const para = String(h.about || '').split(/\n+/).filter(Boolean).map(t => `<p class="lede">${esc(t)}</p>`).join('');
-  const shot = (f, alt, cap) => `<figure><img src="/img/${f}.webp" alt="${alt}" width="1100" height="760" loading="lazy" decoding="async"><figcaption>${cap}</figcaption></figure>`;
-  view(`<section class="front"><div>${h.statement ? `<p class="statement">${esc(h.statement)}</p>` : ''}<h1>${esc(h.headline)}</h1><p class="sub">${esc(h.sub)}</p><p class="pace"><b>Intensive 21-day programmes.</b> Plan to study every day of your intake.</p><div class="actions"><a class="btn cta" href="#apply">Apply for admission</a><a class="btn alt" href="#programmes">See the programmes</a></div></div>${photo || noticeOf(c, fee)}</section>
-${photo ? noticeOf(c, fee, true) : ''}${(SITE().figures || []).length ? `<dl class="homefig" aria-label="The Academy in numbers">${SITE().figures.map(f => `<div><dt>${esc(f.label)}</dt><dd>${f.n.toLocaleString('en-GB')}</dd></div>`).join('')}</dl>` : ''}<hr class="rule">
-<section class="sec"><h2>A college for those who serve</h2>${para}<p>Read more <a href="#about">about the Academy</a> and <a href="#page/accreditation">how our awards are recognised</a>.</p></section>
-<section class="sec"><h2>Five levels, one pathway</h2><div class="ledger">${h.tracks.map(t => `<div><span class="lv">${esc(t.level)}</span><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p><p class="muted small">${esc(t.who)}</p></div>`).join('')}</div><div class="actions"><a class="btn alt" href="#programmes">View all programmes</a><a class="btn alt" href="#page/pathway">See the pathway</a><a class="btn alt" href="#finder">Help me choose</a></div></section>
-${free ? `<section class="sec"><h2>Begin free: ${esc(free.title)}</h2><p class="lede">${esc(((a) => a.length > 260 ? a.slice(0, a.lastIndexOf(' ', 260)) + '...' : a)(free.about || ''))}</p><div class="actions"><a class="btn" href="#free">See the free course</a></div></section>` : ''}
-<section class="sec"><h2>How studying works</h2><ol class="steps">${h.steps.map(s => `<li><b>${esc(s.t)}</b>${esc(s.d)}</li>`).join('')}</ol>
-<div class="shots">${shot('portal-dashboard', 'The student dashboard showing the next step, progress and courses', 'Your dashboard: your next step, your progress and every course.')}${shot('portal-course', 'A course page with lecture notes, audio and the exam', 'A course: lecture notes to read, audio, assignments and the exam.')}${shot('portal-transcript', 'A student transcript with grades and GPA', 'Your transcript, updated the moment each exam is marked.')}</div>
-<ul class="plain">${h.features.map(f => `<li><b>${esc(f.t)}.</b> ${esc(f.d)}</li>`).join('')}</ul></section>
-<div id="tm"></div><div id="blogh"></div>
-<section class="sec"><h2>How to join</h2><p class="lede">Every programme lasts 21 days, and we open six intakes a year. Our programmes are intensive. Plan to study every day of your intake. Apply, choose your intake, and if you meet the entry requirements you are admitted at once. Your lessons open on the first day of your intake, once your tuition is paid. Tuition is refunded in full if you ask within 24 hours of registering.</p><div class="actions"><a class="btn cta" href="#apply">Apply for admission</a><a class="btn alt" href="#admissions">Admission requirements</a><a class="btn alt" href="#info">Ask us a question</a></div></section>`);
-  api('posts').then(r => { if (r.posts.length && $('#blogh')) $('#blogh').innerHTML = `<section class="sec"><h2>From the blog</h2><div class="grid posts">${r.posts.slice(0, 3).map(postCard).join('')}</div><p><a href="#blog">Read the blog</a></p></section>`; }).catch(() => {});
-  const t = await api('testimonies').catch(() => []);
-  if (t.length && $('#tm')) $('#tm').innerHTML = `<section class="sec"><h2>What students say</h2><div class="grid">${t.slice(0, 3).map(x => `<figure style="margin:0"><blockquote class="quote">${esc(x.quote)}</blockquote><figcaption class="small muted" style="margin:8px 0 0 18px">${esc(x.name)}${x.role_text ? ', ' + esc(x.role_text) : ''}${x.church ? ', ' + esc(x.church) : ''}</figcaption></figure>`).join('')}</div><p><a href="#testimonies">Read more testimonies</a></p></section>`;
-};
 
 // ---------- the free public course ----------
 P.free = async () => {

@@ -2,6 +2,12 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### A new home page
+- The home page has a new design (public/home.js and public/home.css): an open Bible, the next intake with a countdown, Matthew 4:19 in red letters, "Where do you serve?" with the programmes and prices for each level, the free course, how to join, a sample certificate with the verify form, a part for Pastors, questions, the blog and a new footer.
+- Prices, intakes, scholarships, waiting lists, the free course, blog posts and testimonies are read from the site. A programme on a waiting list says so, and its button opens the waiting list.
+- Visitors see a navy menu bar on every public page. Signed-in people keep the portal's own bar. The portal, the staff pages and the certificate are not changed.
+- The headline and introduction can still be edited in Admin > Site. The boxes there for the statement, the About paragraph, the levels, the steps and the features no longer show on the home page.
+
 ### The Diploma in Specialized Ministry is loaded (CWS 125, 126, 127 and 129)
 - 26 handouts from the Academy's Google Docs: CWS 125 The Ministry of Helps (Handouts 1 to 6), CWS 126 Workforce Metrics (7 to 13), CWS 127 The Worker and the Word (14 to 21, the course's new name) and the new CWS 129 The Spirit-Filled Worker (28 to 32). Each has three checkpoints and a daily response, and each course has its quiz bank (90, 105, 120 and 75 questions), assignment and course page.
 - The Diploma runs in the 21-day intake, two handouts a day, every day of the week. The plan's "Day 24" became Day 21. Each quiz draws 30 questions in 45 minutes, taking from each handout exactly the number its quiz settings give (a new "@take:" line in the bank).

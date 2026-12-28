@@ -124,7 +124,7 @@ function chrome(cur) {
   } else if (user) {
     items = [['dashboard', 'Dashboard'], ['learn', 'My courses'], ['board', 'Messages' + (user.unread ? ` <span class="dot">${user.unread}</span>` : '')], ['profile', 'Profile'],
       G('More', [['rules', 'Student Rules'], ['qna', 'Questions and answers'], ['transcript', 'Transcript'], ...(user.alumni ? [['forum', 'Alumni forum']] : []), ['suggest', 'Suggestions'], ['programmes', 'Programmes'], ['blog', 'Blog'], ['sponsor', 'Sponsor a worker'], ['policies', 'Policies'], ['donate', 'Donate'], ['help', 'Help']])];
-  } else items = [['home', 'Home'], ['about', 'About'], ['programmes', 'Programmes'], ['admissions', 'Admissions'], ['free', 'Free course'], ['blog', 'Blog'], ['contact', 'Contact'], ['login', 'Student portal']];
+  } else items = [['about', 'About'], ['programmes', 'Programmes'], ['admissions', 'Admissions'], ['free', 'Free course'], ['login', 'Student login']];
   // the public pages that belong under each menu item, so the right one is highlighted
   const AREA = {about: ['about', 'faculty', 'testimonies', 'academics', 'policies'], programmes: ['programmes', 'programme'], admissions: ['admissions', 'apply', 'waitlist', 'prospectus', 'offer', 'track', 'scholarship', 'sponsor', 'group', 'join', 'finder', 'info'], free: ['free', 'donate', 'help', 'verify'], blog: ['blog', 'post', 'author'], learn: ['learn', 'course', 'handout', 'myrecord', 'certificate', 'pay'], login: ['login', 'lecturer-login', 'register', 'forgot', 'reset', 'welcome']};
   const slug = (location.hash.slice(1).split('/')[1] || '').split('?')[0];
@@ -136,7 +136,9 @@ function chrome(cur) {
   const so = $('#soc'); if (so) { const l = (cfg.site && cfg.site.socials) || []; const h = l.length ? '<span class="small muted">Follow us:</span> ' + l.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer me">${esc(x.label)}</a>`).join(' ') : ''; if (so.dataset.k !== h) { so.innerHTML = h; so.dataset.k = h; } }
   const nv = $('#nav'), nvh = items.map(i => i.list ? `<details class="dd ${i.list.some(x => isOn(x[0])) ? 'on' : ''}"><summary>${i.label}</summary><div>${i.list.map(x => `<a href="#${x[0]}" class="${isOn(x[0]) ? 'on' : ''}">${x[1]}</a>`).join('')}</div></details>` : `<a href="#${i[0]}" class="${isOn(i[0]) ? 'on' : ''}">${i[1]}</a>`).join('');
   nv.classList.toggle('hasdd', items.some(i => i.list)); nv.innerHTML = nvh;
-  $('#hr').innerHTML = user ? `<span class="small muted who"><bdi>${esc(user.known_as || user.name.split(/\s+/)[0])}</bdi></span> <button class="btn alt sm" data-act="logout">Log out</button>` : '<a class="btn cta sm" href="#apply">Apply</a>';
+  $('#hr').innerHTML = user ? `<span class="small muted who"><bdi>${esc(user.known_as || user.name.split(/\s+/)[0])}</bdi></span> <button class="btn alt sm" data-act="logout">Log out</button>` : '<a class="btn cta sm" href="#apply"><span class="pl">Apply for admission</span><span class="ps">Apply</span></a>';
+  document.body.classList.toggle('pub', !user); // visitors get the navy menu bar (home.css)
+  document.body.classList.toggle('nhome', cur === 'home' || !P[cur] && !STAFFP.has(cur)); // the home page is full width and has its own footer
   document.body.classList.toggle('signed', !!user); // signed-in people get a short footer instead of the whole prospectus
   nv.classList.remove('open'); const mb = $('.menu'); if (mb) mb.setAttribute('aria-expanded', 'false');
   $('#banner').innerHTML = (user && !user.email_verified ? '<div class="note">Please confirm your email address. We sent you a link. <button class="btn sm" data-act="resend">Resend link</button></div>' : '') + (isStaff() && !user.totp_on ? '<div class="note">Protect your account: turn on 2-step login in <a href="#profile">your profile</a>.</div>' : '');
