@@ -15,8 +15,8 @@
 .nh .h-hero{position:relative;padding:0;min-height:max(600px,calc(100svh - 78px));display:flex;align-items:flex-end;color:#fffaf0;background:var(--navy);overflow:hidden}
 .nh .h-hero .h-ph{position:absolute;inset:0;background:url(/img/home/bible.webp) 50% 50%/cover}.nh .h-hero .h-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(18,14,16,.06) 0,rgba(20,14,16,.3) 38%,rgba(26,14,12,.72) 74%,rgba(26,12,10,.93) 100%),rgba(15,22,40,.22)}
 .nh .h-frame{position:relative;width:calc(100% - 2*var(--pad));margin:110px var(--pad) 44px;border:1px solid rgba(255,255,255,.6);text-align:center;padding:28px clamp(14px,3vw,43px) 30px}
-.nh .h-eyebrow{display:flex;justify-content:center;align-items:center;gap:14px;font-size:12px;font-weight:650;letter-spacing:.15em;text-transform:uppercase}.nh .h-eyebrow::before,.nh .h-eyebrow::after{content:"";width:30px;height:1px;background:currentColor}
-.nh .h-hero h1{color:inherit;font:420 clamp(44px,6.7vw,104px)/.96 Bitter,Georgia,serif;letter-spacing:-.05em;margin:22px auto 20px;max-width:12.6em;text-wrap:balance}.nh .h-hero .h-lead{font-size:clamp(17px,1.3vw,20px);line-height:1.45;max-width:38em;margin-inline:auto}.nh .h-hero .h-acts{justify-content:center;margin-top:24px}.nh .h-hero .h-link:hover{color:#fff}.nh .h-path{scroll-margin-top:-18px;outline:none}
+
+.nh .h-hero h1{color:inherit;font:420 clamp(44px,6.7vw,104px)/.96 Bitter,Georgia,serif;letter-spacing:-.05em;margin:6px auto 20px;max-width:12.6em;text-wrap:balance}.nh .h-hero .h-lead{font-size:clamp(17px,1.3vw,20px);line-height:1.45;max-width:38em;margin-inline:auto}.nh .h-hero .h-acts{justify-content:center;margin-top:24px}.nh .h-hero .h-link:hover{color:#fff}.nh .h-path{scroll-margin-top:-18px;outline:none}
 /* next intake */
 .nh .h-intake{padding-block:clamp(56px,6vw,88px)}.nh .h-intake .h-in{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,96px);align-items:end}
 .nh .h-when{font:420 clamp(44px,6.4vw,92px)/.98 Bitter,Georgia,serif;letter-spacing:-.05em;color:var(--navy);margin-top:10px}.nh .h-when span{display:block;font-size:.42em;letter-spacing:-.03em;margin-top:.45em;color:var(--red)}
@@ -48,12 +48,12 @@
 .nh .h-blog{background:var(--wash);padding:clamp(24px,3vw,40px);align-self:start}.nh .h-blog li{border-top:1px solid var(--line);padding:18px 0}.nh .h-blog ul{margin-top:18px}.nh .h-blog a b{font:500 20px/1.3 Bitter,serif;color:var(--navy)}.nh .h-blog li a{text-decoration:none}.nh .h-blog li a:hover b{text-decoration:underline}.nh .h-blog li p{font-size:16px;color:var(--soft);margin-top:6px}
 /* footer */
 .nh footer{background:var(--navy);color:#d5deef;padding-bottom:40px}.nh footer .h-end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:32px}.nh footer h2{color:#fff;font-size:clamp(42px,6.6vw,100px);max-width:9.5em;letter-spacing:-.05em;line-height:.98}
-.nh footer .h-cols{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:40px;margin-top:clamp(56px,7vw,100px);padding-top:40px;border-top:1px solid rgba(255,255,255,.28)}.nh footer .h-cols a{display:block;padding:7px 0;text-decoration:none}.nh footer .h-cols a:hover{text-decoration:underline;color:#fff}.nh footer .h-cols b{display:block;color:#fff;margin-bottom:8px}.nh footer .h-id{display:flex;gap:18px;align-items:flex-start}.nh footer .h-id img{width:76px}.nh .h-draft{display:inline-block;background:var(--sun);color:var(--navy);font-weight:600;font-size:15px;line-height:1.3;padding:6px 10px;margin-top:10px}.nh .h-legal{margin-top:44px;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 26px}
+.nh footer .h-cols{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:40px;margin-top:clamp(56px,7vw,100px);padding-top:40px;border-top:1px solid rgba(255,255,255,.28)}.nh footer .h-cols a{display:block;padding:7px 0;text-decoration:none}.nh footer .h-cols a:hover{text-decoration:underline;color:#fff}.nh footer .h-cols b,.nh .h-fold summary{display:block;color:#fff;margin-bottom:8px}.nh footer .h-id{display:flex;gap:18px;align-items:flex-start}.nh footer .h-id img{width:76px}.nh .h-draft{display:inline-block;background:var(--sun);color:var(--navy);font-weight:600;font-size:15px;line-height:1.3;padding:6px 10px;margin-top:10px}.nh .h-legal{margin-top:44px;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 26px}
 @media(max-width:980px){.nh .h-intake .h-in,.nh .h-about .h-two,.nh .h-pick,.nh .h-free .h-g,.nh .h-how .h-g,.nh .h-cert .h-g,.nh .h-pas .h-g,.nh .h-qa .h-g{grid-template-columns:1fr}.nh .h-intake .h-in{align-items:start}.nh .h-free .h-tx{padding-inline:var(--pad)}.nh .h-free .h-g{min-height:0}.nh .h-pas .h-tx{padding-right:var(--pad)}.nh .h-pas .h-pic{order:-1}.nh .h-panel{min-height:0}.nh footer .h-cols{grid-template-columns:1fr 1fr}.nh footer .h-id{grid-column:1/-1}}
 @media(max-width:700px){.nh{font-size:17px}
-.nh .h-hero{min-height:max(620px,calc(100svh - 60px))}.nh .h-hero .h-ph{background-image:url(/img/home/bible-phone.webp);background-size:auto 150%;background-position:36% 72%}.nh .h-hero .h-ph.h-own{background-size:cover;background-position:50% 50%}.nh .h-hero .h-ph::after{background:linear-gradient(rgba(12,18,34,.25),rgba(20,14,16,.6) 45%,rgba(26,12,10,.92)),rgba(15,22,40,.3)}.nh .h-frame{margin-bottom:22px;padding-block:24px}.nh .h-eyebrow{font-size:11px;letter-spacing:.06em;gap:8px;white-space:nowrap}.nh .h-eyebrow::before,.nh .h-eyebrow::after{width:10px}.nh .h-hero .h-acts{flex-direction:column;gap:6px}
+.nh .h-hero{min-height:max(620px,calc(100svh - 60px))}.nh .h-hero .h-ph{background-image:url(/img/home/bible-phone.webp);background-size:auto 150%;background-position:36% 72%}.nh .h-hero .h-ph.h-own{background-size:cover;background-position:50% 50%}.nh .h-hero .h-ph::after{background:linear-gradient(rgba(12,18,34,.25),rgba(20,14,16,.6) 45%,rgba(26,12,10,.92)),rgba(15,22,40,.3)}.nh .h-frame{margin-bottom:22px;padding-block:24px}.nh .h-hero .h-acts{flex-direction:column;gap:6px}
 .nh .h-year{grid-template-columns:repeat(3,1fr);row-gap:14px}.nh .h-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nh .h-tabs button{border:1px solid rgba(255,255,255,.4);padding:10px 12px;font-size:18px;min-height:56px}.nh .h-tabs button:last-child{grid-column:1/-1}.nh .h-tabs button[aria-selected=true]{background:var(--sun);color:var(--navy);border-color:var(--sun);box-shadow:none}.nh .h-tabs small{display:none}.nh .h-pick{margin-top:32px}.nh .h-pas dl{grid-template-columns:1fr}.nh .h-steps li{grid-template-columns:44px 1fr}.nh .h-paper .h-smp{font-size:12px;padding:6px 8px}.nh .h-btn{width:100%}.nh .h-hero .h-btn{width:auto}.nh footer .h-cols{gap:32px 20px}}
-@media(max-width:380px){.nh .h-eyebrow{font-size:10px;letter-spacing:.03em}.nh .h-eyebrow::before,.nh .h-eyebrow::after{display:none}.nh .h-hero h1{font-size:41px}}
+@media(max-width:380px){.nh .h-hero h1{font-size:41px}}
 @media(prefers-reduced-motion:reduce){.nh .anim .h-r{transition:none;color:var(--red)}}
 .nh footer{margin:0;border:0;background:var(--navy)}.nh footer .h-id a{overflow-wrap:anywhere}.nh footer .h-id>div{min-width:0}
 .nh .h-chk .ferr{flex:1 0 100%;order:3;margin:0;color:var(--red);font-weight:600;font-size:16px}
@@ -62,6 +62,27 @@
 .nh .h-award{margin-top:14px;font-weight:600;color:var(--red)}
 .nh .h-figs{display:flex;flex-wrap:wrap;gap:20px 64px;margin-top:clamp(40px,5vw,64px)}.nh .h-figs div{display:flex;flex-direction:column-reverse}.nh .h-figs dd{font:420 clamp(40px,5vw,64px)/1 Bitter,Georgia,serif;color:var(--navy)}
 .nh .h-say ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px 56px;margin-top:44px}.nh .h-say li{border-top:1px solid var(--navy);padding-top:20px}.nh .h-say blockquote{margin:0;font:420 22px/1.4 Bitter,Georgia,serif;color:var(--navy)}.nh .h-say figcaption{margin-top:14px;font-size:16px;color:var(--soft)}
+
+.nh footer .h-fold{border:0}.nh .h-fold summary{font-weight:700;list-style:none;padding:0;pointer-events:none}.nh .h-fold summary::-webkit-details-marker{display:none}.nh .h-fold summary::after{content:none}
+
+/* phones: a short page. Smaller gaps and headings, and the details that have a page of their own are left to that page. */
+@media(max-width:700px){
+.nh .h-hero{min-height:0}.nh .h-frame{margin-top:20px;margin-bottom:20px}.nh .h-hero .h-ph{background-size:auto 170%;background-position:42% 62%}.nh .h-hero .h-ph::after{background:linear-gradient(rgba(12,18,34,.42),rgba(20,14,16,.62) 40%,rgba(26,12,10,.92)),rgba(15,22,40,.34)}
+.nh{--gap:44px}
+.nh .h-intake{padding-block:40px}.nh .h-year{display:none}.nh .h-facts dt,.nh .h-facts dd{padding:8px 0}
+.nh .h-verse{font-size:32px}.nh .h-about .h-two{margin-top:32px;gap:22px}.nh .h-about .h-two p:nth-of-type(2){display:none}
+.nh h2{font-size:30px}.nh .h-path .h-hd p,.nh .h-path .h-note,.nh .h-panel .h-for{display:none}.nh .h-pick{margin-top:20px;gap:14px}.nh .h-panel{padding:20px}.nh .h-prog{margin-top:14px}.nh .h-prog a{padding:12px 0}.nh .h-acts{margin-top:20px}
+.nh .h-free .h-pic{min-height:200px}.nh .h-free .h-five{display:none}.nh .h-free .h-big{font-size:46px}.nh .h-free .h-tx{padding-top:28px}
+.nh .h-how .h-g{margin-top:22px}.nh .h-how figure{display:none}.nh .h-steps li{padding:12px 0}
+.nh .h-pas .h-pic{display:none}.nh .h-pas dl{margin-top:20px;gap:14px}.nh .h-pas dd{display:none}.nh .h-pas dt{font-size:19px}
+.nh .h-qa .h-list{margin-top:20px}.nh .h-qa summary{padding-block:14px;font-size:19px}.nh .h-qa summary::after{top:8px}.nh .h-blog{display:none}
+.nh footer h2{font-size:34px}.nh footer .h-cols{margin-top:30px;padding-top:24px;gap:0}.nh footer .h-id{margin-bottom:20px}.nh footer .h-fold{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.28)}.nh .h-fold[open]{padding-bottom:12px}
+.nh .h-fold summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;margin:0;pointer-events:auto;cursor:pointer}.nh .h-fold summary::after{content:"+";font-weight:400;font-size:24px;line-height:1;color:#fff}.nh .h-fold[open] summary::after{content:"\2212"}
+.nh .h-legal{margin-top:24px}
+.nh .h-steps p{display:none}.nh .h-steps li{align-items:center}.nh .h-steps .h-n{font-size:28px}
+.nh .h-cert .h-g,.nh .h-cert.h-g{gap:26px}.nh .h-cert .h-tx>p:first-of-type{display:none}.nh .h-chk{margin-top:18px}
+.nh .h-pas .h-link,.nh .h-how .h-link{padding:4px 0}
+}
 
 /* ---------- the navy menu bar, for visitors only: signed-in people keep the portal's own bar ---------- */
 body.pub>header{--hp:max(clamp(20px,5.5vw,80px),(100vw - 1280px)/2);display:flex;align-items:stretch;min-height:78px;padding:env(safe-area-inset-top,0) var(--hp) 0;background:#14284b;color:#fff;border-top:0;border-bottom:1px solid rgba(255,255,255,.3);font-family:"DM Sans",system-ui,sans-serif}

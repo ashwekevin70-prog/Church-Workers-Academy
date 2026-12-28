@@ -46,13 +46,21 @@ function panel(l) {
   return `<h3>${l.title}</h3><p class="h-for">${l.who}</p><ul class="h-prog">${l.progs.map(p => `<li><a href="#programme/${p.id}"><b>${esc(p.title)}</b><span class="h-pr">${money(p.fee)}</span><small>${esc(String(p.duration || '').split(', ').slice(0, 2).join(', '))}. ${p.prereq ? `Needs the ${esc(p.prereq)}.` : l === levels[0] && p === l.progs[0] ? 'Begin here.' : ''} <span class="h-st${p.admission === 'waitlist' ? '' : ' h-open'}">${p.admission === 'waitlist' ? 'Waiting list.' : 'Open now.'}</span></small></a></li>`).join('')}</ul>
 <div class="h-acts"><a class="h-btn" href="#${open ? 'apply' : 'waitlist'}/${to.id}">${open ? 'Apply for' : 'Join the waiting list for'} ${l.level}</a><a class="h-link" href="#programmes">See all programmes</a></div>`;
 }
+// on a phone the footer groups and the first question start closed, so the page is short; on a wider screen they are open
+const phone = window.matchMedia('(max-width:700px)');
+const fold = () => {
+  document.querySelectorAll('#hfoot .h-fold').forEach(d => { d.open = !phone.matches; d.firstElementChild.tabIndex = phone.matches ? 0 : -1; });
+  const q = $('.h-qa details'); if (q) q.open = !phone.matches;
+};
+phone.addEventListener('change', fold);
 function footer(c) {
   const s = c.site || {}, ct = s.contact || {}, so = s.socials || [];
   let f = $('#hfoot'); if (!f) { f = document.createElement('div'); f.id = 'hfoot'; f.className = 'nh'; $('#app').after(f); }
   f.innerHTML = `<footer><div class="h-in"><div class="h-end"><h2>Your Church needs you trained</h2><a class="h-btn h-white" href="#apply">Apply for admission</a></div>
 <div class="h-cols"><div class="h-id"><img src="${c.has_logo ? `/api/brand/logo?v=${esc(c.brand_ver || 0)}` : '/logo.png'}" alt="" width="76" height="76" loading="lazy"><div><b>${esc(s.name || 'Church Workers Academy')}</b>The flagship online campus of The School of the Local Church.${ct.address ? `<br>${esc(ct.address)}` : ''}${ct.email ? `<a href="mailto:${esc(ct.email)}">${esc(ct.email)}</a>` : ''}${c.whatsapp ? `<a href="https://wa.me/${esc(c.whatsapp)}" target="_blank" rel="noopener">Message us on WhatsApp</a>` : ''}${so.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer me">${esc(x.label)}</a>`).join('')}</div></div>
-${MENU.map(([t, l]) => `<div><b>${t}</b>${links(l)}</div>`).join('')}</div>
+${MENU.map(([t, l]) => `<details class="h-fold" open><summary>${t}</summary>${links(l)}</details>`).join('')}</div>
 <p class="h-legal"><span>© ${new Date().getFullYear()} ${esc(s.name || 'Church Workers Academy')}</span>${links(LEGAL)}</p></div></footer>`;
+  fold();
 }
 
 const plainHome = P.home; // shown only if the site's settings cannot be loaded
@@ -66,7 +74,7 @@ P.home = async () => {
   // a photograph uploaded in Admin > Site takes the place of the open Bible
   const photo = c.has_hero ? `class="h-ph h-own" aria-label="Church Workers Academy" style="background-image:url(/api/brand/hero?v=${encodeURIComponent(c.brand_ver || 0)})"` : 'class="h-ph" aria-label="An open Bible on a wooden table with coffee, yellow flowers and a notebook"';
   view(`<div class="nh">
-<section class="h-hero"><div role="img" ${photo}></div><div class="h-frame"><p class="h-eyebrow">The online school of the local Church</p><h1>${esc(h.headline.replace(/\.$/, ''))}</h1><p class="h-lead">${esc(h.sub)}</p><div class="h-acts"><a class="h-btn h-line" href="#apply">Apply for admission</a><button type="button" class="h-link" data-act="hlevels">See the programmes</button></div></div></section>
+<section class="h-hero"><div role="img" ${photo}></div><div class="h-frame"><h1>${esc(h.headline.replace(/\.$/, ''))}</h1><p class="h-lead">${esc(h.sub)}</p><div class="h-acts"><a class="h-btn h-line" href="#apply">Apply for admission</a><button type="button" class="h-link" data-act="hlevels">See the programmes</button></div></div></section>
 ${intake(c, fee)}
 <section class="h-about"><div class="h-in"><p class="h-verse" id="h-verse">Jesus said, <span>${VERSE.split(' ').map((w, i) => `<span class="h-r" style="--i:${i}">${w}</span>`).join(' ')}</span></p><p class="h-cite">Matthew 4:19</p>
 <div class="h-two"><div><h2>One class, many nations</h2><p>A Church is only as well served as its workers, its leaders and its Pastors are trained. We train the people who keep the local Church running week after week.</p><p>You study online, on your phone or computer, with sound biblical teaching, practical skill and a recorded result you can show.</p><a class="h-link" href="#about">More about the Academy</a></div><img src="/img/home/world.webp" alt="A grid of adults of different ages and nations studying with laptops, notebooks and Bibles" width="1440" height="900" loading="lazy" decoding="async"></div>

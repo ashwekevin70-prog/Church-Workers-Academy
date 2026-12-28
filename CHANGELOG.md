@@ -2,6 +2,11 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### The home page is shorter on phones
+- About 8 screens instead of 14. The empty space above the headline box is gone, and headings and gaps are smaller.
+- The footer groups open with a tap and the questions start closed. The later intakes, the free course lesson titles, the portal picture, the blog list and some longer text show on wider screens only. The computer page is the same.
+- The line "The online school of the local Church" is taken out of the headline box.
+
 ### A new home page
 - The home page has a new design (public/home.js and public/home.css): an open Bible, the next intake with a countdown, Matthew 4:19 in red letters, "Where do you serve?" with the programmes and prices for each level, the free course, how to join, a sample certificate with the verify form, a part for Pastors, questions, the blog and a new footer.
 - Prices, intakes, scholarships, waiting lists, the free course, blog posts and testimonies are read from the site. A programme on a waiting list says so, and its button opens the waiting list.
