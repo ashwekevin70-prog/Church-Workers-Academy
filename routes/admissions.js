@@ -6,11 +6,11 @@ import {bad, v, isEmail, setting, throttle, now, money, botCheck, mailOk, BASE} 
 import {newPayment, initPay, paystackOn, devPay, hooks, programReady} from '../lib/domain.js';
 import {findRun, runsOn, runLabel} from '../lib/runs.js';
 import {logEvent} from '../lib/activity.js';
-import {autoApprove, approve, sendReceived, alertAdmins, sendLoginDetails, offerOf, payLink, trackLink, trackOf} from '../lib/admissions.js';
+import {autoApprove, approve, sendReceived, alertAdmins, sendLoginDetails, placePaid, offerOf, payLink, trackLink, trackOf} from '../lib/admissions.js';
 import {notify} from '../lib/mail.js';
 import {isOpen, closedError} from './waitlist.js';
 
-hooks.loginDetails = sendLoginDetails;
+hooks.loginDetails = sendLoginDetails; hooks.placePaid = placePaid;
 
 export async function humanCheck(c) {
   if (!process.env.TURNSTILE_SECRET) return;
@@ -23,7 +23,9 @@ export async function humanCheck(c) {
 // One public application (from the form, or from a Pastor's group invitation). The free programme goes through it too:
 // it is admitted at once when its "approve automatically" box is ticked, and otherwise waits for the admissions team.
 // member: the group invitation it came from. The invitation link was sent to this email, so it proves the email is theirs.
-export function applyPublic(b, prog, ip, member = null) {
+// group: the Church link it came from (a pastor_groups row). The link is shared openly, so it proves nothing about the email.
+// signedIn: the person already signed in, who may use a Church link with their own account.
+export function applyPublic(b, prog, ip, member = null, group = null, signedIn = null) {
   if (setting('intake_open', '1') !== '1') bad('Applications are closed right now');
   const free = prog.fee <= 0, name = v(b.name, 100), email = v(b.email, 200).toLowerCase();
   if (name.length < 2) bad('Enter your full name');
@@ -34,7 +36,7 @@ export function applyPublic(b, prog, ip, member = null) {
   const country = v(b.country, 60); if (!country) bad('Enter your country');
   const church = v(b.church, 120); if (!church) bad('Enter your church');
   if (v(b.role_text, 120).length < 2) bad('Enter your role in church');
-  if (v(b.testimony, 3000).length < 10) bad('Tell us in a sentence or two why you want to study');
+  if (!group && v(b.testimony, 3000).length < 10) bad('Tell us in a sentence or two why you want to study');
   const pastor = v(b.pastor_name, 100); if (pastor.length < 2) bad('Enter your pastor’s name');
   if (!b.consent) bad('Please accept the Privacy Policy and Terms to continue');
   if (!b.confirm) bad('Please confirm that the information you gave is true');
@@ -42,7 +44,8 @@ export function applyPublic(b, prog, ip, member = null) {
 
   let u = get('SELECT id,name,email,pass,removed_at FROM users WHERE email=?', email);
   if (u && u.removed_at) bad('This email belongs to a student whose account was closed. Please contact the school and we will reopen it with your earlier record.', 409);
-  if (u && u.pass && !member) bad('This email already has a student account. Please sign in and apply from your portal.', 409);
+  if (u && u.pass && group && !(signedIn && signedIn.id === u.id)) bad('This email already has a student account. Sign in first, then open your Church link again.', 409);
+  if (u && u.pass && !member && !group) bad('This email already has a student account. Please sign in and apply from your portal.', 409);
   if (u) {
     if (get("SELECT 1 AS ok FROM applications WHERE user_id=? AND program_id=? AND status='submitted'", u.id, prog.id)) bad('Your application is already waiting for review. We will email you the decision.', 409);
     if (get("SELECT 1 AS ok FROM enrollments WHERE user_id=? AND program_id=? AND status IN ('pending_payment','active','completed')", u.id, prog.id)) bad(free ? 'You already have a place in this programme. Sign in to study.' : 'You already have a place in this programme. Check your email for the payment link.', 409);
@@ -53,7 +56,7 @@ export function applyPublic(b, prog, ip, member = null) {
   }
   u = get('SELECT id,name,email,pass FROM users WHERE id=?', u.id);
 
-  const details = {country, state: v(b.state, 60), education: v(b.education, 60), years: v(b.years, 10), pastor_name: pastor, pastor_phone: v(b.pastor_phone, 40), heard: v(b.heard, 80), route: b.route === 'rpl' ? 'rpl' : 'prerequisite', rpl_portfolio: b.route === 'rpl' ? v(b.rpl_portfolio, 3000) : '', group: member ? member.group_id : undefined};
+  const details = {country, state: v(b.state, 60), education: v(b.education, 60), years: v(b.years, 10), pastor_name: pastor, pastor_phone: v(b.pastor_phone, 40), heard: v(b.heard, 80), route: b.route === 'rpl' ? 'rpl' : 'prerequisite', rpl_portfolio: b.route === 'rpl' ? v(b.rpl_portfolio, 3000) : '', group: member ? member.group_id : group ? group.id : undefined};
   const reasons = [];
   if (prog.prereq_id) reasons.push('Prerequisite to check: ' + get('SELECT title FROM programs WHERE id=?', prog.prereq_id).title);
   if (details.route === 'rpl') reasons.push('Recognition of Prior Learning: credential review, pastor or overseer letter and placement assessment needed');
@@ -62,7 +65,14 @@ export function applyPublic(b, prog, ip, member = null) {
   if (!autoApprove()) reasons.push('Waiting for approval by the admissions team');
   const appId = Number(run('INSERT INTO applications(user_id,program_id,intake,church,role_text,testimony,docs,reason,details) VALUES(?,?,?,?,?,?,?,?,?)', u.id, prog.id, chosen ? chosen.start : '', church, v(b.role_text, 120), v(b.testimony, 3000), '[]', reasons.join('; '), JSON.stringify(details)).lastInsertRowid);
   if (member) run("UPDATE group_members SET status='applied',application_id=?,user_id=?,share=?,answered=? WHERE id=?", appId, u.id, b.share === 'yes' || b.share === true ? 1 : 0, now(), member.id);
-  logEvent(u, 'apply', prog.title + (member ? ' (group invitation)' : ' (public application)'), {ref: 'programme:' + prog.id, ip});
+  if (group) {
+    const share = b.share === 'yes' || b.share === true ? 1 : 0;
+    // a worker the same Pastor had already put forward by name keeps that line; anyone else gets a new one
+    const was = get("SELECT gm.id FROM group_members gm JOIN pastor_groups g ON g.id=gm.group_id WHERE g.pastor_id=? AND g.program_id=? AND lower(gm.email)=? ORDER BY gm.id DESC LIMIT 1", group.pastor_id, prog.id, email);
+    if (was) run("UPDATE group_members SET status='applied',application_id=?,user_id=?,share=?,answered=? WHERE id=?", appId, u.id, share, now(), was.id);
+    else run("INSERT INTO group_members(group_id,name,email,status,share,application_id,user_id,answered) VALUES(?,?,?,'applied',?,?,?,?)", group.id, name, email, share, appId, u.id, now());
+  }
+  logEvent(u, 'apply', prog.title + (member ? ' (group invitation)' : group ? ' (Church link)' : ' (public application)'), {ref: 'programme:' + prog.id, ip});
   const track = trackLink(appId), tkey = track.split('/').pop();
   if (mailOk(email)) sendReceived(u, prog, reasons.length > 0, track);
   alertAdmins(u, prog, reasons);

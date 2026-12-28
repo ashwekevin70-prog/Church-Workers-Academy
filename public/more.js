@@ -200,7 +200,7 @@ P.free = async () => {
 <div class="card"><h3>What is inside</h3><ul>${(p.modules || []).map(m => `<li>${esc(m.title)}</li>`).join('')}</ul><p class="small muted">Read the handouts online, then take a short digital exam for each course. The system marks it straight away.</p></div>
 <h2>How to join</h2><div class="card"><p>The course is free, but places are by application, like every programme of the Academy. Fill in one short form. When you are admitted, your login details come by email. Your study days start on the day you choose your password.</p>
 ${u && u.role === 'student' ? `<p><button class="btn cta" data-act="freestart">Apply now</button></p><p class="small muted">You are signed in, so we use the details on your account.</p>` : u ? '<p class="note">Staff accounts cannot take courses. Use a student account.</p>' : `<p><a class="btn cta" href="#apply/${p.id}">Apply for the free course</a></p><p class="small muted">Already a student? <a href="#login">Log in</a> first, then come back and apply with one click.</p>`}</div>
-<p class="small">A Pastor with several workers? <a href="#group">Sign them up together</a> and follow their progress.</p>`);
+<p class="small">A Pastor with several workers? <a href="#group">Register your Church</a> and follow their progress.</p>`);
 };
 A.freestart = async () => {
   const r = await api('free/start', 'POST', {});

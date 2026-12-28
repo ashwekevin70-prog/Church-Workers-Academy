@@ -72,7 +72,7 @@ P.apply = async pid => {
 <h3 style="margin-top:20px">Your story</h3>${fld('testimony', 'Why do you want to study?', {area: 1, rows: 3, req: 1})}${sel('heard', 'How did you hear about us?', [['', 'Choose'], ...opt(['WhatsApp', 'My church', 'A friend', 'Facebook or Instagram', 'YouTube', 'Google search', 'Other'])])}
 <div style="margin-top:20px">${chk('confirm', 'I confirm that the information I have given is true.', false, true)}${chk('consent', 'I agree to the <a href="#page/privacy" target="_blank">Privacy Policy</a> and <a href="#page/terms" target="_blank">Terms</a>.', false, true)}</div>${c.turnstile ? `<div class="cf-turnstile" data-sitekey="${esc(c.turnstile)}" style="margin-top:10px"></div>` : ''}
 <p><button class="btn cta">Send my application</button></p></form>
-${paid.length > ps.length ? `<p class="small">Only the programmes open for applications are listed. Others are opening soon: <a href="#programmes">see all programmes</a> and join a waiting list.</p>` : ''}<p class="small">Already a student? <a href="#login">Log in</a> and apply from your portal. Want to begin free? Choose the free course in the list above. A Pastor with several workers? <a href="#group">Sign them up together</a>.</p>`);
+${paid.length > ps.length ? `<p class="small">Only the programmes open for applications are listed. Others are opening soon: <a href="#programmes">see all programmes</a> and join a waiting list.</p>` : ''}<p class="small">Already a student? <a href="#login">Log in</a> and apply from your portal. Want to begin free? Choose the free course in the list above. A Pastor with several workers? <a href="#group">Register your Church</a>.</p>`);
   const note = () => { const p = ps.find(x => x.id == $('#f_program_id').value), n = $('#pnote'), rb = $('#runbox');
     const free = !!p && !(p.fee > 0);
     if (rb) { rb.hidden = free; rb.querySelector('select').required = !free; }
@@ -108,31 +108,92 @@ const paidThanks = r => r.status === 'approved'
   ? `<p>You are admitted to <b>${esc(r.programme)}</b>.${r.paid ? ' Your place is already paid for. Your login details come to your email.' : ' We have emailed you a private link to pay your tuition. Your login details follow as soon as you have paid.'}</p>`
   : `<p>Our admissions team now reviews your application for <b>${esc(r.programme)}</b> and emails you the decision, usually within a few working days.</p>`;
 
-// ---------- group sign-up: a Pastor puts forward a list of workers ----------
+// ---------- a Pastor registers the Church, shares one link, and sees who has registered ----------
 const STAGE = {invited: ['Invited', 'amber'], applied: ['Applied', ''], admitted: ['Admitted', 'green'], 'to pay': ['Admitted, to pay', 'amber'], studying: ['Studying', 'green'], completed: ['Completed', 'green'], 'not admitted': ['Not admitted', '']};
 const PACE = {ahead: 'Ahead', on_track: 'On track', behind: 'Behind'};
-P.group = async () => {
-  const u = U();
-  const intro = '<h1>Sign up your workers</h1><p class="lede">Put forward your whole workforce at once. Each worker gets a private invitation by email and applies in a few minutes. You can then follow how each one is doing.</p>';
-  if (!u) return view(`${intro}<div class="card"><p>To keep the invitations safe, we ask Pastors to sign in first. It takes one minute.</p><p><a class="btn" href="#login">Sign in</a> <a class="btn alt" href="#register">Create an account</a></p></div><p class="small"><a href="#page/for-pastors">Why train your workers with us</a></p>`);
-  const [ps, gs] = await Promise.all([api('programs'), api('group/mine')]), open = ps.filter(p => p.admission !== 'waitlist').sort((a, b) => (a.fee > 0) - (b.fee > 0));
+const openProgs = ps => ps.filter(p => p.admission !== 'waitlist').sort((a, b) => (a.fee > 0) - (b.fee > 0));
+const progSel = (open, label, hint) => sel('program_id', label, open.map(p => [p.id, `${p.title} (${p.fee > 0 ? money(p.fee) + ' each' : 'Free'})`]), open[0] ? open[0].id : '', {req: 1}) + (hint ? `<p class="muted small">${hint}</p>` : '');
+const ids = (html, x) => html.replace(/((?:id|for|aria-controls)="f_\w+)"/g, `$1_${x}"`); // two forms on one page: each field keeps its own id
+const human = () => C().turnstile ? `<div class="cf-turnstile" data-sitekey="${esc(C().turnstile)}" style="margin-top:10px"></div>` : '';
+// one Church link: the address, the buttons to pass it on, and who has registered
+const linkCard = g => {
+  const msg = `${g.church}: ${U().name} invites you to study ${g.title} at Church Workers Academy.${g.fee > 0 ? '' : ' It is free.'} Tap to register: ${g.link}`;
+  return g.link_on ? `<p>Send this link to your workers. Each one opens it and registers on their own phone.</p><p class="clink"><b>${esc(g.link.replace(/^https?:\/\//, ''))}</b></p>
+<p class="row"><a class="btn cta" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">Share on WhatsApp</a><button class="btn alt" data-act="copylink" data-v="${esc(g.link)}">Copy the link</button></p>
+<details class="cmore"><summary>More: a code to scan, or stop the link</summary><p><img src="/api/church-link/${esc(g.link_key)}/qr" alt="QR code that opens the registration page for ${esc(g.church)}" width="220" height="220" loading="lazy"></p><p class="small muted">Show it on a screen or print it. Workers point their phone camera at it.</p><p class="row"><button class="btn sm alt" data-act="clinkset" data-id="${g.id}" data-v="off">Stop this link</button><button class="btn sm alt" data-act="clinkset" data-id="${g.id}" data-v="new">Get a new link</button></p></details>`
+    : `<p>This link is stopped. Nobody can register with it now. Workers who have already registered are not affected.</p><p><button class="btn sm" data-act="clinkset" data-id="${g.id}" data-v="on">Turn it on again</button></p>`;
+};
+const groupCard = g => {
   const bar = m => m.total ? `<span class="small muted">${m.done} of ${m.total} done${m.pace ? ', ' + esc(PACE[m.pace] || m.pace) : ''}</span>` : '';
-  view(`${intro}
-<form class="card" data-form="groupstart" novalidate><p class="reqnote"><span class="req">*</span> Required</p>${sel('program_id', 'Programme', [['', 'Choose a programme'], ...open.map(p => [p.id, `${p.title} (${p.fee > 0 ? money(p.fee) + ' each' : 'Free'})`])], '', {req: 1})}${fld('church', 'Your church', {req: 1, val: u.church || ''})}${fld('workers', 'Your workers, one a line: name, then email', {area: 1, rows: 8, req: 1, ph: 'Ada Obi, ada@example.org\nJohn Bello, john@example.org', hint: 'Up to 100 at a time. Each worker chooses whether you may see their progress. Their marks and messages stay private.'})}
-<p><button class="btn cta">Send the invitations</button></p><p class="small muted">For a paid programme, you can pay for the same workers after this. <a href="#page/for-pastors">Why train your workers with us</a>.</p></form>
-<div id="groupres"></div>
-<h2>Your workers</h2>${gs.length ? gs.map(g => `<div class="card"><div class="row sp"><h3>${esc(g.title)}</h3><span class="small muted">${esc(g.church)}, ${fdate(g.created)}</span></div><div class="scroll"><table><tr><th>Worker</th><th>Stage</th><th>Progress</th><th></th></tr>${g.members.map(m => `<tr><td>${esc(m.name)}<br><span class="small muted">${esc(m.email)}</span></td><td><span class="tag ${(STAGE[m.stage] || ['', ''])[1]}">${esc((STAGE[m.stage] || [m.stage])[0])}</span></td><td>${m.shared ? bar(m) || '<span class="small muted">Not started</span>' : m.stage === 'invited' ? '' : '<span class="small muted">Kept private</span>'}</td><td>${m.stage === 'invited' ? `<button class="btn sm alt" data-act="groupremind" data-id="${m.id}">Send again</button>` : ''}</td></tr>`).join('')}</table></div></div>`).join('') : '<p class="muted">No workers yet. When you send invitations, each worker appears here.</p>'}`);
+  const n = g.members.length, owing = g.members.filter(m => m.stage === 'to pay'), row = m => {
+    const prog = m.shared ? bar(m) || '<span class="small muted">Not started</span>' : m.stage === 'invited' ? '' : '<span class="small muted">Progress kept private</span>';
+    return `<li><div><b>${esc(m.name)}</b><br><span class="small muted">${esc(m.email)}</span></div><div><span class="tag ${(STAGE[m.stage] || ['', ''])[1]}">${esc((STAGE[m.stage] || [m.stage])[0])}</span> ${prog}</div><div>${m.stage === 'invited' ? `<button class="btn sm alt" data-act="groupremind" data-id="${m.id}">Send again</button> ` : ''}<button class="linkb small" data-act="groupremove" data-id="${m.id}" data-name="${esc(m.name)}">Remove</button></div></li>`; };
+  return `<section class="card" id="g${g.id}"><h2>${esc(g.church)}</h2><p class="muted">${esc(g.title)}</p>${g.link ? linkCard(g) : ''}
+<h3>${n ? `${n} worker${n === 1 ? '' : 's'} ${g.link ? 'registered' : 'on your list'}` : 'No workers yet'}</h3>${n ? `<ul class="wlist">${g.members.map(row).join('')}</ul>` : '<p class="muted">Each worker appears here as soon as they register.</p>'}
+${owing.length ? `<p>${owing.length} ${owing.length === 1 ? 'worker is' : 'workers are'} admitted and waiting to pay. They can pay for themselves, or you can pay for them now.</p><p><button class="btn" data-act="grouppay" data-prog="${g.program_id}" data-emails="${esc(owing.map(m => m.email).join(' '))}">Pay for ${owing.length === 1 ? 'this worker' : `these ${owing.length} workers`} (${money(owing.length * g.fee)})</button></p>` : ''}</section>`;
 };
-F.groupstart = async d => {
-  if (!d.program_id) { $('#f_program_id').focus(); throw new Error('Choose a programme'); }
+P.group = async () => {
+  const u = U(), head = '<h1>Register your Church</h1>';
+  const open = openProgs(await api('programs'));
+  if (!open.length) return view(`${head}<div class="card"><p>No programme is open for registration right now. Please check again soon, or <a href="#contact">contact us</a>.</p></div>`);
+  const what = progSel(open, 'What should your workers study first?', 'We suggest the free course. You can add another programme later.');
+  if (!u) {
+    view(`${head}<p class="lede">Fill in this form once. You get one link to share with all your workers, and each one registers on their own phone.</p>
+<form class="card" data-form="churchstart" novalidate>${fld('church', 'Name of your Church', {req: 1, attrs: 'autocomplete="organization" maxlength="120"'})}${fld('name', 'Your name', {req: 1, attrs: 'autocomplete="name" maxlength="100"', hint: 'Your workers see this name when they open the link.'})}${fld('email', 'Your email', {type: 'email', req: 1, attrs: 'autocomplete="email" autocapitalize="off" spellcheck="false"'})}${fld('password', 'Choose a password (8 or more characters)', {type: 'password', req: 1, attrs: 'minlength="8" autocomplete="new-password"', hint: 'So that only you can see who has registered.'})}${what}
+<div style="margin-top:16px">${chk('consent', 'I agree to the <a href="#page/privacy" target="_blank">Privacy Policy</a> and <a href="#page/terms" target="_blank">Terms</a>.', false, true)}</div>${human()}<p><button class="btn cta">Get my Church link</button></p></form>
+<p>Already have an account? <button class="linkb" data-act="signinhere" data-v="group">Sign in</button></p><p class="small"><a href="#page/for-pastors">Why train your workers with us</a></p>`);
+    return turnstile();
+  }
+  const gs = await api('group/mine'), linked = gs.filter(g => g.link), left = open.filter(p => !linked.some(g => g.program_id === p.id));
+  const form = (list, btn) => `<form class="card" data-form="churchlink" novalidate>${fld('church', 'Name of your Church', {req: 1, val: (linked[0] && linked[0].church) || u.church || '', attrs: 'maxlength="120"'})}${progSel(list, linked.length ? 'Programme' : 'What should your workers study first?', linked.length ? '' : 'We suggest the free course. You can add another programme later.')}<p><button class="btn cta">${btn}</button></p></form>`;
+  view(`${linked.length ? '<h1>Your Church</h1>' : `${head}<p class="lede">You get one link to share with all your workers, and each one registers on their own phone.</p>${form(left, 'Get my Church link')}`}
+${[...linked, ...gs.filter(g => !g.link)].map(groupCard).join('')}
+${linked.length && left.length ? `<details><summary>Add another programme for your Church</summary>${ids(form(left, 'Get this link'), 'a')}</details>` : ''}
+<details><summary>Invite workers by email instead</summary>${ids(`<form class="card" data-form="groupstart" novalidate>${progSel(open, 'Programme')}${fld('church', 'Your church', {req: 1, val: u.church || (linked[0] && linked[0].church) || ''})}${fld('workers', 'Your workers, one a line: name, then email', {area: 1, rows: 6, req: 1, hint: 'For example: Ada Obi, ada@example.org. Up to 100 at a time.'})}<p><button class="btn">Send the invitations</button></p></form>`, 'e')}</details>
+<p class="small muted">Each worker chooses whether you may see their progress. Their marks and messages always stay private. <a href="#page/for-pastors">Why train your workers with us</a></p>`);
+};
+const filled = f => { const miss = [...f.querySelectorAll('[required]')].find(i => i.type === 'checkbox' ? !i.checked : !i.value.trim()); if (miss) { miss.focus(); throw new Error(miss.type === 'checkbox' ? 'Please tick the box at the end of the form' : 'Please fill in: ' + ((f.querySelector(`label[for="${miss.id}"]`) || {}).textContent || 'every required field').replace('*', '').trim()); } };
+const tsOf = f => { const x = f.querySelector('[name="cf-turnstile-response"]'); return x ? x.value : ''; };
+F.churchstart = async (d, f) => {
+  filled(f); if (d.password.length < 8) { $('#f_password').focus(); throw new Error('Choose a password of 8 or more characters'); }
+  await api('register', 'POST', {name: d.name, email: d.email, password: d.password, consent: !!d.consent, 'cf-turnstile-response': tsOf(f)});
+  await window.CWA.refreshMe();
+  try { await api('group/link', 'POST', {program_id: +d.program_id, church: d.church}); } finally { await P.group(); }
+  toast('Your Church link is ready'); scrollTo(0, 0);
+};
+F.churchlink = async (d, f) => { filled(f); await api('group/link', 'POST', {program_id: +d.program_id, church: d.church}); await P.group(); toast('Your Church link is ready'); scrollTo(0, 0); };
+A.clinkset = async t => {
+  if (t.dataset.v === 'new' && !confirm('Get a new link? The old one stops working, so you will need to share the new one.')) return;
+  await api('group/link/' + t.dataset.id, 'POST', t.dataset.v === 'new' ? {renew: true} : {on: t.dataset.v === 'on'}); await P.group();
+};
+A.groupremove = async t => { if (!confirm(`Remove ${t.dataset.name} from your list? Their own place in the Academy is not affected.`)) return; await api('group/remove/' + t.dataset.id, 'POST', {}); await P.group(); };
+A.signinhere = t => { try { sessionStorage.next = t.dataset.v; } catch {} go('login'); };
+
+// ---------- the page a worker opens from the Church link ----------
+P.church = async key => {
+  let j; try { j = await api('church-link/' + encodeURIComponent(key || '')); } catch (e) { return view(`<h1>Your Church link</h1><div class="note">${esc(e.message)}</div>`); }
+  if (!j.open) return view(`<h1>${esc(j.church)}</h1><div class="card"><p>${esc(j.programme)} is not open for registration right now. Please ask your Pastor when to try again.</p></div>`);
+  const u = U(), c = C(), paid = j.fee > 0, runs = paid && c.runs_on && c.runs && c.runs.length ? c.runs : null;
+  view(`<h1>${esc(j.church)}</h1><p class="lede">${esc(j.pastor || 'Your Pastor')} invites you to study <b>${esc(j.programme)}</b> online.${paid ? ` Tuition is ${money(j.fee)}. You pay nothing now.` : ' It is free.'} Register here. It takes about two minutes.</p>
+<form class="card" data-form="churchjoin" novalidate><input type="hidden" name="key" value="${esc(key)}">${fld('name', 'Full name', {req: 1, val: u ? u.name : '', attrs: 'autocomplete="name" maxlength="100"', hint: 'As it should appear on your certificate.'})}${u ? `<p class="small">Email: <b>${esc(u.email)}</b></p>` : fld('email', 'Email', {type: 'email', req: 1, attrs: 'autocomplete="email" autocapitalize="off" spellcheck="false"', hint: 'Your login details come to this address.'})}${fld('phone', 'Phone or WhatsApp number', {type: 'tel', req: 1, val: u ? u.phone || '' : '', attrs: 'autocomplete="tel"'})}${countrySel(u ? u.country || '' : '')}${fld('role_text', 'How do you serve in Church?', {req: 1, ph: 'For example usher, choir, media'})}
+${runs ? sel('run', 'When do you want to study?', runs.map(r => [r.start, r.label + (r.open ? ' (open now, join by ' + fdate(r.join_until) + ')' : '')]), '', {req: 1}) : ''}
+<div style="margin-top:16px">${chk('share', 'My Pastor may see how far I have got. (Never my marks or messages.)', false)}${chk('consent', 'My details are true, and I agree to the <a href="#page/privacy" target="_blank">Privacy Policy</a> and <a href="#page/terms" target="_blank">Terms</a>.', false, true)}</div>${human()}<p><button class="btn cta">Register</button></p><p class="small muted">Your Pastor sees your name, your email and that you have registered.</p></form>${u ? '' : `<p>Already a student? <button class="linkb" data-act="signinhere" data-v="church/${esc(key)}">Sign in first</button></p>`}`);
+  turnstile();
+};
+F.churchjoin = async (d, f) => {
+  filled(f);
+  const r = await api('church-link/' + encodeURIComponent(d.key), 'POST', {...d, share: d.share ? 'yes' : 'no', consent: !!d.consent, 'cf-turnstile-response': tsOf(f)});
+  view(`<h1>You are registered</h1><div class="card">${r.free ? freeThanks(r) : paidThanks(r)}${r.track ? `<p>Follow your application from <a href="#track/${esc(r.track)}">your private tracking page</a>. The link is also in your email.</p>` : ''}</div>`);
+  scrollTo(0, 0);
+};
+
+F.groupstart = async (d, f) => {
+  filled(f);
   const r = await api('group/start', 'POST', {...d, program_id: +d.program_id});
-  toast(`${r.invited} invitation${r.invited === 1 ? '' : 's'} sent`);
-  await P.group();
-  $('#groupres').innerHTML = `<div class="note"><p><b>${r.invited} worker${r.invited === 1 ? '' : 's'} invited.</b> Each one has a private link by email. They appear below as they apply.${r.skipped.length ? ` We skipped ${r.skipped.length} who already had an invitation or a place.` : ''}</p>${r.paid ? `<p>Would you like to pay for them now? Each worker's place is then covered as soon as they are admitted.</p><p><button class="btn" data-act="grouppay" data-p="${r.group_id}">Pay for these ${r.invited} workers</button></p>` : ''}</div>`;
-  $('#groupres').dataset.emails = r.emails.join(' '); $('#groupres').dataset.prog = d.program_id;
-  $('#groupres').scrollIntoView({block: 'start'});
+  await P.group(); $('#g' + r.group_id).scrollIntoView({block: 'start'});
+  toast(`${r.invited} invitation${r.invited === 1 ? '' : 's'} sent.${r.skipped.length ? ` We skipped ${r.skipped.length} who already had one.` : ''}`);
 };
-A.grouppay = async () => { const g = $('#groupres'), em = g.dataset.emails.split(' ').filter(Boolean); await F.sponsor({program_id: g.dataset.prog, seats: em.length, emails: em.join(' '), label: ''}); };
+A.grouppay = async t => { const em = t.dataset.emails.split(' ').filter(Boolean); await F.sponsor({program_id: t.dataset.prog, seats: em.length, emails: em.join(' '), label: ''}); };
 A.groupremind = async t => { await api('group/remind/' + t.dataset.id, 'POST', {}); toast('Invitation sent again'); };
 
 // ---------- the worker's invitation ----------

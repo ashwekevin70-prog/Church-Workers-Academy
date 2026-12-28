@@ -462,3 +462,11 @@ h1.htitle{color:var(--hblue-ink)}
 
 /* the sample certificate picture on the Verify page */
 .vsample{display:block;width:100%;max-width:760px;height:auto}
+
+/* the Church link page: the link, and the list of workers */
+.clink{overflow-wrap:anywhere;background:var(--sky);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.linkb{background:none;border:0;padding:8px 0;font:inherit;color:var(--pri);text-decoration:underline;cursor:pointer}
+.linkb.small{font-size:14px;color:var(--mute)}
+.wlist{list-style:none;margin:8px 0;padding:0}.wlist li{display:grid;grid-template-columns:1.4fr 1.2fr auto;gap:6px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+@media(max-width:640px){.wlist li{grid-template-columns:1fr auto}.wlist li>:first-child{grid-column:1/-1}}
+.cmore{margin:14px 0 22px}.cmore summary,#app>details>summary{cursor:pointer;padding:10px 0}

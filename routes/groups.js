@@ -1,9 +1,11 @@
-// Group sign-up for Pastors. A Pastor puts forward a list of workers for one programme. Each worker gets a private
+// Group sign-up for Pastors, in two ways. The main one is the Church link: the Pastor registers the Church once, shares
+// one link, and each worker registers from it. The other is a typed list: a Pastor puts forward a list of workers for one programme. Each worker gets a private
 // invitation by email, applies from it (no account needed), and chooses whether the Pastor may follow their progress.
 // Admission follows the programme's own settings, the same as any other application. Nothing here takes payment:
 // for a paid programme the Pastor can then pay for the same workers from the sponsor page.
 import {get, all, run, tx} from '../lib/db.js';
-import {bad, v, isEmail, throttle, now, rid, mailOk, BASE} from '../lib/core.js';
+import {bad, v, isEmail, setting, throttle, rid, mailOk, botCheck, Raw, BASE} from '../lib/core.js';
+import {qrSvg} from '../lib/qr.js';
 import {notify} from '../lib/mail.js';
 import {progressOf} from '../lib/domain.js';
 import {paceOf} from './growth.js';
@@ -62,7 +64,7 @@ export default function (r) {
   });
 
   // the Pastor's own groups and how each worker is doing (progress only for workers who agreed to share it)
-  r('GET', 'group/mine', 'any', c => all('SELECT g.id,g.church,g.created,p.title,p.id AS program_id,p.fee FROM pastor_groups g JOIN programs p ON p.id=g.program_id WHERE g.pastor_id=? ORDER BY g.id DESC LIMIT 100', c.u.id).map(g => ({...g,
+  r('GET', 'group/mine', 'any', c => all('SELECT g.id,g.church,g.created,g.link_key,g.link_on,p.title,p.id AS program_id,p.fee FROM pastor_groups g JOIN programs p ON p.id=g.program_id WHERE g.pastor_id=? ORDER BY g.id DESC LIMIT 100', c.u.id).map(g => ({...g, link: g.link_key ? linkUrl(g.link_key) : '',
     members: all('SELECT gm.id,gm.name,gm.email,gm.status,gm.share,gm.created,a.status AS app_status,a.enrollment_id FROM group_members gm LEFT JOIN applications a ON a.id=gm.application_id WHERE gm.group_id=? ORDER BY gm.id', g.id).map(m => {
       const out = {id: m.id, name: m.name, email: m.email, stage: m.status === 'invited' ? 'invited' : m.app_status === 'rejected' ? 'not admitted' : m.app_status === 'submitted' ? 'applied' : 'admitted', shared: !!m.share};
       const e = m.enrollment_id && get('SELECT * FROM enrollments WHERE id=?', m.enrollment_id);
@@ -70,6 +72,53 @@ export default function (r) {
       if (e && m.share && e.status !== 'pending_payment') { const pr = progressOf(e.id, e.program_id), pc = paceOf(e, pr.total, pr.done); Object.assign(out, {done: pr.done, total: pr.total, pace: pc ? pc.state : null}); }
       return out;
     })})));
+
+  // ---------- the Church link: one link, and each worker registers from it ----------
+  const linkUrl = key => BASE + '/#church/' + key;
+  r('POST', 'group/link', 'any', c => {
+    throttle('gl:' + c.u.id, 20, 3600e3);
+    const prog = get('SELECT * FROM programs WHERE id=? AND active=1', Number(c.b.program_id)); if (!prog) bad('Choose a programme');
+    if (!isOpen(prog)) closedError(prog);
+    const church = v(c.b.church, 120); if (church.length < 2) bad('Enter the name of your church');
+    // one link for each programme: asking again gives the same link back
+    const old = get('SELECT * FROM pastor_groups WHERE pastor_id=? AND program_id=? AND link_key IS NOT NULL', c.u.id, prog.id);
+    let key = old && old.link_key;
+    if (old) run('UPDATE pastor_groups SET church=?,link_on=1 WHERE id=?', church, old.id);
+    else { key = rid(8); run('INSERT INTO pastor_groups(pastor_id,program_id,church,link_key,link_on) VALUES(?,?,?,?,1)', c.u.id, prog.id, church, key); }
+    if (!c.u.church) run('UPDATE users SET church=? WHERE id=?', church, c.u.id);
+    if (!old) logEvent(c.u, 'group', `Church link made for ${prog.title}`, {ref: 'programme:' + prog.id, ip: c.ip});
+    return {key, url: linkUrl(key), church, programme: prog.title};
+  });
+  // on or off, or a new address (the old one stops working)
+  r('POST', 'group/link/:id', 'any', c => {
+    throttle('gl:' + c.u.id, 20, 3600e3);
+    const g = get('SELECT * FROM pastor_groups WHERE id=? AND pastor_id=? AND link_key IS NOT NULL', Number(c.p[0]), c.u.id); if (!g) bad('Not found', 404);
+    if (c.b.renew) run('UPDATE pastor_groups SET link_key=?,link_on=1 WHERE id=?', rid(8), g.id); else run('UPDATE pastor_groups SET link_on=? WHERE id=?', c.b.on ? 1 : 0, g.id);
+    return {ok: true};
+  });
+  // someone who is not this Pastor's worker comes off the list; their own place in the school is not touched
+  r('POST', 'group/remove/:id', 'any', c => {
+    const m = get('SELECT gm.id FROM group_members gm JOIN pastor_groups g ON g.id=gm.group_id WHERE gm.id=? AND g.pastor_id=?', Number(c.p[0]), c.u.id); if (!m) bad('Not found', 404);
+    run('DELETE FROM group_members WHERE id=?', m.id); return {ok: true};
+  });
+  const byLink = c => {
+    throttle('cl:' + c.ip, 600, 3600e3); // a whole Church may register on one Wi-Fi
+    const k = String(c.p[0] || ''), g = /^[a-f0-9]{16}$/.test(k) && get('SELECT * FROM pastor_groups WHERE link_key=?', k);
+    if (!g || !g.link_on) bad('This Church link is not in use. Ask your Pastor for the newest one.', 404); return g;
+  };
+  r('GET', 'church-link/:s', null, c => {
+    const g = byLink(c), prog = get('SELECT id,title,fee,active,admission FROM programs WHERE id=?', g.program_id), pastor = get('SELECT name FROM users WHERE id=?', g.pastor_id);
+    return {church: g.church, pastor: pastor ? pastor.name : '', program_id: prog.id, programme: prog.title, fee: prog.fee, open: !!prog.active && isOpen(prog) && setting('intake_open', '1') === '1'};
+  });
+  r('GET', 'church-link/:s/qr', null, c => new Raw({type: 'image/svg+xml', body: qrSvg(linkUrl(byLink(c).link_key), {scale: 8}), headers: {'Cache-Control': 'private, max-age=300'}}));
+  r('POST', 'church-link/:s', null, async c => {
+    const g = byLink(c); throttle('adm:' + c.ip, Number(process.env.REG_PER_IP_HOUR) || 150, 3600e3); botCheck(c, 3000);
+    await humanCheck(c);
+    const email = c.u ? c.u.email : v(c.b.email, 200).toLowerCase(); throttle('adme:' + email, 6, 3600e3);
+    const prog = get('SELECT * FROM programs WHERE id=? AND active=1', g.program_id); if (!prog) bad('This programme is not open right now');
+    const pastor = get('SELECT name FROM users WHERE id=?', g.pastor_id);
+    return applyPublic({...c.b, email, church: g.church, pastor_name: pastor ? pastor.name : g.church, confirm: c.b.consent}, prog, c.ip, null, g, c.u);
+  });
 
   // send an invitation again (only while the worker has not applied)
   r('POST', 'group/remind/:id', 'any', c => {

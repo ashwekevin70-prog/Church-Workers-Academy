@@ -121,4 +121,57 @@ test('for a paid programme, places the Pastor paid for are used as soon as the w
   const m = (await p('GET', 'group/mine')).j[0].members[0]; assert.equal(m.stage, 'studying');
 });
 
+const worker = (o = {}) => ({name: 'Worker One', email: 'w1@t.org', phone: '0800', country: 'Ghana', role_text: 'Usher', share: 'yes', consent: true, ...o});
+test('a Church link: the Pastor makes one link and each worker registers from it', async () => {
+  setSetting('admissions_auto', '1');
+  const p = await reg('Pastor Link', 'pastor-link@t.org', false); // no email has to be confirmed before the link is ready
+  assert.equal((await client()('POST', 'group/link', {program_id: FREE.id, church: 'Hope Church'})).s, 401);
+  assert.equal((await p('POST', 'group/link', {program_id: FREE.id, church: ''})).s, 400);
+  const l = await p('POST', 'group/link', {program_id: FREE.id, church: 'Hope Church'}); assert.equal(l.s, 200, JSON.stringify(l.j)); assert.match(l.j.url, /#church\/[a-f0-9]{16}$/);
+  assert.equal((await p('POST', 'group/link', {program_id: FREE.id, church: 'Hope Church'})).j.key, l.j.key, 'the same link comes back');
+  const info = await client()('GET', 'church-link/' + l.j.key); assert.equal(info.j.church, 'Hope Church'); assert.equal(info.j.pastor, 'Pastor Link'); assert.equal(info.j.open, true); assert.equal(info.j.email, undefined);
+  assert.match((await client()('GET', `church-link/${l.j.key}/qr`)).j, /^<svg/);
+  assert.equal((await client()('GET', 'church-link/nope')).s, 404);
+  // the worker: six answers, no essay, and the Church and Pastor are filled in by the link
+  const w = await client()('POST', 'church-link/' + l.j.key, worker({church: 'Another Church', pastor_name: 'Someone'})); assert.equal(w.s, 200, JSON.stringify(w.j)); assert.equal(w.j.status, 'approved');
+  const u = get("SELECT * FROM users WHERE email='w1@t.org'"); assert.equal(u.church, 'Hope Church'); assert.equal(u.email_verified, 0, 'an open link does not prove the email');
+  assert.equal((await client()('POST', 'church-link/' + l.j.key, worker())).s, 409, 'nobody registers twice');
+  assert.equal((await client()('POST', 'church-link/' + l.j.key, worker({email: 'w2@t.org', consent: false}))).s, 400);
+  assert.equal((await client()('POST', 'church-link/' + l.j.key, worker({name: 'Worker Two', email: 'w2@t.org', share: 'no'}))).s, 200);
+  // someone with an account has to sign in first; signed in, they register with their own email whatever they type
+  const s = await reg('Has Account', 'has-account@t.org');
+  assert.equal((await client()('POST', 'church-link/' + l.j.key, worker({email: 'has-account@t.org'}))).s, 409);
+  assert.equal((await s('POST', 'church-link/' + l.j.key, worker({name: 'Has Account', email: 'w9@t.org'}))).s, 200); assert.equal(get("SELECT 1 AS ok FROM users WHERE email='w9@t.org'"), undefined);
+  const g = (await p('GET', 'group/mine')).j[0]; assert.equal(g.members.length, 3); assert.equal(g.members[0].stage, 'studying'); assert.equal(g.members[0].shared, true); assert.equal(g.members[1].done, undefined);
+  // another Pastor can neither see nor change it
+  const o = await reg('Not Theirs', 'not-theirs@t.org');
+  assert.equal((await o('POST', 'group/link/' + g.id, {on: false})).s, 404); assert.equal((await o('POST', 'group/remove/' + g.members[0].id, {})).s, 404);
+  assert.equal((await p('POST', 'group/remove/' + g.members[1].id, {})).s, 200); assert.equal((await p('GET', 'group/mine')).j[0].members.length, 2);
+  assert.ok(get("SELECT 1 AS ok FROM enrollments e JOIN users u ON u.id=e.user_id WHERE u.email='w2@t.org'"), 'their own place is not touched');
+  // stopped, on again, and a new address
+  await p('POST', 'group/link/' + g.id, {on: false}); assert.equal((await client()('GET', 'church-link/' + l.j.key)).s, 404); assert.equal((await client()('POST', 'church-link/' + l.j.key, worker({email: 'w3@t.org'}))).s, 404);
+  await p('POST', 'group/link/' + g.id, {on: true}); assert.equal((await client()('GET', 'church-link/' + l.j.key)).s, 200);
+  await p('POST', 'group/link/' + g.id, {renew: true}); assert.equal((await client()('GET', 'church-link/' + l.j.key)).s, 404);
+});
+test('a worker put forward by name who uses the Church link keeps one line on the list', async () => {
+  const p = await reg('Pastor Both', 'pastor-both@t.org');
+  await p('POST', 'group/start', {program_id: FREE.id, church: 'Both Church', workers: 'Bola Ade, bola@t.org'});
+  const l = await p('POST', 'group/link', {program_id: FREE.id, church: 'Both Church'});
+  assert.equal((await client()('POST', 'church-link/' + l.j.key, worker({name: 'Bola Ade', email: 'bola@t.org'}))).s, 200);
+  const all1 = (await p('GET', 'group/mine')).j.flatMap(g => g.members); assert.equal(all1.length, 1); assert.equal(all1[0].stage, 'studying');
+});
+test('a Pastor pays for workers who are already admitted: their places are confirmed at once', async () => {
+  setSetting('admissions_auto', '1');
+  const p = await reg('Pastor Pays', 'pastor-pays@t.org'), l = await p('POST', 'group/link', {program_id: PAID.id, church: 'Pay Church'});
+  const runs = (await client()('GET', 'runs')).j.runs, start = (runs.find(r => r.open) || runs[0]).start;
+  for (const e of ['pp1@t.org', 'pp2@t.org']) { const r = await client()('POST', 'church-link/' + l.j.key, worker({email: e, run: start})); assert.equal(r.s, 200, JSON.stringify(r.j)); assert.equal(r.j.paid, false); }
+  const g = (await p('GET', 'group/mine')).j[0]; assert.deepEqual(g.members.map(m => m.stage), ['to pay', 'to pay']);
+  const sp = await p('POST', 'sponsor/start', {program_id: PAID.id, seats: 2, emails: 'pp1@t.org not-yet@t.org'});
+  assert.equal((await p('POST', 'pay/dev-confirm', {ref: sp.j.ref})).j.status, 'paid');
+  const m = (await p('GET', 'group/mine')).j[0].members; assert.deepEqual(m.map(x => x.stage), ['studying', 'to pay'], 'only the worker who was paid for');
+  const subj = mails('pp1@t.org').map(x => x.subject); assert.equal(subj.filter(x => x === 'Your login details for Church Workers Academy').length, 1); assert.ok(!subj.includes('A place has been paid for you'));
+  assert.ok(mails('not-yet@t.org').some(x => x.subject === 'A place has been paid for you'), 'a worker who has not applied still gets the code');
+  assert.equal(get("SELECT COUNT(*) AS n FROM vouchers WHERE payment_ref=? AND status='used'", sp.j.ref).n, 1);
+});
+
 test.after(() => srv.close());

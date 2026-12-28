@@ -2,6 +2,11 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### One link for a whole Church
+- A Pastor registers the Church once, on one form, and gets one link. The Pastor shares it on WhatsApp (or shows a code to scan) and each worker registers on their own phone in about two minutes. Nobody types a list. Inviting by email is still there, folded away.
+- The page shows who has registered, and progress for each worker who agrees. The Pastor can stop the link, get a new one, or take a person off the list.
+- When a Pastor pays for a worker who is already admitted, that place is confirmed at once, with no code to type.
+
 ### The home page is shorter on phones
 - About 8 screens instead of 14. The empty space above the headline box is gone, and headings and gaps are smaller.
 - The footer groups open with a tap and the questions start closed. The later intakes, the free course lesson titles, the portal picture, the blog list and some longer text show on wider screens only. The computer page is the same.
