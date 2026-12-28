@@ -2,6 +2,10 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### A clearer start on the home page
+- "Where do you want to begin?" has two boxes: a worker finds a programme, a Pastor or leader trains the workers. Each says what happens next.
+- The programmes section is now headed "See the programmes for your role".
+
 ### The help assistant works like a support team
 - It helps a visitor choose a programme, asks one short question when it needs to, and knows a student's application, payments, results and what is left before graduation.
 - When a person is needed, it prepares the message; the visitor or student reads it, changes it if they want and presses Send this to the school. It arrives in the Inbox and by email to the admins.
