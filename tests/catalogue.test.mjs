@@ -179,6 +179,11 @@ test('policy pages say every programme is paid except the free course, and fees 
   for (const s of ['admissions', 'faq', 'terms', 'refunds', 'payments']) assert.doesNotMatch(body(s), /that can pay in US dollars|set and charged in US dollars|original payment method in US dollars/, s);
 });
 
+test('the founder’s words are the same for visitors and for search engines', async () => {
+  const {FOUNDER, FOUNDER_BY} = await import('../lib/words.js'), app = (await import('node:fs')).readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+  assert.ok(app.includes(FOUNDER)); assert.ok(app.includes(FOUNDER_BY));
+});
+
 test('it helps a visitor choose a programme, asking first when it does not know them', async () => {
   const {builtIn} = await import('../routes/assistant.js'), ask = q => builtIn(q, null);
   const w = await ask('Which programme is right for me?'); assert.match(w.a, /How do you serve/); assert.equal(w.more.length, 4);

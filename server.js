@@ -35,6 +35,7 @@ import {pruneActivity} from './lib/activity.js';
 import {cached} from './routes/auth.js';
 import {all} from './lib/db.js';
 import {fill, POLICIES} from './lib/content.js';
+import {FOUNDER, FOUNDER_BY} from './lib/words.js';
 import {esc, programFacts, BASE, unsubSig, setting, setSetting, adminPath, safeEq, require2fa, money, CURRENCY} from './lib/core.js';
 
 if (PROD && !process.env.APP_SECRET) { console.error('Set APP_SECRET before running in production.'); process.exit(1); }
@@ -303,7 +304,7 @@ ${subBox()}<div class="noprint"><p><a class="btn" href="/#apply">Apply for admis
   } else if ((m = /^\/info\/([a-z-]+)$/.exec(pn)) && INFO.includes(m[1])) {
     const pg = cached('ssr-page-' + m[1], 30000, () => all('SELECT title,body FROM pages WHERE slug=?', m[1])[0]); if (!pg) return false;
     const faq = m[1] === 'faq' ? String(fill(pg.body)).split(/^## /m).slice(1).map(b => { const [q, ...a] = b.split('\n'); return {'@type': 'Question', name: q.trim(), acceptedAnswer: {'@type': 'Answer', text: a.join(' ').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[#*>_`]+/g, '').replace(/\s+/g, ' ').trim()}}; }).filter(x => x.name && x.acceptedAnswer.text) : null;
-    out = shell({title: `${pg.title} | Church Workers Academy`, desc: String(fill(pg.body)).replace(/[#*\n]+/g, ' ').trim().slice(0, 190), p: pn, ld: {'@context': 'https://schema.org', '@graph': [crumbs([['Home', '/'], [pg.title, pn]]), ...(faq && faq.length ? [{'@type': 'FAQPage', mainEntity: faq}] : [])]}, body: `<h1>${esc(pg.title)}</h1>${mdHtml(fill(pg.body))}<p><a class="btn" href="/#apply">Apply now</a></p>`});
+    out = shell({title: `${pg.title} | Church Workers Academy`, desc: String(fill(pg.body)).replace(/[#*\n]+/g, ' ').trim().slice(0, 190), p: pn, ld: {'@context': 'https://schema.org', '@graph': [crumbs([['Home', '/'], [pg.title, pn]]), ...(faq && faq.length ? [{'@type': 'FAQPage', mainEntity: faq}] : [])]}, body: `<h1>${esc(pg.title)}</h1>${m[1] === 'about' ? (([a, ...b]) => mdHtml(a) + `<section class="founder"><img src="/img/home/founder.webp" alt="Kevin Ashwe, founder of Church Workers Academy" width="900" height="900"><div>${FOUNDER}<p class="fby">${FOUNDER_BY}</p></div></section>` + mdHtml(b.join('\n')))(fill(pg.body).split(/\n(?=## )/)) : mdHtml(fill(pg.body))}<p><a class="btn" href="/#apply">Apply now</a></p>`});
   } else if (pn === '/testimonies') {
     const l = cached('ssr-testimonies', 30000, () => testimonyList()), vids = cached('ssr-tvideos', 30000, () => publicVideos());
     out = shell({title: 'What students say: testimonies | Church Workers Academy', desc: 'Testimonies from students and graduates of Church Workers Academy: what they learned, what changed in their service, and whether they would recommend it.', p: pn,

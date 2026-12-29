@@ -3,7 +3,7 @@
 ## v3.5.0: a school for every country, ready for Hostinger
 
 ### A word from the founder
-- The home page has the founder's photo and why the Academy was started, just before the free course.
+- The home page and the About page have the founder's photo and why the Academy was started.
 
 ### One message for visitors, Google and link previews
 - What Google, AI tools and link previews read now says the same as the home page, and no longer calls the Academy an online Bible school.

@@ -474,3 +474,6 @@ h1.htitle{color:var(--hblue-ink)}
 .cmore{margin:14px 0 22px}.cmore summary,#app>details>summary{cursor:pointer;padding:10px 0}
 /* what a programme does for you */
 .pitch{margin:18px 0;display:grid;gap:12px;max-width:44em}.pitch dt{font-weight:700}.pitch dd{margin:2px 0 0}
+/* the founder, on About */
+.founder{display:grid;grid-template-columns:minmax(200px,280px) 1fr;gap:28px;align-items:center;margin:28px 0;padding:24px;background:var(--sky);border-radius:12px}.founder img{display:block;width:100%;height:auto;border-radius:10px}.founder h2{margin-top:0}.founder .fby{margin-bottom:0;color:var(--mute)}.founder .fby b{display:block;color:var(--ink)}
+@media(max-width:640px){.founder{grid-template-columns:1fr;gap:18px;padding:18px}.founder img{max-width:200px}}
