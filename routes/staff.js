@@ -4,8 +4,8 @@ import {get, all, run, tx, ROOT} from '../lib/db.js';
 import {bad, v, isEmail, isUrl, setting, setSetting, hashPw, makeToken, saveStream, sniff, rid, now, Raw, intOr, BASE, audit, toCsv, dropUser, money, callName, throttle} from '../lib/core.js';
 import {notify, notifyMany, mailEnabled, mailVia, sesLastError, sesOn, sesTest} from '../lib/mail.js';
 import {pushTo} from '../lib/push.js';
-import {scope, canProg, staffIds, newEnrollment, awardLine, giveAward, applyIntakeAward, awardUsed, validQuiz, validAssignments, assignmentsOf, progressOf, tryIssue, newPayment, settle, recipients, pushIds, feeFor, firstPart} from '../lib/domain.js';
-import {windowEnd, LC} from '../lib/checks.js';
+import {scope, canProg, staffIds, newEnrollment, awardLine, giveAward, applyIntakeAward, awardUsed, validQuiz, validAssignments, assignmentsOf, giveExtraDays, EXTRA_DAYS, progressOf, tryIssue, newPayment, settle, recipients, pushIds, feeFor, firstPart} from '../lib/domain.js';
+import {windowEnd, LC, tracksOf, trackModule} from '../lib/checks.js';
 import {classesLine, runsOn, upcomingRuns, findRun, anyRun, runState, runLabel, runPattern, validPattern, joinDays, todayISO, runFor} from '../lib/runs.js';
 import {bust} from './auth.js';
 import {paceOf} from './growth.js';
@@ -79,7 +79,7 @@ export default function (r) {
   });
   r('GET', 'staff/students/:id', STAFFD, c => {
     const id = Number(c.p[0]), u = get('SELECT id,name,known_as,email,student_no,phone,country,church,created,email_verified,active,removed_at,removed_reason FROM users WHERE id=?', id); if (!u) bad('Not found', 404);
-    const enr = all(`SELECT e.*,p.title,cert.serial,cert.status AS cert_status,cert.reason AS cert_reason FROM enrollments e JOIN programs p ON p.id=e.program_id LEFT JOIN certificates cert ON cert.enrollment_id=e.id WHERE e.user_id=?${scope(c.u, 'e.program_id')} ORDER BY e.id DESC`, id).map(e => { const pr = progressOf(e.id, e.program_id); return {...e, ...pr, window_end: windowEnd(e), review: (get('SELECT id,status FROM video_reviews WHERE enrollment_id=?', e.id) || null), pace: paceOf(e, pr.total, pr.done), mentor: e.mentor_id ? (get('SELECT name FROM users WHERE id=?', e.mentor_id) || {}).name || null : null}; });
+    const enr = all(`SELECT e.*,p.title,cert.serial,cert.status AS cert_status,cert.reason AS cert_reason FROM enrollments e JOIN programs p ON p.id=e.program_id LEFT JOIN certificates cert ON cert.enrollment_id=e.id WHERE e.user_id=?${scope(c.u, 'e.program_id')} ORDER BY e.id DESC`, id).map(e => { const pr = progressOf(e.id, e.program_id), tm = trackModule(e.program_id); return {...e, ...pr, tracks: tm ? tracksOf(tm.id).map(t => ({code: t.code, title: t.title})) : [], can_extra: EXTRA_DAYS[e.title] && !e.extra_days && ['active', 'repeat'].includes(e.status) && ['open', 'ended'].includes(runState(e).state) ? EXTRA_DAYS[e.title] : 0, window_end: windowEnd(e), review: (get('SELECT id,status FROM video_reviews WHERE enrollment_id=?', e.id) || null), pace: paceOf(e, pr.total, pr.done), mentor: e.mentor_id ? (get('SELECT name FROM users WHERE id=?', e.mentor_id) || {}).name || null : null}; });
     if (c.u.role !== 'admin' && !enr.length) bad('This is not open to your account. If you think it should be, please contact the school.', 403);
     return {user: u, enrollments: enr, docs: all('SELECT id,orig,mime FROM user_docs WHERE user_id=?', id),
       payments: c.u.role === 'admin' ? all('SELECT kind,amount,ref,status,provider,created,paid_at FROM payments WHERE user_id=? ORDER BY id DESC', id) : []};
@@ -170,17 +170,21 @@ export default function (r) {
   // ----- grading -----
   r('GET', 'staff/submissions', STAFF, c => {
     const {limit, offset} = pg(c.q), done = c.q.status === 'graded';
-    return all(`SELECT s.id,s.body,s.score,s.feedback,s.created,s.assignment_no,m.assignments,m.title AS mtitle,m.needs_work,u.name,m.title AS module,p.title AS program,p.pass_mark,p.grading FROM submissions s JOIN enrollments e ON e.id=s.enrollment_id JOIN users u ON u.id=e.user_id JOIN modules m ON m.id=s.module_id JOIN programs p ON p.id=m.program_id WHERE s.score IS ${done ? 'NOT ' : ''}NULL${scope(c.u, 'p.id')} ORDER BY s.id ${done ? 'DESC' : 'ASC'} LIMIT ? OFFSET ?`, limit, offset);
+    return all(`SELECT s.id,s.body,s.score,s.feedback,s.created,s.assignment_no,m.assignments,m.title AS mtitle,m.needs_work,u.name,m.title AS module,p.title AS program,p.pass_mark,p.grading,e.track,s.module_id FROM submissions s JOIN enrollments e ON e.id=s.enrollment_id JOIN users u ON u.id=e.user_id JOIN modules m ON m.id=s.module_id JOIN programs p ON p.id=m.program_id WHERE s.score IS ${done ? 'NOT ' : ''}NULL${scope(c.u, 'p.id')} ORDER BY s.id ${done ? 'DESC' : 'ASC'} LIMIT ? OFFSET ?`, limit, offset).map(({assignments, ...s}) => {
+      const a = assignmentsOf({assignments, title: s.mtitle}, s).find(x => x.no === (s.assignment_no || 1)) || {marks: 100}, t = s.track && get('SELECT title FROM module_tracks WHERE module_id=? AND code=?', s.module_id, s.track);
+      return {...s, marks: a.marks, out_of: a.out_of || a.marks, track: t ? t.title : '', files: all('SELECT id,orig FROM work_files WHERE submission_id=? ORDER BY id', s.id)};
+    });
   });
   r('POST', 'staff/grade', STAFF, c => {
     const s = get('SELECT s.*,m.program_id,m.title AS mt,e.user_id FROM submissions s JOIN modules m ON m.id=s.module_id JOIN enrollments e ON e.id=s.enrollment_id WHERE s.id=?', Number(c.b.id)); if (!s) bad('Not found', 404);
     if (!canProg(c.u, s.program_id)) bad('This is not open to your account. If you think it should be, please contact the school.', 403);
     const mod = get('SELECT * FROM modules WHERE id=?', s.module_id), prog = get('SELECT * FROM programs WHERE id=?', s.program_id), asg = assignmentsOf(mod, prog).find(x => x.no === (s.assignment_no || 1));
     if (!asg) bad('This course has no written assignments', 400);
-    const sc = Number(c.b.score); if (!Number.isFinite(sc) || sc < 0 || sc > asg.marks) bad(`The mark must be from 0 to ${asg.marks}`);
-    run('UPDATE submissions SET score=?,feedback=?,graded_by=?,graded_at=? WHERE id=?', Math.round(sc * 2) / 2, v(c.b.feedback, 1500), c.u.id, now(), s.id);
-    logEvent(c.u, 'graded', `assignment ${asg.no} of ${s.mt}: ${Math.round(sc * 2) / 2}/${asg.marks}`, {ref: 'student:' + s.user_id});
-    notify(userOf(s.user_id), 'Your work has been graded', `${s.mt}, ${asg.title}: ${Math.round(sc * 2) / 2} out of ${asg.marks}.${c.b.feedback ? '\n\n' + v(c.b.feedback, 1500) : ''}`, {text: 'Open my course', url: BASE + '/#learn'});
+    const sc = Number(c.b.score); if (!Number.isFinite(sc) || sc < 0 || sc > (asg.out_of || asg.marks)) bad(`The mark must be from 0 to ${asg.out_of || asg.marks}`);
+    const mark = asg.out_of ? Math.round(sc / asg.out_of * asg.marks * 10) / 10 : Math.round(sc * 2) / 2;
+    run('UPDATE submissions SET score=?,feedback=?,graded_by=?,graded_at=? WHERE id=?', mark, v(c.b.feedback, 1500), c.u.id, now(), s.id);
+    logEvent(c.u, 'graded', `assignment ${asg.no} of ${s.mt}: ${mark}/${asg.marks}`, {ref: 'student:' + s.user_id});
+    notify(userOf(s.user_id), 'Your work has been graded', `${s.mt}, ${asg.title}: ${asg.out_of ? `${sc} out of ${asg.out_of}, which is ` : ''}${mark} out of ${asg.marks} course marks.${c.b.feedback ? '\n\n' + v(c.b.feedback, 1500) : ''}`, {text: 'Open my course', url: BASE + '/#learn'});
     return {ok: true};
   });
 
@@ -210,7 +214,9 @@ export default function (r) {
     // exams are made from the handout and only the admin (or the director, on the Exams screen) may change them
     if (b.quiz !== undefined && b.quiz !== m.quiz && c.u.role !== 'admin') bad('Only the admin or director can change an exam', 403);
     const quiz = b.quiz !== undefined && c.u.role === 'admin' ? validQuiz(v(b.quiz, 60000)) : m.quiz, src = b.quiz !== undefined && c.u.role === 'admin' && b.quiz !== m.quiz ? (b.quiz ? 'manual' : '') : m.exam_src;
-    const asg = b.assignments !== undefined ? validAssignments(b.assignments) : m.assignments;
+    let asg = b.assignments !== undefined ? validAssignments(b.assignments) : m.assignments;
+    // the editor does not show these two settings of an assignment, so saving keeps them
+    if (asg && asg !== m.assignments) { let was = []; try { was = JSON.parse(m.assignments || '[]') || []; } catch {} asg = JSON.stringify(JSON.parse(asg).map((x, i) => { const o = was[i] || {}; return {...x, ...(o.out_of ? {out_of: o.out_of} : {}), ...(o.files ? {files: true} : {})}; })); }
     run('UPDATE modules SET title=?,term=?,credits=?,handout_url=?,video_url=?,audio_url=?,live_url=?,quiz=?,exam_src=?,assignments=?,needs_work=?,notes=?,pos=? WHERE id=?', v(b.title, 140) || m.title, v(b.term, 60), intOr(b.credits, 0, 0, 30), v(b.handout_url, 600), v(b.video_url, 600), v(b.audio_url, 600), v(b.live_url, 600), quiz, src, asg, b.needs_work === undefined ? m.needs_work : +!!b.needs_work, v(b.notes, 3000), intOr(b.pos, m.pos, 1, 999), m.id);
     audit(c.u.id, 'module-edit', 'mod:' + m.id); return {ok: true};
   });
@@ -266,10 +272,17 @@ export default function (r) {
     const e = get('SELECT e.*,p.title,p.run_days FROM enrollments e JOIN programs p ON p.id=e.program_id WHERE e.id=?', Number(c.p[0])); if (!e) bad('Not found', 404);
     if (!['active', 'repeat', 'pending_payment'].includes(e.status)) bad('Only a student who is still studying can be moved', 409);
     const to = runFor(e, anyRun(c.b.run_start)); if (!to) bad('Choose an intake that has not finished');
-    tx(() => { run('UPDATE enrollments SET run_start=?,run_end=? WHERE id=?', to.start, to.end, e.id); if (e.status === 'repeat') run("UPDATE enrollments SET status='active' WHERE id=?", e.id); });
+    tx(() => { run('UPDATE enrollments SET run_start=?,run_end=?,extra_days=0 WHERE id=?', to.start, to.end, e.id); if (e.status === 'repeat') run("UPDATE enrollments SET status='active' WHERE id=?", e.id); });
     applyIntakeAward(get('SELECT * FROM enrollments WHERE id=?', e.id));
     const u = get('SELECT id,name,email FROM users WHERE id=?', e.user_id); notify(u, 'Your intake has changed', `You have been moved to the intake of ${e.title} from ${runLabel(to.start, to.end)}. Your earlier progress is kept.`, {text: 'Open my classes', url: BASE + '/#dashboard'});
     audit(c.u.id, 'move-run', 'enr:' + e.id, to.start); return {ok: true};
+  });
+  // extra days at the end of the intake (also after it has ended), once in an intake
+  r('POST', 'admin/enrollments/:id/extra-days', ADMIN, c => {
+    const e = get('SELECT e.*,p.title FROM enrollments e JOIN programs p ON p.id=e.program_id WHERE e.id=?', Number(c.p[0])); if (!e) bad('Not found', 404);
+    const g = giveExtraDays(e, e.title); audit(c.u.id, 'extra-days', 'enr:' + e.id, g.end);
+    notify(get('SELECT id,name,email FROM users WHERE id=?', e.user_id), `You have ${g.days} extra days`, `The school has given you ${g.days} extra days for ${e.title}. Your intake now ends on ${g.end}. Your earlier progress is kept.`, {text: 'Carry on', url: BASE + '/#dashboard'});
+    return {ok: true, ...g};
   });
   // the intake dates have their own save, so saving them can never reset the other settings
   r('PUT', 'admin/runs', ADMIN, c => {

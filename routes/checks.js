@@ -4,16 +4,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {get, all, run, tx, ROOT} from '../lib/db.js';
-import {bad, v, setting, setSetting, saveStream, rid, now, Raw, intOr, audit, throttle, BASE} from '../lib/core.js';
+import {bad, v, setting, setSetting, saveStream, sniff, rid, now, Raw, intOr, audit, throttle, BASE} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
-import {activeEnr, canProg, examLive, hasAccess} from '../lib/domain.js';
+import {activeEnr, canProg, examLive, hasAccess, assignmentsOf} from '../lib/domain.js';
 import {handoutText} from '../lib/exams.js';
-import {LC, words, lcOn, sectionsOf, sectionTitle, handoutsOfModule, handoutsOfProgram, checkpointsOf, opts, readState, stateRow, responseOf, reflectionOf, canOpen, courseChecks, quizGate, windowEnd, drawExam} from '../lib/checks.js';
+import {LC, words, lcOn, sectionsOf, sectionTitle, handoutsOfModule, handoutsOfProgram, handoutNo, checkpointsOf, opts, readState, stateRow, responseOf, reflectionOf, canOpen, courseChecks, quizGate, windowEnd, drawForStudent, tracksOf, trackModule, trackLocked} from '../lib/checks.js';
 import {todayISO} from '../lib/runs.js';
 import {logEvent} from '../lib/activity.js';
 
-const STAFF = ['lecturer', 'admin'], ADMIN = ['admin'], DIR = path.join(ROOT, 'storage', 'reflections');
-fs.mkdirSync(DIR, {recursive: true});
+const STAFF = ['lecturer', 'admin'], ADMIN = ['admin'], DIR = path.join(ROOT, 'storage', 'reflections'), WORK = path.join(ROOT, 'storage', 'work');
+for (const d of [DIR, WORK]) fs.mkdirSync(d, {recursive: true});
 const MAX_AUDIO = 15 * 1024 * 1024;
 const pj = (s, d) => { try { return JSON.parse(s); } catch { return d; } };
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -52,7 +52,7 @@ export function recordOf(enrId, {texts = false, answers = false, replies = false
   const e = get('SELECT e.*,p.title AS ptitle,p.lc,p.pass_mark,u.name,u.student_no FROM enrollments e JOIN programs p ON p.id=e.program_id JOIN users u ON u.id=e.user_id WHERE e.id=?', enrId); if (!e) return null;
   const s = LC({id: e.program_id}), short = Math.ceil(s.min_words * 1.25);
   const mods = all('SELECT m.*,(SELECT done_at FROM progress x WHERE x.enrollment_id=? AND x.module_id=m.id) AS done_at FROM modules m WHERE m.program_id=? ORDER BY m.pos,m.id', enrId, e.program_id).map(m => {
-    const handouts = handoutsOfModule(m.id).map(h => {
+    const handouts = handoutsOfModule(m.id, e.track || '').map(h => {
       const st = stateRow(enrId, h.id), r = responseOf(enrId, h.id), cps = checkpointsOf(h.id);
       const ans = all('SELECT a.*,c.q,c.kind,c.options,c.answer AS right FROM cp_answers a JOIN checkpoints c ON c.id=a.checkpoint_id WHERE a.enrollment_id=? AND c.handout_id=? ORDER BY c.after,c.pos,c.id', enrId, h.id);
       const mins = st ? minutesBetween(st.opened_at, st.finished_at) : null;
@@ -80,20 +80,22 @@ export default function (r) {
     const h = get('SELECT h.*,m.program_id,m.title AS module_title FROM handouts h JOIN modules m ON m.id=h.module_id WHERE h.id=?', Number(c.p[0])); if (!h) bad('Not found', 404);
     const prog = get('SELECT * FROM programs WHERE id=?', h.program_id); if (!lcOn(prog)) bad('Not found', 404);
     if (c.u.role !== 'student') bad('Only students read handouts here. Staff can open them under Academics > Courses.', 403);
-    if (!write) { const done = get("SELECT * FROM enrollments WHERE user_id=? AND program_id=? AND status='completed' ORDER BY id DESC", c.u.id, h.program_id); if (done && hasAccess(c.u.id, h.program_id)) return {h, prog, e: done, review: true}; }
-    const e = activeEnr(c.u.id, h.program_id), w = windowEnd(e);
+    // a handout of a track is only for the students of that track (or one who opened it before the school changed their track)
+    const ownTrack = e => { if (h.track && h.track !== e.track && !stateRow(e.id, h.id)) bad('This handout belongs to another track', 403); return e; };
+    if (!write) { const done = get("SELECT * FROM enrollments WHERE user_id=? AND program_id=? AND status='completed' ORDER BY id DESC", c.u.id, h.program_id); if (done && hasAccess(c.u.id, h.program_id)) return {h, prog, e: ownTrack(done), review: true}; }
+    const e = ownTrack(activeEnr(c.u.id, h.program_id)), w = windowEnd(e);
     if (write && w && todayISO() > w) bad(`Your ${LC(prog).window} days ended on ${w}. The handouts are closed.`, 403);
     return {h, prog, e, review: false};
   };
   const handoutView = (e, h, review) => {
     const s = LC({id: e.program_id}), rs = readState(e.id, h), st = stateRow(e.id, h.id), resp = responseOf(e.id, h.id);
     if (!review && rs.done_reading && st && !st.finished_at) run('UPDATE handout_state SET finished_at=? WHERE enrollment_id=? AND handout_id=?', now(), e.id, h.id);
-    const upto = review ? rs.sections.length : rs.reached, list = handoutsOfProgram(e.program_id), i = list.findIndex(x => x.id === h.id), next = list[i + 1];
+    const upto = review ? rs.sections.length : rs.reached, list = handoutsOfProgram(e.program_id, e.track || ''), i = list.findIndex(x => x.id === h.id), next = list[i + 1];
     const answered = Object.values(rs.ans);
     // what the blue band at the top of the handout shows: programme, course, session in the course, handout number
     const inMod = list.filter(x => x.module_id === h.module_id), pg = get('SELECT title FROM programs WHERE id=?', e.program_id);
     return {id: h.id, title: h.title, module_id: h.module_id, module_title: h.module_title, enrollment_id: e.id, review,
-      programme: pg ? pg.title : '', session: inMod.findIndex(x => x.id === h.id) + 1, sessions: inMod.length, number: i + 1,
+      programme: pg ? pg.title : '', session: inMod.findIndex(x => x.id === h.id) + 1, sessions: inMod.length, number: handoutNo(h, list),
       sections: rs.sections.slice(0, upto).map((b, k) => ({title: sectionTitle(b, k), body: b})), total_sections: rs.sections.length,
       waiting: review ? [] : rs.waiting.map(x => ({id: x.id, kind: x.kind, q: x.q, options: x.kind === 'choice' ? opts(x) : undefined, tried: rs.ans[x.id] ? rs.ans[x.id].tries : 0})),
       checkpoints: rs.cps.length, answered: answered.length,
@@ -157,12 +159,58 @@ export default function (r) {
       }
       const n = get('SELECT COUNT(*) n FROM quiz_attempts WHERE enrollment_id=? AND module_id=?', e.id, m.id).n;
       if (n >= max) bad(`You have used all ${max} attempts for this quiz. Ask your lecturer for another chance.`);
-      const pick = drawExam(pj(m.quiz, []), m.quiz_draw, shuffle);
+      const pick = drawForStudent(e, m, shuffle);
       const items = pick.map(q => ({q: String(q.q || ''), options: Array.isArray(q.options) ? shuffle(q.options.map(String)) : undefined, answer: q.answer}));
       const deadline = m.quiz_minutes > 0 ? Date.now() + m.quiz_minutes * 6e4 : 0;
       const id = Number(run('INSERT INTO quiz_sessions(enrollment_id,module_id,items,started,deadline) VALUES(?,?,?,?,?)', e.id, m.id, JSON.stringify(items), now(), deadline).lastInsertRowid);
       return {session_id: id, deadline, minutes: m.quiz_minutes, questions: items.map((q, i) => ({i, q: q.q, options: q.options}))};
     });
+  });
+
+  // ---------- the student's track, in a course taught in tracks (CWS 128) ----------
+  const setTrack = (e, code) => {
+    const m = trackModule(e.program_id), t = m && tracksOf(m.id).find(x => x.code === String(code || '')); if (!t) bad('Choose one of the tracks in the list');
+    run('UPDATE enrollments SET track=? WHERE id=?', t.code, e.id); return t;
+  };
+  r('POST', 'lc/track/:id', 'any', c => {
+    const e0 = get('SELECT * FROM enrollments WHERE id=? AND user_id=?', Number(c.p[0]), c.u.id); if (!e0) bad('Not found', 404);
+    const e = activeEnr(c.u.id, e0.program_id); if (e.id !== e0.id) bad('Not found', 404);
+    if (e.track && trackLocked(e)) bad('You have started your track. Ask the school if you need to change it.', 409);
+    const t = setTrack(e, c.b.code); logEvent(c.u, 'track', t.title, {ref: 'enr:' + e.id, ip: c.ip}); return {code: t.code, title: t.title};
+  });
+  r('POST', 'admin/enrollments/:id/track', ADMIN, c => {
+    const e = get('SELECT * FROM enrollments WHERE id=?', Number(c.p[0])); if (!e) bad('Not found', 404);
+    if (e.status === 'completed') bad('This student has graduated', 409);
+    const t = setTrack(e, c.b.code); audit(c.u.id, 'track', 'enr:' + e.id, t.title);
+    notify(get('SELECT id,name,email FROM users WHERE id=?', e.user_id), 'Your department track', `Your track is now ${t.title}. The answers and results you already have are kept.`, {text: 'Open my course', url: BASE + '/#dashboard'});
+    return {ok: true};
+  });
+
+  // ---------- files sent with an assignment that asks for them: private to the student and the staff of the programme ----------
+  r('PUT', 'lc/workfile/:id', 'any', async c => {
+    throttle('wf:' + c.u.id, 40, 3600e3);
+    const m = get('SELECT * FROM modules WHERE id=?', Number(c.p[0])); if (!m || c.u.role !== 'student') bad('Not found', 404);
+    const e = activeEnr(c.u.id, m.program_id), no = intOr(c.q.no, 1, 1, 6), a = assignmentsOf(m, get('SELECT * FROM programs WHERE id=?', m.program_id)).find(x => x.no === no);
+    if (!a || !a.files) bad('This assignment does not take files');
+    const waiting = () => get('SELECT COUNT(*) n FROM work_files WHERE enrollment_id=? AND module_id=? AND assignment_no=? AND submission_id IS NULL', e.id, m.id, no).n;
+    if (waiting() >= 12) bad('You can send up to 12 files with an assignment');
+    const file = `${e.id}-${rid(8)}`, dest = path.join(WORK, file);
+    await saveStream(c.req, dest, 10 * 1024 * 1024);
+    const t = sniff(dest); if (!t || waiting() >= 12) { fs.unlinkSync(dest); bad(t ? 'You can send up to 12 files with an assignment' : 'Please upload a PDF, JPG or PNG file'); }
+    let orig = 'file'; try { orig = decodeURIComponent(c.req.headers['x-filename'] || 'file'); } catch {}
+    orig = v(orig, 120) || 'file';
+    const id = Number(run('INSERT INTO work_files(enrollment_id,module_id,assignment_no,file,orig,mime,size,created) VALUES(?,?,?,?,?,?,?,?)', e.id, m.id, no, file, orig, t, fs.statSync(dest).size, now()).lastInsertRowid);
+    return {id, orig};
+  }, {raw: true});
+  const workFile = c => get('SELECT f.*,e.user_id,e.program_id FROM work_files f JOIN enrollments e ON e.id=f.enrollment_id WHERE f.id=?', Number(c.p[0])) || bad('Not found', 404);
+  r('GET', 'lc/workfile/:id', 'any', c => {
+    const x = workFile(c); if (!(x.user_id === c.u.id || (c.u.role !== 'student' && canProg(c.u, x.program_id)))) bad('Not found', 404);
+    const f = path.join(WORK, path.basename(x.file)); if (!fs.existsSync(f)) bad('File missing', 404);
+    return new Raw({type: {pdf: 'application/pdf', jpg: 'image/jpeg', png: 'image/png'}[x.mime] || 'application/octet-stream', stream: fs.createReadStream(f), headers: {'Content-Disposition': `inline; filename="${x.orig.replace(/[^\w.\- ]/g, '')}"`, 'Cache-Control': 'private, no-store'}});
+  });
+  r('DELETE', 'lc/workfile/:id', 'any', c => {
+    const x = workFile(c); if (x.user_id !== c.u.id) bad('Not found', 404); if (x.submission_id) bad('This file was already sent with your assignment', 409);
+    run('DELETE FROM work_files WHERE id=?', x.id); fs.unlink(path.join(WORK, path.basename(x.file)), () => {}); return {ok: true};
   });
 
   // ---------- the student: the reflection at the end of each course (a voice note, or written) ----------
@@ -256,10 +304,10 @@ export default function (r) {
   // a handout as the student reads it, but whole: every section open and each checkpoint where it falls, with its answer
   r('GET', 'staff/lc/handouts/:id/view', STAFF, c => {
     const h = handoutOr404(c), m = get('SELECT id,title,program_id,notes FROM modules WHERE id=?', h.module_id), p = get('SELECT id,title FROM programs WHERE id=?', m.program_id);
-    const list = handoutsOfProgram(m.program_id), i = list.findIndex(x => x.id === h.id), inMod = list.filter(x => x.module_id === h.module_id), s = LC({id: m.program_id});
+    const list = handoutsOfProgram(m.program_id, h.track || undefined), i = list.findIndex(x => x.id === h.id), inMod = list.filter(x => x.module_id === h.module_id), s = LC({id: m.program_id});
     const near = x => x ? {id: x.id, title: x.title} : null;
     return {id: h.id, title: h.title, body: h.body, reflect_q: h.reflect_q, module_id: m.id, module_title: m.title, programme: p.title, program_id: p.id,
-      session: inMod.findIndex(x => x.id === h.id) + 1, sessions: inMod.length, number: i + 1, default_q: s.reflect_q,
+      session: inMod.findIndex(x => x.id === h.id) + 1, sessions: inMod.length, number: handoutNo(h, list), default_q: s.reflect_q,
       sections: sectionsOf(h.body).map((b, k) => ({title: sectionTitle(b, k), body: b})),
       checkpoints: checkpointsOf(h.id).map(x => ({id: x.id, after: x.after, kind: x.kind, q: x.q, options: opts(x), answer: x.answer})),
       prev: near(list[i - 1]), next: near(list[i + 1])};

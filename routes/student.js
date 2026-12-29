@@ -11,12 +11,12 @@ import {donatePurposes} from './site.js';
 import {pageInfo, renderPage} from '../lib/pages.js';
 import {logEvent, logOnce} from '../lib/activity.js';
 import {autoApprove, sendReceived, alertAdmins, approve} from '../lib/admissions.js';
-import {examLive, instalmentsOn, firstPart, gradeOf, examOnlyGrade, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, moduleBlock, courseScore, assignmentsOf, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, paidUsd, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
+import {examLive, instalmentsOn, firstPart, gradeOf, examOnlyGrade, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, moduleBlock, courseScore, assignmentsOf, giveExtraDays, EXTRA_DAYS, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, paidUsd, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
 
 import {graduationStatus} from './academic.js';
 import {runsOn, upcomingRuns, findRun, runState, runLabel, todayISO, classesLine} from '../lib/runs.js';
 import {isOpen, closedError} from './waitlist.js';
-import {lcOn, courseChecks, quizGate, lcGuide, LC, windowEnd} from '../lib/checks.js';
+import {lcOn, courseChecks, quizGate, lcGuide, LC, windowEnd, tracksOf, trackModule, trackLocked} from '../lib/checks.js';
 const pg = q => { const l = intOr(q.limit, 30, 1, 100); return {limit: l, offset: intOr(q.page, 0, 0, 1e6) * l}; };
 
 export default function (r) {
@@ -157,6 +157,9 @@ export default function (r) {
         const wb = Object.fromEntries(all('SELECT module_id,MAX(score) b,COUNT(*) n,SUM(score IS NULL) pend FROM submissions WHERE enrollment_id=? GROUP BY module_id', e.id).map(x => [x.module_id, x]));
         const progRow = get('SELECT * FROM programs WHERE id=?', e.program_id), PASS = progRow.pass_mark;
         out.grading = progRow.grading; out.cert_kind = progRow.cert_kind; out.lc = lcOn(progRow);
+        const tm = out.lc && trackModule(e.program_id), tracks = tm ? tracksOf(tm.id) : [], mine = tracks.find(t => t.code === e.track);
+        if (tracks.length) out.track = {module_id: tm.id, code: mine ? mine.code : '', title: mine ? mine.title : '', locked: trackLocked(e), options: tracks.map(t => ({code: t.code, title: t.title}))};
+        if (e.status === 'active' && EXTRA_DAYS[e.title] && !e.extra_days && out.run.state === 'open' && out.run.days_left <= 7) out.extra = EXTRA_DAYS[e.title];
         out.modules = all('SELECT * FROM modules WHERE program_id=? ORDER BY pos', e.program_id).map(m => {
           const cs = courseScore(e.id, m, progRow);
           return {
@@ -164,7 +167,7 @@ export default function (r) {
             quiz: examLive(m) && !(m.quiz_draw || m.quiz_minutes) ? quizForStudent(m.quiz) : [], timed: !!(m.quiz_draw || m.quiz_minutes), quiz_minutes: m.quiz_minutes || 0, quiz_count: examLive(m) ? Math.min(m.quiz_draw || 1e9, quizForStudent(m.quiz).length) : 0,
             quiz_locked: e.status === 'active' ? quizGate(e, m, progRow) : '', lc: out.lc ? courseChecks(e, m) : null, needs_work: cs.items.length ? 1 : 0, test_ready: examLive(m), pass_mark: PASS, audio: !!m.audio_url, done: done.has(m.id),
             block: e.status === 'active' && !done.has(m.id) ? moduleBlock(e, m, progRow) : '', quiz_best: cs.exam_pct, quiz_tries: cs.exam_tries, exam_marks: cs.exam, exam_max: cs.exam_max,
-            assignments: cs.items.map(x => ({no: x.no, title: x.title, brief: x.brief, marks: x.marks, best: x.best, pending: x.pending, tries: x.tries})),
+            assignments: cs.items.map(x => ({no: x.no, title: x.title, brief: x.brief + (mine && tm.id === m.id && mine.task ? `\n\n**Your track task (${mine.title}).** ${mine.task}` : ''), marks: x.marks, out_of: x.out_of, files: x.files ? all('SELECT id,orig FROM work_files WHERE enrollment_id=? AND module_id=? AND assignment_no=? AND submission_id IS NULL ORDER BY id', e.id, m.id, x.no) : undefined, best: x.best, pending: x.pending, tries: x.tries})),
             score: {total: cs.total, max: cs.max, pct: cs.pct, assignments: cs.assignments, assignments_max: cs.assignments_max},
             work_best: cs.items.length ? cs.assignments : null, work_pending: cs.items.reduce((t, x) => t + x.pending, 0), work_n: cs.items.reduce((t, x) => t + x.tries, 0)};
         });
@@ -287,7 +290,16 @@ export default function (r) {
     const body = v(c.b.body, 8000); if (body.length < 2) bad('Write your answer first');
     if (get('SELECT COUNT(*) AS n FROM submissions WHERE enrollment_id=? AND module_id=? AND assignment_no=? AND score IS NULL', e.id, m.id, no).n >= 1) bad('Please wait until your earlier work is graded');
     const cap = intOr(setting('assignment_attempts', '3'), 3, 1, 20); if (get('SELECT COUNT(*) AS n FROM submissions WHERE enrollment_id=? AND module_id=? AND assignment_no=?', e.id, m.id, no).n >= cap) bad(`You have used all ${cap} submissions for this assignment. Ask your lecturer.`);
-    run('INSERT INTO submissions(enrollment_id,module_id,body,assignment_no) VALUES(?,?,?,?)', e.id, m.id, body, no); logEvent(c.u, 'assignment_submit', `${m.title}, assignment ${no}`, {ref: 'module:' + m.id, ip: c.ip}); return {ok: true};
+    const mine = "enrollment_id=? AND module_id=? AND assignment_no=? AND submission_id IS NULL";
+    if (asg.find(x => x.no === no).files && !get('SELECT 1 AS ok FROM work_files WHERE ' + mine + ' LIMIT 1', e.id, m.id, no)) bad('Upload your files first. This assignment needs them.');
+    tx(() => { const sid = Number(run('INSERT INTO submissions(enrollment_id,module_id,body,assignment_no) VALUES(?,?,?,?)', e.id, m.id, body, no).lastInsertRowid); run('UPDATE work_files SET submission_id=? WHERE ' + mine, sid, e.id, m.id, no); }); logEvent(c.u, 'assignment_submit', `${m.title}, assignment ${no}`, {ref: 'module:' + m.id, ip: c.ip}); return {ok: true};
+  });
+  // extra days at the end of the intake, for any student who asks (the programmes in EXTRA_DAYS), once
+  r('POST', 'learn/extra-days/:id', 'any', c => {
+    const e = get('SELECT e.*,p.title FROM enrollments e JOIN programs p ON p.id=e.program_id WHERE e.id=? AND e.user_id=?', Number(c.p[0]), c.u.id); if (!e) bad('Not found', 404);
+    const s = runState(e); if (e.status !== 'active' || s.state === 'ended') bad('Your intake has ended. Write to the school and ask for your extra days.', 409);
+    if (s.state === 'open' && s.days_left > 7) bad('You can ask for extra days in the last 7 days of your intake.', 409);
+    const g = giveExtraDays(e, e.title); logEvent(c.u, 'extra_days', `${e.title}: ${g.days} days, to ${g.end}`, {ref: 'enr:' + e.id, ip: c.ip}); return g;
   });
   r('GET', 'learn/transcript', 'any', c => transcriptData(c.u.id));
   r('GET', 'learn/certificate/:id', 'any', c => {

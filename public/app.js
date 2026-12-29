@@ -392,6 +392,7 @@ ${c.status === 'active' && !m.done ? (m.block ? '' : `<div class="finish"><p><b>
 ${runLine(c)}
 ${c.status === 'completed' ? `<div class="note">You have graduated. All your materials stay open to you. ${c.cert && c.cert.status === 'valid' ? `<a href="#certificate/${c.id}">View your certificate</a>` : ''}</div>` : (c.done === c.total && c.total ? '<div class="note">All courses are done. Your certificate is issued once the school confirms your results.</div>' : '')}
 ${c.cert && c.cert.status === 'denied' ? `<div class="note err">Certificate not issued: ${esc(c.cert.reason)}</div>` : ''}
+${trackCard(c)}${c.extra ? `<div class="note"><b>Need more time?</b> You can add ${c.extra} extra days to this intake, once. <button class="btn alt sm" data-act="extradaysme" data-id="${c.id}" data-n="${c.extra}">Add ${c.extra} days</button></div>` : ''}
 <div id="howto"></div>
 <h2 class="pathhead">Your courses</h2>
 <ol class="path">${c.modules.map((m, i) => `${m.term && (i === 0 || c.modules[i - 1].term !== m.term) ? `<li class="term">${esc(m.term)}</li>` : ''}<li class="step ${m.done ? 'done' : m === cur ? 'now' : 'later'}" id="m${m.id}"><details class="mod" data-id="${m.id}" ${m.id === openId ? 'open' : ''}><summary><span class="dot" aria-hidden="true">${m.done ? '&#10003;' : m.pos}</span><span class="st"><b>${esc(m.title)}</b><small>${esc(stepNote(m, c, cur))}</small></span></summary><div class="in">${inner(m)}</div></details></li>`).join('')}</ol>
@@ -399,6 +400,14 @@ ${g ? `<section class="card grad"><h2>Before you graduate</h2>${g.graduated ? '<
 <p class="small plinks"><a href="#transcript">Transcript</a>${c.status === 'active' && c.modules.some(m => !m.done && m.test_ready) ? ` <span class="sep">|</span> <button class="linkbtn" data-act="defer" data-id="${c.id}">Ask for more time on an exam</button>` : ''}${(c.deferments || []).length ? `<br>${c.deferments.map(x => esc(x.course) + ': ' + esc(x.status) + (x.new_date ? ' until ' + fdate(x.new_date) : '')).join('; ')}` : ''}</p>`);
   if (focus) { const el = document.getElementById('m' + focus); if (el) el.scrollIntoView({block: 'start'}); }
 };
+// a course taught in tracks: the student chooses their department's track once, before the track's first handout is opened
+const trackCard = c => {
+  const t = c.track; if (!t) return '';
+  if (c.status !== 'active' || (t.code && t.locked)) return t.code ? `<p class="small"><b>Your track:</b> ${esc(t.title)}</p>` : '';
+  return `<form class="card" data-form="track"><h3>${t.code ? 'Your department track' : 'Choose your department track'}</h3><p class="small">In CWS 128 you study six shared handouts and the handouts of one department. Choose the department you serve in. You can change it until you open the first handout of your track.</p><input type="hidden" name="id" value="${c.id}"><label for="trackpick">Track</label><select id="trackpick" name="code" required><option value="">Choose a track</option>${t.options.map(o => `<option value="${esc(o.code)}" ${o.code === t.code ? 'selected' : ''}>${esc(o.title)}</option>`).join('')}</select><p><button class="btn ${t.code ? 'alt' : ''}">Save my track</button></p></form>`;
+};
+F.track = async d => { const r = await api('lc/track/' + d.id, 'POST', {code: d.code}); toast('Your track is ' + r.title + '.'); render(true); };
+A.extradaysme = async t => { if (!confirm(`Add ${t.dataset.n} days to the end of your intake? You can do this once.`)) return; try { const r = await api('learn/extra-days/' + t.dataset.id, 'POST', {}); toast(`Done. Your intake now ends on ${fdate(r.end)}.`); render(true); } catch (x) { toast(x.message, true); } };
 A.watch = t => { t.closest('.in').querySelector('.vbox').innerHTML = `<div class="video"><iframe src="${esc(t.dataset.src)}" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Lecture video"></iframe></div>`; t.hidden = true; };
 const findMod = id => { for (const c of ST.courses || []) for (const m of c.modules || []) if (m.id == id) return m; };
 const gradeWord = p => p >= 80 ? 'Distinction' : p >= 70 ? 'Credit' : p >= 60 ? 'Pass' : 'Below pass';
@@ -423,7 +432,16 @@ F.quiz = async (d, f) => {
   const msg = exam ? `You scored ${r.pct}% (${(r.grade && r.grade.letter) || gradeWord(r.pct)}). Your result is recorded.` : `You scored ${r.pct}%, which is ${r.marks} out of ${r.max} marks.${r.wrong && r.wrong.length ? ' Questions to review: ' + r.wrong.join(', ') + '.' : ''} ${r.left} attempt${r.left == 1 ? '' : 's'} left.`;
   toast(msg, false); await render(true);
 };
-A.work = t => { const m = findMod(t.dataset.id), a = m.assignments.find(x => x.no == (t.dataset.no || 1)) || m.assignments[0]; modal(`${m.title}: assignment ${a.no}`, `<form data-form="work"><input type="hidden" name="module_id" value="${m.id}"><input type="hidden" name="assignment_no" value="${a.no}"><p><b>${esc(a.title)}</b> (${a.marks} marks)</p>${md(a.brief)}${fld('body', 'Your answer', {area: 1, rows: 9, req: 1})}<p><button class="btn">Send my answer</button></p></form>`); };
+A.work = t => { const m = findMod(t.dataset.id), a = m.assignments.find(x => x.no == (t.dataset.no || 1)) || m.assignments[0]; modal(`${m.title}: assignment ${a.no}`, `<form data-form="work"><input type="hidden" name="module_id" value="${m.id}"><input type="hidden" name="assignment_no" value="${a.no}"><p><b>${esc(a.title)}</b> (${a.marks} marks)</p>${md(a.brief)}${a.files ? `<label for="wfup">Your files (PDF, JPG or PNG, up to 10 MB each, 12 files at most)</label><input id="wfup" type="file" data-workfile="${m.id}" data-no="${a.no}" accept=".pdf,.jpg,.jpeg,.png"><ul id="wflist" class="small">${a.files.map(wfRow).join('')}</ul>` : ''}${fld('body', a.files ? 'A short note to your tutor, or the text of your work' : 'Your answer', {area: 1, rows: a.files ? 6 : 9, req: 1})}<p><button class="btn">Send my answer</button></p></form>`); };
+const wfRow = f => `<li><a href="/api/lc/workfile/${f.id}" target="_blank" rel="noopener">${esc(f.orig)}</a> <button type="button" class="linkbtn" data-act="wfdel" data-id="${f.id}">Remove</button></li>`;
+const wfAsg = id => { for (const c of ST.courses || []) for (const m of c.modules || []) for (const a of m.assignments || []) if (a.files && a.files.some(f => f.id == id)) return a; };
+A.wfdel = async t => { await api('lc/workfile/' + t.dataset.id, 'DELETE'); const a = wfAsg(t.dataset.id); if (a) a.files = a.files.filter(f => f.id != t.dataset.id); t.closest('li').remove(); };
+document.addEventListener('change', async e => {
+  const i = e.target.closest('input[data-workfile]'); if (!i || !i.files[0]) return; i.disabled = true;
+  try { const r = await api(`lc/workfile/${i.dataset.workfile}?no=${i.dataset.no}`, 'PUT', i.files[0]); const a = findMod(i.dataset.workfile).assignments.find(x => x.no == i.dataset.no); a.files.push(r); $('#wflist').insertAdjacentHTML('beforeend', wfRow(r)); toast('File uploaded.'); }
+  catch (x) { toast(x.message, true); }
+  i.disabled = false; i.value = '';
+});
 F.work = async d => { await api('learn/submit', 'POST', {module_id: +d.module_id, assignment_no: +d.assignment_no || 1, body: d.body}); closeModal(); toast('Submitted. Your lecturer will grade it online.'); render(true); };
 // handouts open inside the page and cannot be downloaded; the student's name is printed faintly across the page
 A.read = async t => {
