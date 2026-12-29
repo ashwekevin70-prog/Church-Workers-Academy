@@ -1,0 +1,722 @@
+# CWS 128 quiz bank, from the Google Doc "CWS 128 Course Quiz: Track L Security and Safety Question Bank".
+# Same layout as the other banks: "number answer-letter question" (a star marks a scenario question), then its choices.
+
+@group: Handout L1
+
+1 D According to Ezekiel 33:6, what happens if the watchman sees the sword come and does not blow the trumpet?
+A God will hold the people alone guilty and free the watchman from all blame
+B God will move the watchman to another wall and set a new man in his place
+C The watchman will lose his post, but no one will be held to account for blood
+D God will require the blood of those taken at the watchman's hand
+
+2 B What does the Hebrew word tsopheh, used for the watchman in Ezekiel 33, describe?
+A A soldier who fights at the very front of the army line
+B A lookout who keeps watch and peers into the distance
+C A priest who offers the evening sacrifice at the altar
+D A gatekeeper who keeps the keys and opens the doors
+
+3 C What does Nehemiah 4:17 say the builders on the wall did?
+A They stopped building each evening and went out to fight the enemies outside
+B Half of them built on the wall while the other half slept inside the city
+C With one hand they wrought in the work and with the other hand held a weapon
+D They laid their weapons aside and left the guarding to a separate army
+
+4 D How does Pastor Kevin Ashwe state the purpose of the security department in Trained to Serve?
+A To decide who may become a member of the Church so that order is kept in God's house
+B To guard the building and its property first, so that nothing is ever lost or broken
+C To show members who is in charge so that people obey the workers in God's house
+D To protect lives and property in God's house so that worship goes on in peace
+
+5 B Which three errors does Handout L1 warn the security department against?
+A Lateness, loud talking and poor dressing
+B Carelessness, harshness and self-reliance
+C Slowness, softness and over-friendliness
+D Kindness, patience and courtesy to visitors
+
+6 D What are the Six Movements of the Watch, in order?
+A Prepare, Pray, Sound, Watch, Act on your own, Report and forget
+B Watch, Pray, Prepare, Act at once, Sound later, Record and rest
+C Greet, Search, Question, Remove, Report, Record and review
+D Pray, Prepare, Watch, Sound, Act within your limits, Record and review
+
+7 C In Pastor Kevin Ashwe's numbered radio codes, what does Code 4 mean?
+A Fire hazard
+B Lost property
+C Missing child
+D Suspicious bag
+
+8 A In what order does the security team prepare before a service in Track L?
+A Sign in, prayer, a 5 to 10 minute briefing, the 5-minute sweep, then posts taken
+B Prayer, posts taken, a 5 to 10 minute briefing, then sign in once the service starts
+C The 5-minute sweep, sign in, posts taken, then prayer only before big programmes
+D Sign in, posts taken, the sweep after the sermon, then a short prayer at the close
+
+9 C What rule does Pastor Kevin Ashwe's training tenet give about sharing security information?
+A Share information with every worker who asks
+B Share information only once the service is over
+C Share information upwards, not sideways
+D Share information in the department group first
+
+10 A True or false: A security officer never opens a visitor's bag without consent; a bag check is a polite request, and a refusal is reported, not forced.
+A True
+B False
+
+11 B* At the main gate an officer notices the same car drive slowly past the Church three times during the sermon. What should the officer do?
+A Leave the gate, run out to stop the car, and question the driver about why he keeps passing the Church
+B Report plainly to the hub or team leader what was seen, keep watching, and leave the decision to the Head of Security
+C Say nothing to anyone, since the car never entered the compound and no rule has been broken by the driver
+D Go inside and tell the ushers at once, so that they can warn the whole congregation to watch for the car after the service
+
+12 A* After a service, a fellow security worker posts a photograph and description of a man who was escorted out, in the department WhatsApp group. What does Handout L1 teach?
+A This breaks confidentiality; incidents go upwards to the Head and into the incident record only, so the post should be removed and the Head told
+B This is good practice; every worker on the team should know exactly whom to watch, so the post should stay up until the next service has ended
+C This is acceptable; the man's name was not written, so the post may stay as long as the photograph is kept small and clear
+D This is helpful; incidents should reach every worker and the Church members' group as well, so the post should be forwarded there too
+
+13 A* An officer at the front doors feels uneasy about a man who has asked twice where the offices are. What is the right response?
+A Report what was seen, say honestly that there is an unease, and ask for someone to watch with the officer, without accusing the man
+B Stop the man at the doors, tell him he cannot go further, and search his bag to see whether he is carrying anything dangerous today
+C Follow the man closely around the hall until he leaves, and ask him plainly why he keeps asking where the offices are
+D Ignore the feeling, since feelings have no place in security, and carry on watching the doors as if nothing had happened
+
+14 B* In the car park a man becomes violent and threatens a member's life, and no leader can be reached at once. What should the worker who sees it do?
+A Wait for the Head of Security to arrive before calling anyone, and keep the member calm meanwhile
+B Call the emergency services at once as the one caller, keep people away and not fight or chase
+C Step in and fight the man to protect the member, then hold him down until the police come
+D Ask several workers to call the police at the same time, so that help is sure to come quickly
+
+15 C* A Church of about 60 members has no security department and asks a worker to help start one. What does Handout L1 teach for a very small Church?
+A Wait until the Church has grown to about 500 members, then appoint a full security department with a head, an assistant and team leaders
+B Hire armed guards from a private company first, and let them cover security, parking and first aid until the Church grows larger
+C Two or three trained people cover security, parking and first aid together, at least two on duty, with a fire extinguisher and first aid box in place first
+D One trusted person holds every key and covers security, parking and first aid alone, with the Pastor checking the doors and gates before each service begins
+
+@group: Handout L2
+
+16 D According to Nehemiah 4:11, what did the enemies' plan depend on?
+A Numbers: they said they would wait until their army was far larger than the builders
+B Bribery: they said they would pay the builders to leave the wall and return to their homes
+C Weather: they said they would wait for the rains, when the builders could not work on the wall
+D Surprise: they said the builders would not know or see until the enemies came among them
+
+17 C What does Nehemiah 4:15 show about how the enemies' plan was defeated?
+A When the builders went out and won a great battle outside the gates, the enemies fled in fear
+B When the king of Persia sent his army against them, the enemies gave up their counsel and fled
+C When the enemies heard that it was known unto the builders, God brought their counsel to nought
+D When the builders left the wall and hid in their houses, the enemies found nothing left to attack
+
+18 D What does Nehemiah 13:4-9 teach a security department?
+A Only enemies outside the wall are a real danger, as when Sanballat mocked the builders
+B Priests should keep the keys of every room alone, as when Eliashib kept the chambers
+C Empty chambers in the house should be given to trusted friends, as when Eliashib made room for Tobiah
+D Some threats come from inside, as when Eliashib gave Tobiah a chamber in the house of God
+
+19 C What does the Greek word akeraios, translated harmless in Matthew 10:16, mean?
+A Quick and strong, always ready for battle
+B Silent and hidden, never seen by others
+C Unmixed and pure, without guile or harm
+D Wise and careful, always planning ahead
+
+20 B Under which five headings does Pastor Kevin Ashwe teach every threat?
+A Main gate, side doors, car park, main hall and the children's wing, with a leader for each
+B Likely scenarios, warning signs, prevention measures, immediate response and post-incident follow-up
+C Who was involved, what happened, when it happened, where it happened and why it happened
+D Prayer cover, fasting days, watch posts, warning codes and waiting for the Head to decide
+
+21 A Which Hebrew word links the prudent man of Proverbs 22:3 with the serpent of Genesis 3:1?
+A Arum, meaning prudent or subtil
+B Shamar, meaning to keep or guard
+C Shoer, meaning a gatekeeper
+D Mishmar, meaning a watch post
+
+22 C What rule does Pastor Kevin Ashwe's Trained to Serve give for a crowd pressing at a gate?
+A Lock the gate until the crowd calms; if pressure builds, call more workers to hold the line
+B Push the crowd back with a line of workers; if pressure builds, close the gate for a while
+C Never lock people in a crush; if pressure builds, open the way wider rather than resisting
+D Let only members in at the gate; if pressure builds, turn the visitors away to another day
+
+23 C Which rule from Pastor Kevin Ashwe's Job Description Manual closes many insider gaps at once?
+A Always give every key to the most senior worker so that only one person holds access
+B Let trusted workers handle money alone so that the counting is done more quickly
+C Always use two unrelated adults wherever money or children are involved
+D Ask the Pastor to count the offering personally after every service on Sunday
+
+24 C How should a threat that is unlikely but very serious, such as a fire or a missing child, be treated?
+A It is ignored for now, because something so unlikely will probably never happen
+B It is left to the fire service and the police alone, because they are trained for it
+C It is planned for and drilled, because there is no time to think when it happens
+D It is discussed only after it happens once, because planning ahead creates fear
+
+25 B True or false: According to Handout L2, a visitor's old clothes or accent is a warning sign that should be reported to the hub.
+A True
+B False
+
+26 C* In the car park a member shows a security officer a message from a new number that claims to be the Pastor and urgently asks members to send money. What should the officer do?
+A Tell the member to send the money quickly, since the message says the Pastor asked, and then tell the other workers about it after the service
+B Forward the message to every member of the Church at once so that they all know about it, and ask them to pray against the person who sent it
+C Advise the member not to send anything, report it at once to the Head of Security, who consults the Pastor, and point the member to the Church's official channels
+D Call the number back from the officer's own phone, argue hard with the person who sent it, and threaten to report them to the police unless the messages stop at once
+
+27 A* A stranger at the gate says he is from a government office and must inspect the building at once, during the service. What is the right response?
+A Greet him politely, hold him at the gate and call the Head of Security, without letting him in or arguing
+B Let him in at once and take him round the building, since an official must never be kept waiting at a gate
+C Order him to leave the compound at once and tell him to come back on a weekday when there is no service
+D Take him straight to the offices and the counting room, and ask the counters to show him what he needs
+
+28 D* After a service a member asks an officer, "Is it true there was a robbery here last week?" What does Handout L2 teach the officer to say?
+A Tell them the full story of what happened, so that the member knows the truth and can warn their family and friends to be careful when they come to Church
+B Deny that anything ever happened at the Church, so that the member is not afraid, and change the subject to the next programme coming up
+C Tell them to ask the other workers on duty for the details, since the ushers and the greeters will know more about it than the security team
+D Thank them, explain that such matters are handled by the Pastor and Security and are not the officer's to share, and reassure them they are safe to worship
+
+29 A* Last year the main gate came under heavy crowd pressure at the annual convention, and this year's convention is coming. What should the Head of Security do?
+A Review the threat in the register, plan extra posts, open a second gate early, prepare the overflow and drill the calm line, never locking the gate on the crowd
+B Plan to lock the main gate as soon as the hall is full, so that the crowd cannot press inside, and ask the people left outside to go home quietly
+C Do nothing new, since last year's convention went well in the end, and simply post the same number of officers at the main gate as before
+D Hand the gate over to the ushers for the convention, since crowds are their work, and keep the security team inside the hall with the Pastor
+
+30 D* A long-serving worker says, "Nothing ever happens here. We don't need a car park rover at the night vigil." How does Handout L2 answer?
+A The worker is right, since night vigils are always quiet and full of prayer; risk falls at night, so the rover can rest and the lights can go off
+B The rover is needed only at big programmes; a small vigil draws no attention at night, so one officer at the gate is enough for the whole compound
+C The worker should be removed from the department at once; anyone who doubts the rota must not serve, so the Head should replace them before the next vigil begins
+D Like Laish, which dwelt careless and fell, a Church that feels secure is not always secure; risk rises at night, so patrols in pairs and lighting are kept
+
+@group: Handout L3
+
+31 B According to Nehemiah 7:2, why did Nehemiah give Hanani charge over Jerusalem?
+A Because he was the strongest man among all the builders
+B Because he was a faithful man, and feared God above many
+C Because he had built the largest part of the wall himself
+D Because the people chose him by casting lots at the gate
+
+32 D In 2 Samuel 18:24-26, what do the Hebrew words tsopheh and shoer name?
+A The king who sits between the gates, and the runner who brings the tidings
+B The captain of the host who leads, and the armour bearer who walks beside him
+C The priest who stands at the altar, and the singer who sings in the court
+D The watchman who looks out from the roof, and the porter who keeps the gate
+
+33 B What lesson does Handout L3 draw from Ahimaaz's answer, "I saw a great tumult, but I knew not what it was" (2 Samuel 18:29)?
+A The first runner to arrive always brings the best report, so speed matters most
+B A report must bring clear facts to the one who decides, not a vague impression
+C A watchman should keep bad news away from the king until the danger has passed
+D Reports should be shouted aloud so that everyone at the gate hears them at once
+
+34 A What does "as well the small as the great... for every gate" (1 Chronicles 26:13) teach about a security rota?
+A The rota is fair to senior and new officers alike, and every gate has a name
+B Senior officers are always given the easiest posts, and new ones take the rest
+C Only the great and experienced may guard the gates, and new officers only watch
+D The rota changes every week by lot, and some gates may be left without a name
+
+35 D What is the settled chain of command for the security team in Track L?
+A Head of Protocol, Head Usher, Pastor, Head of Security, Team Leaders, Post Leaders, Officers
+B Head of Security, Pastor, Team Leaders, Assistant Head, Communication Hub, Post Leaders, Officers
+C Pastor, Team Leaders, Communication Hub, Head of Security, Assistant Head, Section Leaders, Officers
+D Pastor, Head of Security, Assistant Head, Team Leaders, Section Leaders in larger Churches, Post Leaders, Officers
+
+36 A In the settled structure, who keeps the key register, the rota and the department's records?
+A The Assistant Head of Security
+B The Communication Hub Officer
+C The Team Leader on duty
+D The Church administrator
+
+37 A In Pastor Kevin Ashwe's numbered radio codes, what does Code 5 mean?
+A Police assistance required
+B A fire hazard
+C A medical emergency
+D A suspicious person
+
+38 D According to Pastor Kevin Ashwe's security manual, how many officers does a small Church (under 150) need per service, and how are they placed?
+A About twenty: a full unit at each post, with a section leader over every unit
+B About two: one at the main gate and one who covers every other post alone
+C About twelve: eight exterior and four interior, with nobody needed at the children's wing
+D About six: two exterior, two interior, one at the hub and one at the children's wing
+
+39 C Which of Pastor Kevin Ashwe's requirements must a person meet before being considered for the security team?
+A Having served before in the police, the army or a private guard firm
+B Being the tallest and strongest member available for the post
+C Already being known as a faithful worker in another department
+D Having been a member of the Church for at least ten years
+
+40 A True or false: When a person refuses a bag check, the security officer reports the refusal and does not check the bag by force.
+A True
+B False
+
+41 A* Officer Uche at G2 sees a man walk slowly round the car park twice, looking into the windows of parked cars. What should Uche do?
+A Radio the hub at once with the post, a short description and what the man did, marking any opinion as opinion
+B Leave the gate and follow the man round the car park alone, so as to catch him in the act before he escapes
+C Wait until the man actually opens a car door before saying anything, so that no innocent visitor is wrongly accused
+D Post a photograph of the man in the workers' WhatsApp group, so that every officer on duty knows his face
+
+42 B* During the sermon a man stands and keeps shouting, but he is not violent. A new interior officer wants to take him outside at once. What does Handout L3 teach?
+A Remove him at once by force before the Pastor notices, and tell the Team Leader and the head usher afterwards
+B Stay calm and close with the head usher, tell the Team Leader, and remove him only when the Pastor or Protocol decides
+C Ignore him until the service ends, whatever happens, and then ask the Pastor whether he should come back again
+D Ask the people sitting near him to tell him to sit down, and then stand at the back of the hall so that he can see Security watching
+
+43 A* At the gate a member asks Officer Ada which car a certain woman came in, and who came with her. How should Ada answer?
+A Kindly say that duty matters cannot be shared, and offer to take the request to the Head of Security
+B Tell the member what was seen at the gate, since everyone in the Church is one family with nothing to hide
+C Promise to find out quietly from the gate log, and send the details to the member by text later
+D Show the member the camera footage on a personal phone, so that the member can see the car
+
+44 B* On Sunday morning the Head of Security is ill, and the officers arriving ask who is in charge. What should already be in place?
+A The oldest officer present takes charge by custom, since no leader was named
+B The Assistant Head stands in fully as the named duty leader for the service
+C Each Team Leader runs their own posts that day without any one duty leader
+D The Pastor leaves the pulpit to lead the security team until the Head is well
+
+45 A* Kemi at the hub sends an instruction to P2 and hears no reply. What should Kemi do?
+A Assume nothing, call P2 again and, if there is still no answer, send the Team Leader to check
+B Take the silence as agreement and move on to the next message, since P2 must have heard it
+C Leave the hub at once and go to P2 to look for the officer, taking the radio along
+D Announce the officer's name over the public address so that the officer returns to the radio
+
+@group: Handout L4
+
+46 B Which two blessings does Psalm 147:13 join together?
+A He has made the walls of the city high, and he has filled its barns with plenty of corn
+B He hath strengthened the bars of thy gates, and he hath blessed thy children within thee
+C He has broken down the gates of the enemy, and he has scattered their armies far away
+D He has set a watchman on every tower, and he has given the porters strength to keep the gate
+
+47 B According to Nehemiah 13:19, why did Nehemiah set some of his servants at the gates?
+A That the merchants might sell their ware more safely in the city
+B That there should no burden be brought in on the sabbath day
+C That the king's tribute might be gathered at the gates each week
+D That the gates might be opened early every morning for the people
+
+48 A In Nehemiah 13:22, what did the Levites do before they came to keep the gates?
+A They cleansed themselves, so as to sanctify the sabbath day
+B They took up swords and spears, so as to drive off the merchants
+C They counted the merchants outside, so as to report them to the king
+D They repaired the bars and locks, so as to keep the gates shut fast
+
+49 D What lesson does Handout L4 draw from John 10:1 for the perimeter?
+A Watch only the main gate, because a thief always comes in through the front door
+B Keep the door shut to every stranger, because no stranger may enter the fold
+C Leave the walls unwatched, because the sheep themselves will cry out at a thief
+D Watch the other ways in, because the thief climbs up some other way than the door
+
+50 B What does Handout L4 learn from Rhoda in Acts 12:13-16?
+A The gate officer opens the gate at once to anyone whose voice the officer knows and trusts
+B The gate officer stays at the gate and uses the radio, instead of leaving the gate to carry news
+C The gate officer never believes any report from the gate until the Pastor has seen it in person
+D The gate officer goes inside to join the prayer meeting whenever someone knocks at the gate at night
+
+51 D Which state of a gate means it is shut and bolted on the inside, can be opened at once from inside, and is kept in sight by an officer?
+A Locked for the service
+B Open and staffed
+C Barred and chained
+D Closed and watched
+
+52 B How often does Track L teach that the perimeter and car park are patrolled during a service?
+A Once at the start and once at the close of every service
+B Every 20 to 30 minutes, with the times and direction varied
+C Every two hours, at the same times and by the same route
+D Only when a member or an usher reports a problem outside
+
+53 B When may a Church gate be padlocked or locked with a key?
+A Whenever the sermon begins, so that no one can leave the hall before the close
+B Only after the closing sweep, when everyone is out, or when the compound is empty
+C Whenever the gate officer needs a short break and no relief officer has come to the post yet
+D Whenever a large crowd is pressing hard at the gate and the hall is already full
+
+54 D What standard does Pastor Kevin Ashwe's Job Description Manual give for the Car Park Attendant?
+A Strict in a dark uniform. Quick to act. Tows any wrongly parked car. Collects a parking fee.
+B Firm in plain clothes. Fast. Moves the cars personally. Keeps all drivers' keys.
+C Friendly in a dark jacket. Relaxed. Argues firmly when needed. Asks for a small fee.
+D Courteous in a visible vest. Patient. No arguments with drivers. Never demands money.
+
+55 B True or false: A side door or fire exit may be chained during the service if a worker is worried that strangers might come in.
+A True
+B False
+
+56 B* At a big programme the Head has asked for polite bag checks. A visitor at G1 refuses to open her bag. What should the woman officer do?
+A Hold her kindly at the gate until she agrees to open the bag, and then tell the hub what was found inside it
+B Say kindly that it is fine, not block or touch her, and tell the hub at once with a short description
+C Take the bag from her gently, look inside it quickly, and give it back with a word of thanks
+D Send her home politely, tell her not to come back with the bag, and write her name in the record
+
+57 C* During the sweep the rover finds a side door of the hall chained by a worker "to stop people coming in". What should the rover do?
+A Leave the door chained, since the worker meant well, and tell the Team Leader after the service so that the matter can be discussed
+B Replace the chain with a strong padlock, which is safer, keep the key safely at the hub and tell the Team Leader that the door is now locked
+C Explain kindly that exits are never chained during services, close it so it opens from inside, keep it watched and tell the Team Leader
+D Take the chain off and leave the door wide open with nobody watching it, so that people can come and go freely during the service
+
+58 D* A stranger at the gate asks Officer Emeka which car is the Pastor's and when the Pastor usually arrives. What should Emeka do?
+A Point out the Pastor's car, give the usual arrival time, and invite the stranger to wait near the car for the Pastor
+B Give the usual arrival time, since it is no secret, and ask the stranger to come back at the close of the service
+C Ask the stranger to wait in the Pastor's reserved space, and tell the hub only if they are still there after the service
+D Say he cannot help with that, offer to pass a message, and tell the hub at once with a short description
+
+59 A* During the sermon Musa, the car park rover, sees a man going from car to car and trying the doors. What should Musa do?
+A Not confront him alone, send Code 2 to the hub with a description, and keep him in sight from a safe distance
+B Chase the man out of the compound at once, then send Code 2 to the hub once he has run out through the gate
+C Go into the hall to find the owners of the cars, and ask them to come out quickly to check their cars
+D Wait until the service is over to tell anyone, so that the sermon is not disturbed by the radio
+
+60 B* At the close of the service drivers start their engines while families with small children are walking across the car park. What does the settled rule require?
+A Vehicles before people: let the cars leave first so the car park clears, then let the families walk out together
+B People before vehicles: hold the cars, let pedestrians out along the path first, then release the cars zone by zone
+C Families last: ask them to wait inside the hall until every car has gone, then open the main gate for them to walk out
+D Everyone together: let people and cars move at once, and trust every driver to watch out for the children
+
+@group: Handout L5
+
+61 A In Ezra 8:21, for which three things did Ezra seek of God "a right way"?
+A For the people, for their little ones and for all their substance
+B For the priests, for the Levites and for all the singers
+C For the king, for his counsellors and for all his mighty princes
+D For the walls, for the gates and for all the vessels of the temple
+
+62 C In 2 Kings 11:8, what did Jehoiada command the guard to do as the king moved?
+A Wait in the temple court until the king called for them
+B Go before the king and clear the streets of the city
+C Be with the king as he went out and as he came in
+D Follow the king at a distance so that none saw them
+
+63 C What does Handout L5 teach about the weapons of Jehoiada's guard for a Church security team today?
+A Volunteer officers may carry weapons at large services, but they use them only to warn
+B Volunteer officers carry sticks but no other weapons, and use them to keep the crowd back
+C Volunteer officers carry no weapons and use force only as a last resort to protect life
+D Each volunteer officer decides whether to carry a weapon, as long as the Head is told first
+
+64 A What two Hebrew verbs stand behind Ezra's charge "Watch ye, and keep them" (Ezra 8:29), and what do they mean?
+A Shaqad, to be wakeful and alert, and shamar, to keep or guard
+B Shalom, to be at peace and still, and shamar, to count or weigh
+C Shaqad, to count the treasure, and mishmeret, to carry it away
+D Shamar, to sleep by the treasure, and shaqad, to rest beside it
+
+65 A Who makes up the offering escort from the basket to the counting room, as Pastor Kevin Ashwe's SOP sets it?
+A At least an usher, a counting or treasury team member and a security officer
+B At least one security officer, who carries the bags alone to the counting room
+C At least two security officers and the head usher, with no counting team member
+D At least any two workers who are free at the time, whatever their department
+
+66 A When does the security escort officer leave the counting room door?
+A When the counting team confirms receipt on the Offering Movement Slip, the officer has signed and the door is locked
+B When the bags have passed through the counting room door, whether or not the slip has been signed by anyone
+C When the counting team announces the total, the officer has written it down and the Pastor has been told
+D When the officer has watched the money counted twice, signed the count sheet and taken a copy to the hub
+
+67 C According to Pastor Kevin Ashwe's Overlap and Boundary Guide, what does Security own at the children's area?
+A Security keeps the register and the tags, and teachers watch the entrance door
+B Security teaches the class when a teacher is absent, and parents wait outside
+C Security watches the entrance, and a child leaves only with an authorised adult
+D Security decides which parents may enter the classes, and children may leave alone
+
+68 A What does Pastor Kevin Ashwe's Trained to Serve module warn about protecting the Pastor?
+A Security must not build a wall between the shepherd and the sheep
+B Security must keep all members at a distance from the Pastor at all times
+C Security must decide whom the Pastor meets before and after each service
+D Security must follow the Pastor everywhere, even into the Pastor's home
+
+69 C At what level of confidentiality does Handout L5 place a threat against the Pastor or the Pastor's family?
+A Level 1 Open, shared with all members so that the whole Church can pray about the threat together
+B Level 2 Internal, shared in the security WhatsApp group so that every officer on the team stays alert at their post
+C Level 4 Strictly Confidential, known only to the Head of Security, the Pastor and those the Pastor names
+D Level 3 Restricted, shared with every worker on duty that day, whatever their department may be
+
+70 A True or false: On the offering escort, Security walks with the offering but never carries, touches, opens, holds or counts it, even for a moment.
+A True
+B False
+
+71 A* During the offering, the escort officer notices a stranger standing in the side corridor on the offering route. What should the officer do?
+A Tell the hub quietly with Code 2, keep the escort waiting or use the alternate route, and let the Head of Security decide
+B Walk up to the stranger, search the stranger's bag, and then let the escort carry on along the usual route
+C Hurry the escort past the stranger before anyone notices, and tell the hub after the money is safely inside
+D Announce loudly on the radio that someone is following the money, so that every officer on duty leaves their post and comes to the corridor
+
+72 D* After service a member presses through the crowd, saying loudly that they must see the Pastor at once, while the Pastor is greeting people. What should the close protection officer do?
+A Push the member back firmly, form a wall of officers around the Pastor, and lead the Pastor away from the crowd
+B Take the Pastor straight to the car without a word, and tell the member to book a meeting through the office
+C Tell the member that the Pastor never sees anyone after service, and ask the ushers to walk the member outside the hall
+D Stay near, speak kindly, ask the member to wait a moment to be brought near, and follow the Pastor's own wishes
+
+73 C* A man with no tag, not on the authorised list, tries to walk out of the children's area with a child while the children's worker is calling the parent. What should the Children's Wing Officer do?
+A Pull the child quickly from the man's arms, hold the man by force until the parent comes, and then call Code 4 on the radio
+B Let the man go with the child, since the child seems to know him, and write down everything that happened for the Head of Security after the service
+C Stand calmly in the doorway with a second officer, keep talking, call Code 4, and never wrestle the child or chase onto the road
+D Run after the man into the road and stop his car, then call Code 4 once the child is safely back in the children's area
+
+74 B* A worker hears a person in the car park say angry and threatening words about the Pastor. What should the worker do?
+A Post a warning in the workers' WhatsApp group at once so that every worker knows to watch out for the person
+B Tell the Head of Security privately at once, not investigate or confront, and keep it out of every group chat
+C Follow the person quietly to find out where they live, and then tell the Head of Security what was found
+D Walk up to the person and say that Security is watching them, so that they think twice before acting
+
+75 C* On Sunday evening the treasurer says the bank is closed and suggests a counter takes the sealed bag home to bank on Monday. What does Handout L5 teach?
+A The counter may take the bag home overnight if two workers agree, and the treasurer banks it first thing on Monday morning
+B The escort officer keeps the sealed bag at home overnight and brings it straight to the bank on Monday
+C The money stays in the Church's locked safe as a recorded exception and is banked the next working day with the escort
+D The bag is hidden in the vestry where nobody would look, and the treasurer banks it later in the week
+
+@group: Handout L6
+
+76 B In Luke 4:28-30, what did Jesus do when the people in the synagogue were filled with wrath and tried to cast Him down?
+A He sat down and taught them again until they were calm
+B He passed through the midst of them and went His way
+C He stayed and argued with the leaders until evening
+D He hid in the synagogue until the people had gone home
+
+77 D In Luke 4:33-35, when a man cried out under an unclean spirit in the synagogue, what was the security officer's lesson from Handout L6?
+A The officer casts out the spirit at once, and the minister keeps the space clear of the congregation
+B The officer holds the person down firmly, and the minister waits until the service has ended
+C The officer ignores it because it is spiritual, and the minister deals with it after the service
+D The minister ministers, and the officer keeps the space safe so the person and others are not hurt
+
+78 A What does Handout L6 teach from Romans 13:3-4 about calling the police?
+A When peace is not possible, God has given the civil authority as His minister for good, so calling the police is obedience
+B Christians should never bring the police into Church matters, so the team settles every problem inside the Church itself
+C The security team acts as the police inside the Church, so officers may arrest, search and hold anyone who breaks the peace there
+D Only the Pastor may ever speak to the police, so officers wait for the Pastor even when a life is in danger
+
+79 D What does the Hebrew for "slow to anger" in Proverbs 16:32, erek appayim, literally picture?
+A Strong of arm: a person who is able to win any fight at the gate
+B Quick of tongue: a person who always has a clever answer ready
+C Wide of heart: a person who forgets every wrong as soon as it is done
+D Long of nostrils: a person whose anger takes a long time to flare
+
+80 A What are the three questions the handout gives for deciding whether something deserves a second look?
+A Is it out of place, out of time, or out of pattern?
+B Is the person rich, poor, or a stranger to the Church?
+C Is it loud, bright, or unusual in its colour or shape?
+D Is it at the gate, in the hall, or in the car park?
+
+81 C What are the three stages of Pastor Kevin Ashwe's Suspicious Activity SOP?
+A Arrest, Search and Removal from the Church grounds
+B Warning, Punishment and a Report to the members
+C Identification, Verification and Immediate Action
+D Prayer, Fasting and an Announcement from the pulpit
+
+82 C What are the four rungs of the Calm Ladder, in order?
+A Shouting, pushing, holding the person down, a call to the Pastor
+B Presence, a bag search, an escort out by one worker, a trespass notice
+C Calm words, presence, a quiet escort out with two workers, the police
+D A warning, a second warning, removal by force, a ban from the Church
+
+83 B Who decides to remove a person who is disturbing the service but is not dangerous?
+A Any security officer who is nearby, and the Team Leader writes the report later
+B The Pastor, or Protocol as the Pastor directs, and Security carries it out
+C The worship leader on the platform, and the ushers carry it out at once
+D The members sitting closest to the person, and Security helps if they ask
+
+84 B When life is in danger, who calls the emergency services, according to Track L?
+A Every worker who sees it, as fast as possible and all at once, so that the emergency services are sure to answer the call
+B The Head of Security, or the most senior person present, or any worker if no leader can be reached at once, one caller only
+C Only the Pastor, after the service has ended, so that the congregation is not frightened while worship is going on
+D The ushers alone, since they are nearest to the congregation, and only after the Head of Security has given permission
+
+85 A True or false: If a visitor politely refuses a bag check at the gate, the officer lets them in, watches, and reports the refusal to the hub.
+A True
+B False
+
+86 C* After the altar call an usher tells you there is a black bag under a seat in the back row and nobody nearby knows whose it is. What should you do?
+A Open it carefully to find the owner's name, then take it to the hub so that the owner can collect it from Security after the service
+B Pick it up and carry it out to the gate quickly, so that if it is dangerous it is far from the people, and then tell the hub what you did
+C Do not touch it, ask nearby and check with the ushers, alert the Head of Security through the hub with Code 2, keep people back calmly and let the Head decide
+D Go to the platform and ask the Pastor to announce that a bomb may be in the hall, so that everyone in the congregation leaves the building at once by the nearest door
+
+87 D* During the sermon a man stands and shouts that the Pastor is lying. Ushers have signalled Security. What should the interior officers do first?
+A Several officers rush at him together and drag him out of the hall by force, so that the congregation sees that disorder is not allowed in the Church
+B The officers shout back at him from the aisle so that the congregation hears the truth, while the ushers stand around him so that he cannot move
+C The officers wait for the Pastor to answer him through the microphone, and step in only if the Pastor asks them to take him out of the hall
+D Two officers approach calmly, speak softly, listen and invite him to step outside to talk, while worship or the Pastor keeps the congregation focused
+
+88 D* At P2 during the service, you see a young man walking slowly between cars and trying car door handles. What should you do?
+A Hide behind a car and wait alone to catch him in the act, then hold him by the arm and call the hub once he has been caught
+B Chase him as soon as he runs, hold him until the police come, and tell the hub afterwards which car he was trying to open
+C Ignore it until the service ends, since the service matters more, and then tell all the car owners to check their cars carefully before they drive away
+D Tell the hub at once, approach with a second officer and a greeting, note his description and direction, and never chase him onto the road
+
+89 B* A woman in the middle row begins to scream and fall during deliverance prayer, and several members start filming on their phones. What should Security do?
+A Carry her out of the hall at once to the quiet room, and let the members keep filming so that the prayer team can watch later
+B Clear space around her, protect her from injury, let the prayer team minister, and kindly ask members to stop filming
+C Pray over her loudly and cast out the spirit yourself, since Security is closest, and ask the prayer team to stand back
+D Let the members film freely so that the deliverance can be posted online, and hold her down until she stops falling
+
+90 D* A man asked to leave last month by the Pastor's decision arrives and walks toward the front row. What should the officer at F1 do?
+A Push him back out of the gate at once and tell him loudly in front of the members that he has been banned from the Church for good
+B Let him walk in and sit in the front row, because the Church welcomes everyone, and tell the Head of Security after the service
+C Tell the members sitting around him why he was removed last month, so that they can keep an eye on him for the rest of the service
+D Greet him calmly, tell the hub and the Head of Security at once, and follow the Pastor's instruction for him without letting him in until the Head decides
+
+@group: Handout L7
+
+91 A What is the battlement (Hebrew ma'aqeh) that Deuteronomy 22:8 commands the builder of a new house to make?
+A A parapet or low wall round the flat roof, so that nobody falls from it
+B A tower on the roof for the watchman, so that enemies are seen far off
+C A wall round the whole city, so that no enemy can come near the house
+D A strong gate at the front door, so that no stranger ever enters the house
+
+92 B According to Handout L7, what are the three kinds of battlement a security team builds?
+A Walls, gates and locks
+B Things, habits and readiness
+C Prayer, fasting and vigils
+D Uniforms, radios and name badges
+
+93 C In Proverbs 22:3, what does the simple man (peti) do when he sees the evil coming?
+A He hides himself, and is spared
+B He warns everyone, and is thanked
+C He passes on, and is punished
+D He runs away, and is not found
+
+94 A Which radio code does Track L use for a fire hazard such as smoke, a burning smell or electrical danger?
+A Code 3
+B Code 1
+C Code 4
+D Code 5
+
+95 A What do the words "Trouble not yourselves" (Acts 20:10), Greek me thorubeisthe, show a security worker about a medical emergency?
+A Someone must calm the crowd, because a tumult around the sick person helps no one
+B The worker should tell the family that nothing is wrong, so that they stay calm
+C Workers should keep away from the sick person, because only a doctor may go near
+D The service must always stop until the person recovers, because worship can wait
+
+96 A In Pastor Kevin Ashwe's first five minutes, when is the emergency number or an ambulance called?
+A If the person is unresponsive, not breathing normally, bleeding heavily, having a seizure, or has chest pain
+B Only after the service has ended and the hall is empty, so that the congregation is not disturbed by it
+C Only once the Pastor has finished praying for the person, and only if the person has still not recovered
+D Only if the family asks for it in writing, since calling an ambulance is a decision for the family alone
+
+97 B What is Pastor Kevin Ashwe's order for ushers and security in an evacuation?
+A Alert, Bar, Cover, Dial, Evacuate
+B Signal, Direct, Assist, Count, Report
+C Call, Assess, Recover, Escort, Rest
+D Address, Brief, Clear, Count, Close up
+
+98 C According to Handout L7, when is a written incident report made after an emergency?
+A At the end of the month, in the monthly report, and a serious incident goes to the Pastor at the next workers' meeting
+B Only if someone was taken to hospital, and then it goes to the Pastor and the governing body within two weeks
+C Within 24 hours, and a serious incident goes to the Pastor within 24 hours and the governing body within 48 hours
+D Within seven days, and only if the Pastor asks for it, with the governing body told at the annual review
+
+99 C How often does Handout L7 say a full evacuation drill of the congregation should be held?
+A Only when the fire service asks for one
+B Once every five years, if time allows
+C At least twice a year, timed and recorded
+D Every Sunday before the service starts
+
+100 A True or false: In an evacuation, the counting team leaves the money locked in the room, and Security never carries the offering out.
+A True
+B False
+
+101 C* During the sermon an interior officer at I1 sees an elderly man in row 12 slump forward and not respond. What should the officer do first?
+A Lift the man and carry him outside for fresh air, then radio the hub once he is lying in the shade
+B Run to the platform and shout for a doctor on the microphone, then wait for someone to come forward
+C Radio Code 1 with the place, so the hub calls the first aid team, then help clear and screen the space
+D Wait until the sermon ends so the service is not disturbed, then radio Code 1 with the place in the hall
+
+102 D* During a deliverance service a woman falls, shakes for several minutes and does not respond when spoken to. A worker says it is only a manifestation. What does Handout L7 teach?
+A Leave her to the prayer team alone, because it is only spiritual, and call the first aid team if it lasts an hour
+B Hold her arms and legs down firmly until she stops shaking, and then let the prayer team pray over her
+C Ask everyone nearby to gather round her and pray loudly, and keep the first aid team away so they do not interfere
+D Call Code 1 so the first aid team comes at once, and let the prayer team and first aid team work side by side
+
+103 B* The rover smells burning and sees smoke coming from the generator house during worship. What is the right first action?
+A Run into the generator house to find the cause, and radio Code 3 once you know what is burning
+B Radio Code 3 with the place and check from a safe distance, keeping people and cars well away
+C Shout "fire" loudly so that everyone leaves the hall quickly, and then call the hub on the radio
+D Throw water on the generator to cool it down, and then radio the hub that the danger is over
+
+104 B* During an evacuation a mother hears the alarm and runs towards the children's wing against the crowd. What should the Children's Wing Officer do?
+A Let her into the wing to fetch her child herself, since a mother knows her own child best, and then close the door
+B Calmly tell her the teachers are bringing the children out by their own exit, and walk her to the assembly point
+C Lock her out of the compound until the fire is over, so that she cannot run back into the building in the panic
+D Send her child out to her alone through the nearest door, so that the two of them can leave the compound together
+
+105 D* After a member collapsed in service, a worker on the team posts in the workers' WhatsApp group: "Pray for Sister X, she collapsed again because of her heart." What does Handout L7 say?
+A This is fine because the group is only for workers; names and illnesses may be shared there, since every worker on the team should be praying for the sick
+B This is fine as long as no photograph is attached; the name may be shared, but the illness should be described only as a sickness
+C This is fine because prayer requests are always public; any worker may share a member's need anywhere, so that more people can pray for her
+D This is gossip with a spiritual cover; the name and illness stay private, and prayer requests come from the Pastor or with the family's agreement
+
+@group: Handout L8
+
+106 D In Nehemiah 4:18, whom did Nehemiah keep beside him, and what does Handout L8 learn from it?
+A The rulers of Judah; so the Team Leaders stay beside the Head of Security at the main gate
+B The builders with swords; so officers carry weapons at their posts beside the Head of Security
+C The nobles of the city; so the Protocol team leads the radio and the Communication Hub
+D He that sounded the trumpet; so the Communication Hub works beside the Head of Security
+
+107 C In Mark 13:34, whom did the master of the house command to watch?
+A The steward, who kept all the money
+B The cook, who prepared all the meals
+C The porter, the doorkeeper of the house
+D The eldest son, the heir of the house
+
+108 D In the Security radio codes used in Track L, what does Code 4 mean?
+A A fire hazard
+B A medical alert
+C An intruder alert
+D A missing child
+
+109 D What are the three words of Pastor Kevin Ashwe's radio etiquette?
+A Listen, Speak, Repeat
+B Call, Wait, Answer back
+C Alert, Bar, Dial
+D Address, Brief, Clear
+
+110 A Who makes up the escort party that takes the offering from the basket to the counting room in SEC-05?
+A An usher, a counting or treasury team member, and a security worker
+B Two security workers and the Head Usher, with no counting team member
+C One usher and the Pastor's assistant, with a security worker following later
+D Any two workers who are free at the time, whatever their department
+
+111 B According to SEC-02, how often does the rover patrol the perimeter during the service?
+A Once at the start and once at the end of every service
+B Every 20 to 30 minutes, varying the route and the times
+C Every hour on the hour, by the same route each time
+D Only when a post reports a problem on the radio
+
+112 C What are the timings for incident reports in Handout L8?
+A Told to the Head at the monthly meeting, written up at the end of the quarter, and then read aloud to the governing body at the annual review
+B Told to the Head within a week, written only if the incident was serious, and sent to the Pastor whenever there is time
+C Told to the Head at once, written within 24 hours, serious ones to the Pastor within 24 hours and the governing body within 48 hours
+D Told to every worker in the group at once, written within seven days, and sent to the Pastor and governing body within a month
+
+113 A How often does Track L hold a full evacuation drill?
+A At least twice a year, with every department, timed and recorded
+B Once every three years, if the Pastor asks, with security alone
+C Only after a real fire has happened, with the departments affected
+D Every Sunday before the service begins, with the ushers only
+
+114 D Which verse is Handout L8's memory verse?
+A Habakkuk 2:1: I will stand upon my watch, and set me upon the tower
+B Nehemiah 4:9: we made our prayer unto our God, and set a watch
+C Psalm 121:4: he that keepeth Israel shall neither slumber nor sleep
+D Mark 13:37: And what I say unto you I say unto all, Watch
+
+115 B True or false: During a service, a door that is not in use may be chained shut for security, provided an officer watches it.
+A True
+B False
+
+116 D* After the opening prayer, an interior officer finds a backpack under the last seat. Nobody nearby says it is theirs. What should the officer do?
+A Open it quickly; see what is inside; take any phone or wallet to the hub; tell the owner from the platform; let the ushers decide what to do with it
+B Carry it out at once; set it down in the car park; call the hub in code so nobody worries; keep people inside; let the officer at the gate decide
+C Leave it where it is; say nothing to anyone; keep watching it from your post; wait for the owner to return; tell the Head of Security once the whole service is over
+D Not touch, move or open it; check with the ushers; step away and report it to the hub in plain words; keep people back quietly; let the Head of Security decide
+
+117 C* At a convention, twice the usual crowd is pushing at the main gate fifteen minutes before the start. What is the right response?
+A Close the main gate until the pressure eases, let no one in until the service starts, and ask the people outside to wait quietly on the road
+B Ask the officers to push back hard so the line stays straight, shout clear orders at the crowd, and let in only members who are known to them
+C Open the additional gate as planned, keep a calm line with clear words and signals, never close a gate on the crowd, and have the ushers open the overflow early
+D Leave the gate and go inside to help the ushers seat people, so that the hall fills faster and the crowd outside can come in more quickly
+
+118 B* During the sermon a man walks up the centre aisle towards the platform, shouting. What should the interior team do?
+A One officer grabs his arm and pulls him back to his seat; if he resists, the other officers hold him down until he is quiet
+B Two officers approach calmly, speak softly, walk with him to the quiet room and call a minister; if he becomes violent, keep distance and call Code 5
+C The Pastor stops preaching and argues with him from the pulpit; if he becomes violent, the members sitting nearby hold him down until Security arrives
+D The officers ignore him so that nobody is embarrassed; if he becomes violent, they rush at him together and carry him out of the hall
+
+119 D* A children's wing officer wants to say on the radio that a named member's son is missing again. What is the right way?
+A Send the boy's name and photograph in the duty WhatsApp group, so that every worker can look out for him
+B Shout the boy's name across the car park so that he hears it, and give his family name on the radio too
+C Ask the Pastor to announce the family's name from the platform, so that the whole congregation can help look
+D Call Code 4 on the radio and give the details to the Head of Security by phone, keeping names off the radio
+
+120 B* On the way to the counting room, an usher asks the security worker to hold the offering bag for a moment. What should the security worker do?
+A Hold the bag quickly for the usher, since it is only for a moment, and hand it back as soon as the usher is ready to carry it
+B Politely decline, because Security never carries or touches the money, and wait with the party until the usher can carry it again
+C Take the bag alone to the counting room to save time, and let the usher and the counter follow on behind as soon as they are both ready
+D Open the bag to check that nothing has fallen out, then hold it for the usher until the party reaches the counting room door
