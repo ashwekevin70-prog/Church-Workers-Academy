@@ -6,51 +6,51 @@
 @scenarios: 2
 
 1 D In Hebrews 12:28 we are told to "serve God acceptably." The Greek word euarestos (acceptably) means:
-A Quickly and efficiently.
-B Loudly and publicly.
-C With as many people as possible.
+A Done in public.
+B Done quickly.
+C Fully trained.
 D Well pleasing.
 
 2 B In Matthew 7:23 Jesus calls the busy workers people who "work iniquity." The word anomia means:
-A Laziness in the work.
+A Laziness: leaving the work for other people to do.
 B Lawlessness: working without regard to God's will.
-C Poverty and lack.
-D A lack of talent.
+C Poverty: serving God while lacking money and means.
+D Weakness: working without the skill the task requires.
 
 3 B Genesis 4:4 says "the LORD had respect unto Abel and to his offering." From this order Handout 5 teaches that:
-A God cares only about the size of the offering.
+A God cares most about the size and cost of the offering.
 B God looks at the person before He looks at the offering.
-C Animals are always better offerings than fruit.
-D The younger brother is always preferred.
+C God prefers an animal offering to a fruit offering.
+D God always prefers the younger brother to the older.
 
 4 C According to Hebrews 11:4, Abel offered a more excellent sacrifice than Cain:
-A Because he was richer than Cain.
-B Because Cain did not bring anything.
+A By wealth.
+B By habit.
 C By faith.
-D Because he offered more often than Cain.
+D By number.
 
 5 B After refusing Cain's offering, what did God say to him?
-A "Depart from me, I never knew you."
+A "Get thee out of thy country, and from thy kindred."
 B "If thou doest well, shalt thou not be accepted?"
-C "Thy offering is too small."
-D "Thou shalt never offer again."
+C "Be fruitful, and multiply, and replenish the earth."
+D "I am the Almighty God; walk before me, and be thou perfect."
 
 6 D Nadab and Abihu offered "strange fire before the LORD, which he commanded them not" (Leviticus 10:1). The Hebrew word zar (strange) means:
-A Very hot.
-B Beautiful to look at.
-C Old and used.
+A Fiercely hot or blazing.
+B Costly and beautiful to see.
+C Old and already used.
 D Foreign or unauthorised.
 
 7 A According to Handout 5, when did Nadab and Abihu offer the strange fire?
 A Right after fire from the LORD consumed the offering, at the start of their priesthood.
-B After many years of faithful service as priests.
-C After Israel entered Canaan.
-D During the time of the judges.
+B After many years of faithful service as priests, when they had grown careless.
+C After Israel had crossed the Jordan and entered the land of Canaan.
+D During the time of the judges, long after the tabernacle was set up.
 
 8 A The "new cart" David used to carry the ark was a method first used by:
 A The Philistines.
 B The Levites.
-C Moses in the wilderness.
+C King Saul's army.
 D The Egyptians.
 
 9 B True or false: According to Handout 5, because "the thing was right in the eyes of all the people" (1 Chronicles 13:4), David's first attempt to bring the ark was acceptable to God.
@@ -62,91 +62,91 @@ A True
 B False
 
 11 B* Bola, a new member of the media team, rearranges the camera positions on Sunday morning because "it looks better this way," without telling the head of media. Based on Handout 5, what should Bola have done?
-A Made the change, since the result looks better.
+A Made the change quietly, since the result looked better and nobody would mind.
 B Brought the idea to the head of media first and followed the decision.
-C Made the change and explained only if someone complained.
-D Said nothing and complained about the old positions later.
+C Made the change, then explained it to the head of media only if someone complained.
+D Left the cameras as they were and complained about the old positions to others.
 
 12 D* A deacon who has prepared the communion elements for years now chats and jokes carelessly while preparing them, saying, "I have done this a thousand times." Which lesson from Handout 5 applies most?
-A The Philistines' new cart.
-B Saul taking the best of the spoil from Amalek.
-C Nadab and Abihu at the start of their priesthood.
+A Doing God's work in man's way, like the Philistines who sent the ark on a new cart.
+B Partial obedience, like Saul who spared the best of the spoil from the Amalekites.
+C Offering strange fire, like Nadab and Abihu at the very start of their priesthood in Israel.
 D Familiarity with holy things, like Uzzah who grew up with the ark in Abinadab's house.
 
 13 C* A choir member is told by the choir director that her part was sung wrongly and must be learned again. She becomes angry and begins criticising the soloist who was praised. Whose way is she following?
 A The way of Abel.
-B The way of David seeking the due order.
+B The way of David.
 C The way of Cain.
-D The way of Aaron, who held his peace.
+D The way of Aaron.
 
 14 A* A worker says, "I serve God sincerely, so it does not matter whether I follow the department's rules." Which response best fits Handout 5?
 A Sincerity is not enough; acceptable service follows God's pattern and the order of the house.
-B He is right, because God looks only at sincerity.
-C Rules matter only for new workers.
-D Rules matter only when the Pastor is present.
+B He is right; God looks only at sincerity, so the rules of the house are secondary.
+C Rules matter only for new workers; mature workers may follow their own judgment.
+D Rules matter only when the Pastor is present; at other times sincerity is enough.
 
 15 A* An usher arrives late, unprepared and untidy, saying, "At least I came." Which mark of acceptable service is most clearly missing?
 A The first and best.
-B Having a title in the department.
-C Serving in a large church.
-D Being well known in the church.
+B A title and a badge.
+C A large congregation.
+D Being well known.
 
 @group: Handout 6
 @scenarios: 2
 
 16 A Proverbs 16:2 says "All the ways of a man are clean in his own eyes; but the LORD weigheth the spirits." Handout 6 uses it to teach that:
 A People usually think their own motives are right, but God weighs the heart.
-B God weighs how much work we do.
-C Spiritual people never need to examine themselves.
-D Only the motives of leaders matter.
+B People's work is often small, but God weighs how much work each one does.
+C Spiritual people trust their hearts, but new believers must test theirs.
+D Members may have mixed motives, but only the motives of leaders matter.
 
 17 D In Matthew 6:1, "to be seen of them" comes from theaomai, from which we get the English word:
 A Theology.
-B Thermometer.
+B Theorem.
 C Theory.
 D Theatre.
 
 18 B "They have their reward" (Matthew 6:2) uses apecho, a business word written on a receipt to mean:
-A To be paid later.
+A Paid in part.
 B Paid in full.
-C A debt still owed.
-D A gift without a receipt.
+C Not yet paid.
+D Paid twice over.
 
 19 A The Greek word hupokrites (hypocrite) was used for:
 A An actor wearing a mask in a play.
-B A judge in a court.
-C A soldier on guard.
-D A teacher in the synagogue.
+B A judge sitting in a court of law.
+C A soldier standing guard at a gate.
+D A teacher reading in the synagogue.
 
 20 A "Eyeservice" (ophthalmodoulia) in Ephesians 6:6 means:
 A Work controlled by whose eyes are on you.
-B Serving people who are blind.
-C Watching over other people's work.
-D Praying with your eyes open.
+B Work done for people who cannot see well.
+C Work spent watching over other people's tasks.
+D Work done in prayer with your eyes open.
 
 21 A Diotrephes, "who loveth to have the preeminence" (3 John 9), is the Bible's clearest warning against which hidden driver?
 A Position.
-B Money and gain.
-C Fear of man.
-D Habit.
+B Avarice.
+C Bitterness.
+D Laziness.
 
 22 C Simon, who offered money for the power to lay on hands (Acts 8:18-21), is a warning against which hidden driver?
-A Recognition.
-B Comparison.
+A Love of comfort.
+B Fear of man.
 C Money and gain.
-D Fear of man.
+D Family pressure.
 
 23 C When Peter looked at John and asked, "Lord, and what shall this man do?" Jesus answered:
-A "He will be greater than you."
-B "Ask him yourself."
+A "Simon, son of Jonas, lovest thou me?"
+B "Follow me, and I will make you fishers of men."
 C "What is that to thee? follow thou me."
-D "You will both receive the same work."
+D "Let not your heart be troubled."
 
 24 A According to Philippians 1:15-16, some preached Christ "of envy and strife," supposing:
 A To add affliction to Paul's bonds.
-B To set Paul free from prison.
-C To raise money for Paul.
-D To finish Paul's work for him.
+B To set Paul free from his prison bonds.
+C To raise money for Paul's needs in prison.
+D To finish Paul's work while he was bound.
 
 25 B True or false: Handout 6 teaches that a worker whose motives are mixed should stop serving until their motives are perfectly pure.
 A True
@@ -156,31 +156,31 @@ B False
 A The absence test; eyeservice.
 B The swap test; comparison.
 C The silence test; money and gain.
-D The correction test; habit.
+D The correction test; position.
 
 27 C* When Ngozi is not chosen to lead the praise team this quarter and another singer is appointed, she stops coming to rehearsals. Which hidden driver is most likely at work?
-A Money and gain.
-B Fear of man.
+A Idleness.
+B Timidity.
 C Position.
-D Escape.
+D Tiredness.
 
 28 C* A worker in the protocol department uses his access to visiting ministers and wealthy members to promote his private business without the Pastor's knowledge. What does Handout 6 teach him?
-A Continue, because the business also blesses the church.
-B Promote it only to the wealthy members.
+A Continue, because the business also blesses the church, and tell the Pastor later.
+B Promote it only to the wealthy members, and give part of the profit to the church.
 C Keep a clear wall between business and service, and offer any business openly through the right channel.
-D Leave the protocol department and say nothing.
+D Leave the protocol department quietly, and keep doing business with the members.
 
 29 D* A sanitation worker is irritated every time the choir is praised from the pulpit while her team is never mentioned. Following Handout 6, what is her best response?
-A Complain to the Pastor until her team is mentioned.
-B Do less until her team is appreciated.
-C Tell the choir members they are proud.
+A Speak to the Pastor until her team is mentioned, and serve harder so it is noticed.
+B Do a little less until her team is appreciated, and pray that the leaders see it.
+C Remind the choir members gently that they are proud, and ask them to thank her team as well.
 D Confess the evil eye, celebrate the choir sincerely and serve for the reward from the Lord.
 
 30 A* After reading Handout 6 a worker says, "My motives are not pure. I will stop serving until I am sure they are." What is the best counsel?
 A Keep serving while God purifies your motives, and deal with what He shows you.
-B Yes, stop until your motives are perfect.
-C Ignore motives completely; only actions matter.
-D Move to a department where motives do not matter.
+B Yes, stop for a season, and return when your motives are perfectly pure.
+C Ignore motives completely, and judge your service only by your actions.
+D Move to a department where motives matter less, and serve quietly there.
 
 @group: Handout 7
 @scenarios: 2
@@ -192,153 +192,153 @@ C The God who sees.
 D The God of peace.
 
 32 B The words "I know thy works" appear in:
-A Only the letter to Ephesus.
+A Only the letter to Ephesus, the first of the seven churches.
 B All seven letters to the churches in Revelation 2 and 3.
-C Only the letter to Laodicea.
-D The Sermon on the Mount.
+C Only the letters to Sardis and Laodicea in Revelation 3.
+D The Sermon on the Mount, in Matthew chapters 5 to 7.
 
 33 D To Thyatira the Lord said, "the last to be more than the first" (Revelation 2:19). This shows that He:
-A Prefers new workers to old ones.
-B Counts only a worker's first works.
-C Was displeased with all their service.
+A Counts only the first works a worker did when they began to serve Him.
+B Wanted the church to keep its service exactly as it was when it first began.
+C Was displeased with their later service because it was less than the first.
 D Notices when a worker's later service is greater than their earlier service.
 
 34 D To Sardis the Lord said, "I have not found thy works perfect before God" (Revelation 3:2). The word pleroo (perfect) means:
-A Without a single mistake.
-B Beautiful to look at.
-C Done in a large building.
+A Without fault: they made no mistakes but served without love.
+B Beautiful: their works looked fine but were done for show.
+C Large: their works were small compared with other churches.
 D Complete or fulfilled: they started much and finished little.
 
 35 D Hebrews 6:10 says God is not "unrighteous" to forget your labour of love. Handout 7 teaches that this means:
-A God sometimes forgets small things.
-B Only great works are remembered.
-C God remembers only what the Pastor reports.
+A God's justice requires every worker to be paid by the church.
+B Only great works done in public will be remembered on that day.
+C God remembers the labour that the Pastor reports to Him.
 D God's justice guarantees that faithful labour is remembered.
 
 36 A Ebed-melech received God's personal promise of deliverance (Jeremiah 39:15-18) after he:
 A Rescued Jeremiah from the dungeon, using soft old rags so the ropes would not hurt him.
-B Built a house for the prophet.
-C Gave a large offering in the temple.
-D Led the king's army in battle.
+B Built a house for the prophet Jeremiah in Jerusalem during the siege.
+C Gave a large offering in the temple when the city was under siege.
+D Led the king's army bravely in battle against the Babylonian army.
 
 37 B In Matthew 25:21 and 23, the master's words to the five-talent servant and to the two-talent servant were:
-A Greater praise for the five-talent servant.
+A Warmer for the first.
 B Exactly the same.
-C A rebuke for the two-talent servant.
-D Not recorded for the two-talent servant.
+C Only half as long.
+D Not recorded at all.
 
 38 B In 1 Corinthians 3:13, the fire tries every man's work "of what sort it is." This means God tests:
 A The amount of the work.
 B The quality of the work.
-C How many people saw the work.
-D How quickly the work was done.
+C The visibility of the work.
+D The speed of the work.
 
 39 C If a believer's work is burned at the judgment of works, 1 Corinthians 3:15 says:
-A He loses his salvation.
-B He is given a second life on earth.
+A He loses his salvation, together with all the work that he has built.
+B He shall be rewarded for the time he spent, though not for the quality.
 C He shall suffer loss: but he himself shall be saved; yet so as by fire.
-D Nothing at all happens to him.
+D Nothing at all happens to him, because his good intentions cover the loss.
 
-40 B True or false: Handout 7 teaches that because we are "unprofitable servants" (Luke 17:10), it is wrong to look forward to any reward from God.
+40 A True or false: Handout 7 teaches that although we are "unprofitable servants" (Luke 17:10), it is right to look forward to God's reward, because He is "a rewarder of them that diligently seek him" (Hebrews 11:6).
 A True
 B False
 
 41 C* Mrs Adeyemi has cleaned the church toilets every Saturday for six years. Nobody has ever thanked her publicly, and she is starting to feel it is pointless. Which truth from Handout 7 best answers her?
-A She should stop until she is thanked publicly.
-B Cleaning is not real service to God.
+A She should stop until she is thanked publicly, because unthanked labour is wasted.
+B Cleaning is not real service to God, so she should move to a more spiritual task.
 C God is not unrighteous to forget her labour of love, and the God who sees will reward it.
-D Only public service is rewarded.
+D Only public service is rewarded, so she should ask to serve where people can see.
 
 42 B* A department of three workers in a young church compares itself with a much larger department elsewhere and feels its service is worthless. Which lesson applies?
-A Bigger departments always receive bigger rewards.
+A Bigger departments always receive bigger rewards, so they should work to grow to the size of the other one.
 B God measures faithfulness with what was given, like the two-talent servant and Philadelphia's "little strength."
-C They should close the department.
-D Results are the only true measure of service.
+C They should close the department, since a small team cannot do work that God will count as faithful.
+D Results are the only true measure of service, so they should judge themselves by what the larger department achieves.
 
 43 B* A worker is always busy at the front and very visible, but most of what he does is done carelessly and to be seen. According to 1 Corinthians 3, his work is most like:
-A Gold, silver and precious stones.
+A Gold, silver and stones: a costly store that lasts.
 B Wood, hay and stubble: a big pile that burns.
-C The foundation, which is Christ.
-D A crown of glory.
+C The foundation, which is Christ: the base that stands.
+D A crown of glory: the reward given to faithful leaders.
 
 44 A* After 15 years of faithful service, a worker becomes bitter when a younger worker is made coordinator, and he begins to speak against the leadership. Which warning from Handout 7 applies?
 A "Look to yourselves, that we lose not those things which we have wrought" (2 John 8).
-B "Thou God seest me" (Genesis 16:13).
-C "She hath done what she could" (Mark 14:8).
-D "Them that honour me I will honour" (1 Samuel 2:30).
+B "I know thy works, and charity, and service, and faith" (Revelation 2:19).
+C "She hath done what she could: she is come aforehand to anoint my body" (Mark 14:8).
+D "For God is not unrighteous to forget your work and labour of love" (Hebrews 6:10).
 
 45 D* A head of department wants more workers to take on the hidden tasks. Following Handout 7, what should she do?
-A Praise only the most visible workers.
-B Punish workers who avoid hidden tasks.
-C Stop thanking anyone so that no one serves for praise.
+A Praise only the most visible workers, so that others will want to be seen as they are.
+B Punish workers who avoid hidden tasks, so that everyone takes a turn at the hard work.
+C Stop thanking anyone in the department, so that no worker there will ever serve for human praise.
 D Thank and mention by name the workers whose labour is hidden, as Paul did in Romans 16.
 
 @group: Handout 8
 @scenarios: 1
 
 46 C In Galatians 6:9, the word "weary" (enkakeo) mainly means:
-A To sleep too much.
+A To sleep longer than needed.
 B To be sick in the body.
 C To lose heart and give in.
-D To work too slowly.
+D To work far too slowly.
 
 47 B The word "faint" (ekluo) in Galatians 6:9 pictures something that is:
-A Burning brightly.
+A Burning brightly, like a lamp whose oil has just been filled.
 B Loosened or unstrung, like a bow whose string has gone slack.
-C Growing taller.
-D Locked tightly.
+C Growing taller, like a tree whose roots have gone down deep.
+D Locked tightly, like a door whose key has been thrown away.
 
 48 B In 2 Thessalonians 3:11-13, "be not weary in well doing" was spoken mainly to:
-A The idle busybodies.
+A The idle busybodies, while the faithful workers looked on.
 B The faithful workers, while some others were idle busybodies.
-C Unbelievers outside the church.
-D The leaders only.
+C Unbelievers outside the church, while the church looked on.
+D The leaders only, while the other workers were left to their own tasks.
 
 49 A "In due season we shall reap" (Galatians 6:9) teaches that:
 A Every harvest has its own proper time, so the worker must not faint before it comes.
-B The harvest always comes within a week.
-C Church workers never reap a harvest.
-D Only leaders reap a harvest.
+B The harvest always comes within a week, so the worker should expect it quickly.
+C Church workers never reap a harvest here, so they should not look for any fruit.
+D Only leaders reap a harvest, so ordinary workers should not expect to see one.
 
 50 D In Nehemiah 4:10, Judah said, "The strength of the bearers of burdens is decayed, and there is much rubbish." This weariness came:
-A Before the work began.
-B After the wall was finished.
-C At the dedication of the wall.
+A Before the work on the wall began.
+B After the wall had been completed.
+C At the dedication of the finished wall.
 D Halfway through building the wall.
 
 51 B When Elijah said, "I, even I only, am left" (1 Kings 19:10), God corrected him by telling him that:
-A He should go back to Mount Carmel.
+A He should go back to Mount Carmel and call down fire once more.
 B He had left seven thousand in Israel who had not bowed to Baal.
-C He was the greatest prophet in Israel.
-D He would never serve again.
+C He was the greatest prophet in Israel and should not be afraid.
+D He should hide in the cave until Jezebel and Ahab had both died.
 
 52 C The angel said to Elijah, "Arise and eat; because the journey is too great for thee" (1 Kings 19:7). This shows that God:
-A Was angry with Elijah for running.
-B Wanted Elijah to fast for forty days.
+A Was angry with Elijah for running away from Jezebel.
+B Wanted Elijah to fast for forty days before he went on.
 C Knew the load was heavy and cared for Elijah's body.
-D Was sending Elijah back home.
+D Was sending Elijah back home to his family to rest.
 
 53 D In Isaiah 40:31, "wait" (qavah) carries the idea of:
-A Sitting idle and doing nothing.
-B Waiting for people to thank you.
-C Waiting until you feel strong.
+A Sitting idle and doing nothing until God moves on your behalf.
+B Waiting for people to thank you before you serve any further.
+C Waiting until you feel strong enough to carry the work again.
 D Twisting strands together into a rope: binding yourself to the Lord.
 
 54 B In Isaiah 40:31, "renew" (chalaph) means:
-A To repeat the same work again.
+A To repeat, like a song: the same work again and again.
 B To exchange or change, like a garment: your strength for His.
-C To rest for a whole year.
-D To become young again in body.
+C To rest, like a field left fallow: a whole year without work.
+D To grow young, like a child: a body made free of every sign of age.
 
 55 A True or false: According to Handout 8, the resting worker talks to the leader, agrees a time and returns, while the quitting worker simply disappears.
 A True
 B False
 
 56 C* Emeka has carried most of the work in the sound department for months while two others rarely come. He is worn out and thinking of leaving without telling anyone. What does Handout 8 teach?
-A Leave quietly to teach the others a lesson.
-B Announce in the department WhatsApp group that he is done.
+A Leave quietly to teach the others a lesson about carrying their own share.
+B Announce in the department WhatsApp group that he is done with the work.
 C Talk to his head of department early about his load and ask for help before he breaks.
-D Keep serving and say nothing until he explodes.
+D Keep serving and say nothing to anyone, however tired he becomes.
 
 57 C* A worker notices that she now murmurs about the church, is irritated with people at the door and has no joy in her service, though she still comes. Which stage of weariness is this?
 A Slowing.
@@ -347,19 +347,19 @@ C Souring.
 D Steady.
 
 58 D* After a big convention, an usher who served day and night feels empty and says, "It is enough." Following God's care for Elijah, what is the best first step?
-A Leave the department at once.
-B Start planning the next convention immediately.
-C Compare himself with workers who did less.
+A Leave the department at once and find a lighter place to serve in the church.
+B Start planning the next convention immediately so that he does not lose his zeal.
+C Compare himself with the workers who did less, and remind the leaders of everything he did.
 D Rest and eat properly, come into God's presence, and speak honestly with God and a leader.
 
 59 D* A worker sees friends who never serve in church relaxing on Sunday mornings and prospering, and says, "Verily I have cleansed my heart in vain." Which habit from Handout 8 answers this?
-A Stop coming on Sunday mornings.
-B Ask the church to pay for her service.
-C Avoid all friends who do not serve.
+A Stop coming on Sunday mornings for a season, as they do.
+B Ask the church to pay for her service, so that it is not in vain.
+C Avoid all friends who do not serve, so that she is not tempted.
 D Go into the sanctuary of God, as Asaph did (Psalm 73:17).
 
 60 C* No one has encouraged a children's church teacher for months, and she feels alone in her service. Which example does Handout 8 give her?
-A Elijah left his servant behind.
-B Judah said there was too much rubbish.
+A Elijah left his servant behind at Beer-sheba (1 Kings 19:3).
+B Judah said there was too much rubbish to build (Nehemiah 4:10).
 C David encouraged himself in the LORD his God (1 Samuel 30:6).
-D Asaph was envious at the foolish.
+D Asaph was envious at the foolish when he saw them prosper (Psalm 73:3).
