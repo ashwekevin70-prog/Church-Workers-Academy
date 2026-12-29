@@ -19,7 +19,7 @@ const md = s => String(s || '').split(/\n{2,}/).map(b => { if (isTable(b.trim())
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let user = null, cfg = {}, ST = {};
 const P = {}, A = {}, F = {};
-const CWA = window.CWA = {P, A, F, esc, money, fdate, md, api: null, view: null, toast: null, modal: null, closeModal: null, fld: null, sel: null, chk: null, go: null, render: null, user: () => user, founder: () => [FOUNDER, FOUNDER_BY], cfg: () => cfg, payNote, tag: null, table: null, refreshMe: null, waLink: () => cfg.whatsapp ? waLink() : ''};
+const CWA = window.CWA = {P, A, F, esc, money, fdate, md, api: null, view: null, toast: null, modal: null, closeModal: null, fld: null, sel: null, chk: null, go: null, render: null, user: () => user, cfg: () => cfg, payNote, tag: null, table: null, refreshMe: null, waLink: () => cfg.whatsapp ? waLink() : ''};
 // the notice a visitor sees when a programme is closed, unless the admin wrote their own (the same words as routes/waitlist.js)
 CWA.closedNote = p => p.closed_note || (p.fee > 0 ? 'This programme will soon be in session. Join the waiting list and we will email you as soon as applications open.' : 'We are preparing the next session of this course. Join the waiting list and we will email you as soon as enrolment opens.');
 
@@ -214,7 +214,7 @@ P.programme = async id => {
   const p = await api('programs/' + id);
   view(`<p><a href="#programmes">&larr; All programmes</a></p><h1>${esc(p.title)}</h1><p><span class="tag">${esc(p.level)}</span> <span class="tag">${esc(p.duration)}</span> <span class="tag green">${money(p.fee)}</span></p>${pitch(p)}${glance(p.facts)}<h2>Courses</h2>${table(['#', 'Course'], p.modules.map(m => [m.pos, esc(m.title)]))}${p.about ? '<h2>More about this programme</h2>' + md(p.about) : ''}<p><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(p.title + ' at Church Workers Academy: ' + location.origin + '/p/' + p.id)}">Share on WhatsApp</a></p>`);
 };
-// the founder's words, on the home page and on About (lib/words.js holds the same words for the page search engines read)
+// the founder's words on About (lib/words.js holds the same words for the page search engines read)
 const FOUNDER = '<h2>Why I started the Academy</h2><p>In 19 years of teaching and training Church workers and leaders, I have met passionate people who did not have the skill, and people who love God but were never taught how to serve Him well.</p><p>I have also met people who only attended Church and did not want to get involved. After training, they saw the need to serve, and to do it well.</p><p>I have seen what training can do. That is why I started Church Workers Academy. I want every Pastor to have workers who are trained, faithful and ready.</p>';
 const FOUNDER_BY = '<b>Kevin Ashwe</b>Founder, Church Workers Academy<br>Senior Pastor, Gracedale Church';
 const founderCard = () => `<section class="founder"><img src="/img/home/founder.webp" alt="Kevin Ashwe, founder of Church Workers Academy" width="900" height="900" loading="lazy" decoding="async"><div>${FOUNDER}<p class="fby">${FOUNDER_BY}</p></div></section>`;
