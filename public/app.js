@@ -19,7 +19,7 @@ const md = s => String(s || '').split(/\n{2,}/).map(b => { if (isTable(b.trim())
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let user = null, cfg = {}, ST = {};
 const P = {}, A = {}, F = {};
-const CWA = window.CWA = {P, A, F, esc, money, fdate, md, api: null, view: null, toast: null, modal: null, closeModal: null, fld: null, sel: null, chk: null, go: null, render: null, user: () => user, cfg: () => cfg, payNote, tag: null, table: null, refreshMe: null, waLink: () => cfg.whatsapp ? waLink() : ''};
+const CWA = window.CWA = {P, A, F, esc, money, fdate, md, api: null, view: null, toast: null, modal: null, closeModal: null, fld: null, sel: null, chk: null, go: null, render: null, user: () => user, cfg: () => cfg, payNote, tag: null, table: null, refreshMe: null};
 // the notice a visitor sees when a programme is closed, unless the admin wrote their own (the same words as routes/waitlist.js)
 CWA.closedNote = p => p.closed_note || (p.fee > 0 ? 'This programme will soon be in session. Join the waiting list and we will email you as soon as applications open.' : 'We are preparing the next session of this course. Join the waiting list and we will email you as soon as enrolment opens.');
 
@@ -142,7 +142,6 @@ function chrome(cur) {
   document.body.classList.toggle('signed', !!user); // signed-in people get a short footer instead of the whole prospectus
   nv.classList.remove('open'); const mb = $('.menu'); if (mb) mb.setAttribute('aria-expanded', 'false');
   $('#banner').innerHTML = (user && !user.email_verified ? '<div class="note">Please confirm your email address. We sent you a link. <button class="btn sm" data-act="resend">Resend link</button></div>' : '') + (isStaff() && !user.totp_on ? '<div class="note">Protect your account: turn on 2-step login in <a href="#profile">your profile</a>.</div>' : '');
-  const wa = $('#wa'); if (cfg.whatsapp) { wa.href = waLink(); wa.hidden = false; }
 }
 
 // visitor numbers (no cookies): which public page was opened, and on the first page the site that sent the visitor

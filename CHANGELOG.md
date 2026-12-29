@@ -3,7 +3,7 @@
 ## v3.5.0: a school for every country, ready for Hostinger
 
 ### WhatsApp
-- The school's WhatsApp number is on the site: a round green button on every page, Contact, Help, the footer and the help assistant. Change it in Admin > Settings.
+- The school's WhatsApp number is on the Contact page only, so visitors meet the help assistant first. Change it in Admin > Settings.
 
 ### A warmer answer for visitors
 - A visitor who asks the help assistant to teach a lesson or a Bible passage is pointed to the free course and their Pastor, not to a handout they do not have.
