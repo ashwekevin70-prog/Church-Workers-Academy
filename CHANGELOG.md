@@ -9,6 +9,10 @@
 - Any Diploma student can add 5 extra days to an intake, once, in its last 7 days. After the intake has ended, an admin can give them.
 - The grading page now asks for a mark out of the assignment's own marks. It said "Score %" before, which refused anything above 40.
 
+### The quiz of each track can be edited
+- Exams, CWS 128 now lists the 15 tracks. The admin and the director can open a track, show one handout at a time, and change, add or remove its questions. Each handout must keep enough questions for a sitting and at least one scenario question.
+- In any quiz sorted by handout, each question now shows its handout, and a new question can be given one.
+
 ### Long quizzes can be edited
 - The exam editor takes up to 200 questions (it was 100), so the quizzes of CWS 126 and CWS 127 can be changed in the admin. Saving also keeps how many questions each sitting takes from each handout.
 

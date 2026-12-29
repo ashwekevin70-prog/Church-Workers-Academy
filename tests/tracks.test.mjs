@@ -119,4 +119,18 @@ test('any Diploma student can add 5 days once, near the end; the school can give
   assert.equal((await B.s('POST', 'learn/extra-days/' + B.id, {})).s, 409);
   assert.equal((await admin('POST', `admin/enrollments/${B.id}/extra-days`, {})).s, 200); assert.deepEqual([B.row().run_end, B.row().status], [plus(5), 'active']);
 });
+test('the admin can edit the bank of one track; the other banks and past results stay as they are', async () => {
+  const url = `exams/${M.id}/tracks/L`, g = await admin('GET', url); assert.equal(g.s, 200); assert.equal(g.j.questions.length, 120); assert.equal(g.j.groups.length, 8);
+  assert.equal((await admin('GET', 'exams/' + M.id)).j.tracks.find(t => t.code === 'L').questions, 120);
+  assert.equal((await A.s('GET', url)).s, 403); assert.equal((await A.s('PUT', url, {questions: g.j.questions})).s, 403); assert.equal((await admin('GET', `exams/${M.id}/tracks/QQ`)).s, 404);
+  const rest = () => JSON.stringify([get('SELECT quiz FROM modules WHERE id=?', M.id), all("SELECT code,quiz FROM module_tracks WHERE module_id=? AND code<>'L' ORDER BY code", M.id), all('SELECT * FROM quiz_attempts')]), was = rest(), q = g.j.questions;
+  const put = qs => admin('PUT', url, {questions: qs});
+  assert.match((await put([...q, {q: 'A new question?', options: ['Yes', 'No'], answer: 'Yes'}])).j.error, /Choose the handout that question 121/);
+  assert.match((await put(q.filter(x => x.g !== 'Handout L2'))).j.error, /Handout L2 needs at least 3/);
+  assert.match((await put(q.filter(x => x.g !== 'Handout L2' || !x.s))).j.error, /Handout L2 needs at least one scenario/);
+  const next = [...q.slice(1), {q: 'A new question?', options: ['Yes', 'No'], answer: 'Yes', g: 'Handout L1'}]; assert.equal((await put(next)).s, 200);
+  assert.deepEqual((await admin('GET', url)).j.questions, next); assert.equal(rest(), was);
+  dipAddCourses(); assert.deepEqual((await admin('GET', url)).j.questions, next, 'a restart keeps the edit');
+  for (let i = 0; i < 20; i++) assert.equal(L.drawForStudent({track: 'L'}, M, a => [...a].sort(() => Math.random() - 0.5)).length, 30);
+});
 test('shutdown', () => { srv.close(); setTimeout(() => process.exit(), 200).unref(); });
