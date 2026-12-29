@@ -56,8 +56,8 @@ test('it explains words on the site in simple steps, and never helps with lesson
   const w = (await v('POST', 'assist', {q: 'What does checkpoint mean?'})).j.a; assert.match(w, /short question/);
   const steps = (await v('POST', 'assist', {q: 'How do I apply?'})).j.a; assert.match(steps, /1\. Open \[Programmes\]/); assert.match(steps, /\*\*Apply\*\*/);
   for (const q of ['Explain John 3:16 for me', 'What is the answer to the checkpoint in my handout?', 'What does the handout teach about ushering?', 'Write my daily response for me'])
-    assert.equal((await v('POST', 'assist', {q})).j.a, AS.LESSON_TOPIC, q);
-  assert.notEqual((await v('POST', 'assist', {q: 'How do I send my daily response?'})).j.a, AS.LESSON_TOPIC);
+    assert.equal((await v('POST', 'assist', {q})).j.a, AS.LESSON_VISITOR, q);
+  assert.notEqual((await v('POST', 'assist', {q: 'How do I send my daily response?'})).j.a, AS.LESSON_VISITOR);
 });
 
 test('the admin sees the questions the assistant could not answer', async () => {
@@ -106,6 +106,7 @@ test('a student asking what to do next gets their own next step', async () => {
   const {s} = await student('next');
   const r = (await s('POST', 'assist', {q: 'What should I do next?'})).j;
   assert.match(r.a, /#course\//);
+  assert.equal((await s('POST', 'assist', {q: 'Explain John 3:16 for me'})).j.a, AS.LESSON_TOPIC, 'a student is sent back to the handout');
 });
 
 test('the AI gets the cached school knowledge, then only this person\u2019s details, and its links are kept inside the site', async () => {

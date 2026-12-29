@@ -2,6 +2,9 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### A warmer answer for visitors
+- A visitor who asks the help assistant to teach a lesson or a Bible passage is pointed to the free course and their Pastor, not to a handout they do not have.
+
 ### A word from the founder
 - The home page and the About page have the founder's photo and why the Academy was started.
 

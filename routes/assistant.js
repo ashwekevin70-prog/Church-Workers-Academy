@@ -3,7 +3,7 @@
 import {get, all, run} from '../lib/db.js';
 import {bad, v, isEmail, money, setting, setSetting, hit, throttle, botCheck, mailOk, intOr, audit, sha, callName, BASE} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
-import {assistOn, aiReady, LIMITS, LESSON_TOPIC, askAI, matches, sure, factAnswer, recommend, smallTalk, forgetKnowledge} from '../lib/assistant.js';
+import {assistOn, aiReady, LIMITS, LESSON_TOPIC, LESSON_VISITOR, askAI, matches, sure, factAnswer, recommend, smallTalk, forgetKnowledge} from '../lib/assistant.js';
 import {dashboardFor} from './academic.js';
 import {lcOn, courseChecks} from '../lib/checks.js';
 import {todayISO} from '../lib/runs.js';
@@ -115,6 +115,7 @@ export default function assistantRoutes(r) {
       catch (e) { console.error('assistant:', e.message); }
     }
     if (!a) ({a, more, handover = '', missed = 0} = builtIn(q, c.u));
+    if (!c.u && a === LESSON_TOPIC) { a = LESSON_VISITOR; more = ['What will I learn in the free course?', 'Which programme is right for me?']; }
     const id = Number(run('INSERT INTO assist_log(user_id,who,q,a,src,missed) VALUES(?,?,?,?,?,?)', c.u ? c.u.id : null, c.u ? '' : sha('as' + c.ip).slice(0, 12), q, a, src, missed).lastInsertRowid);
     if (Math.random() < 0.02) run("DELETE FROM assist_log WHERE created < datetime('now','-90 days')");
     return {id, a, src, ...(more && more.length ? {more} : {}), ...(handover ? {handover: handover.trim() || ' '} : {})};
