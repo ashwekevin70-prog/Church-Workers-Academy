@@ -68,7 +68,7 @@ const faqHtml = (items, q) => items.length ? items.map(i => `<details class="car
 P.help = async () => {
   const pg = await api('pages/faq').catch(() => ({body: ''}));
   H.items = String(pg.body).split(/\n(?=## )/).map(b => { const m = /^## (.+)\n?([\s\S]*)$/.exec(b.trim()); return m ? {q: m[1], a: m[2]} : null; }).filter(Boolean);
-  const wa = C().whatsapp ? `<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${esc(C().whatsapp)}">Chat on WhatsApp</a> ` : '';
+  const wa = C().whatsapp ? `<a class="btn alt" target="_blank" rel="noopener" href="${window.CWA.waLink()}">Chat on WhatsApp</a> ` : '';
   view(`<h1>Help</h1><p class="lede">Search for your question. If the answer is not here, ask us.</p><input id="faqq" type="search" placeholder="Search, for example: fees, certificate, repeat" aria-label="Search help"><div id="faqs" style="margin-top:12px">${faqHtml(H.items)}</div><h2>Still need help?</h2><div class="card"><p class="row">${wa}<a class="btn" href="#info">Ask us a question</a> <a class="btn alt" href="#contact">Send a message</a></p></div>`);
 };
 document.addEventListener('input', e => {

@@ -26,7 +26,7 @@ function toggle(on) {
     box.innerHTML = `<header><div><b>Academy support</b><span class="small">Programmes, admission, fees, your studies and this website</span></div><button type="button" class="askx" data-act="askclose" aria-label="Close the help assistant">&times;</button></header>
 <div class="asklog" id="asklog" aria-live="polite"></div>
 <form id="askform" autocomplete="off"><label class="sr" for="askq">Your question</label><textarea id="askq" rows="1" maxlength="600" placeholder="Type your question" required></textarea><button class="btn sm" id="asksend">Send</button></form>
-<p class="askfoot small">${S.cfg.ai ? 'This is an AI assistant. It answers from the school\u2019s own pages. Check important details on the page it links to.' : 'Answers come from the school\u2019s Help pages.'} <a href="#help">Help</a> | <a href="#contact">Contact us</a>${S.msgs.length ? ' | <button type="button" class="linkbtn" data-act="askclear">Start again</button>' : ''}</p>`;
+<p class="askfoot small">${S.cfg.ai ? 'This is an AI assistant. It answers from the school\u2019s own pages. Check important details on the page it links to.' : 'Answers come from the school\u2019s Help pages.'} <a href="#help">Help</a> | <a href="#contact">Contact us</a>${window.CWA.waLink() ? ` | <a href="${window.CWA.waLink()}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${S.msgs.length ? ' | <button type="button" class="linkbtn" data-act="askclear">Start again</button>' : ''}</p>`;
     document.body.appendChild(box);
     $('#askform').addEventListener('submit', e => { e.preventDefault(); send($('#askq').value); });
     $('#askq').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(e.target.value); } });
