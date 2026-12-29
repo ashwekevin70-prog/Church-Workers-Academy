@@ -16,9 +16,9 @@ const srv = await start(0);
 const pid = get('SELECT id FROM programs WHERE title=?', CMO_TITLE).id;
 const mod = c => get('SELECT * FROM modules WHERE program_id=? AND title=?', pid, c.title);
 
-// the editor takes 100 questions at a time and CWS 126 and 127 have more, so each bank is checked in two halves
-test('every bank passes the checks of the exam editor', () => {
-  for (const c of [...CMO_COURSES, ...DIP_COURSES]) { const h = Math.ceil(c.quiz.length / 2); assert.equal(cleanExam(c.quiz.slice(0, h)).length + cleanExam(c.quiz.slice(h)).length, c.quiz.length, c.code); assert.equal(new Set(c.quiz.map(q => q.q.toLowerCase())).size, c.quiz.length, c.code + ' repeats a question'); }
+test('every bank passes the exam editor and comes back exactly the same, so saving it changes nothing', () => {
+  for (const c of [...CMO_COURSES, ...DIP_COURSES]) assert.deepEqual(cleanExam(c.quiz), c.quiz, c.code);
+  assert.throws(() => cleanExam(Array.from({length: 201}, (_, i) => ({q: 'Question number ' + i, answer: 'x'}))), /up to 200/);
 });
 test('a running school gets the new banks once; results, open quizzes and settings of the quiz stay', () => {
   const old = JSON.stringify([{q: 'An older question here?', options: ['True', 'False'], answer: 'True'}]);

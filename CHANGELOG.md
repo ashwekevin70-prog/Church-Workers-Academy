@@ -2,6 +2,9 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Long quizzes can be edited
+- The exam editor takes up to 200 questions (it was 100), so the quizzes of CWS 126 and CWS 127 can be changed in the admin. Saving also keeps how many questions each sitting takes from each handout.
+
 ### New questions in four Diploma quizzes
 - The quizzes of CWS 125, 126, 127 and 129 now use the question banks of 29 December 2026, put in the same way as the Certificate ones: once, with past results kept. Stars no longer show around Greek and Hebrew words.
 
