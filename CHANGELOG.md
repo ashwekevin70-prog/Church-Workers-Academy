@@ -2,6 +2,11 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### One message for visitors, Google and link previews
+- What Google, AI tools and link previews read now says the same as the home page, and no longer calls the Academy an online Bible school.
+- The two boxes are for a person who serves or leads, and for a Pastor who trains workers.
+- The free course comes before the programmes, and one line explains the steps from certificate to executive diploma.
+
 ### A clearer start on the home page
 - "Where do you want to begin?" has two boxes: a worker finds a programme, a Pastor or leader trains the workers. Each says what happens next.
 - The programmes section is now headed "See the programmes for your role".

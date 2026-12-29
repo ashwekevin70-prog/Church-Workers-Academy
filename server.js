@@ -17,7 +17,7 @@ import extraRoutes from './routes/extras.js';
 import growthRoutes, {startNudges, facultyList, testimonyList} from './routes/growth.js';
 import examRoutes from './routes/exams.js';
 import activityRoutes from './routes/activity.js';
-import siteRoutes, {contactInfo} from './routes/site.js';
+import siteRoutes, {contactInfo, homeContent} from './routes/site.js';
 import directorRoutes from './routes/director.js';
 import academicRoutes from './routes/academic.js';
 import admissionRoutes from './routes/admissions.js';
@@ -167,7 +167,7 @@ function llmsTxt(full) {
 
 > ${DESCRIPTION}
 
-Church Workers Academy (CWA) is the flagship online campus of The School of the Local Church, an educational and training institution that equips the local church: its workers, its leaders and its pastors. Its mission is to train church workers, leaders and pastors in the character, skill and structure needed to serve the local church with excellence. Its vision is a trained worker in every department, a trained leader over every team and a trained shepherd in every pulpit. Its core values are faithfulness, order, excellence, loyalty and unity, integrity and fruitfulness.
+Church Workers Academy (CWA) is the flagship online campus of The School of the Local Church, an educational and training institution that equips the local Church: its workers, its leaders and its Pastors. Its mission is to train Church workers, leaders and Pastors in the character, skill and structure needed to serve the local Church with excellence. Its vision is a trained worker in every department, a trained leader over every team and a trained shepherd in every pulpit. Its core values are faithfulness, order, excellence, loyalty and unity, integrity and fruitfulness.
 
 Key facts:
 - Five levels: Church Workers (Level 100), Church Leaders (Level 200), Pastors (Level 300), Executive Leadership (Level 400) and Church Growth (Level 500).
@@ -213,7 +213,8 @@ function homeFile(f) {
     const ld = JSON.stringify({'@context': 'https://schema.org', '@graph': [org(), website()]}).replace(/</g, '\\u003c');
     t = t.replace('</head>', `${verifyMeta()}<link rel="alternate" type="application/rss+xml" title="Church Workers Academy blog" href="${esc(BASE)}/blog/rss.xml"><script type="application/ld+json">${ld}</script>\n</head>`);
     const ps = progs(), posts = publishedPosts(6);
-    const ns = `<noscript><section><h1>Church Workers Academy: training for Church workers, leaders and Pastors</h1><p>${esc(DESCRIPTION)}</p><h2>Programmes</h2><ul>${ps.map(x => `<li><a href="/p/${x.id}">${esc(x.title)}</a> (${esc(x.level)}${x.fee > 0 ? ', ' + money(x.fee) : ', free'})</li>`).join('')}</ul>${posts.length ? `<h2>From the blog</h2><ul>${posts.map(x => `<li><a href="/blog/${esc(x.slug)}">${esc(x.title)}</a></li>`).join('')}</ul>` : ''}<p><a href="/programmes">All programmes</a> | <a href="/blog">Blog</a> | <a href="/info/about">About us</a> | <a href="/info/admissions">Admissions</a> | <a href="/info/faq">FAQ</a></p></section></noscript>`;
+    const h = homeContent();
+    const ns = `<noscript><section><h1>${esc(h.headline.replace(/\.$/, ''))}</h1>${h.sub.split(/\n+/).filter(Boolean).map(x => `<p>${esc(x.trim())}</p>`).join('')}<p>${esc(DESCRIPTION)}</p><p>A trained worker in every department, a trained leader over every team, a trained shepherd in every pulpit.</p><h2>Where do you want to begin?</h2><ul><li><b>I serve or lead in my Church.</b> Answer three short questions and see the programme that fits you. <a href="/#finder">Find my programme</a></li><li><b>I am a Pastor.</b> Register your Church once and share one link. Your workers sign up themselves. <a href="/info/for-pastors">Train my workers</a></li><li><b>Not sure where to begin?</b> Begin with the free 7-day course. <a href="/#free">Start the free course</a></li></ul><h2>Willing is not the same as trained</h2><p>Most workers are given a task but never taught how to do it. We teach the character, skill and order that service needs.</p><h2>Programmes</h2><p>Begin with a certificate. Grow to a diploma, an advanced diploma and an executive diploma.</p><ul>${ps.map(x => `<li><a href="/p/${x.id}">${esc(x.title)}</a> (${esc(x.level)}${x.fee > 0 ? ', ' + money(x.fee) : ', free'})</li>`).join('')}</ul>${posts.length ? `<h2>From the blog</h2><ul>${posts.map(x => `<li><a href="/blog/${esc(x.slug)}">${esc(x.title)}</a></li>`).join('')}</ul>` : ''}<p><a href="/programmes">All programmes</a> | <a href="/blog">Blog</a> | <a href="/info/about">About us</a> | <a href="/info/admissions">Admissions</a> | <a href="/info/faq">FAQ</a></p></section></noscript>`;
     t = t.replace('<main id="app" tabindex="-1"><p class="muted">Loading...</p></main>', `<main id="app" tabindex="-1"><p class="muted">Loading...</p>${ns}</main>`);
     const buf = Buffer.from(t);
     return {...f, buf, gz: zlib.gzipSync(buf), etag: '"' + crypto.createHash('md5').update(buf).digest('hex') + '"'};
