@@ -3,7 +3,7 @@
 ## v3.5.0: a school for every country, ready for Hostinger
 
 ### CWS 128 Specialization Elective, taught in tracks
-- Every student studies Handouts 22 to 27 and the handouts of one track. The student chooses the track on the course page and can change it until its first handout is opened. After that only an admin can change it, on the student's page. Track A (Ushering) is in; the others follow.
+- Every student studies Handouts 22 to 27 and the handouts of one track. The student chooses the track on the course page and can change it until its first handout is opened. After that only an admin can change it, on the student's page. All 15 tracks (A to O) are in.
 - Each quiz has 30 questions: 12 from the shared bank and 18 from the student's own track.
 - An assignment can ask for files (PDF, JPG or PNG). Only the student and the staff of the programme can open them. CWS 128 is marked out of 100 and the site turns that into the 40 course marks.
 - Any Diploma student can add 5 extra days to an intake, once, in its last 7 days. After the intake has ended, an admin can give them.
