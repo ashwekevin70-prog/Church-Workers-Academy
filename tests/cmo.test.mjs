@@ -44,7 +44,7 @@ test('CWS 114 has Handouts 13, 14, 14A, 15 and 16, each with three checkpoints, 
   assert.deepEqual(d.handouts.map(h => h.title), ['The Divine Source of Gifts', 'Kinds of Gifts and What They Are For', 'The Nine Manifestations of the Spirit', 'Discovering Your Gift and Your Place of Service', 'Stirring, Growing and Using Your Gift']);
   for (const h of d.handouts) { assert.equal(h.checkpoints.length, 3); assert.ok(h.reflect_q); assert.ok(!/\\\./.test(h.body), 'no stray backslashes'); }
   assert.equal(d.quiz.length, 75); assert.equal(d.quiz.filter(q => q.s).length, 25);
-  assert.deepEqual(['Handout 13', 'Handout 14', 'Handout 14A', 'Handout 15', 'Handout 16'].map(g => d.quiz.filter(q => q.g === g).length), [15, 14, 16, 15, 15]);
+  assert.deepEqual(['Handout 13', 'Handout 14', 'Handout 14A', 'Handout 15', 'Handout 16'].map(g => d.quiz.filter(q => q.g === g).length), [15, 15, 15, 15, 15]);
   for (let i = 0; i < 30; i++) { const x = drawExam(d.quiz, 20, shuffle); assert.equal(x.filter(q => q.s).length, 7); for (const g of ['Handout 13', 'Handout 14', 'Handout 14A', 'Handout 15', 'Handout 16']) assert.equal(x.filter(q => q.g === g).length, 4); }
   assert.equal(d.assignments.reduce((a, x) => a + x.marks, 0), 40);
 });
@@ -82,7 +82,7 @@ test('CWS 118 has Handouts 29, 29A and 30 to 32, three checkpoints each, a 75-qu
   assert.deepEqual(d.handouts.map(h => h.title), ['The Worker Who Prays', 'The Worker Who Feeds on the Word', 'Fasting and Spiritual Preparation', 'Rekindling the Fire', 'Serving for Many Years Without Wearing Out']);
   for (const h of d.handouts) { assert.equal(h.checkpoints.length, 3); assert.ok(h.reflect_q); assert.ok(!/forum/i.test(h.body), 'no course forum'); }
   assert.equal(d.quiz.length, 75); assert.equal(d.quiz.filter(q => q.s).length, 25);
-  assert.deepEqual(['Handout 29', 'Handout 29A', 'Handout 30', 'Handout 31', 'Handout 32'].map(g => d.quiz.filter(q => q.g === g).length), [12, 18, 15, 15, 15]);
+  assert.deepEqual(['Handout 29', 'Handout 29A', 'Handout 30', 'Handout 31', 'Handout 32'].map(g => d.quiz.filter(q => q.g === g).length), [15, 15, 15, 15, 15]);
   for (let i = 0; i < 30; i++) { const x = drawExam(d.quiz, 20, shuffle); assert.equal(x.filter(q => q.s).length, 7); }
   assert.match(d.assignments[0].brief, /last day of your intake/);
   const page = fs.readFileSync(new URL('../lib/courses/CWS-118.md', import.meta.url), 'utf8');
