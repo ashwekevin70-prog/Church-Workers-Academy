@@ -11,7 +11,7 @@ import {donatePurposes} from './site.js';
 import {pageInfo, renderPage} from '../lib/pages.js';
 import {logEvent, logOnce} from '../lib/activity.js';
 import {autoApprove, sendReceived, alertAdmins, approve} from '../lib/admissions.js';
-import {examLive, instalmentsOn, firstPart, gradeOf, examOnlyGrade, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, moduleBlock, courseScore, assignmentsOf, giveExtraDays, EXTRA_DAYS, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, paidUsd, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
+import {examLive, instalmentsOn, firstPart, gradeOf, examOnlyGrade, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, moduleBlock, courseScore, assignmentsOf, giveExtraDays, EXTRA_DAYS, DAY_ONE, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, paidUsd, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
 
 import {graduationStatus} from './academic.js';
 import {runsOn, upcomingRuns, findRun, runState, runLabel, todayISO, classesLine} from '../lib/runs.js';
@@ -160,6 +160,7 @@ export default function (r) {
         const tm = out.lc && trackModule(e.program_id), tracks = tm ? tracksOf(tm.id) : [], mine = tracks.find(t => t.code === e.track);
         if (tracks.length) out.track = {module_id: tm.id, code: mine ? mine.code : '', title: mine ? mine.title : '', locked: trackLocked(e), options: tracks.map(t => ({code: t.code, title: t.title}))};
         if (e.status === 'active' && EXTRA_DAYS[e.title] && !e.extra_days && out.run.state === 'open' && out.run.days_left <= 7) out.extra = EXTRA_DAYS[e.title];
+        if (e.status === 'active' && DAY_ONE[e.title] && out.run.state === 'open' && Date.now() < Date.parse(e.run_start) + 7 * 864e5) out.day_one = DAY_ONE[e.title];
         out.modules = all('SELECT * FROM modules WHERE program_id=? ORDER BY pos', e.program_id).map(m => {
           const cs = courseScore(e.id, m, progRow);
           return {

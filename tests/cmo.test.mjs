@@ -56,7 +56,7 @@ test('CWS 115 has Handouts 17 to 20, each with three checkpoints and a daily res
   for (const g of ['Handout 17', 'Handout 18', 'Handout 19', 'Handout 20']) assert.equal(d.quiz.filter(q => q.g === g).length, 15);
   for (let i = 0; i < 30; i++) { const x = drawExam(d.quiz, 20, shuffle); assert.equal(x.filter(q => q.s).length, 7); }
   assert.equal(d.assignments.reduce((a, x) => a + x.marks, 0), 40);
-  assert.match(d.assignments[0].brief, /last day of your intake/); assert.doesNotMatch(d.assignments[0].brief, /31 days/, 'the marked part fits inside the intake');
+  assert.match(d.assignments[0].brief, /By Day 21 \(Day 26 with the 5-day extension\)/); assert.doesNotMatch(d.assignments[0].brief, /31 days/, 'the marked part fits inside the intake');
 });
 test('CWS 116 has Handouts 21 to 24 and 24A with their checkpoints (two in Handout 23) and a 75-question bank', () => {
   const d = CMO_COURSES.find(x => x.code === 'CWS 116');
@@ -112,7 +112,7 @@ test('CWS 121 has Handouts 43 to 46, a 60-question bank, and its service days fi
   for (const h of d.handouts) { assert.equal(h.checkpoints.length, 3); assert.ok(h.reflect_q); assert.ok(!/forum|\u2022/i.test(h.body)); }
   assert.equal(d.quiz.length, 60); assert.equal(d.quiz.filter(q => q.s).length, 20);
   for (let i = 0; i < 30; i++) { const x = drawExam(d.quiz, 20, shuffle); assert.equal(x.filter(q => q.s).length, 7); }
-  assert.match(d.assignments[0].brief, /last day of your intake/);
+  assert.match(d.assignments[0].brief, /by Day 21 of your intake/);
   const page = fs.readFileSync(new URL('../lib/courses/CWS-121.md', import.meta.url), 'utf8');
   assert.ok(!/forum|14 days after Handout 46/i.test(page));
 });

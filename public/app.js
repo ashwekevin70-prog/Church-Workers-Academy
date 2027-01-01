@@ -392,6 +392,7 @@ ${c.status === 'active' && !m.done ? (m.block ? '' : `<div class="finish"><p><b>
 ${runLine(c)}
 ${c.status === 'completed' ? `<div class="note">You have graduated. All your materials stay open to you. ${c.cert && c.cert.status === 'valid' ? `<a href="#certificate/${c.id}">View your certificate</a>` : ''}</div>` : (c.done === c.total && c.total ? '<div class="note">All courses are done. Your certificate is issued once the school confirms your results.</div>' : '')}
 ${c.cert && c.cert.status === 'denied' ? `<div class="note err">Certificate not issued: ${esc(c.cert.reason)}</div>` : ''}
+${c.day_one ? `<div class="note"><b>Start these on Day 1</b><ul>${c.day_one.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
 ${trackCard(c)}${c.extra ? `<div class="note"><b>Need more time?</b> You can add ${c.extra} extra days to this intake, once. <button class="btn alt sm" data-act="extradaysme" data-id="${c.id}" data-n="${c.extra}">Add ${c.extra} days</button></div>` : ''}
 <div id="howto"></div>
 <h2 class="pathhead">Your courses</h2>

@@ -375,7 +375,7 @@ test('the free course is loaded from lib/free: FREE 101 to FREE 105 handouts, ch
     assert.equal(cps.length, 3); assert.ok(cps.every(c => c.kind === 'short' && c.after >= 1 && c.after <= n));
   }
   assert.match(sectionsOf(hs[0].body)[a('SELECT after FROM checkpoints WHERE handout_id=? ORDER BY pos', hs[0].id)[0].after - 1], /## Five Things God Chooses/, 'the first checkpoint comes after the section it asks about');
-  assert.ok(bank.every((q, i) => q.g === 'Handout ' + (Math.floor(i / 13) + 1)), 'each FREE 101 question says which handout it is from');
+  assert.ok(bank.every((q, i) => q.g === 'Handout ' + (i < 13 ? 1 : i < 26 ? 2 : i < 40 ? 3 : 4)) && bank.filter(q => q.s).length === 17, 'each FREE 101 question says which handout it is from');
   // FREE 102: five handouts and a 65-question bank, 25 drawn, 30 minutes
   const m2 = g('SELECT * FROM modules WHERE program_id=? AND title LIKE ?', p.id, 'FREE 102%'); assert.equal(m2.quiz_draw, 25); assert.equal(m2.quiz_minutes, 30);
   const bank2 = JSON.parse(m2.quiz); assert.equal(bank2.length, 65); assert.ok(bank2.every(q => q.options.length === 4 && q.options.includes(q.answer)));
