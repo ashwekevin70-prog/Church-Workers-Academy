@@ -1,0 +1,424 @@
+# CWS 135 quiz bank, from the Google Doc "CWA CWS 135 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 23
+@scenarios: 2
+
+1 B In Luke 22:31-32 the KJV says "you" and then "thee". What does Handout 23 draw from the change?
+A Satan asked for one man by name, and the Lord prayed for the whole team
+B Satan asked for the whole team, and the Lord prayed for one man by name
+C Satan asked for the leaders, and the Lord prayed for those who followed them
+D Satan asked for Peter and Judas, and the Lord prayed for Peter alone
+
+2 A According to Handout 23, what did the Lord ask for when He prayed for Peter?
+A That Peter's faith would not run out, even though he would fall
+B That Peter's courage would return before the cock had crowed
+C That Peter would be kept away from the trial in the courtyard
+D That Peter's words of denial would not be heard by the others
+
+3 A Why does Handout 23 point out that Job prayed for his children after their days of feasting?
+A Because good days have their own dangers, and nobody asks for prayer then
+B Because feasting was forbidden, and he had to put right what they had done
+C Because his children had come back to him, and were asking for his blessing
+D Because trouble had already begun, and he wanted to bring it to an end
+
+4 D What does Handout 23 say was the sin of Job's friends?
+A They stayed away from Job for too long, and left him to suffer by himself
+B They prayed for Job in public, and told others what he had said to them
+C They wept with Job for seven days, and gave him no reason for his trouble
+D They explained what God had not explained, and blamed Job for his trouble
+
+5 C You lead a team of twelve. Which roster does Handout 23 suggest?
+A Three names a day, Monday to Thursday, with the weekend left free for rest
+B All twelve names each morning, with one longer prayer on the Lord's Day
+C Two names a day, Monday to Saturday, with the whole team on the Lord's Day
+D One name a day, Monday to Saturday, with the leaders on the Lord's Day
+
+6 A Which of these may a head write beside a worker's name on the prayer page?
+A A short request that the worker gave and is content to have written
+B A short note of what another worker has told the head about them
+C A word that describes the worker's spiritual state at present
+D A private matter that the head must not forget to pray about
+
+7 B How are the Two Lists, "What can we mend?" and "What must we pray through?", to be used?
+A Each trouble is written on one side only, after the team has voted
+B Every trouble is written on both sides, so that we both act and pray
+C Practical troubles go to the left side, and spiritual ones to the right
+D The left side is finished first, and the right side is used if it fails
+
+8 D What did Ezra do in addition to fasting before the journey to Jerusalem?
+A He sent riders ahead to find out where the robbers were hiding
+B He asked the king for horsemen and paid them out of the offering
+C He divided the families into small groups that left on different days
+D He weighed the silver and gold into the hands of men he had set apart
+
+9 A What stands at the centre of the 45-minute department prayer meeting?
+A The twelve minutes in which every worker is prayed for by name
+B The eight minutes in which the head teaches on a passage of Scripture
+C The ten minutes in which requests are collected and written down
+D The fifteen minutes in which all pray together for the Pastor
+
+10 A True or false: While one worker is in crisis, that worker is prayed for every day in addition to the names whose turn it is.
+A True
+B False
+
+11 B True or false: A head may call the whole department to a fast first, and inform the Pastor when it is over.
+A True
+B False
+
+12 A True or false: A head may say to a worker, "You have been on my heart this week. How are you, really?" without mentioning any impression received in prayer.
+A True
+B False
+
+13 A* At your media team's meeting, after a week of breakdowns, a worker says in fear, "Somebody here is the open door." What is the best response?
+A Thank them for caring, say that no name will be looked for, and pray with the team
+B Ask them to tell you privately whom they mean, and then watch that person closely
+C Ask each worker to search their heart, and invite the guilty one to speak to you
+D Tell them that the talk of attack is foolish, and go on with the business of the day
+
+14 C* You lead the counting team. In prayer you feel troubled about one counter and money, but every record is in order. What should you do?
+A Pray, and then ask the worker kindly whether they have ever been tempted to take money
+B Pray, and then ask two trusted counters whether they have noticed anything unusual
+C Pray, check that the safeguards are being kept, and say nothing to the worker or team
+D Pray, and then take the worker off the table for a month without giving any reason
+
+15 B* During prayer at the gate a young guard whispers that an uncle is beating a small sister, and begs you to tell nobody. What do you do?
+A Promise to keep it between you, and add the child to your own daily prayer roster
+B Say kindly that you cannot keep it secret, and go with the guard to the Pastor now
+C Visit the uncle with another worker, and find out first whether the story is true
+D Ask the guard to wait until Sunday, and bring the matter to the Pastor after service
+
+16 C* In your department's prayer meeting a worker prays, "Lord, help those among us who are always late, though they know better." What do you do?
+A Stop the prayer at once, and explain to everybody why such a prayer is not right
+B Say a loud amen, and then remind the whole team of the time at which duty begins
+C Move the prayer on gently, and speak privately the same day with the one who prayed
+D Let it pass without a word, and leave that worker out of the next prayer meeting
+
+17 A* Your Pastor has approved a one-day fast for your welfare team. One worker takes daily medicine. How do you announce the fast?
+A Excuse from it, before they ask, all who are unwell or on medicine, and ask no reasons
+B Ask those who cannot fast to see you after the meeting, and to explain their reasons
+C Tell the team that God will keep them, and that tablets can be taken the next morning
+D Read out the names of those who are excused, so that nobody will think badly of them
+
+18 B* You have not prayed for your sanctuary team for two months, and you feel ashamed. What does Handout 23 advise you to do tonight?
+A Pray through all the names that you missed, and do not sleep until they are finished
+B Pray for three minutes with one name, and take up the roster again on the fourth day
+C Wait until your feelings return, and ask your assistant to pray for the team till then
+D Tell the team what you have done, and call them to a night of prayer before Sunday
+
+@group: Handout 24
+@scenarios: 2
+
+19 C In 1 Samuel 30, what did David do after he had encouraged himself in the LORD and before he pursued the raiders?
+A He called his men together and answered what they had said of him
+B He chose four hundred men and left the weaker ones in the town
+C He called for the ephod and asked the LORD whether he should go
+D He sent word to Jonathan and waited for him to bring some help
+
+20 A According to Handout 24, why did two hundred men stay at the brook Besor?
+A They were too faint to go over, and nobody spoke against them for it
+B They were angry with David, and they would not follow him any further
+C They were the oldest soldiers, and they were always kept for the baggage
+D They were afraid of the raiders, and David let them go home in shame
+
+21 C What does Handout 24 draw from the order "mount up", "run" and "walk" in Isaiah 40:31?
+A Flying comes first because God gives His greatest strength to those who are young
+B Walking comes last because tired people slowly lose the strength that they had
+C Walking comes last because most service is ordinary and needs grace for every day
+D Running comes second because God wants us to work faster as the end draws near
+
+22 B Galatians 6:9 uses two Greek words, enkakeo and ekluo. How does Handout 24 explain them?
+A One is to fall into sin, and the other is to be brought back into the team
+B One is to lose heart, and the other is to grow slack as strength gives out
+C One is to be idle by choice, and the other is to be tired from hard work
+D One is to rest for a season, and the other is to give up the work for good
+
+23 D A worker always does more, never finishes, and says, "It is all right, I will do it." What does this worker need first?
+A To be thanked before the team for doing so much of the work
+B To be given a new duty in which they can find fresh interest
+C To be reminded that God gives strength to those who serve Him
+D To have something taken off the list this week by the head
+
+24 B What is the first thing to do when making a Load Map?
+A Ask each worker in the meeting whether they feel that their load is too heavy
+B Name the heavy duties, and then count from the register who has done each
+C Write a new rota, and then ask the workers to report whether it suits them
+D Divide every duty equally, and then make changes for those who complain
+
+25 A Which two parts does a good word of appreciation always need?
+A The person's name, and one thing that you saw them do
+B A Bible verse, and a promise of God's reward for them
+C A warm tone, and a comparison with those who do less
+D A public moment, and a request for the following week
+
+26 B What did David decide about the men who had stayed by the stuff?
+A That they should receive their own families back, and then go home
+B That they should have the same share as those who went to the battle
+C That they should have a smaller share, and be thanked for guarding
+D That they should wait for a share until they had fought in a battle
+
+27 A What does Handout 24 show from the two lambs offered every day in Exodus 29:38-43?
+A God promised to meet His people at the door, at the ordinary daily offering
+B God was pleased with the great feasts, and less with the daily offerings
+C God changed the daily offering often, so that the priests would not tire
+D God gave the daily offering to new priests, so that they could be trained
+
+28 A True or false: Encouragement speaks of what a person truly did, while flattery wants something from the person.
+A True
+B False
+
+29 B True or false: A head may arrange a three-month season of rest for a worker without taking it to the Pastor.
+A True
+B False
+
+30 A True or false: When there are too few workers for all the duties, a faithful head may ask the Pastor which duties can be left for a season.
+A True
+B False
+
+31 D* You find that one worker in the church office has closed the building on seven of the last eight Sundays. You want to change it. What do you say to them?
+A "You are our best worker, and nobody locks up as you do. Please carry on until we find another"
+B "Others must learn to do this as well. From Sunday somebody else will have your keys for a while"
+C "Some people have begun to complain about this. I think that it would be wise for you to rest"
+D "I am sorry that I did not see it. Your place is safe. Here are your free dates, and the reason"
+
+32 B* A security worker laughs at the gate and says, "Sometimes I think it would be better if I were not here any more." What do you do?
+A Encourage them with a Scripture, and ask a friend to watch them during the coming week
+B Ask plainly what they mean, stay with them, and call the Pastor and medical help today
+C Promise to tell nobody, and arrange to talk with them properly after the Sunday service
+D Give them a month of rest, and ask the whole team to pray for them by name that night
+
+33 D* A chorister who has sung faithfully for eighteen years says, "I still sing, but I feel nothing." There is no hurt, illness or overload. What is the best first step?
+A Tell them to examine their life with God, since joy always leaves when sin has entered
+B Ask the Pastor to release them soon, so that a younger singer can have the same place
+C Give them the next three solos, so that the thanks of the people will warm their heart
+D Ask what they have seen God do through the years, and place a beginner beside them
+
+34 C* In your evangelism team someone says of a worker who is returning from an agreed rest, "They were not with us in the rain, so why should they be honoured?" How do you answer?
+A "You are right about the rain. We will wait a month before we thank them in public"
+B "Please say that to them yourself. I do not want to take a side in such a matter"
+C "We will not do that here. Those who rest and those who go out share alike among us"
+D "Let the whole team decide it. We will take a vote after the prayer on Saturday"
+
+35 C* You have just corrected a member of your media team, who has accepted it and changed. What should you do in the following days?
+A Keep a little distance for a while, so that they feel how serious the matter really was
+B Tell the team that the matter is settled, and explain what the worker had done wrong
+C Greet them warmly within two days, and thank them for something true within two weeks
+D Wait until they come to you, and then remind them kindly of what was agreed that day
+
+36 A* A wealthy member offers money for a monthly "best worker" prize in your welfare team. What should you do?
+A Thank them, take it to the Pastor, and suggest a kindness that all the workers can share
+B Accept it, and choose the winner from the register so that nobody can call it unfair
+C Accept it, and give the prize to each worker in turn until every one of them has won
+D Refuse it at once, and tell the member that God's workers have no need of any thanks
+
+@group: Handout 25
+@scenarios: 2
+
+37 D In Psalm 133 the verb yarad stands three times, for the oil and for the dew. What does Handout 25 draw from it for a head?
+A Unity rises slowly from below, so a head waits for the workers to begin it
+B Unity spreads from one side, so a head brings in people from strong teams
+C Unity returns after a storm, so a head lets a quarrel finish before speaking
+D Unity comes down from above, so a head asks what is running down from them
+
+38 D God said of the holy oil, "neither shall ye make any other like it" (Exodus 30:32). What imitation of unity does Handout 25 warn heads about?
+A A team in which nobody is paid, and the real thanks are given by the visitors
+B A team in which everybody is related, and the real head is the oldest of them
+C A team in which everybody speaks at once, and the meeting never ends on time
+D A team in which nobody says anything, and the real meeting is in the car park
+
+39 A Why does Paul tell us to "keep" the unity of the Spirit, and not to make it (Ephesians 4:3)?
+A The Holy Spirit made it when He placed us in one body, and we guard it
+B The apostles made it when they wrote to the Churches, and we study it
+C The first believers made it when they shared their goods, and we copy it
+D The Pastor makes it when he teaches the Church each week, and we enjoy it
+
+40 A Which two questions does Handout 25 give for deciding whether a report about an absent person is gossip?
+A Can the one I am telling do something about it, and do I tell it so that it can be helped?
+B Did I see it with my own eyes, and were there at least two other people who saw it as well?
+C Is the person a member of our team, and has the matter been spoken of before this week?
+D Would the person be angry if they heard it, and is the one I am telling older than I am?
+
+41 C According to Handout 25, when does a friendship in a team become a closed circle?
+A When the friends eat together each week and visit one another's families
+B When the friends speak one mother tongue and come from the same home town
+C When others must pass through it in order to hear news or share in decisions
+D When the friends ask to serve in the same service and travel in one car
+
+42 D In Genesis 13, what lay underneath the strife between the herdmen of Abram and the herdmen of Lot?
+A The herdmen of Lot had been told by their master to keep the best wells for him
+B The two men had not spoken since Egypt, because each had a claim on the silver
+C The neighbours of Abram had moved his boundary, and Lot's men had been blamed
+D The land was too small for them, because both men had been blessed with so much
+
+43 C What does Handout 25 point out about who went first in Genesis 13?
+A Lot went, because he was the younger and his men had started the quarrel
+B The herdmen went, because they had caused it and wished to spare the heads
+C Abram went, although he was the elder and had the greater right to the land
+D Abram went, although his wife and his herdmen had advised him to wait for Lot
+
+44 D Which line of the five-line Handoff Agreement do people usually leave out, according to Handout 25?
+A The line that says what passes from one team to another
+B The line that says by what minute it has to be finished
+C The line that says what it looks like when it is right
+D The line that says how we tell each other when it fails
+
+45 D What fact did Ngozi and Aisha find underneath the quarrel about the cable?
+A The cable was too short, and nobody had told the Church office to buy one
+B The media workers came late, and nobody had told Aisha that it mattered
+C The side door was locked, and nobody had told Yakubu where the key was kept
+D The aisle was full of spare chairs, and nobody had been told to clear them
+
+46 B True or false: A worker who tells the head that a child has been hurt must first speak with the person concerned, as Matthew 18:15 teaches.
+A True
+B False
+
+47 A True or false: A head who keeps two workers apart from each other so that both will depend on the head is practising manipulation.
+A True
+B False
+
+48 A True or false: When two heads have met and cannot agree, they should go together to the leader above them, and both carry the decision home.
+A True
+B False
+
+49 B* You lead the counting team. One of your workers posts a joke about the ushers on your team's chat, and you have already put a laughing face under it. What should you do first?
+A Ring the worker, and explain that such jokes are bringing shame on the team
+B Take back your laugh, and tell the same chat that you were wrong to do it
+C Leave the joke there, and teach on the tongue at the next meeting of the team
+D Ring the head of the ushers, and ask whether anybody there has been offended
+
+50 B* Four of your media workers eat together each week. You learn that they have been deciding who will work the camera, and that others hear of it on Sunday. Nobody is speaking against the leaders. What is the best step?
+A Ask them to stop eating together until the other workers have been able to forgive them
+B Leave them their meal, and bring every decision about duties back to one place for all
+C Put the four of them on different Sundays, so that they will not be able to meet again
+D Join their meal yourself each week, so that you can hear what is decided and approve it
+
+51 C* Two of your Sunday School teachers have stopped speaking. They have already tried to talk alone, and it ended badly. Nobody has been harmed. What do you do?
+A Hear the one who came to you first, and then carry an apology from that one to the other
+B Place them in different classes this term, and let time heal what talking has made worse
+C Sit with both for twenty-five minutes, give each equal time, and look for the fact beneath
+D Ask each to write down the other's faults, and read both papers aloud when you all meet
+
+52 B* You lead the sanctuary keepers. Every Sunday the youth choir leaves bottles on the platform, and your workers want you to report it to the Pastor. You have never spoken to the choir's head. What is the wise first step?
+A Go to the Pastor with photographs of the platform, and ask him to speak with the choir
+B Go to the choir's head yourself, own any fault on your side, and ask how it is for them
+C Go to the platform with your team on Sunday, and hand the bottles back to the singers
+D Go to the heads' chat with a polite reminder, so that no single department is accused
+
+53 D* You and the head of security have written a Handoff Agreement about the gate, and it changes which exit is kept open. Both of you are content with it. What must happen before it is used?
+A It is tried for four Sundays by the two teams, and then it is reported if it has worked
+B It is read to both teams on the day, and then it is signed by every worker who is on duty
+C It is posted on the two chats, and then it is used unless one of the other heads objects
+D It goes to the Pastor, or the leader the Pastor names, for approval, since it touches safety
+
+54 D* You lead the ushers. You notice that the front of the hall is always perfect when the Pastor walks through, and that the back row is untidy. What will change this most deeply?
+A Ask the Pastor to walk through the back row as well, at a time that nobody can guess
+B Stand behind a pillar before the service, and write down who passes the crooked chairs
+C Give the back row to the workers who are careless, so that they will learn to take care
+D Begin your own round at the back row, and thank the one who served there for what it did
+
+@group: Handout 26
+@scenarios: 2
+
+55 A What does the Greek word prosopolempsia, behind "respect of persons" in James 2, mean according to Handout 26?
+A Receiving the face of somebody before we have met the person
+B Honouring the rank of somebody who has served for many years
+C Forgetting the name of somebody who has come to us for help
+D Repeating the fault of somebody who has already said sorry
+
+56 D In 1 Timothy 5:21 Paul uses two words, prokrima and prosklisis. What do they mean?
+A Speaking too soon, and keeping a grudge
+B Loving money, and seeking high office
+C Hearing one side, and repeating the matter
+D Judging beforehand, and leaning to one side
+
+57 A Handout 26 asks a head to look into the Fairness Mirror. From what are its eight lines to be answered?
+A From facts, such as the rota, the follow-up notes and the list of calls
+B From feelings, such as the peace or unease that comes after a meeting
+C From opinions, such as those of two workers whom the head trusts most
+D From memories, such as the head's own first years as a worker in a team
+
+58 D Our Lord took Peter, James and John to places where the others did not go. What does Handout 26 say about that closeness?
+A It rewarded them for greater faith, and it freed them from public correction
+B It comforted Him in His loneliness, and it gave them the right to lead the others
+C It showed the twelve that some are loved more, and it taught the rest to accept it
+D It trained them for a heavier task, and it brought them no lighter standard
+
+59 B What does Handout 26 teach from the word eidos, "appearance", in 1 Thessalonians 5:22?
+A Keep away from every person who has a bad name, and give no one a reason to talk about you
+B Keep away from evil in every form it takes, and give no honest person ground to be troubled
+C Keep away from evil in the public places only, and give no thought to what is done at home
+D Keep away from anything that others suspect, and give up a good work if somebody questions it
+
+60 A According to Handout 26, what are the four milestones on the slow road by which good people fall?
+A Small, secret, special, sorry
+B Tired, lonely, angry, absent
+C Proud, careless, bold, blind
+D Idle, curious, close, caught
+
+61 D A single head hopes to marry somebody who serves in the same team. What does Handout 26 say should happen first?
+A The person is asked privately, before the head has troubled the Pastor with it
+B The team is told openly, so that nobody will think that the head is hiding it
+C The head resigns at once, so that the two of them may begin to meet in freedom
+D The Pastor is told early, before the head has spoken of it to the person
+
+62 B In 1 Samuel 12:3 Samuel asks whose ox or ass he has taken, and whom he has defrauded. What does he say he will do if anything is found?
+A He will offer a sacrifice for it
+B He will restore it to them
+C He will ask the king to judge it
+D He will give up his office for it
+
+63 C What does Handout 26 say was seen on Mount Hor, when Aaron's garments were put on Eleazar?
+A The garments were worn out, and Aaron asked that new ones be made for his son
+B The garments were divided, and Aaron kept one part as a memory of his long service
+C The garments belonged to the office, and Aaron lived to see his son wearing them
+D The garments were hidden, and Aaron told no one but Moses what had been done there
+
+64 B True or false: If a worker says "It is fine" when a head asks for a favour, the head can be sure that the worker has freely agreed.
+A True
+B False
+
+65 A True or false: A head may hold one standard for the whole team and still give different help to different workers, so that each can reach it.
+A True
+B False
+
+66 A True or false: A former head who is asked by old workers to speak against the changes should send them to the new head, and not ask what was changed.
+A True
+B False
+
+67 B* You head the media team. You find that you have corrected one operator sharply for lateness, and have let a friend pass for the same thing three times. What is the best way to put it right?
+A Excuse the operator from the next late arrival, so that the two of them have been treated alike
+B Speak with the friend about the lateness, and ask the operator to forgive your two standards
+C Announce a new rule on lateness to the whole team, and let the past be forgotten by everyone
+D Ask another worker to correct the friend, since your friendship would make it hard to be heard
+
+68 C* You are a married head of the welfare team. A volunteer of the opposite sex has begun to send you long, sad messages at eleven at night. Nothing wrong has been said, and the volunteer is not in danger. What do you do?
+A Stop answering from tonight, and say nothing to anybody, so that no shame comes on them
+B Keep answering with Scripture only, and delete the messages, so that no one misreads them
+C Tell your spouse and your Pastor, move the talk to daylight, and bring in a mature helper
+D Warn the volunteer that people will talk, and ask that they leave the team for some months
+
+69 C* A worker on your sanctuary team offers you an expensive telephone, quietly, and adds, "Please remember me when the new rota comes." What is the right answer?
+A Thank them, accept it so that they are not ashamed, and then be careful to be fair to them
+B Thank them, accept it for the department's use, and tell the team that a friend has given it
+C Thank them, decline it because you wish to be free to serve all alike, and tell your Pastor
+D Thank them, ask them to bring it after the rota is out, and say that it must remain between you
+
+70 C* A teacher tells you in tears that the head of another department has touched them in a wrong way. That head is gifted and has served for many years. What do you do?
+A Hear the teacher, and ask the other head for an explanation before it goes further
+B Hear the teacher, and arrange for the two to meet with you, as Matthew 18 teaches
+C Hear the teacher, and take it to the Pastor or the safeguarding lead that same day
+D Hear the teacher, and pray with them for two weeks until you are sure of the facts
+
+71 B* Your Pastor tells you that in two months you will hand your department to your assistant, and that he will explain the reason later. It hurts. What should you do in the first days?
+A Tell your grief to two trusted workers in the team, and ask them to keep it until it is announced
+B Tell your grief to God and one wise person outside the team, and keep it until the Pastor tells them
+C Tell the assistant that you were not consulted, and ask them to beg the Pastor for a longer time
+D Tell the team that evening in your own words, so that they will not hear of it from other people
+
+72 C* For months the whole team watched you pass over one worker who kept asking for a turn. You have apologised to the worker in private and changed the rota. At your handover the worker says that others still wonder. What do you do?
+A Ask the worker to speak with you afterwards, because it was settled in private
+B Ask the new head to explain it later, because your own time is now finished
+C Ask the worker's forgiveness before the team, because they all saw the wrong
+D Ask the team to pray about it that week, because old matters can divide them

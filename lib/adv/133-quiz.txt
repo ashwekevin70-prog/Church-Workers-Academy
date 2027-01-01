@@ -1,0 +1,529 @@
+# CWS 133 quiz bank, from the Google Doc "CWA CWS 133 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 13
+@scenarios: 2
+
+1 B In 1 Chronicles 9:22, the porters stood in their "set office". What does Handout 13 draw from the Hebrew word emunah behind those words?
+A A post is a rank given to an older person, so a head does not give it to the young ones
+B A post is a trust given to a faithful person, so a head does not treat it as small
+C A post is a reward for long service, so a head keeps it for those who have waited longest
+D A post is a gift that runs in families, so a head looks first for the children of workers
+
+2 C Which four questions does Handout 13 tell a head to settle before the service day?
+A Who is the preacher, how many will come, what we will wear, and who will close
+B Who came late last week, why they came late, who saw it, and who will correct them
+C Who is on duty, where each one stands, until when, and who holds the opening
+D Who leads the songs, which songs they chose, how long they take, and who plays for them
+
+3 B In 2 Chronicles 29:15-16, what did the Levites and priests do before they began to cleanse the house of the LORD?
+A They counted the vessels that king Ahaz had thrown away
+B They gathered their brethren, and they sanctified themselves
+C They went in to the king and asked for more workers
+D They swept the court first so that the people could see
+
+4 C What does Handout 13 teach from the words the Levites spoke to Hezekiah in 2 Chronicles 29:18-19?
+A They gave a short report, and asked the king to come and find the missing vessels himself
+B They waited until the king sent for them, and then told him which workers had been slow
+C They gave a whole report by name, and even the cast-away vessels had been recovered
+D They reported only the finished rooms, and kept quiet about the vessels that had been lost
+
+5 D How does Handout 13 explain the work of a department in what people call "the atmosphere" of a service?
+A We bring God's presence down by loud prayer, strong music and lights, and the head must keep it from leaving
+B We leave the atmosphere to the prayer team alone, because ushers and media work only with things people can see
+C We create the right feeling in the first ten minutes, and after that the service will carry itself to the end
+D We prepare hearts, the house and order, and take away what hinders; God is present because He promised it
+
+6 C What are the four parts of the head's twenty minutes on Saturday?
+A Iron the uniform, set three alarms, write the sermon notes down, and call every worker
+B Visit the hall, arrange the front rows, test the microphones, and lock up the store again
+C Pray over the names, read the run sheet with a pencil, make one call, give one thing away
+D Write the rota, choose the songs for Sunday, print the slides, and send out a long message
+
+7 B What is the order of the seven steps on the road of prayer before service?
+A Cleanse, our posts, the money, the music, the people, thank, send
+B Thank, cleanse, the people, the Word, our posts, one another, send
+C The Word, thank, the Pastor, the building, our posts, rest, send
+D Send, the people, our posts, one another, the Word, cleanse, thank
+
+8 A What is the difference between looking and checking in Handout 13?
+A Looking is done with the eyes from a distance; checking is done with the hands, as the thing will be used
+B Looking is done by the head on Saturday; checking is done by the whole team during the opening song
+C Looking is done by the workers each week; checking is done by the Pastor only when something has failed
+D Looking is done in a hurry on the day; checking is done by writing a tick beside each line of the sheet
+
+9 C How does a head find the department's ready time and call time?
+A Begin with the time most workers like to come, then add ten minutes to it
+B Begin with the time the service starts, then take the same hour off for everyone
+C Begin with the first person served and when they come, then work backwards
+D Begin with the time the Pastor arrives, then gather the team after that arrival
+
+10 A True or false: If a worker has not replied to the rota message by Saturday, the head should treat that silence as a no until the worker has said yes.
+A True
+B False
+
+11 B True or false: A briefing is a good place to correct one worker, as long as the head does not mention the worker's name.
+A True
+B False
+
+12 A True or false: A head may keep their own area closed when something on the red line list is not right, and must tell the coordinator at once when it affects the whole hall.
+A True
+B False
+
+13 B* You lead the media team. Two of your workers arrive angry with each other, and the prayer is about to begin. What do you do first?
+A Ask both of them to explain to the team what happened, so that everyone can judge the matter fairly before prayer
+B Take the two aside, ask if each can release the other before God now, and plan a proper talk after the service
+C Say nothing about it, place them side by side at the desk, and hope that serving together will make them friends
+D Suspend the one who seems to have started it, and tell the team that the department will not accept such conduct
+
+14 B* It is ready time. One of your two screens is dead and cannot be repaired today, and the service can go on safely. What should you do?
+A Keep it to yourself, because the coordinator already has enough to do
+B Plan around it with your team, and tell the coordinator now what it will change
+C Wait until the second song, because the screen may come back by itself
+D Close the whole hall, because every item on the sheet must be right before people enter
+
+15 A* At 9:10 you pass a children's room that belongs to another department. One teacher is alone inside with six children. What do you do?
+A Stay in view at the open door, send for the children's head at once, and let no more children in until a second cleared adult comes
+B Walk on quietly, because the room belongs to another head, and raise the matter kindly with them at the next heads' meeting
+C Go inside and take over the second place yourself, because a head of any department may always stand in with the children
+D Tell the teacher in front of the children that the rule has been broken, and write the name down for the Pastor to deal with
+
+16 C* A faithful usher says to you before the prayer, "I had a dream. Something bad will happen today, and I think it is that man in the back row." How do you respond?
+A Share it with the whole team in the briefing, so that each usher can watch the man closely until he goes home
+B Ask security to lead the man out quietly, and explain to him later that it was done only for everyone's safety
+C Receive it with respect, pray, name nobody to the team, and take it to your Pastor privately before the service
+D Tell the usher that dreams have no place in the Church today, and ask them to serve at a post far from the man
+
+17 A* You have always set out the whole children's check-in desk yourself before anybody comes. This Sunday you see that the desk is not ready, and the worker who owns it is standing near. What is the best thing to do?
+A Ask whose it is, and stand beside the worker while they set it out
+B Set it out quickly yourself, and remind the worker of it after the service
+C Leave it undone, so that the worker will feel the shame of it
+D Give the desk to another worker, and explain the reason later on
+
+18 A* You will travel this weekend, and your assistant will lead the department on Sunday for the first time. What should you do on Thursday?
+A Hand over the card, settle what the assistant decides alone and what goes to the coordinator, and tell your Pastor and the coordinator who leads
+B Ask the assistant to ring you before each decision, keep your phone on through the service, and tell the team that you are still in charge there
+C Cancel the prayer and the briefing for that Sunday, and tell every worker to go straight to the post where they stood on the Sunday before this
+D Say nothing until you have left, so that the assistant learns to depend on God, and then ask the workers on Monday what the assistant did wrong
+
+@group: Handout 14
+@scenarios: 2
+
+19 C What does Handout 14 draw from God's terms for the Levites in Numbers 8:24-26?
+A The terms were kept secret, and only the older men were told of them
+B The terms were given to some families, and the others chose their own
+C The terms were stated plainly, and the older men kept an honoured place
+D The terms ended all service at fifty, and the older men were sent home
+
+20 A In Titus 1:5, what does Handout 14 teach a head from the words "as I had appointed thee"?
+A A head sets things in order under the authority of the Pastor, who approves the code
+B A head sets things in order by personal authority, and tells the Pastor at the year's end
+C A head sets things in order only after every worker in the team has voted for the code
+D A head leaves things as they were found, because setting in order belongs to the elders
+
+21 C How does Handout 14 explain the two words "decently" and "in order" in 1 Corinthians 14:40?
+A The first is about the clothes that workers wear; the second is about the songs they sing
+B The first is about keeping quiet in the service; the second is about obeying the choir
+C The first is about what is fitting to people; the second is about place, turn and time
+D The first is about the gifts of the Spirit; the second is about the building and its seats
+
+22 A What did the Rechabites of Jeremiah 35 show when an army came into the land?
+A They left their tents because life was in danger, and they still kept the rule about wine
+B They stayed in their tents because of the rule, and trusted God to turn the army away
+C They gave up every one of the family's rules, because the man who made them was dead
+D They moved into the city and drank the wine, because a prophet had set it before them
+
+23 B Which of these may a department's code contain?
+A A line that allows one adult in a class when the rota is short, if the head agrees to it
+B A line that asks for three adults in a class where the Church's policy asks for two
+C A line that asks workers to bring every report of harm to the head of department only
+D A line that lets the head suspend a worker for a month after three late arrivals
+
+24 D In the Six-Question Rule Test, what does the question called Sight ask?
+A Whether the head can see every post from where the head stands
+B Whether the rule has been hung where all the workers can see it
+C Whether visitors would notice it if a worker broke the rule
+D Whether two people could look and agree that the rule was kept
+
+25 D What is "cover time" in the section on punctuality?
+A The time when all the workers must be at their posts with nothing to fetch
+B The time by which a worker must phone to say that they cannot come
+C The time that a latecomer must stay behind to make up for the delay
+D The time when the leader stops waiting and puts the reserve at the post
+
+26 B Which of these is one of the reasons her Pastor gave for striking out the fine for lateness?
+A The sum was too small to make the older ushers change their habits
+B The same sum is light for one worker and a day's transport for another
+C The money should have been given to the security team to look after
+D The fine should have been announced by the Pastor from the pulpit first
+
+27 D In which order does Handout 14 install a code over four weeks?
+A Show, hold, tell, drill
+B Drill, tell, hold, show
+C Hold, drill, show, tell
+D Tell, show, drill, hold
+
+28 A True or false: When the same slip returns after a private reminder, the head tells the Pastor before correcting the worker a second time.
+A True
+B False
+
+29 B True or false: A head may launch a new code while waiting for the Pastor's answer, provided that the whole team has already agreed to it.
+A True
+B False
+
+30 A True or false: In the sample, Bassey may wear the maroon jacket on Church anniversary Sundays because the Pastor approved it as a written exception.
+A True
+B False
+
+31 A* You lead the ushers. A woman on your team arrives in a skirt that will make bending difficult at her post, and you are a man. What should happen?
+A The woman chosen for this speaks with her in private and offers her a wrapper from the cupboard
+B You speak with her yourself at the door, so that the other workers will also learn what is expected
+C You send her home to change, and ask her to come back in time for the second half of the service
+D You say nothing to her, and remind the whole team about modest dress in the group chat that evening
+
+32 A* Your register shows that a worker has been late three times in two months, and has phoned you every time before the call time. What is the wisest step?
+A Sit down together, find out why the plan is not working, and change something in it
+B Tell your Pastor at once that this worker has refused to keep the rule about time
+C Read the three dates aloud at the briefing, so that the rule is taken seriously
+D Leave it alone, because a worker who phones has kept the whole of the time rule
+
+33 A* On the first Sunday of the new code, a respected older worker comes to duty dressed in the old way. Nobody is in danger. What do you do?
+A Greet the worker, give them their post, and speak with them alone after the service
+B Ask the worker before the team to explain why the agreed page has not been kept
+C Tell the team that the dress line does not apply to those who have served longest
+D Send the worker to sit in the congregation until the right clothes have been found
+
+34 D* You become head of the choir and learn that latecomers have been paying fines, and that some of the money may still be with a former leader. What do you do?
+A Stop the fines, collect what is left, and share it among those who paid in the next rehearsal
+B Continue the fines for the present, and begin to keep a proper written record of each payment
+C Call the former leader and two singers together, and find out how much money has been spent
+D Stop the fines, leave the money alone, and tell your Pastor the same day what you have heard
+
+35 C* The ushers keep their phones in a basket, and the children's leader cannot reach a parent in the hall. Two workers have begun to argue about it. What should the two heads do?
+A Let the two workers settle it, since they know the work at the doors best of all
+B Keep both rules just as they are, and ask parents to sit nearer to the children
+C Talk head to head, put the children's safety first, and agree on one duty number
+D Drop the phone rule for all ushers, and tell the Pastor about it at the year's end
+
+36 C* You arrive thirteen minutes after call time without phoning, and the register keeper has written the minute beside your name. What do you say at the end of the briefing?
+A The record is correct, but the road was blocked by a lorry
+B The register is for the workers, so let us move on now
+C The record is correct, I did not phone, and I am sorry
+D The register can be changed, because I was on Church work
+
+@group: Handout 15
+@scenarios: 2
+
+37 B What does Handout 15 draw from the words "when the priests were come out of the holy place" in 2 Chronicles 5:11?
+A The great sound went up first, so that the priests would know when to come out of it
+B The great sound went up only after one group had finished its own work and come clear
+C The priests came out late, and so the singers had to begin the praise without them
+D The priests came out to lead the singers, because no one else was allowed to do so
+
+38 C In 1 Corinthians 14:26 Paul uses oikodome, "edifying". How does Handout 15 say heads should use this word when they disagree?
+A They ask which department has served longest, and let that department decide the matter
+B They ask how many members like each item, and keep the one that most prefer
+C They ask what will build the people up now, and not whose item is more important
+D They ask which item was first on the page, and remove the one that was added later on
+
+39 B What instruction does 1 Corinthians 14:30 give for a change in the middle of a service?
+A The one who was speaking finishes first, and then sits
+B The one who was speaking becomes quiet and gives way
+C The one who has the revelation waits until next week
+D The two speak together so that nothing may be lost
+
+40 D Why does Handout 15 say that Nehemiah's choice to keep the trumpeter beside him matters to heads today?
+A The signal for a change comes from every department, so that no head needs to wait for another
+B The signal for a change comes from the musicians, who are nearest to the platform
+C The signal for a change comes from the youngest worker, who can move quickly round the hall
+D The signal for a change comes from one place, near the one who carries the responsibility
+
+41 B A head reads the run sheet three times. What is the head looking for in the third reading, "as a neighbour"?
+A Which visitors live near the Church, and who should greet them at the door
+B Who must finish before our team begins, and who is waiting for us to finish
+C Which items are too long for the people, and who should be asked to cut them
+D Who made mistakes last Sunday, and which of them the coordinator should correct
+
+42 D What does Handout 15 mean by saying that cues are events?
+A A team moves by the clock, and looks at the platform only when the clock has stopped
+B A team moves when its own head feels ready, and then lets the other departments know
+C A team moves only on special Sundays, when a large programme has been planned in full
+D A team gets ready by the clock, and then moves on something that everyone can see or hear
+
+43 B In the heads' 25-minute midweek meeting, what three things does each head bring?
+A One song, one prayer and one report
+B One need, one change and one joint
+C One fault, one name and one penalty
+D One plan, one budget and one helper
+
+44 A What are the five steps of the change drill, in order?
+A See, confirm, tell, hold, resume or close
+B Hold, tell, see, resume or close, confirm
+C Tell, see, resume or close, hold, confirm
+D Confirm, hold, resume or close, see, tell
+
+45 B When time is short, which of these never gives way, according to Handout 15?
+A The announcement video and the spoken notices that members were promised last week
+B The full controls on the offering and the matching of every child to the right adult
+C The second choir song and the recognition of guests who have travelled a long distance
+D The planned closing time and the order in which the heads had agreed to pack away
+
+46 A True or false: When a radio message to another department is not answered, the sender still owns it and must send it again or send a person.
+A True
+B False
+
+47 B True or false: The service coordinator may add a new item to the service once it has begun, without waiting for the word of the Pastor or the minister in charge.
+A True
+B False
+
+48 A True or false: In the sample, the children are collected at the door of their classes, on the coordinator's word, and not at a fixed time on the clock.
+A True
+B False
+
+49 D* You head the media team. The offering song has ended, your sheet says that the video comes next, and the Pastor has just stood up and begun to pray. What should your operator do?
+A Play the video softly under the prayer, so that the service does not lose time
+B Play the video at once, because the written sheet was agreed by all of the heads
+C Skip the video, and put the notices on the screen while the Pastor is praying
+D Keep the plain slide on the screen, and wait until the coordinator gives the go sign
+
+50 C* You head the children's department. It is ten minutes after the planned close, parents are in the corridor, and nobody has told you that the service is ending. What is the best step?
+A Release the older children to the hall, and keep only the babies until you hear a word
+B Let each parent in the corridor take a child, and write down the names when you can
+C Continue the classes, and ask the coordinator by radio whether you are still holding
+D Send a teacher to the platform, to ask the Pastor when he is planning to finish
+
+51 A* You head the ushers. During prayer for the sick, one of your workers whispers that God has shown them something, and wants to take the microphone. What do you say?
+A "Thank you for bringing it quietly. I will pass it on, and our Pastor will weigh it."
+B "Go quickly, before the moment passes. If God has spoken, no one should delay you."
+C "Keep it to yourself. Ushers are here to serve the people, and not to hear from God."
+D "Tell the person it concerns first, and if they agree with it, we will tell our Pastor."
+
+52 C* You head the music team. Members say that the choir is too quiet, and the head of media says that the front rows are covering their ears. What is the wisest way to settle it?
+A Ask the choir to sing louder on Sunday, and let the media head see how the people respond
+B Ask the members to sign a request, and take it with you to the next meeting of the heads
+C Walk the hall together during a rehearsal, listen from several places, and agree on a limit for both
+D Let your own operator sit at the sound desk on Sunday, and raise the level when it is needed
+
+53 A* A guest minister says from the pulpit, "Ushers, come, we will take a second offering." Nobody has agreed to it, and your ushers look at you. What do you do first?
+A Give the team the wait sign, and look to the coordinator, who looks to the Pastor
+B Send the team forward at once, because a guest must never be kept waiting
+C Shake your head at the guest minister, so that the Church will know it was not agreed
+D Walk up to the platform, and explain to the guest minister how your Church does this
+
+54 C* Another department's mistake spoilt part of the service. Members complain to you, and your own team did everything right. What is the best answer?
+A "Our team did its part well. Please speak to the head of the other department."
+B "That department has had problems for months, and we have told them about it."
+C "We missed it this morning, and we will put it right. Thank you for caring."
+D "Please do not complain. Every worker here is only a volunteer."
+
+@group: Handout 16
+@scenarios: 2
+
+55 D Nehemiah 4:15 ends with the words "every one unto his work". What does Handout 16 say this teaches a head about an incident?
+A It is well handled when the whole hall can see how quickly the workers have responded
+B It is well handled when each worker has taken a turn to speak with the person involved
+C It is well handled when the service is ended early and everyone is able to go home
+D It is well handled when people return to God's Word and workers return to their posts
+
+56 C In Luke 13:10-17, why does Handout 16 say that the ruler of the synagogue is a warning to those who keep order?
+A He left his post at the door and missed the whole of the meeting
+B He healed on the sabbath day without asking for any permission
+C He stood beside a miracle and saw only a breach of procedure
+D He allowed the crowd to press in until no one could find a seat
+
+57 A Which three questions does Handout 16 teach a team to ask before anyone moves?
+A Is anyone in danger? Is this stopping others from hearing? Would moving make more noise than waiting?
+B Is the person a member? Has this happened before? Will the Pastor be displeased if we wait?
+C Who brought this person? What is their real problem? How soon can we take them outside?
+D Is the stream still running? Are the visitors watching us? Which usher is the strongest today?
+
+58 D What is the "distraction map" in Handout 16?
+A A drawing that shows all new visitors where the exits and the toilets are
+B A list of members who often walk about, kept by the head of security
+C A plan that shows where latecomers must stand until the sermon ends
+D What a head finds by sitting in five different seats during a service
+
+59 D According to Handout 16, when may movement take place during a red window?
+A When an usher has a free moment, or when a seat is empty
+B When the head has given permission, or when it is a visitor
+C When the singers are finished, or when the camera is turned
+D When a person has a real need, or when anyone is in danger
+
+60 B A matter seems to lie between two levels of the escalation chart. What does Handout 16 tell you to do?
+A Choose the lower level
+B Choose the higher level
+C Wait for a third sign
+D Ask the team to decide
+
+61 B In the first sixty seconds, the five words are look, lead, go, tell, hold. What does "hold" ask of the other workers?
+A To take hold of the person firmly until the head of security comes
+B To stay in place, cover the gap, keep the aisle open and look calm
+C To hold hands around the person and pray aloud until they settle
+D To stop the service, close the doors and wait for the Pastor to speak
+
+62 C Which of these lines would be accepted in an incident record, by the standard of Handout 16?
+A "He was clearly mad and everyone in the hall was afraid"
+B "He was the usual troublemaker, and we handled it well"
+C "He held the chair and shouted for about one minute"
+D "He had a demon, and our ushers saw it as he came in"
+
+63 D What does Handout 16 draw from Shem and Japheth in Genesis 9:22-23?
+A Workers should cover any wrong that is done in the Church, so that its name is protected
+B Workers should turn away from a person in distress, and leave the matter to the family
+C Workers should report what they saw to one another first, and then agree on what to do
+D Workers should cover a person who is exposed in distress, and should not tell the story
+
+64 A True or false: If someone is disturbing the service but is not dangerous, the decision to remove them belongs to the Pastor, or to protocol as the Pastor directs.
+A True
+B False
+
+65 B True or false: A head who receives a report of harm to a child should first ask the accused worker for their side, so that the report to the Pastor will be balanced.
+A True
+B False
+
+66 A True or false: A near miss, in which nobody was hurt, is still worth writing down so that the department can learn from it.
+A True
+B False
+
+67 A* You head the children's department. A child tells one of your teachers that an adult hurts them at home, and begs the teacher to tell nobody. What must happen?
+A The teacher makes no promise of secrecy, and the Pastor or safeguarding lead is told at once
+B The teacher promises to keep it secret, and prays with the child every Sunday until it stops
+C The teacher asks the child for all the details, and brings a full report to you within a week
+D The teacher speaks with the parents first, so that the family can settle the matter in private
+
+68 C* You head the ushers. In the middle of the sermon a woman collapses in the sixth row, and eight of your workers begin to run towards her. What do you do?
+A Let all eight go to her, since many hands will lift her out of the hall before others notice
+B Go to her alone, and ask the eight to form a line so that the members cannot see what you do
+C Send two to her, have one call the first aid team, and sign to the rest to stay at their posts
+D Ask the prayer team to lay hands on her first, and call for first aid if she has not risen
+
+69 A* You head the media team. A man begins to weep and shout during the livestream. What should your team do in the first minute?
+A Turn the cameras away from him, and hold the picture on the platform or a slide
+B Keep one camera on him, so that those at home will know how to pray for him
+C End the stream at once, and post a message that explains what he was shouting
+D Move a camera nearer to him, so that the record of the incident is complete
+
+70 A* The same woman leaves her seat during every sermon, and your ushers complain about her. What does Handout 16 teach you to do first?
+A Greet her after a service, and ask whether you can make it easier for her
+B Ask an usher to stand at the door, so that she will understand the message
+C Ask the Pastor to speak from the pulpit about those who walk in the sermon
+D Write a rule that no one may leave their seat after the sermon has begun
+
+71 D* After a hard incident, one of your ushers posts the person's name and story in the workers' chat. It is the first time. What do you do?
+A Correct the usher in the same chat, so that all of the other workers will learn from the mistake
+B Remove the usher from the rota and the chat for a month, and tell the team why you did it
+C Leave the message as it is, because the workers need to know whom they should be praying for
+D Speak to the usher privately the same day, have it deleted, and ask the team not to discuss it
+
+72 D* A member says to you, "My spirit does not agree with that visitor. Please put him out." What is the wisest response?
+A Ask the visitor to leave quietly, since a warning should never be ignored
+B Tell the ushers what she sensed, so that all of them can watch the visitor
+C Bring the visitor to the prayer team, and ask them to find out what is wrong
+D Thank her, ask what she saw, and pass on to security only what was seen
+
+@group: Handout 17
+@scenarios: 2
+
+73 B In Haggai 1, what does God do between the two times He says, "Consider your ways" (verses 5 and 7)?
+A He names the leaders who had caused the work to stop
+B He sets out facts that the people could check for themselves
+C He promises a great harvest if they will only trust Him
+D He tells them to fast until the prophet speaks again
+
+74 B How does Handout 17 explain the use of 2 Corinthians 13:5 for a head?
+A The verse was written about service reports; from it we learn that each worker should be examined by the head every week
+B The verse asks whether we are in the faith; from it we also take the habit of testing ourselves before we test the team
+C The verse asks whether the work was good; from it we learn to let the team put the head to the test in front of everyone
+D The verse was written only to Pastors; from it we learn that a head should wait for the Pastor to examine the department
+
+75 A Which lines does Handout 17 tell a head to keep on the service-day checklist?
+A Lines that protect people, keep the service going or stop a loss, and lines that failed lately
+B Every line from the three papers, because a shorter list will make the workers careless again
+C Only the lines that failed last Sunday, because the other things are already known to everyone
+D Lines about dress, greeting and smiling, because those are the things that members notice first
+
+76 B What is the meaning of the rule "Tick what you have touched"?
+A A tick is made by the head after the service, when all is quiet again
+B A tick is made only when the thing itself has been checked by hand
+C A tick is made beside each tool that the worker has carried that day
+D A tick is made as soon as the worker remembers that it was done before
+
+77 D How are the fifteen minutes of the debrief divided?
+A Five for correction, five for the head to teach, and five for prayer over the workers
+B Ten for everything that went wrong, three for the notices, and two for a closing song
+C Three for the Pastor's message, six for each worker's report, and six for the next rota
+D Two for thanks, seven for the questions and the choice, four for fixes, two for prayer
+
+78 B When does a fix enter the department's checklist as a closed fix?
+A When the whole team has agreed to it
+B When it has held on two service days in a row
+C When the head has announced it twice
+D When a month has gone by since then
+
+79 B In the sample, why did the cloth on the back left door fail as a fix?
+A Musa had tied the cloth badly, and nobody had been willing to tell him so in the circle
+B The team had stopped asking why at the wind, and the broken arm was the real cause
+C The Pastor had not agreed to the cloth, and the facilities head had taken it off again
+D The door had been locked during the message, and the cloth could not hold it any longer
+
+80 A What are the three lines of the service-day report that a head sends to the Pastor?
+A What God did, what we fixed, and what I need from you
+B Who came late, who did well, and who should be moved
+C How many came, how much was given, and who preached
+D What we wore, what we felt, and what members said
+
+81 A How does Handout 17 tell a head to treat numbers and spiritual fruit?
+A Count a few things for the sake of people, and tell spiritual fruit as testimony with no mark beside it
+B Count as many things as possible each week, and give the presence of God a mark so that growth can be seen
+C Count nothing at all in the house of God, and let each worker speak about fruit only when the Pastor asks
+D Count the mistakes of each worker by name, and read spiritual fruit aloud beside them to encourage the rest
+
+82 A True or false: In the debrief, the head should speak of their own part before asking the others what went wrong.
+A True
+B False
+
+83 B True or false: A line about exits or children may be taken off the checklist when it has not failed for two months.
+A True
+B False
+
+84 A True or false: In the sample, the front rows were not ready because the worker named on the sheet had to collect his children at 8:45, and the head had copied his name without thinking.
+A True
+B False
+
+85 D* During the debrief a worker begins, "If our sister had been at her post today..." The sister is absent. What do you say?
+A "Please go on, but do not use her name, and we will tell her about it later."
+B "You are right, and from next Sunday she will not be given that post again."
+C "Let us vote on whether she should be spoken to by me or by all of us."
+D "She is not here to answer, so let us ask what was missing at that post."
+
+86 C* For the third week your team found the slides in the wrong order. Somebody says, "Let us all be more careful." What is the best fix?
+A Everyone in the team looks at the slides whenever they have time, and whoever sees a mistake tells somebody about it
+B The head sends a strong message to the group on Saturday night, and reminds the team that God deserves their very best
+C The screen operator opens every slide at 9:00 in today's order, and the sound operator reads them from the back row
+D The team buys a new computer as soon as there is enough money, and until then asks the congregation to be patient
+
+87 C* In the circle a teacher mentions that a child cried and said that an adult had hurt them. What do you do?
+A Ask the teacher to tell the circle everything, so that the whole team can decide together whether the child is right
+B Write it in the debrief record for next Sunday, so that there is time for the adult to explain what really happened
+C Stop the subject, keep the teacher with you afterwards, and go with them to the Pastor or safeguarding lead at once
+D Ask the teacher to pray about it until Monday, and then speak with the adult privately before anybody else is told
+
+88 D* Your debrief shows that parents wait in the front rows because the early children's class opens its door late. What is your first step?
+A Write in the group chat that the children's department is delaying the whole service, and ask for a quick change
+B Send two ushers to open the classroom door at 8:40 next Sunday, and explain the reason to the teachers afterwards
+C Leave it out of your record altogether, because one department should never speak about the work of another one
+D Speak with the children's head on Monday, tell what you see from your side, and ask what would help both teams
+
+89 C* One of your workers writes an honest "no" on the checklist, and it makes the department look bad in front of the coordinator. How do you respond?
+A Ask the worker to leave such a line empty from now on
+B Change the "no" to a "yes" once the service is over
+C Thank the worker, and deal with the thing that was not ready
+D Move the line to someone who will give a better report
+
+90 D* You lead a music team. It is the end of a long service, and most of your people must catch the last bus in ten minutes. What do you do about the debrief?
+A Cancel it for the day, and wait for the quarterly look back, when there will be time to speak about everything
+B Keep everyone for the full fifteen minutes, because those who love the work will find another way to get home
+C Hold it with the two who live near, and let them decide what the people who have left did wrong in the service
+D Hold the five-minute form: one thanks, one question to each, one fix with an owner and a day, one short prayer

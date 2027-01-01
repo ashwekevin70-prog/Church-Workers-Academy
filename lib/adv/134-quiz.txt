@@ -1,0 +1,529 @@
+# CWS 134 quiz bank, from the Google Doc "CWA CWS 134 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 18
+@scenarios: 2
+
+1 C In John 4:27-42, what does Handout 18 say the disciples brought back from the city, and what did the woman bring back?
+A The disciples brought back new followers, and the woman brought back a jar of water
+B The disciples brought back a bad report, and the woman brought back gifts for Jesus
+C The disciples brought back bread, and the woman brought back the people of the city
+D The disciples brought back the elders, and the woman brought back only her own family
+
+2 B John uses the word theaomai in "look on the fields". What does Handout 18 say it means?
+A To look at something quickly, and then move to the next
+B To look at something attentively, until you take it in
+C To look away from people, and wait for a clearer sign
+D To look at something in a dream, and then explain it
+
+3 B Handout 18 points out that one Greek verb describes Jesus at the well (John 4:6) and the labourers of John 4:38. What is the idea in that verb?
+A To command other workers
+B To work until you are weary
+C To wait for a better season
+D To count what was gathered
+
+4 C What does Handout 18 draw from Acts 21:8, where Philip is called "the evangelist, which was one of the seven"?
+A The man known for evangelism had always refused any duty that kept him from preaching
+B Only those seven men were allowed to speak of Christ, and other believers had to be silent
+C The man known for evangelism had first been trusted with the daily sharing of food to widows
+D Evangelists should be chosen in groups of seven, so that no department feels forgotten
+
+5 B Which of these is one of the five doors on the Door Map in Handout 18?
+A Those who lead the other Churches in town
+B Those who used to serve with the department
+C Those who give the largest offerings each month
+D Those who watch the service on television
+
+6 C A soul statement must pass five tests. What does the test called "Truth" ask?
+A Does it promise a clear number of souls, so that the team can be measured?
+B Does it use only words that are found in the King James Version of the Bible?
+C Does it promise only our own part, and leave the saving of people to God?
+D Does it say everything that the department does, so that nothing is left out?
+
+7 D According to Handout 18, which of these may be written on a worker's names card?
+A A full name, and a telephone number for follow-up
+B A first name, and the sin that needs deliverance
+C A first name, and the word "backslider" beside it
+D A first name or initials, and one next kindness
+
+8 A In the section on how the burden dies, what does a head hear when a team has stopped seeing people?
+A Talk about chairs, cables, uniforms and lateness, and very few names of people
+B Talk about neighbours, workmates and cousins, and very little about the uniforms
+C Talk about Scripture, prayer and fasting, and very little about the equipment in use
+D Talk about rest, family and health, and very few complaints about the duty rota
+
+9 D In 1 Corinthians 3:5-8, as Handout 18 explains it, how is each worker rewarded?
+A According to the number of people who prayed with them at the front
+B According to the size of the field that the Church gave to them
+C According to the day on which the harvest was finally gathered in
+D According to their own labour, whether they planted or watered
+
+10 A True or false: Handout 18 teaches that a head should have names of their own, and pray for them, before asking the team for names.
+A True
+B False
+
+11 B True or false: According to Handout 18, a wall chart with a star beside each worker for every person they bring is a good way to keep the burden alive.
+A True
+B False
+
+12 A True or false: In the sample, Ngozi's thirteen ushers wrote 34 names between them, and no worker was asked to carry more than three on the card.
+A True
+B False
+
+13 A* You head the sound desk. Your operator says, "Evangelism has its own department. We only do sound." What is the best answer?
+A "The desk comes first on Sunday. Now let us think who sells to us, repairs for us and lives near us."
+B "You are right. We shall give our names to the evangelism head, and keep our minds on the desk."
+C "From now on, one of us will leave the desk during the sermon to speak to people in the back row."
+D "A true Christian would not say that. Everyone here must bring one soul before the month ends."
+
+14 B* You head the ushers. During the worship, an usher at the main door signals that they sense they should go and speak to a person who is walking out. What should you do?
+A Tell the usher that God does not interrupt a service, and that the door matters more
+B Send someone to hold the door, and let the usher go near, where others can see them
+C Let the usher leave the door at once, because a leading must never wait for anybody
+D Ask the usher to announce what God has shown them, so that the Church can respond
+
+15 B* While you ask each worker how they came to know the Lord, a faithful member of your cleaning team says quietly, "I am not sure that I ever have." What do you do?
+A Tell them that years of faithful cleaning show that they are saved, and ask them not to worry
+B Thank them, explain the gospel plainly, let them respond freely, and tell the Pastor the same day
+C Take them off the rota at once, and explain the reason to the team so that others may learn from it
+D Ask them to keep it between the two of you, and wait to see if they raise the matter once more
+
+16 B* You lead the music team. During prayer in twos, a member reads out a friend's full name and begins to describe trouble in the friend's marriage. What is the wisest response?
+A Let it continue, because God cannot answer a prayer that leaves out the important details
+B Stop it gently, pray with one initial only, and explain the reason to the member in private
+C Write the details down, so that the whole team can pray about the marriage during the week
+D End the prayer time, and tell the team that names will not be used in the meeting again
+
+17 A* A member of your security team suggests inviting a friend who serves faithfully in another Church that preaches the gospel, "because we need more guards". What do you say?
+A "Let us bless your friend and that Church. Is there someone you know who has no Church at all?"
+B "Invite your friend for one Sunday only, to decide which of the two Churches is better."
+C "Put the name on your card, and we shall pray that God will move them to us by next year."
+D "Speak to them about our Church quietly, and do not let their own Pastor hear of it yet."
+
+18 D* For four months your team has prayed for the same names, and nobody has responded. A worker says, "Let us use these five minutes for the rota." What should you do?
+A Cut the five minutes to two, so that the rota and the names can both have a fair share
+B Stop the prayer for a season, and begin again when the evangelism team has some good news
+C Tell the team that their lack of faith is the reason, and ask them to fast until it changes
+D Keep the full five minutes, change the prayer pairs, and thank God aloud for small steps
+
+@group: Handout 19
+@scenarios: 2
+
+19 A What does Handout 19 draw from the word "began" in Mark 6:7, "began to send them forth by two and two"?
+A Sending was a practice that the Lord would go on with, and not one great day
+B Sending was a trial that the Lord gave up, because the Twelve were not ready
+C Sending was a duty for the Twelve only, and no one else was ever sent out
+D Sending was a reward for the disciples who had travelled with Him the longest
+
+20 A In Mark 6:30-32, what two things followed the work of the Twelve?
+A They told Jesus all things, and He took them aside to rest
+B They chose seven helpers, and He gave them a new city
+C They counted the crowds, and He sent them out again at once
+D They asked for more money, and He told them to buy bread
+
+21 C The word "scattered abroad" in Acts 8:4 is diaspeiro. What picture does Handout 19 find inside it?
+A Sheep being led to a fold
+B Nets being thrown in a lake
+C Seed being sown in a field
+D Stones being laid in a wall
+
+22 A What is the third-time test?
+A Could we do this a third time, without me, without a special offering, and without exhausting anyone?
+B Could we do this in three places, with more workers, with a larger budget, and with a bigger crowd?
+C Could we do this for three days, without prayer support, without a plan, and without any permission?
+D Could we do this after three years, with a new Pastor, with new workers, and with a different message?
+
+23 D In which of these ways does a department "open a door through its own work", as Handout 19 explains it?
+A It holds a large event in its own name, so that people outside will know that it exists
+B It sends its workers to the street during the service, so that the seats can be filled
+C It asks evangelism to do the work of the department, so that its workers can have a rest
+D It changes how an ordinary duty is done, so that a person from outside can come nearer
+
+24 A On the Decision Ladder, where does Handout 19 place a department's outreach plan, its date, its money and its targets?
+A Recommend and Wait, until the Pastor answers
+B Decide and Tell, with a report after the day
+C Decide Alone, because the team is the head's
+D Look and Report, with no plan from the head
+
+25 D What does the base contact do during an outreach?
+A Holds the microphone, the banner and the tracts, and calls people to come closer
+B Holds the offering, the receipts and the balance, and pays those who gave permission
+C Holds the slips, the pens and the Gospels, and telephones each new contact that evening
+D Holds the list, the route and a working telephone, and counts everyone out and back
+
+26 C In the outreach report, what does "people spoken with" mean?
+A Those who were standing near when the workers came past
+B Those who were given a card, whether or not they stopped
+C Those who stopped and exchanged real words with the workers
+D Those who heard singing from the far side of the road
+
+27 D What are the three layers of the 12-week calendar?
+A A fast each week, a crusade each month, a thanksgiving service at the end of the quarter
+B A visit each week, a collection each month, a public report to the town in the quarter
+C A rehearsal each week, a film night each month, a community day with food in the quarter
+D Prayer for names each week, one outing each month, one invitation Sunday in the quarter
+
+28 A True or false: On the day of the outreach, the line "in Church within four weeks" is left empty, and it is filled in later by asking follow-up.
+A True
+B False
+
+29 B True or false: If only three workers come, Handout 19 allows one of them to go out alone, as long as the other two are praying.
+A True
+B False
+
+30 A True or false: When one partner in a pair says, "Let us go," both partners leave at once, and they talk about it afterwards.
+A True
+B False
+
+31 B* You head the counting team. Your assistant brings an outreach report that says "about fifteen contacts", but you counted five slips. What should you do?
+A Leave the figure as it is, because the other departments also write more than they have counted
+B Correct the page to five together, kindly, and tell anyone who has already seen the larger figure
+C Write "between five and fifteen", so that the page is not false and your assistant is not ashamed
+D Remove the assistant from the team at once, and explain the reason at the next heads' meeting
+
+32 A* You head the music team, and you would like to sing hymns in a clinic courtyard once a month. What is the right first step?
+A Take the idea to the head of evangelism and the Pastor before you speak to the clinic
+B Go to the clinic with the choir on Saturday, and ask the matron when you have arrived
+C Announce the date to the choir first, so that the Pastor can see how willing they are
+D Ask the matron for a date, and tell the Pastor about it after the first visit has gone well
+
+33 A* At a transport park, a man says that your team may begin as soon as you have "brought something for the boys". You are the leader. What do you do?
+A Decline politely, take the team home, and tell the head of evangelism and the Pastor that day
+B Give a little from your own pocket, and leave it out of the report so that nobody is troubled
+C Begin at the other end of the park, where the man and his friends will not be able to see you
+D Tell the crowd what he has asked for, so that his chairman will be ashamed and let you begin
+
+34 A* You head the children's department and have joined an outing. A boy of about ten follows the team back and says his mother will not mind. What should happen?
+A Two workers walk back with him at once, out in the open, and look for his mother or guardian
+B One worker takes his name and number, and telephones his mother when the debrief is over
+C The team brings him into a class, and asks him to bring his mother with him on Sunday
+D The leader sends him home alone quickly, so that no one can say that we kept the child
+
+35 D* Your first outing began at 9:00, and the traders were too busy to talk. In the second, at 7:30, more people talked and gave contacts, but nobody prayed to receive Christ. How should you report it to the heads?
+A Call it a failure, because nobody prayed, and look for a new place and a new team next time
+B Leave out the line that says nought, so that the workers are not discouraged by the report
+C Count those who said "Amen" when you prayed for their trade, so that the line is not empty
+D Give the exact figures, thank God for the people met, and repeat it with one small change
+
+36 D* You lead an outreach team that comes home with no contacts at all. In the yard, the workers are silent. What do you say first?
+A "Somebody here did not pray this week. Let us find out who it was before we go out again."
+B "Those people have refused God, and we shall not waste another Saturday on that junction."
+C "Let us write down the people we greeted, so that the page will not look empty on Monday."
+D "Thank you for obeying the Lord. Let us leave these people in His hands, and rejoice in Him."
+
+@group: Handout 20
+@scenarios: 2
+
+37 D In Luke 14:17 the servant goes out a second time, at supper time. What does Handout 20 teach a head from the timing of that second call?
+A The team reminds the people every day, so that no one is able to forget the date
+B The team waits for the people to ask, and then tells them that a place is open
+C The team reminds the people first, and gets ready when it knows who is coming
+D The team gets ready first, and then reminds the people it has already invited
+
+38 B What does anagkazo, "compel", mean in Luke 14:23, according to Handout 20?
+A To warn sternly people who have refused the welcome more than once before
+B To urge warmly people who cannot believe that the welcome is meant for them
+C To order people who owe the master a debt to come and take their places at once
+D To reward people who agree to come with a better seat than they had expected
+
+39 B When Nathanael objected, "Can there any good thing come out of Nazareth?" (John 1:46), what does Handout 20 point out about Philip?
+A He had kept quiet about Nazareth, and he admitted it when Nathanael found out
+B He had told the truth about Nazareth, and he met the objection without a quarrel
+C He had studied the prophets well, and he proved from them that Nathanael was wrong
+D He had expected the question, and he asked Andrew to come and give the answer
+
+40 C According to Handout 20, which three things are already waiting for each person who comes through an invitation campaign?
+A A card, a meal and a gift from the Church
+B A form, a badge and a place at the front
+C A friend, a seat and a follow-up worker
+D A song, a prayer and a word from the head
+
+41 D Which of these does Handout 20 place in circle two of the three circles?
+A The cousin of a worker, who lives with the family during the school term
+B The widow at the far end of the street, whom nobody in the Church has met
+C The member of a sister Church who sings well and lives close to the hall
+D The technician who repairs the department's equipment every few months
+
+42 D Why does Handout 20 say that souls saved should be a prayer goal and not a target given to workers?
+A A target is for large departments, and most teams have too few workers for it
+B A target is hard to measure, and the Church office has no way to record it
+C A target is a secret matter, and workers would grow proud if they reached it
+D A target is a promise about our obedience, and only God gives the increase
+
+43 C What is the right order for building a department's targets in ten minutes with the team?
+A Set the number of seats, divide it by the workers, give each worker a share, then pray
+B Ask the Pastor for a figure, read it to the team, let each worker agree, then count names
+C Count the names, count who can be asked, let each worker choose, then work out the seats
+D Look at last year's figure, add a little to it, share it among the team, then find names
+
+44 A What does Handout 20 say about the Three-Touch Rule?
+A It is a help with people we will see again, and the kindness continues if they say no
+B It is a law for every case, and no stranger may be invited before the third meeting
+C It is a test of the other person, and the kindness ends if they refuse three times
+D It is a way to keep our faith private, and the friend learns of it at the third touch
+
+45 C Which of these may be written on the Invitation Tracking Sheet?
+A The friend's telephone number and street
+B The friend's illness, so that we can pray
+C The friend's initials and the next kindness
+D The friend's faith and how near they are
+
+46 A True or false: A worker whose friend says "I will not come" should still have a next kindness written beside that friend's initials on the tracking sheet.
+A True
+B False
+
+47 B True or false: To encourage a slow team, a head may put up a list that shows how many people each worker has invited.
+A True
+B False
+
+48 A True or false: A person who heard the gospel for the first time last Sunday may invite a friend or relative to come this Sunday.
+A True
+B False
+
+49 C* You head the music team. Your keyboard player has invited a brother, and nobody else can play on that Sunday. What is the best arrangement?
+A Let the player leave the keyboard after two songs and join the brother in the hall
+B Ask the player to invite the brother another time, when the team has more musicians
+C Name one member to sit with the brother, and let the three of them meet before Sunday
+D Seat the brother alone at the front, where the player can see him during the songs
+
+50 B* A worker in your department tells you with joy, "I told my friend that if he comes on Sunday, God will give him his visa." What do you do?
+A Say nothing until Sunday has passed, and then teach the whole team about promises
+B Speak to the worker privately, and ask them to go back to the friend and put it right
+C Correct the worker before the team, so that no one else will make the same mistake
+D Ring the friend yourself that evening, and explain that the worker was mistaken
+
+51 B* It is the end of the first week, and only two of your ten workers have invited anyone. What is the best thing to do at the team meeting?
+A Read out the two names, thank them warmly, and ask the other eight to explain
+B Ask what is making it hard, tell them about your own asking, and give help that fits
+C Give each of the eight a name from your list, and a day by which to report to you
+D Tell the team that the harvest is perishing, and that God will ask them about it
+
+52 C* A member of your team owns a shop and has told the apprentices that they must come to the special Sunday or lose their places. What should you tell the worker?
+A Go back and tell them that they may come on any other Sunday of the month instead
+B Keep to what was said, but sit with them and make sure that they are well treated
+C Go back and tell them that their work does not depend on it, and that they are free
+D Keep to what was said, but pay them for the hours that they will spend in Church
+
+53 D* Your Pastor sends round a date for a guest Sunday. Your children's teachers say, "We will be in class, so we cannot bring anyone." What is the best answer from you as head?
+A Arrange for the guests to sit inside the class, so that each teacher can be with them
+B Ask any willing parents to take the classes that day, so that every teacher is free
+C Ask the Pastor to excuse the department, since its duty is to the children every week
+D Arrange checked workers to swap, and name a sit-with friend where no swap is possible
+
+54 C* After the special Sunday your team had prayed for 20 names, asked 9 people and seen 2 come. Another head says, "Just report the whole Church's visitors." What do you report?
+A The 20 and the 9 only, because reporting the 2 would discourage all the workers
+B The whole Church's visitors, because every department had a share in the one day
+C The 20, the 9 and the 2, with what we learned and what we will change next time
+D The 2 as converts, because they heard the gospel and neither of them walked out
+
+@group: Handout 21
+@scenarios: 2
+
+55 C In Luke 15:5 the shepherd lays the sheep on his shoulders. What does Handout 21 teach heads from this line?
+A After a person is found, they should be shown the way and trusted to walk it by themselves
+B After a person is found, the one who found them must do all of the work that remains
+C After a person is found, there is still a distance to be carried before they are home
+D After a person is found, the work is finished and the team should go out again at once
+
+56 B Which four pieces of work does Handout 21 see in Luke 15:4-6?
+A Counting, calling, correcting and recording
+B Finding, carrying, bringing home and rejoicing
+C Inviting, seating, teaching and appointing
+D Searching, warning, waiting and forgiving
+
+57 C Acts 2:42 says that the new believers "continued stedfastly". What does the handout say the Greek word proskartereo means?
+A To wait quietly until a teacher has arrived
+B To grow quickly and then to teach other people
+C To keep close to a thing and not let go of it
+D To leave one place and settle in a better one
+
+58 A What question did Paul want answered when he said, "Let us go again and visit our brethren" (Acts 15:36)?
+A How they were doing
+B How many had stayed away
+C How much they had given
+D How they had been taught
+
+59 B Why does Handout 21 give each step of the funnel only one owner?
+A So that the department with the most workers can be given the largest share of the work with visitors
+B So that no new person is crowded by many callers, or forgotten because each team thinks another has called
+C So that the heads can compare their teams fairly and see which of them has kept the most new people
+D So that workers in the other departments need not concern themselves with the new people after Sunday
+
+60 A In the rule "hand over, hold back, hold on", what does a worker hold back from?
+A Making the follow-up call or sending the follow-up message
+B Greeting the person warmly when they come to Church again
+C Praying for the person by first name at the team's gathering
+D Telling follow-up how the person would prefer to be reached
+
+61 C By when does this course say that the first personal call should be made to a visitor who has agreed to it?
+A Within 7 days at the latest
+B Within 14 days of the visit
+C Within 48 hours at the latest
+D Before the end of the month
+
+62 C Why does Handout 21 treat the second visit as the Sunday on which a department can do the most?
+A The person is then ready to be given a duty, and a place can be found on the rota
+B The person is then counted as a member, and the record can be closed by follow-up
+C The person has thought about us and decided to return, and often nobody notices
+D The person has forgotten the first visit, so the team can begin the welcome again
+
+63 D How does the handout describe the difference between helping in a department and being appointed to serve?
+A Helping is for believers who have moved to the town, while an appointment is for those newly converted
+B Helping is a full place on the rota without a badge, while an appointment adds the badge and the title
+C Helping is arranged by the follow-up department, while an appointment is made by the head of the team
+D Helping is one small task beside a named worker, while an appointment comes later and from the Pastor
+
+64 A True or false: When a visitor prefers not to give any details, the worker accepts it warmly and does not ask again.
+A True
+B False
+
+65 B True or false: Once a person has reached Day 90, follow-up should end all contact with them, because ninety days is the limit.
+A True
+B False
+
+66 A True or false: In the sample, the largest gap in the funnel was between those who could be contacted and those who came a second time.
+A True
+B False
+
+67 C* You head the music department. One of your singers tells you, full of joy, that they have telephoned two visitors since Sunday and plan to call them every week. What is your best response?
+A Thank them, and ask them to call a few more of the visitors, since the follow-up team is always short of workers
+B Tell them before the whole choir that calling visitors is wrong, so that no other singer will do the same thing
+C Thank them, explain that follow-up makes the calls, and give them the part of greeting those visitors by name
+D Say nothing for now, and ask the head of follow-up to take those two visitors off the list of people to call
+
+68 B* You head the sanctuary keepers and you are short of workers. A person who first came seven weeks ago offers to serve every Sunday. They are in the foundation class. What should you do?
+A Put them on the full rota at once, because people who are given much to do will feel that they truly belong to us
+B Welcome the offer, tell follow-up and the Pastor, and give one small task beside a worker while the class goes on
+C Tell them that nobody may touch any work in the Church until a full year has passed since their first visit
+D Ask them to leave the class for a time and serve, and then to return to it when you have found more workers
+
+69 C* You head the counting team. One of your counters says that a new visitor has given a very large sum and that somebody ought to call and thank them specially. What do you say?
+A We should tell only the head of follow-up, so that this visitor is called before the others
+B We should wait to see whether they give again, and then tell the ushers to seat them well
+C What a person gives stays in this room, and follow-up cares for every visitor in the same way
+D You may thank them yourself when you meet them, as long as you do not mention the amount
+
+70 A* At the door an usher recognises a person who came twice, and then was not seen for five months. What should the usher say first?
+A "How good to see you! Come, let me find you a good seat."
+B "Where have you been? We were all very worried about you."
+C "Welcome! Please fill in this form for me before you sit."
+D "You have missed a great deal, but God has been patient."
+
+71 A* For four weeks you have handed your visitors' slips to follow-up and have heard nothing. Your workers say, "Why do we bother?" What is the wisest first step?
+A Go to the head of follow-up, ask how those people are and what the team needs, and offer your help
+B Ask your own workers to begin calling the visitors, so that at least those people are not forgotten
+C Raise it at the next heads' meeting, so that everybody will know which department has not done its work
+D Stop handing in the slips for a month, so that the follow-up department will notice and come to you
+
+72 A* Your Day 90 page shows that many people gave their details and far fewer came again. At the first call several had said that they work on Sunday mornings. What should the heads do next?
+A Change one thing in our own practice, such as telling people at the first call about a service they can attend
+B Change nothing yet, because people who truly want God will always find a way to come at the usual time
+C Plan a larger special Sunday, so that more people will come in and the numbers lower down will rise too
+D List the workers whose guests did not return, so that each of them can explain what happened to the Pastor
+
+@group: Handout 22
+@scenarios: 2
+
+73 B In John 6:12 the Lord sends the disciples to gather the fragments. How does Handout 22 apply this to a head of department?
+A No head should spend time on those who have left while there are still new people to be welcomed
+B No head can gather everyone who has slipped away, but each has one part of that gathering to carry
+C Every head should gather all the former members of the Church, whatever department they came from
+D Every head should wait until the great moment has passed before giving thanks to God for anything
+
+74 B On the first day of the feast Saul saw that David's place was empty (1 Samuel 20:25-26). What did he do?
+A He sent a servant to David's house to ask whether he was well
+B He supplied a reason in his own mind, and he said nothing about it
+C He asked Jonathan, and then he prayed for David's safe return
+D He gave David's place at the table to another man of his house
+
+75 C What does Handout 22 say about the Hebrew verb paqad, used of David's seat in 1 Samuel 20:18?
+A It can mean to wait, to fast and to forgive
+B It can mean to send, to speak and to restore
+C It can mean to count, to miss and to visit
+D It can mean to rule, to judge and to correct
+
+76 B Why does Handout 22 say that "a swap is an absence with good manners"?
+A The worker who swaps has broken a rule, and must be reminded of the standard before others
+B The post is covered and the page looks perfect, so nobody thinks of asking how the absent one is
+C The worker who swaps has shown good planning, and so there is no need to think further about it
+D The post is covered by a friend, so the friend becomes responsible for that worker from then on
+
+77 D A worker has been absent twice without notice. What does the department's absence ladder ask for?
+A A visit from the Pastor, arranged by the head, before the following Sunday
+B A note in the register, and no other action until the third absence comes
+C A written reminder of the standard, sent to the worker by the head of follow-up
+D A warm call or message from the head or the group's leader within two days
+
+78 B On a Gathering Day, what does each worker do with the one or two names they receive?
+A They ask the person to return to duty on a named Sunday
+B They ask how the person is, and they want nothing in return
+C They find out the whole reason and write it for the team
+D They pass the names on to follow-up and then forget them
+
+79 C What is the last of the five questions in the Monthly Retention Review?
+A Who was the least committed?
+B How can we find more people?
+C What shall we change in us?
+D Which guest shall we call now?
+
+80 A What are the five steps of the Same-Hour Rule?
+A Stop it, ask, tell, write, mend
+B Write, wait, ask, warn, close it
+C Ask, hide it, mend, write, pray
+D Tell, punish, write, move, rest
+
+81 D How does Handout 22 describe the place of the data protection law in a department's work?
+A The law is for large Churches, and a smaller Church may follow its custom
+B The law is the Pastor's concern, and workers need not know anything about it
+C The law is the whole standard, and nothing more should be asked of any worker
+D The law is the floor of the house, and love for the person goes higher
+
+82 B True or false: In the handout's teaching, a person's silence or a shrug may be taken as consent to write down their details.
+A True
+B False
+
+83 A True or false: When a worker leaves the team, they delete other members' numbers that they held only because of duty.
+A True
+B False
+
+84 A True or false: A head should keep a visit of care separate from a talk about the worker's carelessness or lateness.
+A True
+B False
+
+85 A* You head the sound desk. Your assistant has sent a polite message and found cover for the last three Sundays. The desk has run well. What should you do?
+A Ring within two days, say that they have been missed, and ask how they are before any word about duty
+B Wait until a Sunday comes with no cover arranged, since the desk has not suffered in any way so far
+C Thank them in the group for arranging cover, and ask others to follow this good example when they travel
+D Ask the Pastor to visit them this week, because three Sundays away from a post is already a long season
+
+86 A* A worker in your welfare team has just sent a list of people who received help to the wrong chat group. They come to you in tears ten minutes later. What do you do first?
+A Help them to take it down at once, and ask those who saw it to delete it and say so
+B Write a full report with the worker's name, and bring it to the next heads' meeting
+C Tell the worker not to mention it to anyone, because most people will not have read it
+D Remove the worker from the team that day, so that the others learn how serious it is
+
+87 D* A respected member asks you for the telephone numbers of all your choir members so that they can be invited to a family wedding. What is the best reply?
+A "I will give you only the leaders' numbers, and they can ask the others for you."
+B "Here is the list. Please use it for the wedding and then delete it afterwards."
+C "I cannot help with that, and it is not right for a member to ask such a thing."
+D "Send me the invitation, and I will pass it on. Those who wish to can ring you."
+
+88 B* You visit a former worker. They tell you that your own sharp words before the whole team are the reason they left. How should you answer?
+A Listen to the end, and then explain how much pressure you were under, so that they can understand your side
+B Listen to the end, own what you did without excuses, and ask them to forgive you, whether or not they return to us
+C Thank them for telling you, and ask another member of the team to confirm whether it happened in that way
+D Say that you are sorry they felt hurt, and give them the date on which they can begin to serve with you again
+
+89 D* A man rings the security team's number. He asks politely whether his wife was in the early service last Sunday. What should the worker do?
+A Say that she was not there, whether or not it is true, so that he will stop asking and no quarrel will follow from it
+B Say that she was there, because a husband has a right to know, and ask him to join her in the service next Sunday
+C Say that only other people's details are private, and that he should ring the Church office so that they can tell him
+D Say that no information is given about anyone who attends, offer to take his name for the Pastor, and report the call
+
+90 D* Someone who served with you last year says, "Please do not call me again. I have nothing against you." What should your department do?
+A Thank them, and ask a close relative to find out quietly what lies behind it before you agree to stop calling
+B Thank them, wait for a month, and then let a different worker ring, in case a new voice will be more welcome
+C Thank them, and send one last long message to remind them of what they promised when they joined the team
+D Thank them, write it down the same day, tell follow-up, and let everyone keep to it while you go on praying

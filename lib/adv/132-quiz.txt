@@ -1,0 +1,529 @@
+# CWS 132 quiz bank, from the Google Doc "CWA CWS 132 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 8
+@scenarios: 2
+
+1 D In Exodus 18:21 Jethro tells Moses to "provide" able men. What does the Hebrew word chazah add to our understanding of how selection begins?
+A It begins with calling for volunteers from among the people
+B It begins with training a large number and keeping the best
+C It begins with asking the oldest families to supply a name
+D It begins with looking and perceiving, over a period of time
+
+2 C How does Handout 8 explain the Hebrew word chayil, translated "able" in Exodus 18:21 and used of Ruth in Ruth 3:11?
+A Skill in a particular trade, which can be tested by a written examination
+B Good standing in society, which gives a person influence over the others
+C Strength and worth in a person, who can carry weight and keep standing
+D Freedom from other duties, so that a person can be present at every meeting
+
+3 A Why does Handout 8 bring in the sons of Samuel (1 Samuel 8:1-5) when it teaches "hating covetousness"?
+A They were given a seat because of their family, and they turned aside after gain
+B They were chosen by the elders of Israel, and they refused to work with their father
+C They were faithful judges for many years, and the people still asked for a king
+D They were too young for the work, and nobody had taught them the law of the Lord
+
+4 A In Acts 6:3, which pattern does Handout 8 draw out for a head of department?
+A The people looked out the men and the apostles appointed them, so the head recommends and the Pastor appoints
+B The apostles looked out the men and the people appointed them, so the head chooses and the team votes on it
+C The seven offered themselves and the apostles agreed, so the head waits until a worker asks for the position
+D The widows named the men whom they trusted, so the head lets those who are served choose the team leader
+
+5 B In the picture "Gate, Fit and Proof", what belongs to the gate?
+A The six checks, each marked as strong, growing or weak
+B Jethro's four qualities and a good report from other people
+C The five steps of proving, each with a date beside it
+D The role's three results and the hours that it will need
+
+6 B According to Handout 8, when should the criteria for a role be written, and why?
+A After two or three names are known, because the page should describe the strengths that they have
+B Before any name is considered, because a page written afterwards bends towards the person in view
+C After the Pastor has appointed someone, because the page is then used to train them for the role
+D At the end of the proving period, because only then can the head know what the role really needs
+
+7 C Which two questions does Handout 8 give for deciding whether something is essential or trainable?
+A Has the person done the same work in another Church, and do they have a certificate that proves it?
+B Is it written in the department's old job description, and did the last person in the role have it?
+C Can an ordinary willing person learn it in ninety days, and who gets hurt if it is missing on day one?
+D Would the rest of the team be pleased to see it, and can the person begin to use it by next Sunday?
+
+8 D What does Handout 8 teach from the fact that David was missing when Jesse's sons passed before Samuel (1 Samuel 16:11)?
+A The right person will always be the youngest and least experienced in the team
+B The right person should be absent, so that nobody can say they wanted the post
+C The right person will be known at once by anyone who has prayed about the role
+D The right person may be missing from your list because they are busy serving
+
+9 C What is the order of the five steps on the proving ladder in Handout 8?
+A Be recommended, serve with someone, be corrected, serve unseen, serve under pressure
+B Be corrected, be recommended, serve under pressure, serve with someone, serve unseen
+C Serve unseen, serve with someone, serve under pressure, be corrected, be recommended
+D Serve under pressure, be recommended, serve unseen, be corrected, serve with someone
+
+10 A True or false: The apostles wanted men full of the Holy Ghost and wisdom even though the work in Acts 6 was the daily serving of tables.
+A True
+B False
+
+11 B True or false: A head should keep the proving period secret from the worker, so that the worker's conduct will be natural.
+A True
+B False
+
+12 A True or false: In Handout 8 a clear "not yet" includes one plain reason that can be seen and a next step that is real.
+A True
+B False
+
+13 D* A very skilled sound operator is often untruthful about damaged equipment, and has been spoken to about it twice. The team wants this person as team leader. What does Handout 8 lead you to do?
+A Recommend them on trial, and tell the team why, because the title may help them to become more truthful
+B Recommend them for the technical side alone, and say nothing, because the department needs their skill now
+C Ask the whole team to vote on it, and accept the result, because the people looked out the men in Acts 6
+D Do not recommend now, and tell the person why in private, because skill cannot open a gate that is shut
+
+14 C* On Sunday morning the children's team has only one cleared adult for a class. A kind mother whose safeguarding check is not finished offers to help in the room. What should the children's head do?
+A Thank her, let her help for this one Sunday, and ask the Church office to finish her check during the week
+B Thank her, place her in the room with the door open, and ask an usher to look in on them every few minutes
+C Thank her, give her a task away from the children, and join the class with another that has cleared adults
+D Thank her, let the one cleared adult go alone with the class, and ask the mother to stand outside the door
+
+15 C* Musa has served unseen for four years with a clear record, but he has never directed other workers. In the sample, how does Ngozi shape his proving?
+A She gives him twelve more weeks of closing duties, since every person must begin from the lowest step again
+B She gives him the full post at once without a proving, since four years of faithful service is enough proof
+C She gives him the briefing and the placing of people, since that is the part nobody has yet seen him do
+D She gives him the rota and the records to keep, since a quiet person should be kept away from giving orders
+
+16 A* You bring a name to your Pastor for welfare team leader. The Pastor says, "Not that person," and gives no reason. What is the right response?
+A Accept it with thanks, do not guess at the reason, and treat the person just as you did before
+B Ask two of the elders in private for the reason, and then bring the name again the following month
+C Tell the person that the Pastor has a concern, so that they can go and put the matter right quickly
+D Keep the person as an unofficial leader, and wait for the Pastor to see how well they are doing it
+
+17 A* A respected intercessor tells you, "I had a bad dream about the worker you are considering." What does Handout 8 advise?
+A Pray, look again at the facts, mention it privately to your Pastor, and ask the intercessor to tell nobody else
+B Remove the name from your list at once, and explain to the worker that a warning has been given about them
+C Ask the intercessor to share the dream with the team, so that others can say whether they feel the same way
+D Ignore the matter completely, and ask the intercessor to stop praying about the work of your department
+
+18 D* It is Friday night, and two ushers have just called to say they cannot serve on Sunday. Nobody in training is ready. Which plan keeps the gate and still serves the people?
+A Wait until Sunday to see who comes, and then give a badge to the first two members who are willing
+B Call two workers from protocol yourself tonight, and tell their head about it after the service ends
+C Appoint two regular members as ushers this weekend, and begin their training when things are quieter
+D Tell the Pastor or coordinator now, join some posts, and ask another head for a worker for the day
+
+@group: Handout 9
+@scenarios: 2
+
+19 B How does Handout 9 hold 1 Corinthians 4:5 and Matthew 7:16, 20 together for a head of department?
+A A head may judge the motives of new workers, but not those of older workers
+B A head may weigh the fruit that can be seen, and must leave the root with God
+C A head may judge nothing at all, and so every person who offers is accepted
+D A head may weigh the heart after much prayer, and need not wait for the facts
+
+20 D Why does Handout 9 remind heads that "Saul eyed David from that day and forward" (1 Samuel 18:9)?
+A A head should watch every gifted person closely from the day that they arrive
+B A head should never allow the people to praise a worker in front of the others
+C A head who watches early enough will always find out a person's true intention
+D A head may watch someone closely because of something in the head's own heart
+
+21 D What does Handout 9 say that David's side of the gate should teach a wise head?
+A To close off every meeting that the head has not called
+B To keep a friendly worker far away from the newcomers
+C To answer each complaint by agreeing with the person
+D To ask whether people in the department are waiting to be heard
+
+22 A What pattern does Handout 9 find in the way Peter answered Simon at Samaria (Acts 8:20-24)?
+A He told Simon the truth about his heart, and he also showed him the way back
+B He told Simon that his faith was false, and he put him out of the meeting at once
+C He told Simon to wait for one year, and he promised him the gift after that time
+D He told Simon nothing in public, and he sent Philip to correct him later
+
+23 B 3 John says that Diotrephes "loveth to have the preeminence". What does Handout 9 point out about the way John writes of him?
+A He asks the Church to guess what Diotrephes wanted, so that they can judge the heart for themselves
+B He goes on to list what Diotrephes did, so that there are deeds to look at and not only a motive
+C He says that Diotrephes taught false doctrine, so that the Church would stop hearing him
+D He tells Demetrius to take over the position, so that Diotrephes would learn to be humble in the end
+
+24 A Which of these does Handout 9 give as a mark of honest encouragement rather than flattery?
+A It names something exact, and the person also praises the newest worker
+B It is spoken only to leaders, and the person says that they are the best
+C It compares you with the last head, and the person asks for a favour later
+D It is given even when you are wrong, and the person says nothing in private
+
+25 D The Hebrew word dalah in Proverbs 20:5 is the word for drawing water from a well. What does this teach about asking questions?
+A It takes pressure, and a person will speak only when they are pushed
+B It takes cleverness, and a good question catches people out
+C It takes an audience, and others should be there to hear the answers
+D It takes patience, and what comes up belongs to the other person
+
+26 D According to Handout 9, how should a head take a reference about someone who served in another Church?
+A Without telling the person, and through a friend there, asking about their private life as well
+B After the person has been appointed, and by text message, asking if anyone has a complaint
+C With the help of the whole team, and in the group chat, asking what people there have heard
+D With the person's knowledge and through the Pastor, asking only about service that was seen
+
+27 C Which four outcomes does Handout 9 give for the talk at the end of a proving period?
+A Appoint, promote, reward, or announce to the team
+B Warn, suspend, replace, or report to the members
+C Confirm, extend once, a different place, not now
+D Repeat, repeat again, wait a year, or say nothing
+
+28 B True or false: If a worker says, "I would like to lead," Handout 9 teaches that the desire itself is proof of a wrong motive.
+A True
+B False
+
+29 A True or false: In the sample, Ngozi found that part of her unease about Seyi came from her own fear of being replaced.
+A True
+B False
+
+30 A True or false: When a head has judged someone wrongly, the head should also go back to those to whom they said it.
+A True
+B False
+
+31 C* You learn from one usher that another worker has twice gathered five of your team in the car park and said, "Nobody here will ever listen to us." What should you do?
+A Call the five workers together this week, and ask each of them to say what was discussed in the car park
+B Warn the whole team at the next briefing, and explain from 2 Samuel 15 how Absalom once stole men's hearts
+C Tell your Pastor this week, giving the dates and words, and saying what you saw and what you only heard
+D Say nothing to anyone for three months, and keep a private record of everything that the worker does next
+
+32 A* A young man in your media team is being sent personal messages of a sexual kind by an older worker. He asks you not to make trouble. What is the right action?
+A Go to the Pastor or safeguarding lead today, without questioning or warning the older worker first
+B Speak to the older worker in private today, and go to the Pastor only if the messages do not stop
+C Move the older worker to a different rota today, and review the matter at the end of the quarter
+D Ask the young man to write a full report first, and wait until he is ready for it to be passed on
+
+33 B* During a conversation a woman who wants to join the welfare team begins to tell you about a painful quarrel in her marriage. What does Handout 9 advise?
+A Let her finish, give her your own advice, and write a short summary for the team file
+B Stop her kindly, offer to take her to the Pastor, and write none of it in your notes
+C Change the subject quickly, say nothing about it, and mark her as not suitable for now
+D Ask her some careful questions, pray with her, and tell the welfare team to support her
+
+34 B* A former team leader pauses on the telephone when you ask, "Would you be glad to have him back?" and then says, "He is a nice brother." What should you do next?
+A Take the pause as proof of a serious problem, and tell your Pastor that the man is not safe
+B Ask once more, plainly, whether there is something you should raise with the person yourself
+C Ignore the pause, since he said nothing against the man, and go on to place him on the rota
+D Telephone three other members of that Church, and find out from them what the pause meant
+
+35 C* In week seven of his proving, Seyi complains about his duty to Chika instead of to Ngozi. Following the sample, how should a head respond?
+A End the proving that same week, since a single complaint to another worker shows what is in his heart
+B Say nothing to him about it, but write it down, and bring it up in the final talk
+C Speak with him in private, name what was agreed, and own any promise the head has failed to keep
+D Ask Chika to keep listening to him, and to report each week on anything more that he may say about it
+
+36 A* A worker in the prayer team tells you, "The Lord told me that I am to lead this team by June." Which response follows Handout 9?
+A Thank them, ask them not to share it with the team, and inform your Pastor while they go on serving
+B Thank them, announce it to the team for prayer, and begin to prepare them so that they are ready by June
+C Tell them that it cannot be from God, and remove them from the prayer rota until they withdraw the words
+D Ask them for a second sign from the Lord, and agree to appoint them if it comes by June
+
+@group: Handout 10
+@scenarios: 2
+
+37 A In 1 Corinthians 12:18 God "set" the members in the body. What does Handout 10 say this tells a head about placing a team?
+A The head is trying to recognise where God has already set a person, and to make room there
+B The head has no part in placing people, since God will move each one without any planning
+C The head should leave every person in the first place they chose, because God gave the wish
+D The head may appoint people to posts directly, because God has set the head over the team
+
+38 A What does Handout 10 draw from the wagons given to the Levites in Numbers 7:6-9?
+A Help should be given according to the weight of the load that each group carries
+B Help should be given in equal amounts, so that no group is able to complain
+C Help should be given first to the group whose work is seen by most people
+D Help should be given only after a group has carried its load without any
+
+39 C In the staffing map, what is meant by one "duty"?
+A One department serving for one Sunday
+B One worker's whole work for one month
+C One person standing at one post for one service
+D One post held by two people taking turns
+
+40 C Ngozi's two services need 12 posts each Sunday. Why does she write 48 in her staffing map?
+A Because 12 workers serving in both services make 48 hours each month
+B Because 12 posts with two people at each, morning and evening, make 48
+C Because 12 duties on each of four Sundays make 48 duties in the month
+D Because 12 workers and their reserves, over two months, come to 48
+
+41 A In the sample media department, six operators give 12 duties and 12 are needed. Why does the handout say it is still two Sundays short?
+A Only one operator is signed off on sound, and that operator can give two Sundays of the four
+B Two of the six operators are still in training, and learners do not count as filling any post
+C The crew works in both services, and so every duty in that department has to be counted twice
+D The head of media has been counted on the camera, and a head should never be put on the rota
+
+42 D When Ngozi writes the role description for the door and back team, how does she begin?
+A She copies the page of another department and then changes the title and the times
+B She writes the whole page in the office and then gives it to Musa for his signature
+C She asks her Pastor to write the duties, since only the Pastor can approve the page
+D She asks Musa to tell her all he does, and then watches him work for one Sunday
+
+43 D Which of these duties is written in strong words, as Handout 10 teaches?
+A Helps the children's department with registration whenever it is necessary
+B Takes good care of all matters relating to the arrival of the children
+C Should be fully committed to the children and always use good judgement
+D Checks in every child at the desk by 8:50 and writes who may collect them
+
+44 B What does "two-deep" mean in Handout 10?
+A Two people always do the work together, so that neither of them is ever left alone at the post
+B Two people can each do the work alone, and the second has done so within the last three months
+C Two people have been shown the work, and the second keeps the written steps in case of need
+D Two people share the title of leader, and they take turns to decide what the team should do
+
+45 C Where should the passwords of the Church's pages and channels be kept, according to Handout 10?
+A With the most experienced worker, on a personal phone, and passed on when that person leaves the role
+B In the department's chat group, so that any worker on duty can find them quickly on a Sunday morning
+C With the Church office, in the way the Church has approved, and changed when a person leaves the role
+D With the head of department alone, and handed to the assistant only when the head has to travel
+
+46 B True or false: A fair rota gives every worker exactly the same number of Sundays, whatever their season of life.
+A True
+B False
+
+47 A True or false: On the staffing map, a person who is still learning a post does not count as that post filled.
+A True
+B False
+
+48 A True or false: When a worker is to be moved to a different role, the head seeks the Pastor's approval before speaking to the worker.
+A True
+B False
+
+49 A* Your children's department has too few cleared teachers for three classes next month. What should you do?
+A Ask your Pastor to approve joining two classes, and keep two cleared adults in each group
+B Keep the three classes open, with one cleared adult in each and a parent waiting outside
+C Ask two friendly ushers to sit in for the month, and begin their safeguarding checks later
+D Put your strongest teacher alone with the oldest class, because they need less supervision
+
+50 C* You see that one quiet worker has served ten of the last twelve Sundays and has never complained. What is the best response?
+A Praise the worker before the team, and hold them up as the example for all the others
+B Leave the rota as it is, since the worker would speak up if the load were too heavy
+C Apologise, give the worker two Sundays off next month, and ask them to take the rest
+D Give the worker an easier post on the same Sundays, so that the rota stays complete
+
+51 A* A worker says to you, "You favour them. I am always at the back door." What does Handout 10 advise?
+A Look at the rule and the count together, admit what is right, and put it right next month
+B Explain that the head has prayed over the rota, so that the posts are not open to question
+C Move the worker to the front section at once, so that the complaint does not reach others
+D Ask the team in the next meeting whether anyone else has felt that the rota is not fair
+
+52 D* Your only trained sound operator has promised since January to train another person, and has not begun. What should you do first?
+A Report the operator to the Pastor as a rebellious person, and ask for the desk to be taken away
+B Ask the learner to stand near the desk and pick up the steps without telling the operator
+C Collect the operator's keys after the service, and give the desk to somebody who is willing
+D Thank the operator, ask what stands in the way, and agree a learner and a clear date
+
+53 D* Bassey, an older worker, is finding the stairs to his post hard on his knees. How should his head place him?
+A Change his post on the next rota, and let him find out when it is sent to all
+B Keep him at the same post, because moving an older worker may look like disrespect
+C Ask him to step down from service now, and thank him for his years before the team
+D Speak with him first, and then offer a post that uses his calm and spares his knees
+
+54 B* Two people are missing before the main service, and the reserve cannot be reached. What should the duty leader do?
+A Send a message to the whole group to beg for help, and wait to see who is able to reply
+B Follow the order already agreed for covering posts, and join the centre to the side door
+C Ask two willing visitors to stand at the doors, and explain the work to them as they go
+D Lock the back exit for that service, and bring the usher from there to the front section
+
+@group: Handout 11
+@scenarios: 2
+
+55 B In Ruth 2, Boaz had already charged the young men not to touch Ruth. What does Handout 11 draw from this for a head of department?
+A Keep a new person apart from the old team, until the ninety days are completed
+B Prepare the old team beforehand, and make the department safe for a new person
+C Ask a new person to report privately on how each of the old workers is behaving
+D Warn a new person that the old team will be strict with them in the first weeks
+
+56 B What does Handout 11 say about safeguarding clearance for someone joining the children's department?
+A It may be completed during the first month, as long as the buddy is always close by
+B It must be complete before the first duty of any kind there, or there is no starting date
+C It is needed only when the worker is to be signed off to lead a class without any help
+D It can be left out for a worker who has been known in the Church for many years
+
+57 B Which list gives the three stages of the ninety days in the right order?
+A Learn and be tested, serve without help, receive a title and lead
+B Receive and settle, learn and serve with help, carry and be reviewed
+C Watch and be silent, serve at every post, teach and then be settled
+D Settle and be reviewed, carry without help, then learn and be received
+
+58 C A nurse on shifts can serve only twice a month. How does Handout 11 say her ninety-day plan should be run?
+A Keep the same weekly plan for her, and record each week she misses as an absence
+B Wait until her shifts have changed, and only then give her a date for the first duty
+C Count her duties for the sign-off, and still sit down with her every thirty days
+D Sign her off at thirty days, because a nurse already understands how to serve people
+
+59 B What are the four decisions a head may choose from at each review?
+A Go on, start again, give a title, send the person home
+B Go on, slow down, change the help, change the place
+C Praise, warn, suspend, remove from the department
+D Confirm, appoint, promote, or return to the class
+
+60 D How does Handout 11 use the account of Apollos, Aquila and Priscilla in Acts 18?
+A A gifted person should be excused from the steps that the other new workers must take
+B A gifted person should be corrected where all can hear, so that others also may learn
+C A gifted person should wait for some years before being given any work among the people
+D A gifted person can be taught what is missing quietly and in private, and with honour
+
+61 D From 2 Timothy 3:16, what are the four moves of a good training session in Handout 11?
+A Announce it, preach it, explain it, close it
+B Plan it, write it, print it, hand it to all
+C Pray for it, sing it, hear it, remember it
+D Show it, see the gap, do it again, keep it
+
+62 C Where should a head look first when choosing what to train the team on this quarter?
+A At what other Churches are teaching: their posts, their conferences, their manuals and their guest speakers
+B At what the head enjoys teaching most: favourite subjects, old notes, past messages and well-known stories
+C At what is happening on the floor: debriefs, mistakes, absences, the skills matrix and the Pastor's emphasis
+D At what was taught in the same quarter last year: the same list, the same order, and the same people to teach
+
+63 D What is "the surprise" on a drill card?
+A One real alarm that is set off without notice, to see who will stay calm
+B One small gift that is kept for the worker who does best in the practice
+C One hard question on Scripture that is asked at the end of the practice
+D One thing that is not announced to all, because real Sundays have surprises too
+
+64 A True or false: At Day 90 the head writes a recommendation, and the Pastor or the leader the Pastor names confirms the worker.
+A True
+B False
+
+65 B True or false: A good way to check that a training has been learned is to ask the whole group, "Do you understand?"
+A True
+B False
+
+66 A True or false: In the Day 60 review, "Change the help" can mean giving the worker a different buddy or a different way of learning.
+A True
+B False
+
+67 C* A new worker who came twice did not come last Sunday and sent no message. What should you do?
+A Wait for three more Sundays, so that the worker does not feel that you are chasing
+B Ask the buddy to remind the worker of the rota, and of the covenant that was signed
+C Call this week yourself, ask how they are, and then ask what has made it hard to come
+D Take the name off the rota today, and tell the team that the worker has stepped down
+
+68 D* An experienced worker from another Church says, "I did this for ten years. I do not need your steps." What is the best response?
+A Accept the experience, leave out the steps, and place the worker at the busiest post on the very next Sunday
+B Tell the worker that the former Church was wrong, and that everything learned there must first be forgotten
+C Send the worker back to the Pastor at once, and say that a proud person cannot serve in your department
+D Honour the experience, explain why the steps are for everyone, and let the worker show the post and move faster
+
+69 B* You lead the children's desk. During a drill, a pleasant and well-known member asks to collect a child but is not on the list. What does right practice look like?
+A One worker goes out to ask in the hall, while the other brings the child to the door to say hello
+B Two workers stay, the child stays inside, and the mother is called on the number in the register
+C Two workers release the child, because the member is well known, and then inform the mother later
+D One worker calls the number that the member offers, and releases the child if the voice sounds right
+
+70 B* In your spiritual session a worker begins to teach something that differs from the teaching of your Church. What should you do?
+A Debate the matter with the worker until the whole group can see clearly which side is right
+B Say kindly that you will ask the Pastor, move on to prayer, and speak to the worker afterwards
+C Let the worker finish the teaching, and say nothing about it to anyone, so as to keep the peace
+D Stop the session at once, and tell the worker before everyone not to come back to the meeting
+
+71 C* A faithful worker has missed the last three trainings and on Sunday used the old way of seating latecomers. What is the wisest step?
+A Correct the worker at the door on Sunday, so that the visitors are not confused again
+B Teach on commitment at the next meeting, and look at the worker while you are speaking
+C Speak privately, ask what makes it hard to come, and agree a date or a way to catch up
+D Leave the worker off the next rota, and wait for a question about why it has happened
+
+72 A* The Pastor asks for extra hands at a convention, and you have only a new worker at Day 12. What should you say?
+A Say that the worker is not signed off, and ask to place them as second beside someone experienced
+B Say that the worker is ready, and place them alone, because the Pastor's request must come first
+C Say that no one is available, and keep the new worker at home until the convention is finished
+D Say nothing about the training, and ask the worker to watch a video on the night before they serve
+
+@group: Handout 12
+@scenarios: 2
+
+73 B In Matthew 25:21 and 23, what does Handout 12 draw from the words spoken to the servant with five talents and the servant with two?
+A The first heard a longer commendation, so a head gives most honour to those who do the most
+B Both heard the same commendation, so a head measures each worker by what was given to them
+C Both heard it in private, so a head should never commend any worker in front of the others
+D Both heard it on the first day, so a head should commend a worker before the work is begun
+
+74 C What is the rule of no surprises in the yearly review?
+A The questions are all shown to the team beforehand
+B The worker is never told that a review is coming
+C Nothing hard is said there for the first time
+D The Pastor attends so that nothing can be denied
+
+75 A Why does Handout 12 use the words Strong, Growing and Needs help in place of marks out of ten?
+A Marks start arguments about numbers and comparisons, and a word with a fact behind it starts a conversation
+B Marks take far too long for a busy head to add up, and a word can be written without looking for any facts
+C Marks are used only in schools and offices, and a word keeps the review hidden from the Pastor and the worker
+D Marks must be shown to the whole team, and a word allows the head to say one thing and to mean another
+
+76 B What does Handout 12 teach from the word "gained" in "thou hast gained thy brother" (Matthew 18:15)?
+A The aim of going to him is to secure an apology
+B The aim of going to him is to win back a person
+C The one who goes first will always win the argument
+D The one who was hurt should be repaid for the loss
+
+77 D On the Correction Road, what must be in place before a head holds the second talk?
+A The team already knows, and has agreed that the behaviour has gone too far
+B The worker has already been rested from duty by the head for a full month
+C The assistant head has already tried to speak with the worker on their own
+D The Pastor already knows, and has agreed to the second person who will sit in
+
+78 B How does Handout 12 apply Titus 3:10, "A man that is an heretick after the first and second admonition reject"?
+A There must be two real warnings, and after them the head may remove the worker from the team
+B There must be two real warnings, and the refusing is for the Pastor and the leadership to do
+C There must be one warning before the whole team, and then the head may refuse to greet the worker
+D There must be as many warnings as the worker asks for, because nobody in the Church may be refused
+
+79 A How to Handle Rebellion describes a fourth kind of person, one set by the enemy against the work. What does Handout 12 tell a head to do with this?
+A Never declare it of anyone; take the facts and the concern to the Pastor, and pray
+B Declare it only to the senior workers, so that they can keep watch over the person
+C Declare it to the person privately, so that they have an opportunity to be set free
+D Never think about it at all, because the book was written for a different kind of Church
+
+80 A Forgiveness, restoration and a return to a role are three different things. How does Handout 12 explain them?
+A Forgiveness is given at once, trust grows over time, and the role is the Pastor's decision
+B Forgiveness is given after a season, trust returns at once, and the role is the head's decision
+C Forgiveness is given by the Pastor only, trust is never rebuilt, and the role is given to another
+D Forgiveness is given at once, trust returns with it, and the role follows on the next Sunday
+
+81 C Someone who once took Church money asks to return to the counting team. What does Handout 12 tell the head to say?
+A That it is allowed once they have repented and have paid back everything that was taken
+B That it may be tried again after two faithful years, if the Pastor is willing to agree
+C That they are forgiven and may serve elsewhere in time, but never with money again
+D That it is for the members of the counting team to decide together by a show of hands
+
+82 A True or false: A head may hold the first private talk about a worker's conduct, but only the Pastor, or the leader the Pastor names, may rest that worker from service because of it.
+A True
+B False
+
+83 B True or false: When a person has harmed a child, they may return to work with children after enough years have passed and their repentance is clear.
+A True
+B False
+
+84 A True or false: In the sample, Ngozi still corrected Kunle about the joke and the false yes, even after she had found and removed a real obstacle.
+A True
+B False
+
+85 A* A mother tells you that a teacher in your children's department hurt her son, and she begs you to keep it between the two of you. What do you do?
+A Say that you cannot keep it secret, and tell your Pastor or the safeguarding lead at once
+B Speak with the teacher alone first, because Matthew 18:15 says that the first step is private
+C Promise to keep it secret, and watch the teacher closely yourself for the next few Sundays
+D Bring the mother and the teacher together that day, so that each can hear the other's side
+
+86 B* A worker in your media team agrees in every meeting, does not do what was agreed, and has just told you again, "No problem, I will do it." What is the wisest reply?
+A Accept the promise warmly, and remind them by message every few days
+B Ask them kindly not to say yes today, but to tell you what makes it hard
+C Tell them that you will now ask the Pastor to remove them from the team
+D Ask the rest of the team in the group chat who would do the work better
+
+87 A* A worker tells you, "God told me that I am to lead this department." What does Handout 12 advise you to say?
+A Write it down with the date, take it to our Pastor, and serve on Sunday in the duty you have been given
+B Share it with the whole team on Sunday, and let them pray and say whether they also have heard the same
+C Put it out of your mind, because God no longer speaks to workers about the service that they are to do
+D Begin to lead for one month, and if the work goes well we shall both know that the word was from the Lord
+
+88 D* Your keyboard player says, "Without me this will fall," and threatens to stop if the songs are changed. What should you do?
+A Keep the songs as they are for now, since the gift is rare, and say nothing to your Pastor about the threat
+B Tell the choir what was said, so that they can persuade the player to stay and to apologise before Sunday
+C Tell the player to leave at once, and announce to the department that nobody in God's house is ever needed
+D Thank them for their gift, refuse to lead by the threat, hear any real concern, and tell your Pastor that day
+
+89 B* Your Pastor has rested a singer from service for a season. Two weeks later the choir begins to ask you what happened. What do you say?
+A She has done something that I am not permitted to describe to you
+B She is resting for a season with our Pastor's care, and we love her
+C She will be back with us by Easter, so there is nothing to discuss
+D She needs your prayers, so let me tell you a little of what it is
+
+90 C* You are preparing the yearly review of an usher who can serve only two Sundays a month because of his shop, and who has kept them faithfully. How do you judge his attendance?
+A By the three Sundays most others serve, so that all are treated alike
+B By the last month alone, since it shows what he is like at present
+C By the two Sundays he promised, with the record as your evidence
+D By what the other ushers feel about the number of Sundays he serves

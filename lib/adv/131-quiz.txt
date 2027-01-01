@@ -1,0 +1,634 @@
+# CWS 131 quiz bank, from the Google Doc "CWA CWS 131 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 1
+@scenarios: 1
+@take: 4
+
+1 B Nehemiah gave Hananiah charge over Jerusalem and wrote down the reason (Nehemiah 7:2). According to Handout 1, what was it?
+A His skill: he had proved himself the strongest and fastest builder on the whole of the wall
+B His character: he was a faithful man, a man of truth, and he feared God above many
+C His family: he was the eldest son of a ruler and was expected to take the post
+D His request: he had asked for the charge before any other man in the city spoke
+
+2 A What does Handout 1 teach from Nehemiah 7:3, where the residents were to keep watch "every one to be over against his house" (Nehemiah 7:3)?
+A Place people, where you can, at the post their heart already cares about
+B Keep workers close to their homes, so that they never need to travel far
+C Let each worker choose a post alone, without waiting for the head's word
+D Move every worker to a new post each week, so that no one feels at home
+
+3 C The Lord used two words in Matthew 20:26-27, diakonos and doulos. How does Handout 1 explain them for a head of department?
+A The first is the title of a new head, and the second is the title of an assistant head
+B The first means giving orders with a loud voice, and the second means obeying in silence
+C The first shows that you serve your workers, and the second that you belong to Christ
+D The first is service to the Pastor alone, and the second is service to the visitors alone
+
+4 D In 1 Peter 5:3 the word "heritage" comes from kleros. What does this teach a head about the workers on the list?
+A They are a reward given to the head for long service, and nobody else should give them instructions
+B They are a family inheritance, so the head may pass the department on to a relative when leaving
+C They are a test of the head's strength, so only those who can bear hard treatment should remain
+D They are a portion assigned to the head for a season, and God will ask for an account of them
+
+5 C Handout 1 names three things a head is not. Which list is correct?
+A A friend, a teacher, or someone who still serves
+B A planner, a record keeper, or one who corrects
+C An owner, a rival Pastor, or only a messenger
+D A listener, an intercessor, or a fellow worker
+
+6 B In the four-step translation of the vision, what is the fourth step?
+A A new vision sentence for the whole Church, drafted by the heads together
+B Each worker's Sunday line, which begins, "Because of this, on Sunday I..."
+C A monthly report to the other departments, listing what was done and spent
+D A public announcement of the department's aims, made before any approval
+
+7 D What is the "trace test" in Handout 1 used for?
+A To find out which worker in the department made a mistake, so that the head can correct that person
+B To measure how many people attended each activity, so that the smaller ones can be stopped at once
+C To compare the department with the same department in other Churches, and to copy what works best there
+D To see whether an activity leads up through an aim and the department's sentence to the Pastor's vision
+
+8 B How does Handout 1 tell a head to test whether the department's sentence has gone in?
+A Ask the whole team together at the briefing whether everyone has understood the sentence
+B Ask three workers alone, one long-serving, one new and one quiet, the same three questions
+C Give the team a written examination and read the lowest marks aloud at the next meeting
+D Wait until the end of the year and count how many workers are still in the department
+
+9 A True or false: Handout 1 teaches that the head drafts the department's vision sentence with the team, and that it remains a draft until the Pastor has approved it.
+A True
+B False
+
+10 B True or false: Handout 1 teaches that a head who serves like Christ should stop correcting workers and stop setting call times, because giving firm instructions is the same as lording it over people.
+A True
+B False
+
+11 C* Blessing has just been made head of a settled children's department. In the first week Blessing wants to change the uniform, move two long-serving teachers and start a holiday club. What does Handout 1 advise?
+A Make all three changes in the first week, while the team still expects a new head to be different
+B Announce the three changes now and put them off for a year, so that the teachers have time to object
+C Listen to each worker and walk the field first, then repair one small thing in the fourth week
+D Make the changes quietly without telling the Pastor, and explain them only if somebody complains
+
+12 A* An usher who has served for fifteen years keeps doing things the old way, and the newer ushers are watching. What should the head do first, according to Handout 1?
+A Go to the older worker in private, honour the years of service, and ask for the new standard to be shown
+B Correct the older worker firmly at the next briefing, so that the newer ushers can see who is now in charge
+C Say nothing to the older worker, and quietly tell the newer ushers not to copy what they have seen
+D Ask the Pastor to remove the older worker at once, before any of the newer ushers can learn the same habits
+
+13 D* The Pastor has asked every department to be at its posts by 7 o'clock. Daniel, head of the sound team, must tell the team. Which words follow Handout 1?
+A "Pastor wants us here by 7. Please do not blame me for it, because I am only passing on what he said"
+B "Pastor has asked for 7, but in this team we know our own work, so 7:30 will be early enough for us"
+C "I did not agree with 7, and I told Pastor so, but we have no choice now, so let us try and manage it"
+D "From this Sunday we will be ready by 7. Here is why it matters, and if it is hard for you, talk to me"
+
+14 D* A teacher tells Esther, the new head of the teenagers' workers, that a girl has said something frightening about a man at home, and asks Esther to keep it inside the department. What should Esther do?
+A Question the girl carefully first, so that the Pastor is troubled only if her story is proved to be true
+B Keep it private for the sake of the family, pray about it, and watch the girl closely for some weeks
+C Visit the man with one other worker, so that he can explain himself before anything is written down
+D Go with the teacher to the Pastor or the safeguarding lead at once, and report exactly what the girl said
+
+15 D* A choir's sentence reads, "To become the best-known choir in the city." The singers love it. What does Handout 1 say about it?
+A It is a strong sentence, because singers work harder when they have a great name to reach
+B It is acceptable, as long as the choir keeps it private and does not tell the Pastor
+C It is too short, so a few more spiritual words should be added to make it complete
+D It has drifted to another vision, so trace it back to the Church's sentence or drop it
+
+@group: Handout 2
+@scenarios: 1
+@take: 4
+
+16 D Before Jethro gave any advice, he looked at the work in a certain way. What did he do, according to Handout 2?
+A He asked the people to list their complaints against Moses, and then he read the list aloud to him
+B He took Moses' seat for one day, to show that the people could be judged much faster than before
+C He spoke first to Aaron and the elders, so that they could correct Moses together in the evening
+D He rejoiced in what God had done, watched the whole day, asked a question and heard the full answer
+
+17 C What does Handout 2 teach from the words "not good", lo tov, in Exodus 18:17?
+A God used the same words of the golden calf, so hard work without rest is always a form of idolatry
+B God used the same words of Pharaoh, so a leader who works alone has become a cruel ruler of people
+C God used the same words of the man who was alone, so a godly person can be in a wrong arrangement
+D God used the same words of the unfinished wall, so the work itself had been done carelessly and late
+
+18 A The verb behind "wear away" (Exodus 18:18) is navel. What picture does it give of an overloaded head?
+A A leaf that withers slowly while it is still on the branch
+B A lamp that goes out suddenly in the middle of the night
+C A wall that falls down because the enemy has broken through
+D A rope that snaps at once under a weight it cannot hold
+
+19 B Many heads read Exodus 18 and run straight to choosing helpers in verse 21. What does Handout 2 say must come before it?
+A Writing a list of every worker's faults, and dealing with them one by one in a meeting
+B Standing before God for the people, teaching them, and showing them the work they must do
+C Asking the Pastor for permission to appoint new leaders over every part of the Church
+D Letting the people choose their own leaders, so that nobody can complain about the choice
+
+20 C In Numbers 11:16-17 God answered Moses' cry. Which description matches what Handout 2 teaches about that answer?
+A Strong strangers were sent from outside the camp, and they carried the burden in Moses' place
+B New men were given titles and tents of their own, and each of them led his own tribe apart
+C Known men were brought before God, shared the same spirit, and carried the burden with Moses
+D Younger men were given the burden first, and they were brought before God only when they failed
+
+21 D In the twelve-week sum about the weekly rota, what does Handout 2 show?
+A Teaching takes the same time as doing the task alone, so the choice depends on what the head enjoys
+B Teaching takes so long that it should be kept for the quiet months when the Church has few programmes
+C Teaching saves time from the first day, because a new person always works faster than a tired head
+D Teaching takes longer in the first weeks, but by the end of the fourth week it has paid for itself
+
+22 C Handout 2 gives four marks of a good first release. What are they?
+A Urgent, private, difficult and costly
+B Large, yearly, public and expensive
+C Small, weekly, visible and teachable
+D Simple, hidden, unwanted and tiring
+
+23 D What is the "Two-Sunday test" in Handout 2?
+A One Sunday the head does every task alone, and on another the team does them all, to see who is faster
+B One Sunday the head is away without telling anyone, and on another the head asks who noticed the absence
+C One Sunday two workers compete for the same post, and on another the head announces which one has won
+D One Sunday the head is present but does no task, and on another the head is away, agreed with the Pastor
+
+24 A True or false: Handout 2 teaches that Moses' heart, his hard work and his calling were not the problem in Exodus 18, and that good people can fall into the one-man trap because they care.
+A True
+B False
+
+25 A True or false: Handout 2 teaches that a head who doubts whether the offering can be counted by two people that day must not count it alone, even if the head has been honest for many years.
+A True
+B False
+
+26 A* Samuel, a choir head, has given the song list to Joy. On Saturday night a singer sends Samuel a message: "Which songs are we doing tomorrow?" Samuel knows the answer. What should he do, according to Handout 2?
+A Reply, "Please ask Joy", and leave the question with her
+B Reply with the songs, and tell Joy about it after the service
+C Reply to the whole choir, so that nobody else has to ask Joy
+D Reply with nothing, and correct the singer before the service
+
+27 B* Ruth heads the children's department. She has nine regular duties there, and the Pastor has just asked her to lead the convention's food team too. She cannot do both well. What does Handout 2 advise?
+A Accept quietly, do both as well as she can, and let the Pastor find out if something is dropped
+B Show the Pastor a written list of her load, recommend a way forward, and do what he decides
+C Tell her team that the Pastor is asking too much, and let them send someone to speak for her
+D Refuse the new work at once, because a head must never accept a duty outside the department
+
+28 D* An usher says to her head, "We prefer it when you send the reminders. Yours are clearer than Halima's." Which reply follows Handout 2?
+A "Thank you, I have seen it too. I will send them myself this month, and she can try again next year"
+B "You are right, but do not tell her. I will correct her message each week before it goes to the team"
+C "That is not for you to say. She was chosen, and nobody may speak to me about her work from today"
+D "Thank you, but if I keep doing it she will not grow. Please help her, and ask her if it is not clear"
+
+29 B* A media head says, "Nobody can help me. I only have two teenagers who like to watch." What does Handout 2 advise?
+A Send the teenagers home until they are older, and keep all of the work until a trained adult joins the Church
+B Divide the work into small tasks, teach the teenagers one each with another adult present, and ask for a second adult
+C Give the teenagers the whole livestream this Sunday, so that the pressure will teach them faster than any lesson
+D Tell the Pastor that the livestream must be stopped for good, because one person should never operate it at all
+
+30 A* A welfare head gave out nine tasks on one Sunday with no training. Three weeks later four have failed, and the head wants to take back everything. What does Handout 2 advise?
+A Own the mistake, keep what is working, and hand over one failed task again with proper teaching
+B Take back all nine tasks for good, since the workers have shown that they cannot be trusted
+C Leave all nine tasks as they are, and wait for the workers to learn from their own failures
+D Give the four failed tasks to four new workers on the next Sunday, and say nothing about it
+
+@group: Handout 3
+@scenarios: 2
+@take: 5
+
+31 A In Mark 13:34 the master of the house gave his servants two things before his journey, and gave the porter a third. What were they?
+A Authority to his servants, work to every man, and a command to the porter to watch
+B Wages to his servants, a garment to every man, and a key for the porter to keep
+C Talents to his servants, a field to every man, and a sword for the porter to carry
+D A promise to his servants, a title to every man, and a lamp for the porter to light
+
+32 D The master in Matthew 25:15 gave "to every man according to his several ability". How does Handout 3 apply these words to a head of department?
+A The head gives every worker an equal load so that no one in the team feels overlooked
+B The head gives the largest load to whoever has served longest in the whole department
+C The head lets the workers divide the loads and then accepts whatever they have agreed on
+D The head studies each person first and gives each one a load that fits his own strength
+
+33 B What order does Numbers 11:17 show, and what does it teach a head before he assigns a task?
+A The burden came before the spirit, so the head assigns the task and prays once the person is struggling
+B The spirit came before the burden, so the head brings the person near, shares the vision and prays first
+C The people's complaint came before the men, so the head waits until the team asks for a helper
+D The title came before the burden, so the head announces the position and then explains what the work is
+
+34 D Adding a new worker is on Rung 2 of a head's own ladder. What is the most that the head can give to an assistant on this matter?
+A The right to add the worker and then inform the head about it on the same day
+B The right to add the worker for a month and then ask the Pastor to confirm it
+C The right to interview and add the worker, as long as the whole team agrees to it
+D The right to suggest a name to the head, who may then recommend it to the Pastor
+
+35 C Handout 3 explains how Pastor Kevin Ashwe's five levels of delegation and his Decision Ladder fit together. What is the explanation?
+A The levels are meant for Pastors and boards only, and the ladder is meant for the workers in a department
+B The levels were replaced when the ladder was written, so a head should now teach the ladder alone to workers
+C The levels describe how ready the worker is, and the ladder says how far the worker may go on each decision
+D The levels measure how long a person has served in the Church, and the ladder measures the skill that he has
+
+36 C Which test does Handout 3 give for judging whether the standard in a delegation brief is clear enough?
+A The worker could repeat the whole of the brief from memory without one mistake
+B The head could explain the standard to the whole team in fewer than two short minutes
+C Two honest people could look at the finished work and agree if it was met
+D The Pastor could read the whole brief and find nothing in it that he would change
+
+37 B How does Handout 3 separate godly control from manipulation?
+A Godly control never says no to a willing worker; manipulation begins whenever a leader refuses a request
+B Godly control works in the open for the good of people and work; manipulation works in hiding for the leader's own ends
+C Godly control belongs to the Pastor alone in a Church; manipulation is any control used by a head of department
+D Godly control gives no standards and leaves people free; manipulation sets standards and checks whether they are kept
+
+38 A Which of these does Handout 3 place in the list of what a head of department keeps?
+A The first private correction of a worker, as it touches the person's dignity
+B The attendance record of the workers, because its figures go to the Pastor weekly
+C The training of each new worker in a skill, because the head is the most skilled
+D The opening and closing of the hall, because the head is answerable for the keys
+
+39 A True or false: When a delegated task fails, the head asks the worker for an account in private and still answers to the Pastor for the result in the head's own name.
+A True
+B False
+
+40 B True or false: A worker who made a right decision on the right rung should be moved down one rung if that decision turned out badly.
+A True
+B False
+
+41 A* You have handed the weekly rota to a worker and told the team. On the first Saturday night an older worker rings you, not the worker, to ask for a change. What should you do?
+A Tell him kindly who decides the rota now, ask him to speak with that worker first, and offer to sit with both if they cannot agree
+B Make the change yourself this once because it is already late on Saturday, and explain the new system to him after the Sunday service
+C Ring the worker and tell them which change to make, so that the older worker is satisfied and the rota is still in the worker's hands
+D Tell him that changes are no longer allowed after Tuesday, and remind the whole team in the group chat that the rota is closed
+
+42 B* You lead the Children's Department. A class leader tells you that a child said an uncle beats her badly, and that he has already spoken to the uncle and prayed with the family. What do you do?
+A Visit the family yourself during the week to hear both sides, and then report to the Pastor if the story appears to be true
+B Go with him at once to the Pastor or the safeguarding lead, so that he reports the child's own words and they take it from there
+C Thank him for acting quickly, ask him to watch the child for one month, and write the matter in your next monthly report
+D Call the child and the uncle together with the class leader, and ask the uncle to promise before you that it will not happen again
+
+43 C* In the handover conversation a capable but quiet worker says, "I can't do this." According to Handout 3, what should you say or do next?
+A Remind them how much the department has done for them, and ask them to try it for the sake of the team
+B Tell them that the Lord has shown you that they are the right person, and that they should not resist Him
+C Ask which part worries them most, the work, the time or the people, and answer that fear with real help
+D Accept it at once without any question, and give the task to the worker who carries most of the others
+
+44 C* A head realises that last month he told a worker, "The Lord said you must take the late shift," when in truth he was only desperate for someone. What does Handout 3 tell him to do?
+A Say nothing about it to the worker, but make up for it by giving them an easier duty next month
+B Explain to the worker that leaders sometimes hear wrongly, and ask them to finish the shift anyway
+C Confess it to the worker plainly, ask for forgiveness, and leave the worker free to give up the shift
+D Ask the whole team to pray about the late shift, so that the matter can be settled without blame
+
+45 C* Your most faithful worker buys small items for the department and suggests that you let him keep a lump of department money at home to save time. What is the right response?
+A Agree, because he has proved faithful, and ask him to show you the receipts at the end of every month
+B Agree, but give him only half of what he asks for, and ask another worker to keep the other half at home
+C Thank him and decline, keep the money in the Church's controls, and take one list a month through the approved process
+D Decline, tell him that his request has worried you, and give the buying to another worker from this week
+
+@group: Handout 4
+@scenarios: 1
+@take: 4
+
+46 C Handout 4 names five points in a communication loop. Which list gives them in the right order?
+A Planned, sent, obeyed, checked, recorded
+B Called, prayed, decided, sent, celebrated
+C Sent, received, understood, done, reported
+D Sent, discussed, approved, done, forgotten
+
+47 D In Joshua 22, what turned the tribes of Israel back from going to war over the great altar?
+A The builders pulled the altar down as soon as they heard that the other tribes had gathered at Shiloh
+B Joshua ordered both sides to stop speaking about the altar until the next yearly feast at Shiloh
+C The tribes cast lots at the tabernacle, and the lot fell in favour of those who had built the altar
+D Phinehas and ten princes went and asked, listened to the answer, and brought word back to the people
+
+48 D What does Handout 4 draw from the silver trumpets of Numbers 10 for a head's messages?
+A Each tribe made its own trumpet, so every unit should choose its own way of sending news
+B The trumpets were blown all day, so a head should repeat each message as often as possible
+C Only Moses understood the sounds, so a head should keep the meaning of a message private
+D Each signal had one known meaning, so ordinary news should never be sent like an alarm
+
+49 A The handout says the word translated "state" in Proverbs 27:23 is the Hebrew panim. What does it mean, and what does it ask of a head?
+A It means "face", and it calls the head to look closely and often at each worker
+B It means "count", and it calls the head to keep the attendance register without fail
+C It means "field", and it calls the head to inspect the equipment before each service
+D It means "voice", and it calls the head to speak to all the workers every morning
+
+50 B As a working guide, how many workers does Handout 4 say one person can follow up well, and what should a head do when there are more?
+A About fifteen to twenty; add a second chat group so that each message reaches everyone
+B About five to eight; recommend a unit leader to the Pastor and speak through that leader
+C About three or four; ask the Pastor to close the department to new workers for a season
+D As many as God sends; ask the older workers to report on the younger ones each Sunday
+
+51 B In Acts 6:1-7, which part did the people have, and which part did the apostles keep?
+A The people set the standard for the seven, and the apostles only prayed for them
+B The people chose seven men who met the standard, and the apostles appointed them
+C The people served the tables in turn, and the apostles kept the record of names
+D The people brought the complaint, and the apostles chose the seven men in private
+
+52 B Which of these does Handout 4 say a head should put beside every problem in the weekly report?
+A A list of the workers who were to blame for it, with their posts
+B A recommendation, with the reason and the date an answer is needed
+C A Bible verse that shows the Pastor why the problem has come up
+D A promise that the department will never have that problem again
+
+53 A What is the "parking list" in a department meeting, and when does it work?
+A A written list of side matters, which works when each one is given an owner before closing
+B A list of workers who came late, which works when it is read aloud at the end of the meeting
+C A list of old decisions, which works when nobody is allowed to bring any of them up again
+D A list of prayer points, which works when it replaces the action log in a very busy month
+
+54 A True or false: Handout 4 teaches that a concern about the safety of a child goes at once to the Pastor or the safeguarding lead, even if the concern is about the head of the department.
+A True
+B False
+
+55 A True or false: Handout 4 teaches that a hard matter about a named worker should be spoken in private to the one who can help, and kept out of the written report.
+A True
+B False
+
+56 B* Amina heads the security unit. On Saturday a member's car was damaged in the car park, and she hopes to find the driver before she tells her Pastor in Monday's report. What should she do?
+A Wait until Monday, so that her report can carry the full story and the driver's name
+B Call her Pastor at once with the facts she has and the steps she has already taken
+C Ask the member to keep it quiet until the security unit has finished its own search
+D Post the facts in the unit's chat group, and ask the workers to help find the driver
+
+57 B* At the monthly meeting of the children's workers, Peter raises a matter about the Church bus while the team is deciding how to check children out safely. Twelve minutes are left. What should the head say?
+A "Let us leave the check-out for next month, then, and deal with the bus while it is fresh."
+B "That matters, and it is going on the parking list. At the end we will agree who takes it up."
+C "Please do not bring up matters that are not on my agenda. It wastes everybody's evening."
+D "The bus is not our business, Peter, and I do not want to hear about it in this meeting."
+
+58 D* A worker in the prayer department posts in the chat group that a named member has lost a pregnancy and needs prayer. The member has not given permission. What should the head do first?
+A Leave the post up, and ask everyone in the group to keep the matter private
+B Rebuke the worker in the group, so that nobody else makes the same mistake
+C Ask in the group whether the member would mind having her need posted there
+D Remove the post, and speak privately and kindly with the worker who sent it
+
+59 A* Ibrahim, a unit leader in the welfare department, tells the head that his people did not come on Saturday although he "told them all". What should the head help him to check first?
+A Whether the message reached them, was clear, and was understood by each of them
+B Whether those workers have been murmuring about him to others in the department
+C Whether those workers should be taken off the rota until they have apologised
+D Whether they still love the work of God as they did when they joined the team
+
+60 A* The choir head asked her Pastor in last week's report whether the choir may use the hall on Friday. It is Wednesday, and no answer has come. Some singers say, "Silence means yes." What should she do?
+A Put the question to her Pastor again, briefly, with the date by which she needs to know
+B Use the hall on Friday, and mention in the next report that no objection had been received
+C Cancel the rehearsal, and stop sending reports until the earlier question has been answered
+D Ask another head who is close to the Pastor to find out quietly what the answer would be
+
+@group: Handout 5
+@scenarios: 1
+@take: 4
+
+61 C In Proverbs 24:32 the man looked upon the neglected field "and received instruction". What does Handout 5 draw from this for a head of department?
+A The first duty after seeing a neglected task is to replace the worker who was in charge of it
+B The best way to handle a neglected task is to describe it openly before the whole department
+C The first lesson from a neglected task may be for the head himself, about his own charge
+D The surest sign of a neglected task is that other departments have begun to complain of it
+
+62 A According to Handout 5, how does the parable of the pounds in Luke 19 differ from the parable of the talents in Matthew 25?
+A In Luke 19 each servant received the same amount, so it helps a head to follow up as well as to assign
+B In Luke 19 the servants were given different amounts, so it helps a head to choose people by their ability
+C In Luke 19 the servants were not told what to do, so it helps a head to leave his people completely alone
+D In Luke 19 the nobleman asked others about his servants, so it helps a head to gather reports quietly
+
+63 C When the seventy returned with joy in Luke 10, in what order did Jesus respond to their report, as Handout 5 sets it out?
+A He corrected the source of their joy, and then listened to what they had been doing
+B He asked which of them had failed, and then sent those ones out again to the towns
+C He listened, confirmed what had happened, and then corrected the source of their joy
+D He praised the strongest pair, and then told the others to follow their good example
+
+64 A How often does Handout 5 say that work involving children, vulnerable people or money should be looked at?
+A At least once every month, whatever the rung and however proven the person may be
+B Once every quarter, unless the person is new and still on the first or second rung
+C Only when a report or a complaint is received, so that proven workers feel trusted
+D Every week in the first year, and after that only at the yearly review of workers
+
+65 B Which of these is the correct list of the four kinds of contact in the Follow-Up Rhythm?
+A The call, the message, the meeting and the warning
+B The glance, the check-in, the review and the account
+C The huddle, the report, the visit and the handover
+D The checklist, the rota, the register and the form
+
+66 B Why does Handout 5 tell a head to ask "What was not done, or not done to the standard?" at every check-in?
+A So that the head has enough written evidence to remove a worker whenever it becomes necessary
+B So that it becomes ordinary to speak of undone work, and people do not hear suspicion in it
+C So that the worker knows that praise is given only when every part of the work is completed
+D So that the check-in is kept short, because the other four questions can then be left out
+
+67 A What does Handout 5 teach from Ahimaaz, who told David, "I saw a great tumult, but I knew not what it was" (2 Samuel 18:29)?
+A People soften bad news when they see how much the leader wants to hear one particular answer
+B People exaggerate bad news when they want the leader to reward them for running with a message
+C People should give bad news to another leader first when the matter touches the leader's family
+D People forget what they have seen when they are sent with a message before they have rested
+
+68 B In the diagnosis of workers who wait to be reminded, what does Handout 5 say about the eleventh cause, weariness sent to wear out the leader?
+A It is the first explanation to consider, before the other ten, because most neglect begins in the spirit realm
+B It is the last explanation to settle on, after the other ten have been checked, and no worker is accused of it
+C It is a cause that only the Pastor may pray about, so the head continues with the rota and keeps silent on it
+D It is a cause found in one worker at a time, so the head should name it to that worker in the quarterly account
+
+69 A True or false: The first review of a delegated task should be agreed in the same conversation in which the task is handed over.
+A True
+B False
+
+70 B True or false: When a worker has proved faithful over many months, the head should keep the follow-up exactly as close as it was in the first four weeks.
+A True
+B False
+
+71 D* A worker tells you on Sunday that all the visitors have been called. On Monday you learn from two visitors that nobody called them. What should you do first?
+A Ask the other workers in the team quietly whether they have noticed the same thing with this worker
+B Make the two calls yourself that evening, and say nothing about it so that the worker is not ashamed
+C Send a message to the group chat to remind everyone that reports to the head must always be truthful
+D Speak with the worker alone, state the two facts calmly, and ask to hear the true position from them
+
+72 D* An older worker with fifteen years of service has missed two monthly reviews and says, "I was doing this before you came." What does Handout 5 advise?
+A Leave him out of the reviews because of his age and long service, and ask a younger worker to tell you how his team is doing
+B Remind him before the team that the Pastor has placed you over him, and fix the next review for him without any discussion
+C Move the charge to another worker at once, and tell the Pastor afterwards that he was not willing to work under your leadership
+D Go to him with honour, explain that everyone with a charge gives account, adjust the place and time, and keep the review
+
+73 C* In your media team three of five operators keep forgetting to charge the batteries. It began when the new equipment came. What is the wisest first step?
+A Call the team together and teach for an hour on commitment, because several of them are careless
+B Charge the batteries yourself each Saturday until the team has become used to the new equipment
+C Look at the system: label the charger, name one person for each week, and show them how it is done
+D Give the three operators a rest from duty for a month, so that the others will see it is serious
+
+74 A* During a review a security worker says, "One of our men touches the teenage girls when he searches their bags. Please keep it between us." What do you do?
+A Say kindly that you cannot keep it secret, and go at once to the Pastor and the safeguarding lead with what was said
+B Promise to keep it secret, and then watch the man closely yourself for two Sundays before you decide what to do about it
+C Speak to the man privately first, as the Lord taught about a brother's fault, and report it only if he refuses to listen
+D Move the man quietly to another post where he will not search bags, and raise it at the next quarterly account with him
+
+75 A* Halima's draft rota has not arrived on the agreed evening in her third week. Following the sample, what should Ngozi do?
+A Send one short, warm line to ask whether all is well, and then find out what is making it hard
+B Prepare the rota herself that night, and explain to Halima on Sunday that the team could not wait
+C Say nothing that week, so that Halima will learn what happens when a draft is not sent on time
+D Ask Bassey to prepare it this once, since he has served the longest and knows all of the workers
+
+@group: Handout 6
+@scenarios: 2
+@take: 5
+
+76 C According to Handout 6, what do we learn from the first words of Moses after God told him he would die without entering the land (Numbers 27:15-17)?
+A He asked God for more time with the people, so that he could finish teaching Joshua how to lead them well
+B He asked God to approve Joshua, whose name he had already chosen and announced among the elders of Israel
+C He asked God to set a man over the people, describing the work and leaving the choice of the name to the Lord
+D He asked God to let the elders choose a leader by common agreement once the days of mourning were ended
+
+77 B In Numbers 27:17 Moses asks for someone to "go out before them" and to "lead them out... bring them in". How does Handout 6 explain the two pairs?
+A The first pair is prayer, seeking God alone; the second is teaching, explaining the work until all understand it
+B The first pair is example, going first; the second is care, taking people out to the work and bringing them home
+C The first pair is planning, preparing the work; the second is control, checking that each duty was completed
+D The first pair is for the Pastor, who leads the Church; the second is for a head, who only brings in reports
+
+78 C God told Moses to put "some" of his honour upon Joshua (Numbers 27:20). What picture does Handout 6 draw from this for a department?
+A Two heads of equal standing, each leading half of the team and each reporting to the Pastor separately
+B A head who has stepped aside, and an assistant who carries the full honour before being appointed
+C A head who is still leading, and beside the head an assistant who already carries part of that honour
+D An assistant who is honoured in private, so that the rest of the team will not become jealous of them
+
+79 D How does Handout 6 divide the work when a new assistant head is raised in a department?
+A The head chooses and announces the person, and the Pastor is told at the next report
+B The team proposes and votes for the person, and the head confirms what they decided
+C The Pastor finds and trains the person, and the head waits until the work is finished
+D The head prays, watches, recommends and trains, and the Pastor makes the appointment
+
+80 A Deuteronomy 3:28 gives a mentor three verbs. In Handout 6, when does a worker most need the first one, "charge"?
+A When they are willing but unclear, or able but casual, and need a plain instruction with weight behind it
+B When they are tired under a real load, and need somebody to stand with them through the next two weeks
+C When they can already do the work but doubt themselves, and need to hear what you have seen them do
+D When they have been hurt by another worker, and need some time away from duty before anything else is asked
+
+81 D Which line of a development plan does Handout 6 say is the place where most plans fail, and what should that line contain?
+A The helper: it should give the head's own name, so that every worker is trained by the same person
+B The date: it should be left open, so that a volunteer does not feel pressed by the department
+C The six checks: they should be given marks out of ten, so that workers can be fairly compared
+D The next step: it should state one thing the person will be able to do, and not a general wish
+
+82 D In the twelve-week plan, what are the four stages, and which rung does most of the third stage use?
+A Observe, Study, Assist, Lead with oversight; the third stage uses Rung 1, which is Look and Report
+B Assist, Lead with oversight, Lead independently, Teach; the third stage uses Rung 4, Decide Alone
+C Observe, Assist, Lead independently, Hand over; the third stage uses Rung 2, Recommend and Wait
+D Observe, Assist, Lead with oversight, Lead independently; the third stage uses Rung 3, Decide and Tell
+
+83 B What does Handout 6 teach about keys and passwords in the handover file?
+A The file holds every password in full, and it is given directly to the new head on the day of the handover
+B The file lists what the head holds, and keys and access are returned and changed through the Church office
+C The file leaves them out completely, and the old head keeps them safe until the new head has settled down
+D The file names one trusted worker, and that worker holds the keys and passwords for both of the two heads
+
+84 A True or false: Handout 6 teaches that a week of the Successor Training Plan that did not work should be repeated, even if the twelve weeks become fifteen.
+A True
+B False
+
+85 B True or false: Handout 6 teaches that a head may promise a faithful worker the post of head, as long as the promise is made in private.
+A True
+B False
+
+86 C* Emeka heads the media team and has been training an assistant. A camera operator comes to Emeka and says, "Your assistant told me no about the new camera position. I want you to decide." No safety matter is involved. What does Handout 6 teach Emeka to do?
+A Hear the matter and decide at once, then tell the assistant later so that the team is not kept waiting for a simple answer
+B Overrule the assistant kindly in front of the operator, so that both of them learn how such decisions should be made in future
+C Send the operator back to the assistant first, offer a meeting of all three if it stays unsettled, and tell the assistant about it
+D Refuse to discuss the matter with either of them, and wait to see whether the assistant can regain the respect of the team
+
+87 C* A choir member has missed many rehearsals and resisted correction, and now asks the head of music when she will lead worship on Sundays. What should the head say?
+A "Your voice is ready and your time is coming. Keep praying about it, and let us see what God will do in three months."
+B "That decision belongs to our Pastor alone. Please go and ask there, because I have no opinion to give you about it."
+C "I cannot recommend you now. Here are the two things that must change, and I will look at it with you in three months."
+D "You may lead once this month. If the Church receives you well, we will talk about your rehearsals after that first Sunday."
+
+88 D* During a one-to-one, a welfare worker begins to tell Hauwa, the head, about serious trouble in the worker's marriage. Nobody is in danger. What does Handout 6 teach Hauwa to do?
+A Set a weekly meeting for the two of them, since the worker trusted Hauwa with the matter before anyone else in the Church
+B Stop the worker at once, change the subject to the development plan, and say nothing more about what was mentioned
+C Share the matter with two senior workers in the team, so that they can pray and keep an eye on the worker each week
+D Listen with love for a few minutes, explain that this belongs with the Pastor, and offer to go along to ask for a time
+
+89 B* It is week 7 of the plan. Tunde is leading the whole Sunday, and an usher walks past him to ask Ngozi where to stand. What should Ngozi do, according to the plan?
+A Answer the usher quickly and quietly, since a small question should not trouble Tunde on a busy day
+B Say, "Please ask Tunde," and carry on serving under him as an ordinary usher for that Sunday
+C Take the lead back until the service settles, then give it to Tunde again before the closing prayer
+D Call Tunde over and ask him, in front of the usher, why the posts were not made clear at the briefing
+
+90 A* Ngozi has been moved to another department. A month later a former usher tells her, "Things were better in your time. The new head has changed everything." The changes are safe, only different. What should she do?
+A Thank the usher, send them to speak to the new head, and say that she is praying for the new head and stands with them
+B Ask the usher to list the changes, and take the list to the Pastor so that the best of the old ways can be restored
+C Agree that some of the changes are mistakes, but ask the usher to be patient and to keep this talk between the two of them
+D Call the new head that evening, explain how things were done before, and offer to return to the meetings for a few weeks
+
+@group: Handout 7
+@scenarios: 2
+@take: 4
+
+91 A In Numbers 12, Miriam and Aaron stated one matter and carried another. What was the matter underneath?
+A Their own standing beside Moses as people through whom God had also spoken
+B The long delay in the journey, which they blamed upon the choices of Moses
+C The sharing out of the work of the tabernacle among the tribes of Israel
+D The shortage of food in the camp, for which they held Moses responsible
+
+92 D What does Handout 7 teach a head from the seven days in Numbers 12:15, when "the people journeyed not"?
+A A head who has spoken wrongly should keep it quiet until the people have moved on
+B A department should rest for a full week whenever two of its leaders have disagreed
+C A Pastor should answer every critic in public before the work is allowed to go on
+D A head's wrong private words can hold back the whole department, not only the speaker
+
+93 D In 1 Samuel 26, Abishai urged David to strike Saul. What does Handout 7 draw from David's answer for a head?
+A A head must go alone to difficult meetings, so that no one else can influence him there
+B A head must let loyal workers act for him, as long as he does not take part in it himself
+C A head must treat every disappointment with his Pastor as a test like the one David faced
+D A head must restrain the team when they press him to act wrongly, even in God's name
+
+94 B According to Handout 7, why did Paul rightly withstand Peter "to the face" in Galatians 2:11-14?
+A Peter had changed the time of the meetings in Antioch without first asking for Paul's view
+B The truth of the gospel was at stake, and Peter's public act was leading others astray
+C Paul had gathered the other leaders beforehand, and all of them had agreed to support him
+D Peter had refused to listen in private, and Paul had already written to Jerusalem about him
+
+95 A Which list gives the five parts of speaking to your Pastor, in the order taught in Step 5?
+A Honour, facts, concern, recommendation, yield
+B Concern, evidence, warning, prayer, resignation
+C Facts, complaint, apology, question, silence
+D Honour, prayer, promise, request, reminder
+
+96 C What does Handout 7 say that a matter of taste, such as the colour of a uniform, usually calls for?
+A Writing it in five lines, and asking for a private meeting soon
+B Asking the team to choose, and then telling the Pastor the result
+C Letting it go, and giving your view only if you are asked for it
+D Raising it at each review, until the Pastor has given an answer
+
+97 A In the Ngozi sample, what did she learn from her Pastor that changed her figures?
+A About 90 people from the new estate were expected at the early service
+B The other heads had asked for the new service to begin even sooner than that
+C The trustees had given money for six new ushers to be hired for the year
+D The early service would last for only four weeks and would then be closed
+
+98 B What does Handout 7 say about a concern that is about the Pastor himself, such as the misuse of money?
+A Share it with a few trusted heads first, so that the report carries more weight
+B Take the facts to those the Church's constitution names, without a campaign
+C Keep it in prayer only, because a Pastor answers to God and to nobody on earth
+D Ask the department to sign a letter, so that no single worker has to stand alone
+
+99 A True or false: Handout 7 teaches that a head who sees a decision differently and says so to the Pastor, privately and respectfully, is not being disloyal.
+A True
+B False
+
+100 B True or false: Handout 7 teaches that a head should tell the team, "I told him, but he did not listen," so that they know the head spoke up for them.
+A True
+B False
+
+101 C* The media head's Pastor has moved the training day to a Saturday the head thinks is too soon. At the briefing a worker asks, "Did you agree with this?" What is the best answer?
+A "To be honest, no. I told him it was too soon, but you all know how these things are."
+B "Yes, completely. It was my own idea from the start, and I had no other thoughts at all."
+C "I gave Pastor my honest thoughts and was heard. I am fully in it, so let us plan it well."
+D "Please ask Pastor about that yourselves. I am only passing on what we have been told."
+
+102 A* Blessing heads the welfare team. Her workers want to write a letter to the Pastor, signed by all nine of them, against a decision about the food store. What should she do?
+A Decline the letter, hear the concern, and take anything new to the Pastor herself
+B Let them write it, but leave out her own name so that she is not blamed for it
+C Correct the wording so that it is polite, and then deliver it on their behalf
+D Tell them that no worker may ever raise a concern about a Pastor's decision
+
+103 C* Samuel, a prayer leader, has spoken against his Pastor's decision to three of his workers. He now sees that he was wrong. What should he do after confessing it to God?
+A Say nothing more about it, and show by his hard work that he has truly changed
+B Apologise before the whole Church, so that everyone knows he is sorry
+C Confess it to his Pastor, and then put it right with the three who heard him
+D Explain to the three workers that they had misunderstood what he meant
+
+104 C* A head warned her Pastor that an outdoor programme needed more security workers. It went ahead, and there was confusion at the gate. What should she do next?
+A Remind the other heads that she had seen this coming and had given a warning
+B Step back from the next programme, so that the lesson will be properly learned
+C Help to put it right, bring the facts early, and keep her views for the review
+D Tell her team that the trouble at the gate came from the office and not from them
+
+105 B* A worker tells the head of the teens' department that a respected leader has been hurting a teenager. The worker adds, "Please keep it quiet, for the sake of the Church." What should the head do?
+A Speak to the respected leader first, in private, and hear that side of the story
+B Go at once to the Pastor or safeguarding lead, and promise no secrecy to anyone
+C Ask the worker to watch for a few more weeks, and then bring some clearer proof
+D Write it in the monthly report, so that the Pastor sees it along with other matters

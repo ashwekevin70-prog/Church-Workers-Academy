@@ -16,16 +16,101 @@
     "Respond to offence and weariness in a way that protects your calling"
    ]
   },
-  "CWS 113": {"d": "Shows the student what the Local Church is, why no Christian is meant to walk alone, and how God has ordered His house. The worker who understands the Church serves it with understanding, not only with energy.", "o": ["Explain what the Church is: the called-out assembly, the universal Church and the Local Church", "Explain why every believer belongs to a Local Church, and what a member and the Church owe each other", "Describe the Pastor’s office and the order of oversight in God’s house", "Know the vision, structure and traditions of your own Local Church, and where you fit"]},
-    "CWS 114": {"d": "Teaches where gifts come from, what they are for, and how each worker finds and grows their gift and their place of service. Gifts serve the body; they are never a platform for self.", "o": ["Explain that every gift comes from God and is given by the Holy Spirit as He wills", "Name the gifts in Romans 12, 1 Corinthians 12 and Ephesians 4, and what they are for", "Describe the nine manifestations of the Spirit and how they are judged and kept within the order of the house", "Find your gift and your place of service through prayer, fruit and the confirmation of leaders", "Stir up and grow your gift, and use it in love and humility"]},
-    "CWS 115": {"d": "God is a God of order and His house runs on it. This course teaches order, faithful attendance and punctuality as spiritual disciplines, answers the common excuses honestly, and gives the worker a practical plan to be present and on time.", "o": ["Describe the heavenly pattern of order and apply it to the local church", "Explain why attendance is a matter of covenant and interdependence, not convenience", "Build personal habits of punctuality and reliability"]},
-    "CWS 116": {"d": "Teaches the worker how to relate to the Pastor God has given and to every leader over them: honour, loyalty, submission, carrying the vision, and accountability to leadership. It sets godly, Holy Spirit led leadership and control apart from manipulation.", "o": ["Show honour to the Pastor in words, attitude, support and prayer", "Explain loyalty as a covenant decision and submission as alignment with God's order", "Tell godly, Holy Spirit led control apart from manipulation, and recognise how disloyalty begins", "Carry the vision of the house and give account to leaders, including writing a duty report", "Serve well under heads of department and other leaders, and raise a concern through the right channel"]},
-    "CWS 117": {"d": "Unity is where God commands the blessing. This course teaches the basis of unity, the enemies that break it, how church teams work together, and how each worker becomes a team player under, beside and over others.", "o": ["Explain the biblical basis of unity and why God commands the blessing there", "Recognise strife, envy, gossip, murmuring, cliques and side groups, and stop them early", "Work in a team through briefing, handover, debrief and teamwork between departments", "Serve as a team player who prefers others and keeps a team covenant"]},
-    "CWS 118": {"d": "Service is only as strong as the altar behind it. This course builds the worker's private life with God: prayer, the Word, fasting, rekindling a fire that has cooled and serving for many years without wearing out, so that the work never runs on human strength alone.", "o": ["Keep the four times of prayer and pray for the people you serve", "Read, study, meditate on, memorise and obey the Word every day", "Fast wisely and safely, and prepare spiritually before big programmes", "Recognise the signs of a cooling altar and return to your first love", "Share the load, rest, keep order at home and renew your strength so you finish well"]},
-    "CWS 119": {"d": "The heart of the programme, with six sessions. Gifting opens doors; character keeps them open. This course covers integrity, honesty with money, purity, the tongue, confidentiality, commitment and dedication, diligence, excellence over mediocrity, teachability and a right attitude in service.", "o": ["Keep integrity and purity when no one is watching", "Handle church money and property honestly and openly", "Guard your tongue and keep what you are told in confidence", "Serve with commitment and dedication, not as a hobby", "Do the work diligently and with excellence, without making excellence an idol", "Keep a teachable heart and a right attitude in service"]},
-    "CWS 120": {"d": "Every worker will be corrected, will meet conflict and will be tempted to take offence. This course teaches how to receive correction well, how to refuse the bait of offence, how to settle conflict the Bible way, and how to forgive and stay planted.", "o": ["Receive correction from the Pastor and leaders as love, and know what never to do when corrected", "Recognise how offence grows in a worker and refuse its bait", "Settle conflict through the steps of Matthew 18, with the right words for a hard conversation", "Forgive from the heart, restore in meekness, take a grievance through the right channel and stay planted"]},
-    "CWS 121": {"d": "Every person who walks into the church is someone God sent. This course teaches courtesy, first impressions, patience, handling complaints and serving difficult, grieving and joyful people with honour.", "o": ["See every person as someone God sent, and serve without partiality", "Make a warm first impression and walk a new person through their first visit", "Handle a complaint with patience and a soft answer, and know what goes straight to a leader", "Serve difficult, grieving and joyful people, and give honour where it is due"]},
-    "CWS 122": {"d": "The practical close of the programme. It shows the worker how to prepare for duty, take and carry out instructions, report, work as a team on duty and finish every task well.", "o": ["Prepare spirit, body, dress, tools and knowledge before duty, and follow the Sunday rhythm", "Receive an instruction, clarify it, write it down, carry it out and report back", "Read a job description, keep to your limits, write a duty report and hand over without dropping anything", "Care for church property and equipment, see and prevent hazards, and report incidents and near misses", "Finish every task well: close down, debrief, report and follow up"]},
+  "CWS 113": {
+   "d": "Shows the student what the Local Church is, why no Christian is meant to walk alone, and how God has ordered His house. The worker who understands the Church serves it with understanding, not only with energy.",
+   "o": [
+    "Explain what the Church is: the called-out assembly, the universal Church and the Local Church",
+    "Explain why every believer belongs to a Local Church, and what a member and the Church owe each other",
+    "Describe the Pastor’s office and the order of oversight in God’s house",
+    "Know the vision, structure and traditions of your own Local Church, and where you fit"
+   ]
+  },
+  "CWS 114": {
+   "d": "Teaches where gifts come from, what they are for, and how each worker finds and grows their gift and their place of service. Gifts serve the body; they are never a platform for self.",
+   "o": [
+    "Explain that every gift comes from God and is given by the Holy Spirit as He wills",
+    "Name the gifts in Romans 12, 1 Corinthians 12 and Ephesians 4, and what they are for",
+    "Describe the nine manifestations of the Spirit and how they are judged and kept within the order of the house",
+    "Find your gift and your place of service through prayer, fruit and the confirmation of leaders",
+    "Stir up and grow your gift, and use it in love and humility"
+   ]
+  },
+  "CWS 115": {
+   "d": "God is a God of order and His house runs on it. This course teaches order, faithful attendance and punctuality as spiritual disciplines, answers the common excuses honestly, and gives the worker a practical plan to be present and on time.",
+   "o": [
+    "Describe the heavenly pattern of order and apply it to the local church",
+    "Explain why attendance is a matter of covenant and interdependence, not convenience",
+    "Build personal habits of punctuality and reliability"
+   ]
+  },
+  "CWS 116": {
+   "d": "Teaches the worker how to relate to the Pastor God has given and to every leader over them: honour, loyalty, submission, carrying the vision, and accountability to leadership. It sets godly, Holy Spirit led leadership and control apart from manipulation.",
+   "o": [
+    "Show honour to the Pastor in words, attitude, support and prayer",
+    "Explain loyalty as a covenant decision and submission as alignment with God's order",
+    "Tell godly, Holy Spirit led control apart from manipulation, and recognise how disloyalty begins",
+    "Carry the vision of the house and give account to leaders, including writing a duty report",
+    "Serve well under heads of department and other leaders, and raise a concern through the right channel"
+   ]
+  },
+  "CWS 117": {
+   "d": "Unity is where God commands the blessing. This course teaches the basis of unity, the enemies that break it, how church teams work together, and how each worker becomes a team player under, beside and over others.",
+   "o": [
+    "Explain the biblical basis of unity and why God commands the blessing there",
+    "Recognise strife, envy, gossip, murmuring, cliques and side groups, and stop them early",
+    "Work in a team through briefing, handover, debrief and teamwork between departments",
+    "Serve as a team player who prefers others and keeps a team covenant"
+   ]
+  },
+  "CWS 118": {
+   "d": "Service is only as strong as the altar behind it. This course builds the worker's private life with God: prayer, the Word, fasting, rekindling a fire that has cooled and serving for many years without wearing out, so that the work never runs on human strength alone.",
+   "o": [
+    "Keep the four times of prayer and pray for the people you serve",
+    "Read, study, meditate on, memorise and obey the Word every day",
+    "Fast wisely and safely, and prepare spiritually before big programmes",
+    "Recognise the signs of a cooling altar and return to your first love",
+    "Share the load, rest, keep order at home and renew your strength so you finish well"
+   ]
+  },
+  "CWS 119": {
+   "d": "The heart of the programme, with six sessions. Gifting opens doors; character keeps them open. This course covers integrity, honesty with money, purity, the tongue, confidentiality, commitment and dedication, diligence, excellence over mediocrity, teachability and a right attitude in service.",
+   "o": [
+    "Keep integrity and purity when no one is watching",
+    "Handle church money and property honestly and openly",
+    "Guard your tongue and keep what you are told in confidence",
+    "Serve with commitment and dedication, not as a hobby",
+    "Do the work diligently and with excellence, without making excellence an idol",
+    "Keep a teachable heart and a right attitude in service"
+   ]
+  },
+  "CWS 120": {
+   "d": "Every worker will be corrected, will meet conflict and will be tempted to take offence. This course teaches how to receive correction well, how to refuse the bait of offence, how to settle conflict the Bible way, and how to forgive and stay planted.",
+   "o": [
+    "Receive correction from the Pastor and leaders as love, and know what never to do when corrected",
+    "Recognise how offence grows in a worker and refuse its bait",
+    "Settle conflict through the steps of Matthew 18, with the right words for a hard conversation",
+    "Forgive from the heart, restore in meekness, take a grievance through the right channel and stay planted"
+   ]
+  },
+  "CWS 121": {
+   "d": "Every person who walks into the church is someone God sent. This course teaches courtesy, first impressions, patience, handling complaints and serving difficult, grieving and joyful people with honour.",
+   "o": [
+    "See every person as someone God sent, and serve without partiality",
+    "Make a warm first impression and walk a new person through their first visit",
+    "Handle a complaint with patience and a soft answer, and know what goes straight to a leader",
+    "Serve difficult, grieving and joyful people, and give honour where it is due"
+   ]
+  },
+  "CWS 122": {
+   "d": "The practical close of the programme. It shows the worker how to prepare for duty, take and carry out instructions, report, work as a team on duty and finish every task well.",
+   "o": [
+    "Prepare spirit, body, dress, tools and knowledge before duty, and follow the Sunday rhythm",
+    "Receive an instruction, clarify it, write it down, carry it out and report back",
+    "Read a job description, keep to your limits, write a duty report and hand over without dropping anything",
+    "Care for church property and equipment, see and prevent hazards, and report incidents and near misses",
+    "Finish every task well: close down, debrief, report and follow up"
+   ]
+  },
   "CWS 125": {
    "d": "The ministry of helps is a God-ordained work that releases the Pastor and the gifted to do what only they can do. Programme 1 taught the worker to serve well; this course teaches how a whole helps ministry is built, how it frees the oversight, how roles are matched to people, and how departments work together as one service.",
    "o": [
@@ -62,43 +147,59 @@
    "d": "The spiritual side of departmental work. Every structure in the house has a spiritual side and a physical side. CWS 128 trains the physical side of the department; this course lays the spiritual side over it, so that the worker serves with the anointing and with order, neither all method nor everything spiritualized."
   },
   "CWS 131": {
-   "d": "Department heads multiply their impact by entrusting work to others. This course teaches how to delegate without losing accountability, design reporting lines and develop the people under their care.",
+   "d": "A head multiplies the work by carrying the Pastor's vision into the department and trusting others with real tasks. This course teaches you to delegate without losing accountability, lead short meetings, follow up without hovering and train the person who can lead after you.",
    "o": [
-    "Delegate tasks clearly with authority, standards and deadlines",
-    "Design a simple reporting and communication structure for a department",
-    "Mentor and evaluate delegates for growth"
+    "Turn your Church's vision into a clear duty for every worker in your department",
+    "Delegate every regular task with an owner, a standard, a level of authority and a review date",
+    "Train an assistant head or successor, and carry your Pastor's decisions loyally"
    ]
   },
   "CWS 132": {
-   "d": "The right person in the right place is half of the work. This course trains department heads to recruit, vet, place, onboard and evaluate team members with wisdom and fairness.",
+   "d": "The right person in the right place is half of the work. This course trains you to choose, place, settle, train and review the people in your team with wisdom, fairness and grace.",
    "o": [
-    "Apply biblical criteria to select team members",
-    "Match gifts and skills to the needs of the department",
-    "Run a clear onboarding and evaluation cycle"
+    "Apply the Jethro standard and the six checks before anyone is appointed",
+    "Write a role description, build a fair rota and lead a new worker through the first 90 days",
+    "Correct, restore and handle difficult people biblically"
    ]
   },
   "CWS 133": {
-   "d": "Sunday service is where the church's systems are seen. This course teaches department heads to prepare the atmosphere, coordinate frontline teams and keep the service flowing without distraction.",
+   "d": "Sunday service is where the systems of a Church are seen. This course teaches you to prepare the house, uphold your department's standards and work with the other heads, so that the service flows without distraction.",
    "o": [
-    "Prepare the house spiritually and practically for service",
-    "Write standard operating procedures for frontline teams",
-    "Identify and resolve distractions that break the flow of service"
+    "Prepare your team in prayer and in practice before service",
+    "Write and uphold your department's code of conduct and procedures",
+    "Handle distractions and incidents, and lead a short debrief that makes the next service better"
    ]
   },
   "CWS 134": {
-   "d": "Growth needs a steady flow of new people and a system that keeps them. This course trains department heads to mobilize teams for outreach, run targeted invitation campaigns and build the follow-up funnels that turn visitors into members.",
+   "d": "A growing Church needs a steady flow of new people and a system that keeps them. This course teaches you to raise a department that cares for souls, run outreach you can repeat, invite people personally and close the back door.",
    "o": [
-    "Mobilize a team for repeatable outreach",
-    "Run a targeted invitation campaign with clear targets",
-    "Build and manage a follow-up and retention system"
+    "Keep the burden for souls alive in your department",
+    "Plan an outreach and an invitation campaign your team can repeat",
+    "Follow up new people from the first 24 hours to the first 90 days, and handle their information rightly"
    ]
   },
   "CWS 135": {
+   "d": "Systems fail when the spiritual fire goes out. This course teaches you to carry your team in prayer, strengthen tired workers, guard unity with other departments and keep watch over your own life as a head.",
+   "o": [
+    "Pray for every member of your team by name, and lead a department prayer meeting",
+    "Share the load, encourage your workers and protect unity",
+    "Keep fair dealing and healthy boundaries, and leave a post with grace"
+   ]
+  },
+  "CWS 136": {
+   "d": "Not every head receives a settled team. This course teaches you to start a department from nothing, or to heal and reset a troubled one, and to keep its records, plan and budget in order.",
+   "o": [
+    "Start a new department under your Pastor's mandate",
+    "Lead a troubled team through its first 30 days",
+    "Keep clean records, and prepare a yearly plan and budget"
+   ]
+  },
+  "CWS 137": {
    "d": "A supervised, hands-on project in which the student applies what has been learned to run a real departmental improvement from start to finish. The practicum is the proof that training has become practice.",
    "o": [
-    "Plan and execute a departmental improvement project",
-    "Lead a team through the project using delegation and evaluation tools",
-    "Report results honestly with lessons learned"
+    "Choose and plan one real improvement in your department",
+    "Lead your team through the project, and correct its course when things change",
+    "Report the results honestly, with the lessons learned, and present them to a panel"
    ]
   },
   "CHL 211": {
@@ -413,12 +514,14 @@
     "Select, place, onboard and evaluate team members fairly",
     "Run Sunday operations and frontline protocols to a high standard",
     "Build outreach, invitation and retention systems for a department",
+    "Carry a team in prayer and keep it strong and united",
+    "Start a new department, or turn a troubled team around",
     "Complete a supervised practicum that improves a real department"
    ],
    "g": [
-    "Completion of all 5 courses (15 credit units)",
+    "Completion of all 7 courses (24 credit units)",
     "A grade of at least 85 percent in every course",
-    "Submission of every final project",
+    "Submission of every assignment and the practicum report",
     "Pastor or overseer sign-off on the practicum results",
     "Good standing in conduct and in the local church"
    ]
