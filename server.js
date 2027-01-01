@@ -23,6 +23,8 @@ import academicRoutes from './routes/academic.js';
 import admissionRoutes from './routes/admissions.js';
 import blogRoutes, {publishedPosts, summary, ensureFirstPost, slugify, authorOf, authorList, mailNewPosts, subscriberByToken} from './routes/blog.js';
 import waitlistRoutes from './routes/waitlist.js';
+import leadRoutes from './routes/leads.js';
+import {tidySearches} from './lib/leads.js';
 import visitRoutes, {record as recordVisit, pruneVisits} from './routes/visits.js';
 import standingRoutes, {publicVideos} from './routes/standing.js';
 import checkRoutes from './routes/checks.js';
@@ -45,7 +47,7 @@ const PUB = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 // ---------- routing ----------
 const R = [];
 const r = (method, pat, roles, h, opt = {}) => { checkRoute(method, pat, roles, h); R.push({method, re: new RegExp('^/api/' + pat.replace(/:id/g, '(\\d+)').replace(/:s/g, '([^/]+)') + '$'), roles, h, opt}); };
-authRoutes(r); studentRoutes(r); staffRoutes(r); extraRoutes(r); growthRoutes(r); examRoutes(r); activityRoutes(r); siteRoutes(r); directorRoutes(r); academicRoutes(r); admissionRoutes(r); blogRoutes(r); waitlistRoutes(r); seoRoutes(r); standingRoutes(r); checkRoutes(r); groupRoutes(r); assistantRoutes(r); visitRoutes(r);
+authRoutes(r); studentRoutes(r); staffRoutes(r); extraRoutes(r); growthRoutes(r); examRoutes(r); activityRoutes(r); siteRoutes(r); directorRoutes(r); academicRoutes(r); admissionRoutes(r); blogRoutes(r); waitlistRoutes(r); seoRoutes(r); standingRoutes(r); checkRoutes(r); groupRoutes(r); assistantRoutes(r); visitRoutes(r); leadRoutes(r);
 
 const TS = process.env.TURNSTILE_SITEKEY ? ' https://challenges.cloudflare.com' : '';
 const SEC = {
@@ -440,7 +442,7 @@ export async function start(port = PORT) {
   closeEndedRuns(); setInterval(() => { try { closeEndedRuns(); } catch (e) { console.error('closeEndedRuns', e.message); } }, 3600e3).unref();
   backup(); setInterval(() => { backup(); }, 6 * 3600e3).unref(); startNudges(); pruneActivity(); setInterval(pruneActivity, 24 * 3600e3).unref();
   setInterval(() => { try { run('DELETE FROM tokens WHERE expires<?', Date.now() - 864e5); } catch {} }, 3600e3).unref();
-  pruneVisits(); setInterval(pruneVisits, 24 * 3600e3).unref();
+  tidySearches(); pruneVisits(); setInterval(pruneVisits, 24 * 3600e3).unref();
   setInterval(() => { try { mailNewPosts(); } catch (e) { console.error('mailNewPosts', e.message); } }, 5 * 60e3).unref();
   // HOST=127.0.0.1 keeps the app reachable only through Caddy or nginx on the same server (the deploy files set it)
   await new Promise(ok => (process.env.HOST ? server.listen(port, process.env.HOST, ok) : server.listen(port, ok)));

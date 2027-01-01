@@ -1,5 +1,6 @@
 // Features learned from other online schools: preview lesson, faculty and testimonies pages,
 // request-info form, mentors and pace tracking, shareable badges and next-step suggestions.
+import {leadFromForm} from '../lib/leads.js';
 import {humanCheck} from './admissions.js';
 import {get, all, run} from '../lib/db.js';
 import {bad, v, isEmail, intOr, now, BASE, throttle, setting, audit, esc, Raw, callName, botCheck, mailOk, hit} from '../lib/core.js';
@@ -134,6 +135,7 @@ export default function (r) {
     const prog = c.b.program_id ? get('SELECT title FROM programs WHERE id=?', Number(c.b.program_id)) : null;
     const body = ['REQUEST FOR INFORMATION', `Programme: ${prog ? prog.title : 'not sure yet'}`, `Church: ${v(c.b.church, 120) || '-'}`, `Role: ${v(c.b.role_text, 120) || '-'}`, `Phone / WhatsApp: ${v(c.b.phone, 40) || '-'}`, `Question: ${v(c.b.question, 1500) || '-'}`].join('\n');
     run('INSERT INTO messages(name,email,body) VALUES(?,?,?)', name, email, body);
+    leadFromForm({name, email, phone: v(c.b.phone, 40), church: v(c.b.church, 120), about: [prog && 'Asked about ' + prog.title + '.', v(c.b.role_text, 120) && 'Role: ' + v(c.b.role_text, 120) + '.', v(c.b.question, 400)].filter(Boolean).join(' ')}); // Admin > Leads
     if (mailOk(email)) notify({name, email}, 'We received your request', `Peace, ${callName({name})}. Thank you for your interest in Church Workers Academy. We have your request and will reply soon.\n\nWe train the people who serve the local Church: workers, ministry leaders and Pastors. The teaching is biblical, practical and online.\n\nWhile you wait, you can read the programmes and apply any time. Not sure yet? Our free course, Introduction to Serving in the Local Church, is a good place to begin: ${BASE}/#free`, {text: 'See programmes', url: BASE + '/#programmes'});
     return {ok: true};
   });

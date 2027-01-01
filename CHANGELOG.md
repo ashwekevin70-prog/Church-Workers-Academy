@@ -2,6 +2,13 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Leads: find Churches and write to their Pastors
+- Admin has a Leads page. Type a search such as "Pentecostal Churches in Douala" and the site looks on the public web and lists the Churches it finds, each with a link to the page its contact details came from. An email or phone number that is not on a page that was opened is never kept.
+- AI drafts a short message for each Church. The admin edits it and sends it from their own email or WhatsApp. The site itself sends nothing.
+- Each Church is New, Contacted, Replied, Enrolled, Do not contact or Removed. Known Churches and students are not added again.
+- People who use the Request information form join the same list.
+- It needs ANTHROPIC_API_KEY. New searches stop at a monthly limit in US dollars, 10 at first, set on the page. LEADS_MODEL changes the AI model.
+
 ### CWS 128 Specialization Elective, taught in tracks
 - Every student studies Handouts 22 to 27 and the handouts of one track. The student chooses the track on the course page and can change it until its first handout is opened. After that only an admin can change it, on the student's page. All 15 tracks (A to O) are in.
 - Each quiz has 30 questions: 12 from the shared bank and 18 from the student's own track.
