@@ -179,52 +179,92 @@ A.wldel = async t => { if (!confirm('Remove this person from the waiting list?')
 
 // ---------- leads ----------
 const LST = [['new', 'New'], ['contacted', 'Contacted'], ['replied', 'Replied'], ['enrolled', 'Enrolled'], ['dnc', 'Do not contact'], ['removed', 'Removed']];
-const lname = l => l.church || l.pastor;
-const lform = (form, l) => `<form data-form="${form}">${l.id ? `<input type="hidden" name="id" value="${l.id}">` : ''}${fld('church', 'Church', {val: l.church})}${fld('pastor', 'Pastor', {val: l.pastor})}${fld('city', 'City', {val: l.city})}${fld('country', 'Country', {val: l.country})}${fld('email', 'Email', {type: 'email', val: l.email})}${fld('phone', 'Phone or WhatsApp', {val: l.phone, hint: 'For WhatsApp, start with + and the country code, such as +237 or +234.'})}${fld('website', 'Website', {val: l.website})}${fld('note', 'Your note', {area: 1, rows: 3, val: l.note})}<p><button class="btn">Save details</button></p></form>`;
+const LKIND = {web: ['Church websites', 'AI searches the web and opens each Church’s own page. This uses a little of your monthly limit.'], map: ['Free map list', 'Takes Churches from the free OpenStreetMap list and reads their own websites. It costs nothing. Map data © OpenStreetMap contributors.'], linkedin: ['Pastors on LinkedIn', 'AI looks for Pastors in public search results, then looks for the Church’s own public contact. It does not take private email addresses. This uses more of your monthly limit than a website search.']};
+const lname = l => l.church || l.pastor, usd = n => '$' + Number(n).toFixed(2);
+const lwho = l => [l.church && l.pastor, l.role, l.city, l.country].filter(Boolean).map(esc).join(', ');
+const ltags = l => [l.origin === 'form' && ['green', 'Asked us for information'], l.stage === 'follow' && l.message && ['', 'Follow-up ready'], l.clicks > 0 && ['green', 'Opened your link'], l.workers > 0 && ['green', `${l.workers} ${l.workers === 1 ? 'worker' : 'workers'} registered`], l.maybe && ['', 'Maybe registered'], l.email_ok === 'bad' && ['', 'Email does not work']].filter(Boolean).map(x => `<span class="tag ${x[0]}">${x[1]}</span>`).join(' ');
+const lform = (form, l) => `<form data-form="${form}">${l.id ? `<input type="hidden" name="id" value="${l.id}">` : ''}${fld('church', 'Church', {val: l.church})}${fld('pastor', 'Pastor', {val: l.pastor})}${fld('role', 'Role', {val: l.role, ph: 'Senior Pastor'})}${fld('city', 'City', {val: l.city})}${fld('country', 'Country', {val: l.country})}${fld('email', 'Email', {type: 'email', val: l.email})}${fld('phone', 'Phone or WhatsApp', {val: l.phone, hint: 'For WhatsApp, start with + and the country code, such as +237 or +234.'})}${fld('website', 'Website', {val: l.website})}${fld('note', 'Your note', {area: 1, rows: 3, val: l.note})}<p><button class="btn">Save details</button></p></form>`;
+const ltop = cur => `<div class="row sp"><h1>Leads</h1><button class="btn alt" data-act="leadadd">Add a Church</button></div>${tabs([['list', 'My list'], ['find', 'Find'], ['results', 'Results']], cur, 'leadpart')}`;
 let ltimer;
-P.leads = async () => {
-  clearTimeout(ltimer);
-  const d = await api(`admin/leads?status=${S.ldSt || 'new'}&page=${S.ldPg || 0}`), last = d.searches[0], usd = n => '$' + Number(n).toFixed(2), full = d.spent >= d.cap;
-  const typed = $('#f_query') ? $('#f_query').value : '';
-  view(`<div class="row sp"><h1>Leads</h1><button class="btn alt" data-act="leadadd">Add a Church</button></div>
-<p class="muted">Find Churches on the public web and write to their Pastors. Nothing is sent by itself: you read each message and send it from your own email or WhatsApp.</p>
-${d.key ? '' : '<div class="note">No AI key is set, so the search is off. Add ANTHROPIC_API_KEY in GitHub Secrets and run the deploy again. You can still add a Church yourself and use the standard message.</div>'}
-<form class="card" data-form="leadsearch">${fld('query', 'What are you looking for?', {req: 1, val: typed, ph: 'Pentecostal Churches in Douala', hint: 'Name the kind of Church and one city. A small place gives better results than a whole country.'})}
-<p><button class="btn" ${d.running || full || !d.key ? 'disabled' : ''}>${d.running ? 'Searching...' : 'Find Churches'}</button></p>
-<div role="status">${d.running ? `<p class="note">Looking for: ${esc(last.query)}. This can take a few minutes. You can leave this page and come back.</p>` : last ? `<p class="small">${last.status === 'failed' ? `<span class="err">The last search did not finish.</span> ${esc(last.note)}` : `Last search, ${esc(last.query)}: <b>${last.found} ${last.found === 1 ? 'Church' : 'Churches'} added.</b> ${esc(last.note)}`}</p>` : ''}${full ? '<p class="note">You have reached your limit for this month. You can raise it below.</p>' : ''}</div></form>
-${tabs(LST.map(([k, n]) => [k, `${n}${d.counts[k] ? ' (' + d.counts[k] + ')' : ''}`]), d.status, 'leadtab')}
-${d.leads.map(l => `<div class="card"><div class="row sp"><h3 style="margin:0"><a href="#lead/${l.id}">${esc(lname(l))}</a></h3>${l.origin === 'form' ? '<span class="tag green">Asked us for information</span>' : ''}</div>
-<p class="small">${[l.church && l.pastor, l.city, l.country].filter(Boolean).map(esc).join(', ')}</p>${l.about ? `<p class="small">${esc(l.about)}</p>` : ''}
-<p class="small">${[l.email, l.phone].filter(Boolean).map(esc).join('<br>') || '<span class="muted">No contact details</span>'}</p>
-<p class="row"><a class="btn sm" href="#lead/${l.id}">${l.message ? 'Open message' : 'Write message'}</a>${l.status === 'new' ? `<button class="btn alt sm" data-act="leadset" data-id="${l.id}" data-v="removed">Remove</button>` : ''}</p></div>`).join('') || `<p class="muted">${d.status === 'new' ? 'No new leads. Search for Churches above.' : 'No Churches here yet.'}</p>`}
-${pager('leadpg', S.ldPg || 0, d.leads.length)}
-<form class="card" data-form="leadcap"><h3>Cost</h3><p>About ${usd(d.spent)} used this month, of your ${usd(d.cap)} limit.</p>${fld('cap', 'Limit for each month, in US dollars', {type: 'number', val: d.cap, attrs: 'min="0" max="500" step="1"', hint: 'New searches stop when the limit is reached. The last search can go a little over it. Your Anthropic account shows the exact amount.'})}<p><button class="btn alt sm">Save limit</button></p></form>`);
-  if (d.running) ltimer = setTimeout(() => { if (location.hash === '#leads' && !document.querySelector('dialog') && !(document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName))) P.leads().catch(() => {}); else if (location.hash === '#leads') ltimer = setTimeout(() => location.hash === '#leads' && P.leads().catch(() => {}), 8000); }, 8000);
+A.leadpart = t => { S.ldPart = t.dataset.v; render(); };
+P.leads = async () => { clearTimeout(ltimer); await ({find: leadsFind, results: leadsResults}[S.ldPart] || leadsList)(); };
+const leadsList = async () => {
+  const d = await api(`admin/leads?status=${S.ldSt || 'new'}&page=${S.ldPg || 0}`);
+  view(`${ltop('list')}<p class="muted">Nothing is sent by itself. You read each message and send it from your own email or WhatsApp.</p>${d.busy ? '<div class="note">A search is running. New Churches will show here when it is done.</div>' : ''}
+${tabs([LST[0], ['due', 'Follow up'], ...LST.slice(1)].map(([k, n]) => [k, `${n}${d.counts[k] ? ' (' + d.counts[k] + ')' : ''}`]), d.status, 'leadtab')}
+${d.leads.map(l => `<div class="card"><h3 style="margin:0"><a href="#lead/${l.id}">${esc(lname(l))}</a></h3><p>${ltags(l)}</p>
+<p class="small">${lwho(l)}</p>${l.about ? `<p class="small">${esc(l.about)}</p>` : ''}
+<p class="small">${[l.email, l.phone].filter(Boolean).map(esc).join('<br>') || '<span class="muted">No email or phone yet</span>'}</p>
+<p class="row"><a class="btn sm" href="#lead/${l.id}">${l.message ? 'Open message' : l.status === 'new' ? 'Write message' : 'Open'}</a>${l.status === 'new' ? `<button class="btn alt sm" data-act="leadset" data-id="${l.id}" data-v="removed">Remove</button>` : ''}</p></div>`).join('') || `<p class="muted">${d.status === 'new' ? 'No new leads. Open Find to look for Churches.' : d.status === 'due' ? 'No follow-ups are due. One is ready 6 days after your first message, when there is no answer.' : 'No Churches here yet.'}</p>`}
+${pager('leadpg', S.ldPg || 0, d.leads.length)}`);
 };
+const lsearches = d => `${d.searches.length ? `<div class="row sp"><h3>Searches</h3>${d.searches.some(x => x.status === 'queued') ? '<button class="btn alt sm" data-act="leadstop">Cancel the ones waiting</button>' : ''}</div>${table(['Search', 'Result'], d.searches.map(x => [esc(x.query), x.status === 'running' ? '<b>Searching now</b>' : x.status === 'queued' ? 'Waiting' : x.status === 'failed' ? `<span class="err">Did not finish.</span> ${esc(x.note)}` : `<b>${x.found} added.</b> ${esc(x.note)}`]))}` : ''}${d.busy ? '<p class="small muted">Each city can take a few minutes. You can leave this page and come back.</p>' : ''}`;
+// while a search runs, only the list of searches is drawn again, so nothing you are typing is lost
+const lwatch = () => { clearTimeout(ltimer); ltimer = setTimeout(async () => { const el = $('#ldsearches'); if (!el) return; const d = await api('admin/leads/find').catch(() => null); if (!$('#ldsearches')) return; if (d) $('#ldsearches').innerHTML = lsearches(d); if (!d || d.busy) lwatch(); }, 7000); };
+const leadsFind = async () => {
+  const d = await api('admin/leads/find'), k = S.ldK || 'web', ai = k !== 'map', full = ai && d.spent >= d.cap, was = S.ldF || {}; S.ldW = d.warnings;
+  view(`${ltop('find')}${tabs(Object.entries(LKIND).map(([a, b]) => [a, b[0]]), k, 'leadkind')}
+<form class="card" data-form="leadsearch"><input type="hidden" name="kind" value="${k}"><p class="small">${LKIND[k][1]}</p>
+${ai && !d.key ? '<div class="note">This search needs an AI key. Add ANTHROPIC_API_KEY in GitHub Secrets and run the deploy again. The free map list works without it.</div>' : ''}
+${k === 'web' ? fld('what', 'What kind of Church?', {val: was.what, ph: 'Pentecostal Churches'}) : ''}
+<label for="f_country">Country<span class="req" aria-hidden="true"> *</span></label><select id="f_country" name="country" data-ldcountry required><option value="">Choose a country</option><optgroup label="First countries">${d.countries.slice(0, d.nine).map(x => `<option value="${x[0]}" ${was.country === x[0] ? 'selected' : ''}>${esc(x[1])}</option>`).join('')}</optgroup><optgroup label="All other countries">${d.countries.slice(d.nine).map(x => `<option value="${x[0]}" ${was.country === x[0] ? 'selected' : ''}>${esc(x[1])}</option>`).join('')}</optgroup></select><p class="small" id="ldwarn" role="status">${esc(d.warnings[was.country] || '')}</p>
+${fld('cities', 'Cities', {area: 1, rows: 3, req: 1, val: was.cities, ph: 'Nairobi', hint: 'One city on each line. They are searched one after the other. Only Churches with English pages are kept.'})}
+${full ? '<p class="note">You have reached your limit for this month. You can raise it under Results.</p>' : ''}<p><button class="btn" ${full || (ai && !d.key) ? 'disabled' : ''}>${k === 'linkedin' ? 'Find Pastors' : 'Find Churches'}</button></p></form>
+<div class="card" id="ldsearches" role="status">${lsearches(d) || '<p class="muted">No searches yet.</p>'}</div>
+<form class="card" data-form="leadcsv"><h3>Upload a list</h3><p class="small">A CSV file with these columns: name, title, church_name, country, email, linkedin_bio. You may also add city, phone, website and linkedin_url. Up to 1,000 rows.</p>
+<label for="ldcsv">CSV file</label><input type="file" id="ldcsv" accept=".csv,text/csv">${fld('source', 'Where did you get this list?', {req: 1, ph: 'Pastors I met at the Nairobi conference', hint: 'This is kept with each person, so you can tell them how you have their contact.'})}<p><button class="btn">Upload list</button></p></form>`);
+  if (d.busy) lwatch();
+};
+A.leadkind = t => { S.ldF = Object.fromEntries(['what', 'country', 'cities'].map(n => [n, $('#f_' + n) ? $('#f_' + n).value : (S.ldF || {})[n]])); S.ldK = t.dataset.v; render(); };
+document.addEventListener('change', e => { if (e.target.matches && e.target.matches('[data-ldcountry]')) $('#ldwarn').textContent = (S.ldW || {})[e.target.value] || ''; });
+A.leadstop = async () => { await api('admin/leads/stop', 'POST', {}); toast('The waiting searches are cancelled.'); render(); };
+F.leadsearch = async d => { await api('admin/leads/search', 'POST', d); S.ldF = {what: d.what, country: d.country}; S.ldSt = 'new'; S.ldPg = 0; toast('The search has started.'); render(); };
+F.leadcsv = async d => {
+  const f = $('#ldcsv').files[0]; if (!f) throw new Error('Choose a CSV file first.'); if (f.size > 9e5) throw new Error('This file is too large. Please split it into smaller files.');
+  const r = await api('admin/leads/import', 'POST', {csv: await f.text(), source: d.source}); S.ldPart = 'list'; S.ldSt = 'new'; S.ldPg = 0; toast(`${r.added} added. ${r.skipped ? r.skipped + ' left out: already known, a student, or with no name.' : ''}`); render();
+};
+const leadsResults = async () => {
+  const d = await api('admin/leads/results?nine=' + (S.ldNine ? 1 : 0)), x = d.results, t = (n, l) => `<div class="card stat"><b>${n}</b><span class="small">${l}</span></div>`;
+  view(`${ltop('results')}${tabs([['0', 'All countries'], ['1', 'First 9 countries']], d.nine ? '1' : '0', 'leadnine')}
+<div class="grid stats">${t(x.found, 'Found')}${t(x.email, 'With an email')}${t(x.contacted, 'Contacted')}${t(x.opened, 'Opened your link')}${t(x.replied, 'Replied')}${t(x.enrolled, 'Enrolled')}${t(x.dnc, 'Do not contact')}${t(x.bad, 'Email does not work')}</div>
+<p class="small muted">Opened your link and Enrolled are counted by the site. Contacted and Replied are what you mark yourself.</p>
+<form class="card" data-form="leadcap"><h3>Cost</h3><p>About ${usd(d.spent)} used this month, of your ${usd(d.cap)} limit.</p>${fld('cap', 'Limit for each month, in US dollars', {type: 'number', val: d.cap, attrs: 'min="0" max="500" step="1"', hint: 'New AI searches stop when the limit is reached. The last one can go a little over it. Your Anthropic account shows the exact amount.'})}<p><button class="btn alt sm">Save limit</button></p></form>`);
+};
+A.leadnine = t => { S.ldNine = t.dataset.v === '1'; render(); };
 A.leadtab = t => { S.ldSt = t.dataset.v; S.ldPg = 0; render(); };
 A.leadpg = t => { S.ldPg = +t.dataset.v; render(); };
 A.leadadd = () => modal('Add a Church', lform('leadadd', {}));
 F.leadadd = async d => { const r = await api('admin/leads', 'POST', d); closeModal(); toast('Added.'); go('lead/' + r.id); };
-F.leadsearch = async d => { await api('admin/leads/search', 'POST', {query: d.query}); S.ldSt = 'new'; S.ldPg = 0; render(); };
 F.leadcap = async d => { await api('admin/leads/cap', 'PUT', {cap: d.cap}); toast('Limit saved.'); render(); };
-const leadSet = async (id, status) => { await api(`admin/leads/${id}/status`, 'PUT', {status}); toast(status === 'dnc' ? 'Saved. This Church will not come up again.' : status === 'removed' ? 'Removed. You can find it under Removed.' : 'Saved.'); render(); };
-A.leadset = async t => { if (t.dataset.v === 'dnc' && !confirm('Mark this Church as Do not contact? Its message is deleted and it will never come up in a search again.')) return; await leadSet(t.dataset.id, t.dataset.v); };
+A.leadset = async t => {
+  const v = t.dataset.v; if (v === 'dnc' && !confirm('Mark this Church as Do not contact? Its messages are deleted and it will never come up in a search again.')) return;
+  await api(`admin/leads/${t.dataset.id}/status`, 'PUT', {status: v}); toast(v === 'dnc' ? 'Saved. This Church will not come up again.' : v === 'removed' ? 'Removed. You can find it under Removed.' : 'Saved.'); render();
+};
+const LSTAGE = {first: 'First message', follow: 'Follow-up', invite: 'Request for a link'};
 P.lead = async id => {
-  const {lead: l, programs, key} = await api('admin/leads/' + id), off = l.status === 'dnc', st = LST.find(x => x[0] === l.status) || ['', l.status];
+  const {lead: l, programs, key} = await api('admin/leads/' + id), off = l.status === 'dnc', warm = ['replied', 'enrolled'].includes(l.status), st = LST.find(x => x[0] === l.status) || ['', l.status];
   const link = (u, t) => /^https?:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>` : '';
   S.lead = l;
+  const first = `<form class="card" data-form="leadwrite"><h3>${l.sent.length ? 'Write another message' : 'Message'}</h3><input type="hidden" name="id" value="${l.id}">${sel('program_id', 'Programme to offer', [...programs.map(p => [p.id, p.title + (p.fee === 0 ? ' (free)' : '')]), ['', 'All our training']], l.program_id || (programs[0] || {}).id || '')}<p><button class="btn ${l.message ? 'alt' : ''}">${l.message ? 'Write it again' : 'Write message'}</button></p>${key ? '' : '<p class="small muted">No AI key is set, so you get the standard message.</p>'}</form>`;
+  const invite = `<div class="card"><h3>Ask for a link</h3><p>This Church ${l.status === 'enrolled' ? 'has workers studying with us' : 'has answered you'}. You can thank them, and gently ask them to list the academy on their website.</p><p><button class="btn" data-act="leadinvite" data-id="${l.id}">${l.stage === 'invite' && l.message ? 'Write it again' : 'Write the request'}</button></p></div>`;
+  const wait = `<div class="card"><h3>Waiting for an answer</h3><p>${l.followed_at ? 'You have sent your follow-up. It is best not to write again.' : l.follow_on ? `If they do not answer, a follow-up will be ready on ${fdate(l.follow_on)}.` : ''}</p></div>`;
   view(`<p><a href="#leads">&larr; All leads</a></p><div class="row sp"><h1>${esc(lname(l))}</h1><span class="tag">${esc(st[1])}</span></div>
-<div class="card"><p>${[l.church && l.pastor, l.city, l.country].filter(Boolean).map(esc).join(', ')}</p><p>${l.email ? `Email: ${esc(l.email)}<br>` : ''}${l.phone ? `Phone: ${esc(l.phone)}` : ''}</p>${l.about ? `<p>${esc(l.about)}</p>` : ''}${l.note ? `<p class="small"><b>Your note:</b> ${esc(l.note)}</p>` : ''}<p class="row small">${link(l.website, 'Website')} ${link(l.source_url, 'Where we found it')}</p><p><button class="btn alt sm" data-act="leadedit">Edit details</button></p></div>
-${off ? '<div class="note">This Church asked not to be contacted, so no message can be written.</div>' : `<form class="card" data-form="leadwrite"><h3>Message</h3><input type="hidden" name="id" value="${l.id}">${sel('program_id', 'Programme to offer', [['', 'All our training'], ...programs.map(p => [p.id, p.title])], l.program_id || '')}<p><button class="btn ${l.message ? 'alt' : ''}">${l.message ? 'Write it again' : 'Write message'}</button></p>${key ? '' : '<p class="small muted">No AI key is set, so you get the standard message.</p>'}</form>
-${l.message ? `<form class="card" data-form="leadmsg"><input type="hidden" name="id" value="${l.id}">${fld('subject', 'Subject (for email)', {val: l.subject})}${fld('message', 'Message', {area: 1, rows: 16, val: l.message})}<p class="row"><button class="btn alt sm">Save changes</button></p>
-<p class="row">${l.email ? '<button type="button" class="btn" data-act="leadmail">Open in email</button>' : ''}${l.wa ? '<button type="button" class="btn" data-act="leadwa">Open in WhatsApp</button>' : ''}<button type="button" class="btn alt" data-act="leadcopy">Copy message</button></p>${l.phone && !l.wa ? '<p class="small muted">To use WhatsApp, edit the phone number so it starts with + and the country code.</p>' : ''}<p class="small muted">Read it first. It opens in your own email or WhatsApp, and you press send there. Then come back and press Contacted.</p></form>` : ''}`}
+<div class="card"><p>${ltags(l)}</p><p>${lwho(l)}</p><p>${l.email ? `Email: ${esc(l.email)}<br>` : ''}${l.phone ? `Phone: ${esc(l.phone)}` : ''}</p>${l.about ? `<p>${esc(l.about)}</p>` : ''}${l.note ? `<p class="small"><b>Your note:</b> ${esc(l.note)}</p>` : ''}<p class="row small">${link(l.website, 'Website')} ${link(l.profile, 'LinkedIn')} ${l.source_url !== l.profile ? link(l.source_url, 'Where we found it') : ''}</p>
+${l.maybe ? '<p class="note">A student wrote the same Church name when registering. If it is this Church, press Enrolled below.</p>' : ''}${l.email_ok === 'bad' ? '<p class="note">This email address cannot receive mail. Use the phone number, or edit the address.</p>' : ''}${l.personal ? '<p class="note">This looks like a personal email address. Use it only if this person gave it to you or shares it for ministry.</p>' : ''}<p><button class="btn alt sm" data-act="leadedit">Edit details</button></p></div>
+${off ? '<div class="note">This Church asked not to be contacted, so no message can be written.</div>' : `${l.warn ? `<div class="note">${esc(l.warn)}</div>` : ''}${warm ? invite : l.status === 'contacted' ? (l.message ? '' : wait) : first}
+${l.message ? `<form class="card" data-form="leadmsg"><h3>${LSTAGE[l.stage] || 'Message'}</h3><input type="hidden" name="id" value="${l.id}">${fld('subject', 'Subject (for email)', {val: l.subject})}${fld('message', 'Message', {area: 1, rows: 16, val: l.message})}<p class="row"><button class="btn alt sm">Save changes</button></p>
+<p class="row">${l.email && l.email_ok !== 'bad' ? '<button type="button" class="btn" data-act="leadmail">Open in email</button>' : ''}${l.wa ? '<button type="button" class="btn" data-act="leadwa">Open in WhatsApp</button>' : ''}<button type="button" class="btn alt" data-act="leadcopy">Copy message</button></p>${l.phone && !l.wa ? '<p class="small muted">To use WhatsApp, edit the phone number so it starts with + and the country code.</p>' : ''}<p class="small muted">Read it first. It opens in your own email or WhatsApp, and you press send there. Then come back and press the button below.</p><p><button type="button" class="btn alt" data-act="leadsent">I have sent it</button></p></form>` : ''}`}
+${l.sent.length ? `<div class="card"><h3>What you sent</h3>${l.sent.map(x => `<details><summary>${LSTAGE[x.stage] || 'Message'}, ${fdate(x.at)}</summary><p><b>${esc(x.subject)}</b></p><p style="white-space:pre-wrap">${esc(x.message)}</p></details>`).join('')}</div>` : ''}
 <div class="card"><h3>Where are you with this Church?</h3><p class="row">${LST.filter(x => x[0] !== l.status).map(x => `<button class="btn alt sm" data-act="leadset" data-id="${l.id}" data-v="${x[0]}">${x[1]}</button>`).join('')}</p></div>`);
 };
 A.leadedit = () => modal('Edit details', lform('leadedit', S.lead));
 F.leadedit = async d => { await api('admin/leads/' + d.id, 'PUT', d); closeModal(); toast('Saved.'); render(); };
-F.leadwrite = async d => { const r = await api(`admin/leads/${d.id}/write`, 'POST', {program_id: d.program_id}); toast(r.source === 'ai' ? 'Message written. Please read it before you send it.' : 'The standard message is ready.'); render(); };
-const leadSave = () => { const b = {subject: $('#f_subject').value, message: $('#f_message').value}; return api(`admin/leads/${S.lead.id}/message`, 'PUT', b).then(() => b); };
+const leadWrite = async (id, b) => { const r = await api(`admin/leads/${id}/write`, 'POST', b); toast(r.source === 'ai' ? 'Message written. Please read it before you send it.' : 'The standard message is ready.'); render(); };
+F.leadwrite = d => leadWrite(d.id, {program_id: d.program_id});
+A.leadinvite = t => leadWrite(t.dataset.id, {stage: 'invite'});
+const leadSave = () => api(`admin/leads/${S.lead.id}/message`, 'PUT', {subject: $('#f_subject').value, message: $('#f_message').value});
 F.leadmsg = async () => { await leadSave(); toast('Saved.'); };
+A.leadsent = async () => { await leadSave(); await api(`admin/leads/${S.lead.id}/sent`, 'POST', {}); toast('Saved.'); render(); };
 // what is on the screen is what opens, and it is saved too
 A.leadmail = () => { location.href = `mailto:${encodeURIComponent(S.lead.email).replace('%40', '@')}?subject=${encodeURIComponent($('#f_subject').value)}&body=${encodeURIComponent($('#f_message').value.replace(/\r?\n/g, '\r\n'))}`; return leadSave(); };
 A.leadwa = () => { window.open(`https://wa.me/${S.lead.wa}?text=${encodeURIComponent($('#f_message').value)}`, '_blank', 'noopener'); return leadSave(); };

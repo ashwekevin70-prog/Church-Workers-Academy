@@ -24,8 +24,8 @@ import admissionRoutes from './routes/admissions.js';
 import blogRoutes, {publishedPosts, summary, ensureFirstPost, slugify, authorOf, authorList, mailNewPosts, subscriberByToken} from './routes/blog.js';
 import waitlistRoutes from './routes/waitlist.js';
 import leadRoutes from './routes/leads.js';
-import {tidySearches} from './lib/leads.js';
-import visitRoutes, {record as recordVisit, pruneVisits} from './routes/visits.js';
+import {tidySearches, openLink} from './lib/leads.js';
+import visitRoutes, {record as recordVisit, isPerson, pruneVisits} from './routes/visits.js';
 import standingRoutes, {publicVideos} from './routes/standing.js';
 import checkRoutes from './routes/checks.js';
 import groupRoutes from './routes/groups.js';
@@ -396,6 +396,9 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://x');
     if (url.pathname === '/healthz') { get('SELECT 1 AS ok'); res.writeHead(200, {'Content-Type': 'text/plain'}); return res.end('ok'); }
+    if (/^\/go\/[\w-]{8}$/.test(url.pathname) && (req.method === 'GET' || req.method === 'HEAD')) { // the personal link in a message to a Church (Admin > Leads)
+      res.writeHead(302, {...SEC, Location: openLink(url.pathname.slice(4), req.method === 'GET' && isPerson(req) && hit('go:' + ipOf(req), 60, 3600e3)), 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex'}); return res.end();
+    }
     if (url.pathname === '/unsubscribe' && (req.method === 'GET' || req.method === 'POST')) unsubscribe(req, res, url);
     else if ((url.pathname === '/subscribe/confirm' || url.pathname === '/subscribe/stop') && (req.method === 'GET' || req.method === 'POST')) blogMail(req, res, url);
     else if (url.pathname.startsWith('/api/')) await api(req, res, url);

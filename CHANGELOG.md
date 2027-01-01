@@ -3,11 +3,14 @@
 ## v3.5.0: a school for every country, ready for Hostinger
 
 ### Leads: find Churches and write to their Pastors
-- Admin has a Leads page. Type a search such as "Pentecostal Churches in Douala" and the site looks on the public web and lists the Churches it finds, each with a link to the page its contact details came from. An email or phone number that is not on a page that was opened is never kept.
-- AI drafts a short message for each Church. The admin edits it and sends it from their own email or WhatsApp. The site itself sends nothing.
-- Each Church is New, Contacted, Replied, Enrolled, Do not contact or Removed. Known Churches and students are not added again.
-- People who use the Request information form join the same list.
-- It needs ANTHROPIC_API_KEY. New searches stop at a monthly limit in US dollars, 10 at first, set on the page. LEADS_MODEL changes the AI model.
+- Admin has a Leads page with My list, Find and Results. The site sends nothing: the admin reads each message and sends it from their own email or WhatsApp.
+- Find has three ways. Church websites: AI searches the web. Free map list: OpenStreetMap, then each Church's own website, at no cost. Pastors on LinkedIn: AI reads public search results, then looks for the Church's own contact. Any country, several cities in a queue, and only Churches with English pages.
+- An email or phone number is kept only when it is on a page that was opened. Private addresses are never taken from LinkedIn. Every address is checked to see if it can receive mail.
+- Upload a CSV list with name, title, church_name, country, email and linkedin_bio. Repeats and students are left out.
+- The first message offers the free course and never asks for a link. One follow-up is ready after 6 days with no answer. A request to list the academy on the Church's website opens only after the Church replies or registers.
+- Each message has its own link (/go/...), which counts when it is opened. A worker who registers with the Church's email address marks the Church as Enrolled.
+- Countries with strict rules show a reminder. "Do not contact" deletes what is not needed and is never undone by a search.
+- It needs ANTHROPIC_API_KEY, except for the free map list. AI searches stop at a monthly limit in US dollars, 10 at first. LEADS_MODEL changes the AI model.
 
 ### CWS 128 Specialization Elective, taught in tracks
 - Every student studies Handouts 22 to 27 and the handouts of one track. The student chooses the track on the course page and can change it until its first handout is opened. After that only an admin can change it, on the student's page. All 15 tracks (A to O) are in.

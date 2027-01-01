@@ -89,6 +89,11 @@ const ALLOWED = new Set([
   "routes/checks.js :: has",
   "routes/checks.js :: from",
   "routes/checks.js :: st === 'replied' ? has : notHas",
+  // the lead finder: a fixed list of columns, a fixed filter with ? for each country, and a fixed condition
+  "lib/leads.js :: FIELDS.join(',')",
+  "lib/leads.js :: FIELDS.map(() => '?').join(',')",
+  "lib/leads.js :: w",
+  "routes/leads.js :: DUE",
 ]);
 const files = [...fs.readdirSync(path.join(ROOT, 'lib')).filter(f => f.endsWith('.js')).map(f => 'lib/' + f), ...fs.readdirSync(path.join(ROOT, 'routes')).filter(f => f.endsWith('.js')).map(f => 'routes/' + f), 'server.js'];
 const SQL = /^\s*(SELECT|INSERT|UPDATE|DELETE|WITH|PRAGMA|VACUUM|ATTACH|CREATE|ALTER|DROP)\b/; // a template that starts like a statement

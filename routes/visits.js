@@ -14,9 +14,11 @@ const source = (ref, utm) => {
   if (utm) return v(utm, 40).toLowerCase();
   try { const h = new URL(ref).hostname.replace(/^www\./, '').replace(/^(l|lm|m)\.facebook\.com$/, 'facebook.com').replace(/^t\.co$/, 'x.com'); return h === SELF || h === 'localhost' || h === '127.0.0.1' ? '' : h.slice(0, 60); } catch { return ''; }
 };
+// not a robot, a link preview or a page opened ahead of time
+export const isPerson = req => { const ua = String(req.headers['user-agent'] || ''); return !!ua && !BOT.test(ua) && !/prefetch|prerender/i.test(String(req.headers['sec-purpose'] || req.headers.purpose || '')); };
 export function record(req, page, ref, utm) {
   const ua = String(req.headers['user-agent'] || ''), ip = ipOf(req);
-  if (!ua || BOT.test(ua) || /prefetch|prerender/i.test(String(req.headers['sec-purpose'] || req.headers.purpose || ''))) return;
+  if (!isPerson(req)) return;
   if (!hit('visit:' + ip, 600, 3600e3)) return;
   const d = day(), vid = crypto.createHmac('sha256', SECRET).update(`visit:${d}:${ip}:${ua}`).digest('base64url').slice(0, 16);
   const country = String(req.headers['cf-ipcountry'] || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 2).replace(/^(XX|T1)$/, '');
