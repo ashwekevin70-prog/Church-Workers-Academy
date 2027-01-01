@@ -2,6 +2,9 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Leads: add all Churches at once
+- Find > Whole country can add every Church with an email to My list in one step. Each website is then read just before its message is written. A Church whose website is not in English goes to Removed at that moment.
+
 ### Leads: Churches with only a social media page, and email only
 - Find > Whole country has a new choice: Churches with a Facebook page and an email, but no website.
 - Before a message is written, AI checks public search results for the Pastor's name and a few facts, also for Facebook, Instagram, YouTube and LinkedIn pages. Those pages are never opened. A name or a fact is kept only with words from the result, and only when the result is clearly about this Church. Each Church is checked once. The last fifth of the month's limit is kept for writing messages.

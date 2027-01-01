@@ -61,9 +61,9 @@ export default function (r) {
   const pick = q => ({code: countryCode(q.country) || bad('Choose a country'), city: v(q.city, 80), kind: KINDS_OF.includes(q.kind) ? q.kind : '', need: ['site', 'social', 'email'].includes(q.need) ? q.need : 'site'});
   r('GET', 'admin/leads/country', ADMIN, c => ({loaded: loadedCountries(), ...(countryCode(c.q.country) ? {list: countryList(pick(c.q))} : {})}));
   r('POST', 'admin/leads/country', ADMIN, c => {
-    const o = pick(c.b), country = countryName(o.code), add = c.b.what === 'add', n = [10, 25, 50].includes(Number(c.b.n)) ? Number(c.b.n) : 25;
-    if (L.waiting() >= 20) bad('Up to 20 searches can wait at one time.'); if (add && !countryList(o).left) bad('There are no more Churches like this on the list. Change the choices and try again.');
-    const query = add ? `Next ${n} ${o.kind ? o.kind + ' ' : ''}Churches in ${o.city ? o.city + ', ' : ''}${country}` : `The whole list for ${country}`;
+    const o = pick(c.b), country = countryName(o.code), add = c.b.what === 'add', n = c.b.n === 'all' ? 'all' : [10, 25, 50].includes(Number(c.b.n)) ? Number(c.b.n) : 25;
+    if (L.waiting() >= 20) bad('Up to 20 searches can wait at one time.'); if (add && !countryList(o)[n === 'all' ? 'ready' : 'left']) bad('There are no more Churches like this on the list. Change the choices and try again.');
+    const query = add ? `${n === 'all' ? 'All' : 'Next ' + n} ${o.kind ? o.kind + ' ' : ''}Churches in ${o.city ? o.city + ', '  : ''}${country}${n === 'all' ? {site: ', with a website and an email', social: ', with a Facebook page and an email', email: ', with an email'}[o.need] : ''}` : `The whole list for ${country}`;
     if (get("SELECT 1 ok FROM lead_searches WHERE query=? AND status IN ('queued','running')", query)) bad('This is already running. Please wait for it to finish.', 409);
     L.startSearch({query, kind: add ? 'list' : 'country', country, city: add ? o.city : '', opts: {need: o.need, kind: o.kind, n}}, c.u.id); audit(c.u.id, 'lead-search', '', query); L.runQueue().catch(e => console.error('lead list', e.message)); return {ok: true};
   });
