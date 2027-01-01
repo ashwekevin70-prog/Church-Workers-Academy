@@ -94,6 +94,7 @@ const ALLOWED = new Set([
   "lib/leads.js :: FIELDS.map(() => '?').join(',')",
   "lib/leads.js :: w",
   "routes/leads.js :: DUE",
+  "lib/churchlist.js :: w", // built only from fixed pieces, with ? for the country, city and kind
 ]);
 const files = [...fs.readdirSync(path.join(ROOT, 'lib')).filter(f => f.endsWith('.js')).map(f => 'lib/' + f), ...fs.readdirSync(path.join(ROOT, 'routes')).filter(f => f.endsWith('.js')).map(f => 'routes/' + f), 'server.js'];
 const SQL = /^\s*(SELECT|INSERT|UPDATE|DELETE|WITH|PRAGMA|VACUUM|ATTACH|CREATE|ALTER|DROP)\b/; // a template that starts like a statement

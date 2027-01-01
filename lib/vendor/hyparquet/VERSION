@@ -1,0 +1,1 @@
+hyparquet 1.35.4, unchanged, from npm (MIT). Reads the open Overture Maps files. Used only by lib/churchlist-worker.js.

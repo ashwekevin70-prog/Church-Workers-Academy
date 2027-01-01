@@ -24,7 +24,7 @@ import admissionRoutes from './routes/admissions.js';
 import blogRoutes, {publishedPosts, summary, ensureFirstPost, slugify, authorOf, authorList, mailNewPosts, subscriberByToken} from './routes/blog.js';
 import waitlistRoutes from './routes/waitlist.js';
 import leadRoutes from './routes/leads.js';
-import {tidySearches, openLink} from './lib/leads.js';
+import {tidySearches, openLink, forgetOld} from './lib/leads.js';
 import visitRoutes, {record as recordVisit, isPerson, pruneVisits} from './routes/visits.js';
 import standingRoutes, {publicVideos} from './routes/standing.js';
 import checkRoutes from './routes/checks.js';
@@ -445,7 +445,7 @@ export async function start(port = PORT) {
   closeEndedRuns(); setInterval(() => { try { closeEndedRuns(); } catch (e) { console.error('closeEndedRuns', e.message); } }, 3600e3).unref();
   backup(); setInterval(() => { backup(); }, 6 * 3600e3).unref(); startNudges(); pruneActivity(); setInterval(pruneActivity, 24 * 3600e3).unref();
   setInterval(() => { try { run('DELETE FROM tokens WHERE expires<?', Date.now() - 864e5); } catch {} }, 3600e3).unref();
-  tidySearches(); pruneVisits(); setInterval(pruneVisits, 24 * 3600e3).unref();
+  tidySearches(); pruneVisits(); forgetOld(); setInterval(() => { pruneVisits(); try { forgetOld(); } catch (e) { console.error('forgetOld', e.message); } }, 24 * 3600e3).unref();
   setInterval(() => { try { mailNewPosts(); } catch (e) { console.error('mailNewPosts', e.message); } }, 5 * 60e3).unref();
   // HOST=127.0.0.1 keeps the app reachable only through Caddy or nginx on the same server (the deploy files set it)
   await new Promise(ok => (process.env.HOST ? server.listen(port, process.env.HOST, ok) : server.listen(port, ok)));

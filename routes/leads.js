@@ -3,10 +3,11 @@ import {get, all, run} from '../lib/db.js';
 import {bad, v, isEmail, audit, setSetting, setting, throttle} from '../lib/core.js';
 import * as L from '../lib/leads.js';
 import {COUNTRIES, NINE, countryCode, countryName, warning, csvLeads, FREE_MAIL, hostOf} from '../lib/leadfind.js';
+import {countryList, loadedCountries, KINDS_OF} from '../lib/churchlist.js';
 
 const ADMIN = ['admin'], KEY = () => !!process.env.ANTHROPIC_API_KEY, NOKEY = 'This search needs an AI key. Add ANTHROPIC_API_KEY in GitHub Secrets and run the deploy again.';
 const one = id => get('SELECT * FROM leads WHERE id=?', Number(id)) || bad('Not found', 404);
-const show = (l, hint) => { const {page, token, sent, ...x} = l; return {...x, wa: L.waNumber(l.phone), personal: l.origin === 'csv' && FREE_MAIL.test(hostOf(l.email)), ...(hint ? hint(l) : {})}; };
+const show = (l, hint) => { const {page, token, sent, ...x} = l; return {...x, read: !!page, wa: L.waNumber(l.phone), personal: l.origin === 'csv' && FREE_MAIL.test(hostOf(l.email)), ...(hint ? hint(l) : {})}; };
 const stamp = () => new Date().toISOString();
 const check = () => L.checkEmails(); // in the background: the page shows the result the next time it opens
 const searches = () => ({searches: all('SELECT id,query,kind,status,found,note FROM lead_searches ORDER BY CASE status WHEN \'running\' THEN 0 WHEN \'queued\' THEN 1 ELSE 2 END,CASE WHEN status=\'queued\' THEN id ELSE -id END LIMIT 30'), busy: !!L.running() || L.waiting() > 0, key: KEY(), spent: L.spent(), cap: L.cap()});
@@ -45,6 +46,16 @@ export default function (r) {
     L.runQueue().catch(e => console.error('lead search', e.message)); // it takes a few minutes: the page looks again by itself
     return {ok: true, queued: ids.length};
   });
+  // the whole-country list: get it once, then add the next few Churches from it to the leads
+  const pick = q => ({code: countryCode(q.country) || bad('Choose a country'), city: v(q.city, 80), kind: KINDS_OF.includes(q.kind) ? q.kind : '', need: ['site', 'email', 'any'].includes(q.need) ? q.need : 'site'});
+  r('GET', 'admin/leads/country', ADMIN, c => ({loaded: loadedCountries(), ...(countryCode(c.q.country) ? {list: countryList(pick(c.q))} : {})}));
+  r('POST', 'admin/leads/country', ADMIN, c => {
+    const o = pick(c.b), country = countryName(o.code), add = c.b.what === 'add', n = [10, 25, 50].includes(Number(c.b.n)) ? Number(c.b.n) : 25;
+    if (L.waiting() >= 20) bad('Up to 20 searches can wait at one time.'); if (add && !countryList(o).left) bad('There are no more Churches like this on the list. Change the choices and try again.');
+    const query = add ? `Next ${n} ${o.kind ? o.kind + ' ' : ''}Churches in ${o.city ? o.city + ', ' : ''}${country}` : `The whole list for ${country}`;
+    if (get("SELECT 1 ok FROM lead_searches WHERE query=? AND status IN ('queued','running')", query)) bad('This is already running. Please wait for it to finish.', 409);
+    L.startSearch({query, kind: add ? 'list' : 'country', country, city: add ? o.city : '', opts: {need: o.need, kind: o.kind, n}}, c.u.id); audit(c.u.id, 'lead-search', '', query); L.runQueue().catch(e => console.error('lead list', e.message)); return {ok: true};
+  });
   r('POST', 'admin/leads/stop', ADMIN, () => ({ok: true, stopped: L.stopQueue()}));
   r('POST', 'admin/leads/import', ADMIN, c => {
     const source = v(c.b.source, 200); if (source.length < 4) bad('Write where you got this list');
@@ -62,11 +73,16 @@ export default function (r) {
     return {lead: {...show(l, hint), sent: JSON.parse(l.sent || '[]'), warn: warning(l.country), follow_on: l.status === 'contacted' && !l.followed_at && l.contacted_at ? new Date(Date.parse(l.contacted_at) + L.FOLLOW_DAYS * 86400e3).toISOString() : ''}, programs: [...(free ? [free] : []), ...rest], key: KEY()};
   });
   r('PUT', 'admin/leads/:id', ADMIN, c => { const l = one(c.p[0]), d = details(c.b); run("UPDATE leads SET church=?,pastor=?,role=?,city=?,country=?,email_ok=CASE WHEN email=? THEN email_ok ELSE '' END,email=?,phone=?,website=?,note=?,updated=? WHERE id=?", d.church, d.pastor, d.role, d.city, d.country, d.email, d.email, d.phone, d.website, d.note, stamp(), l.id); check(); return {ok: true}; });
+  r('POST', 'admin/leads/:id/learn', ADMIN, async c => {
+    const l = one(c.p[0]); if (l.status === 'dnc') bad('This Church asked not to be contacted.', 409); throttle('ll:' + c.u.id, 60, 3600e3);
+    const source = await L.learnAbout(l).catch(e => { console.error('lead learn', e.message); return 'failed'; }); if (source !== 'failed') check(); return {ok: true, source, key: KEY(), full: L.overCap()};
+  });
   r('POST', 'admin/leads/:id/write', ADMIN, async c => {
     const l = one(c.p[0]); if (l.status === 'dnc') bad('This Church asked not to be contacted.', 409); throttle('lw:' + c.u.id, 60, 3600e3);
     const stage = ['follow', 'invite'].includes(c.b.stage) ? c.b.stage : 'first';
     if (stage === 'invite' && !['replied', 'enrolled'].includes(l.status)) bad('You can ask for a link after the Church has answered or has workers studying with us.', 409);
     const prog = stage === 'first' && c.b.program_id ? get('SELECT id,title,fee,duration FROM programs WHERE id=? AND active=1', Number(c.b.program_id)) || bad('Choose a programme') : null;
+    if (stage === 'first' && l.website && !l.page && !l.facts_url) { await L.learnAbout(l, {free: true}).catch(() => {}); Object.assign(l, one(l.id)); } // their own website first: it costs nothing
     const m = await L.writeMessage(l, prog, {stage}); run('UPDATE leads SET subject=?,message=?,stage=?,program_id=?,updated=? WHERE id=?', m.subject, m.message, stage, stage === 'first' ? (prog ? prog.id : null) : l.program_id, stamp(), l.id);
     return {ok: true, source: m.source};
   });

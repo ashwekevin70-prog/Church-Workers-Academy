@@ -2,6 +2,12 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Leads: a whole country at once, and messages that know the Church
+- Find has Whole country. It reads the free, open Overture Maps list for any country and keeps it apart. The admin then adds 10, 25 or 50 Churches at a time, by city, kind and contact. No AI and no cost.
+- Before a Church is added, its own website is read, so the message can mention something true. "Find out about this Church" uses AI for the ones without a website. A fact is kept only when its words are on a page about that very Church.
+- Details of Churches that do not answer are deleted after 12 months. The Privacy Policy has a new section, Churches and Pastors we contact.
+- lib/vendor/hyparquet is an unchanged copy of an MIT library that reads the list. Jehovah's Witnesses, Latter-day Saints, schools and hospitals are left out of the list.
+
 ### Leads: find Churches and write to their Pastors
 - Admin has a Leads page with My list, Find and Results. The site sends nothing: the admin reads each message and sends it from their own email or WhatsApp.
 - Find has three ways. Church websites: AI searches the web. Free map list: OpenStreetMap, then each Church's own website, at no cost. Pastors on LinkedIn: AI reads public search results, then looks for the Church's own contact. Any country, several cities in a queue, and only Churches with English pages.

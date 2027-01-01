@@ -36,7 +36,7 @@ const find = async (res, extra) => { const id = L.startSearch({query: 'Churches 
 test('only the admin can open the leads', async () => {
   const s = client(); assert.equal((await s('GET', 'admin/leads')).s, 401);
   await s('POST', 'register', {name: 'A Student', email: 'ls@t.org', password: 'password123', consent: true});
-  for (const [m, p] of [['GET', 'admin/leads'], ['POST', 'admin/leads/search'], ['GET', 'admin/leads/1'], ['GET', 'admin/leads/find'], ['GET', 'admin/leads/results'], ['POST', 'admin/leads/import'], ['POST', 'admin/leads/1/sent'], ['PUT', 'admin/leads/1/status']]) assert.equal((await s(m, p, m === 'GET' ? undefined : {})).s, 403, p);
+  for (const [m, p] of [['GET', 'admin/leads'], ['POST', 'admin/leads/search'], ['GET', 'admin/leads/1'], ['GET', 'admin/leads/find'], ['GET', 'admin/leads/results'], ['GET', 'admin/leads/country'], ['POST', 'admin/leads/country'], ['POST', 'admin/leads/1/learn'], ['POST', 'admin/leads/import'], ['POST', 'admin/leads/1/sent'], ['PUT', 'admin/leads/1/status']]) assert.equal((await s(m, p, m === 'GET' ? undefined : {})).s, 403, p);
 });
 test('a search goes on after a pause, and keeps only details that are on an opened page', async () => {
   const use = {type: 'server_tool_use', id: 'x', name: 'web_fetch', input: {url: 'https://grace.cm/contact'}};
@@ -133,6 +133,35 @@ test('a worker who registers from a Church marks it Enrolled; the same name alon
   const x = (await admin('GET', 'admin/leads?status=enrolled')).j.leads; assert.deepEqual(x.map(l => [l.church, l.workers]), [['Cedar Church', 1]]);
   const v = (await admin('GET', 'admin/leads/' + get("SELECT id FROM leads WHERE church='Vine Church'").id)).j.lead; assert.deepEqual([v.status, v.maybe], ['new', true]);
   const all9 = (await admin('GET', 'admin/leads/results?nine=1')).j.results, every = (await admin('GET', 'admin/leads/results')).j.results; assert.ok(every.found > all9.found && all9.enrolled === 1 && all9.opened === 1 && every.bad === 1);
+});
+test('a whole country: the list is kept apart, and the next few are added with what their website says', async () => {
+  const {churchOf} = await import('../lib/churchrow.js'), pl = (o, c = 'christian_place_of_worship') => ({names: {primary: 'Hope Church'}, basic_category: c, taxonomy: {hierarchy: [c]}, confidence: 0.9, addresses: [{country: 'UG', locality: 'Kampala'}], emails: ['Hi@hope.ug'], ...o});
+  assert.deepEqual([churchOf(pl(), 'UG').email, churchOf(pl(), 'KE'), churchOf(pl({names: {primary: 'Hope Church School'}}), 'UG'), churchOf(pl({}, 'muslim_place_of_worship'), 'UG'), churchOf(pl({emails: null}), 'UG'), churchOf(pl({operating_status: 'permanently_closed'}), 'UG')], ['hi@hope.ug', null, null, null, null, null]);
+  assert.equal(churchOf(pl({names: {primary: 'Mercy Ministries'}}, 'religious_organization'), 'UG').kind, 'Other'); assert.equal(churchOf(pl({names: {primary: 'Kampala Baptist Church'}}), 'UG').kind, 'Baptist');
+  const row = (name, o) => ({name, city: 'Kampala', kind: 'Other', email: '', phone: '', website: '', social: '', ...o}), was = {...W.world}, en = 'We are a Church and you are welcome to join us in the work of the Lord with your family. '.repeat(5);
+  W.world.country = async (code, on) => { on({rows: [row('Alpha church', {email: 'a@alpha.ug', website: 'https://alpha.ug'}), row('Alpha copy', {email: 'a@alpha.ug'}), row('Dead site', {phone: '+256 700 111 222', website: 'https://dead.ug'}), row('Mail only', {email: 'm@mail.ug', city: 'Gulu'})]}); on({rows: [1, 2, 3, 4].map(i => row('Branch ' + i, {phone: '+256 700 000 00' + i, website: 'https://denomination.org/' + i}))}); };
+  W.world.page = async u => { if (u !== 'https://alpha.ug/') throw new Error('404'); return {url: u, body: '<meta name="description" content="A Church with a choir">' + en}; };
+  const P = 'admin/leads/country', go = async b => { const r = await admin('POST', P, {country: 'UG', ...b}); if (r.s === 200) await until(() => !L.running() && !L.waiting()); return r.s; };
+  try {
+    assert.equal(await go({}), 200); let d = (await admin('GET', P + '?country=UG')).j.list; assert.deepEqual([d.total, d.site, d.left], [7, 2, 2], 'one address is one Church, and a shared website is not its own'); assert.equal(get("SELECT COUNT(*) n FROM leads WHERE origin='list'").n, 0);
+    assert.equal(await go({what: 'add', n: 10}), 200); const l = all("SELECT * FROM leads WHERE origin='list'"); assert.deepEqual(l.map(x => [x.church, x.about, x.country]), [['Alpha Church', 'A Church with a choir', 'Uganda']]); assert.match(l[0].page, /welcome to join/); assert.match(L.plainMessage(l[0]).message, /public list of Churches/);
+    assert.equal(await go({what: 'add', n: 10}), 400, 'none left with a website'); assert.equal(await go({what: 'add', need: 'email', city: 'Gulu'}), 200); assert.ok(get("SELECT 1 ok FROM leads WHERE email='m@mail.ug'"));
+    W.world.country = async () => { throw new Error('The country list could not be read just now'); }; await go({}); assert.ok((await admin('GET', P + '?country=UG')).j.list.total > 0, 'a failed refresh keeps the old list');
+  } finally { Object.assign(W.world, was); }
+});
+test('finding out about a Church: only facts proven on a page about this very Church', async () => {
+  const mk = o => get('SELECT * FROM leads WHERE id=?', L.addLead({church: 'River of Joy', city: 'Accra', country: 'Ghana', phone: '+233 20 111 2233', ...o}, 'list')), go = async (l, facts, pages) => { process.env.ANTHROPIC_API_KEY = 'k'; try { return await L.learnAbout(l, {fetchImpl: async () => sse([...pages, {type: 'text', text: '<facts>' + JSON.stringify({pastor: 'Pastor Esi Mensah', facts}) + '</facts>'}])}); } finally { delete process.env.ANTHROPIC_API_KEY; } };
+  const good = page('https://news.gh/river', 'River of Joy in Accra, led by Pastor Esi Mensah, has a large youth choir that sings every Sunday.'), other = page('https://x.org/river', 'River of Joy in London runs a food bank for the whole town.'), F = (fact, quote, url) => ({fact, quote, url});
+  const a = mk(); assert.equal(await go(a, [F('They have a youth choir.', 'has a large youth choir', 'https://news.gh/river'), F('They run a food bank.', 'runs a food bank for the whole town', 'https://x.org/river'), F('They have a school.', 'has a famous Bible school', 'https://news.gh/river')], [good, other]), 'ai');
+  const r = get('SELECT * FROM leads WHERE id=?', a.id); assert.deepEqual([r.about, r.pastor, r.facts_url], ['They have a youth choir.', 'Pastor Esi Mensah', 'https://news.gh/river']);
+  const b = mk({church: 'River of Joy', city: 'Kumasi', phone: '+233 20 999 8877'}); assert.equal(await go(b, [F('x', 'has a large youth choir', 'https://news.gh/river')], [good]), 'none', 'the same name in another city is another Church'); assert.equal(get('SELECT about FROM leads WHERE id=?', b.id).about, '');
+  assert.equal(await L.learnAbout(b), 'none', 'no key, no search');
+});
+test('details are deleted twelve months after the last message, as the Privacy Policy says', async () => {
+  const old = new Date(Date.now() - 370 * 86400e3).toISOString(), mk = (n, set) => { const id = L.addLead({church: n, email: n + '@old.ug'}, 'list'); run(`UPDATE leads SET created=? WHERE id=?`, old, id); if (set) set(id); return id; }, there = id => !!get('SELECT 1 ok FROM leads WHERE id=?', id);
+  const a = mk('a'), b = mk('b', id => run("UPDATE leads SET status='contacted',contacted_at=? WHERE id=?", old, id)), c = mk('c', id => run("UPDATE leads SET status='contacted',contacted_at=?,followed_at=? WHERE id=?", old, new Date().toISOString(), id)), d = mk('d', id => run("UPDATE leads SET status='replied' WHERE id=?", id)), e = mk('e', id => run("UPDATE leads SET status='dnc' WHERE id=?", id));
+  L.forgetOld(); assert.deepEqual([a, b, c, d, e].map(there), [false, false, true, true, true]);
+  const body = get("SELECT body FROM pages WHERE slug='privacy'").body; assert.equal(body.split('## Churches and Pastors we contact').length, 2); assert.ok(body.indexOf('## Churches and Pastors we contact') < body.indexOf('## Who can see it')); assert.match(body, /12 months after our last message/);
 });
 test('the message: written by AI or the standard one, always with who it is from and a way to say no', async () => {
   const r = await admin('POST', 'admin/leads', {church: 'Zion', pastor: 'Pastor Ada', email: 'z@zion.org', phone: '+234 803 111 2222', website: 'zion.org'}); assert.equal(r.s, 200);
