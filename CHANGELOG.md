@@ -2,6 +2,12 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Leads: Churches with only a social media page, and email only
+- Find > Whole country has a new choice: Churches with a Facebook page and an email, but no website.
+- Before a message is written, AI checks public search results for the Pastor's name and a few facts, also for Facebook, Instagram, YouTube and LinkedIn pages. Those pages are never opened. A name or a fact is kept only with words from the result, and only when the result is clearly about this Church. Each Church is checked once. The last fifth of the month's limit is kept for writing messages.
+- Words about a Church can be pasted on its page. The Pastor's name and up to three facts are kept, and the message is written again.
+- Messages go out by email only. Churches with no working email wait in My list.
+
 ### Leads: the Pastor's name
 - When a Church website is read, the name of its Pastor is taken only when it stands beside a title such as Senior Pastor and one person has it. When it is less clear, AI checks a short extract once, and its answer counts only with the exact words from the website.
 - The page shows where the name was found. A name you typed is never changed.

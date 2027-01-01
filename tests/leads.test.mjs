@@ -21,6 +21,7 @@ function sse(blocks, stop = 'end_turn', usage = {input_tokens: 1000, output_toke
   const ev = [{type: 'message_start', message: {usage: {input_tokens: 1000}}}];
   blocks.forEach((b, i) => { ev.push({type: 'content_block_start', index: i, content_block: b.type === 'text' ? {type: 'text', text: ''} : b.type === 'server_tool_use' ? {...b, input: {}} : b});
     if (b.type === 'text') for (const t of b.text.match(/[\s\S]{1,37}/g)) ev.push({type: 'content_block_delta', index: i, delta: {type: 'text_delta', text: t}});
+    for (const c of b.citations || []) ev.push({type: 'content_block_delta', index: i, delta: {type: 'citations_delta', citation: c}});
     if (b.type === 'server_tool_use') ev.push({type: 'content_block_delta', index: i, delta: {type: 'input_json_delta', partial_json: JSON.stringify(b.input)}});
     ev.push({type: 'content_block_stop', index: i}); });
   ev.push({type: 'message_delta', delta: {stop_reason: stop}, usage}, {type: 'message_stop'});
@@ -94,7 +95,7 @@ test('the free map list: contacts from the Church website, English only, known o
   const pages = {'https://ok.cm/': '<meta name="description" content="A Church &amp; a family">' + en + '<a href="/contact-us">c</a>', 'https://ok.cm/contact-us': 'mail <a href="mailto:hello@ok.cm">x</a> studio@designer.com <a href="tel:+237 699 88 77 66">t</a>', 'https://de.cm/': de + 'info@de.cm', 'https://closed.cm/': en + 'info@closed.cm', 'https://closed.cm/robots.txt': 'User-agent: *\nDisallow: /\n'}, was = {...W.world}, asked = [];
   W.world.page = async u => { if (pages[u] === undefined) throw new Error('404'); return {url: u, body: pages[u]}; };
   W.world.fetch = async (u, o) => { if (/overpass-api/.test(u)) throw new Error('down'); asked.push(o && o.body); return Response.json(/nominatim/.test(u) ? [{osm_type: 'relation', osm_id: 12, boundingbox: ['4', '4.2', '9.6', '9.9']}] : {elements: [el(1, {name: 'Ok church', website: 'ok.cm'}), el(2, {name: 'Kirche', website: 'https://de.cm'}), el(3, {name: 'Closed', website: 'https://closed.cm'}), el(4, {name: 'Phone church', phone: '+237 611 22 33 44; +1'}), el(5, {name: 'Grace', website: 'https://grace.cm'})]}); };
-  try { const {row} = await find([], {kind: 'map'}); assert.equal(row.status, 'done', row.note); assert.equal(row.found, 2); assert.match(row.note, /^3 left out/); } finally { Object.assign(W.world, was); }
+  try { const {row} = await find([], {kind: 'map'}); assert.equal(row.status, 'done', row.note); assert.equal(row.found, 1); assert.match(row.note, /^4 left out/); } finally { Object.assign(W.world, was); }
   assert.match(decodeURIComponent(asked[1]), /area\(3600000012\)/);
   const l = get("SELECT * FROM leads WHERE church='Ok Church'"); assert.deepEqual([l.email, l.phone, l.about, l.source_url], ['hello@ok.cm', '+237 699 88 77 66', 'A Church & a family', 'https://ok.cm/contact-us']);
 });
@@ -139,13 +140,14 @@ test('a whole country: the list is kept apart, and the next few are added with w
   assert.deepEqual([churchOf(pl(), 'UG').email, churchOf(pl(), 'KE'), churchOf(pl({names: {primary: 'Hope Church School'}}), 'UG'), churchOf(pl({}, 'muslim_place_of_worship'), 'UG'), churchOf(pl({emails: null}), 'UG'), churchOf(pl({operating_status: 'permanently_closed'}), 'UG')], ['hi@hope.ug', null, null, null, null, null]);
   assert.equal(churchOf(pl({names: {primary: 'Mercy Ministries'}}, 'religious_organization'), 'UG').kind, 'Other'); assert.equal(churchOf(pl({names: {primary: 'Kampala Baptist Church'}}), 'UG').kind, 'Baptist');
   const row = (name, o) => ({name, city: 'Kampala', kind: 'Other', email: '', phone: '', website: '', social: '', ...o}), was = {...W.world}, en = 'We are a Church and you are welcome to join us in the work of the Lord with your family. '.repeat(5);
-  W.world.country = async (code, on) => { on({rows: [row('Alpha church', {email: 'a@alpha.ug', website: 'https://alpha.ug'}), row('Alpha copy', {email: 'a@alpha.ug'}), row('Dead site', {phone: '+256 700 111 222', website: 'https://dead.ug'}), row('Mail only', {email: 'm@mail.ug', city: 'Gulu'})]}); on({rows: [1, 2, 3, 4].map(i => row('Branch ' + i, {phone: '+256 700 000 00' + i, website: 'https://denomination.org/' + i}))}); };
+  W.world.country = async (code, on) => { on({rows: [row('Alpha church', {email: 'a@alpha.ug', website: 'https://alpha.ug'}), row('Alpha copy', {email: 'a@alpha.ug'}), row('Dead site', {phone: '+256 700 111 222', website: 'https://dead.ug'}), row('Mail only', {email: 'm@mail.ug', city: 'Gulu'}), row('Page only', {email: 'p@page.ug', social: 'https://www.facebook.com/pageonly'})]}); on({rows: [1, 2, 3, 4].map(i => row('Branch ' + i, {phone: '+256 700 000 00' + i, website: 'https://denomination.org/' + i}))}); };
   W.world.page = async u => { if (u !== 'https://alpha.ug/') throw new Error('404'); return {url: u, body: '<meta name="description" content="A Church with a choir">' + en}; };
   const P = 'admin/leads/country', go = async b => { const r = await admin('POST', P, {country: 'UG', ...b}); if (r.s === 200) await until(() => !L.running() && !L.waiting()); return r.s; };
   try {
-    assert.equal(await go({}), 200); let d = (await admin('GET', P + '?country=UG')).j.list; assert.deepEqual([d.total, d.site, d.left], [7, 2, 2], 'one address is one Church, and a shared website is not its own'); assert.equal(get("SELECT COUNT(*) n FROM leads WHERE origin='list'").n, 0);
+    assert.equal(await go({}), 200); let d = (await admin('GET', P + '?country=UG')).j.list; assert.deepEqual([d.total, d.site, d.left, d.social], [8, 2, 2, 1], 'one address is one Church, and a shared website is not its own'); assert.equal(get("SELECT COUNT(*) n FROM leads WHERE origin='list'").n, 0);
     assert.equal(await go({what: 'add', n: 10}), 200); const l = all("SELECT * FROM leads WHERE origin='list'"); assert.deepEqual(l.map(x => [x.church, x.about, x.country]), [['Alpha Church', 'A Church with a choir', 'Uganda']]); assert.match(l[0].page, /welcome to join/); assert.match(L.plainMessage(l[0]).message, /public list of Churches/);
     assert.equal(await go({what: 'add', n: 10}), 400, 'none left with a website'); assert.equal(await go({what: 'add', need: 'email', city: 'Gulu'}), 200); assert.ok(get("SELECT 1 ok FROM leads WHERE email='m@mail.ug'"));
+    assert.equal(await go({what: 'add', need: 'social'}), 200); assert.equal(get("SELECT source_url u FROM leads WHERE email='p@page.ug'").u, 'https://www.facebook.com/pageonly');
     W.world.country = async () => { throw new Error('The country list could not be read just now'); }; await go({}); assert.ok((await admin('GET', P + '?country=UG')).j.list.total > 0, 'a failed refresh keeps the old list');
   } finally { Object.assign(W.world, was); }
 });
@@ -156,6 +158,23 @@ test('finding out about a Church: only facts proven on a page about this very Ch
   const r = get('SELECT * FROM leads WHERE id=?', a.id); assert.deepEqual([r.about, r.pastor, r.facts_url], ['They have a youth choir.', 'Pastor Esi Mensah', 'https://news.gh/river']);
   const b = mk({church: 'River of Joy', city: 'Kumasi', phone: '+233 20 999 8877'}); assert.equal(await go(b, [F('x', 'has a large youth choir', 'https://news.gh/river')], [good]), 'none', 'the same name in another city is another Church'); assert.equal(get('SELECT about FROM leads WHERE id=?', b.id).about, '');
   assert.equal(await L.learnAbout(b), 'none', 'no key, no search');
+});
+test('a Church with only a Facebook page: what search results openly show is used, and the page is never opened', async () => {
+  const fb = 'https://www.facebook.com/RiverOfJoyKumasi', hit = (url, title) => ({type: 'web_search_tool_result', tool_use_id: 'x', content: [{type: 'web_search_result', url, title}]}), cite = (url, cited_text) => ({type: 'text', text: 'Found. ', citations: [{type: 'web_search_result_location', url, title: 't', cited_text}]}), now = l => get('SELECT * FROM leads WHERE id=?', l.id);
+  const mk = o => now({id: L.addLead({church: 'River of Joy', city: 'Kumasi', country: 'Ghana', email: 'joy@river.gh', source_url: fb, ...o}, 'list')}); let sent = [];
+  const go = async (l, x, blocks, opt) => { process.env.ANTHROPIC_API_KEY = 'k'; try { return await L.learnAbout(l, {fetchImpl: async (u, o) => { sent.push(JSON.parse(o.body)); return sse([...blocks, {type: 'text', text: '<facts>' + JSON.stringify({pastor: '', facts: [], ...x}) + '</facts>'}]); }, ...opt}); } finally { delete process.env.ANTHROPIC_API_KEY; } };
+  const a = mk(); assert.equal(await go(a, {pastor: 'Rev. Esi Mensah', facts: [{fact: 'They hold a youth camp each year.', quote: 'our yearly youth camp', url: fb + '/about'}]}, [hit(fb + '/about', 'River of Joy | Kumasi'), cite(fb + '/about', 'Join Rev. Esi Mensah and the youth at our yearly youth camp')]), 'ai');
+  assert.deepEqual([now(a).pastor, now(a).pastor_url, now(a).about, now(a).facts_url], ['Rev. Esi Mensah', fb + '/about', 'They hold a youth camp each year.', fb + '/about']); assert.ok(now(a).looked_at);
+  assert.ok(['facebook.com', 'linkedin.com', 'instagram.com'].every(d => sent[0].tools[1].blocked_domains.includes(d)), 'these pages are not opened');
+  const li = 'https://gh.linkedin.com/in/kofi-asante', c = mk(); await go(c, {pastor: 'Kofi Asante'}, [hit(li, 'Kofi Asante - Senior Pastor at River of Joy, Kumasi | LinkedIn')]); assert.deepEqual([now(c).pastor, now(c).about], ['Pastor Kofi Asante', '']);
+  for (const [who, title] of [['Kofi Asante', 'Kofi Asante - Senior Pastor at River of Joy, London | LinkedIn'], ['Kofi Asante', 'Kofi Asante - Associate Pastor at River of Joy, Kumasi | LinkedIn'], ['Made Up', 'Kofi Asante - Senior Pastor at River of Joy, Kumasi | LinkedIn']]) { const d = mk(); assert.equal(await go(d, {pastor: who, facts: [{fact: 'x', quote: 'words the AI made up', url: li}]}, [hit(li, title)]), 'none'); assert.equal(now(d).pastor, ''); }
+  const s = L.spent(), e = mk(); run("INSERT INTO settings(key,value) VALUES('leads_cap',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", String(s * 1.1)); sent = []; assert.equal(await go(e, {}, [], {auto: true}), 'none'); assert.equal(sent.length, 0, 'the last part of the money is kept for the messages'); run("DELETE FROM settings WHERE key='leads_cap'");
+});
+test('words the admin pastes: only what they really say is kept, and the message is written again', async () => {
+  const id = L.addLead({church: 'Paste Chapel', city: 'Accra', country: 'Ghana', email: 'p@paste.gh'}, 'list'), P = `admin/leads/${id}/paste`, real = globalThis.fetch; assert.equal((await admin('POST', P, {words: 'Our Senior Pastor is Yaw Boateng'})).s, 400, 'it needs the AI key');
+  process.env.ANTHROPIC_API_KEY = 'k'; globalThis.fetch = async (u, o) => !/anthropic/.test(u) ? real(u, o) : sse([{type: 'text', text: JSON.stringify(/"words"/.test(JSON.parse(o.body).messages[0].content) ? {pastor: 'Pastor Yaw Boateng', facts: [{fact: 'They have a choir.', quote: 'our choir sings'}, {fact: 'They have a school.', quote: 'our big school'}]} : {subject: 'A word for you', message: 'Dear Pastor Yaw Boateng,\n\nHello.'})}]);
+  try { const r = await admin('POST', P, {words: 'Our Senior Pastor is Pastor Yaw Boateng and our choir sings on Sunday'}); assert.deepEqual([r.s, r.j.facts, r.j.pastor], [200, 1, true]); } finally { globalThis.fetch = real; delete process.env.ANTHROPIC_API_KEY; }
+  const l = get('SELECT * FROM leads WHERE id=?', id); assert.deepEqual([l.pastor, l.about], ['Pastor Yaw Boateng', 'They have a choir.']); assert.match(l.message, /^Dear Pastor Yaw Boateng/);
 });
 test('details are deleted twelve months after the last message, as the Privacy Policy says', async () => {
   const old = new Date(Date.now() - 370 * 86400e3).toISOString(), mk = (n, set) => { const id = L.addLead({church: n, email: n + '@old.ug'}, 'list'); run(`UPDATE leads SET created=? WHERE id=?`, old, id); if (set) set(id); return id; }, there = id => !!get('SELECT 1 ok FROM leads WHERE id=?', id);
@@ -177,10 +196,10 @@ test('the Pastor’s name: free when it is clear, the AI only when it is not, an
   } finally { Object.assign(W.world, was); }
 });
 test('today: follow-ups first, messages already written, strict countries left out, and the day has an end', async () => {
-  run("UPDATE leads SET status='removed' WHERE status IN ('new','contacted')"); const T = 'admin/leads/today?since=' + encodeURIComponent(new Date(Date.now() - 3600e3).toISOString()) + '&goal=', mk = (church, o) => L.addLead({church, country: 'Ghana', phone: '+233 20 555 000' + church.length, ...o}, 'list');
-  const a = mk('Today A'), b = mk('Today Bb', {about: 'They have a choir'}), de = mk('Today Ccc', {country: 'Germany', phone: '', email: 'x@today.de'}), none = mk('Today Dddd', {phone: ''}), f = mk('Today Eeeee');
+  run("UPDATE leads SET status='removed' WHERE status IN ('new','contacted')"); const T = 'admin/leads/today?since=' + encodeURIComponent(new Date(Date.now() - 3600e3).toISOString()) + '&goal=', mk = (church, o) => L.addLead({church, country: 'Ghana', email: `office${church.length}@today.gh`, ...o}, 'list');
+  const a = mk('Today A'), b = mk('Today Bb', {about: 'They have a choir'}), de = mk('Today Ccc', {country: 'Germany', email: 'x@today.de'}), none = mk('Today Dddd', {email: '', phone: '+233 20 555 0001'}), f = mk('Today Eeeee');
   run("UPDATE leads SET status='contacted',contacted_at=? WHERE id=?", new Date(Date.now() - 8 * 86400e3).toISOString(), f);
-  const base0 = (await admin('GET', T + '100')).j.sent, g = base0 + 3; let d = (await admin('GET', T + g)).j; assert.deepEqual([d.lead.id, d.lead.stage, d.left, d.strict], [f, 'follow', 3, 1]); assert.ok(!('token' in d.lead));
+  const base0 = (await admin('GET', T + '100')).j.sent, g = base0 + 3; let d = (await admin('GET', T + g)).j; assert.deepEqual([d.lead.id, d.lead.stage, d.left, d.strict, d.no_email], [f, 'follow', 3, 1, 1]); assert.ok(!('token' in d.lead));
   await until(() => get('SELECT message FROM leads WHERE id=?', a).message); await until(() => get('SELECT message FROM leads WHERE id=?', b).message); assert.equal(get('SELECT message FROM leads WHERE id=?', de).message, ''); assert.equal(get('SELECT message FROM leads WHERE id=?', none).message, '');
   assert.match(get('SELECT message FROM leads WHERE id=?', a).message, /See how it works for your Church: \S+\/go\/[\w-]{8}$/);
   await admin('POST', `admin/leads/${f}/sent`); d = (await admin('GET', T + g)).j; assert.deepEqual([d.lead.id, d.sent, d.left], [b, base0 + 1, 2], 'the one we know most about is next');
@@ -204,7 +223,7 @@ test('the message: written by AI or the standard one, always with who it is from
   assert.equal((await admin('POST', 'admin/leads', {church: 'Zion 2', email: 'z@zion.org'})).s, 409); assert.equal((await admin('POST', 'admin/leads', {church: 'Bad', website: 'javascript:alert(1)'})).s, 400);
   const pid = get('SELECT id FROM programs WHERE active=1 ORDER BY pos LIMIT 1').id, before = get('SELECT COUNT(*) n FROM mail_outbox').n;
   assert.equal((await admin('POST', `admin/leads/${r.j.id}/write`, {program_id: pid})).j.source, 'plain');
-  let l = (await admin('GET', 'admin/leads/' + r.j.id)).j.lead; assert.equal(l.wa, '2348031112222'); assert.match(l.message, /Dear Pastor Ada/); assert.match(l.message, /I will not write again/); assert.match(l.message, /\/go\/[\w-]{8}$/);
+  let l = (await admin('GET', 'admin/leads/' + r.j.id)).j.lead; assert.match(l.message, /Dear Pastor Ada/); assert.match(l.message, /I will not write again/); assert.match(l.message, /\/go\/[\w-]{8}$/);
   process.env.ANTHROPIC_API_KEY = 'k'; let sent; globalThis.fetch = async (u, o) => { sent = JSON.parse(o.body); return sse([{type: 'text', text: JSON.stringify({subject: 'Your church', message: 'Dear Pastor Ada,\n\nWe train church workers \u2014 online.'})}]); };
   try { assert.equal((await admin('POST', `admin/leads/${r.j.id}/write`, {program_id: pid})).j.source, 'ai'); } finally { delete process.env.ANTHROPIC_API_KEY; globalThis.fetch = real; }
   l = get('SELECT * FROM leads WHERE id=?', r.j.id); assert.equal(l.subject, 'Your Church'); assert.match(l.message, /Church workers, online/); assert.match(l.message, /I will not write again[\s\S]*Pastor Kevin Ashwe/); assert.ok(!JSON.stringify(sent).includes('z@zion.org'), 'contact details are not sent to the AI');
@@ -214,6 +233,6 @@ test('the message: written by AI or the standard one, always with who it is from
 });
 test('people who ask for information join the list, and "Do not contact" stays', async () => {
   const f = {name: 'Pastor Obi', email: 'obi@light.cm', church: 'Light', phone: '0803 111 0000', question: 'How much?', consent: true}; assert.equal((await client()('POST', 'request-info', f)).s, 200);
-  const l = (await admin('GET', 'admin/leads')).j.leads[0]; assert.deepEqual([l.pastor, l.origin, l.wa], ['Pastor Obi', 'form', '']); assert.ok(!/found your contact/.test(L.plainMessage(l).message));
+  const l = (await admin('GET', 'admin/leads')).j.leads[0]; assert.deepEqual([l.pastor, l.origin], ['Pastor Obi', 'form']); assert.ok(!/found your contact/.test(L.plainMessage(l).message));
   await admin('PUT', `admin/leads/${l.id}/status`, {status: 'dnc'}); await client()('POST', 'request-info', f); assert.equal(get('SELECT status FROM leads WHERE id=?', l.id).status, 'dnc');
 });

@@ -7,7 +7,7 @@ import {countryList, loadedCountries, KINDS_OF} from '../lib/churchlist.js';
 
 const ADMIN = ['admin'], KEY = () => !!process.env.ANTHROPIC_API_KEY, NOKEY = 'This search needs an AI key. Add ANTHROPIC_API_KEY in GitHub Secrets and run the deploy again.';
 const one = id => get('SELECT * FROM leads WHERE id=?', Number(id)) || bad('Not found', 404);
-const show = (l, hint) => { const {page, token, sent, people, ...x} = l; return {...x, read: !!page, wa: L.waNumber(l.phone), personal: l.origin === 'csv' && FREE_MAIL.test(hostOf(l.email)), ...(hint ? hint(l) : {})}; };
+const show = (l, hint) => { const {page, token, sent, people, ...x} = l; return {...x, read: !!page, personal: l.origin === 'csv' && FREE_MAIL.test(hostOf(l.email)), ...(hint ? hint(l) : {})}; };
 const stamp = () => new Date().toISOString();
 const check = () => L.checkEmails(); // in the background: the page shows the result the next time it opens
 const searches = () => ({searches: all('SELECT id,query,kind,status,found,note FROM lead_searches ORDER BY CASE status WHEN \'running\' THEN 0 WHEN \'queued\' THEN 1 ELSE 2 END,CASE WHEN status=\'queued\' THEN id ELSE -id END LIMIT 30'), busy: !!L.running() || L.waiting() > 0, key: KEY(), spent: L.spent(), cap: L.cap()});
@@ -33,7 +33,7 @@ export default function (r) {
     const t = Date.parse(c.q.since), now = Date.now(), since = new Date(t > now - 36 * 3600e3 && t <= now ? t : now - 12 * 3600e3).toISOString(); // midnight where the admin is
     const x = L.today(since, Math.min(100, Math.max(1, Number(c.q.goal) || 10))), hint = L.matchStudents(), l = x.list[0];
     L.prepare(x.list.filter(y => !y.message).slice(0, 4).map(y => y.id));
-    return {sent: x.sent, left: x.list.length, more: x.more, strict: x.strict, key: KEY(), lead: l ? {...show(l, hint), warn: warning(l.country)} : null};
+    return {sent: x.sent, left: x.list.length, more: x.more, strict: x.strict, no_email: x.noEmail, key: KEY(), lead: l ? {...show(l, hint), warn: warning(l.country)} : null};
   });
   r('POST', 'admin/leads/:id/skip', ADMIN, c => { run('UPDATE leads SET skipped_at=? WHERE id=?', stamp(), one(c.p[0]).id); return {ok: true}; });
   // the page for Pastors, opened from the link in a message (public)
@@ -58,7 +58,7 @@ export default function (r) {
     return {ok: true, queued: ids.length};
   });
   // the whole-country list: get it once, then add the next few Churches from it to the leads
-  const pick = q => ({code: countryCode(q.country) || bad('Choose a country'), city: v(q.city, 80), kind: KINDS_OF.includes(q.kind) ? q.kind : '', need: ['site', 'email', 'any'].includes(q.need) ? q.need : 'site'});
+  const pick = q => ({code: countryCode(q.country) || bad('Choose a country'), city: v(q.city, 80), kind: KINDS_OF.includes(q.kind) ? q.kind : '', need: ['site', 'social', 'email'].includes(q.need) ? q.need : 'site'});
   r('GET', 'admin/leads/country', ADMIN, c => ({loaded: loadedCountries(), ...(countryCode(c.q.country) ? {list: countryList(pick(c.q))} : {})}));
   r('POST', 'admin/leads/country', ADMIN, c => {
     const o = pick(c.b), country = countryName(o.code), add = c.b.what === 'add', n = [10, 25, 50].includes(Number(c.b.n)) ? Number(c.b.n) : 25;
@@ -87,6 +87,11 @@ export default function (r) {
   r('POST', 'admin/leads/:id/learn', ADMIN, async c => {
     const l = one(c.p[0]); if (l.status === 'dnc') bad('This Church asked not to be contacted.', 409); throttle('ll:' + c.u.id, 60, 3600e3);
     const source = await L.learnAbout(l).catch(e => { console.error('lead learn', e.message); return 'failed'; }); if (source !== 'failed') check(); return {ok: true, source, pastor: one(l.id).pastor, key: KEY(), full: L.overCap()};
+  });
+  r('POST', 'admin/leads/:id/paste', ADMIN, async c => {
+    const l = one(c.p[0]), words = v(c.b.words, 6000); if (l.status !== 'new') bad('You have already written to this Church.', 409); if (words.length < 15) bad('Paste a few more words first.'); if (!KEY()) bad(NOKEY); if (L.overCap()) bad('You have reached your limit for this month. You can raise it under Results.', 402); throttle('lp:' + c.u.id, 60, 3600e3);
+    const x = await L.fromPaste(l, words).catch(e => { console.error('lead paste', e.message); bad('This did not work. Please try again.', 502); }); if (!x.facts && !x.pastor) return {ok: true, ...x};
+    const n = one(l.id), prog = L.freeCourse() || null, m = await L.writeMessage(n, prog); run("UPDATE leads SET subject=?,message=?,stage='first',program_id=?,updated=? WHERE id=?", m.subject, m.message, prog ? prog.id : null, stamp(), l.id); return {ok: true, ...x};
   });
   r('POST', 'admin/leads/:id/write', ADMIN, async c => {
     const l = one(c.p[0]); if (l.status === 'dnc') bad('This Church asked not to be contacted.', 409); throttle('lw:' + c.u.id, 60, 3600e3);
