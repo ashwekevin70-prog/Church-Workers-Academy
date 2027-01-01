@@ -2,6 +2,10 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Leads: the Pastor's name
+- When a Church website is read, the name of its Pastor is taken only when it stands beside a title such as Senior Pastor and one person has it. When it is less clear, AI checks a short extract once, and its answer counts only with the exact words from the website.
+- The page shows where the name was found. A name you typed is never changed.
+
 ### Leads: Today, and a page for Pastors
 - Admin > Leads opens on Today. It shows one Church at a time, 10 a day, with the message already written. Follow-ups come first. Countries with strict rules about first messages stay in My list.
 - The link in a message opens a page for Pastors with the Church's name on it. One form gives the Pastor his Church link. The Church is then marked Enrolled. "Please do not write to us again" marks it Do not contact.

@@ -163,6 +163,19 @@ test('details are deleted twelve months after the last message, as the Privacy P
   L.forgetOld(); assert.deepEqual([a, b, c, d, e].map(there), [false, false, true, true, true]);
   const body = get("SELECT body FROM pages WHERE slug='privacy'").body; assert.equal(body.split('## Churches and Pastors we contact').length, 2); assert.ok(body.indexOf('## Churches and Pastors we contact') < body.indexOf('## Who can see it')); assert.match(body, /12 months after our last message/);
 });
+test('the Pastor’s name: free when it is clear, the AI only when it is not, and never a guess', async () => {
+  const was = {...W.world}, en = '<p>' + 'We are a Church and you are welcome to join us in the work of the Lord with your family. '.repeat(5) + '</p>', body = {'https://clear.gh/': '<h3>Rev. Kofi Asante</h3><p>Senior Pastor</p>' + en, 'https://unclear.gh/': '<h3>Ama Owusu</h3><p>Senior Pastor</p>' + en, 'https://rccg-x.gh/': '<h3>Senior Pastor &amp; General Overseer, Global</h3><p>Pastor Big Name</p>' + en};
+  W.world.page = async u => { if (!body[u]) throw new Error('404'); return {url: u, body: body[u]}; };
+  const mk = (n, o) => get('SELECT * FROM leads WHERE id=?', L.addLead({church: n, country: 'Ghana', email: n + '@x.gh', website: `https://${n}.gh/`, ...o}, 'list')), now = l => get('SELECT * FROM leads WHERE id=?', l.id); let calls = 0;
+  const ai = async (l, x) => { process.env.ANTHROPIC_API_KEY = 'k'; try { return await L.learnAbout(l, {fetchImpl: async (u, o) => { calls++; assert.ok(!JSON.parse(o.body).tools); return sse([{type: 'text', text: JSON.stringify(x)}]); }}); } finally { delete process.env.ANTHROPIC_API_KEY; } };
+  try {
+    const a = mk('clear', {}); run("UPDATE leads SET message='Dear Pastor,\n\nHello' WHERE id=?", a.id); await ai(a, {}); assert.deepEqual([now(a).pastor, now(a).pastor_url, now(a).message, calls], ['Rev. Kofi Asante', 'https://clear.gh/', 'Dear Rev. Kofi Asante,\n\nHello', 0]);
+    const b = mk('unclear', {}); await ai(b, {title: 'Rev.', name: 'Ama Owusu', quote: 'Ama Owusu Senior Pastor'}); assert.deepEqual([now(b).pastor, now(b).people, calls], ['Rev. Ama Owusu', '', 1]); const v = (await admin('GET', 'admin/leads/' + b.id)).j.lead; assert.ok(!('people' in v)); assert.equal(v.pastor_url, 'https://unclear.gh/');
+    for (const x of [{title: 'Pastor', name: 'Made Up', quote: 'Made Up Senior Pastor'}, {title: 'Pastor', name: 'Big Name', quote: 'We are a Church and you are welcome'}, {title: '', name: '', quote: ''}]) { const c = mk('rccg-x', {}); await ai(c, x); assert.deepEqual([now(c).pastor, now(c).people], ['', '']); }
+    const d = mk('clear', {pastor: 'Pastor Typed'}); await ai(d, {}); assert.equal(now(d).pastor, 'Pastor Typed', 'a name you typed stays');
+    await admin('PUT', 'admin/leads/' + a.id, {...now(a), pastor: 'Pastor Kofi'}); assert.equal(now(a).pastor_url, '');
+  } finally { Object.assign(W.world, was); }
+});
 test('today: follow-ups first, messages already written, strict countries left out, and the day has an end', async () => {
   run("UPDATE leads SET status='removed' WHERE status IN ('new','contacted')"); const T = 'admin/leads/today?since=' + encodeURIComponent(new Date(Date.now() - 3600e3).toISOString()) + '&goal=', mk = (church, o) => L.addLead({church, country: 'Ghana', phone: '+233 20 555 000' + church.length, ...o}, 'list');
   const a = mk('Today A'), b = mk('Today Bb', {about: 'They have a choir'}), de = mk('Today Ccc', {country: 'Germany', phone: '', email: 'x@today.de'}), none = mk('Today Dddd', {phone: ''}), f = mk('Today Eeeee');

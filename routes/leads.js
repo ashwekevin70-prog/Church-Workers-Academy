@@ -7,7 +7,7 @@ import {countryList, loadedCountries, KINDS_OF} from '../lib/churchlist.js';
 
 const ADMIN = ['admin'], KEY = () => !!process.env.ANTHROPIC_API_KEY, NOKEY = 'This search needs an AI key. Add ANTHROPIC_API_KEY in GitHub Secrets and run the deploy again.';
 const one = id => get('SELECT * FROM leads WHERE id=?', Number(id)) || bad('Not found', 404);
-const show = (l, hint) => { const {page, token, sent, ...x} = l; return {...x, read: !!page, wa: L.waNumber(l.phone), personal: l.origin === 'csv' && FREE_MAIL.test(hostOf(l.email)), ...(hint ? hint(l) : {})}; };
+const show = (l, hint) => { const {page, token, sent, people, ...x} = l; return {...x, read: !!page, wa: L.waNumber(l.phone), personal: l.origin === 'csv' && FREE_MAIL.test(hostOf(l.email)), ...(hint ? hint(l) : {})}; };
 const stamp = () => new Date().toISOString();
 const check = () => L.checkEmails(); // in the background: the page shows the result the next time it opens
 const searches = () => ({searches: all('SELECT id,query,kind,status,found,note FROM lead_searches ORDER BY CASE status WHEN \'running\' THEN 0 WHEN \'queued\' THEN 1 ELSE 2 END,CASE WHEN status=\'queued\' THEN id ELSE -id END LIMIT 30'), busy: !!L.running() || L.waiting() > 0, key: KEY(), spent: L.spent(), cap: L.cap()});
@@ -83,10 +83,10 @@ export default function (r) {
     L.readyFollowUps(); const hint = L.matchStudents(), l = one(c.p[0]), free = L.freeCourse(), rest = all('SELECT id,title FROM programs WHERE active=1 ORDER BY pos,id').filter(p => !free || p.id !== free.id);
     return {lead: {...show(l, hint), sent: JSON.parse(l.sent || '[]'), warn: warning(l.country), follow_on: l.status === 'contacted' && !l.followed_at && l.contacted_at ? new Date(Date.parse(l.contacted_at) + L.FOLLOW_DAYS * 86400e3).toISOString() : ''}, programs: [...(free ? [free] : []), ...rest], key: KEY()};
   });
-  r('PUT', 'admin/leads/:id', ADMIN, c => { const l = one(c.p[0]), d = details(c.b); run("UPDATE leads SET church=?,pastor=?,role=?,city=?,country=?,email_ok=CASE WHEN email=? THEN email_ok ELSE '' END,email=?,phone=?,website=?,note=?,updated=? WHERE id=?", d.church, d.pastor, d.role, d.city, d.country, d.email, d.email, d.phone, d.website, d.note, stamp(), l.id); check(); return {ok: true}; });
+  r('PUT', 'admin/leads/:id', ADMIN, c => { const l = one(c.p[0]), d = details(c.b); run("UPDATE leads SET church=?,pastor_url=CASE WHEN pastor=? THEN pastor_url ELSE '' END,pastor=?,role=?,city=?,country=?,email_ok=CASE WHEN email=? THEN email_ok ELSE '' END,email=?,phone=?,website=?,note=?,updated=? WHERE id=?", d.church, d.pastor, d.pastor, d.role, d.city, d.country, d.email, d.email, d.phone, d.website, d.note, stamp(), l.id); check(); return {ok: true}; });
   r('POST', 'admin/leads/:id/learn', ADMIN, async c => {
     const l = one(c.p[0]); if (l.status === 'dnc') bad('This Church asked not to be contacted.', 409); throttle('ll:' + c.u.id, 60, 3600e3);
-    const source = await L.learnAbout(l).catch(e => { console.error('lead learn', e.message); return 'failed'; }); if (source !== 'failed') check(); return {ok: true, source, key: KEY(), full: L.overCap()};
+    const source = await L.learnAbout(l).catch(e => { console.error('lead learn', e.message); return 'failed'; }); if (source !== 'failed') check(); return {ok: true, source, pastor: one(l.id).pastor, key: KEY(), full: L.overCap()};
   });
   r('POST', 'admin/leads/:id/write', ADMIN, async c => {
     const l = one(c.p[0]); if (l.status === 'dnc') bad('This Church asked not to be contacted.', 409); throttle('lw:' + c.u.id, 60, 3600e3);
@@ -94,6 +94,7 @@ export default function (r) {
     if (stage === 'invite' && !['replied', 'enrolled'].includes(l.status)) bad('You can ask for a link after the Church has answered or has workers studying with us.', 409);
     const prog = stage === 'first' && c.b.program_id ? get('SELECT id,title,fee,duration FROM programs WHERE id=? AND active=1', Number(c.b.program_id)) || bad('Choose a programme') : null;
     if (stage === 'first' && l.website && !l.page && !l.facts_url) { await L.learnAbout(l, {free: true}).catch(() => {}); Object.assign(l, one(l.id)); } // their own website first: it costs nothing
+    if (stage === 'first' && !l.pastor && l.people) { await L.askPastor(l.id); Object.assign(l, one(l.id)); }
     const m = await L.writeMessage(l, prog, {stage}); run('UPDATE leads SET subject=?,message=?,stage=?,program_id=?,updated=? WHERE id=?', m.subject, m.message, stage, stage === 'first' ? (prog ? prog.id : null) : l.program_id, stamp(), l.id);
     return {ok: true, source: m.source};
   });
