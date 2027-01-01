@@ -475,3 +475,5 @@ h1.htitle{color:var(--hblue-ink)}
 /* the founder, on About */
 .founder{display:grid;grid-template-columns:minmax(200px,280px) 1fr;gap:28px;align-items:center;margin:28px 0;padding:24px;background:var(--sky);border-radius:12px}.founder img{display:block;width:100%;height:auto;border-radius:10px}.founder h2{margin-top:0}.founder .fby{margin-bottom:0;color:var(--mute)}.founder .fby b{display:block;color:var(--ink)}
 @media(max-width:640px){.founder{grid-template-columns:1fr;gap:18px;padding:18px}.founder img{max-width:200px}}
+.forp{max-width:46em}.forp .eyebrow{font-weight:700;color:var(--muted,inherit);margin:0 0 4px}.psteps{padding-left:1.3em}.psteps li{margin:10px 0}#pstart{scroll-margin-top:90px}.pf{margin-top:32px}
+.ldbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 14px}.ldbar i{display:block;height:100%;background:var(--pri2)}

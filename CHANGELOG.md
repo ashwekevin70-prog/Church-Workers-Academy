@@ -2,6 +2,11 @@
 
 ## v3.5.0: a school for every country, ready for Hostinger
 
+### Leads: Today, and a page for Pastors
+- Admin > Leads opens on Today. It shows one Church at a time, 10 a day, with the message already written. Follow-ups come first. Countries with strict rules about first messages stay in My list.
+- The link in a message opens a page for Pastors with the Church's name on it. One form gives the Pastor his Church link. The Church is then marked Enrolled. "Please do not write to us again" marks it Do not contact.
+- /pastors is a short address for the same page, to share anywhere.
+
 ### Leads: a whole country at once, and messages that know the Church
 - Find has Whole country. It reads the free, open Overture Maps list for any country and keeps it apart. The admin then adds 10, 25 or 50 Churches at a time, by city, kind and contact. No AI and no cost.
 - Before a Church is added, its own website is read, so the message can mention something true. "Find out about this Church" uses AI for the ones without a website. A fact is kept only when its words are on a page about that very Church.

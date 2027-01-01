@@ -396,6 +396,7 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://x');
     if (url.pathname === '/healthz') { get('SELECT 1 AS ok'); res.writeHead(200, {'Content-Type': 'text/plain'}); return res.end('ok'); }
+    if (url.pathname === '/pastors' && (req.method === 'GET' || req.method === 'HEAD')) { res.writeHead(302, {...SEC, Location: '/' + url.search + '#pastors'}); return res.end(); } // a short address to share
     if (/^\/go\/[\w-]{8}$/.test(url.pathname) && (req.method === 'GET' || req.method === 'HEAD')) { // the personal link in a message to a Church (Admin > Leads)
       res.writeHead(302, {...SEC, Location: openLink(url.pathname.slice(4), req.method === 'GET' && isPerson(req) && hit('go:' + ipOf(req), 60, 3600e3)), 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex'}); return res.end();
     }

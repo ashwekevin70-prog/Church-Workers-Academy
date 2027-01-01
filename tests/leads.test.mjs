@@ -36,7 +36,7 @@ const find = async (res, extra) => { const id = L.startSearch({query: 'Churches 
 test('only the admin can open the leads', async () => {
   const s = client(); assert.equal((await s('GET', 'admin/leads')).s, 401);
   await s('POST', 'register', {name: 'A Student', email: 'ls@t.org', password: 'password123', consent: true});
-  for (const [m, p] of [['GET', 'admin/leads'], ['POST', 'admin/leads/search'], ['GET', 'admin/leads/1'], ['GET', 'admin/leads/find'], ['GET', 'admin/leads/results'], ['GET', 'admin/leads/country'], ['POST', 'admin/leads/country'], ['POST', 'admin/leads/1/learn'], ['POST', 'admin/leads/import'], ['POST', 'admin/leads/1/sent'], ['PUT', 'admin/leads/1/status']]) assert.equal((await s(m, p, m === 'GET' ? undefined : {})).s, 403, p);
+  for (const [m, p] of [['GET', 'admin/leads'], ['POST', 'admin/leads/search'], ['GET', 'admin/leads/1'], ['GET', 'admin/leads/find'], ['GET', 'admin/leads/results'], ['GET', 'admin/leads/country'], ['GET', 'admin/leads/today'], ['POST', 'admin/leads/1/skip'], ['POST', 'admin/leads/country'], ['POST', 'admin/leads/1/learn'], ['POST', 'admin/leads/import'], ['POST', 'admin/leads/1/sent'], ['PUT', 'admin/leads/1/status']]) assert.equal((await s(m, p, m === 'GET' ? undefined : {})).s, 403, p);
 });
 test('a search goes on after a pause, and keeps only details that are on an opened page', async () => {
   const use = {type: 'server_tool_use', id: 'x', name: 'web_fetch', input: {url: 'https://grace.cm/contact'}};
@@ -119,7 +119,7 @@ test('first message, one reminder after six days, then a link request only for a
   let l = (await G()).lead; assert.match(l.message, /free course/); assert.match(l.message, /It takes 7 days/); assert.match(l.message, /\/go\/[\w-]{8}$/); assert.ok(!/volunteer page/.test(l.message));
   const token = get('SELECT token FROM leads WHERE id=?', id).token, open = ua => real(`${base}/go/${token}`, {redirect: 'manual', headers: {'user-agent': ua, 'x-forwarded-for': '10.9.9.9'}});
   assert.equal((await open('WhatsApp/2.1')).status, 302); assert.equal(get('SELECT clicks FROM leads WHERE id=?', id).clicks, 0, 'a link preview is not a visit');
-  const g = await open('Mozilla/5.0 (iPhone)'); assert.equal(g.headers.get('location'), `/p/${d.programs[0].id}?utm_source=cwa_outreach&utm_medium=message&utm_campaign=free_course`); assert.equal(get('SELECT clicks FROM leads WHERE id=?', id).clicks, 1);
+  const g = await open('Mozilla/5.0 (iPhone)'); assert.equal(g.headers.get('location'), `/?utm_source=cwa_outreach&utm_medium=message&utm_campaign=free_course#pastors/${token}`); assert.equal(get('SELECT clicks FROM leads WHERE id=?', id).clicks, 1);
   assert.equal((await real(`${base}/go/AAAAAAAA`, {redirect: 'manual'})).headers.get('location'), '/');
   assert.equal((await admin('POST', `admin/leads/${id}/sent`, {})).s, 200); l = (await G()).lead; assert.deepEqual([l.status, l.message, l.sent.length], ['contacted', '', 1]); assert.ok(l.follow_on);
   const due = async () => (await admin('GET', 'admin/leads?status=due')).j.leads.some(x => x.id === id); assert.equal(await due(), false);
@@ -162,6 +162,29 @@ test('details are deleted twelve months after the last message, as the Privacy P
   const a = mk('a'), b = mk('b', id => run("UPDATE leads SET status='contacted',contacted_at=? WHERE id=?", old, id)), c = mk('c', id => run("UPDATE leads SET status='contacted',contacted_at=?,followed_at=? WHERE id=?", old, new Date().toISOString(), id)), d = mk('d', id => run("UPDATE leads SET status='replied' WHERE id=?", id)), e = mk('e', id => run("UPDATE leads SET status='dnc' WHERE id=?", id));
   L.forgetOld(); assert.deepEqual([a, b, c, d, e].map(there), [false, false, true, true, true]);
   const body = get("SELECT body FROM pages WHERE slug='privacy'").body; assert.equal(body.split('## Churches and Pastors we contact').length, 2); assert.ok(body.indexOf('## Churches and Pastors we contact') < body.indexOf('## Who can see it')); assert.match(body, /12 months after our last message/);
+});
+test('today: follow-ups first, messages already written, strict countries left out, and the day has an end', async () => {
+  run("UPDATE leads SET status='removed' WHERE status IN ('new','contacted')"); const T = 'admin/leads/today?since=' + encodeURIComponent(new Date(Date.now() - 3600e3).toISOString()) + '&goal=', mk = (church, o) => L.addLead({church, country: 'Ghana', phone: '+233 20 555 000' + church.length, ...o}, 'list');
+  const a = mk('Today A'), b = mk('Today Bb', {about: 'They have a choir'}), de = mk('Today Ccc', {country: 'Germany', phone: '', email: 'x@today.de'}), none = mk('Today Dddd', {phone: ''}), f = mk('Today Eeeee');
+  run("UPDATE leads SET status='contacted',contacted_at=? WHERE id=?", new Date(Date.now() - 8 * 86400e3).toISOString(), f);
+  const base0 = (await admin('GET', T + '100')).j.sent, g = base0 + 3; let d = (await admin('GET', T + g)).j; assert.deepEqual([d.lead.id, d.lead.stage, d.left, d.strict], [f, 'follow', 3, 1]); assert.ok(!('token' in d.lead));
+  await until(() => get('SELECT message FROM leads WHERE id=?', a).message); await until(() => get('SELECT message FROM leads WHERE id=?', b).message); assert.equal(get('SELECT message FROM leads WHERE id=?', de).message, ''); assert.equal(get('SELECT message FROM leads WHERE id=?', none).message, '');
+  assert.match(get('SELECT message FROM leads WHERE id=?', a).message, /See how it works for your Church: \S+\/go\/[\w-]{8}$/);
+  await admin('POST', `admin/leads/${f}/sent`); d = (await admin('GET', T + g)).j; assert.deepEqual([d.lead.id, d.sent, d.left], [b, base0 + 1, 2], 'the one we know most about is next');
+  await admin('POST', `admin/leads/${b}/skip`); d = (await admin('GET', T + g)).j; assert.deepEqual([d.lead.id, d.left], [a, 1]); await admin('POST', `admin/leads/${a}/sent`);
+  d = (await admin('GET', T + (base0 + 2))).j; assert.equal(d.lead, null, 'the goal is reached');
+  assert.equal((await admin('GET', 'admin/leads/today?goal=100&since=' + encodeURIComponent(new Date(Date.now() + 1000).toISOString()))).s, 200);
+  assert.equal((await client()('GET', T + 5)).s, 401);
+});
+test('the page for Pastors: only the Church name is public, a registration marks the right Church, and no means no', async () => {
+  const mk = (church, o) => get('SELECT * FROM leads WHERE id=?', L.addLead({church, country: 'Ghana', pastor: 'Pastor Yaw', email: 'office@riverside.gh', phone: '+233 20 777 1234', ...o}, 'list')), l = mk('Riverside Chapel'), other = mk('Hilltop Chapel', {email: 'office@hilltop.gh'}), pub = client(), st = x => get('SELECT status,group_id FROM leads WHERE id=?', x.id);
+  assert.deepEqual((await pub('GET', 'for-pastors/' + l.token)).j, {church: 'Riverside Chapel', program_id: null}); assert.deepEqual((await pub('GET', 'for-pastors/AAAAAAAA')).j, {church: '', program_id: null});
+  const P = client(), pid = L.freeCourse().id; assert.equal((await P('POST', 'register', {name: 'Yaw Boateng', email: 'yaw@gmail.com', password: 'Passw0rd!x', consent: true})).s, 200);
+  assert.equal((await P('POST', 'group/link', {program_id: pid, church: 'Riverside Chapel, Accra', lead: other.token})).s, 200); assert.equal(st(other).status, 'new', 'a link that was passed on does not mark the first Church');
+  const r = await P('POST', 'group/link', {program_id: pid, church: 'Riverside Chapel, Accra', lead: l.token}); assert.equal(r.s, 200); assert.equal(st(l).status, 'enrolled'); assert.ok(st(l).group_id);
+  assert.match(L.plainMessage(get('SELECT * FROM leads WHERE id=?', l.id), null, 'invite').message, /Thank you for registering your Church/); assert.equal((await admin('GET', 'admin/leads/' + l.id)).j.lead.registered, true);
+  assert.equal((await pub('POST', `for-pastors/${other.token}/stop`, {})).s, 200); assert.equal(st(other).status, 'dnc'); assert.equal((await pub('GET', 'for-pastors/' + other.token)).j.church, '');
+  const x = await real(base + '/pastors', {redirect: 'manual'}); assert.deepEqual([x.status, x.headers.get('location')], [302, '/#pastors']);
 });
 test('the message: written by AI or the standard one, always with who it is from and a way to say no', async () => {
   const r = await admin('POST', 'admin/leads', {church: 'Zion', pastor: 'Pastor Ada', email: 'z@zion.org', phone: '+234 803 111 2222', website: 'zion.org'}); assert.equal(r.s, 200);

@@ -13,6 +13,7 @@ import {paceOf} from './growth.js';
 import {logEvent} from '../lib/activity.js';
 import {applyPublic, humanCheck} from './admissions.js';
 import {isOpen, closedError} from './waitlist.js';
+import {churchRegistered} from '../lib/leads.js';
 
 const MAX = 100;
 const invite = (pastor, church, prog, m) => notify({email: m.email, name: m.name}, `${pastor.name} has put you forward for ${prog.title}`,
@@ -88,6 +89,7 @@ export default function (r) {
     else { key = rid(8); run('INSERT INTO pastor_groups(pastor_id,program_id,church,link_key,link_on) VALUES(?,?,?,?,1)', c.u.id, prog.id, church, key); }
     if (!c.u.church) run('UPDATE users SET church=? WHERE id=?', church, c.u.id);
     if (!old) logEvent(c.u, 'group', `Church link made for ${prog.title}`, {ref: 'programme:' + prog.id, ip: c.ip});
+    if (c.b.lead) churchRegistered(c.b.lead, {church, email: c.u.email, groupId: get('SELECT id FROM pastor_groups WHERE link_key=?', key).id}); // they came from a message we sent
     return {key, url: linkUrl(key), church, programme: prog.title};
   });
   // on or off, or a new address (the old one stops working)

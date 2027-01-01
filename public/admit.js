@@ -132,6 +132,9 @@ const groupCard = g => {
 <h3>${n ? `${n} worker${n === 1 ? '' : 's'} ${g.link ? 'registered' : 'on your list'}` : 'No workers yet'}</h3>${n ? `<ul class="wlist">${g.members.map(row).join('')}</ul>` : '<p class="muted">Each worker appears here as soon as they register.</p>'}
 ${owing.length ? `<p>${owing.length} ${owing.length === 1 ? 'worker is' : 'workers are'} admitted and waiting to pay. They can pay for themselves, or you can pay for them now.</p><p><button class="btn" data-act="grouppay" data-prog="${g.program_id}" data-emails="${esc(owing.map(m => m.email).join(' '))}">Pay for ${owing.length === 1 ? 'this worker' : `these ${owing.length} workers`} (${money(owing.length * g.fee)})</button></p>` : ''}</section>`;
 };
+// the one form a Pastor fills in: it opens his account and makes the Church link
+const startForm = (what, church = '', lead = '') => `<form class="card" data-form="churchstart" novalidate>${lead ? `<input type="hidden" name="lead" value="${esc(lead)}">` : ''}${fld('church', 'Name of your Church', {req: 1, val: church, attrs: 'autocomplete="organization" maxlength="120"'})}${fld('name', 'Your name', {req: 1, attrs: 'autocomplete="name" maxlength="100"', hint: 'Your workers see this name when they open the link.'})}${fld('email', 'Your email', {type: 'email', req: 1, attrs: 'autocomplete="email" autocapitalize="off" spellcheck="false"'})}${fld('password', 'Choose a password (8 or more characters)', {type: 'password', req: 1, attrs: 'minlength="8" autocomplete="new-password"', hint: 'So that only you can see who has registered.'})}${what}
+<div style="margin-top:16px">${chk('consent', 'I agree to the <a href="#page/privacy" target="_blank">Privacy Policy</a> and <a href="#page/terms" target="_blank">Terms</a>.', false, true)}</div>${human()}<p><button class="btn cta">Get my Church link</button></p></form>`;
 P.group = async () => {
   const u = U(), head = '<h1>Register your Church</h1>';
   const open = openProgs(await api('programs'));
@@ -139,8 +142,7 @@ P.group = async () => {
   const what = progSel(open, 'What should your workers study first?', 'We suggest the free course. You can add another programme later.');
   if (!u) {
     view(`${head}<p class="lede">Your workers need more than a chance to serve. They need to be equipped. Fill in this form once. You get one link to share with all your workers, and each one registers on their own phone.</p>
-<form class="card" data-form="churchstart" novalidate>${fld('church', 'Name of your Church', {req: 1, attrs: 'autocomplete="organization" maxlength="120"'})}${fld('name', 'Your name', {req: 1, attrs: 'autocomplete="name" maxlength="100"', hint: 'Your workers see this name when they open the link.'})}${fld('email', 'Your email', {type: 'email', req: 1, attrs: 'autocomplete="email" autocapitalize="off" spellcheck="false"'})}${fld('password', 'Choose a password (8 or more characters)', {type: 'password', req: 1, attrs: 'minlength="8" autocomplete="new-password"', hint: 'So that only you can see who has registered.'})}${what}
-<div style="margin-top:16px">${chk('consent', 'I agree to the <a href="#page/privacy" target="_blank">Privacy Policy</a> and <a href="#page/terms" target="_blank">Terms</a>.', false, true)}</div>${human()}<p><button class="btn cta">Get my Church link</button></p></form>
+${startForm(what)}
 <p>Already have an account? <button class="linkb" data-act="signinhere" data-v="group">Sign in</button></p><p class="small"><a href="#page/for-pastors">Why train your workers with us</a></p>`);
     return turnstile();
   }
@@ -154,20 +156,43 @@ ${linked.length && left.length ? `<details><summary>Add another programme for yo
 };
 const filled = f => { const miss = [...f.querySelectorAll('[required]')].find(i => i.type === 'checkbox' ? !i.checked : !i.value.trim()); if (miss) { miss.focus(); throw new Error(miss.type === 'checkbox' ? 'Please tick the box at the end of the form' : 'Please fill in: ' + ((f.querySelector(`label[for="${miss.id}"]`) || {}).textContent || 'every required field').replace('*', '').trim()); } };
 const tsOf = f => { const x = f.querySelector('[name="cf-turnstile-response"]'); return x ? x.value : ''; };
+// from the page for Pastors, the address changes too, so opening it again shows the Church and not the form
+const showGroup = async () => { if (location.hash !== '#group') history.replaceState(null, '', location.pathname + location.search + '#group'); await P.group(); };
 F.churchstart = async (d, f) => {
   filled(f); if (d.password.length < 8) { $('#f_password').focus(); throw new Error('Choose a password of 8 or more characters'); }
   await api('register', 'POST', {name: d.name, email: d.email, password: d.password, consent: !!d.consent, 'cf-turnstile-response': tsOf(f)});
   await window.CWA.refreshMe();
-  try { await api('group/link', 'POST', {program_id: +d.program_id, church: d.church}); } finally { await P.group(); }
+  try { await api('group/link', 'POST', {program_id: +d.program_id, church: d.church, lead: d.lead}); } finally { await showGroup(); }
   toast('Your Church link is ready'); scrollTo(0, 0);
 };
-F.churchlink = async (d, f) => { filled(f); await api('group/link', 'POST', {program_id: +d.program_id, church: d.church}); await P.group(); toast('Your Church link is ready'); scrollTo(0, 0); };
+F.churchlink = async (d, f) => { filled(f); await api('group/link', 'POST', {program_id: +d.program_id, church: d.church, lead: d.lead}); await showGroup(); toast('Your Church link is ready'); scrollTo(0, 0); };
 A.clinkset = async t => {
   if (t.dataset.v === 'new' && !confirm('Get a new link? The old one stops working, so you will need to share the new one.')) return;
   await api('group/link/' + t.dataset.id, 'POST', t.dataset.v === 'new' ? {renew: true} : {on: t.dataset.v === 'on'}); await P.group();
 };
 A.groupremove = async t => { if (!confirm(`Remove ${t.dataset.name} from your list? Their own place in the Academy is not affected.`)) return; await api('group/remove/' + t.dataset.id, 'POST', {}); await P.group(); };
 A.signinhere = t => { try { sessionStorage.next = t.dataset.v; } catch {} go('login'); };
+
+// ---------- the page for Pastors: where the link in our message goes, and a short address to share (/pastors) ----------
+P.pastors = async arg => {
+  const key = /^[\w-]{8}$/.test(arg || '') ? arg : '', u = U(), c = C();
+  const [info, ps, mine] = await Promise.all([key ? api('for-pastors/' + key).catch(() => ({})) : {}, api('programs'), u ? api('group/mine') : []]);
+  const all = openProgs(ps), first = all.find(p => p.id === info.program_id) || all[0], open = first ? [first, ...all.filter(p => p !== first)] : [], church = info.church || '', has = mine.some(g => g.link);
+  const p = first ? await api('programs/' + first.id) : null, free = p && !p.fee, learn = p && p.facts ? p.facts.outcomes.slice(0, 5) : [], days = p && (/\d+ days/.exec(p.duration) || [])[0];
+  const wa = c.whatsapp && 'https://wa.me/' + String(c.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent(`Hello. I am a Pastor${church ? ' at ' + church : ''}. I have a question about training our workers.`);
+  const what = open.length ? progSel(open, 'What should your workers study first?', free ? 'We suggest the free course. You can add another programme later.' : '') : '';
+  view(`<div class="forp"><p class="eyebrow">${church ? 'For ' + esc(church) : 'For Pastors'}</p><h1>Train the people who serve with you</h1>
+<p class="lede">Pastor, your workers need more than a chance to serve. They need to be equipped. We train them with you, online, on their own phones.</p>
+<p class="row">${has ? '<a class="btn cta" href="#group">Open my Church page</a>' : open.length ? '<button class="btn cta" data-act="pastorgo">Get my Church link</button>' : ''}${wa ? `<a class="btn alt" href="${esc(wa)}" target="_blank" rel="noopener">Ask a question on WhatsApp</a>` : '<a class="btn alt" href="#contact">Ask a question</a>'}</p>
+${p ? `<h2>${free ? 'Begin with the free course' : 'What they will study'}</h2><p><b>${esc(p.title)}.</b> ${[days && `It takes ${days}.`, free ? 'It costs nothing, for you or for your workers.' : `It costs ${money(p.fee)} for each worker. They can pay, or the Church can pay for them.`, 'They study at home, at their own time of day.'].filter(Boolean).join(' ')}</p>${learn.length ? `<p>Your workers will learn to:</p><ul class="outcomes">${learn.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : p.modules && p.modules.length ? `<p>Your workers will study:</p><ul class="outcomes">${p.modules.map(m => `<li>${esc(m.title.replace(/^[A-Z]+ \d+[:.]?\s+/, ''))}</li>`).join('')}</ul>` : ''}` : ''}
+<h2>How it works</h2><ol class="psteps"><li><b>Register your Church.</b> One short form, and you get one link.</li><li><b>Share the link.</b> Send it to your workers on WhatsApp. Each one registers on their own phone in about two minutes.</li><li><b>Follow their progress.</b> You see who has registered. You see how far each worker has got, if they agree.</li></ol>
+<section id="pstart"><h2>${has ? 'Your Church is registered' : church ? `Register ${esc(church)}` : 'Register your Church'}</h2>${has ? '<p><a class="btn" href="#group">See my link and my workers</a></p>' : !open.length ? '<div class="card"><p>No programme is open for registration right now. Please <a href="#contact">contact us</a>.</p></div>' : u ? `<form class="card" data-form="churchlink" novalidate>${key ? `<input type="hidden" name="lead" value="${esc(key)}">` : ''}${fld('church', 'Name of your Church', {req: 1, val: church || u.church || '', attrs: 'maxlength="120"'})}${what}<p><button class="btn cta">Get my Church link</button></p></form>` : startForm(what, church, key) + `<p>Already have an account? <button class="linkb" data-act="signinhere" data-v="pastors${key ? '/' + esc(key) : ''}">Sign in</button></p>`}</section>
+<section class="founder pf"><img src="/img/home/founder.webp" alt="Pastor Kevin Ashwe" width="900" height="900" loading="lazy" decoding="async"><div><p>In 19 years of teaching and training Church workers and leaders, I have met people who love God but were never taught how to serve Him well. That is why I started the Academy.</p><p class="fby"><b>Pastor Kevin Ashwe</b>Founder, Church Workers Academy<br>Senior Pastor, Gracedale Church</p></div></section>
+<p class="small"><a href="#page/for-pastors">Read more for Pastors</a></p>${key ? `<p class="small muted">Not for your Church? <button class="linkb" data-act="pastorstop" data-k="${esc(key)}">Please do not write to us again</button></p>` : ''}</div>`);
+  if (!u && !has) turnstile();
+};
+A.pastorgo = () => { $('#pstart').scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); const i = $('#pstart input:not([type=hidden])'); if (i) i.focus({preventScroll: true}); };
+A.pastorstop = async t => { if (!confirm('We will not write to your Church again. Is that right?')) return; await api(`for-pastors/${t.dataset.k}/stop`, 'POST', {}); view('<h1>Thank you for telling us</h1><div class="card"><p>We will not write to your Church again. God bless you and the work you do.</p></div>'); };
 
 // ---------- the page a worker opens from the Church link ----------
 P.church = async key => {

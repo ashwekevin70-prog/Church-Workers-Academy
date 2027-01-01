@@ -28,6 +28,17 @@ export default function (r) {
     return {status: st, counts, key: KEY(), busy: !!L.running() || L.waiting() > 0,
       leads: (due ? all(`SELECT * FROM leads WHERE ${DUE} ORDER BY contacted_at LIMIT 40 OFFSET ?`, page * 40) : all("SELECT * FROM leads WHERE status=? ORDER BY origin='form' DESC,clicks>0 DESC,id DESC LIMIT 40 OFFSET ?", st, page * 40)).map(l => show(l, hint))};
   });
+  // Today: the page asks for the day's Churches, and the next messages are written while the admin reads this one
+  r('GET', 'admin/leads/today', ADMIN, c => {
+    const t = Date.parse(c.q.since), now = Date.now(), since = new Date(t > now - 36 * 3600e3 && t <= now ? t : now - 12 * 3600e3).toISOString(); // midnight where the admin is
+    const x = L.today(since, Math.min(100, Math.max(1, Number(c.q.goal) || 10))), hint = L.matchStudents(), l = x.list[0];
+    L.prepare(x.list.filter(y => !y.message).slice(0, 4).map(y => y.id));
+    return {sent: x.sent, left: x.list.length, more: x.more, strict: x.strict, key: KEY(), lead: l ? {...show(l, hint), warn: warning(l.country)} : null};
+  });
+  r('POST', 'admin/leads/:id/skip', ADMIN, c => { run('UPDATE leads SET skipped_at=? WHERE id=?', stamp(), one(c.p[0]).id); return {ok: true}; });
+  // the page for Pastors, opened from the link in a message (public)
+  r('GET', 'for-pastors/:s', null, c => { throttle('fp:' + c.ip, 200, 3600e3); return L.linkInfo(c.p[0]); });
+  r('POST', 'for-pastors/:s/stop', null, c => { throttle('fs:' + c.ip, 20, 3600e3); if (L.stopByToken(c.p[0])) audit(0, 'lead-stop', '', 'A Church asked us not to write again'); return {ok: true}; });
   r('GET', 'admin/leads/find', ADMIN, () => ({...searches(), countries: [...NINE.map(c => [c, countryName(c)]), ...COUNTRIES.filter(x => !NINE.includes(x[0]))], nine: NINE.length, warnings: Object.fromEntries(COUNTRIES.map(([c]) => [c, warning(c)]).filter(x => x[1]))}));
   r('GET', 'admin/leads/results', ADMIN, c => { L.matchStudents(); return {nine: c.q.nine === '1', results: L.results(c.q.nine === '1'), spent: L.spent(), cap: L.cap()}; });
   // several cities at once: each becomes one search, and they run one after the other
