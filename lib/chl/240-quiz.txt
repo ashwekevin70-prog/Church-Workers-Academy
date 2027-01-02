@@ -1,0 +1,572 @@
+# CHL 240 quiz bank, from the Google Doc "CWA CHL 240 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 50
+@scenarios: 3
+@take: 8
+
+1 C How had Leah found the stream of Station Road?
+A By a letter from Mama Rifkatu, who had taught her to read when she was a little girl
+B By a poster for the Easter service, which a sailor had hung up in the harbour there
+C By the sound of the goods train in the second song, which she knew from her childhood
+D By a cousin in the choir, who had been sending her the link every single week for a year
+
+2 A What did the Pastor ask his people to consider before Efosa sent a quick "Of course you are!" to Leah?
+A What a yes would promise, since nobody even knew her name or could go to her if she fell ill
+B Whether she might be somebody from the newspaper, who wanted to find out something about them
+C Whether she belonged to another Church already, whose Pastor would have to be asked beforehand
+D Whether the answer ought to come from the Media team, because the message had arrived with them
+
+3 C What does Paul say of himself to the Colossians (Colossians 2:5)?
+A That he will send them a longer letter before the winter
+B That he has heard nothing of them since he left their city
+C That he is absent in the flesh, yet with them in the spirit
+D That those who read his letter aloud have no need of his coming
+
+4 B Why does John put down ink and pen at the end of his third letter (3 John 13-14)?
+A He fears that the letter could fall into the wrong hands
+B He trusts to see Gaius shortly, and to speak face to face
+C He has nothing more to say about the brother Demetrius
+D He is by now too old and too weak to go on writing by himself
+
+5 D What did Paul do when he could no longer bear the distance to the Thessalonians?
+A He wrote them a second letter, which was longer than the first
+B He had his first letter read aloud to them on every Lord's day
+C He asked the Churches nearby to write to them in his own name
+D He sent Timothy to them, to establish them and to comfort them
+
+6 C What is the purpose of our coming together according to Hebrews 10:24-25?
+A To hear the teacher of the Church, and then to go home again with more knowledge than before
+B To show those who are outside how many of us there are, and how well we can sing together
+C To consider one another, to provoke unto love and to good works, and to exhort one another
+D To keep the day holy, so that nobody can say of us that we have forgotten the Sabbath day
+
+7 A Which six doors did Station Road find among its listeners?
+A Near and able, near and not able, gone away near a Church, out of reach, at home elsewhere, not free to say
+B Members, visitors, children, the sick, other Pastors, and people who only want to criticise the Church
+C Young, old, married, single, believers, and people who have not yet made up their mind about Christ
+D Faithful, half-hearted, curious, tired, angry, and those who have switched it on by mistake on a Sunday
+
+8 A What did Mr. Abel need, as the Pastor put it?
+A A ramp, where the house had given him a stream
+B A new telephone, since his old one was broken
+C A younger tailor, who would take over his shop
+D A louder sound, because he could hardly hear it
+
+9 D Which line did the council draw in week 475?
+A The stream belongs to Finance, and the letters to the office
+B Whoever is at the sound desk answers the messages as well
+C Everything that comes from a distance belongs to the Pastor
+D The wire belongs to Media, and the people belong to Care
+
+10 B Within what time does every line that arrives get an answer, according to page 25?
+A Within one hour, from whoever sees it first
+B Within two days, from a person with a name
+C Within one week, after the council has met
+D Within a month, in the Pastor's own circular
+
+11 A What did Paul write for Phebe, when she went to another city (Romans 16:1-2)?
+A A commendation, asking the saints there to receive her and to assist her
+B A warning, asking her to have nothing to do with the Church in that city
+C A receipt for the gifts which she was to carry to the poor in Jerusalem
+D An order, by which she was to take over the leadership of that Church
+
+12 A What new line has stood on the council's page since then, and was dearest to the Pastor?
+A People far away who have found a table
+B People who have listened to the very end
+C People who have given something from afar
+D People who have sent the link to a friend
+
+13 B True or false: "He listens online now" is an explanation with which the visiting team may close the matter.
+A True
+B False
+
+14 A True or false: Somebody who wishes to listen without giving a name may do so, and nobody traces who it is.
+A True
+B False
+
+15 A True or false: At Station Road two people see every message, and nobody answers alone from a private telephone.
+A True
+B False
+
+16 B* A man who lives four streets away and is in good health says to you, "I'm with you online, Pastor. It's the same thing." What do you say?
+A "Then please send your offering online as well, and write a comment each week, so that we can see that you have been there with us"
+B "I'm glad that you listen. I miss you. Your seat is empty, and somebody needs you beside them. Will you come on Sunday? I'll fetch you"
+C "Whoever does not come is no longer a member. You have until the end of the month to think about it, and then we'll strike you off"
+D "That's quite all right. The main thing is that you hear the Word, and where you are sitting while you hear it makes no difference"
+
+17 C* A student from your Church has moved to a city in which there are several good Churches, and goes on listening to you every Sunday. What do you do?
+A Tell her to stay with you alone, since she could be taught something wrong in a strange Church
+B Leave her in peace, because a grown-up person has to know for herself where she wants to go
+C Help her to find a Church near her, write a letter for her, and stay in touch until she has people there
+D Ask her to gather other students in her room, so that in time a branch of your own Church comes into being there
+
+18 A* Under the recording of a sermon somebody writes at eleven at night, "I can't go on any more." You are the one who sees it. What is right?
+A Answer at once by name, ask plainly about danger, have the second one ring the Pastor, and stay until help is there
+B Write down a comforting Bible verse, and put the matter on the list for the letter table on Tuesday afternoon
+C Delete the line quickly, so that nobody else reads it and comes to have the same thoughts on a night like this
+D Ask everybody else who is reading it to write something kind underneath, so that the person does not feel alone
+
+19 D* A couple abroad who have never been to you want to become members "from afar". There is a sound Church twenty minutes from them. What do you propose?
+A That they are entered at once, for your membership register ought to show how far the work of God now reaches
+B That they wait for a year, and then give you a report of how many of your sermons they have listened to by then
+C That they start paying their tithe to you, and that membership then follows by itself at the end of the year
+D That you introduce them there, pray for them, and remain their friends, and that they belong where they can be known
+
+20 B* Your online service has become so good that some healthy people no longer get up for it. Somebody proposes switching it off altogether. What is the wiser way?
+A Switch it off without notice, so that everybody who wishes to hear a sermon has to get up again
+B Keep it for those who cannot come, say aloud that it is a door, and go and fetch those who could
+C Make it even better, since a Church has to go where its people are, and these are at home in their beds
+D Charge something for it, so that only those go on using it to whom it is really worth something
+
+21 B* A boy of twelve has written to your Church's page, "My dad mustn't know that I'm writing to you." What happens now?
+A The youngest on the team writes back to him, as a boy like this will trust somebody of his own age
+B Nobody chats with him privately; Keziah hears of it on the same day, and she settles how it goes on
+C You answer that children may not write here, and delete his message for the sake of his father
+D You promise him that nobody will ever hear of it, so that he will have the courage to go on writing
+
+22 D* At your Church the one who does the sound has also been answering the messages until now. He says, "I can manage it." In the folder lie letters from last May. What do you do?
+A Give him a second telephone, so that he can do both things at once during the service on a Sunday
+B Delete the old letters, for after all these months nobody is still waiting to get an answer to them
+C Tell the whole Church about it on Sunday, so that he will be more careful with letters from now on
+D Thank him, give the letters to people from Care, and see that the old ones are answered with an apology
+
+23 B* An old sister has been listening from her bed for two years. Your team says, "She's well looked after, she's got the stream." What is missing?
+A A bigger screen and a better loudspeaker, so that she can feel, although she is lying there, as if she were in the hall among all the others
+B Somebody who goes to her, sits with her, sings with her, and brings her greetings and, as your Pastor orders it, the Bread and the Cup
+C A way for her to give her offering from her bed, so that she need not feel that she is only receiving and can never give anything
+D An entry in the register, so that her name is counted together with those of the people who were in the hall on that same Sunday
+
+24 B* In your village hardly anybody has data, and many have only a simple telephone. You want to reach those who are ill. What is a good first step?
+A Film the service with several cameras all the same, so that you will be ready when the village is connected
+B A loudspeaker at the bed by a call, a short voice message, or somebody who tells the sermon again on Monday
+C Wait with it until the young people have got better telephones, for before that it will only disappoint them
+D Ask the ill to rent a telephone for Sundays, and to share the cost of the data among themselves every month
+
+@group: Handout 51
+@scenarios: 2
+@take: 7
+
+25 B Why could the letter table not write a single letter on the Tuesday of week 476?
+A Salome had forgotten the password, and Kalu was on his way to the village of Kirani
+B Everything opened only on Efosa's telephone, and he was at home after having a tooth out
+C The electricity had failed in the low house, and there was no paper left in the cupboard
+D The council had forbidden them to write until page twenty-five had been approved by all
+
+26 A What does Isaiah's farmer do with the fitches and the cummin (Isaiah 28:27)?
+A He beats them out with a staff and a rod, and not with the heavy threshing instrument
+B He sows them only in the year after the wheat, when the field has had its time of rest
+C He threshes them together with the wheat, so that nothing is lost on the threshing floor
+D He gives them to the poor, because it is not worth his while to thresh such small seed
+
+27 B Why did David put off Saul's armour (1 Samuel 17:39)?
+A It was made of brass
+B He had not proved it
+C Saul asked for it back
+D His brothers laughed
+
+28 B What does the handout mean when it warns us not to burn incense to the net (Habakkuk 1:16)?
+A Spending more on tools than the Church has got
+B Honouring a tool as if it had given us the catch
+C Using a tool that belongs to unbelieving people
+D Praying over a tool before one begins to use it
+
+29 B What never stands on a Key Page?
+A The name of the one who holds the key
+B A password, a code or a secret number
+C The day when it was last tried out
+D The place where the envelope lies
+
+30 D Which question comes first on the Tool Page?
+A What does it cost in the first year, all told?
+B Which of the other Churches are using it already?
+C Who in the team would most like to have it now?
+D What work has to be done, without naming a tool?
+
+31 B Who are "the Four" to whom one shows a tool before deciding?
+A The Pastor, the head of finance, the head of media, and the lawyer who looks after the Church
+B The oldest, the busiest, the one who reads slowly, and the one with the cheapest telephone
+C The youngest, the quickest, the one who knows about computers, and the one who will pay for it
+D The four directors, who sit in the council and know best what is good for the whole Church
+
+32 A What had become of the expensive program at the Harbour Church after eleven months?
+A Four people were using it, and one of them kept a notebook underneath
+B All the seven areas used it, but the costs had doubled in the meantime
+C It had been stolen, together with the names of everybody in the house
+D Nobody was able to open it, because the key had been lost in a move
+
+33 D What is the "twin" of a tool in the Tool Register?
+A The second person, who takes over the tool when the first one is on a journey or ill
+B The same program at a branch, so that both of the houses can compare their numbers
+C The older tool from before, which is kept for a year in case somebody asks for it
+D What we have in our hand for the same work when the electricity or the network fails
+
+34 C What does Ecclesiastes 10:10 say about the one who does not whet the blunt iron?
+A He shall lose his inheritance
+B He must borrow from another
+C He must put to more strength
+D He shall eat bread in sorrow
+
+35 D Mrs. Inyang says to Rhoda, "I don't doubt you." What does she doubt?
+A The page of accounts, since the sum for the robes did not come out
+B The choir, since somebody must have taken something from the envelopes
+C The bank, since it had been sending out its statements far too late
+D The arrangement, since offerings were going to a private number
+
+36 D What did Mama Talatu discover about the verse which Desmond's AI program had given him?
+A It stands in another book, and not in Chronicles
+B It was quoted from a translation that is not reliable
+C It is there, but it was spoken to one of the enemies
+D It does not exist: the chapter ends one verse earlier
+
+37 B True or false: It is enough to keep the sealed access in one safe place, as long as it is a very strong safe.
+A True
+B False
+
+38 A True or false: Somebody who once took Church money may serve again elsewhere, but never holds a key to money again, not even a digital one.
+A True
+B False
+
+39 A True or false: A rota on a sheet of paper on the door is a proper tool, and if it serves, it may simply stay there.
+A True
+B False
+
+40 C* You would like a second key to your Church's page. The brother who has looked after it alone for years asks, hurt, "Don't you trust me?" What do you answer?
+A "It isn't about you at all. The council has decided it, so please hand everything over by Friday"
+B "Trust is good, but after all one hears about other Churches, I'd sooner be on the safe side"
+C "If I didn't trust you, I'd have come for the key. I've come to give you somebody. Whom could you teach?"
+D "You're right, forgive me. Let's leave it as it is, as long as nothing has gone wrong with it"
+
+41 A* A salesman is offering your Church an all-in-one program. The price holds only until Friday, and three years are to be paid in advance. What do you do?
+A Let Friday go by, fill in the Tool Page with those who do the work, and perhaps try something small for six weeks
+B Sign on Thursday, since a good steward does not let such a saving for the house of God pass him by unused
+C Sign for one year only, and see to it afterwards that all the teams get used to it, whether they like it or not
+D Ask the other Churches in the town whether they have bought it, and if most of them have, then buy it as well
+
+42 B* Your new visiting list is hardly being used. Seven out of nine have entered nothing. What is the best next step?
+A Write a serious reminder in the group, and name those who have not entered anything up to this point
+B Sit down beside each of the seven, let them show you how they do it, and mend what gets in their way
+C Put the list away again, since it has been shown that the team is not ready for something modern
+D Enter everything yourself from now on, since it will at least be right and complete in that case
+
+43 D* You want to send a list with names and prayer requests into an AI program so that it will put them in order. What holds?
+A It may go in if you delete it afterwards, and tell the program that everything in it is strictly confidential
+B It may go in if only first names stand in it, since nobody can tell from those who is meant by the requests
+C It may go in if the people are in your own Church, since they agreed to everything when they became members
+D It does not go in; you do not know where it goes, and the requests were entrusted to you and to nobody else
+
+44 C* A young preacher has an AI program write his sermons, and tells you so honestly. What is the best way?
+A Take him off the preaching list for good, since he has deceived the Church with words that were not his own
+B Let him go on, as long as the sermons are sound, for it is not important where good words really come from
+C Thank him for the truth, lighten his load, and sit with him over the text and ask what God has said to him in it
+D Ask him to announce it before every sermon, and then leave it to the people whether they want to listen
+
+45 A* Your Church's page was opened years ago with the private number of a brother who has now left in anger. What do you do first?
+A The Pastor, or somebody he respects, goes to him in peace, thanks him for the years, and asks for it
+B Write on all the other pages that he has stolen something from the Church, so that he gives in
+C Let somebody who is good at it try out passwords, until you have got into the page once more
+D Open a new page quickly, and say nothing to anybody about the old one or about why it was done
+
+46 A* The account number for offerings is to be changed. Somebody in the team wants to send the new one to everybody by message, tonight. What is right?
+A No message: the Pastor says it himself on two Sundays, and it stands on the wall and on the Church's own page
+B Send it, but with the Church's sign on it and the Pastor's picture, so that everybody can see that it is real
+C Send it only to those who give regularly, so that it does not fall into the hands of any strangers outside
+D Send it first to the leaders, who then pass it on by telephone to everybody they have in their own groups
+
+47 C* The faithful secretary of many years keeps the only register in her head and in one exercise book, and wants no second. How does your Pastor begin?
+A He takes the exercise book home for a weekend, has it copied, and gives it back without a word about it
+B He waits until she retires, since one does not trouble somebody who has been serving for so long a time
+C He tells her with examples what the house owes her, and asks her to teach somebody whom she may choose
+D He explains the law on people's data to her, and sets her a day by which the book has to be handed over
+
+48 C* In your area the electricity fails almost every Sunday. What belongs in your plan for children, names and offerings?
+A A bigger battery, and the instruction to put off the service whenever the battery should be empty too
+B The decision to do without any lists, since people used to live without them in former times as well
+C A twin on paper for each of them, and one Sunday a year on which everybody practises without any plug
+D A program that runs on the telephones of all the helpers, so that at least one of them will still work
+
+@group: Handout 52
+@scenarios: 3
+@take: 8
+
+49 B Which four things can be stolen from a Church today, according to the handout?
+A Its money, its building, its members and its instruments
+B Its name, its people's faces, their lists and its story
+C Its songs, its sermons, its branches and its young people
+D Its peace, its time, its workers and its place in the town
+
+50 C By what did Leah notice that the message was not from the Pastor?
+A He had never yet written to her on a Tuesday
+B There was a mistake in the spelling of her name
+C He never says "beloved"; that is Nanfa's word
+D She could hear a strange train in the background
+
+51 C What is Paul's own greeting by hand in every epistle (2 Thessalonians 3:17)?
+A An apology, because the scribe had again made so many mistakes in it
+B A blessing, which only those who had given to him were to receive
+C A token, by which they could tell a letter of his from a false one
+D A seal, which the Roman governor required on every letter abroad
+
+52 A What had Isaac noticed, and yet went on (Genesis 27:22)?
+A The voice was Jacob's, but the hands were the hands of Esau
+B The meat did not taste as it did when Esau had prepared it
+C The clothes were those of Esau, but they were far too large
+D The door had been opened by his wife, and not by his own son
+
+53 C What is the last sentence on the wall, which takes the tool out of the deceiver's hand?
+A "Whoever sends money without asking must bear the loss alone"
+B "Only the head of finance may ask you for money by telephone"
+C "I'll never be angry with you for asking whether it was me"
+D "Every message from me will begin with a verse from the Psalms"
+
+54 B What did Shem and Japheth do when their father lay uncovered (Genesis 9:23)?
+A They called all the others together, and wept over it
+B They went backward with a garment, and did not look
+C They woke their father, and put it to him in private
+D They shut the tent, and told nobody until the morning
+
+55 A Which five parts belong to a full yes to a picture?
+A May I, where to, with what words, for how long, and how you can take it back
+B Name, age, address, signature, and the name of the person who took the picture
+C Who pays, who prints it, who keeps it, who sells it, and who gets a copy of it
+D Before the service, after it, at home, in the group, and in front of a witness
+
+56 B Which room of the house holds what somebody has confessed, and everything from Keziah?
+A The chamber, to which the two who keep the books go
+B The chest, with one key and a second one sealed
+C The front room, where the team's own lists are lying
+D The yard, since truth has nothing to be afraid of
+
+57 D Why was little harm done when Timi's telephone was stolen?
+A The thief could not read the language, and threw the telephone away again behind the market
+B Timi had noticed it immediately, and had caught the thief before he could look at anything
+C The Church had bought an insurance in February, which pays for the loss of every telephone in the house
+D Nothing about illness, giving or quarrels stood in the list, and the second shut it off at once
+
+58 D How did Nehemiah deal with the four messages that called him to the plain of Ono (Nehemiah 6:2-4)?
+A He sent a stronger answer each time, until they were silent
+B He met them at the wall, so that everybody could listen
+C He let the prophets answer, and kept away from it himself
+D He gave the same answer every time, and did not come down
+
+59 A Why does Station Road always say, "whether there is anything to say or not"?
+A Otherwise its silence in one case would tell everybody that there is something in it
+B Otherwise the newspaper could say that the Church is not interested in the children
+C Because the lawyer has written the sentence, and nobody is allowed to change it
+D Because it is meant to sound like the sentence of a large and important institution
+
+60 D To whom may the words, the tune, the setting and the recording of one song belong?
+A Always to the one who wrote the words, whoever has sung or recorded it later on
+B To nobody any more, as soon as the song has been sung in any Church on a Sunday
+C To the Church which sent it out first, as long as it names the writer underneath
+D To four different people, so that a permission for one may not cover the others
+
+61 B True or false: When members see an attack on their Church online, they help best by all writing something kind beneath it at once.
+A True
+B False
+
+62 A True or false: If a child does not want to be in a picture, then the child's no counts, even where the parents have said yes.
+A True
+B False
+
+63 A True or false: Whoever tells at once that a list has been lost is thanked, and not scolded.
+A True
+B False
+
+64 C* An old brother tells you that he has sent money because "the Pastor" asked him to by telephone. It was an hour ago. What do you do first?
+A Explain to him how one recognises such messages, so that it does not happen to him again in the coming weeks
+B Ring the number in the message, and tell the man plainly that he has robbed an old man and that you know it
+C Ring the bank or the company through which it went, and ask them to stop it, and then see to him and tell the Pastor
+D Collect money in the council, so that he gets it back before his children find out anything about the matter
+
+65 B* Your telephone rings. It is your Pastor's voice: he is in difficulties, he needs money within the hour, and you are to tell nobody. What do you do?
+A Ask him something which only he can know, and send it if he answers rightly
+B Hang up, and ring your Pastor on the number that you have had for years
+C Send half of it now, and bring him the other half in person this evening
+D Ring back on the number that is shown, in order to hear the voice again
+
+66 D* Your media team has made a wonderful picture of a weeping woman who is kneeling in front. They would like to show it. What do you say?
+A "Show it, but without her name, since nobody will recognise her when her hands are before her face"
+B "Show it only in the evening, and ask her next Sunday whether she was pleased about the picture"
+C "Keep it for the annual report, where only those people will see it who support us with their gifts"
+D "Delete it, please. That was between her and God. Our camera looks at the floor when somebody kneels"
+
+67 C* You have left the list of the sick on a bus. It is ten at night, and you are ashamed. What is right?
+A Look for it on your own first, and say something only if it has not turned up in a week's time
+B Write in the group that somebody seems to have lost a list, without saying that it was you
+C Tell the one named on the First Hour Page tonight, so that those whom it concerns can be rung
+D Say nothing, because whoever finds a list of sick people will surely just throw it away
+
+68 C* Under a picture of your Church somebody writes, "One of your leaders hurt my sister, and you all looked away." What is the first answer?
+A "That's a serious accusation. Please give us names, days and proof here, so that everyone can judge it fairly"
+B "We've got wonderful leaders here, and we ask everybody who loves this Church to say so now beneath this line"
+C "We've read this, and it matters. May we ring you?", and in the same hour the Pastor and the safeguarding lead know
+D No answer at all, since whoever has something against a leader has to come with two or three witnesses first
+
+69 B* Somebody writes on your page, "Your loudspeakers were on until eleven last night. There's a baby living here." It is true. What do you do?
+A Delete it, since matters of this sort do not belong on the page of a Church for all to see
+B Thank them, say in the same place that it was wrong and what you are changing, and then do it
+C Answer that one really ought to be glad when a town still has people who are praising God in the night
+D Ask the members to write below it how much they enjoyed the evening and the songs there
+
+70 A* A friendly stranger asks your letter table when the Pastor is travelling, and for a list of all leaders, "to pray for them". What do you answer?
+A "How good of you. Please pray for the Pastor and for those who serve; the Lord knows their names"
+B "Here is the list, and the Pastor is away from the tenth to the twentieth of the coming month"
+C "We know this trick. We've already passed on your name and your number to the police station"
+D "Please write to each leader himself. You'll find all of their private numbers on our page"
+
+71 A* A charity of your Church gives food to families. Somebody would like to film it, "so that people give more". What holds?
+A No face of a hungry person is shown beside our name; one can show the sacks, the hands and the truth in words
+B It is allowed if the families are paid for it, for then they too have some benefit from being filmed
+C It is allowed if the children are smiling, because then it is a cheerful picture and shames nobody
+D It is allowed if the Pastor is seen on it as well, since it is then clear in whose name it is given
+
+72 C* Your choir loves a new song. Nobody knows who wrote it. On Sunday the stream is to go out. What is the honest way?
+A Sing it and send it out, for it praises God, and no Christian can have anything against being sung in a Church
+B Change one line of the words, so that it becomes a new song, and then it can go out under the name of the choir
+C Find out whose it is and ask; until then, leave it out of the stream, and have the law in your country explained to you
+D Write beneath the stream that you mean no harm, and that whoever owns the song is welcome to get in touch
+
+@group: Handout 53
+@scenarios: 2
+@take: 7
+
+73 D What did Festus confess to the Pastor after about four hundred sermons?
+A He had switched the sound down whenever he did not agree with him
+B He had decided to look for a Church where the sound desk was better
+C He had copied all of them, and given them to a friend in another town
+D He knew the peaks, but could not say what any of them had been about
+
+74 A Who is the first person of whom Scripture says that God has filled him with the Spirit of God?
+A Bezaleel, a craftsman who worked in gold, silver, brass, stone and timber
+B Aaron, the high priest, when he put on the garments of glory and beauty
+C Joshua, when Moses had laid his hands upon him before all the people
+D Samuel, when the Lord called him by name beside the lamp in the temple
+
+75 C What had God given to Bezaleel and Aholiab besides their skill (Exodus 35:34)?
+A That they may rest
+B That they may judge
+C That they may teach
+D That they may travel
+
+76 B Why did Chenaniah instruct about the song (1 Chronicles 15:22)?
+A "Because he was the eldest"
+B "Because he was skilful"
+C "Because he had asked for it"
+D "Because he was of Judah"
+
+77 D Which two little words carry Solomon's agreement with the man from Tyre?
+A He works "for" the king, on what is "found by him"
+B He works "before" the priests, as "seems good" to him
+C He works "without" wages, until all is "made ready"
+D He works "with" our people, at what is "put to him"
+
+78 A Which four hands did Station Road find in its digital work?
+A The words, the wire, the welcome, and the keys and tools
+B The camera, the sound, the lights, and the songs and slides
+C The Pastor, the council, the branches, and the young people
+D The morning, the noon, the evening, and the night and watch
+
+79 C With whom does safety stand, and how?
+A With Efosa, who looks through the pictures once a month with Festus
+B With Nanfa, because the children's songs belong to Sunday Services
+C With Keziah, who has a line of her own and can stop any picture
+D With each leader alone, since each of them knows their own people best
+
+80 D What lies in the yellow basket?
+A What goes out at once: times, places, the verse for the day, and pictures of chairs and flowers
+B What only the Pastor settles: a death, discipline, politics, and anything that is in his name
+C What is thrown away: pictures that are out of focus, and news from any of the other branches
+D What has to sleep for a night: faces, stories, answers to criticism, anything from an AI program
+
+81 D What did the Pastor say about Prisca's picture of a hall full of light and people?
+A "It's sinful. Delete it at once"
+B "Show it, but only to members"
+C "It's fine. God sees our heart"
+D "It's beautiful. But it isn't us"
+
+82 A What does Efosa ask his team at the cable box after the service?
+A "What was it about?"
+B "How many were there?"
+C "Who came in late?"
+D "How was the sound?"
+
+83 D How does Station Road deal with reading ugly comments?
+A The youngest do it in turn, because they are used to this kind of language and it does not trouble them
+B The Pastor reads all of them by himself in the evening, so that nobody else has to be burdened with it
+C A program answers them during the night, and in the morning somebody looks at what it has written
+D Two together, for half an hour at most, at a table and in the light, and then somebody asks how they are
+
+84 C What had the old stationmaster once said to Leah when she was nineteen?
+A "The last train has gone"
+B "Never look back again"
+C "The line goes both ways"
+D "Write when you arrive"
+
+85 B True or false: The leader of a media team ought to be the person in the Church who knows most about technology.
+A True
+B False
+
+86 A True or false: At Station Road nobody sits behind the glass in both services on the same Sunday.
+A True
+B False
+
+87 A True or false: A branch which would sooner keep to its board beside the door need not have a page on the internet.
+A True
+B False
+
+88 D* A young man from your team wants the Church to grow, and proposes buying ten thousand followers. What do you answer?
+A "Let's begin with a thousand, so that it isn't noticed, and see whether more people come at Easter"
+B "Good, but the money for it has to come from you, since the Church can't spend its offerings on that"
+C "Ask the other Churches first. If they've done it as well, then we'd only fall behind without it"
+D "People who don't exist are a picture of a full hall. Let's see whether every real letter has been answered"
+
+89 B* Your page has announced a death with the wrong name. The young woman who wrote it, alone and late at night, wants to give up everything. What do you do?
+A Accept it, because somebody who makes such a mistake with the dead is not suited to a work that the whole town can see
+B Go to the family, put it right in the same place, mend the arrangement, and give her something small to do that same day
+C Write beneath it who made the mistake, so that the family knows that it was not the Church as a whole that had done it
+D Say nothing to the family, as perhaps they have not seen it, and let her take a few months off until she has forgotten it
+
+90 B* Your best technician never hears a sermon. He says, "Nobody else can do it." What is the first step?
+A Record the sermons for him, so that he can listen to them at home in the evening, when he has finished his work
+B Let him teach somebody, and give him a seat in the row for one service every Sunday, even if it hums at first
+C Praise him from the front every month, so that he notices how much the whole Church values what he does for it
+D Ask him to pray more, because whoever has a right heart can hear the Word of God behind the glass as well as in front
+
+91 D* You want to bring in a paid professional for the sound at your anniversary. He does not belong to any Church. What belongs in the agreement?
+A He takes over everything for that week, including the choice of the songs, as he knows what people like
+B He works without pay, because he can count it as a gift, and his name will be read aloud from the front
+C He must promise to come to the services from now on, or else the Church will not pay him the second half
+D He works with two of our people beside him, on what we set for him, and is paid properly and on the day
+
+92 C* Each of your five branches has a page of its own, and one of them has posted something foolish. Somebody wants to close all of them. What is wiser?
+A Close them all, and let everything come from the centre, so that nothing foolish can ever be said there again
+B Close only this one, as a warning, and let the other four go on in the same way as they have done up to now
+C Settle what is common (the name, the keys, the standard), and leave free how each one speaks with its neighbours
+D Let all of them go on, since each branch answers before God for its own words and nobody else has to look at it
+
+93 A* Somebody in your team has prepared a greeting in the Pastor's name for a national feast. It is good, and it is already late. What do you do?
+A It goes into the red basket, and it waits for the Pastor, even if it goes out a day later
+B Send it, since he would certainly say yes to it, and tell him about it on the next day
+C Send it with "the leadership" beneath it in place of his name, so that it is not wrong
+D Let two pairs of eyes read it aloud, and if both of them like it, then it can go out
+
+94 A* Once a month you look at part of the last stream with your team. Somebody says, "That was terrible." How do you lead the talk on?
+A "Say it in three sentences: this helped me, here I got lost, could we try ...?", and nobody defends himself
+B "Let's not speak about mistakes here. We're doing it for the Lord, and He looks at the heart alone"
+C "Whoever did it, please stand up and explain it to us, so that we can learn something from it"
+D "Give each part a mark from one to ten, and then we'll see who has to practise before next Sunday"
+
+95 D* Your sound man of eleven years says in passing, "I don't know any more whether I believe it," and laughs. Your family is waiting in the car. What do you do?
+A Laugh along with him, since he would hardly have said it like that if he had really meant it, and ring him next week
+B Tell him that somebody who does not believe cannot serve, and ask him to hand in his key before he goes home today
+C Pray with him quickly, and ask him to do the sound next Sunday all the same, because there is nobody else who can do it
+D Let the family know, sit down with him and listen, and give him a seat and somebody beside him in place of the job
+
+96 C* It is the end of a great feast, and your stream is still running. In the yard the table is laid. What does the last word to those far away say?
+A That the stream stays on until the last one has gone, so that everybody has the feeling of sitting with us at the meal
+B That they may now send their gifts, so that there will be a meal like this one again at the feast in the coming year
+C That we are switching off now because we wish them to come, or to look for a table near them, and will help them to find it
+D That it was the most beautiful service which there has ever been, and that they have missed something which will not come again

@@ -1,0 +1,580 @@
+# CHL 239 quiz bank, from the Google Doc "CWA CHL 239 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 44
+@scenarios: 2
+@take: 5
+
+1 B Where had the two different pages about the hall come from, after the fire?
+A From the constitution of the Church, which the lawyer had kept in his safe
+B From people's drawers at home, out of which the library had been typed anew
+C From the neighbouring Church, which had lent them its own rules with its tent
+D From the council, which had approved two rules on two different Thursdays
+
+2 A What did Moses do first when the five daughters of Zelophehad stood before him (Numbers 27:5)?
+A He brought their cause before the LORD
+B He sent them back to their father's tents
+C He asked the other families to vote on it
+D He gave them land, and told nobody of it
+
+3 C What became of David's decision about those who stayed with the baggage (1 Samuel 30:25)?
+A A favour to his friends, which was forgotten again very soon
+B A song that was sung whenever the army had won a victory
+C A statute and an ordinance for Israel from that day forward
+D A quarrel that divided his four hundred men for many years
+
+4 C Which question helps one to tell a policy from a procedure?
+A If we wrote it down today, would it fill more than a single page, or would it be shorter than that?
+B If the head of the department were away, would anybody still remember who had thought of it first?
+C If we did it differently tomorrow, would somebody be unprotected, or would it only be unfamiliar?
+D If a visitor read it, would he find it well written, or would he think that it sounds too strict?
+
+5 D What lies on the middle one of the three shelves?
+A What God has commanded in plain words in Holy Scripture
+B What each brother and sister may settle with God alone
+C What has not been decided yet, and still waits for Terfa
+D What we have agreed on here, so that we can live together
+
+6 A Who approves a policy at Station Road, and for whom does it hold?
+A The Pastor, after counsel; and it holds for him as well
+B The council, by a vote; and the Pastor has one vote in it
+C The one who wrote it; and it holds for his own area only
+D Whoever leads the office; and it holds for all the workers
+
+7 D What are the four marks of an exception that is not a favour?
+A A good friend, a good reason, a good mood, and a promise
+B A large gift, two witnesses, a prayer, and a shake of hands
+C A vote, a letter from a lawyer, a fee, and a public notice
+D A name under it, a reason, an end, and a line in the book
+
+8 C How did they read the Law in the days of Ezra (Nehemiah 8:8)?
+A Quickly, so that the children and the old might not grow tired
+B In secret, to the princes and the priests, behind closed doors
+C Distinctly, and gave the sense, and caused them to understand
+D Once only, and then they nailed it up beside the water gate
+
+9 A True or false: The letter from Jerusalem in Acts 15 laid on the Churches "no greater burden than these necessary things".
+A True
+B False
+
+10 B True or false: A rule that has been left undecided does no harm, since nobody can break it.
+A True
+B False
+
+11 C* Kalu has finished a draft about the use of the bus, and would like to hang it up at once so that people can get used to it. What do you advise?
+A Hang it up without a date on it, so that nobody can say later on that it was not yet in force at that time
+B Hang it up now, for people will surely tell us themselves if there is anything on it that they do not like
+C Write DRAFT across it, try it on three real cases, and hang nothing up until the Pastor has approved it
+D Send it to all the drivers, and let it hold for them already, while the council is still thinking about it
+
+12 A* A business man offers a large gift for the new hall, and asks in the same breath whether his party may go on until midnight on a Saturday. What do you say?
+A Untie the two: the hall closes for him as for everybody, and we thank you for the gift with or without a party
+B Agree to it for this one time, because a gift as large as that will help everybody who comes after him
+C Say that the hall is not free on that day, so that one need not speak with him about the rule at all
+D Take the gift first, and tell him only afterwards that the hall has to be handed back at three o'clock
+
+13 D* The singers have a rule that whoever misses three rehearsals does not sing on Sunday. It hits a mother whose child was in hospital. What is right?
+A Keep to the rule this time, because otherwise everybody else will come with a sick child from the next week on
+B Let her sing, and ask her not to mention it to anybody, so that the others do not feel that they are treated unfairly
+C Do away with the rule from today on, for a rule that hits a good person has shown that no rules are needed at all
+D Go to her first, let the exception be granted and written down, and then ask whether the page still does what it is for
+
+14 C* An older brother is hurt because the use of the bus is to be written down. "Now you treat us like thieves," he says. What do you do?
+A Tell him that the matter has been decided, and that he will soon become used to the page
+B Leave him out of it, and have it written by people who have never driven the bus before
+C Tell him that it is for whoever gets the key after him, and ask him to help you write it
+D Drop the whole plan, because peace with an older brother matters more than any page
+
+15 D* You find two pages in the cupboard which say different things about who may borrow chairs. Both bear the lettering of your Church. What do you do?
+A Keep the page that you like better, and throw the other one away before anybody else can come across it
+B Leave both of them where they are, for each of them was surely right at the time when it was written
+C Show them to everybody in the group, and let the one that gets the most support be the valid one
+D Take both of them to the one who looks after it, so that one answer is settled and the other is withdrawn
+
+16 C* A new page has been approved. You have ten minutes with the men at the gate before the Church hears of it on Sunday. How do you use them?
+A Have them sign at once that from now on they alone answer for every mistake
+B Read the page to them as fast as you can, so that all of it has been said once
+C Play through two cases with them: "What do you say when somebody comes who ...?"
+D Ask them to keep it quiet, and to find out on Sunday what the others say
+
+@group: Handout 45
+@scenarios: 1
+@take: 5
+
+17 B Why does Paul write to Timothy about how one ought to behave in the house of God (1 Timothy 3:14-15)?
+A Because he does not intend ever to come back to Ephesus to see him again
+B Because he may tarry long, and Timothy is to know it while he is not there
+C Because Timothy had asked him for a long list with all the rules in Israel
+D Because the elders in that city had written a letter to complain about him
+
+18 D What did Mrs. Inyang want to hear from each one about the card that he had brought out of the fire?
+A How many pages it would have, and who was to type them
+B Which other Church already has a good page of that kind
+C Who had been to blame for it that there was no rule yet
+D Not a big word but a day on which that rule was needed
+
+19 C What does "a just weight is his delight" (Proverbs 11:1) teach us for the money of a house?
+A God blesses each house that owns an exact pair of scales
+B God wants the Church to give exactly as much as it receives
+C God looks at the scales, and honest dealing gives Him joy
+D God does not look at money, but only at the songs we sing
+
+20 D What is the heart of the page on money?
+A Whoever gives the most may also say what it is used for
+B The treasurer alone knows what comes in and goes out
+C Everybody may see who has given how much in the year
+D Nobody is alone with it, and nobody says yes to himself
+
+21 D How did the stranger on the telephone know on which ward the boy had been?
+A Somebody in the hospital had sold him the whole file for some money
+B The mother had told it herself to a journalist on the following day
+C Timi had read the list aloud in the service so that all could pray
+D A picture of a list of names had been passed on from group to group
+
+22 C What does one say at Station Road when somebody asks for a sister's telephone number?
+A "Here it is, but please tell nobody"
+B "Ask in the group, she's sure to see it"
+C "I'll ring her, and give her yours"
+D "We have no numbers of anybody here"
+
+23 A Where does the third door for a complaint lead?
+A To somebody named who stands outside the line of the one it is about
+B To the same leader once more, but this time with a letter in your hand
+C To the whole Church, which hears both of them on the following Sunday
+D To the newspaper, if nobody has given an answer within one month
+
+24 A What does Deuteronomy 1:17 ask of those who have to judge a cause?
+A To hear the small as well as the great, and not to be afraid of man
+B To hear the great first, since they have the larger matters to settle
+C To send the stranger home, and hear only those who are of the people
+D To settle everything alone, and to trouble nobody above them with it
+
+25 B True or false: Somebody who has been harmed has to speak alone with the one who harmed them first, before anybody else may hear of it.
+A True
+B False
+
+26 A True or false: A list of names and telephone numbers that has done its work, such as the one for a bus, is to be destroyed.
+A True
+B False
+
+27 C* A helper takes a picture of the visiting list on her telephone, "so that I have it with me". What do you do?
+A Let it pass, since she means well, and the list will be out of date soon
+B Ask her to send it to the others as well, so that all have the same list
+C Ask her to delete it, give her the one name that she needs, and tell her why
+D Take her telephone away from her, and read through her other pictures
+
+28 A* A brother who sells insurance asks you for the list of members. The Church would get a share. What do you answer?
+A No list, not even to you; those names were not given to us for that
+B Yes, if he promises that he will ring each of them only a single time
+C Yes, if the share is used for the new hall and not for the salaries
+D Only the names of those who have been here for longer than a year
+
+29 A* Beneath the office door you find a letter without a name, which accuses a sister in the kitchen. What is right?
+A Show it to the Pastor or the one he named, look into it quietly, and ask whether people know the doors
+B Throw it away unread, because nobody needs to take notice of a letter to which no name has been put
+C Read it aloud to the kitchen team, so that whoever has written it will give himself away by his face
+D Lay it before the sister with two witnesses, and ask her to clear her name before the next Sunday
+
+30 B* A young man who has not come for a year writes, "Please delete everything you've got about me." What do you do?
+A Answer that one does not delete brothers, and ask the youth group to ring him up one after another
+B Do it, tell him when it is done and what the law makes us keep, and leave the door open for him
+C Delete his number, but leave him in all the groups, so that he still hears at least the good news
+D Write back that he first has to come to the office and explain to the leaders why he wants this
+
+31 D* On Sunday two keys of the large keyboard do not sound. You know that a leader's son had taken it to a party without asking. What do you do first?
+A Tell his father in front of the team, so that he brings up his children better in future
+B Say nothing about it, because his father is a leader and would be ashamed before everybody
+C Have it repaired at the Church's cost, and write on the sheet that it had been an accident
+D Go to the boy, and give him the chance to say it himself and to help to make it good
+
+32 B* You lead a small Church with few hands, and nothing is in writing yet. With which policies do you begin?
+A With all eight of them at once, so that nobody can say that we had forgotten anything
+B With the protection of children and with money, and with the next one when it is needed
+C With clothes and hair, because that is what the older members ask about most often
+D With none at all, for in a small Church everybody knows everybody and no harm is done
+
+@group: Handout 46
+@scenarios: 2
+@take: 5
+
+33 C Why could Jonah not say no when Godwin called to him from the wall?
+A He had signed a letter in which he had promised to work on every Saturday until Christmas
+B He was afraid of the other masons, who had all agreed already to come without any payment
+C He had been asked with the Lord's name, and nobody had said whether it was gift or work
+D He wanted to be made the leader of the building site, and hoped that the Pastor would see it
+
+34 A Which question hangs in the hut on the building site now?
+A Is this a gift, or is it work? And it is asked before, not after
+B Who has worked the longest today, and who has to do it tomorrow?
+C How many bricks can one man lay before the sun goes down again?
+D Have you prayed this morning, and have you forgiven your brother?
+
+35 C What does Jeremiah 22:13 cry woe upon?
+A Building a house with large windows and with cedar wood
+B Hiring workers from another tribe to build the temple
+C Using a neighbour's service without wages while one builds
+D Working on a wall in the days before the harvest is in
+
+36 B What was good about Laban's first sentence to Jacob, and what was missing?
+A He offered a very high wage, but Jacob did not wish to have it
+B He offered fair wages, but he did not hold to what was agreed
+C He prayed with Jacob, but forgot to show him the best pasture
+D He asked his daughters first, but did not tell them the reason
+
+37 B Which of these points to an employee rather than to a volunteer?
+A He gets his fare back when he shows the slip for the bus
+B He gets fixed wages regularly, and we decide on his hours
+C He tells us each month on which Saturdays he is able to come
+D He may stop at any time, and need not give us any reason
+
+38 D What does Deuteronomy 24:15 say about the hire of a poor man?
+A Keep it for him until the end of the year, so that he may save
+B Give it to his wife, for she knows best what the children need
+C Pay it when the harvest has been sold, and not a day sooner
+D Give it to him on his day, before the sun goes down upon it
+
+39 A When does the Pastor hear of it that somebody's work is not going well?
+A Before one speaks with him about it for a second time
+B Only when he has been dismissed and has gone home
+C On the first day on which he has come a little late
+D Never, for that is a matter for the department alone
+
+40 C What were the Levites to do after the age of fifty (Numbers 8:25-26)?
+A To leave the tabernacle for good, and to receive nothing more from what was offered there
+B To do the same work as before, until each of them had trained two younger men in his place
+C No more of the heavy service, but to minister with their brethren and keep the charge
+D To become judges in their own cities, and to come up to the tabernacle once in the year
+
+41 A True or false: Fixed payments every week for regular work may make a volunteer an employee in law, so a Church should take advice on it.
+A True
+B False
+
+42 B True or false: When the money is short, one pays the builders and the guests first, and explains to one's own staff on pay day why nothing is left.
+A True
+B False
+
+43 B* An old bricklayer comes every Saturday. He is hurt when somebody wants to give him an envelope. What do you do?
+A Put the envelope into his jacket secretly, so that he only finds it at home
+B Honour his gift: thank him, feed him well, and never again press money on him
+C Ask him not to come any more, so that Jonah does not feel ashamed beside him
+D Give him a fixed wage, for otherwise he could go to court about it one day
+
+44 A* It comes out that for years nothing was paid in for your watchman's old age. Nobody outside has noticed it. What do you do?
+A The Pastor tells him, and we go to the authority ourselves and put it right before we buy anything new
+B We begin to pay from this month on, and tell him that from now on he has one more advantage with us
+C We wait until somebody asks, since it could become expensive if an authority should hear of it now
+D We give him a gift of honour from the front, so that he is content and the matter need not be mentioned
+
+45 A* Your bookkeeper, who used to be exact, has been late twice, and there were mistakes in the figures. How do you begin?
+A "The figures came on the ninth and the eleventh. I know you differently. What's getting in your way?"
+B "This is your last warning. If it happens once more, then we'll have to look for somebody else here"
+C "Several people have complained about you, and I thought that you ought to hear it from me first"
+D "We all make mistakes, don't we?" And then one puts the figures right oneself without telling her
+
+46 B* The head of an area would like his nephew to have the post of driver. Four others have applied. What is right?
+A The nephew may not apply at all, because nobody would ever believe that he was chosen fairly for it
+B The nephew goes the same road as the others, and the uncle has no part in choosing or in leading him
+C The nephew gets it on trial, because his uncle knows him best and has put his hand in the fire for him
+D The uncle chooses, but he writes down his reasons, so that the other four can read them afterwards
+
+47 D* The night watchman is stopping, and the Pastor has chosen somebody who was once passed over. Who tells him, and when?
+A Whoever meets him first, since good news cannot travel fast enough for him
+B The council, as soon as all of its members have told their wives about it
+C Kalu, by a friendly letter, after it has been read out in the Sunday service
+D The Pastor himself, alone, and before anybody who does not need to know it
+
+48 B* A young man who was helping out of love falls from the scaffolding, and his father asks who will pay. What do you say first?
+A "He was here of his own free will, and so, sad as it is, that was at his own risk, you understand"
+B "We're with you. We'll find out tomorrow what the insurance does, and we won't leave you alone"
+C "The Church will pay you everything, whatever it costs, and I'll sign that for you this evening"
+D "Please say nothing about it to anybody, until our lawyer has had a look at the scaffolding"
+
+@group: Handout 47
+@scenarios: 2
+@take: 5
+
+49 D What was wrong with Araba's page with the eighteen green lights?
+A Somebody had changed the numbers, so that the branches would look better than they really were
+B It had been handed in too late, and by then the council had already gone home for the evening
+C It had too many colours on it, so that nobody in the council could tell them apart any longer
+D It was true, but it did not show what everybody knew: that Ferry was coming to its end
+
+50 A What do the two countings in Numbers 1 and Numbers 26 teach about a total?
+A It can stay nearly the same while one tribe is shrinking and another is growing
+B It always falls when a people has to live in the desert for as long as that
+C It is only right if the same man has counted on both occasions by himself
+D It is of no use to a leader, because God alone knows how many there are
+
+51 B What does Joab ask David when he wants the people to be numbered (2 Samuel 24:3)?
+A Who is going to pay for the scribes
+B Why the king delights in this thing
+C Whether the Levites are counted too
+D How many days it is likely to take
+
+52 B What are the six windows of the page?
+A Songs, sermons, prayers, offerings, visitors, and the weather
+B People, hands, care, protection, house and money, our word
+C Adults, youth, children, widows, strangers, and the leaders
+D Attendance, baptisms, gifts, marks, prizes, and the branches
+
+53 B Who sees the page first, before the council does?
+A The Church, on a Sunday morning
+B The Pastor, alone, on the Monday
+C The branches, each for its own part
+D The one who has the best numbers
+
+54 C What does one write into a box on the page if nobody has counted?
+A A zero, so that one sees at once that it is missing
+B The number from last month, with a small star beside it
+C "Not counted", for an empty box is not a zero
+D A good guess, as long as it is not much too high
+
+55 B When does one begin to speak of a direction?
+A When this month's number is higher than the one which was told in the last month
+B When it has gone the same way over three points, and like is compared with like
+C When the leader of the area has the feeling that something is beginning to change
+D When it has gone down once, because one cannot begin early enough to be worried
+
+56 B Where does a case of harm to a child belong, or the suspicion of one?
+A On the page, but only as a number, so that the council knows how often it has happened
+B With the safeguarding lead and the authorities, never on the page, not even as a number
+C In the line for thanks, as soon as the case has been settled, and always without a name
+D In the minutes, so that all of the seven can pray for the family during the week by name
+
+57 A True or false: When somebody puts right a number that was too high, the first word of the one who leads is "Thank you".
+A True
+B False
+
+58 A True or false: Luke writes that "about three thousand souls" were added; it is honest to say "about" when one has not counted exactly.
+A True
+B False
+
+59 D* The number of those who serve has been stable for a year. In the kitchen it has gone from 24 to 11. The head writes, "All well." What do you do?
+A Be glad that the total is right, and leave the kitchen to its head
+B Write to the head that next month the number has to be higher again
+C Read both numbers aloud in the service, so that people feel ashamed
+D Go into the kitchen, lend a hand, and ask, "Where are they all?"
+
+60 C* You are to give a figure for a conference. On ordinary Sundays there are 388 of you, and at the anniversary there were 540. What do you write?
+A "We're a Church of over five hundred, and we're still growing"
+B "At our services up to five hundred and forty people take part"
+C "On an ordinary Sunday there are just under four hundred of us"
+D "Around five hundred", for that lies between the two figures
+
+61 C* Somebody in the council would like a table with all the branches, from the largest down to the smallest, "to spur them on". What do you propose?
+A The table is hung up in every branch, but the names of the last two are covered over
+B The smallest branch gets a prize as soon as it has overtaken the one that is above it
+C Each branch is compared only with itself, and somebody travels to the one that is falling
+D The table goes only to the branch Pastors, so that they can talk it over by themselves
+
+62 A* A new member of the council asks for a list of who gives how much and who has stopped. What do you answer?
+A That stays with those who count; he can see the total, over three months and over a year
+B He may see it if he promises to speak about it with nobody except the other six
+C He may have it without the amounts, so that he sees only who has stopped giving
+D He gets it, because somebody who carries responsibility has to know everything
+
+63 A* On the page for the council it says, "Divorces in the youth choir: 1." What do you do?
+A Take it out, because everybody will know who is meant, and leave it to those who care for them
+B Leave it in, because it says no name, and the council ought to know how the families are doing
+C Write "2" instead of "1", so that nobody can tell any longer which of them is being spoken of
+D Put it under "What we do not know", and ask the choir leader to explain it to the whole council
+
+64 A* For three months an area has handed in its page late, and now it does not come at all. On the telephone you hear, "Everything's fine." What is the next step?
+A Go there without the form: "I've been missing your page, and I've been missing you"
+B Send a third reminder, this time with a copy of it to all the other heads of areas
+C Put the area down as red, and wait to see whether anybody there asks about it
+D Fill in the page yourself, so that the council does not have an empty line in it
+
+@group: Handout 48
+@scenarios: 1
+@take: 5
+
+65 A What did Solomon admit to Hiram (1 Kings 5:6)?
+A That none of his people could hew timber like the Sidonians
+B That he did not know yet for whom the house was to be built
+C That he had no wheat or oil with which he could pay for it
+D That his father had been wrong to plan such a large house
+
+66 D What does the sentence mean, "The wood may come from Lebanon. The pattern does not"?
+A A Church ought to buy its building materials abroad, and have its plans drawn up at home
+B Whoever gives the wood for a building may also say what it is to look like from the inside
+C One may take nothing from people who do not share our faith, neither wood nor good advice
+D Others may help us with their skill, but what God's house is and teaches they do not decide
+
+67 A How does the handout read Amos 3:3, "Can two walk together, except they be agreed?"
+A As questions to ask beforehand: where to, with what in our hands, and how far
+B As a proof that Christians should never walk a single step with anybody else
+C As a promise that two will always agree as long as they walk far enough
+D As a rule that two Churches have to sing the same songs on each Sunday
+
+68 D What picture lies behind the "unequal yoke" in 2 Corinthians 6:14?
+A Two oxen that are of different ages, and which belong to different farmers
+B A heavy burden that a master lays on his servant, without lifting a finger
+C A bridge across a river, on which only one cart at a time is able to cross
+D An ox and an ass fastened to one plough, which Deuteronomy 22:10 forbids
+
+69 C In which circle did the reading evenings stand?
+A The inner one, because they took place in the Church's hall
+B The middle one, because there were Gospels on the table there
+C The outer one: help in the town, with everybody of good will
+D In none of them, since the teacher did not share the faith
+
+70 C What are the four ropes that may be hanging from a gift?
+A On the roof, on the walls, on the windows, and on the doors
+B On the tax, on the bank, on the lawyer, and on the insurance
+C On the name, on the pulpit, on the people, and on the direction
+D On the past, on the present, on the future, and on eternity
+
+71 B What did the men of Israel leave out when the Gibeonites came to them (Joshua 9:14)?
+A They did not look at the bread and at the shoes
+B They asked not counsel at the mouth of the LORD
+C They did not ask from what country they had come
+D They did not swear an oath to them by their God
+
+72 A What does Paul praise about the Philippians' partnership with him (Philippians 4:15)?
+A That it was a matter of giving and receiving
+B That they never asked him for any account of it
+C That they gave more than all the others together
+D That they had sent him their own best preachers
+
+73 A True or false: A written agreement between two partners should also say how each of them can get out of it with honour.
+A True
+B False
+
+74 A True or false: When a Church helps people in need, the help is not made to depend on whether they come to its services or believe.
+A True
+B False
+
+75 C* A ministry offers you a whole roof. In the letter it asks for its name over the door, two Sundays in each quarter and your list of members. What is the right answer?
+A You accept the roof, and talk about the other points later on, once it has been put up and is paid for
+B You accept it, and give them an old list of members, on which hardly any of the numbers are still right
+C The Pastor thanks them in person and declines, and afterwards you go on speaking well of them
+D You decline by a short message, and warn the other Churches in the town about what they had asked for
+
+76 C* The youth leader of the neighbouring Church has moved away, and their Pastor asks whether he may have yours for half a year. Yours would love to go. What do you suggest?
+A Yours leads both groups from now on, for he is young, and God will give him the strength
+B Their young people simply move over to you, since it is better for them in a larger group
+C Two of their own young grown-ups stand beside yours every week, and learn how it is done
+D You say no, because each Church has to see for itself how it finds and keeps its workers
+
+77 B* An organisation is going to offer free eye tests in your hall. Five days before, it asks for the names, ages and numbers of your members. What do you do?
+A Send the list, because it is for a good purpose, and the tests cost nobody anything
+B Keep the names; people write themselves down on the day, and are told what it is for
+C Send only the names and the ages, and have the telephone numbers crossed out first
+D Call the whole thing off at once, because an honest organisation would never ask that
+
+78 C* A well-loved preacher recommends a company that sells land, and asks whether it may introduce itself after the service. What do you advise your Pastor?
+A To let it speak, because a man of God would never recommend anything that is not sound
+B To let it speak for a fee that goes to the new hall, and to give no guarantee for it
+C To keep business out of the service, whoever it comes from, and to tell him so himself
+D To let it speak, but only for five minutes, and only before those who have some money
+
+79 D* In a joint evangelistic week a woman comes to faith who lives two houses down from the other Church. She likes your choir. What is right?
+A Take her in quickly, before the others notice it, because she has said that she wants to
+B Send her away, for it was settled that each new person belongs to the one who lives nearer
+C Say nothing to her about it, and wait to see whether she asks about the others by herself
+D Introduce her to somebody from the other Church in her street, and let her choose freely
+
+80 D* A friend from a small Church has walked for two days to visit you. You ask what you can do for him, and he says, "Nothing." What do you do?
+A Be content with that, for he has said himself that there is nothing at all that his people are lacking
+B Give him a sum of money when he leaves, and have a picture taken of it for the next annual report
+C Send him home with a list of everything that his Church ought to be doing differently from now on
+D Take time, listen, and ask, "What have you got that we need, and what have we got that you need?"
+
+@group: Handout 49
+@scenarios: 2
+@take: 5
+
+81 C What had become of the note which Mrs. Naomi had once written on yellow paper?
+A It had been read out in the council, and they had decided that she was exaggerating
+B It had been given to the choir, which had laughed over it and thrown it away again
+C It lay in the top folder, where nobody knew whose matter it was, and then it burned
+D It had never arrived, because she had pushed it under the door of the wrong house
+
+82 B By which question does the handout test a plan that has to do with our name?
+A Would it look good in the newspaper of the town?
+B Would we do it too if nobody ever heard of it?
+C Would the other Churches do the same as we do?
+D Would it bring more people to us on a Sunday?
+
+83 B What did Daniel's enemies find when they searched his work for a fault (Daniel 6:4)?
+A A small error in the accounts, which he put right himself
+B None occasion nor fault, forasmuch as he was faithful
+C A letter to Jerusalem, in which he had insulted the king
+D Gifts that he had taken from the princes, and had hidden
+
+84 A What does one do on a listening walk?
+A Ask one question, listen without defending anything, and go back later to say what has changed
+B Invite every house to the next service, and write down which of them have said no
+C Explain why the Church has to be loud, and ask the neighbours to be patient
+D Hand out tracts, and count at the end how many each pair was able to give away
+
+85 B Why does Deuteronomy 22:8 ask for a battlement round the roof of a new house?
+A So that the neighbours cannot look into the house from their own roof
+B So that nobody falls down from it, and no blood comes upon the house
+C So that the house looks finer than the houses that the heathen build
+D So that the watchmen have a place to stand when an enemy is coming
+
+86 A Why did the Lord pay the tribute money, although the children are free (Matthew 17:27)?
+A "Lest we should offend them"
+B "For the time is not yet come"
+C "That thou mayest be rich also"
+D "Because Caesar hath need of it"
+
+87 D What could the town clerk of Ephesus testify about Paul's companions (Acts 19:37)?
+A They had never spoken about their faith anywhere outside a synagogue
+B They had paid the silversmiths for all the trade which they had lost
+C They had made a great many friends among the rich men of the province
+D They were neither robbers of churches nor blasphemers of the goddess
+
+88 D For whose sake did Paul insist in Philippi that the magistrates should come themselves (Acts 16:37)?
+A For his own honour, since he was born a Roman citizen
+B For the jailer, who would otherwise have lost his post
+C For Silas, who had been beaten even harder than he was
+D For the young Church that was staying behind in that town
+
+89 B True or false: A Church may pay a small sum under the table if its building work would otherwise stand still for weeks.
+A True
+B False
+
+90 A True or false: An office-holder is received with honour and prayed for, but a candidate does not speak from the front.
+A True
+B False
+
+91 D* The official has stopped your building work, because you had built more than was permitted. A good brother says, "A small envelope, and it's settled." What do you do?
+A Let him do it, as long as the money is his own and the Church knows nothing about it officially
+B Go on building at night and on Sundays, until the official has calmed down and comes back again
+C Write in the newspaper that the authorities are against the work of God in this town once again
+D Thank him, hand over no envelope, go to the office, and say, "We've done something wrong"
+
+92 B* A candidate writes that he will be coming on Sunday, bringing two hundred chairs, and would like five minutes. What does your Pastor answer?
+A He may speak, if he speaks only about God and does not mention the election
+B He is welcome, we pray for all who are standing, nobody who is standing speaks, and no gifts now
+C He may not come, because a politician has no business in God's house just now
+D He may bring the chairs and speak, if the other one is given five minutes too
+
+93 B* A journalist is visiting your reading evening, and sees the red slip on the cement mixer. "What's that?" she asks. What do you say?
+A "Oh, that's only a formality. Would you like to see our beautiful new choir robes as well?"
+B "We built more than we were allowed. We've been to the office, and we're putting it right"
+C "I'm not allowed to say anything about that. Please don't write that you have seen it here"
+D "Somebody in the office has something against Christians. You're welcome to write that down"
+
+94 D* You have been waiting for a paper for weeks. The man at the counter says, "There are ways of speeding it up," and taps on the desk. How do you answer?
+A "How much would it be? I'd have to ask our treasurer, but we'll surely agree on it"
+B "I'll make sure that everybody in this town hears about what you have just told me"
+C "Would it help you if we were to pray for your family next Sunday, by your name?"
+D "I'd be glad to pay any official fee, if I can have a receipt for it for our books"
+
+95 A* On the internet it says that your Church threw a widow out. She moved of her own accord, but one of you did speak to her harshly. What is the right order?
+A Go to her first, then speak with the one who was harsh, and then one true answer with both halves in it
+B Answer at once that it is all a lie, and have as many members as possible write the same thing beneath it
+C Keep silent about it altogether, since the Lord too was silent when false things were being said of Him
+D Write only that nobody was thrown out, and mention the harsh words to no one, for they would do us harm
+
+96 D* You have turned the loudspeakers down and moved the rehearsal. One neighbour still shouts at you every Sunday. What do you do?
+A Turn the loudspeakers up again, because one cannot please him anyway, whatever one does about it
+B Let the young men show him once what it is like when somebody really makes a noise in front of a house
+C Take him to court at once, so that he learns that a Church has rights in this town like anybody else
+D Two older ones visit him in peace, hear where it troubles him, and we keep to what we have promised
