@@ -290,7 +290,10 @@ export default function (r) {
     if (!asg.find(x => x.no === no)) bad('That assignment does not exist', 404);
     const body = v(c.b.body, 8000); if (body.length < 2) bad('Write your answer first');
     if (get('SELECT COUNT(*) AS n FROM submissions WHERE enrollment_id=? AND module_id=? AND assignment_no=? AND score IS NULL', e.id, m.id, no).n >= 1) bad('Please wait until your earlier work is graded');
-    const cap = intOr(setting('assignment_attempts', '3'), 3, 1, 20); if (get('SELECT COUNT(*) AS n FROM submissions WHERE enrollment_id=? AND module_id=? AND assignment_no=?', e.id, m.id, no).n >= cap) bad(`You have used all ${cap} submissions for this assignment. Ask your lecturer.`);
+    const cap = intOr(setting('assignment_attempts', '2'), 2, 1, 20), back = get('SELECT graded_at FROM submissions WHERE enrollment_id=? AND module_id=? AND assignment_no=? AND score IS NOT NULL ORDER BY id DESC LIMIT 1', e.id, m.id, no);
+    // one resubmission after the tutor's feedback, within 7 days (the rules settled on 30 December 2026)
+    if (cap === 2 && back && back.graded_at && Date.now() - new Date(String(back.graded_at).replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(back.graded_at) ? '' : 'Z')).getTime() > 7 * 864e5) bad('The 7 days for sending this assignment again have passed.');
+    if (get('SELECT COUNT(*) AS n FROM submissions WHERE enrollment_id=? AND module_id=? AND assignment_no=?', e.id, m.id, no).n >= cap) bad(cap === 2 ? 'You have already sent this assignment again once. The better mark counts.' : `You have used all ${cap} submissions for this assignment. Ask your lecturer.`);
     const mine = "enrollment_id=? AND module_id=? AND assignment_no=? AND submission_id IS NULL";
     if (asg.find(x => x.no === no).files && !get('SELECT 1 AS ok FROM work_files WHERE ' + mine + ' LIMIT 1', e.id, m.id, no)) bad('Upload your files first. This assignment needs them.');
     tx(() => { const sid = Number(run('INSERT INTO submissions(enrollment_id,module_id,body,assignment_no) VALUES(?,?,?,?)', e.id, m.id, body, no).lastInsertRowid); run('UPDATE work_files SET submission_id=? WHERE ' + mine, sid, e.id, m.id, no); }); logEvent(c.u, 'assignment_submit', `${m.title}, assignment ${no}`, {ref: 'module:' + m.id, ip: c.ip}); return {ok: true};

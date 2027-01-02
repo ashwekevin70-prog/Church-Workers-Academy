@@ -149,8 +149,8 @@ test('editing the bank in the admin keeps each question\'s handout and scenario 
   assert.equal(kept.length, 60);
   assert.deepEqual(kept.map(q => [q.g, !!q.s, q.sn || 0]), c.quiz.map(q => [q.g, !!q.s, q.sn || 0]));
 });
-test('the CMO rules: three handouts a day, every day, 80 words, voice note, 85% quiz', () => {
-  assert.deepEqual(CMO_RULES, {per_day: 3, days: [0, 1, 2, 3, 4, 5, 6], min_words: 80, reflect: true, exam_pass: true});
+test('the CMO rules: three handouts a day, every day, 80 words, voice note, 85% quiz, 2 hours between attempts', () => {
+  assert.deepEqual(CMO_RULES, {per_day: 3, days: [0, 1, 2, 3, 4, 5, 6], min_words: 80, reflect: true, exam_pass: true, exam_gap_hours: 2});
   assert.equal(c.quiz_draw, 20); assert.equal(c.quiz_minutes, 30);
   assert.equal(c.assignments.reduce((t, a) => t + a.marks, 0), 40);
 });

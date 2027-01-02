@@ -67,4 +67,21 @@ test('the Diploma in Strategic Ministry Leadership grows from four courses to ni
   run("UPDATE modules SET notes='## Sessions\n1. The Fear of God With Ministry Money\n2. Building and Defending a Budget',quiz='',assignments='',reflect_prompt='',exam_src='' WHERE id=?", two.id); run("DELETE FROM settings WHERE key='sml_course_CHL 222'");
   assert.equal(smlAddCourses(), 1); ok();
 });
+test('the rules settled on 30 December 2026 are on the pages and in the settings, once', async () => {
+  const {rules2026} = await import('../lib/db.js'), pg = slug => get('SELECT body FROM pages WHERE slug=?', slug).body, prog = t => get('SELECT * FROM programs WHERE title=?', t);
+  const one = prog('Certificate in Ministry Operations'), two = prog('Diploma in Specialized Ministry');
+  assert.equal(one.duration, '21 days, 12 courses, 12 credit units'); assert.match(one.about, /all 12 courses \(12 credit units\)/);
+  assert.deepEqual(all('SELECT credits FROM modules WHERE program_id=? ORDER BY pos', one.id).map(x => x.credits), Array(12).fill(1));
+  assert.deepEqual(all('SELECT credits FROM modules WHERE program_id=? ORDER BY pos', two.id).map(x => x.credits), [2, 2, 3, 6, 2]);
+  for (const p of [one, two, P()]) assert.equal(JSON.parse(p.lc_rules).exam_gap_hours, 2);
+  assert.match(pg('student-rules'), /Discipline Process/); assert.doesNotMatch(pg('student-rules'), /camera on/); assert.match(pg('discipline-process'), /Level 3: a grave breach/);
+  assert.match(pg('faq'), /## What happens if I break a rule\?/); assert.match(pg('faq'), /once more after your tutor's feedback/); assert.doesNotMatch(pg('faq') + pg('calendar') + pg('academic-regulations'), /Videos and audio are streamed|at the repeat fee/);
+  // a running school: the old sentences are swapped once, and a page the administrator rewrote is left alone
+  const R = JSON.parse(fs.readFileSync(new URL('../lib/rules-2026-12-30.json', import.meta.url), 'utf8')).swaps, cal = R.find(x => x[0] === 'calendar');
+  run("UPDATE pages SET body=? WHERE slug='calendar'", pg('calendar').replace(cal[2], cal[1])); run("UPDATE pages SET body='Our own words' WHERE slug='complaints-appeals-policy'");
+  run("UPDATE settings SET value='3' WHERE key='assignment_attempts'"); run("UPDATE modules SET credits=3 WHERE program_id=?", one.id); run("DELETE FROM settings WHERE key='rules_2026_12_30'");
+  assert.ok(rules2026() >= 1); assert.ok(pg('calendar').includes(cal[2])); assert.equal(pg('complaints-appeals-policy'), 'Our own words');
+  assert.equal(get("SELECT value FROM settings WHERE key='assignment_attempts'").value, '2'); assert.equal(all('SELECT credits FROM modules WHERE program_id=?', one.id).reduce((n, x) => n + x.credits, 0), 12);
+  assert.equal(rules2026(), 0);
+});
 test('shutdown', () => { srv.close(); setTimeout(() => process.exit(0), 100); });

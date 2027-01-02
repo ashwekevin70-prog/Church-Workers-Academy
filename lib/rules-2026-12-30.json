@@ -1,0 +1,109 @@
+{
+ "swaps": [
+  [
+   "faq",
+   "Every programme lasts 21 days. The Academy opens six intakes each year. You join one intake when you apply, and your lessons open on its first day.",
+   "Every paid programme lasts 21 days. The free course lasts 7 days. The Academy opens six intakes each year. You join one intake when you apply, and your lessons open on its first day. If you need more time, ask on the portal before the end of Day 21 for one extension of 5 days. No reason is needed."
+  ],
+  [
+   "faq",
+   "Up to {{exam_attempts}} times. Your best attempt counts. You see your result as soon as you finish.",
+   "Up to {{exam_attempts}} times, each at least 2 hours after the last, with a fresh draw of questions. Your best attempt counts. You see your result as soon as you finish."
+  ],
+  [
+   "faq",
+   "Up to {{assignment_attempts}} times. Your best mark counts.",
+   "You send it once, and you may send it once more after your tutor's feedback, within 7 days and before your intake closes. Your better mark counts."
+  ],
+  [
+   "faq",
+   "Your dashboard shows your progress and the date to finish each course. If you fall behind the pace of about {{pace_days}} days for each course, you get a reminder, and your class leader may contact you.",
+   "Your dashboard shows your progress and the date to finish each course. Handouts that are already open wait for you, so carry on from where you stopped. If you fall behind, you get a reminder, and your class leader may contact you."
+  ],
+  [
+   "faq",
+   "Your lessons, assignments and exams close when the intake ends. Finish every course inside the 21 days. If you could not finish, write to the school on the Contact page and ask to move to a later intake.",
+   "Your lessons, assignments and exams close when the intake ends, or at the end of your 5-day extension. Work sent in after its due day but before then is marked in full. If illness, bereavement or an emergency stopped you, write to the school on the Contact page and ask to move to the next intake. You keep the work you have done and pay no repeat fee."
+  ],
+  [
+   "faq",
+   "No. Handouts are view-only: you read them on the Academy's pages and they cannot be downloaded. Videos and audio are streamed. This protects the Academy's teaching and your fellow students.",
+   "No. Handouts are view only. You read them on the Academy's pages, and they cannot be downloaded, printed, copied or shared. The Academy does not offer audio or video lectures: it teaches through written handouts. This protects the Academy's teaching and your fellow students."
+  ],
+  [
+   "calendar",
+   "A student who has not finished when the intake ends can join a later intake at the repeat fee, or ask the school to move them to the next intake and keep their progress.",
+   "Any student may ask on the portal, before the end of Day 21, for one extension of 5 days. No reason is needed. Work sent in after its due day but before the end of the intake, or of the extension, is marked in full. Work not in by then cannot be marked in that intake. A student who defers for illness, bereavement or an emergency moves to the next intake and keeps their progress, without the repeat fee. A student who repeats a programme, by choice or after failing, pays {{repeat_percent}}% of the tuition fee."
+  ],
+  [
+   "academic-regulations",
+   "There are no semesters. A student who does not finish within the intake may join a later intake at the repeat fee, or ask to be moved to a later intake and keep their progress.",
+   "There are no semesters. Any student may ask on the portal, before the end of Day 21, for one extension of 5 days. No reason is needed. Work sent in after its due day but before the end of the intake, or of the extension, is marked in full. Work not in by then cannot be marked in that intake. A student who defers for illness, bereavement or an emergency moves to the next intake and keeps their progress, without the repeat fee. A student who repeats a programme, by choice or after failing, pays {{repeat_percent}}% of the tuition fee."
+  ],
+  [
+   "academic-regulations",
+   "Your dashboard shows your progress, and a student who falls behind the recommended pace of about {{pace_days}} days per course is reminded and may be contacted by their class leader.",
+   "Each programme page and your dashboard show the day each handout opens and each assignment is due. Handouts already open wait for a student who falls behind. A student who falls behind is reminded and may be contacted by their class leader."
+  ],
+  [
+   "academic-regulations",
+   "All work you submit must be your own. Cheating, copying, letting another person take an exam for you, sharing exam questions or answers, and submitting work written by someone else are academic offences. The penalties are in the Student Code of Conduct and may include a zero for the work, revocation of admission, denial of a certificate or revocation of an issued certificate.",
+   "All work you submit must be your own. Students may study together, but each writes alone: answers that match another student's word for word are treated as copying. Work written by a computer program or writing tool is not your own. Help with spelling, or translating your own words, is allowed. Letting another person take an exam for you, and sharing exam questions or answers, are academic offences. Breaches are handled under the Discipline Process and may lead to a zero for the work, revocation of admission, denial of a certificate or revocation of an issued certificate."
+  ],
+  [
+   "examination-policy",
+   "You may take an exam up to **{{exam_attempts}} times**. Your best attempt counts.",
+   "You may take an exam up to **{{exam_attempts}} times**, each at least 2 hours after the last, with a fresh draw of questions. Your best attempt counts."
+  ],
+  [
+   "examination-policy",
+   "It is treated under the Student Code of Conduct and may lead to",
+   "It is handled under the Discipline Process and may lead to"
+  ],
+  [
+   "assessment-grading-policy",
+   "You may sit the exam up to {{exam_attempts}} times and submit each assignment up to {{assignment_attempts}} times. For each assignment and for the exam, your best mark counts.",
+   "You may sit the exam up to {{exam_attempts}} times, each at least 2 hours after the last. You send each assignment once, and you may send it once more after your tutor's feedback, within 7 days and before your intake closes. For each assignment and for the exam, your best mark counts.\n\nHandouts, learning checks and daily responses must all be done to finish each course. They are marked done or not done and carry no marks."
+  ],
+  [
+   "assessment-grading-policy",
+   "Each course carries credit units (3 by default).",
+   "Each course carries credit units, shown on its programme page. One credit unit is 10 hours of study, practice and assessment. The Certificate in Ministry Operations carries 12 credit units, 1 for each course. The Diploma in Specialized Ministry carries 15: CWS 125 has 2, CWS 126 has 2, CWS 127 has 3, CWS 128 has 6 and CWS 129 has 2."
+  ],
+  [
+   "student-rules",
+   "- Be on time for any live class, with your camera on where asked, dressed and seated as you would be in church.",
+   "- Where the Academy holds a live session, be on time."
+  ],
+  [
+   "student-rules",
+   "- If illness or an emergency stops you, ask for more time before the deadline, not after it.",
+   "- If you need more time, ask for the 5-day extension on the portal before the end of Day 21."
+  ],
+  [
+   "student-rules",
+   "- Do not share exam questions or answers, during or after your intake.",
+   "- Do not share exam questions or answers, during or after your intake.\n- Study together if you wish, but write alone.\n- Help with spelling, or translating your own words, is allowed. A tool that writes your answer is not."
+  ],
+  [
+   "student-rules",
+   "- Do not try to get around the site's security or automate your answers.",
+   "- Never sell, resell or pass on Academy handouts, quizzes, forms or toolkit, in whole or in part.\n- Do not try to get around the site's security or automate your answers."
+  ],
+  [
+   "student-rules",
+   "## 11. When a rule is broken\nDepending on how serious the matter is, the Academy may:\n- give you a warning;\n- give a zero for a piece of work;\n- place a **conduct hold** on your programme, which stops graduation until the matter is put right;\n- place you on academic probation;\n- revoke your admission;\n- deny your certificate, or revoke a certificate already issued.\n\nYou will always be told the reason by email, and you may appeal under the Complaints and Appeals Policy. Serious matters may be shared with your pastor.\n\n",
+   "## 11. When a rule is broken\nBreaches are handled under the Academy's [Discipline Process](/#page/discipline-process). It sets three levels of breach, written notice, 5 working days to reply, a written decision with reasons, and the right of appeal. Its first aim is that you are restored.\n\nDepending on how serious the matter is, the Academy may give guidance and a written warning, give a zero for a piece of work, place you on probation with a **conduct hold** that stops graduation until the conditions are met, revoke your admission, or deny or revoke a certificate.\n\nYour Pastor is told of serious matters. A student who must repeat a programme pays {{repeat_percent}}% of the tuition fee.\n\n"
+  ],
+  [
+   "complaints-appeals-policy",
+   "The decision on an appeal is final within the Academy.",
+   "The decision on an appeal is final within the Academy.\n\nAppeals against a discipline decision are heard by the Provost. Where the Provost made the decision, two people who had no part in it hear the appeal. A penalty is held while an appeal is heard, except where another person's safety is at risk."
+  ],
+  [
+   "admissions",
+   "## How you are assessed\nIn every main course",
+   "## Handouts are view only\nAll handouts are read on the Academy portal. They cannot be downloaded, printed, copied or shared.\n\n## How you are assessed\nIn every main course"
+  ]
+ ]
+}
