@@ -32,7 +32,7 @@ const right = () => {
   assert.match(m[0].notes, /## The Course Assignment: My Personal Leadership/); assert.equal(all('SELECT 1 FROM handouts WHERE module_id=?', m[0].id).length, 7); assert.equal(JSON.parse(m[0].quiz).length, 98);
   CHL_COURSES.forEach((c, i) => { assert.equal(m[i].title, c.title); assert.equal(all('SELECT 1 FROM handouts WHERE module_id=?', m[i].id).length, c.handouts.length); assert.equal(JSON.parse(m[i].quiz).length, c.quiz.length); assert.ok(m[i].reflect_prompt.startsWith('Your ' + c.code)); });
 };
-test('a new school has the six courses', right);
+test('a new school has the six courses, and is open for applications', () => { right(); assert.equal(P().admission, 'open'); assert.equal(get("SELECT COUNT(*) AS n FROM handouts WHERE instr(body,'forum participation')>0").n, 0); });
 test('a running school moves from three courses to six once, and an edited page is kept', () => {
   const p = P(), m = mods(), adm = p.admission;
   for (const x of m.slice(3)) run('DELETE FROM modules WHERE id=?', x.id);
