@@ -41,5 +41,50 @@
    "Diploma in Specialized Ministry",
    "Advanced Diploma in Ministry Practice"
   ]
+ },
+ "feedback_2027_01_02": {
+  "site": [
+   [
+    "graduation-requirements",
+    "- for every programme except the free course, have **recorded an honest video review** of the programme, and had it accepted by the Academy.",
+    "- for every programme except the free course, have **given your honest feedback** on the programme, by short video or in writing. Any honest feedback is accepted. It does not need to be praise."
+   ],
+   [
+    "certificate-issuance-policy",
+    "good standing under them and an accepted video review.",
+    "good standing under them and your honest feedback on the programme, by short video or in writing."
+   ],
+   [
+    "student-rules",
+    "## 9. Your video review\nBefore you graduate, every student of a certificate or diploma programme records a short, honest video review of the programme, in the student portal.",
+    "## 9. Your feedback on the programme\nBefore you graduate, every student of a certificate or diploma programme gives honest feedback on the programme, in the student portal. You may record a short video or write it. Any honest feedback is accepted. It does not need to be praise."
+   ],
+   [
+    "student-rules",
+    "- Record it yourself, in your own words.",
+    "- Give it yourself, in your own words."
+   ],
+   [
+    "student-rules",
+    "- You decide whether the Academy may share your video publicly.",
+    "- You decide whether the Academy may share your feedback publicly."
+   ],
+   [
+    "student-rules",
+    "- The Academy reviews each video. If it cannot be accepted (for example, it is not you, it cannot be heard, or it is not about the programme) you will be told why and asked to record a new one.",
+    "- The Academy reads or watches each one. If it cannot be accepted (for example, it is not yours, it cannot be heard, or it is not about the programme) you will be told why and asked to send a new one."
+   ],
+   [
+    "student-rules",
+    "5. Your video review has been accepted (every programme except the free course).",
+    "5. Your feedback on the programme, by short video or in writing, has been accepted (every programme except the free course)."
+   ]
+  ],
+  "about": [
+   [
+    "An honest video review of the programme, accepted by the Academy",
+    "Your honest feedback on the programme, by short video or in writing"
+   ]
+  ]
  }
 }

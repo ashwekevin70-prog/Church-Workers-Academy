@@ -39,14 +39,14 @@ const DETAILS = `SELECT r.*,(r.file<>'') AS has_file,u.id AS user_id,u.name,u.em
 const pj = s => { try { return JSON.parse(s || '{}') || {}; } catch { return {}; } };
 const detailsOf = x => {
   const d = pj(x.a_details);
-  return {id: x.id, status: x.status, note: x.note, consent: x.consent, size: x.size, created: x.created, reviewed_at: x.reviewed_at, has_file: x.has_file, enrollment_id: x.enrollment_id, published: !!x.published_at,
+  return {id: x.id, status: x.status, note: x.note, consent: x.consent, size: x.size, created: x.created, reviewed_at: x.reviewed_at, has_file: x.has_file, text: x.text || '', enrollment_id: x.enrollment_id, published: !!x.published_at,
     user_id: x.user_id, name: x.name, email: x.email, student_no: x.student_no || '', phone: x.phone || d.phone || '', country: x.country || d.country || '',
     church: x.u_church || x.a_church || d.church || '', role: x.role_text || d.role_text || '', pastor: d.pastor_name || '', title: x.title, level: x.level,
     intake: x.run_start ? `${x.run_start} to ${x.run_end}` : '', enr_status: x.enr_status, serial: x.serial || ''};
 };
 // the downloaded file says whose review it is: "Grace Okon - CWA-2026-0012 - Certificate in Ministry Operations - 2026-12-04.mp4"
 const fileName = (x, ext) => [x.name, x.student_no, x.title, String(x.created || '').slice(0, 10)].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 150) + ext;
-const reviewOut = r => r ? {status: r.status, note: r.note, consent: !!r.consent, created: r.created, reviewed_at: r.reviewed_at, has_file: !!r.file} : null;
+const reviewOut = r => r ? {status: r.status, note: r.note, consent: !!r.consent, created: r.created, reviewed_at: r.reviewed_at, has_file: !!r.file, text: r.text || ''} : null;
 // a student records while the programme is active, or after graduating when the Academy has reopened an accepted review
 const mayRecord = (e, x) => e.status === 'active' || (e.status === 'completed' && !!x && x.status !== 'accepted');
 
@@ -82,10 +82,23 @@ export default function (r) {
     if (old && old.file) fs.unlink(path.join(DIR, path.basename(old.file)), () => {});
     const consent = c.q.consent === '1' ? 1 : 0;
     run(`INSERT INTO video_reviews(enrollment_id,user_id,file,mime,size,consent,status,note,created,sends) VALUES(?,?,?,?,?,?,'submitted','',CURRENT_TIMESTAMP,1)
-      ON CONFLICT(enrollment_id) DO UPDATE SET sends=video_reviews.sends+1,published_at=NULL,file=excluded.file,mime=excluded.mime,size=excluded.size,consent=excluded.consent,status='submitted',note='',created=CURRENT_TIMESTAMP,reviewed_at=NULL,reviewed_by=NULL`, e.id, c.u.id, name, t[1], size, consent);
+      ON CONFLICT(enrollment_id) DO UPDATE SET text='',sends=video_reviews.sends+1,published_at=NULL,file=excluded.file,mime=excluded.mime,size=excluded.size,consent=excluded.consent,status='submitted',note='',created=CURRENT_TIMESTAMP,reviewed_at=NULL,reviewed_by=NULL`, e.id, c.u.id, name, t[1], size, consent);
     for (const a of admins()) notify(a, 'A video review is waiting', `${c.u.name} has recorded a video review of ${e.title}. Watch it, then accept it or ask for a new one.`, {text: 'Watch it', url: BASE + '/#reviewsadmin'});
     audit(c.u.id, 'review-upload', 'enr:' + e.id, String(size)); return {ok: true, review: reviewOut(reviewOf(e.id))};
   }, {raw: true});
+  // feedback in writing, in place of the video: any honest feedback is accepted, it does not need to be praise
+  r('POST', 'review/:id/text', 'any', c => {
+    const e = ownEnr(c), pr = progressOf(e.id, e.program_id), old = reviewOf(e.id);
+    if (!mayRecord(e, old)) bad(e.status === 'completed' ? 'You have already graduated from this programme' : 'Your programme is not active');
+    if (!reviewOpen(pr.done, pr.total)) bad(`You can send your feedback once you have completed ${Math.ceil(pr.total / 2)} of your ${pr.total} courses`);
+    if (old && old.status === 'accepted') bad('Your feedback has already been accepted');
+    const text = v(c.b.text, 6000), n = text.split(/\s+/).filter(Boolean).length; if (n < 60) bad(`Please write at least 60 words. You have written ${n}.`);
+    if (old && old.file) fs.unlink(path.join(DIR, path.basename(old.file)), () => {});
+    run(`INSERT INTO video_reviews(enrollment_id,user_id,file,mime,size,consent,status,note,created,sends,text) VALUES(?,?,'','',0,?,'submitted','',CURRENT_TIMESTAMP,1,?)
+      ON CONFLICT(enrollment_id) DO UPDATE SET sends=video_reviews.sends+1,published_at=NULL,file='',mime='',size=0,consent=excluded.consent,status='submitted',note='',created=CURRENT_TIMESTAMP,reviewed_at=NULL,reviewed_by=NULL,text=excluded.text`, e.id, c.u.id, c.b.consent === true || c.b.consent === '1' ? 1 : 0, text);
+    for (const a of admins()) notify(a, 'Written feedback is waiting', `${c.u.name} has written their feedback on ${e.title}. Read it, then accept it or ask for a new one.`, {text: 'Read it', url: BASE + '/#reviewsadmin'});
+    audit(c.u.id, 'review-text', 'enr:' + e.id, String(n)); return {ok: true, review: reviewOut(reviewOf(e.id))};
+  });
   r('GET', 'review/:id/video', 'any', c => { const e = ownEnr(c), x = reviewOf(e.id); if (!x) bad('Not found', 404); return stream(c, x, fileName(detailsOf(get(DETAILS + ' WHERE r.id=?', x.id)), path.extname(x.file || ''))); });
 
   // video testimonies on the public testimonies page: accepted, shared with the student's consent, and picked by an admin

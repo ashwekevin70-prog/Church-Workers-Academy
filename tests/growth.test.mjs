@@ -245,7 +245,7 @@ test('graduation waits for the Student Rules, good standing and an accepted vide
     const {enr} = await enrollAndPay(s, P1.id), a = await adminLogin();
     assert.ok(P1.fee > 0, 'the sample programme has a fee, so it needs a video review');
     // the rules are in the portal, and the dashboard asks for them
-    const rules = (await s('GET', 'rules')).j; assert.match(rules.title, /Student Rules and Regulations/); assert.match(rules.body, /Your video review/); assert.equal(rules.accepted_at, null);
+    const rules = (await s('GET', 'rules')).j; assert.match(rules.title, /Student Rules and Regulations/); assert.match(rules.body, /Your feedback on the programme/); assert.equal(rules.accepted_at, null);
     assert.equal((await s('GET', 'learn/dashboard')).j.rules_pending, true);
     assert.match(await (await fetch(base + '/info/student-rules')).text(), /Student Rules and Regulations/);
     // the review opens only after half the courses
@@ -263,6 +263,10 @@ test('graduation waits for the Student Rules, good standing and an accepted vide
     // the video: only real videos, only the student's own enrolment
     assert.equal((await s('PUT', `review/${enr}?consent=1`, undefined, {raw: Buffer.alloc(40 * 1024, 1)})).s, 400);
     assert.equal((await other('PUT', `review/${enr}?consent=1`, undefined, {raw: MP4})).s, 404);
+    // feedback may be written instead: at least 60 words, and a video sent later takes its place
+    assert.equal((await s('POST', `review/${enr}/text`, {text: 'Too short.', consent: false})).s, 400);
+    const wr = await s('POST', `review/${enr}/text`, {text: Array(70).fill('word').join(' '), consent: false}); assert.equal(wr.s, 200, JSON.stringify(wr.j)); assert.equal(wr.j.review.status, 'submitted'); assert.equal(wr.j.review.has_file, false); assert.equal(wr.j.review.text.split(' ').length, 70);
+    assert.match((await s('GET', 'learn/dashboard')).j.programmes.find(p => p.enrollment_id === enr).graduation.requirements.find(r => r.key === 'video').label, /Written feedback waiting/);
     const up = await s('PUT', `review/${enr}?consent=1`, undefined, {raw: MP4}); assert.equal(up.s, 200, JSON.stringify(up.j)); assert.equal(up.j.review.status, 'submitted'); assert.equal(up.j.review.consent, true);
     assert.equal(get('SELECT status FROM enrollments WHERE id=?', enr).status, 'active', 'a review waiting to be accepted does not graduate the student');
     const own = await s('GET', `review/${enr}/video`, undefined, {buf: true}); assert.equal(own.s, 200); assert.equal(own.h.get('content-type'), 'video/mp4');

@@ -223,7 +223,7 @@ Serving in a department means you will come to know things most members never se
 - Three weeks of supervised service, with your log and a signed evaluation.
 - Good standing in conduct and in your Local Church.
 - Acceptance of the Student Rules and Regulations.
-- An honest video review of the programme. Any honest review is accepted; it does not need to be praise.
+- Your honest feedback on the programme, by short video or in writing. Any honest feedback is accepted; it does not need to be praise.
 
 Your diploma and transcript carry a serial number that anyone can check on the Academy's Verify page.
 

@@ -152,7 +152,7 @@ If a rule is broken, the Academy follows its Discipline Process: you are told in
 - Every assignment submitted, with each course's voice note.
 - Good standing in conduct and in your Local Church.
 - Acceptance of the Student Rules and Regulations.
-- An honest video review of the programme. Any honest review is accepted; it does not need to be praise.
+- Your honest feedback on the programme, by short video or in writing. Any honest feedback is accepted; it does not need to be praise.
 
 ## When You Need Help
 
