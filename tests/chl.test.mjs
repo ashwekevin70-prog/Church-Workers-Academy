@@ -84,4 +84,9 @@ test('the rules settled on 30 December 2026 are on the pages and in the settings
   assert.equal(get("SELECT value FROM settings WHERE key='assignment_attempts'").value, '2'); assert.equal(all('SELECT credits FROM modules WHERE program_id=?', one.id).reduce((n, x) => n + x.credits, 0), 12);
   assert.equal(rules2026(), 0);
 });
+test('the Day 1 orientation sheets say nothing the site does not do', async () => {
+  const {orientation} = await import('../lib/domain.js');
+  for (const t of ['Certificate in Ministry Operations', 'Diploma in Specialized Ministry']) { const b = orientation(t); assert.ok(b.length > 9000); assert.doesNotMatch(b, /forum|\u2014|Nigeria|<[a-z]/i); assert.match(b, /## Day 1 Checklist/); }
+  assert.equal(orientation('Advanced Diploma in Ministry Practice'), null);
+});
 test('shutdown', () => { srv.close(); setTimeout(() => process.exit(0), 100); });

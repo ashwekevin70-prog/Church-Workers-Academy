@@ -370,6 +370,12 @@ const stepNote = (m, c, cur) => {
   if (m === cur) { const l = m.lc; if (l && l.total) return `Current course. ${l.finished} of ${l.total} handouts read`; return m.block ? `Current course. ${m.block}` : 'Current course. Everything is in. Finish it below.'; }
   return 'Not started yet';
 };
+P.orientation = async id => {
+  const o = await api('learn/orientation/' + id);
+  view(`<p><a href="#course/${o.id}">&larr; Back to my programme</a></p><p class="eyebrow">Day 1 orientation</p><h1>${esc(o.title)}</h1><div class="prose">${md(o.body)}</div>
+<form class="card" data-form="orientation" data-id="${o.id}"><h3>Your head of department or service mentor</h3><p class="small muted">The leader who will read your work and write a short comment. The Academy keeps this with your record.</p>${fld('mentor_name', 'Their name', {req: 1, val: o.mentor_name})}${fld('mentor_contact', 'Their phone number or email', {req: 1, val: o.mentor_contact})}<button class="btn cta">${o.done ? 'Save' : 'I have read this. Open my handouts'}</button></form>`);
+};
+F.orientation = async (d, f) => { await api('learn/orientation/' + f.dataset.id, 'POST', d); toast('Saved. You are ready to begin.'); go('course/' + f.dataset.id); };
 P.course = async id => {
   if (!need()) return; const [eid, focus] = String(id).split('/'); const cs = await api('learn/courses'); ST.courses = cs; const c = cs.find(x => x.id == eid);
   if (!c) return view('<div class="card"><p class="err">Programme not found.</p><p><a href="#dashboard">Back to the dashboard</a></p></div>');
@@ -388,7 +394,7 @@ ${c.status === 'active' && !m.done ? (m.block ? '' : `<div class="finish"><p><b>
 ${runLine(c)}
 ${c.status === 'completed' ? `<div class="note">You have graduated. All your materials stay open to you. ${c.cert && c.cert.status === 'valid' ? `<a href="#certificate/${c.id}">View your certificate</a>` : ''}</div>` : (c.done === c.total && c.total ? '<div class="note">All courses are done. Your certificate is issued once the school confirms your results.</div>' : '')}
 ${c.cert && c.cert.status === 'denied' ? `<div class="note err">Certificate not issued: ${esc(c.cert.reason)}</div>` : ''}
-${c.day_one ? `<div class="note"><b>Start these on Day 1</b><ul>${c.day_one.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+${c.orient && !c.orient.done && c.status === 'active' ? `<div class="note orient"><b>Read this first: your Day 1 orientation</b><p>It shows how the 21 days run, what to do today, and how you are assessed. It takes about 15 minutes.</p><a class="btn cta" href="#orientation/${c.id}">Open my orientation</a></div>` : ''}${c.orient && c.orient.done ? `<p class="small"><a href="#orientation/${c.id}">Day 1 orientation</a>${c.orient.mentor ? ' <span class="sep">|</span> Service mentor: ' + esc(c.orient.mentor) : ''}</p>` : ''}${c.day_one && !(c.orient && !c.orient.done) ? `<div class="note"><b>Start these on Day 1</b><ul>${c.day_one.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
 ${trackCard(c)}${c.extra ? `<div class="note"><b>Need more time?</b> You can add ${c.extra} extra days to this intake, once. <button class="btn alt sm" data-act="extradaysme" data-id="${c.id}" data-n="${c.extra}">Add ${c.extra} days</button></div>` : ''}
 <div id="howto"></div>
 <h2 class="pathhead">Your courses</h2>

@@ -11,7 +11,7 @@ import {donatePurposes} from './site.js';
 import {pageInfo, renderPage} from '../lib/pages.js';
 import {logEvent, logOnce} from '../lib/activity.js';
 import {autoApprove, sendReceived, alertAdmins, approve} from '../lib/admissions.js';
-import {examLive, instalmentsOn, firstPart, gradeOf, examOnlyGrade, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, moduleBlock, courseScore, assignmentsOf, giveExtraDays, EXTRA_DAYS, DAY_ONE, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, paidUsd, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
+import {examLive, instalmentsOn, firstPart, gradeOf, examOnlyGrade, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, moduleBlock, courseScore, assignmentsOf, giveExtraDays, EXTRA_DAYS, DAY_ONE, orientation, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, paidUsd, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
 
 import {graduationStatus} from './academic.js';
 import {runsOn, upcomingRuns, findRun, runState, runLabel, todayISO, classesLine} from '../lib/runs.js';
@@ -160,6 +160,7 @@ export default function (r) {
         const tm = out.lc && trackModule(e.program_id), tracks = tm ? tracksOf(tm.id) : [], mine = tracks.find(t => t.code === e.track);
         if (tracks.length) out.track = {module_id: tm.id, code: mine ? mine.code : '', title: mine ? mine.title : '', locked: trackLocked(e), options: tracks.map(t => ({code: t.code, title: t.title}))};
         if (e.status === 'active' && EXTRA_DAYS[e.title] && !e.extra_days && out.run.state === 'open' && out.run.days_left <= 7) out.extra = EXTRA_DAYS[e.title];
+        if (orientation(e.title)) out.orient = {done: !!e.oriented_at, mentor: e.mentor_name || ''};
         if (e.status === 'active' && DAY_ONE[e.title] && out.run.state === 'open' && Date.now() < Date.parse(e.run_start) + 7 * 864e5) out.day_one = DAY_ONE[e.title];
         out.modules = all('SELECT * FROM modules WHERE program_id=? ORDER BY pos', e.program_id).map(m => {
           const cs = courseScore(e.id, m, progRow);
@@ -299,6 +300,15 @@ export default function (r) {
     tx(() => { const sid = Number(run('INSERT INTO submissions(enrollment_id,module_id,body,assignment_no) VALUES(?,?,?,?)', e.id, m.id, body, no).lastInsertRowid); run('UPDATE work_files SET submission_id=? WHERE ' + mine, sid, e.id, m.id, no); }); logEvent(c.u, 'assignment_submit', `${m.title}, assignment ${no}`, {ref: 'module:' + m.id, ip: c.ip}); return {ok: true};
   });
   // extra days at the end of the intake, for any student who asks (the programmes in EXTRA_DAYS), once
+  // the Day 1 orientation sheet, with the leader the student names at the foot of it
+  const orientEnr = c => { const e = get('SELECT e.*,p.title FROM enrollments e JOIN programs p ON p.id=e.program_id WHERE e.id=? AND e.user_id=?', Number(c.p[0]), c.u.id); if (!e || !orientation(e.title)) bad('Not found', 404); return e; };
+  r('GET', 'learn/orientation/:id', 'any', c => { const e = orientEnr(c); return {id: e.id, title: e.title, body: orientation(e.title), mentor_name: e.mentor_name || '', mentor_contact: e.mentor_contact || '', done: !!e.oriented_at}; });
+  r('POST', 'learn/orientation/:id', 'any', c => {
+    const e = orientEnr(c), name = String(c.b.mentor_name || '').trim().slice(0, 120), contact = String(c.b.mentor_contact || '').trim().slice(0, 160);
+    if (name.length < 3) bad('Write the name of your head of department or service mentor'); if (contact.length < 5) bad('Write a phone number or an email address for them');
+    run('UPDATE enrollments SET mentor_name=?,mentor_contact=?,oriented_at=CASE WHEN oriented_at IS NULL OR oriented_at=\'\' THEN ? ELSE oriented_at END WHERE id=?', name, contact, now(), e.id);
+    if (!e.oriented_at) logEvent(c.u, 'orientation', e.title, {ref: 'enr:' + e.id, ip: c.ip}); return {ok: true};
+  });
   r('POST', 'learn/extra-days/:id', 'any', c => {
     const e = get('SELECT e.*,p.title FROM enrollments e JOIN programs p ON p.id=e.program_id WHERE e.id=? AND e.user_id=?', Number(c.p[0]), c.u.id); if (!e) bad('Not found', 404);
     const s = runState(e); if (e.status !== 'active' || s.state === 'ended') bad('Your intake has ended. Write to the school and ask for your extra days.', 409);
