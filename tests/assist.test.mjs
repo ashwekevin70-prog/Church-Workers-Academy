@@ -15,7 +15,7 @@ const AS = await import('../lib/assistant.js');
 const R = await import('../lib/runs.js');
 const {LC} = await import('../lib/checks.js');
 const srv = await start(0), base = 'http://127.0.0.1:' + srv.address().port;
-setSetting('admissions_auto', '1'); setSetting('require_tests', '0'); setSetting('require_rules', '0'); setSetting('require_video', '0');
+setSetting('admissions_auto', '1'); setSetting('require_tests', '0'); setSetting('require_rules', '0'); setSetting('require_video', '0'); setSetting('require_pastor', '0');
 const realFetch = globalThis.fetch;
 let ipn = 1;
 function client() {

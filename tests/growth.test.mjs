@@ -13,7 +13,7 @@ const {totp, adminPath} = await import('../lib/core.js');
 const srv = await start(0);
 (await import('../lib/core.js')).setSetting('admissions_auto', '1'); // these tests apply as signed-in students and expect the place at once
 (await import('../lib/core.js')).setSetting('require_tests', '0'); // these tests use courses without tests; the strict rule has its own tests (tests/standards.test.mjs)
-(await import('../lib/core.js')).setSetting('require_rules', '0'); (await import('../lib/core.js')).setSetting('require_video', '0'); // the Student Rules and the video review have their own tests (tests/growth.test.mjs)
+(await import('../lib/core.js')).setSetting('require_rules', '0'); (await import('../lib/core.js')).setSetting('require_video', '0'); (await import('../lib/core.js')).setSetting('require_pastor', '0'); // the Student Rules and the video review have their own tests (tests/growth.test.mjs)
 const base = 'http://127.0.0.1:' + srv.address().port;
 let ipn = 1;
 function client(ip) {
@@ -263,6 +263,21 @@ test('graduation waits for the Student Rules, good standing and an accepted vide
     // the video: only real videos, only the student's own enrolment
     assert.equal((await s('PUT', `review/${enr}?consent=1`, undefined, {raw: Buffer.alloc(40 * 1024, 1)})).s, 400);
     assert.equal((await other('PUT', `review/${enr}?consent=1`, undefined, {raw: MP4})).s, 404);
+    // the Pastor's one line: asked by the student, confirmed on a page of the Pastor's own, and needed before the certificate
+    core.setSetting('require_pastor', '1');
+    try {
+      const pr0 = (await s('GET', 'pastor/' + enr)).j; assert.equal(pr0.required, true); assert.equal(pr0.asked, false);
+      assert.ok((await s('GET', 'learn/dashboard')).j.programmes.find(p => p.enrollment_id === enr).graduation.requirements.some(r => r.key === 'pastor' && !r.met && r.href === '#goodstanding/' + enr));
+      const ask = (await s('POST', 'pastor/' + enr, {name: 'Pastor Ade', email: ''})).j; assert.match(ask.link, /#standing\/[0-9a-f]{32}$/); const key = ask.link.split('/').pop();
+      assert.equal((await s('POST', 'good-standing/' + key, {name: 'Pastor Ade', confirm: true})).s, 403, 'a student cannot confirm for themself');
+      assert.equal((await other('GET', 'good-standing/' + 'a'.repeat(32))).s, 404);
+      const seen = (await other('GET', 'good-standing/' + key)).j; assert.ok(seen.student && seen.title && !seen.confirmed_at && !('email' in seen));
+      assert.equal((await other('POST', 'good-standing/' + key, {name: 'Pastor Ade', line: 'Not yet.', confirm: false})).j.confirmed, false);
+      assert.equal((await s('GET', 'pastor/' + enr)).j.confirmed_at, '');
+      assert.equal((await other('POST', 'good-standing/' + key, {name: 'Pastor Ade', confirm: true})).j.confirmed, true);
+      const pr1 = (await s('GET', 'pastor/' + enr)).j; assert.ok(pr1.confirmed_at); assert.equal(pr1.confirmed_by, 'Pastor Ade');
+      assert.ok((await s('GET', 'learn/dashboard')).j.programmes.find(p => p.enrollment_id === enr).graduation.requirements.some(r => r.key === 'pastor' && r.met));
+    } finally { core.setSetting('require_pastor', '0'); }
     // feedback may be written instead: in the student's own words, and a video sent later takes its place
     assert.equal((await s('POST', `review/${enr}/text`, {text: 'Good.', consent: false})).s, 400);
     const wr = await s('POST', `review/${enr}/text`, {text: Array(70).fill('word').join(' '), consent: false}); assert.equal(wr.s, 200, JSON.stringify(wr.j)); assert.equal(wr.j.review.status, 'submitted'); assert.equal(wr.j.review.has_file, false); assert.equal(wr.j.review.text.split(' ').length, 70);
@@ -333,7 +348,7 @@ test('graduation waits for the Student Rules, good standing and an accepted vide
     // a new version of the rules must be accepted again
     const v = (await a('PUT', 'admin/reviews-settings', {new_rules_version: true})).j; assert.equal(v.rules_version, 2);
     assert.equal((await s('GET', 'rules')).j.accepted_at, null);
-  } finally { core.setSetting('require_rules', '0'); core.setSetting('require_video', '0'); core.setSetting('rules_version', '1'); }
+  } finally { core.setSetting('require_rules', '0'); core.setSetting('require_video', '0'); core.setSetting('require_pastor', '0'); core.setSetting('rules_version', '1'); }
 });
 
 test('spam guard: robots are turned away from public forms, and automatic emails are limited', async () => {

@@ -13,7 +13,7 @@ const {get, run} = await import('../lib/db.js');
 const {adminPath, setSetting, hashPw} = await import('../lib/core.js');
 const R = await import('../lib/runs.js'), L = await import('../lib/checks.js');
 const srv = await start(0), base = 'http://127.0.0.1:' + srv.address().port;
-setSetting('admissions_auto', '1'); setSetting('require_tests', '0'); setSetting('require_rules', '0'); setSetting('require_video', '0');
+setSetting('admissions_auto', '1'); setSetting('require_tests', '0'); setSetting('require_rules', '0'); setSetting('require_video', '0'); setSetting('require_pastor', '0');
 setSetting('lc_days', '0,1,2,3,4,5,6'); // so the tests do not depend on the day of the week they run
 let ipn = 1;
 function client() {

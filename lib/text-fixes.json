@@ -86,5 +86,29 @@
     "Your honest feedback on the programme, by short video or in writing"
    ]
   ]
+ },
+ "pastor_2027_01_02": {
+  "site": [
+   [
+    "graduation-requirements",
+    "- have **read and accepted the Student Rules and Regulations**, and be in good standing under them, with no conduct hold;",
+    "- have **read and accepted the Student Rules and Regulations**, and be in good standing under them, with no conduct hold;\n- be in **good standing in your Local Church**. Your Pastor confirms your good standing, in one line, before your certificate is issued;"
+   ],
+   [
+    "student-rules",
+    "3. You have accepted these rules and are in good standing under them, with no conduct hold.",
+    "3. You have accepted these rules and are in good standing under them, with no conduct hold. Your Pastor confirms your good standing before your certificate is issued."
+   ]
+  ],
+  "about": [
+   [
+    "Good standing in conduct and in the local Church",
+    "Good standing in conduct and in your Local Church, confirmed by your Pastor"
+   ],
+   [
+    "Good standing in conduct and in the local church",
+    "Good standing in conduct and in your Local Church, confirmed by your Pastor"
+   ]
+  ]
  }
 }

@@ -3,11 +3,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {get, all, run, ROOT} from '../lib/db.js';
-import {bad, v, BASE, Raw, audit, setting, setSetting, saveStream, ipOf, toCsv} from '../lib/core.js';
+import {bad, v, BASE, Raw, audit, setting, setSetting, saveStream, ipOf, toCsv, rid} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
 import {fill} from '../lib/content.js';
 import {tryIssue, progressOf} from '../lib/domain.js';
-import {rulesVersion, rulesAccepted, needsVideo, reviewOf, reviewOpen, videoOn, rulesOn} from '../lib/standing.js';
+import {rulesVersion, rulesAccepted, needsVideo, reviewOf, reviewOpen, videoOn, rulesOn, needsPastor} from '../lib/standing.js';
 import {bust} from './auth.js';
 
 const ADMIN = ['admin'], DIR = path.join(ROOT, 'storage', 'reviews'), MAX = 60 * 1024 * 1024;
@@ -64,6 +64,41 @@ export default function (r) {
     run('INSERT OR IGNORE INTO rules_accept(user_id,version,ip) VALUES(?,?,?)', c.u.id, rulesVersion(), ipOf(c.req));
     audit(c.u.id, 'rules-accept', 'user:' + c.u.id, 'version ' + rulesVersion()); retry(c.u.id);
     return {ok: true, accepted_at: rulesAccepted(c.u.id).at};
+  });
+  // ---- the Pastor's one-line confirmation of good standing, before a certificate is issued ----
+  const pastorOut = e => ({enrollment_id: e.id, title: e.title, required: needsPastor(e), asked: !!e.pastor_key, email: e.pastor_email || '', link: e.pastor_key ? `${BASE}/#standing/${e.pastor_key}` : '', confirmed_at: e.pastor_ok_at || '', confirmed_by: e.pastor_ok_name || '',
+    pastor_name: pj((get('SELECT details FROM applications WHERE enrollment_id=? ORDER BY id DESC', e.id) || {}).details).pastor_name || ''});
+  r('GET', 'pastor/:id', 'any', c => pastorOut(ownEnr(c)));
+  r('POST', 'pastor/:id', 'any', c => {
+    const e = ownEnr(c); if (e.pastor_ok_at) bad('Your Pastor has already confirmed your good standing');
+    if (!['active', 'completed'].includes(e.status)) bad('Your programme is not active');
+    const email = v(c.b.email, 160).toLowerCase(); if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) bad('Check the email address');
+    if (email && email === String(c.u.email || '').toLowerCase()) bad('Give your Pastor\'s own email address, not yours');
+    const key = e.pastor_key || rid(16); run('UPDATE enrollments SET pastor_key=?,pastor_email=? WHERE id=?', key, email, e.id);
+    if (email) notify({email, name: v(c.b.name, 120) || 'Pastor'}, `Please confirm ${c.u.name}'s good standing`, `${c.u.name} is completing ${e.title} at Church Workers Academy, and has named you as their Pastor.\n\nBefore the Academy issues a certificate, it asks the student's Pastor to confirm, in one line, that the student is in good standing in their Local Church. It takes about a minute, and you do not need an account.\n\nIf you cannot confirm it, the same page lets you tell the Academy privately.`, {text: 'Confirm good standing', url: `${BASE}/#standing/${key}`});
+    audit(c.u.id, 'pastor-ask', 'enr:' + e.id, email ? 'email' : 'link'); return pastorOut(ownEnr(c));
+  });
+  const byKey = c => { const k = String(c.p[0] || ''); const e = /^[0-9a-f]{32}$/.test(k) && get('SELECT e.*,p.title,p.fee,u.name,u.church,u.email AS u_email FROM enrollments e JOIN programs p ON p.id=e.program_id JOIN users u ON u.id=e.user_id WHERE e.pastor_key=?', k); if (!e) bad('This link is not valid. Ask the student to send it again.', 404); return e; };
+  r('GET', 'good-standing/:s', null, c => { const e = byKey(c); return {student: e.name, church: e.church || '', title: e.title, confirmed_at: e.pastor_ok_at || ''}; });
+  r('POST', 'good-standing/:s', null, c => {
+    const e = byKey(c), name = v(c.b.name, 120), line = v(c.b.line, 400);
+    if (c.u && c.u.id === e.user_id) bad('This page is for your Pastor. Send them the link.', 403);
+    if (name.length < 3) bad('Please write your name');
+    const student = {id: e.user_id, name: e.name, email: e.u_email};
+    if (c.b.confirm !== true) {
+      for (const a of admins()) notify(a, 'A Pastor could not confirm good standing', `${name} was asked to confirm the good standing of ${e.name} (${e.title}) and did not confirm it.${line ? `\n\nThey wrote: ${line}` : ''}`, {text: 'Open the student', url: `${BASE}/#student/${e.user_id}`});
+      audit(0, 'pastor-decline', 'enr:' + e.id, name); return {ok: true, confirmed: false};
+    }
+    if (e.pastor_ok_at) return {ok: true, confirmed: true};
+    run("UPDATE enrollments SET pastor_ok_at=?,pastor_ok_name=?,pastor_ok_line=?,pastor_ok_by='pastor' WHERE id=?", new Date().toISOString(), name, line || `I confirm that ${e.name} is in good standing in our Local Church.`, e.id);
+    audit(0, 'pastor-confirm', 'enr:' + e.id, `${name} from ${ipOf(c.req)}`); notify(student, 'Your Pastor has confirmed your good standing', `${name} has confirmed your good standing in your Local Church for ${e.title}. Thank you for serving well.`, {text: 'Open my dashboard', url: BASE + '/#dashboard'});
+    retry(e.user_id); return {ok: true, confirmed: true};
+  });
+  r('POST', 'admin/enrollments/:id/pastor-ok', ADMIN, c => {
+    const e = get('SELECT * FROM enrollments WHERE id=?', Number(c.p[0])) || bad('Not found', 404), on = c.b.on !== false, note = v(c.b.note, 300);
+    if (on && note.length < 3) bad('Write how the Pastor confirmed it, for example "By phone on 3 March"');
+    run('UPDATE enrollments SET pastor_ok_at=?,pastor_ok_name=?,pastor_ok_line=?,pastor_ok_by=? WHERE id=?', on ? new Date().toISOString() : '', on ? 'Recorded by the Academy' : '', on ? note : '', on ? 'admin' : '', e.id);
+    audit(c.u.id, on ? 'pastor-confirm' : 'pastor-clear', 'enr:' + e.id, note); if (on) retry(e.user_id); return {ok: true};
   });
   r('GET', 'review/:id', 'any', c => {
     const e = ownEnr(c), pr = progressOf(e.id, e.program_id);

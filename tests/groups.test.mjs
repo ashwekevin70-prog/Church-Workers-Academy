@@ -12,7 +12,7 @@ const {get, all, run} = await import('../lib/db.js');
 const {adminPath, setSetting} = await import('../lib/core.js');
 const R = await import('../lib/runs.js');
 const srv = await start(0), base = 'http://127.0.0.1:' + srv.address().port;
-setSetting('require_rules', '0'); setSetting('require_video', '0');
+setSetting('require_rules', '0'); setSetting('require_video', '0'); setSetting('require_pastor', '0');
 let ipn = 1;
 function client() {
   let cookie = ''; const addr = '10.9.' + (ipn >> 8) + '.' + (ipn++ & 255);

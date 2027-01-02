@@ -150,7 +150,7 @@ If a rule is broken, the Academy follows its Discipline Process: you are told in
 - All twelve courses completed, with every handout read and every learning check done.
 - 85 percent overall, and 85 percent in each course quiz.
 - Every assignment submitted, with each course's voice note.
-- Good standing in conduct and in your Local Church.
+- Good standing in conduct and in your Local Church, confirmed by your Pastor before your certificate is issued.
 - Acceptance of the Student Rules and Regulations.
 - Your honest feedback on the programme, by short video or in writing. Any honest feedback is accepted; it does not need to be praise.
 
