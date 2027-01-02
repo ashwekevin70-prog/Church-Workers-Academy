@@ -1,4 +1,5 @@
 // The Director's view of the whole Academy, and the admin's tools to invite a director.
+import {isProject} from '../lib/checks.js';
 import {get, all, run} from '../lib/db.js';
 import {bad, v, isEmail, hashPw, makeToken, rid, now, BASE, audit, dropUser, intOr} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
@@ -44,7 +45,7 @@ export function overview() {
   const old = get('SELECT MIN(created) AS c FROM submissions WHERE score IS NULL').c;
   const teaching = {to_grade: get('SELECT COUNT(*) AS n FROM submissions WHERE score IS NULL').n, oldest_days: old ? Math.max(0, Math.floor((Date.now() - new Date(String(old).replace(' ', 'T') + (String(old).includes('Z') ? '' : 'Z')).getTime()) / 864e5)) : 0, questions_open: get("SELECT COUNT(*) AS n FROM qa q WHERE q.parent_id IS NULL AND NOT EXISTS(SELECT 1 FROM qa a WHERE a.parent_id=q.id)").n,
     lecturers: all("SELECT u.id,u.name,(SELECT COUNT(*) FROM staff_programs sp WHERE sp.user_id=u.id) AS programmes,(SELECT COUNT(*) FROM submissions s JOIN modules m ON m.id=s.module_id WHERE s.score IS NULL AND m.program_id IN (SELECT program_id FROM staff_programs WHERE user_id=u.id)) AS to_grade FROM users u WHERE u.role='lecturer' AND u.active=1 ORDER BY to_grade DESC,u.name")};
-  const mods = all("SELECT m.id,m.title,m.quiz<>'' AS exam,m.exam_src,m.handout_file<>'' AS handout,m.notes<>'' AS notes,p.title AS program,p.grading FROM modules m JOIN programs p ON p.id=m.program_id WHERE p.active=1 ORDER BY p.pos,m.pos");
+  const mods = all("SELECT m.id,m.title,m.assignments,m.quiz<>'' AS exam,m.exam_src,m.handout_file<>'' AS handout,m.notes<>'' AS notes,p.title AS program,p.grading FROM modules m JOIN programs p ON p.id=m.program_id WHERE p.active=1 ORDER BY p.pos,m.pos").map(m => ({...m, exam: m.exam || isProject(m)}));
   const standards = {modules: mods.length, with_exam: mods.filter(m => m.exam).length, with_handout: mods.filter(m => m.handout).length, auto_exams: mods.filter(m => m.exam_src === 'auto' || m.exam_src === 'ai').length, written_exams: mods.filter(m => m.exam_src === 'manual').length,
     missing: mods.filter(m => !m.exam || !(m.handout || m.notes)).slice(0, 12).map(m => ({id: m.id, program: m.program, title: m.title, missing: [!m.exam ? 'exam' : '', !(m.handout || m.notes) ? 'handout' : ''].filter(Boolean)}))};
   const engagement = {
@@ -76,7 +77,7 @@ export default function (r) {
       const courses = all('SELECT * FROM modules WHERE program_id=? ORDER BY pos', p.id).map(m => {
         const signoffs = {}; for (const x of so.filter(y => y.module_id === m.id)) signoffs[x.kind] = {by: names[x.by_user] || '', at: String(x.at).slice(0, 10), note: x.note};
         let qs = []; try { qs = m.quiz ? JSON.parse(m.quiz) : []; } catch {}
-        return {id: m.id, title: m.title, mix: mixOf(qs), material: !!(m.handout_file || m.notes), exam: examLive(m), assignments: assignmentsOf(m, p).length, signoffs, ready: courseReady(m)};
+        return {id: m.id, title: m.title, mix: mixOf(qs), material: !!(m.handout_file || m.notes), exam: examLive(m) || isProject(m), assignments: assignmentsOf(m, p).length, signoffs, ready: courseReady(m)};
       });
       return {id: p.id, title: p.title, fee: p.fee, courses, ready: courses.length > 0 && courses.every(c => c.ready)};
     });

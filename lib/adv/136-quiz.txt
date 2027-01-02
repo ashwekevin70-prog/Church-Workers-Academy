@@ -1,0 +1,424 @@
+# CWS 136 quiz bank, from the Google Doc "CWA CWS 136 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 27
+@scenarios: 2
+
+1 A In Nehemiah 2:5-8, what had Nehemiah asked for or agreed with the king before he left for Jerusalem?
+A To be sent, a time, letters to the governors and timber
+B To be sent, a title, soldiers of his own and a palace in the city
+C A time, a list of workers, silver for wages and a royal seal
+D Letters to the priests, horses, tools and a house for his family
+
+2 C How does Handout 27 explain Nehemiah's silence in Nehemiah 2:12 and 2:16?
+A The king had told him to hide his purpose, since the rulers of the city could not be trusted with it
+B He was afraid that he had been mistaken, and so he looked for a sign before telling anyone at all
+C The king knew his purpose, and he was waiting to speak to the workers until he had seen the wall
+D He wanted the work to be finished by his own few men before the nobles could ask for a share in it
+
+3 D What did the word architekton mean in Paul's day, according to Handout 27?
+A The wealthy owner who paid for the building and gave it his name
+B The artist who drew the plan at home and sent it out to the workmen
+C The inspector who came at the end and passed or failed the building
+D The chief builder who stood on the site and directed the workmen
+
+4 D In Zechariah 4:10, what is seen with joy in the hand of Zerubbabel the builder?
+A A headstone, the last piece that shows that the house is finished
+B A trumpet, the priests' signal that calls the people to come and build
+C A letter, the king's order that allows the stopped work to begin again
+D A plummet, the builder's tool that shows whether a wall is straight
+
+5 B Who decides that a new department will exist, what it is for, who leads it and when it begins?
+A The heads
+B The Pastor
+C The workers
+D The founder
+
+6 B Which of these is the eleventh and last line of the Mandate Sheet, the one that people usually leave out?
+A What we shall wear at the launch
+B What would make us pause or stop
+C What other Churches have achieved
+D What title the head will be given
+
+7 B What is the order of asking when the worker you hope for already serves in another department?
+A The worker, then that worker's own head, and then the Pastor
+B The Pastor, then that worker's own head, and then the worker
+C The worker's own head, then the worker, and last the Pastor
+D The Pastor, then the worker, and then that worker's own head
+
+8 A Which three questions help a new head to choose the first three written procedures?
+A What happens most often, what could hurt somebody, and what touches another team
+B What costs the most, what the Church has seen before, and what the head enjoys
+C What is easiest to write, what visitors admire, and what can be learned in a day
+D What happens rarely, what only the head can do, and what another Church has used
+
+9 B On the first of his three Sundays of watching, where did Femi find that most of the nine people stopped?
+A At the main door, where the ushers were busy finding seats
+B At the place where the path divides, some steps inside the gate
+C At the car park, where security were directing the drivers
+D At Zainab's desk, where nobody had come to sit before 9:20
+
+10 A True or false: If a new work will bring a helper close to children or dependent adults, the safeguarding checks are completed before the helper's first duty, even for a well-known member.
+A True
+B False
+
+11 B True or false: When the Pastor turns down a name without giving a reason, the head should tell that person that the name was put forward and refused.
+A True
+B False
+
+12 A True or false: The Mandate Sheet, the watching and the border sentences with neighbouring heads all come before the first worker is asked.
+A True
+B False
+
+13 C* You have had a burden for a deaf ministry for two months. Your Pastor has listened and said, "I have not forgotten." A friend urges you to begin with a few people so that he can see the fruit. What should you do?
+A Begin quietly with three people, and tell him about it once there is good fruit to show
+B Speak of the burden in testimony time, so that the Church can add its voice to yours
+C Wait, keep your notes up to date, and go on helping as a neighbour where you already can
+D Open a chat group only for prayer, and let the members decide when they are ready to start
+
+14 C* A strong singer says to you, "I am tired of the choir. Ebuka does not use me well. Take me into your new team." What is the best answer?
+A "Thank you. Tell me all that Ebuka has done, and I shall see whether I can find you a place."
+B "You are welcome. Begin with us on Sunday, and I shall explain it to Ebuka when I see him."
+C "Thank you. Please speak to Ebuka first. I cannot discuss a place while he does not know."
+D "I am sorry. A person who is unhappy in one department will never be of use in another one."
+
+15 A* It is the fifth week of your new team. Numbers have dropped, two workers came late, and you lie awake planning a uniform and a theme song. What does Handout 27 advise?
+A Read your weekly records beside your purpose sentence, find the cause, and mend that one thing
+B Bring in the uniform first, because people lose heart when they do not feel that they belong
+C Ask the Pastor to close the team, since a sag in the fifth week shows that the need was not real
+D Double the number of workers, so that the late ones are not missed and the numbers rise again
+
+16 D* Your new unit has three posts on Sunday. Two weeks in the month you have exactly three people and no spare. What should you write under the rota?
+A Which worker will be blamed if somebody cannot come, and what the penalty will be
+B Which other department must send a worker if yours are not able to be there that day
+C Which worker must serve every Sunday of the month, so that there is always a spare one
+D Which post closes first if somebody cannot come, and which post is never left empty
+
+17 B* A generous member offers to buy uniforms for your whole new team, and adds, "My daughter would be very good as your assistant." What should you do?
+A Take the uniforms, and explain to them later that the daughter was not chosen
+B Thank them, accept neither, and tell the Pastor both parts of the offer the same day
+C Accept both on trial, and let the Pastor know about it at the eight-week review
+D Refuse sharply, and warn the team about members who try to buy a position
+
+18 B* For three Sundays an usher has come out of the door and taken visitors away from your greeter in the middle of a sentence. The border had been agreed. What is the right next step?
+A Tell your greeter to hold on to the visitor, and to settle it with the usher at the door on the spot
+B Go to that usher's head with dates and facts, look again at the agreement, and ask what the usher sees
+C Write about it on the heads' chat, so that every department will learn to respect an agreed border
+D Say nothing about it until the eight-week review, and then ask the Pastor to remove the usher
+
+@group: Handout 28
+@scenarios: 2
+
+19 A What did the Pastor tell Ngozi that he was sending her to Hospitality to do?
+A To find out what had happened to them, and to build
+B To find out which of them was to blame, and to report it
+C To close the department, and to place the workers
+D To train a new team, and to release the old one
+
+20 C What does Handout 28 draw from Nehemiah's words in his prayer, "both I and my father's house have sinned" (Nehemiah 1:6)?
+A He blamed his family for a ruin that they had caused
+B He confessed a private sin that had broken the wall
+C He said "we" about a ruin that he himself had not made
+D He asked the king to pardon those who had failed him
+
+21 D Which four words does Handout 28 use for the condition of a troubled team, and never as a name for a person?
+A Proud, lazy, worldly and disobedient
+B Untrained, unpaid, unseen and unwilling
+C Young, tired, careless and quarrelsome
+D Divided, resisting, slack and discouraged
+
+22 A Hezekiah acted in the first month, and Nehemiah waited. What rule does Handout 28 take from the two together?
+A Open the doors today, and move the walls later
+B Move the walls today, and open the doors later
+C Open the doors only when all the walls are finished
+D Leave doors and walls alone until the third month
+
+23 A In Ezekiel 34:16, what does God say that He will do for "that which was broken"?
+A Bind it up
+B Seek it out
+C Leave it be
+D Strengthen it
+
+24 C Before you treat something as a "will not", which two questions does Handout 28 tell you to settle first?
+A Have others complained about them, and how many times has it happened before?
+B How long have they served here, and who was it that first brought them in?
+C Has anyone ever told them, and is there something which means that they cannot?
+D Do they respect the new head, and would they be missed if they were moved?
+
+25 D What happens in the last of the eight steps of the 50-minute Reset Meeting?
+A The head reads out the faults of each one
+B The workers vote on who will be assistant
+C The Pastor names those who are to be moved
+D The team prays by name, round the table
+
+26 B Which mark helps a head to recognise a loyal builder in a troubled team?
+A They welcomed the new head warmly on the first day
+B They kept the work alive when nobody was looking
+C They bring the head secret reports about the others
+D They agree with every change before it is explained
+
+27 A According to Handout 28, what do a discouraged team's first needs include?
+A Rest, exact thanks and one small win that comes soon
+B A new programme, a retreat and a longer list of duties
+C A strong warning, a deadline and a smaller budget
+D A new name, a uniform and a speech on commitment
+
+28 A True or false: A head may hold the first private talk with a worker, and the Pastor is told before there is a second correction.
+A True
+B False
+
+29 B True or false: In the sittings a head should promise each worker that everything they say will be kept secret, whatever it is.
+A True
+B False
+
+30 A True or false: If a worker tells you that a child may have been harmed, it goes at once to the Pastor or safeguarding lead, and you do not investigate it yourself.
+A True
+B False
+
+31 D* You have just been posted to the sanctuary keepers. Everyone says that one worker is lazy, because they arrive nearly two hours late every Sunday. What is your first step?
+A Give them a warning in front of the team, so that the standard is clear to all
+B Ask the other workers how long it has gone on, and report the figure to the Pastor
+C Take them off the rota for one month, and see whether they come to ask you why
+D Sit with them and ask what their Sunday looks like, from the time they leave home
+
+32 C* On your first day with a troubled media team you notice a bare electric wire beside the desk, and a rota that looks unfair. What do you do?
+A Write a new rota today, and put the wire on the list of matters for the plan at Day 21
+B Leave both of them alone for now, because a new head changes nothing in the first month
+C Have the wire taken out of use and checked today, and leave the rota until you have listened
+D Deal with both of them today, so that the team sees at once that things are different now
+
+33 B* In a sitting a worker tells you that Church money given for an event was never accounted for. They brought it up themselves. What should you do?
+A Thank them, and pay the missing amount yourself so that the matter can be closed
+B Thank them, ask no more about it, and take it to the Pastor and finance the same day
+C Ask them for every detail, and search the store with them before you tell anyone
+D Keep it private for now, and mention it in the one-page report at the end of Day 21
+
+34 A* At your Reset Meeting a worker says before everyone, "Heads come and go. We remain." Which response follows Handout 28?
+A Honour what is true in it, hold to what begins this Sunday, and talk with them privately that week
+B Show calmly, point by point, why they are mistaken, so that none of the others will start to agree
+C Withdraw the new standards for a month, so that nobody will feel that they are being forced
+D Pass over it with a joke, and ask the Pastor the next day to move the worker to another team
+
+35 B* In your second week with a prayer team a respected member says, "I saw one of them in a dream with a knife. That is the one spoiling this team." What should you do?
+A Ask the worker kindly whether there is anything hidden that they would like to confess
+B Ask them to tell nobody else, pray, tell the Pastor that it was said, and go on with the facts
+C Write it in your diagnosis, and watch that worker more closely than the others for a while
+D Share it with the team without the name, so that everyone may search their own heart in prayer
+
+36 B* You were sent to a choir. On Day 12 three strong singers say, "If you put Worker 6 on the rota again, we are leaving." What is the wisest course?
+A Leave Worker 6 off the rota until Day 30, so that the choir keeps its strongest voices for now
+B Promise nothing, hear each one and Worker 6 separately, tell the Pastor, and plan simple songs
+C Tell the three that they may go at once, because nobody in a choir may be allowed to threaten its head
+D Bring all four together before the choir, and let the members decide which side has the better case
+
+@group: Handout 29
+@scenarios: 2
+
+37 C In Luke 16:8 the lord "commended the unjust steward". According to Handout 29, what was he praising?
+A The kindness with which he had forgiven the poor debtors
+B The honesty with which he had confessed what was missing
+C The foresight with which he had prepared for a hard day
+D The care with which he had kept his master's oil and wheat
+
+38 B What does Handout 29 draw from the names of Samuel, Saul, Abner and Joab in 1 Chronicles 26:28?
+A A gift is set aside when the one who gave it has quarrelled with the king
+B A record outlives the giver, the quarrel between givers and the keeper of the shelf
+C A keeper must settle old quarrels before he may put the gifts on one shelf
+D A gift from a captain was kept apart from the gifts of a prophet and a king
+
+39 A In Proverbs 27:23 the Hebrew behind "the state of thy flocks" is panim. What does it teach a head?
+A To know the flock by its face, which means going out to look
+B To know the flock by its number, which means keeping a list
+C To know the flock by its voice, which means calling each name
+D To know the flock by report, which means asking the servants
+
+40 A What does Handout 29 point out about the silver in Exodus 38:25-28?
+A The amount that came in and the amount that was used agree to the last shekel
+B The amount that was used was greater, and Moses supplied what was missing
+C The amount that came in was not written until the people had asked for it
+D The amount that was left over was given to Ithamar for his faithful service
+
+41 D Which four registers does Handout 29 say are enough for a department?
+A People, offerings, home visits, and complaints
+B Things, repairs, gifts of members, and conduct
+C Prayer, attendance, health, and money received
+D People, things, in and out, requests and advances
+
+42 B What may be written in the attendance register beside a worker who was excused?
+A The letter E and a short reason, so that the Pastor can judge it
+B The letter E alone, since the register has no need of the reason
+C The letter E and the name of the one who reported the reason
+D The letter A, which is changed to E when the reason is proved
+
+43 B Your team uses 40 cups a Sunday, and approval and buying take two weeks. Which lines does Handout 29 set?
+A Re-order at 80 cups, and never fall below 40
+B Re-order at 160 cups, and never fall below 80
+C Re-order at 40 cups, and never fall below 20
+D Re-order at 200 cups, and never fall below 160
+
+44 B According to Handout 29, what does "by tale" mean in 1 Chronicles 9:28?
+A By story, so that the use of each vessel is explained
+B By number, so that what goes out is counted back in
+C By weight, so that no one can exchange the vessels
+D By turn, so that each family serves in its own month
+
+45 C Who signs the Handover Certificate after the joint count?
+A The outgoing head, the keeper of the store and two workers
+B The incoming head, the assistant head and the finance officer
+C The outgoing head, the incoming head and the Church office
+D The incoming head, the oldest worker and the Pastor's assistant
+
+46 A True or false: Receipts and signed notes, together with the change returned, must equal the amount of the advance.
+A True
+B False
+
+47 B True or false: A head may add a small amount from their own purse to close an advance that does not agree, as long as the worker is honest.
+A True
+B False
+
+48 A True or false: When an asset is given away or sold with written approval, its line stays in the register with the date and the approval beside it.
+A True
+B False
+
+49 D* You count your store. The old list has 30 music stands, and you find 22. What do you say to the team?
+A "Eight stands are gone, so each of us will help to replace them."
+B "Eight stands were taken, and I ask that person to come to me."
+C "We have 22, and the last head must tell us about the others."
+D "We have 22, and the list says 30. We have written down both."
+
+50 D* You lead the sanctuary keepers. A member who once gave money for the chairs asks you for fifty of them for a family party. What do you do?
+A Lend them the chairs, write it in the book, and inform the Pastor after the party
+B Tell them that Church chairs are never lent, and show them the register of chairs
+C Lend them half of the chairs, since they gave, and ask for a deposit on the rest
+D Thank them, send the request to the Pastor today, and ring them with his answer
+
+51 C* An evangelism worker comes back from the market with no receipts and says that everything was spent. What is the best first step?
+A Ask the sellers' union for a blank receipt, fill in what was spent, and take it to finance
+B Tell the worker to repay the whole amount, and take the matter to the Pastor if they refuse
+C Sit down now, write a signed note for each item with the one who was there, and go to finance
+D Accept the worker's word this time, and make a rule about receipts for the next advance
+
+52 C* You lead media. A small speaker has been missing since Wednesday, and two workers are whispering a name. What do you do today?
+A Ask the one who was named to open their bag, so that the whispering can be ended at once
+B Call the team together, and say that nobody may go home before the speaker has been found
+C Look again with one other person, write the facts, and tell the Pastor without naming anybody
+D Wait until Sunday, in case it is returned, and then tell the Pastor what the two have said
+
+53 D* You are taking over a department. The outgoing head is hurt by the joint count and asks, "Do you think that I am a thief?" What is best?
+A Say that you trust them fully, leave out the count, and begin a new list in a month's time
+B Say that the office insists, count the store alone, and send them a copy of the differences
+C Say that honest people do not object, and ask the team to be present while you both count
+D Say that the page covers them, let them lead the count, and tell the Pastor if they refuse
+
+54 D* A children's teacher tells you in tears that they took some of the change from a snack advance. What do you do?
+A Forgive them, ask them to put it back quietly, and watch them during the next advance
+B Comfort them, set a month of rest from duty, and inform the Pastor when it has ended
+C Hear them, pray with them, and leave it to them to decide whether the Pastor is told
+D Thank them, say that you cannot keep it secret, and go with them to the Pastor today
+
+@group: Handout 30
+@scenarios: 2
+
+55 A In Proverbs 16:3 "commit" translates the Hebrew galal. What picture does Handout 30 draw from it?
+A Rolling a load too heavy to carry until it rests on the Lord
+B Sealing a letter so that no one but the Lord can read it
+C Tying a bundle tightly so that nothing in it will be lost
+D Laying a first stone on which the Lord will build the rest
+
+56 D How does Handout 30 hold Proverbs 16:3 and 16:9 together?
+A We wait for the Lord to speak, and we write no plan until He has done so
+B We write the plan, and the Lord is bound to carry out what we have written
+C We plan the earthly work, and the Lord directs the spiritual work apart from it
+D We do the reckoning, and the Lord makes our thoughts and our steps firm
+
+57 C In 1 Chronicles 29:2-5, in what order does Handout 30 say that David acted?
+A He asked the people, gave his own gift, prepared, and then planned
+B He gave his own gift, asked the people, planned, and then prepared
+C He planned, prepared, gave his own gift, and then asked the people
+D He prepared, asked the people, planned, and then gave his own gift
+
+58 A What does pronoeo in 2 Corinthians 8:21 teach a head about money?
+A Honesty in the sight of men is something to think out beforehand
+B Honesty before the Lord is enough when the worker is well known
+C Honesty is shown by giving answers quickly when people complain
+D Honesty is proved when one trusted person carries the whole gift
+
+59 A Which of these is a done sentence as Handout 30 teaches it?
+A By April two people besides the head can run the sound for a whole service
+B This year our media team will go to a higher level in all that we do for God
+C By April the media team will have tried its best to improve the Church's sound
+D This year everybody in the media team will be responsible for better sound
+
+60 C Hospitality asked for 1,121,000 naira and was given 991,000. Where did the difference come from?
+A A smaller amount for each Sunday, and two coolers put off for a year
+B A tenth taken from every line, so that each part of the work gave equally
+C One long day fewer, and training that a nurse in the Church gave free
+D Fewer gas refills in the year, and a hose that a member offered to give
+
+61 D On 10 June the repair line of 85,000 naira has 15,000 spent, and coolers for 62,000 are ordered but not paid. How much is free?
+A 70,000 naira, because nothing has yet been paid to the shop
+B 23,000 naira, because only the unpaid order is to be taken off
+C 85,000 naira, because the year has not yet come to its end
+D 8,000 naira, because what has been ordered is already promised
+
+62 A In which order does Handout 30 fill the twelve boxes of the department's year?
+A The house's great days, the people's year, our own work, early starts, rest
+B Our own work, the house's great days, early starts, the people's year, rest
+C The budget lines, the house's great days, our own work, rest, early starts
+D The people's year, rest, our own work, the budget lines, the great days
+
+63 D What does Handout 30 say about a number of conversions as a goal?
+A Write the number as a goal of faith, and review the workers by it at the end of the year
+B Write a low number that can be reached, so that the workers are not discouraged by it
+C Write no goals at all for evangelism, since the whole work belongs to the Holy Ghost
+D Write goals for the work, pray for the fruit, and never judge workers by such a number
+
+64 A True or false: A department that needs no money should still hand in a plan that shows its time, people and things, with an honest zero.
+A True
+B False
+
+65 B True or false: When a budget has been approved, a head may buy whatever is on it without sending in a requisition.
+A True
+B False
+
+66 A True or false: Money that is left in a line at the end of the year goes back to the house and is named in the report.
+A True
+B False
+
+67 C* It is November and your Pastor has not announced a direction for next year. Your team wants to start planning. What do you do?
+A Write a sentence for the year yourselves, and show it to him when the plan is finished
+B Use last year's sentence again, and tell the team that the Pastor has nothing to add
+C Ask him what God has laid on his heart, and offer a simple draft which he can change
+D Wait until he announces it, and begin no review or planning before that day has come
+
+68 D* At the end of March your fuel line is over because the price has risen. What is the best thing to do?
+A Wait until the half-year review, since the price may fall again before the line is finished
+B Cover it with what was saved on another line, and mention it in the account in December
+C Stop the work that uses the fuel, and ask the members of the team to share the difference
+D Write to the Pastor now with the reason, the likely cost for the year, and what you are doing
+
+69 A* Your request for an instrument was put off until next year. A choir member offers to have an uncle buy it as a surprise. What do you say?
+A Thank them, and say that the Pastor must hear of the offer before anything is done
+B Accept it with joy, and tell the Pastor about the gift on the day when it arrives
+C Refuse it firmly, and tell them that a member's gift can never be used for music
+D Ask for the money instead, and keep it in the department until the new year begins
+
+70 C* You saved 8,000 naira on one line, and another line is running short. What should you do?
+A Use it where it is short, since the total will still be the same
+B Return it at once, and let the other line stop when it is empty
+C Ask in writing for the money to be moved, and wait for the approval
+D Keep it aside in the department until the end of the quarter
+
+71 B* You lead a team that is still healing after a hard year. How should you plan with them?
+A A great goal for the year, so that the team will forget its hurts while it works towards it
+B Fewer goals, rest placed first, an early win that all can see, and a different owner for each
+C No goals at all for the first year, so that nobody can fail or be asked about what was done
+D Three goals owned by the head alone, so that the team is not troubled until trust has grown
+
+72 C* In May your prayer team strongly senses that there should be a night of prayer in each district. It is not in the plan. What do you do?
+A Begin in one district quietly, and tell the Pastor about the rest when its fruit can be seen
+B Set it aside until next year, since a plan that has been approved may not be changed in May
+C Write down what was sensed, and take it to the Pastor with a simple sketch of what it would need
+D Announce it to the Church on Sunday, and let those who sense the same thing come forward

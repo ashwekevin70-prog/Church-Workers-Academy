@@ -10,7 +10,7 @@ import {standingReqs, rulesOn, rulesAccepted} from '../lib/standing.js';
 import {paceOf, planOf, windowOf} from './growth.js';
 import {cached, bust} from './auth.js';
 import {backupStatus, dailyBackup, weeklyRestoreTest} from '../lib/backup.js';
-import {lcOn, courseChecks} from '../lib/checks.js';
+import {lcOn, courseChecks, isProject} from '../lib/checks.js';
 
 // The one thing a student should do next in a programme, in plain words, with the button that takes them there.
 // c: the courses in order with done and target (finish-by date). Returns {text, href, button, course, by, wait}.
@@ -67,7 +67,7 @@ export function dashboardFor(uid) {
     const open = e.status === 'active', pending = [], examsOpen = [];
     const courses = mods.map(m => {
       const tm = item && item.modules.find(x => x.id === m.id), done = !!(tm && tm.done_at);
-      if (open && !done) { const cs0 = courseScore(e.id, m, e); if (cs0.exam == null) examsOpen.push(m.title); }
+      if (open && !done) { const cs0 = courseScore(e.id, m, e); if (cs0.exam == null && cs0.exam_max) examsOpen.push(m.title); }
       if (open && !done) for (const a of courseScore(e.id, m, e).items) if (a.best == null) pending.push({module: m.title, no: a.no, title: a.title, marks: a.marks, state: a.pending ? 'waiting' : 'todo'});
       return {id: m.id, pos: m.pos, title: m.title, credits: m.credits, done, score: tm ? tm.score : null, grade: tm ? tm.grade : null};
     });
@@ -193,8 +193,8 @@ export default function (r) {
   r('GET', 'admin/readiness', DIR, () => {
     const out = all('SELECT m.*,p.title AS programme,p.grading,p.id AS pid,p.active FROM modules m JOIN programs p ON p.id=m.program_id ORDER BY p.pos,p.id,m.pos').map(m => {
       const prog = get('SELECT * FROM programs WHERE id=?', m.pid), asg = assignmentsOf(m, prog).length, hasTeaching = !!(m.handout_file || (m.handout_text || '').length > 500);
-      const checks = {teaching: hasTeaching, objectives: (m.notes || '').length > 80, assignments: prog.grading === 'exam_only' || asg > 0, exam: examLive(m), approved: !m.quiz || m.exam_src === 'manual' || !!m.exam_ok};
-      const missing = [!checks.teaching && 'teaching handout', !checks.objectives && 'course description and objectives', !checks.assignments && 'practical assignment', !m.quiz ? 'exam' : !checks.approved && 'exam approval'].filter(Boolean);
+      const checks = {teaching: hasTeaching, objectives: (m.notes || '').length > 80, assignments: prog.grading === 'exam_only' || asg > 0, exam: examLive(m) || isProject(m), approved: !m.quiz || m.exam_src === 'manual' || !!m.exam_ok};
+      const missing = [!checks.teaching && 'teaching handout', !checks.objectives && 'course description and objectives', !checks.assignments && 'practical assignment', !m.quiz ? !isProject(m) && 'exam' : !checks.approved && 'exam approval'].filter(Boolean);
       return {id: m.id, programme: m.programme, title: m.title, ready: missing.length === 0, missing, checks};
     });
     return {total: out.length, ready: out.filter(x => x.ready).length, courses: out};

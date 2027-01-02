@@ -1,0 +1,592 @@
+# CHL 211 quiz bank, from the Google Doc "CWA CHL 211 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 1
+@scenarios: 1
+@take: 4
+
+1 B According to Handout 1, why were the other ten disciples displeased with James and John?
+A They were humble men, and the request had shocked them
+B They wanted the same seats, and the two had asked first
+C They thought that the seats belonged to Peter by right
+D They had been told by Jesus to correct the two brothers
+
+2 A What picture does the word diakonos give in Mark 10:43, as Handout 1 explains it?
+A Someone who waits on others and sees who has not yet eaten
+B Someone who stands at the gate and decides who may come in
+C Someone who keeps the accounts of a large and wealthy house
+D Someone who carries messages between a king and his soldiers in war
+
+3 A In the working definition of Handout 1, what is the authority of a leader used for?
+A To serve people who belong to Christ, so that they grow in Him and do His work
+B To gather people around a gifted leader, so that the group becomes well known
+C To keep people comfortable and at peace, so that nobody ever wishes to leave
+D To guard the leader's place in the Church, so that the work does not change hands
+
+4 C What does John 13:3 tell us that Jesus knew before He took the towel?
+A That the disciples would all remain with Him, whatever might happen that night
+B That Peter would be the first to understand, and would then explain it to the rest
+C That all things were in His hands, and that He came from God and went to God
+D That no servant had been hired for the feast, and that the host was ashamed of it
+
+5 C What does "ye say well; for so I am" (John 13:13) guard us from thinking?
+A That a leader should be ready to do a low task for the group
+B That a leader may receive help from those whom they lead
+C That serving people means laying down the authority God has given
+D That an example is given to be copied by those who have seen it
+
+6 A Ezekiel 34:2-4 speaks against the shepherds of Israel. What two sides of their sin does Handout 1 point out?
+A They took from the sheep, and they left the sheep alone in their need
+B They taught the sheep wrongly, and they led them to other pastures
+C They fought with one another, and they divided the flock among them
+D They counted the sheep daily, and they hid the number from the king
+
+7 D What question has Comfort asked for six years before she knocks at the door of the cell?
+A "Who will help me to lead this evening?"
+B "What will they think of my teaching?"
+C "How many of them will be here tonight?"
+D "Who here needs what I can do tonight?"
+
+8 A True or false: If a leader washes every cup and does everybody's work, so that the members never learn to serve, Handout 1 calls that one of the false towels.
+A True
+B False
+
+9 B True or false: Because a leader is the servant of all, a cell leader should give a member whatever that member asks for, even if the Pastor has said that it should not be done.
+A True
+B False
+
+10 D* You lead the altos. One singer comes twenty minutes late to every practice and breaks into the song. The other five look at you. What is the best way to serve them?
+A Say nothing at all, for a servant leader bears with people and prays about it
+B Tell the whole section that late singers will stand outside until practice is over
+C Move the beginning of practice twenty minutes later, so that nobody is ever late
+D Speak to that singer alone the same day, listen, and agree on one clear thing
+
+11 B* It is 6:25 and your cell begins at 6:30. You are washing cups in the kitchen while three people sit in silence in the room, and one of them is new. What does true service ask of you now?
+A Finish the cups first, since a leader should never leave a low task undone
+B Leave the cups, greet them by name, seat the new one and begin on time
+C Call the three into the kitchen, so that they can see you serve and can help
+D Send word that the meeting will begin a little late, and go on with the cups
+
+12 C* You need people to cook on Saturday. You realise that the only messages you have sent to one widow in your unit this year were requests for work. What should you do first?
+A Ask her to cook, and promise to ring her later
+B Leave her out of every unit duty from now on
+C Ring her to ask how she is, and ask for nothing
+D Thank her before the unit, and ask her to cook
+
+13 A* For four weeks you have carried the benches while some young men in the cell stood and watched. You are becoming angry. What would Handout 1 have you do?
+A Ask one of them privately to come early on the day, and work beside him
+B Teach on service at the next meeting, and look at them while you speak
+C Leave the benches where they are, and see who will be ashamed first
+D Carry on alone without a word, for the Lord will speak to them one day
+
+14 D* At the Church anniversary an usher leads you, a unit leader, to a seat in front with the other leaders. You wonder whether a servant leader should accept it. What is best?
+A Refuse it in front of the usher, and walk to the back row so that all may learn
+B Sit there, and ask the usher to bring the rest of your unit to the front as well
+C Accept it, and tell those beside you that you would rather be sitting at the back
+D Sit there with thanks, and give up the seat quietly if somebody needs it more
+
+@group: Handout 2
+@scenarios: 1
+@take: 4
+
+15 A How does Handout 2 tell a gift from character?
+A A gift is given and can be seen at once; character is formed over time and shows when we are tired or unseen
+B A gift is for the Pastor and the head; character is for the members, who have no work to do in front of people
+C A gift is learned slowly by practice; character is received in a single evening when hands are laid on a person
+D A gift belongs to this life and its crowds; character belongs to heaven, where at last it will be given to us
+
+16 D In 1 Samuel 16:6-7, what mistake did Samuel make in Jesse's house?
+A He came without the oil, and had to send a servant back to Ramah for it
+B He asked Jesse to choose, and then refused the son whom Jesse had named
+C He told the town about the anointing, and Saul came to hear of it at once
+D He looked at Eliab's height and face, and was sure that this was the king
+
+17 D What does Handout 2 say that Samson in Judges 16:20 and Corinth in 1 Corinthians 1:7 and 3:3 teach us?
+A That God gives His gifts only to those whose lives are already in order
+B That people with great gifts should not be allowed to serve in the Church
+C That a gift is taken away on the same day on which a person falls into sin
+D That gifts and strength may be seen in people whose lives are going wrong
+
+18 C Daniel's enemies searched him and found no error or fault. What was their last hope of an accusation (Daniel 6:5)?
+A That he would ask the king for a higher office
+B That he would quarrel with the other presidents
+C That he would go on obeying the law of his God
+D That he would send the king's money to Jerusalem
+
+19 B The word translated "blameless" in 1 Timothy 3:2 is explained in Handout 2 by a picture. Which one?
+A A wall with no gate, so that no stranger can come in and see the house
+B A pot with no handle, so that an accuser finds nothing to take hold of
+C A lamp with no smoke, so that everybody in the room can see its light
+D A road with no stones, so that the one who walks on it will never stumble
+
+20 A Why does Paul say that the overseer must not be a novice (1 Timothy 3:6)?
+A He may be lifted up with pride
+B He may not know enough people
+C He may be too young to marry
+D He may teach for far too long
+
+21 B According to Handout 2, how does a crack in character usually begin?
+A With a sudden fall that nobody could have seen coming
+B With one exception, "just this once", that is not put right
+C With a strong enemy who spreads a false story about you
+D With a heavy duty that the Pastor gave you far too early
+
+22 A True or false: In 1 Timothy 3 and Titus 1 almost every line describes what kind of person the leader is, and only "apt to teach", with what Titus adds to it, is about ability.
+A True
+B False
+
+23 A True or false: A person who once took Church money can be forgiven and can serve God in another place, and still does not handle money again.
+A True
+B False
+
+24 B* You told your coordinator that seven people came to the cell when there were five. Nobody has noticed. What should you do?
+A Leave it, and be careful to write the right number from next week onward
+B Send a message the same day: "I wrote seven. We were five. I am sorry."
+C Bring two more people next week, so that the number becomes true after all
+D Confess it to God alone, since no one has been harmed by two extra people
+
+25 D* You have read the list in 1 Timothy 3 and you see that you have been harsh at home for months. You lead a cell of eleven. What is the right way to respond?
+A Send a message tonight that you are not worthy and that you have resigned from the cell
+B Say nothing to anybody until you have mended it, and then share it as a testimony of victory
+C Tell the whole cell about it on Tuesday in detail, so that they can all pray for your home
+D Name it to God, tell your Pastor or coordinator face to face, and agree on one small step
+
+26 B* A gifted new keyboard player has borrowed money from a younger member and tells two different stories about leaving the last Church. The programme is on Saturday. What should you, the team leader, do?
+A Let the player serve on Saturday, and look into the matter when the programme is over
+B Take what you know to your head, speak privately about the loan, and let the platform wait
+C Warn the whole team about the player, so that nobody else will lend money in the future
+D Ring the last Church yourself, find out the truth, and then confront the player in practice
+
+27 C* An honest colleague answers your three questions and says something that hurts: "You interrupt people." What is the best reply?
+A "Who told you that? I would like to speak to that person myself."
+B "You may be right, but you also interrupt people when you are busy."
+C "Thank you. Could you give me one example, so that I understand it?"
+D "Thank you, but the people whom I lead have never complained of it."
+
+28 A* Another worker with less experience has been given the place that you hoped for. Friends tell you that it is not fair. What does Handout 2 teach you to do on the next Sunday?
+A Come on time, do your own work well, and ask your friends to stop feeding the hurt
+B Stay away for some weeks, so that the leaders may see how much work you were doing
+C Come, but leave the heavier work to the one who was chosen, so that they may learn it
+D Ask your friends to go and tell the Pastor how the members feel about his decision
+
+@group: Handout 3
+@scenarios: 2
+@take: 5
+
+29 D According to Handout 3, what does the picture of Jerusalem in Nehemiah 1:3 warn a leader about?
+A A person may have a strong wall around them and still have no worship inside
+B A person may build a fine house for others and still have no home of their own
+C A person may have many friends around them and still have no one who will help
+D A person may have true worship inside and still have no wall around them
+
+30 C Nehemiah gave the gates a time to open, a time to shut and people standing by. How does Handout 3 use this?
+A Each gate in our life needs to be shut for good
+B Each gate in our life needs a new leader every year
+C Each gate in our life needs a keeper and its hours
+D Each gate in our life needs to stand open for visitors
+
+31 D In 1 Corinthians 9:27 Paul says that he keeps his body under. What does Handout 3 say that he means?
+A The body is an evil enemy, and it must be made to suffer so that we become holy
+B The body is a passing thing, and it does not matter to God how we treat it
+C The body is a strong master, and it will lead us well if we train it in sport
+D The body is a good servant, and it must never be the one who gives orders
+
+32 B What does grace teach us in Titus 2:11-12?
+A To say no to every pleasure, and to live far away from other people
+B To say no to ungodliness, and to live soberly, righteously and godly
+C To say yes to every desire, and to trust that God will overlook it
+D To say yes to hard work, and to earn our salvation by good living
+
+33 D Daniel 1:8-12 is described as a whole plan in five verses. Which of these belongs to that plan?
+A He waited to see the meal first and then decided what to do
+B He refused the meal loudly so that everyone in the court would hear
+C He ate the meal quietly and asked God to forgive him later
+D He decided in his heart before the meal was put in front of him
+
+34 D Why does Handout 3 give the phone a gate of its own?
+A Because Scripture forbids us to own it
+B Because only young people are tempted by it
+C Because it has no good use in God's work
+D Because all the other gates meet in it
+
+35 A In the table on how a fall is built, where is it cheapest to stop?
+A At the open place, before the bait has even been seen
+B At the deed, when the harm can be seen by everyone
+C At the covering, when the first sin has been hidden
+D At the warning, when everything has been decided
+
+36 B True or false: According to Handout 3, seeking help from a qualified health worker for a habit that has hold of the body or mind shows a lack of faith.
+A True
+B False
+
+37 A True or false: In Handout 3, the tired hour is a time in which a leader gives no correction and makes no promises, unless something dangerous must be stopped at once.
+A True
+B False
+
+38 D* At 7:30 in the evening a tired ushers' unit leader sees that a worker has left the store unlocked. Nobody is in danger. What does Handout 3 advise?
+A Call the worker back at once and correct them firmly while the mistake is still fresh in the mind
+B Say nothing to the worker at all, and quietly lock the store for them every evening from now on
+C Send a message to the whole unit tonight, so that everyone learns from what this worker has done
+D Lock the store, say "We shall talk about this in the morning," and let the worker go home well
+
+39 D* A children's class leader shouted at a helper in front of three other teachers. By evening the leader is ashamed. What does the same-day road back require?
+A Confess it to God, and say sorry to the helper alone so that no one is embarrassed
+B Confess it to God, and be extra kind to the helper until the matter is forgotten
+C Confess it to God, and explain to the teachers how very tiring the whole day had been
+D Confess it to God, and say sorry to the helper with those teachers present
+
+40 A* A cell member tells you in private that they cannot stop gambling and have lost the rent. They beg you to tell nobody. What do you say?
+A "I am glad that you told me. I won't tell the group, but let us go to the Pastor together."
+B "I am glad that you told me. I promise to tell nobody at all, so please stop from today."
+C "I am sorry to hear it. I will ask the cell to collect the rent and explain why to them."
+D "I am sorry to hear it. I will lend you the rent this once if you promise never to play."
+
+41 C* A choir section leader is hurt by a rude answer at rehearsal. At 10:40 at night they have typed a long, true message to the section chat. What should they do?
+A Send it now, because every word that is written there is true
+B Shorten it, and send it to the chat early the next morning
+C Leave it unsent, and speak to that singer alone the next day
+D Send it to the singer's closest friends and ask their opinion
+
+42 B* You want to stop late films from stealing your sleep before you teach on Sunday. Which plan best fits the Gates Plan in Handout 3?
+A On Saturdays I will try much harder than before, I will pray about it, and I will watch fewer films than usual
+B On Saturdays the phone goes into the kitchen at nine, my sister will ask me about it, and I read my lesson aloud
+C From today I will rise at four, leave every chat, watch no films for a year and never raise my voice again
+D On Saturdays I will keep the phone beside my bed, switch off the sound, and trust myself not to reach for it
+
+@group: Handout 4
+@scenarios: 1
+@take: 4
+
+43 A What does the Hebrew word manah mean in the prayer of Psalm 90:12?
+A To count, as one counts money or sheep
+B To stretch, as one stretches out a tent
+C To carry, as one carries a heavy load
+D To hurry, as one runs to catch a thief
+
+44 A How does Handout 4 explain "redeeming the time" in Ephesians 5:16?
+A Buying time out of the market, and paying for it with a no
+B Filling every hour with work, so that no minute is left empty
+C Winning back the years that we lost before we came to Christ
+D Giving more hours to Church meetings than to any other thing
+
+45 B What does Proverbs 24:27 teach about the order of work?
+A Build the house first, and go to the field after that
+B Prepare the field first, and build the house after it
+C Build a house for God, and leave the field to others
+D Prepare the field alone, and never ask for any help
+
+46 A In Mark 1:35-38, why could Jesus leave Capernaum while people were still looking for Him?
+A He had been with the Father, and He let what He was sent to do decide
+B He had healed all the sick in the town, and nobody was left in any need
+C He had grown tired of the crowd, and He wanted to rest in the next town
+D He had asked the disciples to choose, and they wanted to visit new places
+
+47 B In the weekly plan, which stones go on to the page first?
+A The pleasant ones, such as visits to friends, sport, music, shopping and gist
+B The fixed ones, such as time alone with God, work, the service, the cell and sleep
+C The urgent ones, such as today's messages, new requests and customers' calls
+D The Church ones, such as rehearsals, meetings, programmes and committees
+
+48 C What does Handout 4 mean when it says that God is not the same as Church activities?
+A A worker who loves God will not need to attend the meetings of the Church
+B A worker should put daily business before any duty in the house of God
+C A worker can be at every meeting and still not have sat before the Lord
+D A worker can please God at home and has no need of a place in the Church
+
+49 A Which three words are used in the weekly review and in the two-week keeping record?
+A Kept, changed or missed
+B Good, better or best
+C Started, paused or finished
+D Easy, hard or impossible
+
+50 A True or false: According to Handout 4, a good weekly plan leaves some lines empty on purpose, on at least two days.
+A True
+B False
+
+51 B True or false: According to Handout 4, when Jesus said "Take therefore no thought for the morrow" (Matthew 6:34) He was forbidding His people to plan.
+A True
+B False
+
+52 C* Your Pastor asks you to take on a new duty, and your week is already full of duties that he gave you. What should you say?
+A "Yes sir, I will do it gladly," and then see during the week whether there is any time left for it at all
+B "No sir, I am sorry. My page is already full this week, and there is nothing more that I can do about it"
+C "Yes sir, I want to. I am also carrying the calls and the rehearsal. Which should I put down or move?"
+D "Yes sir, I will do it," and then pass the rehearsal to another worker without telling him or your head
+
+53 C* A leader has promised to bring chairs on Saturday, and finds on Monday that the promise clashes with an earlier one. What should the leader do first?
+A Wait until Friday, in case something changes by the weekend
+B Send someone else on Saturday, and explain when next they meet
+C Go to the person early, admit the fault and ask to be released
+D Keep the newer promise, since the person seems to need it more
+
+54 A* An usher leader has planned the week well, but on Wednesday a child falls ill and there is no light for two days. What does Handout 4 advise?
+A Save time with God, the people at home and the one duty others depend on, then begin again at the next line
+B Save all the Church duties, leave the home to somebody else, and catch up on prayer when the light returns
+C Save nothing this week, accept that planning does not work here, and start afresh on the first of the month
+D Save every line on the page, sleep for fewer hours, and prove that a good leader never changes a week's plan
+
+55 D* Ten members arrive for a cell at 6:30, and the leader often arrives at 6:50 and blames the road. Which habit will help most?
+A Move the starting time to 6:50 in the chat, but tell nobody the reason for it
+B Ask the members to sing until the leader comes, whatever the hour may be
+C Explain the traffic carefully each week, so that the members will understand
+D Write down the leaving time as well as the starting time, and plan to be early
+
+56 B* A media desk worker in an office job answers the team's messages about Sunday all morning, under the table. What should they do?
+A Answer more quickly, because God's work must come before an employer's work
+B Give the team a set hour after work, and put the phone away in office hours
+C Ask the team to hide the matter, and continue until somebody complains of it
+D Leave the media desk, since a person in an office cannot serve in the Church
+
+@group: Handout 5
+@scenarios: 1
+@take: 4
+
+57 B In the picture of the plank across the gutter, what does integrity stand for?
+A How many people are willing to walk across it each day
+B What the plank is made of, sound all the way through
+C The fresh paint that makes it look safe to a visitor
+D The sign beside it that tells people who laid it there
+
+58 B Why does Handout 5 say that a leader cannot demand trust from the people they lead?
+A Trust belongs to the Pastor, who hands it over when he presents the leader to the group
+B Trust belongs to the people, who give it as they see the leader proved in small things
+C Trust belongs to gifted leaders, who receive it as soon as the people hear them teach well
+D Trust belongs to older leaders, who earn it by the number of years they have been members
+
+59 B In 1 Samuel 12:3, what did Samuel do after asking whose ox or ass he had taken and whom he had defrauded?
+A He asked the new king to punish anyone who spoke against him
+B He offered to restore to its owner whatever they could show that he had taken
+C He reminded them how many years he had judged them without pay
+D He told them to bring their complaints to his sons at Beer-sheba
+
+60 A What was the bread of the governor, which Nehemiah did not eat for twelve years?
+A The lawful allowance of his office, which he left because the people's load was heavy
+B The stolen corn of the nobles, which he burned in front of the people in the assembly
+C The royal food of the king's palace, which he refused because it was offered to idols
+D The holy bread of the priests, which he was not allowed to touch since he was no Levite
+
+61 C How did Paul arrange the carrying of the gift in 2 Corinthians 8:16-21?
+A Titus went alone, and he sent back a letter when the money had arrived safely
+B Paul took it himself, and he told the Churches to trust him as an apostle
+C Several men went together, and one of them had been chosen by the Churches
+D Each giver kept their own gift, and then handed it over in Jerusalem
+
+62 A Which description fits the accountability partner whom Handout 5 tells you to choose?
+A A mature believer of the same sex, whom you do not lead, named with the Pastor's knowledge
+B A trusted member of your own group, of either sex, who already knows your habits very well
+C Your husband or wife, because nobody else should be allowed to ask about your private life
+D A close friend of your own age, chosen quietly, so that the Pastor is not troubled with it
+
+63 A According to Handout 5, how do forgiveness and trust differ after a leader has done wrong and repented?
+A Forgiveness can be given at once, while trust is rebuilt over time
+B Trust can be given back at once, while forgiveness needs many months
+C Both come back at once, provided that the leader has wept in public
+D Both are earned slowly, as the leader repays every person who was hurt
+
+64 A True or false: In the sample, Bitrus had taken none of the roof money, and yet he could not show it, because it had gone into the same account as his shop money.
+A True
+B False
+
+65 A True or false: A leader who learns that a child is being harmed must tell the Pastor or the safeguarding lead at once, even if the person who told them asked for secrecy.
+A True
+B False
+
+66 B* You lead a home cell. After the meeting a member pushes money into your hand for a family in need and hurries away towards the gate. What should you do?
+A Keep it in your Bible until Sunday, and tell the family that a kind person has remembered them
+B Call the member back, explain that you do not hold money, and go to the finance office together
+C Put it in your own account, and send it on to the family the same evening with a short note
+D Announce it on the cell's chat, and ask the other members to add something before you deliver it
+
+67 D* You lead an alto section. You told the singers that you would send the recording by Friday, and on Thursday you see that you cannot. What is the faithful thing to do?
+A Say nothing on Thursday, and send a long apology on Sunday that explains how busy the week was
+B Send a message on Friday night to say that it is almost finished, so that nobody will be worried
+C Wait to see whether anybody asks for it, because most of them will have forgotten it by Friday
+D Tell them on Thursday that you can't manage Friday, and give a new day and hour that you can keep
+
+68 B* A member of your welfare team asks you in front of others, "Why was Sister Ann not at the meeting?" She has told you the reason in confidence. Which answer is best?
+A "She has travelled, I think. She will surely be back with us next week."
+B "That is not mine to tell. I'll let her know that you asked after her."
+C "It is a family matter, and it is serious. Please pray hard for her home."
+D "I'll tell you after the meeting, but you must not let anyone else know."
+
+69 C* You lead an ushers' unit. One of your ushers confesses to you that they took money from an offering bag, and begs you to keep it between the two of you. What do you do?
+A Pray with them, and let them put it back quietly before anyone finds out
+B Collect the money yourself, and return it to the finance office unsigned
+C Thank them for telling you, and go with them to the Pastor the same day
+D Tell the whole unit at the next meeting, so that the others will take care
+
+70 C* In anger you blamed a worker at the media desk, before the whole team, for a fault that was yours. You now know the truth. Which apology follows the handout?
+A "If anybody was offended by what I said here on Sunday, I am sorry. We all know how tired I was."
+B "God has forgiven me for what happened here on Sunday, so let us put it behind us and go on well."
+C "I blamed you here on Sunday for my own mistake. It was wrong, and I am sorry. I have told our head the truth."
+D "I may have been sharp on Sunday, but everyone at this desk has made mistakes, and so let us pray."
+
+@group: Handout 6
+@scenarios: 2
+@take: 5
+
+71 A What does the word mesharet, used of Joshua in Joshua 1:1, tell us about him?
+A He had attended and served Moses for years before he led the people
+B He had commanded the whole army for as long as Moses was alive
+C He had been chosen by the tribes to speak for them before Moses
+D He had studied the law with the priests in the years after Sinai
+
+72 D According to Handout 6, for what does Joshua 1:7 say that Joshua must be "very courageous"?
+A For crossing the river at night, before the enemy could gather on the other bank
+B For speaking loudly, so that the people would forget how they had loved Moses
+C For asking the tribes to choose new officers who would be loyal to him alone
+D For doing all that God had commanded, without turning aside to the right or left
+
+73 C Word for word, what did Solomon ask God for in 1 Kings 3:9?
+A A hand that is strong
+B A mouth that persuades
+C A heart that hears
+D A name that lasts
+
+74 D What warning does James 3:1 give to those who wish to teach others?
+A They will be paid less than others, and so nobody should depend on it
+B They will be opposed by everyone, and so they should work in secret
+C They will lose their own gift, and so they should teach only for a year
+D They will be judged more strictly, and so nobody should run at the work
+
+75 B Which of these belongs in Bitrus's third column, "I bring it the same day"?
+A The order of the songs for Tuesday
+B Danger to anyone, above all a child
+C The homes that he will visit this week
+D A change in how the room is arranged
+
+76 D Which four things does Handout 6 say must not change when a worker becomes a leader?
+A Serving, one's favourite seat, one's old duty, and one's private opinions
+B The meeting day, the songs, the order of prayer, and the former leader's rules
+C One's working hours, one's title, one's helpers, and one's place at the front
+D Serving, sitting under the Word, being led, and one's home and friends
+
+77 C What is the aim of the first thirty days for a leader who serves under a coordinator or head?
+A That the old ways should be replaced, and the group given a new name and plan
+B That the group should double in size, and the Pastor hear of it from the members
+C That the people should be known, and the leader found faithful in a few things
+D That every weak worker should be moved, and a strong one put in the empty place
+
+78 A True or false: In Numbers 27, Joshua was presented and charged before the congregation, and he was also told to stand before Eleazar the priest for counsel.
+A True
+B False
+
+79 B True or false: In his talk with Sunday at the tricycle park, Bitrus explained the Pastor's reasons for choosing him, and then offered to make Sunday his assistant.
+A True
+B False
+
+80 D* You have just become leader of a prayer team. At your first meeting an old friend comes in late and makes a joke about "our new boss". Everybody laughs. What should you do?
+A Answer with a sharper joke, so that the team sees you are not shy
+B Stop the meeting, and teach for a few minutes about honour
+C Ask your friend to go out, and to come back in properly
+D Smile, welcome your friend, and go on with the meeting
+
+81 B* An older member of your home cell tells you in the meeting, "In her time we did it differently." You do not know how it was done before. What is the best reply?
+A "Her time has ended, sir. Please let us look to the future now."
+B "Thank you, sir. Please tell me how she did it. I'd like to learn."
+C "I'm sorry, sir. I'll change everything back to her way next week."
+D "Please see our coordinator about that, sir. It was not my idea."
+
+82 B* You lead a choir section. A singer who used to stand beside you has come late to three rehearsals this month. What should your first step be?
+A Speak to the whole section about lateness, with a smile, so that the singer will understand the hint
+B See the singer alone, name the three times and what they cost the section, and ask for what you need
+C Say nothing for the sake of the friendship, and begin each rehearsal at the time when the singer comes
+D Ask the other singers what they think of it, and then send the singer a message from all of you
+
+83 D* You are the new leader of a children's class. You still arrange every chair yourself, and a young helper asks, "Is there anything I can do?" Which answer fits Handout 6?
+A "No, thank you. Please sit down and rest, because I know exactly how I want this room to look."
+B "Not yet. When you have served here for some years, I'll ask the head to give you an office."
+C "Yes. Take over the whole class today, and I'll come back at the end to see how it all went."
+D "Yes. Come and set these chairs with me, and next week you'll do it while I prepare the register."
+
+84 C* Two members visit you after your first week as leader. They say that they are on your side, and that another member is talking against you. What should you do?
+A Thank them, ask for every detail, and write it down for use when that member next speaks
+B Make them your trusted circle, and ask them to listen for you and report what they hear
+C Thank them, do not ask what was said, and go yourself to greet the other member this week
+D Announce at the next meeting that some people are talking, and that you know who they are
+
+@group: Handout 7
+@scenarios: 2
+@take: 4
+
+85 C The word tupos in 1 Timothy 4:12 is explained in Handout 7 by a picture. What does it mean?
+A The prize that a runner receives, and so a hope or a reward
+B The staff that a shepherd carries, and so a guard or a guide
+C The mark that a stamp or die leaves, and so a pattern or mould
+D The seal that closes a letter, and so a secret or a promise
+
+86 B What does "conversation" mean in the King James list of 1 Timothy 4:12?
+A A person's talk with friends
+B A person's whole way of life
+C A person's teaching in Church
+D A person's private prayer life
+
+87 A Timothy was in danger of being despised for his youth. What answer does Paul give him in 1 Timothy 4:12?
+A To be a pattern for the believers in the way he lives
+B To remind the believers of the office that he holds
+C To stay silent until he has become an older man
+D To ask Paul to come and speak to them for him
+
+88 C What does "that thy profiting may appear to all" (1 Timothy 4:15) teach us about an example, according to Handout 7?
+A People should never come to know the leader's weak places
+B People should see that the leader has gained by serving
+C People should be able to see the leader making progress
+D People should hear the leader announce each thing learned
+
+89 D What fence does Paul put around "Be ye followers of me" in 1 Corinthians 11:1?
+A People are to follow him until they find a stronger teacher
+B People are to follow him in his teaching but never in his life
+C People are to follow him only when he is present with them
+D People are to follow him only as far as he follows Christ
+
+90 D What is the Gideon question in Handout 7?
+A If only three hundred people were left to me, whom would I choose for the battle?
+B If I left this group today, how many of its people would want to come along with me?
+C If everyone in this group obeyed me at once, what great work could we do together?
+D If everyone whom I lead did this week what I did, what would this group be like?
+
+91 C What four parts does Handout 7 give to a 90-day goal that a leader can use?
+A A Bible verse, a long list of duties, a slogan, and a prize for finishing
+B A great vision, a large number, a public promise, and a day of thanksgiving
+C A done sentence, a first step, days to check it, and a person who will ask
+D A weakness, a punishment for failing, a secret plan, and a day to begin again
+
+92 A True or false: Comfort's example of coming early became clear to Bitrus only when she also explained it in words, which shows that example and instruction belong together.
+A True
+B False
+
+93 B True or false: A leader's goal should be written about what other people will do, for example, "Every member will attend the cell each week for ninety days."
+A True
+B False
+
+94 A* You shouted at one singer about a wrong entry, and the whole section heard it. What should you do at the next practice?
+A Apologise to the singer before the whole section, and say what you will do when it goes wrong again
+B Apologise to the singer by message only, because the others should forget that it ever happened
+C Tell the section that you were tired, and that leaders who carry so much will sometimes shout
+D Say nothing to anybody, but praise the same singer warmly three or four times during practice
+
+95 C* Your ushers' unit arrives just as the service begins. For months you yourself have come at that time because of your bus. The head complains about the unit. Where do you begin?
+A Warn the unit that the head has complained, and put the names of those who come late on a list
+B Ask the head to speak to the unit, because the ushers will listen better to someone above you
+C Change your own bus, come early for some Sundays, and then speak to the unit and own your part
+D Explain to the head that buses are difficult, and ask for the unit to be given a later time to arrive
+
+96 C* You tell your teenage son to put his phone away and read. He answers, "You too, you are always on yours," and it is true. A visitor is sitting with you. What is the wisest answer?
+A "You will not speak to me like that in front of a visitor."
+B "Mine is for the work of God. What are you doing with yours?"
+C "You are right. Let us both put them on that table until nine."
+D "Let us talk about my phone on another day. Put yours away."
+
+97 B* A young member has begun to use your phrases, your way of praying and your opinions, and agrees with everything you say. What should you do?
+A Enjoy it quietly, because a leader who is being copied in everything is certainly bearing fruit
+B Ask for their own view of a passage, praise what is theirs, and point them to other good people
+C Tell them before the group to stop copying you, so that the others will not begin to do the same
+D Keep away from them for some months, so that they will have to find a different leader to follow
+
+98 A* You are writing your 90-day goals, and you have put down, "I want to pray more." Which sentence makes it a goal that somebody can check?
+A "I have prayed for fifteen minutes before my phone is on, on five mornings each week."
+B "I have become a person of prayer, and everyone around me can feel the difference."
+C "I will try my best to pray whenever I can, and I will not be discouraged by failure."
+D "I have asked God to give me a deeper hunger for prayer than I have ever had before."

@@ -5,7 +5,7 @@ import {bad, v, isEmail, isUrl, setting, setSetting, hashPw, makeToken, saveStre
 import {notify, notifyMany, mailEnabled, mailVia, sesLastError, sesOn, sesTest} from '../lib/mail.js';
 import {pushTo} from '../lib/push.js';
 import {scope, canProg, staffIds, newEnrollment, awardLine, giveAward, applyIntakeAward, awardUsed, validQuiz, validAssignments, assignmentsOf, giveExtraDays, EXTRA_DAYS, progressOf, tryIssue, newPayment, settle, recipients, pushIds, feeFor, firstPart} from '../lib/domain.js';
-import {windowEnd, LC, tracksOf, trackModule} from '../lib/checks.js';
+import {windowEnd, LC, tracksOf, trackModule, isProject} from '../lib/checks.js';
 import {classesLine, runsOn, upcomingRuns, findRun, anyRun, runState, runLabel, runPattern, validPattern, joinDays, todayISO, runFor} from '../lib/runs.js';
 import {bust} from './auth.js';
 import {paceOf} from './growth.js';
@@ -214,7 +214,7 @@ export default function (r) {
     // exams are made from the handout and only the admin (or the director, on the Exams screen) may change them
     if (b.quiz !== undefined && b.quiz !== m.quiz && c.u.role !== 'admin') bad('Only the admin or director can change an exam', 403);
     const quiz = b.quiz !== undefined && c.u.role === 'admin' ? validQuiz(v(b.quiz, 60000)) : m.quiz, src = b.quiz !== undefined && c.u.role === 'admin' && b.quiz !== m.quiz ? (b.quiz ? 'manual' : '') : m.exam_src;
-    let asg = b.assignments !== undefined ? validAssignments(b.assignments) : m.assignments;
+    let asg = b.assignments !== undefined ? validAssignments(b.assignments, isProject(m)) : m.assignments;
     // the editor does not show these two settings of an assignment, so saving keeps them
     if (asg && asg !== m.assignments) { let was = []; try { was = JSON.parse(m.assignments || '[]') || []; } catch {} asg = JSON.stringify(JSON.parse(asg).map((x, i) => { const o = was[i] || {}; return {...x, ...(o.out_of ? {out_of: o.out_of} : {}), ...(o.files ? {files: true} : {})}; })); }
     run('UPDATE modules SET title=?,term=?,credits=?,handout_url=?,video_url=?,audio_url=?,live_url=?,quiz=?,exam_src=?,assignments=?,needs_work=?,notes=?,pos=? WHERE id=?', v(b.title, 140) || m.title, v(b.term, 60), intOr(b.credits, 0, 0, 30), v(b.handout_url, 600), v(b.video_url, 600), v(b.audio_url, 600), v(b.live_url, 600), quiz, src, asg, b.needs_work === undefined ? m.needs_work : +!!b.needs_work, v(b.notes, 3000), intOr(b.pos, m.pos, 1, 999), m.id);
