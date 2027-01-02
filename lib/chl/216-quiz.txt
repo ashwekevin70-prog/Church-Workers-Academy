@@ -1,0 +1,580 @@
+# CHL 216 quiz bank, from the Google Doc "CWA CHL 216 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 35
+@scenarios: 1
+@take: 4
+
+1 D What does hugiaino, "sound" in "sound doctrine", tell us about such teaching?
+A It is ancient, and those who keep it stay apart
+B It is pleasant, and those who hear it always feel calm
+C It is learned, and those who study it grow rich
+D It is healthy, and those who live on it get well
+
+2 D According to Titus 1:9, for which two uses does the overseer hold fast the faithful word?
+A To entertain those who come to visit, and to silence those who ask too many things
+B To impress those who are learned, and to raise money for the other towns
+C To gather those who are rich, and to send away those who cannot read it
+D To strengthen those who believe, and to answer those who speak against it
+
+3 A Why does the handout say that ice, water and steam is a wrong picture of God?
+A It makes Him one Person who changes, so that nobody was listening in the garden
+B It makes Him three gods who share a throne, so that they could one day disagree
+C It makes Him a thing that people can buy, so that the poor would be left outside
+D It makes Him too hard for children, so that their parents would have to stay silent
+
+4 B What belongs in the middle one of the three rings?
+A Truths which are known only to those who have led for many years
+B Truths in which a Local Church must be of one mind to walk together
+C Customs which each member is free to keep or leave before the Lord
+D Truths without which there would no longer be any gospel at all
+
+5 B What is taught here about the baptism in the Holy Spirit?
+A It was given only to the apostles, ended when they died, and is now replaced by study of the written Word
+B It follows the new birth, is promised to every believer, and comes with tongues as the Spirit gives utterance
+C It is given at water baptism to all who are old enough, whether or not they have yet believed in the Lord Jesus
+D It is a reward for long service, given to a few leaders, and shows that they have no more need of correction
+
+6 C What do the words "I delivered unto you ... that which I also received" (1 Corinthians 15:3) show about the faith?
+A It was written by Paul alone, and nobody had heard of it before him
+B It was kept secret for years, and only then was it told to the Church
+C It was handed on from one to another, and Paul had not invented it
+D It was changed in each town, and Paul fitted it to those who listened
+
+7 B True or false: In Acts 17:24-25 Paul teaches that God made us because He was lonely and needed our worship.
+A True
+B False
+
+8 A True or false: Jude had first wanted to write about the salvation that believers share, and then saw that he must urge them to contend for the faith.
+A True
+B False
+
+9 A* You told your whole cell something about Jesus that was easy to say and not true. You found it out on Thursday. What do you do?
+A On Tuesday I tell the cell that it was not true, and I open the right passage with them
+B I say nothing to them, and I teach it correctly next year when that topic comes again
+C I ask one member to spread the right answer, so that nobody will think less of me
+D I tell the cell that the question was a hard one, and that every answer has its value
+
+10 B* An alto leader finds that one line of a lovely new song for Sunday says something untrue about God. What is her first step?
+A She tells the altos what is wrong with it and asks them not to sing it
+B She takes the page to the head of Music and asks her to look at the line
+C She writes to the whole choir on the phone so that everybody is warned in time
+D She sings another line herself on Sunday and hopes that no one notices
+
+11 B* A woman in your group asks, "If God heals, why is my mother ill?" You do not know why. Which answer fits this handout?
+A "We mustn't ask God such questions. Be strong, thank Him for everything, and don't speak of it in the cell"
+B "I don't know. But He isn't punishing her for little faith. Is she taking her medicine? Let's pray for her"
+C "Somebody in the house must be doubting. Find out who it is, and she will get up before the month is over"
+D "God doesn't heal in our time. He gave us the hospitals instead, and we should leave her there with them"
+
+12 B* Reading your Church's statement of faith, you meet a point which you cannot yet say with a whole heart. You are to teach on it in two weeks. What do you do?
+A I teach the point with my own changes, and wait to see if he hears about it
+B I go to the Pastor before I teach it, tell him honestly, and do what he says
+C I teach it aloud as if I were sure, because a leader must never show a doubt
+D I put the question to my group first, and let them vote on what we believe
+
+@group: Handout 36
+@scenarios: 1
+@take: 4
+
+13 D According to Acts 20:29-30, from where will those who trouble the flock come?
+A From Rome alone, and only in times of war
+B From the poor, and from distant villages
+C From the sea towns, and the king's house
+D From outside, and also from among themselves
+
+14 D What sign of a false teacher does Paul name in Acts 20:30?
+A He speaks too long and loses his point
+B He comes from far away and owns no house
+C He reads from notes and prays too briefly
+D He wants to draw away disciples after himself
+
+15 C In Deuteronomy 13:1-3 a prophet's sign comes to pass. What are the people still to ask?
+A How old he is: whether he has served for more than forty years
+B What tribe he is from: whether his father had been a prophet
+C Where he wants to lead them: to the Lord, or after other gods
+D How great the sign was: whether the next town has seen it too
+
+16 D What was the error of those who troubled the Galatians?
+A They refused to read Moses, as if God had not spoken through him
+B They stopped all singing, as if joy did not belong to worship
+C They sold seats in the meeting, as if the poor were not welcome
+D They added something to Christ, as if He were not enough to save
+
+17 B Of whom does 2 John 10-11 speak, when it says not to receive somebody into the house?
+A Of neighbours and relatives who hold another religion and come to us to share a family meal
+B Of travelling teachers who deny that Christ came in the flesh and want support for their work
+C Of members of the Church who have missed the meetings and now want to come back to their seat
+D Of new believers who still say wrong things about God and need more teaching than the others do
+
+18 A Which are the short names of the six questions at the gate?
+A The Lord, the cross, the Book, the road, the weak, the light
+B The name, the town, the title, the voice, the dress, the gift
+C The song, the prayer, the offering, the word, the tears, the end
+D The eye, the ear, the mouth, the hand, the heart, the knee
+
+19 B True or false: A leader who has heard a wrong teaching in the cell should warn the other leaders with a photograph of the visitor before telling the Pastor.
+A True
+B False
+
+20 A True or false: In 1 Thessalonians 5:19-21 Paul tells us both not to quench the Spirit and to prove all things.
+A True
+B False
+
+21 A* In your cell a member says, "If you take medicine, you don't trust God." Everybody looks at you. What do you do?
+A I say kindly and in a few words that the Bible doesn't teach this, offer to talk afterwards, and go on
+B I close the meeting at once, send everybody home, and ask that member not to come back until next month
+C I say nothing about it in front of the others, so that nobody is ashamed, and hope that they will forget it
+D I answer with every verse on healing that I know, until the member agrees with me in front of all the others
+
+22 A* A mother in your group tells you that a visitor told her to stop her child's treatment, and she has done so since yesterday. What comes first?
+A I see that the child is taken for care now, and I ring the Pastor the same hour
+B I look for the visitor that evening and make him explain himself to us
+C I show her from the Scriptures where she was wrong, and then we pray
+D I write it in my lines on Wednesday, so that the coordinator can advise us
+
+23 C* A woman in your section holds a prayer meeting at her house. She says, "Don't tell the Pastor, he would only stop it." What do you do?
+A I promise to be silent for a month and go there myself to see what is taught
+B I tell the whole section not to visit her, and take her name off our phone list
+C I thank God for her prayers, and tell her that I will let the Pastor know today
+D I ask two other members what they think of her, and we vote on it on Sunday
+
+24 A* Chiamaka has bought oil from a man who said that it would bring her a miracle. She is ashamed when you visit. What helps her?
+A You don't shame her, you show her James 5, and you offer to ask the Pastor to pray with her
+B You tell her story in the cell so that the others are warned, and you ask her to stand up for it
+C You take the bottle from her, break it in front of her, and tell her that she has opened a door
+D You say that the oil may still help if she believes, and that she should finish it to be safe
+
+@group: Handout 37
+@scenarios: 1
+@take: 3
+
+25 A In 2 Timothy 4:5, whom does Paul tell to "do the work of an evangelist"?
+A Timothy, who was busy with a Church that had many problems
+B Andrew, who had just been sent back to his own brother
+C Philip, who was on the road to meet a man in a chariot
+D Titus, who had been set free from all his other duties
+
+26 C What does the Hebrew word laqach, "winneth" in Proverbs 11:30, add to the picture of the tree?
+A The wise one wins the prize after a long hard race
+B The wise one waits at home until people come in
+C The wise one goes and takes people by the hand
+D The wise one defeats his neighbour in an argument
+
+27 B According to Mark 5:19, what was the man of Gadara to tell his friends at home?
+A What the law of Moses requires, and how the priests had taught it
+B What great things the Lord had done for him, and that He had had pity on him
+C What the people of the city had done to him, and how he forgave them
+D What the disciples had taught him, and how he would soon follow them
+
+28 D Nathanael asked whether any good thing could come out of Nazareth. How did Philip answer him?
+A He named several good people who had come from the town
+B He was hurt, and went away to look for somebody else
+C He asked Andrew to come and explain the prophets to him
+D He said, "Come and see", and didn't defend the town
+
+29 C Which are the five parts of the weekly habit that the handout builds on the card?
+A Five tracts, one visit a day to a stranger, one offering, one song, and one report to the group
+B Five verses, one hour a day of study, one fast, one sermon, and one invitation to every neighbour
+C Five names, one name a day in prayer, one kindness, one question, and one sentence about Christ
+D Five calls, one message a day in the chat, one meal, one debate, and one name put up on the wall
+
+30 C Which four marks does the handout find in Paul's story before King Agrippa in Acts 26?
+A Law, prophets, psalms, and a blessing for the king
+B Childhood, school, travels, and a request for freedom
+C Before, how, after, and a question to the hearer
+D Praise, complaint, defence, and an appeal to Caesar
+
+31 A True or false: A good life opens the way for the gospel, but by itself it can't tell anybody who Jesus is.
+A True
+B False
+
+32 A True or false: A person who grew up in a Christian home has a testimony too, because being kept by God needed the same cross as being pulled out of open sin.
+A True
+B False
+
+33 D* You own a small tailoring shop, and you want to tell your apprentice what Christ has done for you. What do you do first?
+A Speak while they are busy sewing, so that they can't get up and leave before you have come to the end of it
+B Tell them that you hope to promote an apprentice who believes, and give them a week to think it over
+C Ask another worker to find out quietly what they believe, and then preach about it at morning prayer
+D Choose a quiet moment, say that the job doesn't depend on the answer, and ask where they stand with God
+
+34 B* A neighbour on the bench outside tells you, "A Christian cheated me of my money." Which answer fits what the handout teaches?
+A "He can't have been a real Christian. Our own members never do that." Then you invite him
+B "I'm sorry. That was wrong, and God saw it. What happened?" Then you listen to all of it
+C "You have to forgive him first. God can't hear you until you do." Then you read him a verse
+D "There are always two sides. What did you do to him?" Then you tell him what you have suffered
+
+35 B* A woman of another religion who works beside you begins to ask seriously about Christ, and her family might harm her for it. What is your first step?
+A Ask your cell to pray for her by name on Tuesday evening
+B Tell your Pastor and nobody else, and write her name nowhere
+C Take her to the front on Sunday so that the Church can meet her
+D Speak to her family yourself, so that nothing is kept from them
+
+36 B* A member of your ushers' unit says, "I've asked my friend four times, and he still says no. I've failed." What do you answer?
+A "Then bring me his number. I'll ring him each evening until he agrees to come with us to the service"
+B "You did your part when you went. One plants and another waters, and God gives the increase. Stay his friend"
+C "Then take him off your card and choose somebody else, for we can't spend our time on closed doors"
+D "Then something must be wrong in your own life. Find it, and your friend will be sure to say yes"
+
+@group: Handout 38
+@scenarios: 1
+@take: 4
+
+37 B What does hodegeo, "guide" in Acts 8:31, mean?
+A To teach somebody in a school
+B To lead somebody along a road
+C To carry somebody over a river
+D To judge somebody in a court
+
+38 C What did Philip do before he asked the man in the chariot his question?
+A He climbed up, and sat down beside the man
+B He called a crowd, and told them to gather round
+C He ran near, and heard what the man was reading
+D He told his own story, and spoke of Samaria
+
+39 C In which order does the Romans Road lead through its five places?
+A 10:13; 5:8; 3:23; 10:9-10; 6:23
+B 5:8; 10:9-10; 10:13; 3:23; 6:23
+C 3:23; 6:23; 5:8; 10:9-10; 10:13
+D 6:23; 10:13; 3:23; 5:8; 10:9-10
+
+40 B With the picture of the two buses, what does the handout teach about repentance and faith?
+A Repentance feels very bad about the wrong bus, and faith reads on the front where the right one is going
+B Repentance gets down from the wrong bus, and faith gets into the right one and lets itself be carried
+C Repentance pays the fare for the whole journey, and faith holds on to the seat as tightly as it is able to
+D Repentance waits at the side of the road, and faith walks home by itself without the help of any driver at all
+
+41 B Why does the handout say that the resurrection must never be left out of the gospel?
+A Because people listen more gladly to a story which has a surprising and happy ending
+B Because God raised Christ, so the payment is accepted and He is alive to be called upon
+C Because the cross was a defeat, and the disciples needed something to comfort them
+D Because the Romans Road was written for the Easter season and is used mainly then
+
+42 A When a group practises in threes, what is the watcher's task?
+A To be silent until the end, and then to say what was good and what could be tried differently
+B To stop the speaker at each mistake, and then to finish the conversation for the other two
+C To count how many verses are quoted, and then to announce to the whole group who did best
+D To play a person who refuses everything, and then to explain why the speaker has failed
+
+43 A True or false: The words of the prayer don't save anybody; the Lord saves, and the prayer is a way of calling on Him.
+A True
+B False
+
+44 B True or false: As soon as somebody has prayed, the leader should declare to them on his own authority that they are saved.
+A True
+B False
+
+45 A* You have asked a colleague plainly whether she wants to turn to Jesus and trust Him. She looks at the floor and says nothing. What do you do?
+A Stay silent, pray inwardly, and wait until she speaks
+B Ask again in other words, and go on until she answers
+C Start the prayer, and tell her to repeat it after you
+D Tell her that nobody knows whether tomorrow will come
+
+46 D* A young man in your cell called on the Lord last night. This morning he says, "I don't feel anything. Did it work?" What helps him best?
+A Tell him that the feeling will surely come by Sunday, if he prays long enough and doesn't doubt
+B Lead him through the same prayer once more, louder, until he can feel that something has happened
+C Tell him that you saw it in his face, and that he can rely on what an experienced leader has seen
+D Let him read 1 John 5:11-13 himself, and ask him what God says about the one who has the Son
+
+47 D* A man answers your question with "Not yet. I have to think about it." What do you say?
+A "Then at least repeat a short prayer with me now, so that you're safe until you have decided"
+B "I'm disappointed, because I have prayed for you for so long and have given you my evening"
+C "Then I've done my duty. From now on it is your own affair, and I won't speak of it again"
+D "Thank you for being honest. Would you keep this and read a page? May I ask you next week?"
+
+48 C* A woman who came to Christ a month ago is bringing many friends to your cell. Somebody suggests that she should tell her story in five other meetings. What do you do?
+A Send her to all five at once, because new believers lose their joy when they aren't given a platform quickly
+B Ask her to stop inviting people until she has finished the whole course and can find every book of the Bible
+C Encourage her with her own friends, keep somebody beside her, and don't pass her from meeting to meeting
+D Write her story down yourself, add what will move people most, and let another member read it out for her
+
+@group: Handout 39
+@scenarios: 2
+@take: 4
+
+49 C What does episkeptomai, the word for "visited" in Matthew 25:36, mean?
+A To send a gift to somebody by the hand of a friend
+B To stand before somebody and teach them the truth
+C To go and look upon somebody in order to help them
+D To write down what somebody has done for the Lord
+
+50 B In Galatians 6, what is the difference between baros (verse 2) and phortion (verse 5)?
+A A debt owed to God, and the smaller debts which we owe to one another
+B A weight too heavy for one, and the pack which each must carry for himself
+C A sin which nobody knows, and the sins which the whole Church has seen
+D A task given by the Pastor, and the tasks which a group chooses to do
+
+51 C When God had promised Hezekiah healing, what did Isaiah also tell them to do?
+A To carry the king into the temple
+B To call all the elders to the palace
+C To lay a lump of figs upon the boil
+D To send the king's physicians home
+
+52 A According to James 5:14, who calls and who comes?
+A The sick one calls, and the elders of the church come
+B The family calls, and the sick one's old friends come
+C The elders call, and all those who are sick come in
+D The Pastor calls, and the sick one's neighbours come
+
+53 D In the twelve minutes of a visit to the sick, which part is given the most time?
+A Reading the Bible, and explaining it
+B Praying aloud, and singing one hymn
+C Greeting the ward, and sitting down
+D Asking one open question, and listening
+
+54 D Why had the Adamus told nobody in the cell about the broken leg?
+A They were afraid that the cell would begin a collection for them
+B They had already joined another Church and were happy to be there
+C They thought that the Pastor had heard of it and was on his way
+D They wanted to see whether anybody would come without being told
+
+55 A True or false: according to the handout, a quiet reading of a psalm and a doctor's tablets belong together, and a leader never advises anybody to stop a medicine.
+A True
+B False
+
+56 B True or false: James 5:15 teaches that every sick person has committed a sin which must be found before God will heal.
+A True
+B False
+
+57 A* You are beside a choir member's hospital bed. She says, "I'm fine," and looks at the window. What do you do next?
+A Wait quietly for a little, and then ask, "And how are the nights?"
+B Open your Bible at once, and read her a chapter about thanksgiving
+C Tell her about your aunt, who had the same and was soon home again
+D Say goodbye quickly, because she has told you that all is well now
+
+58 A* An usher who stopped coming says at his gate, "When my mother died, not one of you came." He is angry. What do you say?
+A "Nobody came, and that was wrong. I'm sorry. Would you tell me about her?"
+B "Nobody told us, and so it isn't fair. How could we have known about her?"
+C "You're right, and it's the same with me. This Church never cares for us."
+D "Our Pastor was very busy that month. Shall we forget it and start again?"
+
+59 C* A prayer team member tells you with joy that God has healed her, and that she has thrown away her tablets. What is the best answer?
+A "I trust Him too. Then you don't need the doctor any more. Come and tell the whole cell on Tuesday."
+B "That was foolish of you. God doesn't heal like that now. You should have asked me beforehand."
+C "I trust Him too. Please take them until your doctor has seen you. I'll come with you to him."
+D "That is between you and God. I don't want to say anything about it. We'll see how you are in a month."
+
+60 D* You visit a couple whose little boy died last year. Nobody speaks. After a while the mother gets up to wash the cups. What fits best with the handout?
+A Ask her to sit down again, and read the verse that you have prepared
+B Tell her that God will give her another child, for she is still young
+C Take the chance to leave quietly, since nobody here wants to talk
+D Let the woman who came with you get up too, and dry the cups beside her
+
+@group: Handout 40
+@scenarios: 2
+@take: 4
+
+61 B What does paraklesis, the word for "comfort" in 2 Corinthians 1:3-4, first of all mean?
+A Being sent to somebody's house, to correct them
+B Being called to somebody's side, to be with them
+C Being given the right words, to explain sorrow
+D Being strong enough, to carry a burden alone
+
+62 D In Exodus 18, who does Jethro say will "wear away" if Moses carries everything alone?
+A Moses himself, though the people will not be touched by it
+B The leaders of tens, because Moses has left them no rest
+C The people's enemies, because Moses never sends them away
+D Moses himself, and the people who are with him as well
+
+63 A What are the five acts of the first hour, in their order?
+A Stay, get help, tell, say little and true, come back
+B Pray, ask why, advise, tell the group, and go home
+C Listen, explain, comfort, wait a day, and then tell
+D Go, find the cause, correct, promise, and then rest
+
+64 A Which four things did the Samaritan do when his own oil and wine were not enough?
+A He took the man there himself, stayed the night, spoke to the host, and said that he would come again
+B He told the man where the inn was, gave him two pence, prayed for him, and went on with his journey
+C He called the priest and the Levite back, shared the cost with them, and left the man in their care
+D He took the man to his own house, kept him there, paid for a servant, and told nobody what he had done
+
+65 A Which two questions does a leader always ask when somebody speaks of trouble in their marriage?
+A "Are you safe tonight? Are the children?"
+B "Who began it? Who is going to end it?"
+C "Have you prayed? Have you submitted?"
+D "Does your family know? Does the cell?"
+
+66 A What is special about Psalm 88, and what does the handout learn from it?
+A It ends in the dark, and God has still given it a place in His book
+B It ends in a song, and so every sorrow must soon turn into praise
+C It was sung by soldiers, and so it is meant only for times of war
+D It answers every question, and so a leader can always explain suffering
+
+67 A True or false: asking somebody plainly, "Are you thinking of ending your life?" does not put the thought into their head.
+A True
+B False
+
+68 B True or false: 1 Corinthians 10:13 promises that God will never let a believer have more trouble than one person can carry alone.
+A True
+B False
+
+69 C* A man in your cell tells you after the meeting, "I don't want to live any more. Promise me that you'll tell nobody." What do you do?
+A Give him the promise, pray with him for a while, and ask him again how he is next Tuesday
+B Remind him of his wife and his children, read him a psalm, and then see him safely to his own gate
+C Stay with him, refuse the promise kindly, get him to help tonight, and ring the Pastor at once
+D Tell the whole cell quickly, so that everybody can pray, and let him go home and sleep first
+
+70 B* In the children's class a boy says softly that somebody at home isn't safe. What is right?
+A Ask him who it is and how often it happens, so that you can give the Pastor a full and exact report
+B Thank him, ask him nothing more, and tell the Pastor or the safeguarding lead within the hour
+C Ring his parents first, so that the family can look into it before anybody else hears about it
+D Promise him that it stays between you, and watch him carefully for the next two or three weeks
+
+71 C* It is two in the morning. A chorister's life is in danger, and your Pastor's phone is off. What do you do?
+A Wait beside the phone until he answers, since nobody in the Church may act before he has given leave
+B Write the whole story to the Church's leaders, and ask them what they think you should do
+C Ring 112 or go to the hospital first, and then ring the next person whom he has named
+D Pray with the chorister until it is light, and then go to the Pastor's house for his advice
+
+72 C* A woman in your unit tells you that her husband beats her. He serves at the main door of the Church. Which answer follows the handout?
+A "I'll speak to him after the service. When he knows that I know, he'll surely stop it."
+B "Be patient and pray for him. A quiet wife can win a husband without any other help."
+C "I believe you. Is it safe to go home tonight? Let us ring the Pastor together, now."
+D "Let the three of us sit down together. I must hear his side before I can believe it."
+
+@group: Handout 41
+@scenarios: 1
+@take: 4
+
+73 C In Matthew 28:19, which one verb carries the whole command in the language in which Matthew wrote?
+A Baptizo, which means to bring people to water
+B Kerusso, which means to shout out the news
+C Matheteuo, which means to make disciples
+D Poreuomai, which means to set off on a road
+
+74 D Ananias and Barnabas did two different works for Saul. Which were they?
+A Ananias tested him with questions, and Barnabas kept him out for three years
+B Ananias gave him money for the road, and Barnabas found him work with his hands
+C Ananias taught him the law of Moses, and Barnabas sent him back to his parents
+D Ananias went to him where he was, and Barnabas brought him in to the others
+
+75 A What does "more perfectly" (akribesteron) tell us about how Aquila and Priscilla taught Apollos?
+A They explained the way of God to him more exactly, beginning from what was right
+B They examined him before the whole synagogue, beginning from what was wrong
+C They sent him back to the first lesson, as if he had never known the Scriptures
+D They wrote down his errors in a letter, and had it read out in every Church
+
+76 C Which passage does the handout read in Week One, and why?
+A Ephesians 4:22-32, so that he may put off every old habit before the first Sunday
+B Acts 2:41-47, so that he may see which duties the early Church gave to new people
+C 1 John 5:11-13, so that he may know from God's Word that he has eternal life
+D Mark 1:35-39, so that he may learn to rise before the sun and pray for an hour
+
+77 D How are the thirty minutes of a meeting divided in the handout?
+A 3 to greet, 12 to preach, 5 to sing, 4 to read, 3 to give, 2 to pray, 1 for next time
+B 10 to greet, 2 to pray, 4 to read, 9 to teach, 2 for a test, 2 to pray, 1 for next time
+C 2 to greet, 8 to confess, 5 to read, 10 to correct, 2 for a list, 2 to pray, 1 to part
+D 5 to greet, 2 to pray, 8 to read, 6 to talk, 3 for one thing, 5 to pray, 1 for next time
+
+78 C In the table on Colossians 2:6-7, what may you see in the week of somebody who is "rooted"?
+A When he is asked to lead something, he says yes before hearing it all
+B When he prays aloud, he uses the words that the older people use
+C When he has done something wrong, he goes to Christ and not away
+D When he is corrected, he shows that he has learned all the verses
+
+79 A True or false: In the handout, where a Church has a follow-up team, that team leads the work with new believers and the group leader walks under it.
+A True
+B False
+
+80 A True or false: According to the handout, a believer who comes from another Church should be helped to leave that Church in peace, and it is the Pastor who speaks with the former Pastor.
+A True
+B False
+
+81 D* You lead an ushers' unit. A new believer whom you meet each week says, "I lied to my boss on Friday. So it's finished. I've spoilt it." What do you do first?
+A Send him to his boss straight away, and read with him only after he has confessed
+B Tell him that it was a small matter, and that God doesn't look at things like that
+C Move him back to the first week, and report to the unit that he isn't ready to serve
+D Thank him for telling you, and let him read 1 John 1:7 to 2:2 with his own eyes
+
+82 D* A woman in your home cell has just led a neighbour's wife to Christ and is very happy. She gives her a plan: five chapters a day, two fasts and a class on Saturday. What is your best advice to her?
+A Keep the whole plan as it is, but give her a second month in which to finish it
+B Keep the plan in a drawer, and wait until the neighbour's wife asks you
+C Keep only the fasts, since a new believer needs power more than milk
+D Keep to one short passage, one small thing to do and one new person each week
+
+83 D* You are a man and you lead the media desk. A young woman has come to Christ after talking with you, and she asks you to read with her every week. What do you do?
+A Read with her by phone at night, so that nobody at the media desk can misunderstand it
+B Meet her in the office for four weeks, and tell the Pastor about it when you have ended
+C Tell her to come to the desk as a worker, so that the whole team can look after her
+D Introduce her within two days to a mature sister, and tell the Pastor whom you asked
+
+84 B* A new believer whom you love would like to join your cell. He lives an hour away on foot, and another cell meets close to his door. The Pastor wants him to go there. What do you do?
+A Ask the Pastor to wait a year, until he is strong enough to change the group
+B Go with him to that cell on the first evening, and present him there to its leader
+C Send him there with a message, and stay away so he forgets you
+D Let him choose afresh each week, and count him as your own meanwhile
+
+@group: Handout 42
+@scenarios: 1
+@take: 3
+
+85 A According to Exodus 28, on which two places did Aaron carry the names of the children of Israel?
+A On his two shoulders, and upon his heart
+B On his forehead and upon his hands
+C On his staff and upon the altar stone
+D On his girdle and upon his sandals
+
+86 B Which two things does Samuel join together in 1 Samuel 12:23?
+A He will not cease to judge them, and he will choose the next king himself
+B He will not cease to pray for them, and he will teach them the good way
+C He will pray until they are sorry, and he will then lead them once more
+D He will fast for them each year, and he will hide from them what he feels
+
+87 D What does agonizomai, "labouring fervently" in Colossians 4:12, tell us about the prayer of Epaphras?
+A He prayed as a herald calls who wants to be heard
+B He prayed as a runner rests when the race is over
+C He prayed as a trader bargains who knows the price
+D He prayed as a wrestler struggles who doesn't let go
+
+88 B How does the handout share out the ten minutes of daily prayer?
+A 3 to sing, 1 to read, 2 for three names, 4 to write down what each has done wrong
+B 1 to be quiet, 2 to read, 6 for three names, 1 to leave them with God and listen
+C 2 to confess, 5 to read, 1 for all the names, 2 to plan the next group meeting
+D 1 to read, 7 for one name only, 1 to sing, 1 to send a message to the whole group
+
+89 A What had happened to Bitrus's first prayer list by month 18?
+A It had become a list of problems, and he was tired of his people
+B It had become too short, since most of his people had moved away
+C It had been lost in the shop, and he had been afraid to say so
+D It had been read out in the cell, and two people had been hurt by it
+
+90 C What is the "door test"?
+A Whether the person, if I knock at their door, will let me in to pray for them
+B Whether the group, when it hears me pray, will say a loud and glad amen to it
+C Whether the person, had they heard my prayer, would have gone away comforted
+D Whether the prayer, as soon as it has been said, opens the door that I wanted
+
+91 A True or false: In John 17:15 Jesus asks the Father to keep His disciples from the evil, and not to take them out of the world.
+A True
+B False
+
+92 B True or false: The handout teaches that if you receive a warning picture about a member while you pray, you should tell the member first and the Pastor later.
+A True
+B False
+
+93 A* You lead a choir section. A singer stops you at the gate after rehearsal: "My mother goes into hospital tomorrow." Ten people are walking past. What do you do?
+A Ask whether you may pray now, step aside with the singer, pray two sentences, and ask about it next week
+B Promise to pray at home, walk on with the others, and wait until the singer brings it up
+C Call the whole section back, tell them the matter, and let each of them pray aloud for her
+D Take the singer's hands at once, pray loudly for ten minutes, and say that she'll be home soon
+
+94 B* An usher in your unit has been low for weeks, and you want to stand for him in prayer for seven days. What must you find out before you begin?
+A Whether he has sinned, so that you know what to rebuke
+B Whether he is in danger, so that urgent help comes first
+C Whether his family has enemies, so that you can name them
+D Whether he has prayed enough, so that you needn't do it
+
+95 D* In the prayer team somebody says, "You are carrying something heavy about one of us. Tell us, so that we can pray properly." What do you answer?
+A "I can't say the name, but it's somebody who sings. Let us pray for that whole family"
+B "I'll tell you after the meeting, one by one, if you promise that it will stay with us"
+C "There's nothing at all. I've never heard anything about anybody here. Let us go home"
+D "What people tell me I take to God only. Let us ask Him to strengthen whoever is tired"
+
+96 C* The Pastor moves you from the youth group to another work, and a new leader takes your place. What do you do with the young people on your prayer list?
+A Strike them all off on the same evening, so that the new leader can carry them without you
+B Give the new leader your whole list with its private notes, and ask for a report every week
+C Hand over the work fully, and go on praying for them for a time without ringing them about it
+D Keep praying for them, and ring them each week to hear whether the new leader does it as well
