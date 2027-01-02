@@ -24,7 +24,7 @@ wrap('course', async id => {
   for (const m of c.modules) {
     const b = document.querySelector(`button[data-act="quiz"][data-id="${m.id}"]`);
     if (b && m.quiz_locked) b.outerHTML = `<span class="small muted">${esc(m.quiz_locked)}</span>`;
-    else if (b && m.timed) b.insertAdjacentHTML('afterend', ` <span class="small muted">${plural(m.quiz_count, 'question')}${m.quiz_minutes ? `, ${m.quiz_minutes} minutes` : ''}. Questions are drawn at random.</span>`);
+    else if (b && m.timed) b.insertAdjacentHTML('afterend', ` <span class="small muted">${plural(m.quiz_count, 'question')}${m.quiz_written ? ` and ${m.quiz_written} short written answers` : ''}${m.quiz_minutes ? `, ${m.quiz_minutes} minutes` : ''}. Questions are drawn at random.${m.quiz_pending ? ' <b>Your written answers are with your tutor. Your result shows here when they are marked.</b>' : ''}</span>`);
   }
   if (!c.lc) return;
   const how = $('#howto');
@@ -96,9 +96,10 @@ document.addEventListener('input', e => { if (e.target.closest && e.target.close
 const oldQuiz = A.quiz;
 A.quiz = async t => {
   const m = findMod(t.dataset.id); if (!m || !m.timed) return oldQuiz(t);
-  if (!confirm(`This quiz has ${plural(m.quiz_count, 'question')}${m.quiz_minutes ? ` and you have ${m.quiz_minutes} minutes. The time keeps running if you leave the page, and the quiz is sent by itself when time is up` : ''}. Start now?`)) return;
+  if (!confirm(`This quiz has ${plural(m.quiz_count, 'question')}${m.quiz_written ? `, then ${m.quiz_written} short written answers that a tutor marks,` : ''}${m.quiz_minutes ? ` and you have ${m.quiz_minutes} minutes. The time keeps running if you leave the page, and the quiz is sent by itself when time is up` : ''}. Start now?`)) return;
   const s = await api(`lc/quiz/${m.id}/start`, 'POST', {});
-  modal(m.title + ': quiz', `<form data-form="lcquiz"><input type="hidden" name="module_id" value="${m.id}"><input type="hidden" name="session_id" value="${s.session_id}">${s.deadline ? '<p class="note" id="lctimer" aria-live="polite"></p>' : ''}${s.resumed ? '<p class="small muted">You started this quiz earlier. Carry on where you left off.</p>' : ''}<p class="small muted">Choose one answer for every question.</p>${s.questions.map((q, i) => `<fieldset style="border:0;padding:0;margin:12px 0"><legend><b>${i + 1}. ${esc(q.q)}</b></legend>${q.options ? q.options.map(o => `<label class="chk"><input type="radio" name="q${i}" value="${esc(o)}"> <span>${esc(o)}</span></label>`).join('') : `<input name="q${i}" aria-label="Answer ${i + 1}">`}</fieldset>`).join('')}<p><button class="btn">Submit answers</button></p></form>`);
+  modal(m.title + ': quiz', `<form data-form="lcquiz"><input type="hidden" name="module_id" value="${m.id}"><input type="hidden" name="session_id" value="${s.session_id}">${s.deadline ? '<p class="note" id="lctimer" aria-live="polite"></p>' : ''}${s.resumed ? '<p class="small muted">You started this quiz earlier. Carry on where you left off.</p>' : ''}<p class="small muted">Choose one answer for every question.</p>${s.questions.map((q, i) => `<fieldset style="border:0;padding:0;margin:12px 0"><legend><b>${i + 1}. ${esc(q.q)}</b></legend>${q.options ? q.options.map(o => `<label class="chk"><input type="radio" name="q${i}" value="${esc(o)}"> <span>${esc(o)}</span></label>`).join('') : `<input name="q${i}" aria-label="Answer ${i + 1}">`}</fieldset>`).join('')}${(s.written || []).length ? `<h3>Written answers</h3><p class="small muted">Write each answer in your own words. A tutor marks these two, so your full result comes after the tutor has read them.</p>` + s.written.map((w, i) => `<div class="wq" style="margin:12px 0"><label for="lcw${i}"><b>${esc(w.q)}</b></label><textarea id="lcw${i}" name="w${i}" rows="9" data-wq></textarea><p class="small muted">${w.words ? `About ${w.words[0]} to ${w.words[1]} words. ` : ''}<span data-wc>0 words</span></p></div>`).join('') : ''}<p><button class="btn">Submit answers</button></p></form>`);
+  document.querySelectorAll('textarea[data-wq]').forEach(t => t.addEventListener('input', () => { const c = t.parentNode.querySelector('[data-wc]'); if (c) c.textContent = plural(t.value.trim() ? t.value.trim().split(/\s+/).length : 0, 'word'); }));
   clearInterval(S.timer);
   if (s.deadline) {
     const tick = () => {
@@ -111,9 +112,11 @@ A.quiz = async t => {
 };
 F.lcquiz = async (d, f) => {
   const n = f.querySelectorAll('fieldset').length, answers = Array.from({length: n}, (_, i) => d['q' + i] || '');
-  if (!S.auto && answers.some(a => !a) && !confirm('Some questions have no answer. Submit anyway?')) return;
+  const written = [...f.querySelectorAll('textarea[data-wq]')].map(t => t.value.trim());
+  if (!S.auto && (answers.some(a => !a) || written.some(a => !a)) && !confirm('Some questions have no answer. Submit anyway?')) return;
   S.auto = false; clearInterval(S.timer);
-  const r = await api('learn/quiz', 'POST', {module_id: +d.module_id, session_id: +d.session_id, answers}); closeModal();
+  const r = await api('learn/quiz', 'POST', {module_id: +d.module_id, session_id: +d.session_id, answers, written}); closeModal();
+  if (r.written && !r.late) { toast(r.written.pending ? `You answered ${r.written.objective} of the ${r.written.objective_n} questions correctly. Your written answers have gone to your tutor and carry ${r.written.max} more marks. You need ${r.pass_mark}% of all the marks to pass, and your result shows on this page, and comes by email, when they are marked (within 5 working days).${r.wrong && r.wrong.length ? ' Questions to review: ' + r.wrong.join(', ') + '.' : ''}` : `You answered ${r.written.objective} of the ${r.written.objective_n} questions correctly and wrote no written answer, so this attempt scored ${r.pct}%. ${plural(r.left, 'attempt')} left.`); return render(true); }
   toast(r.late ? 'The time ran out before your answers arrived, so this attempt scored 0.' : `You scored ${r.pct}%, which is ${r.marks} out of ${r.max} marks.${r.pass_mark ? (r.passed ? ' You passed.' : ` You need ${r.pass_mark}% to pass.`) : ''}${r.wrong && r.wrong.length ? ' Questions to review: ' + r.wrong.join(', ') + '.' : ''} ${plural(r.left, 'attempt')} left.`, !!r.late);
   await render(true);
 };
@@ -209,7 +212,7 @@ P.pastor = async token => {
 // ================= staff: review lists, flags and settings =================
 P.lcadmin = async () => {
   const tab = S.tab || 'answers', st = S.st || 'pending', admin = U().role === 'admin';
-  const tabs = [['answers', 'Checkpoint answers'], ['responses', 'Daily responses'], ['reflections', 'Reflections'], ['flags', 'Flags']].concat(admin ? [['settings', 'Settings']] : []);
+  const tabs = [['answers', 'Checkpoint answers'], ['responses', 'Daily responses'], ['reflections', 'Reflections'], ['written', 'Quiz written answers'], ['flags', 'Flags']].concat(admin ? [['settings', 'Settings']] : []);
   const bar = `<div class="chips" style="margin-bottom:12px">${tabs.map(x => `<button class="${x[0] === tab ? 'on' : ''}" data-act="lctab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
   const stbar = counts => `<div class="chips" style="margin-bottom:12px">${[['pending', 'To review'], ['done', 'Done'], ['not_done', 'Not done']].map(x => `<button class="${x[0] === st ? 'on' : ''}" data-act="lcst" data-v="${x[0]}">${x[1]} (${(counts || {})[x[0]] || 0})</button>`).join('')}</div>`;
   const head = `<h1>Learning checks</h1>${bar}`;
@@ -226,6 +229,11 @@ P.lcadmin = async () => {
     const r = await api('staff/lc/reflections?status=' + st);
     return view(head + stbar(r.counts) + (r.items.map(x => `<div class="card"><div class="row sp"><b><a href="#lcrecord/${x.enrollment_id}">${esc(x.name)}</a></b><span class="small muted">${when(x.created)}</span></div><p class="small muted">${esc(x.programme)} | ${esc(x.course)}</p>${x.kind === 'voice' ? `<audio controls preload="none" src="/api/lc/reflection/${x.id}/audio"></audio><p class="small">Voice note, ${secs(x.seconds)}</p>` : `<div style="white-space:pre-wrap">${esc(x.body)}</div><p class="small">Written, ${plural(x.words, 'word')}</p>`}<p>${stTag(x.status)}</p>${x.note ? `<p class="small"><b>Note:</b> ${esc(x.note)}</p>` : ''}<p class="row"><button class="btn sm" data-act="lcmark" data-k="reflections" data-id="${x.id}" data-v="done">Done</button><button class="btn alt sm" data-act="lcmark" data-k="reflections" data-id="${x.id}" data-v="not_done">Not done</button></p>${replyList(x.replies, true)}${replyForm('reflection', x.enrollment_id, x.id)}</div>`).join('') || '<p class="muted">Nothing here.</p>'));
   }
+  if (tab === 'written') {
+    const wst = st === 'pending' ? 'pending' : 'marked', r = await api('staff/lc/written?status=' + wst);
+    const wbar = `<div class="chips" style="margin-bottom:12px">${[['pending', 'To mark'], ['done', 'Marked']].map(x => `<button class="${(x[0] === 'pending') === (wst === 'pending') ? 'on' : ''}" data-act="lcst" data-v="${x[0]}">${x[1]} (${r.counts[x[0] === 'pending' ? 'pending' : 'marked'] || 0})</button>`).join('')}</div>`;
+    return view(head + `<p class="small muted">The two written answers at the end of a course quiz. Read each answer against its marking guide and give it a mark. The student's quiz result is worked out when you save.</p>` + wbar + (r.items.map(x => `<form class="card" data-form="lcwmark" data-id="${x.id}"><div class="row sp"><b><a href="#lcrecord/${x.enrollment_id}">${esc(x.name)}</a></b><span class="small muted">${when(x.created)}</span></div><p class="small muted">${esc(x.programme)} | ${esc(x.course)} | Other questions: ${x.obj} of ${x.obj_n}${x.w_status === 'marked' ? ` | Result: ${x.pct}%` : ''}</p>${x.how ? `<details><summary class="small">How to mark</summary><p class="small">${esc(x.how)}</p></details>` : ''}${x.written.map((w, i) => `<div style="margin:14px 0"><p><b>${i + 1}. ${esc(w.q)}</b></p><div style="white-space:pre-wrap">${w.answer ? esc(w.answer) : '<span class="muted">No answer was written.</span>'}</div><p class="small muted">${plural(w.words || 0, 'word')}</p><details open><summary class="small">Marking guide (${w.marks} marks)</summary><ul class="small">${w.guide.map(g => `<li>${esc(g)}</li>`).join('')}</ul></details>${sel('m' + i, `Mark for answer ${i + 1}`, [['', 'Choose a mark']].concat(Array.from({length: w.marks + 1}, (_, k) => [String(k), `${k} out of ${w.marks}`])), w.got != null ? String(w.got) : (w.answer ? '' : '0'))}</div>`).join('')}${fld('note', 'A word to the student (optional)', {area: 1, rows: 3, val: x.w_note || ''})}<p><button class="btn sm">${x.w_status === 'marked' ? 'Save the marks again' : 'Save the marks'}</button></p></form>`).join('') || '<p class="muted">Nothing here.</p>'));
+  }
   if (tab === 'flags') {
     const r = await api('staff/lc/flags');
     return view(head + `<p class="small muted">Students who finished a handout in under ${r.fast_minutes} minutes, or sent daily responses under ${r.short_words} words.</p>` + table(['Student', 'Programme', 'Fast handouts', 'Short responses'], r.items.map(x => [`<a href="#lcrecord/${x.enrollment_id}">${esc(x.name)}</a>`, esc(x.programme), x.fast, x.short])));
@@ -241,6 +249,11 @@ ${fld('fast_minutes', 'Flag a handout finished in under this many minutes', {typ
 };
 A.lctab = t => { S.tab = t.dataset.v; S.st = 'pending'; render(); };
 A.lcst = t => { S.st = t.dataset.v; render(); };
+F.lcwmark = async (d, f) => {
+  const n = f.querySelectorAll('select[name^="m"]').length, marks = Array.from({length: n}, (_, i) => d['m' + i]);
+  if (marks.some(m => m === '' || m == null)) return toast('Give each answer a mark', true);
+  const r = await api('staff/lc/written/' + f.dataset.id, 'POST', {marks: marks.map(Number), note: d.note || ''}); toast(`Saved. The student's result for this attempt is ${r.pct}%.`); render();
+};
 A.lcast = t => { S.ast = t.dataset.v; render(); };
 A.lcmark = async t => {
   let note = '';

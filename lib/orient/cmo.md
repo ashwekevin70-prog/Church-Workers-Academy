@@ -94,7 +94,7 @@ Read and accept the Student Rules and Regulations on the portal. They cover hone
 | Component | Weight | What it covers |
 | --- | --- | --- |
 | Handout completion and learning checks | Required, no marks | Every handout read, its checkpoints and daily response, and each course's voice note. Marked done or not done |
-| End-of-course quizzes | 60% | One quiz for each course: 20 questions (30 for CWS 119), about a third of them scenario questions |
+| End-of-course quizzes | 60% | One quiz for each course: 20 questions (30 for CWS 119), about a third of them scenario questions, plus 2 short written answers marked by a tutor |
 | Course assignments | 40% | A practical assignment for each course, applied in your own Local Church |
 
 **Pass mark.** 85 percent for each course quiz and 85 percent overall. Pass is 85 to 91 percent, Credit 92 to 94, Distinction 95 and above. The learning checks carry no marks, but a course is not complete until they are all done, so they are not a formality.

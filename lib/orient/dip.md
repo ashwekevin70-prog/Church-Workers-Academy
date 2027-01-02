@@ -151,7 +151,7 @@ The learning checks are there because the goal of this Academy is not that you p
 | Component | Weight | What it covers |
 | --- | --- | --- |
 | Handout completion and learning checks | Required, no marks | Reading every handout, answering its checkpoints and daily response, and sending each course's voice note. Learning checks are marked done or not done |
-| End-of-course quizzes | 60% | One quiz for each course on the portal: 30 questions, about a third of them "what would you do?" scenario questions from real Church and department life, in 45 minutes |
+| End-of-course quizzes | 60% | One quiz for each course on the portal: 30 questions, about a third of them "what would you do?" scenario questions from real Church and department life, plus 2 short written answers, in 45 minutes |
 | Course assignments and supervised service | 40% | A practical assignment for each course, applied in your own Local Church, including your supervised service and your head of department's evaluation in CWS 128 |
 
 **Pass mark.** 85 percent for each course quiz, and 85 percent overall. The grades are Distinction, Credit and Pass.

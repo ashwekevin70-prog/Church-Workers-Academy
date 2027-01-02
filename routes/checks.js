@@ -6,7 +6,7 @@ import path from 'node:path';
 import {get, all, run, tx, ROOT} from '../lib/db.js';
 import {bad, v, setting, setSetting, saveStream, sniff, rid, now, Raw, intOr, audit, throttle, BASE} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
-import {activeEnr, canProg, examLive, hasAccess, assignmentsOf} from '../lib/domain.js';
+import {activeEnr, canProg, examLive, hasAccess, assignmentsOf, writtenOf} from '../lib/domain.js';
 import {handoutText} from '../lib/exams.js';
 import {LC, words, lcOn, sectionsOf, sectionTitle, handoutsOfModule, handoutsOfProgram, handoutNo, checkpointsOf, opts, readState, stateRow, responseOf, reflectionOf, canOpen, courseChecks, quizGate, windowEnd, drawForStudent, tracksOf, trackModule, trackLocked} from '../lib/checks.js';
 import {todayISO} from '../lib/runs.js';
@@ -155,15 +155,16 @@ export default function (r) {
     return tx(() => {
       // an unfinished quiz still inside its time is picked up again
       for (const s of all('SELECT * FROM quiz_sessions WHERE enrollment_id=? AND module_id=? AND finished=0', e.id, m.id)) {
-        return {session_id: s.id, deadline: s.deadline, minutes: m.quiz_minutes, questions: pj(s.items, []).map((q, i) => ({i, q: q.q, options: q.options})), resumed: true};
+        return {session_id: s.id, deadline: s.deadline, minutes: m.quiz_minutes, questions: pj(s.items, []).map((q, i) => ({i, q: q.q, options: q.options})), written: pj(s.written, []).map(x => ({q: x.q, words: x.words})), resumed: true};
       }
       const n = get('SELECT COUNT(*) n FROM quiz_attempts WHERE enrollment_id=? AND module_id=?', e.id, m.id).n;
       if (n >= max) bad(`You have used all ${max} attempts for this quiz. Ask your lecturer for another chance.`);
       const pick = drawForStudent(e, m, shuffle);
       const items = pick.map(q => ({q: String(q.q || ''), options: Array.isArray(q.options) ? shuffle(q.options.map(String)) : undefined, answer: q.answer}));
       const deadline = m.quiz_minutes > 0 ? Date.now() + m.quiz_minutes * 6e4 : 0;
-      const id = Number(run('INSERT INTO quiz_sessions(enrollment_id,module_id,items,started,deadline) VALUES(?,?,?,?,?)', e.id, m.id, JSON.stringify(items), now(), deadline).lastInsertRowid);
-      return {session_id: id, deadline, minutes: m.quiz_minutes, questions: items.map((q, i) => ({i, q: q.q, options: q.options}))};
+      const W = writtenOf(m), written = W ? shuffle(W.items).slice(0, W.take || 2).map(x => ({n: x.n, from: x.from, q: x.q, guide: x.guide, marks: W.marks || 5, words: W.words})) : [];
+      const id = Number(run('INSERT INTO quiz_sessions(enrollment_id,module_id,items,started,deadline,written) VALUES(?,?,?,?,?,?)', e.id, m.id, JSON.stringify(items), now(), deadline, written.length ? JSON.stringify(written) : '').lastInsertRowid);
+      return {session_id: id, deadline, minutes: m.quiz_minutes, questions: items.map((q, i) => ({i, q: q.q, options: q.options})), written: written.map(x => ({q: x.q, words: x.words}))};
     });
   });
 
@@ -399,6 +400,27 @@ export default function (r) {
     return {counts, items};
   });
   r('POST', 'staff/lc/reflections/:id', STAFF, decide('reflections', 'end-of-course reflection'));
+  // the two written answers of a course quiz: a tutor reads each against its marking guide and gives 0 to 5
+  r('GET', 'staff/lc/written', STAFF, c => {
+    const st = c.q.status === 'marked' ? 'marked' : 'pending', [l, o] = page(c.q);
+    const counts = Object.fromEntries(all("SELECT a.w_status s,COUNT(*) n FROM quiz_attempts a JOIN enrollments e ON e.id=a.enrollment_id WHERE a.w_status IN ('pending','marked') AND (?=1 OR e.program_id IN (SELECT program_id FROM staff_programs WHERE user_id=?)) GROUP BY a.w_status", ALL(c.u), c.u.id).map(x => [x.s, x.n]));
+    const items = all(`SELECT a.id,a.pct,a.obj,a.obj_n,a.written,a.w_status,a.w_note,a.created,a.marked_at,e.id AS enrollment_id,u.name,u.student_no,m.title AS course,m.quiz_written,p.title AS programme,p.pass_mark
+      FROM quiz_attempts a JOIN enrollments e ON e.id=a.enrollment_id JOIN users u ON u.id=e.user_id JOIN modules m ON m.id=a.module_id JOIN programs p ON p.id=e.program_id
+      WHERE a.w_status=? AND (?=1 OR e.program_id IN (SELECT program_id FROM staff_programs WHERE user_id=?)) ORDER BY CASE WHEN ?='pending' THEN julianday(a.created) ELSE -julianday(a.marked_at) END LIMIT ? OFFSET ?`, st, ALL(c.u), c.u.id, st, l, o)
+      .map(x => ({...x, written: pj(x.written, []), how: (writtenOf(x) || {}).how || '', quiz_written: undefined}));
+    return {counts, items};
+  });
+  r('POST', 'staff/lc/written/:id', STAFF, c => {
+    const a = get("SELECT a.*,e.user_id,e.program_id,m.title,p.pass_mark FROM quiz_attempts a JOIN enrollments e ON e.id=a.enrollment_id JOIN modules m ON m.id=a.module_id JOIN programs p ON p.id=e.program_id WHERE a.id=? AND a.w_status IN ('pending','marked')", Number(c.p[0]));
+    if (!a || !canProg(c.u, a.program_id)) bad('Not found', 404);
+    const w = pj(a.written, []), marks = Array.isArray(c.b.marks) ? c.b.marks : [], note = v(c.b.note, 1500);
+    w.forEach((x, i) => { const k = Number(marks[i]); if (!Number.isInteger(k) || k < 0 || k > x.marks) bad(`Give each answer a mark from 0 to ${x.marks}`); x.got = k; });
+    const got = w.reduce((t, x) => t + x.got, 0), max = w.reduce((t, x) => t + x.marks, 0), pct = Math.round(((a.obj || 0) + got) / ((a.obj_n || 0) + max) * 100);
+    run("UPDATE quiz_attempts SET written=?,w_status='marked',w_note=?,marked_by=?,marked_at=?,pct=? WHERE id=?", JSON.stringify(w), note, c.u.id, now(), pct, a.id);
+    const u = get('SELECT id,name,email FROM users WHERE id=?', a.user_id);
+    if (u) notify(u, 'Your written answers are marked', `Your tutor has marked the written answers of your quiz for "${a.title}": ${got} out of ${max} marks. With your ${a.obj} out of ${a.obj_n} on the other questions, your result for this attempt is ${pct}%. ${pct >= a.pass_mark ? 'You have passed this quiz.' : `You need ${a.pass_mark}% to pass, so please sit the quiz again.`}${note ? '\n\nYour tutor wrote:\n' + note : ''}`, {text: 'Open my course', url: BASE + '/#dashboard'});
+    audit(c.u.id, 'lc-written-marked', 'attempt:' + a.id); return {ok: true, pct};
+  });
   // written checkpoint answers, for a lecturer or admin to read and reply to: 'open' has no reply yet, 'replied' has one
   r('GET', 'staff/lc/answers', STAFF, c => {
     const st = c.q.status === 'replied' ? 'replied' : 'open', [l, o] = page(c.q);

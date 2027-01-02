@@ -11,7 +11,7 @@ import {donatePurposes} from './site.js';
 import {pageInfo, renderPage} from '../lib/pages.js';
 import {logEvent, logOnce} from '../lib/activity.js';
 import {autoApprove, sendReceived, alertAdmins, approve} from '../lib/admissions.js';
-import {examLive, instalmentsOn, firstPart, gradeOf, examOnlyGrade, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, moduleBlock, courseScore, assignmentsOf, giveExtraDays, EXTRA_DAYS, DAY_ONE, orientation, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, paidUsd, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
+import {examLive, instalmentsOn, firstPart, gradeOf, examOnlyGrade, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, countRight, writtenOf, moduleBlock, courseScore, assignmentsOf, giveExtraDays, EXTRA_DAYS, DAY_ONE, orientation, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, paidUsd, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
 
 import {graduationStatus} from './academic.js';
 import {runsOn, upcomingRuns, findRun, runState, runLabel, todayISO, classesLine} from '../lib/runs.js';
@@ -154,6 +154,7 @@ export default function (r) {
       else if (e.status === 'active' || e.status === 'completed') {
         const done = new Set(all('SELECT module_id FROM progress WHERE enrollment_id=?', e.id).map(x => Number(x.module_id)));
         const qb = Object.fromEntries(all('SELECT module_id,MAX(pct) b,COUNT(*) n FROM quiz_attempts WHERE enrollment_id=? GROUP BY module_id', e.id).map(x => [x.module_id, x]));
+        const wp = Object.fromEntries(all("SELECT module_id,COUNT(*) n FROM quiz_attempts WHERE enrollment_id=? AND w_status='pending' GROUP BY module_id", e.id).map(x => [x.module_id, x.n]));
         const wb = Object.fromEntries(all('SELECT module_id,MAX(score) b,COUNT(*) n,SUM(score IS NULL) pend FROM submissions WHERE enrollment_id=? GROUP BY module_id', e.id).map(x => [x.module_id, x]));
         const progRow = get('SELECT * FROM programs WHERE id=?', e.program_id), PASS = progRow.pass_mark;
         out.grading = progRow.grading; out.cert_kind = progRow.cert_kind; out.lc = lcOn(progRow);
@@ -166,7 +167,7 @@ export default function (r) {
           const cs = courseScore(e.id, m, progRow);
           return {
             id: m.id, pos: m.pos, title: m.title, term: m.term, credits: m.credits, notes: m.notes, has_pdf: !!(m.handout_file || m.handout_url), video: embedUrl(m.video_url), live: m.live_url,
-            quiz: examLive(m) && !(m.quiz_draw || m.quiz_minutes) ? quizForStudent(m.quiz) : [], timed: !!(m.quiz_draw || m.quiz_minutes), quiz_minutes: m.quiz_minutes || 0, quiz_count: examLive(m) ? Math.min(m.quiz_draw || 1e9, quizForStudent(m.quiz).length) : 0,
+            quiz: examLive(m) && !(m.quiz_draw || m.quiz_minutes) ? quizForStudent(m.quiz) : [], timed: !!(m.quiz_draw || m.quiz_minutes), quiz_minutes: m.quiz_minutes || 0, quiz_written: (writtenOf(m) || {}).take || 0, quiz_pending: wp[m.id] || 0, quiz_count: examLive(m) ? Math.min(m.quiz_draw || 1e9, quizForStudent(m.quiz).length) : 0,
             quiz_locked: e.status === 'active' ? quizGate(e, m, progRow) : '', lc: out.lc ? courseChecks(e, m) : null, needs_work: cs.items.length ? 1 : 0, test_ready: examLive(m), project: !cs.exam_max, pass_mark: PASS, audio: !!m.audio_url, done: done.has(m.id),
             block: e.status === 'active' && !done.has(m.id) ? moduleBlock(e, m, progRow) : '', quiz_best: cs.exam_pct, quiz_tries: cs.exam_tries, exam_marks: cs.exam, exam_max: cs.exam_max,
             assignments: cs.items.map(x => ({no: x.no, title: x.title, brief: x.brief + (mine && tm.id === m.id && mine.task ? `\n\n**Your track task (${mine.title}).** ${mine.task}` : ''), marks: x.marks, out_of: x.out_of, files: x.files ? all('SELECT id,orig FROM work_files WHERE enrollment_id=? AND module_id=? AND assignment_no=? AND submission_id IS NULL ORDER BY id', e.id, m.id, x.no) : undefined, best: x.best, pending: x.pending, tries: x.tries})),
@@ -269,18 +270,24 @@ export default function (r) {
     if (n >= max) bad(`You have used all ${max} attempts for this exam. Ask your lecturer for another chance.`);
     const gate = quizGate(e, m, get('SELECT * FROM programs WHERE id=?', m.program_id)); if (gate) bad(gate, 403);
     // a drawn or timed quiz is graded against the questions this student was given, in the order they were given
-    let raw = m.quiz, answers = Array.isArray(c.b.answers) ? c.b.answers : [], late = false;
+    let raw = m.quiz, answers = Array.isArray(c.b.answers) ? c.b.answers : [], late = false, wq = [];
     if (m.quiz_draw || m.quiz_minutes) {
       const s = get('SELECT * FROM quiz_sessions WHERE id=? AND enrollment_id=? AND module_id=? AND finished=0', intOr(c.b.session_id, 0), e.id, m.id); if (!s) bad('This quiz is no longer open. Please start it again.', 409);
       raw = s.items; if (s.deadline && Date.now() > s.deadline + 90e3) { answers = []; late = true; }
+      if (s.written && !late) { try { wq = JSON.parse(s.written); } catch { wq = []; } }
       run('UPDATE quiz_sessions SET finished=1 WHERE id=?', s.id);
     }
-    const pct = gradeQuiz(raw, answers);
-    run('INSERT INTO quiz_attempts(enrollment_id,module_id,pct) VALUES(?,?,?)', e.id, m.id, pct);
+    // a quiz with written answers: the other questions are marked now, and the written answers wait for a tutor (they count 0 until then)
+    const mine = Array.isArray(c.b.written) ? c.b.written : [], wmax = wq.reduce((t, x) => t + (x.marks || 5), 0);
+    wq = wq.map((x, i) => { const answer = v(mine[i], 6000); return {n: x.n, from: x.from, q: x.q, guide: x.guide, marks: x.marks || 5, answer, words: answer ? answer.split(/\s+/).filter(Boolean).length : 0}; });
+    const [ok, qn] = wq.length ? countRight(raw, answers) : [0, 0], pending = wq.some(x => x.answer);
+    const pct = wq.length ? Math.round(ok / (qn + wmax) * 100) : gradeQuiz(raw, answers);
+    if (wq.length) run('INSERT INTO quiz_attempts(enrollment_id,module_id,pct,obj,obj_n,written,w_status) VALUES(?,?,?,?,?,?,?)', e.id, m.id, pct, ok, qn, JSON.stringify(wq), pending ? 'pending' : 'marked');
+    else run('INSERT INTO quiz_attempts(enrollment_id,module_id,pct) VALUES(?,?,?)', e.id, m.id, pct);
     logEvent(c.u, 'exam', `${m.title}: ${pct}%`, {ref: 'module:' + m.id, ip: c.ip});
     const examMax = m.grading === 'exam_only' ? 100 : MARKS.exam;
     const mustPass = m.grading !== 'exam_only' || LC({id: m.program_id}).exam_pass;
-    return {pct, passed: mustPass ? pct >= m.pass_mark : true, pass_mark: mustPass ? m.pass_mark : null, marks: Math.round(pct * examMax) / 100, max: examMax, grade: m.grading === 'exam_only' ? examOnlyGrade(pct, m.pass_mark) : undefined, left: max - n - 1, pass_mark: m.pass_mark, wrong: pct >= m.pass_mark ? [] : wrongQuestions(raw, answers), late};
+    return {pct, passed: mustPass ? pct >= m.pass_mark : true, pass_mark: mustPass ? m.pass_mark : null, marks: Math.round(pct * examMax) / 100, max: examMax, grade: m.grading === 'exam_only' ? examOnlyGrade(pct, m.pass_mark) : undefined, left: max - n - 1, ...(wq.length ? {written: {pending, objective: ok, objective_n: qn, max: wmax}} : {}), pass_mark: m.pass_mark, wrong: pct >= m.pass_mark ? [] : wrongQuestions(raw, answers), late};
   });
   r('POST', 'learn/submit', 'any', c => {
     throttle('sb:' + c.u.id, 20, 3600e3);

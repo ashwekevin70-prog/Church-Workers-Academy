@@ -275,6 +275,33 @@ test('staff open any course: every handout whole with its checkpoints and answer
   assert.ok(!(await lect('GET', 'staff/lc/courses')).j.some(x => x.id === PID), 'a lecturer sees only the programmes they teach');
 });
 
+test('a quiz with written answers waits for the tutor: the marks count only once the two answers are marked', async () => {
+  const W = {take: 2, marks: 5, words: [80, 150], how: 'Mark the understanding.', items: [1, 2, 3].map(n => ({n, from: 'Handout ' + n, q: 'Written question ' + n, guide: ['Point one (3 marks)', 'Point two (2 marks)']}))};
+  run('UPDATE modules SET quiz_written=? WHERE id=?', JSON.stringify(W), M);
+  const {s, e} = await student('written'); await finishHandouts(s, e);
+  let m = (await s('GET', 'learn/courses')).j.find(x => x.id === e.id).modules.find(x => x.id === M); assert.equal(m.quiz_written, 2); assert.equal(m.quiz_pending, 0);
+  const q = (await s('POST', `lc/quiz/${M}/start`, {})).j;
+  assert.equal(q.written.length, 2); assert.ok(q.written.every(x => /^Written question/.test(x.q) && !('guide' in x)), 'the marking guide is never sent to the student');
+  assert.deepEqual((await s('POST', `lc/quiz/${M}/start`, {})).j.written, q.written, 'the same two questions on coming back');
+  const r = (await s('POST', 'learn/quiz', {module_id: M, session_id: q.session_id, answers: q.questions.map(() => 'Pray and act'), written: ['My first answer in my own words.', 'My second answer.']})).j;
+  assert.equal(r.pct, 23, '3 of 13 marks until the tutor marks'); assert.equal(r.passed, false); assert.deepEqual(r.written, {pending: true, objective: 3, objective_n: 3, max: 10});
+  m = (await s('GET', 'learn/courses')).j.find(x => x.id === e.id).modules.find(x => x.id === M); assert.equal(m.quiz_pending, 1);
+  assert.notEqual((await s('GET', 'staff/lc/written')).s, 200, 'a student cannot open the marking page');
+  const list = (await admin('GET', 'staff/lc/written')).j, it = list.items.find(x => x.enrollment_id === e.id);
+  assert.equal(list.counts.pending, 1); assert.equal(it.written[0].answer, 'My first answer in my own words.'); assert.equal(it.written[0].guide.length, 2); assert.equal(it.obj, 3); assert.equal(it.how, 'Mark the understanding.');
+  assert.equal((await admin('POST', 'staff/lc/written/' + it.id, {marks: [5]})).s, 400); assert.equal((await admin('POST', 'staff/lc/written/' + it.id, {marks: [6, 1]})).s, 400);
+  assert.notEqual((await s('POST', 'staff/lc/written/' + it.id, {marks: [5, 5]})).s, 200);
+  const done = await admin('POST', 'staff/lc/written/' + it.id, {marks: [5, 4], note: 'Good work.'}); assert.equal(done.s, 200); assert.equal(done.j.pct, 92);
+  const a = get('SELECT pct,w_status,w_note FROM quiz_attempts WHERE id=?', it.id); assert.equal(a.pct, 92); assert.equal(a.w_status, 'marked'); assert.equal(a.w_note, 'Good work.');
+  assert.equal((await admin('GET', 'staff/lc/written?status=marked')).j.items[0].written[1].got, 4);
+  m = (await s('GET', 'learn/courses')).j.find(x => x.id === e.id).modules.find(x => x.id === M); assert.equal(m.quiz_pending, 0); assert.equal(m.quiz_best, 92);
+  // no written answer at all: nothing to mark, the written marks stay 0
+  const {s: s2, e: e2} = await student('written2'); await finishHandouts(s2, e2);
+  const q2 = (await s2('POST', `lc/quiz/${M}/start`, {})).j, r2 = (await s2('POST', 'learn/quiz', {module_id: M, session_id: q2.session_id, answers: q2.questions.map(() => 'Pray and act')})).j;
+  assert.equal(r2.written.pending, false); assert.equal(r2.pct, 23);
+  run("UPDATE modules SET quiz_written='' WHERE id=?", M);
+});
+
 test('a programme with learning checks off works as before', async () => {
   assert.equal((await admin('PUT', `admin/programs/${PID}/lc`, {on: false})).s, 200);
   const {s, e} = await student('off');

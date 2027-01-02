@@ -209,7 +209,7 @@ The learning checks are there because the goal of this Academy is not that you p
 
 ### The quizzes
 
-Each quiz opens on its day, once you have submitted all the daily responses of that course. About a third of the questions put you into a real situation and ask what you would do.
+Each quiz opens on its day, once you have submitted all the daily responses of that course. About a third of the questions put you into a real situation and ask what you would do. Each quiz ends with 2 short written answers, which a tutor marks within 5 working days.
 
 | Quiz | Opens | Closes | Questions | Time |
 | --- | --- | --- | --- | --- |
