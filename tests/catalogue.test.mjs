@@ -139,11 +139,11 @@ test('subscribers get one article email a day, oldest first, however many are pu
   assert.equal(waiting(), before - 2, 'the next one goes the following day');
 });
 
-test('CHL 212 has full lecture notes; an old outline is upgraded, an edited one is left alone', async () => {
+test('CHL 212 has its full course page; an old outline is upgraded, an edited one is left alone', async () => {
   const {run, ensureCourseNotes} = await import('../lib/db.js'), {PROGRAMS, courseOutline} = await import('../lib/catalog.js');
   const c = PROGRAMS.flatMap(p => p.courses).find(x => x.code === 'CHL 212'), t = `${c.code} ${c.title}`;
   const m = get('SELECT id,notes FROM modules WHERE title=?', t);
-  assert.match(m.notes, /## Session 4: Safeguarding Loyalty and Unity/); assert.match(m.notes, /Absalom stole the hearts/); assert.doesNotMatch(m.notes, /—/);
+  assert.match(m.notes, /## The Course Assignment: My Alignment Charter/); assert.match(m.notes, /Absalom/); assert.doesNotMatch(m.notes, /—/);
   run('UPDATE modules SET notes=? WHERE id=?', courseOutline(c), m.id); ensureCourseNotes();
   assert.equal(get('SELECT notes FROM modules WHERE id=?', m.id).notes, m.notes, 'the untouched outline gets the full notes');
   run("UPDATE modules SET notes='A lecturer wrote this.' WHERE id=?", m.id); ensureCourseNotes();
