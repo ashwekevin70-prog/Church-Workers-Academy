@@ -1,0 +1,580 @@
+# CHL 234 quiz bank, from the Google Doc "CWA CHL 234 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 20
+@scenarios: 2
+@take: 5
+
+1 A What did Keziah mean when she put out her bandaged foot and said that the ankle had "got bigger too"?
+A Becoming larger can be health, and it can also be an illness
+B A Church should stop growing as soon as somebody is hurt
+C A leader who is injured has to lay down the work at once
+D The Church had become too large to be safe for the children
+
+2 B In Acts 9:31 the Churches "were multiplied". Where does this stand in the verse?
+A At the beginning, before they were taught anything
+B At the end, after they had rest and were built up
+C In the middle, between their rest and their building
+D At the end, after they had worked by day and night
+
+3 A In which order does this course put God's work and our rest?
+A The kingdom comes first, and we rest in order to serve again
+B Rest comes first, and we serve with what is then left over
+C The two have nothing to do with one another in a leader's life
+D Rest is for the members, and the work is for those who lead
+
+4 B What does the handout call a "cord", and what does it call a "stake"?
+A A cord is a rule of the house, and a stake is the one who keeps it
+B A cord is what we make longer, and a stake is what it hangs on
+C A cord is a weak department, and a stake is one that is strong
+D A cord is the money that is spent, and a stake is what is saved
+
+5 B Which five stakes must stand firm at every size?
+A The Pastor, the council, the board, the money and the hall
+B The Word, prayer, holiness, love and the vision
+C Worship, teaching, giving, visiting and the children's work
+D Order, punctuality, reports, meetings and the calendar
+
+6 A What was the "first sound" by which one hears that the stake of holiness is moving?
+A The little word "just", as in "just for this Sunday"
+B A quarrel between two departments about one room
+C An empty row of chairs during the second service
+D A short prayer at the end of a very long meeting
+
+7 A When the council walked through the Church as "one of the fifty", where would the net have torn?
+A On the Tuesday after, when six people ring and visit the new ones
+B In the yard, where there were far too few chairs standing in the shade
+C At the front gate, which was too narrow for so many people
+D In the first service, in which every one of the chairs was taken
+
+8 B Why did Nanfa put her pen down at the fifth question on the Cord and Stake Page?
+A Nobody on the steps had said that they wanted to come in the afternoon
+B Most of the people she had in mind were already serving in the morning
+C The Pastor had already told her that there would be no third service
+D The hall was let to another group on Sundays at five in the afternoon
+
+9 B True or false: According to the handout, a plan for growth should say how many people are going to be converted in the coming year.
+A True
+B False
+
+10 A True or false: In Jerusalem, when the number of the disciples multiplied, the apostles became even less ready to give up time for prayer and the Word.
+A True
+B False
+
+11 C* A leader comes to you with shining eyes. She wants to open a second women's group across the town. What helps her most?
+A Tell her that she has too little experience to lead two groups at once
+B Give her the date of the opening at once, so that her joy does not fade
+C Be glad with her, and go through the seven questions of the page together
+D Ask the council to decide it, and let her know the result afterwards
+
+12 C* A young man has made a plan in which each department must bring forty people, with a board in the entrance. What do you do?
+A Put up the board without the names of the departments, so that nobody feels small
+B Tell him in front of everybody that numbers are a sign of worldly thinking
+C Ask him to lead the evening with the fifty, and take the plan to the Pastor
+D Let him begin with his own department, and see how the others take to it
+
+13 B* At the end of the quarter you notice that your growing area has not prayed together since the first week. What is the best first step?
+A Plan a whole night of prayer for next month, and invite the town
+B Put the agenda face down at the next meeting, say so, and kneel
+C Ask the prayer department to pray for your area once every week
+D Write to all the members that they have been neglecting their prayers
+
+14 D* A midweek service was announced from the front, and you know that your people cannot carry it. What do you do?
+A Tell your people that you were not asked, and let them decide for themselves
+B Carry it without a word, and wait until everybody can see that it fails
+C Ask another leader to speak against it, so that it does not come from you
+D Bring the one who decided it a sheet with names and two ways it could work
+
+15 D* The Church four streets away is growing faster, and some of your people have gone over. In the meeting somebody says, "We need what they have." How do you begin?
+A Make a list of everything they have, and buy the most important things first
+B Warn the people about that Church, so that nobody else leaves before Christmas
+C Visit those who went over, and ask them to write down what was wrong with you
+D Pray aloud for that Church, and then ask what God is saying to you through it
+
+16 A* In eighteen months your Church has grown by more than a hundred, and the number who serve has stayed the same. What do you do?
+A Go to faithful people who have never been asked, and invite them by name
+B Ask those who already serve to take on one more post until Christmas
+C Announce from the front every Sunday that the Church needs helpers
+D Stop inviting visitors until those who serve have recovered a little
+
+@group: Handout 21
+@scenarios: 1
+@take: 5
+
+17 C What did the builders at Nehemiah's wall have in their hands (Nehemiah 4:17)?
+A A lamp in the one hand, and a trumpet in the other
+B Bread in the one hand, and water in the other one
+C A tool in the one hand, and a weapon in the other
+D A tool in both hands, since others held the weapons
+
+18 D Which three weights does Moses name in Deuteronomy 1:12?
+A Hunger, thirst and weariness
+B Teaching, judging and travel
+C Sorrow, sickness and sin
+D Cumbrance, burden and strife
+
+19 A Moses says in Deuteronomy 1 that he cannot bear the people alone. For what does he pray in the same breath?
+A That God would make them a thousand times more
+B That God would send half of them back to Egypt
+C That God would give him the strength of ten men
+D That God would let him hand over to Joshua soon
+
+20 A What changed in Jerusalem after the wall had been built (Nehemiah 7:1-3)?
+A Porters, singers and Levites were appointed, and each had his own watch
+B Everybody was sent home, and the gates stayed open for a whole year
+C Nehemiah kept every post in his own hand, so that no mistake was made
+D The same men went on building and guarding by day and also by night
+
+21 D What is handed over first when somebody is to come from several posts to one?
+A What hangs on trust, such as people who have poured out their hearts
+B What is the heaviest of all, so that it is out of the way at once
+C What the leader likes least, so that the joy comes back quickly
+D What comes round at a fixed hour and can be shown in one morning
+
+22 D What is the difference between the two "burdens" of Galatians 6:2 and 6:5?
+A One is a sin that must be confessed, the other a duty towards the poor
+B One is for leaders to carry, the other for those whom they are leading
+C One is a sorrow from the past, the other a fear about what is coming
+D One is a weight that presses down, the other a traveller's own pack
+
+23 A How does a healthy all-hands season come to an end?
+A With people: others have been added, and they take hold
+B On a date which was fixed before the season had begun
+C When those who have carried it can no longer go on
+D When the Pastor announces that the work is finished
+
+24 B Which question did everybody forget when the loads were lifted off in week 294?
+A Who wrote each of the sixteen pages?
+B Where does each of them come to lie?
+C Which of the tasks is the oldest one?
+D How long has each leader been serving?
+
+25 B True or false: The handout gives a fixed number of people that one leader can carry, drawn from the tens and fifties of Exodus 18.
+A True
+B False
+
+26 A True or false: When a work is young and hands are few, it is right that everybody takes hold and that some carry several posts for a time.
+A True
+B False
+
+27 C* A head of department comes late to meetings and lets people wait for weeks. Asked about it, he smiles and says, "I'm fine." What is a good next step?
+A Accept his word, for only he can know how he is really feeling
+B Tell him that he is overloaded, and take two of his tasks away
+C Say what can be seen, and ask to sit beside him for one Sunday
+D Ask his team in a meeting whether they agree with what he says
+
+28 D* A sister has carried four posts since the Church was small. New people have come. How do you speak with her?
+A "Lay down all four at once, and go home, because you have surely done enough."
+B "Please keep all four, because nobody else will ever do them as well as you do."
+C "The council has given three of your posts to other people as from next Sunday."
+D "Which one did God make you for? For the others, show somebody how you do it."
+
+29 B* On a Load Page, under "One true sentence", somebody has written, "I don't want to wake up any more." What do you do?
+A Keep the page for the talk which is planned for next week
+B Go to that person in the same hour, and do not file the page
+C Ring the area leader, and ask for the page to be redone
+D Read it in the council, so that everybody can pray for it
+
+30 C* A leader's father is dying. She leads four groups, and nobody can take her grief away. Which way of lightening fits best here?
+A Hand her father's care on to the hospital team, and let her work on
+B Tell her to lay down her four groups for good, and thank her for it
+C Hold her up: somebody cooks, somebody drives, and the rest can wait
+D Put off speaking about it, so that she is not reminded of her sorrow
+
+31 C* A branch is a year and a half old, and its Pastor preaches, drives, counts and repairs the roof. "They're thirty farmers," he says. What do you do as overseer?
+A Tell him that it is wrong, and that he has to stop at once with half of it
+B Send three leaders from the mother house to take over the branch for a year
+C Honour it, sit in his Church, and find with him one person for one thing
+D Tell him to go on alone, and not to speak of it until God sends somebody
+
+32 D* A young man would like to serve at the door. He is willing, he is faithful, he loves the Lord and he has the time. But he is still slow. What do you do?
+A Let him wait for a year, and then see whether he has become any quicker
+B Give him the whole door alone on the next Sunday, so that he learns it
+C Tell him that God must have some other post for him, and bless him
+D Let him begin beside somebody, for what is missing grows while he serves
+
+@group: Handout 22
+@scenarios: 2
+@take: 5
+
+33 A What did those who had been on the roofs feel on that Monday night?
+A They were tired out, and glad
+B They were angry at the storm
+C They were ashamed of the mud
+D They were too cold to speak
+
+34 C What does Paul ask of the Philippians for Epaphroditus, who nearly died for the work of Christ (Philippians 2:29)?
+A To tell him kindly that he should have spared himself more
+B To send him back to the prison as soon as he could walk
+C To receive him gladly, and to honour such men
+D To find out whose fault it was that he had become so ill
+
+35 A How is "the inward man" renewed, according to 2 Corinthians 4:16?
+A Day by day
+B Once a year
+C After Easter
+D In old age
+
+36 C Which are the five wells from which strength for long service comes?
+A The Bible, the choir, the council, the calendar, and a long holiday
+B Praise, a title, a good wage, a quiet office, and many free Sundays
+C The Lord, grace, bread and sleep, people at one's side, and the fruit
+D Youth, courage, a strong body, a clear head, and a great many plans
+
+37 D Of the five questions at the wells, which one should a leader ask if he asks no other?
+A How many hours the person served last month
+B Why the person was missing from a meeting
+C Whether the person would like to have a rest
+D What God has done through the person's work
+
+38 C What did God give Elijah last of all, after the bread, the road, His voice and a new errand?
+A A chariot, so that he need never walk so far again
+B A house in Beer-sheba, in which he could grow old
+C Elisha, who went after him and served him
+D Forty days in which nobody could come near him
+
+39 C What may a leader NOT do when somebody shows signs of being spent?
+A Ask them plainly whether they wish to go on living
+B Go with them to see a doctor in another town
+C Find out what the person "has", and tell them so
+D Tell the Pastor what has been seen and heard
+
+40 A What did the Pastor understand after thirteen people had picked up what Tabitha had carried?
+A So many had let her do it alone
+B She had done too much for God
+C Nobody would ever replace her
+D The area was no longer needed
+
+41 B True or false: To ask somebody calmly whether they think of ending their life puts the thought into their head, and so one should avoid the question.
+A True
+B False
+
+42 A True or false: If you are in doubt between two of the three doors, you take the next one.
+A True
+B False
+
+43 A* After a week of evangelism a brother says, "I'm finished." His eyes light up when he speaks of the last house. What does he need?
+A A meal, a bed, a day at home, and somebody who thanks him
+B A leave of three months, because such words are always a bad sign
+C A warning that a servant of God should never say anything like that
+D A new task on the next morning, so that the fire does not go out
+
+44 B* After a meeting a leader says, "Two days ago I had a thought. But promise me that you won't tell anybody." What do you say first?
+A "I promise. Nobody will ever hear of it from me, and we'll pray together."
+B "I can't promise that. You're too dear to me. What did you think of?"
+C "Everybody has such thoughts. Sleep on it, and it will look different."
+D "You ought to be ashamed of such a thought, with everything God has done."
+
+45 D* You ask a friend the plain question, and after a long silence she says, "Sometimes, yes." What do you do?
+A Pray with her, go home, and ring her again early in the morning
+B Ask her to write it down, and bring it to the next meeting
+C Tell her family to watch her, and say nothing to the Pastor
+D Stay with her, get help tonight, and tell the Pastor at once
+
+46 B* Two respected brothers want to hold a three-day fast without food together with a leader who no longer sleeps or eats. What do you say?
+A "Let him fast for only one day, and then we'll see whether he is stronger."
+B "Let us pray and fast for him, if God leads us. He eats, and sees the doctor."
+C "Fasting is never any use to somebody who has been overcome by weariness."
+D "You are the elders, so you must settle it, and I'll cancel the doctor."
+
+47 D* A leader was ill for half a year and is well again. She sits in the last row and says, "Others do it better now." What do you do?
+A Leave her in peace, for after an illness one should not ask anybody to serve again
+B Give her back everything that she had before, so that she sees that she is trusted
+C Agree with her, and thank her from the front for all that she did in former years
+D Offer her one small thing, with somebody beside her, and tell her what you see in her
+
+48 C* The same post in one branch has worn out three people, one after the other. What do you do besides caring for the third?
+A Look for somebody stronger, and appoint him before the end of the month
+B Close the work, since God has plainly shown that He does not want it
+C Write down what lies on it, and call as many people as it needs
+D Ask the whole branch to pray that the next one will have more patience
+
+@group: Handout 23
+@scenarios: 2
+@take: 5
+
+49 A At what hour did Ebun send her voice message about how urgently they all had to learn to rest?
+A At thirteen minutes to midnight
+B At ten past five in the morning
+C At nine o'clock on a Sunday night
+D In the middle of the morning
+
+50 B Why does God name "earing time" and "harvest" in Exodus 34:21?
+A Because there is hardly any work to do in those weeks
+B Because those are just the times at which nobody rests
+C Because the feasts were always held in those two months
+D Because only farmers were given the commandment to rest
+
+51 D What belongs to the same commandment as the seventh day of rest (Exodus 34:21)?
+A "Thou shalt not muzzle the ox"
+B "Remember the days of old"
+C "Thou shalt not covet at all"
+D "Six days thou shalt work"
+
+52 C What do they say at Station Road when everybody has to stay awake for a time, as at Nehemiah's wall?
+A "Whoever is tired goes home and says so."
+B "We stay awake, whatever it may cost us."
+C "When we stay awake, we say until when."
+D "Only those who are paid are kept awake."
+
+53 D What did Zacharias do when the days of his ministration were accomplished (Luke 1:23)?
+A He stayed on, because so much had happened to him
+B He asked for another course to take over his duty
+C He went up to the temple to offer a second time
+D He went home, although he had just seen an angel
+
+54 C Which question did the council ask so that each worker could have a sitting Sunday?
+A How many free Sundays can we afford with the people whom we have?
+B How many Sundays did each of the workers miss in the last year?
+C How many people do we need, if each of them sits for one in four?
+D How many of the workers would rather not serve with us any longer?
+
+55 C Which four things from Mark 6:30-32 made up the leaders' retreat in week 301?
+A Pray all night, fast, plan the year, and sign it
+B Study, discuss, vote, and report to the board
+C Tell all things, come apart, eat, and rest a while
+D Sing, preach, take an offering, and travel home
+
+56 D What did Dele say at the evening for the homes?
+A "She may serve, as long as our supper is on the table."
+B "The Church has taken my wife, and I want her back now."
+C "I've thanked God for every evening that she was with you."
+D "I've never lent her to you. Nobody has ever asked me."
+
+57 B True or false: According to the handout, a small branch in its second year should hang up the same rest page as a large Church, with all its eight rows.
+A True
+B False
+
+58 A True or false: A long rest is meant above all for somebody who has carried a great deal for many years and is still well.
+A True
+B False
+
+59 C* The head of the car park team stands at the gate in his yellow waistcoat on his sitting Sunday. What do you do?
+A Let him stay, because he is plainly happy when he serves
+B Send him home, and tell him that he has broken the rule
+C Take the waistcoat with a smile, go in, and sit beside him
+D Tell the team that they must learn to manage without him
+
+60 D* A respected elder complains, "We served the Lord. Now everybody knows their rights." What is a good first answer?
+A "The times have changed, and you will simply have to get used to it now."
+B "The council has settled it, and it is no longer open for any discussion."
+C "You are right, so we will put an end to all the free Sundays from Easter."
+D "You're right: we are servants. Will you tell the younger ones how it was?"
+
+61 D* It is the week before Easter, and one of your most important people has her free day on Thursday. It truly cannot be done without her, and she offers to come. What is right?
+A Refuse it, because a free day may never be moved for any reason at all
+B Accept it, and say nothing, since everybody has to give more at Easter
+C Put off the Thursday service, so that nobody has to serve on that day
+D Accept it gladly, and name the day she gets instead in the same sentence
+
+62 B* You are on the board, and the senior Pastor has worked on his free day for the third time. How do you help him?
+A "If it happens again, we will have to take it to the Church."
+B "What came on Friday, and which of us could have taken it?"
+C "You are the Pastor, and so your free day is not our concern."
+D "We have written a rule for you, and we ask you to sign it."
+
+63 A* Since those who are employed have quiet hours, the volunteers have been doing what is left over. What do you do?
+A Say that it was your mistake, and lay the work itself on the table again
+B Praise the volunteers from the front, and promise them a meal at Christmas
+C Give up the quiet hours, because they have clearly done more harm than good
+D Ask the volunteers to hold out until three more people have been employed
+
+64 A* The council would like to ask somebody to lead the children's work. What comes before the appointment?
+A A conversation at the table at home, in which the household may also say no
+B An announcement on Sunday, so that the whole Church can pray for the family
+C A letter of thanks to the family, together with a small gift for the children
+D A trial of one year, after which the family is told what has been decided
+
+@group: Handout 24
+@scenarios: 1
+@take: 5
+
+65 B Whose names did Kande write in her small book?
+A Of everybody who worked at the hospital or drove a motorcycle
+B Only of those who had told her themselves that they would come
+C Of those whom the zone leaders had recommended to her by letter
+D Of all who had stopped coming to the service in the last year
+
+66 B How many teachers were there at Antioch, and how many of them were sent (Acts 13:1-4)?
+A Two were there, and both of them were sent
+B Five were there, and two of them were sent
+C Seven were there, and one of them was sent
+D Twelve were there, and five of them were sent
+
+67 D Paul sat in one room in Ephesus for two years, and all Asia heard the Word. How does the handout explain this?
+A Paul wrote a letter to each of the towns in the province
+B The room was so large that the whole province could come
+C Merchants sold copies of Paul's teaching on the markets
+D People such as Epaphras learned there, and carried it home
+
+68 A What is the most important thing that a "seed" has at Station Road?
+A A last day, so that it can end without having failed
+B A name and a banner, so that people will remember it
+C A place in the budget, so that it is never short of money
+D A large team, so that the chairs are full from the first
+
+69 B Which two figures belong in the fourth line of the Launch Page?
+A What has been given already, and what the Pastor has promised
+B What it costs to begin, and what it costs to keep it for a year
+C What the last work cost, and what other Churches are spending
+D What the leader can give, and what the members ought to give
+
+70 B What did Kande find out after only nine people had come on the third Saturday?
+A The people from the hospital had already joined a Church on the other side
+B The hospital shift changes at six, and the gate was closed to motorcycles
+C The sermons had been too long, and the songs were not known to the drivers
+D The sixty-one names in her book had been written down by somebody else
+
+71 B According to How to Run a Local Church, when is a Church multiplying and not merely adding?
+A When each of its departments has grown in number for three years
+B When leaders can say whom the person they are training is training
+C When at least one new branch has been opened in every single year
+D When more people are baptised than are moving away from the town
+
+72 A From where does a new work mostly find its labourers, according to the handout?
+A From among those whom it reaches
+B From the best teams of the Sunday
+C From other Churches in the town
+D From those who are paid to serve
+
+73 A True or false: After the long journey Paul and Barnabas went back to the towns in which they had been persecuted, to confirm the disciples there.
+A True
+B False
+
+74 B True or false: A branch is a good way of giving a restless leader somewhere to go, and so of settling a quarrel in the mother Church.
+A True
+B False
+
+75 D* The leader of a new work among prisoners says to you, "I need your three best ushers. God has shown it to me." How do you answer?
+A Refuse him, because your team was there long before his work was
+B Give him all three at once, since God has already spoken about it
+C Offer him three others, and do not tell him why they can be spared
+D Be glad, and ask with him who will stand at the door if they go
+
+76 C* Somebody offers a large sum for a clinic. It is to bear his mother's name, and his nephew is to run it. What do you do first?
+A Accept it quickly, before he gives the money to another Church
+B Refuse it on the spot, because there are conditions tied to it
+C Thank him, promise nothing, and take it to the Pastor the same day
+D Ask the nephew whether he would like to begin in the next month
+
+77 A* A hundred and twenty young people come to an evening which you had planned for fifteen. You have four helpers. What is right?
+A Call the Pastor and trusted grown-ups tonight, and ask the whole Church on Sunday
+B Let it run on with the four of you, because one must not stand in the way of God
+C Send a hundred of them home, and ask them to come back again in a month's time
+D Leave out the rules on safety for this evening, and mend it all on the day after
+
+78 D* The woman who leads your work with the deaf is moving away. The "second" on the page says, "I only said yes so that there'd be a name." What do you do first?
+A Ask the second to do it all the same, since her name is on the page
+B Close the work at once, and tell the deaf that it had gone on too long
+C Announce on Sunday that a leader is wanted, and see who comes forward
+D Go to the deaf themselves, and ask who among them could lead it
+
+79 B* A branch Pastor writes, "We're starting a school in January!" You are his overseer. How do you answer?
+A "Who gave you leave? Stop it until you hear from us."
+B "How good! I'm coming. Let's fill in the page together."
+C "Praise God! Go ahead, and send us some photographs."
+D "We tried that here. It won't work in your village."
+
+80 C* A prayer breakfast has shrunk from twenty people to three. Its leader still gets up at four for it. What is the first step?
+A Announce it again with a new name, and send each department to it
+B Tell her kindly that the council has decided to end it this month
+C Go along and pray with them, and then ask her what made her begin
+D Say nothing, since three people can be a fellowship just as well
+
+@group: Handout 25
+@scenarios: 2
+@take: 5
+
+81 D According to Jacob in Genesis 33:13, what happens if the flock is overdriven for one day?
+A The strong will be tired
+B The lambs will fall behind
+C The herdsmen will flee
+D All the flock will die
+
+82 B Who sets the pace when one walks "at the foot of the children"?
+A Those who are strongest and know the way
+B Those whose feet can carry them least far
+C Those who own the flocks and the herds
+D Those who walk in front with four hundred men
+
+83 C What do Isaiah 40:10 and 40:11, read together, show about the arm of the Lord?
+A His arm is strong first, and grows gentle later
+B One arm is for judgment, and the other for mercy
+C The same arm that rules also gathers the lambs
+D His arm rules the nations, but not His own flock
+
+84 C What does God judge in the shepherds of Ezekiel 34:4?
+A That they had any authority over the flock, and told it where to go
+B That the flock had become too small, and brought in hardly any wool
+C That they ruled with force and cruelty, and did not care for the weak
+D That they walked too slowly, and came too late to the high pastures
+
+85 A What stands in the first line of the page "Those Who Carry"?
+A How many more people serve than in July
+B How many visitors came in this month
+C How much money was given this month
+D How many meetings each leader had
+
+86 C What does the council do first when it sees amber?
+A It stops everything, and sends the leaders home
+B It looks for the person who is to blame for it
+C It calls in new hands, and the work goes on
+D It waits for three months to see if it passes
+
+87 B How was the Christmas evening on the field made possible?
+A The same eighty-one people carried it once more, with three tasks each
+B Many were asked for one thing each, and 76 of them had never served
+C It was put off for a year, until everybody had had a very long rest
+D A firm from the city was paid to do everything that had to be done
+
+88 B What did Moses do when the people brought more than enough for the sanctuary (Exodus 36:5-7)?
+A He had a second sanctuary begun with all that was left
+B He had it proclaimed that nobody was to make any more
+C He praised those who had brought the most before the camp
+D He had the rest kept for the years that were still to come
+
+89 B True or false: When God's work is larger than a Church's strength, the handout says that the first answer is to cancel something.
+A True
+B False
+
+90 A True or false: At Station Road anybody in the council may say, "I see amber," and the Pastor says what follows from it.
+A True
+B False
+
+91 A* A board member asks what the plan will bring. What is an honest answer?
+A "How many come is in God's hands. Those who do will find a house that takes hold."
+B "By the end of the year at least two hundred more, if everybody keeps to the plan."
+C "You are looking at the Church as a business, and that is a lack of faith in you."
+D "Nothing, I'm afraid. We have decided that the Church is not going to grow now."
+
+92 A* The Pastor has settled that a project will wait until January. One leader is now carrying it out on his own account. What do you do first?
+A Talk with him alone on the same day, and ask him to stop it himself
+B Name him before the council, so that nobody else follows his example
+C Let him finish it, and then speak to him about obedience afterwards
+D Ring his three helpers, and tell them that he is not to be trusted
+
+93 C* A director was ill for a long time. He is well, and says, "You promised me my chair." Somebody else has done his work well for a year. What is the wise way?
+A Give him back the whole chair on the same day, because a promise has to be kept at once
+B Tell him that the chair has gone, and that God must have had a purpose in his illness
+C Speak with both before anything is settled, and ask what the doctor and the Pastor say
+D Let the team choose between the two of them, so that nobody can complain about it later
+
+94 D* Your Pastor returns from a conference and wants to begin five things by Easter. You see who would have to carry them. What do you say in the meeting?
+A "We can't do that, Pastor. You've been away, and you don't know how things are here."
+B Nothing at all, but afterwards you tell the others what you really think about it
+C "Yes, Pastor," since a loyal leader always keeps his own worries to himself
+D "We need more people for this, Pastor. Which one has God laid on your heart most?"
+
+95 B* Two people have been sweeping until half past nine after the new Saturday service, and nobody has complained. It is going to be like that every week now. What would this course advise?
+A Thank them once a year at the great thanksgiving, and leave it as it is
+B Notice it, and ask whether it is work for which somebody should be paid
+C Ask the same two to sweep on Sundays as well, since they do it so well
+D Tell them that whoever sweeps in God's house should be glad to do it
+
+96 D* A team has shrunk from twenty to nine, and its leader is ashamed. Each of the nine now has one thing which they do gladly. What is the next step?
+A The nine take over everything that the twenty used to do, until others come
+B The team stays at nine, so that nobody in it ever has too much to do again
+C The nine are divided among other teams, so that the leader can have a rest
+D Each of the nine prays for one person who has never been asked, and goes there

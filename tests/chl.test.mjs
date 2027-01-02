@@ -18,7 +18,7 @@ const srv = await start(0);
 const P = () => get('SELECT * FROM programs WHERE title=?', CHL_TITLE), mods = () => all('SELECT * FROM modules WHERE program_id=? ORDER BY pos', P().id);
 
 test('the handouts read well, and the bank draws what its settings say', () => {
-  assert.deepEqual(CHL_COURSES.map(c => c.handouts.length), [7, 7, 7, 7, 6, 8]); assert.deepEqual(SML_COURSES.map(c => c.handouts.length), [6, 6, 6, 6, 5, 5, 5, 7, 6]); assert.deepEqual(ADO_COURSES.map(c => c.handouts.length), [7, 6, 6]);
+  assert.deepEqual(CHL_COURSES.map(c => c.handouts.length), [7, 7, 7, 7, 6, 8]); assert.deepEqual(SML_COURSES.map(c => c.handouts.length), [6, 6, 6, 6, 5, 5, 5, 7, 6]); assert.deepEqual(ADO_COURSES.map(c => c.handouts.length), [7, 6, 6, 6]);
   for (const c of [...CHL_COURSES, ...SML_COURSES, ...ADO_COURSES]) {
     for (const h of c.handouts) { assert.equal(h.checkpoints.length, 3, h.title); assert.ok(h.reflect_q.length > 40, h.title); assert.doesNotMatch(h.body, /course forum|## Forum|@checkpoint|<[a-z]+|\u2014/, h.title); assert.ok(h.checkpoints.every(k => k.after >= 1 && k.after <= sectionsOf(h.body).length), h.title); }
     assert.deepEqual(cleanExam(c.quiz), c.quiz); assert.ok(!c.quiz.some(q => /\*/.test(q.q + q.options.join(''))));
@@ -68,7 +68,7 @@ test('the Diploma in Strategic Ministry Leadership grows from four courses to ni
   run("UPDATE modules SET notes='## Sessions\n1. The Fear of God With Ministry Money\n2. Building and Defending a Budget',quiz='',assignments='',reflect_prompt='',exam_src='' WHERE id=?", two.id); run("DELETE FROM settings WHERE key='sml_course_CHL 222'");
   assert.equal(smlAddCourses(), 1); ok();
 });
-test('the Advanced Diploma in Organizational Leadership grows from five courses to ten once, with the capstone last, and stays closed', () => {
+test('the Advanced Diploma in Organizational Leadership grows from five courses to ten once, with the capstone last, and stays closed', async () => {
   const ap = () => get('SELECT * FROM programs WHERE title=?', ADO_TITLE), am = () => all('SELECT * FROM modules WHERE program_id=? ORDER BY pos', ap().id);
   const ok = () => {
     const p = ap(), m = am(); assert.equal(p.duration, '21 days, 10 courses, 33 credit units'); assert.match(p.about, /CHL 231-240/); assert.match(p.about, /all 10 courses \(33 credit units\)/); for (const o of ADO_GROW.more) assert.ok((p.about + p.outcomes).includes(o));
@@ -81,6 +81,10 @@ test('the Advanced Diploma in Organizational Leadership grows from five courses 
   for (const x of [...m.slice(0, 4), m[9]]) { for (const h of all('SELECT id FROM handouts WHERE module_id=?', x.id)) run('DELETE FROM checkpoints WHERE handout_id=?', h.id); run('DELETE FROM handouts WHERE module_id=?', x.id); run("UPDATE modules SET notes=?,credits=3,quiz='',assignments='',reflect_prompt='',exam_src='' WHERE id=?", '## Sessions\n' + ADO_GROW.was[x.title.slice(0, 7)], x.id); }
   run('UPDATE programs SET duration=?,about=?,outcomes=? WHERE id=?', ADO_GROW.duration[0], ADO_GROW.swap.map(x => x[0]).join('\n'), ADO_GROW.last, p.id); run("DELETE FROM settings WHERE key LIKE 'ado_%'");
   assert.equal(adoAddCourses(), ADO_COURSES.length); ok(); assert.equal(ap().admission, p.admission); assert.equal(adoAddCourses(), 0);
+  // a course revised in its documents is put in afresh, unless a student has opened a handout of it
+  const {textFixes} = await import('../lib/db.js'), mid = am()[2].id, one = () => get('SELECT * FROM handouts WHERE module_id=? ORDER BY pos LIMIT 1', mid), again = () => { run("DELETE FROM settings WHERE key='drive_2027_01_02e'"); return textFixes(); };
+  run("UPDATE handouts SET body='old' WHERE id=?", one().id); assert.equal(again(), 1); assert.equal(one().body, ADO_COURSES[2].handouts[0].body); ok(); assert.equal(get('SELECT COUNT(*) AS n FROM checkpoints WHERE handout_id=?', one().id).n, 3); assert.equal(textFixes(), 0);
+  run("UPDATE handouts SET body='old' WHERE id=?", one().id); run("INSERT INTO handout_state(enrollment_id,handout_id,opened_at) VALUES(99,?,'x')", one().id); assert.equal(again(), 0); assert.equal(one().body, 'old');
 });
 test('the rules settled on 30 December 2026 are on the pages and in the settings, once', async () => {
   const {rules2026} = await import('../lib/db.js'), pg = slug => get('SELECT body FROM pages WHERE slug=?', slug).body, prog = t => get('SELECT * FROM programs WHERE title=?', t);
