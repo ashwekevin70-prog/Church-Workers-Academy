@@ -11,7 +11,7 @@ import {donatePurposes} from './site.js';
 import {pageInfo, renderPage} from '../lib/pages.js';
 import {logEvent, logOnce} from '../lib/activity.js';
 import {autoApprove, sendReceived, alertAdmins, approve} from '../lib/admissions.js';
-import {examLive, instalmentsOn, firstPart, gradeOf, examOnlyGrade, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, countRight, writtenOf, moduleBlock, courseScore, assignmentsOf, giveExtraDays, EXTRA_DAYS, DAY_ONE, orientation, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, paidUsd, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
+import {examLive, instalmentsOn, firstPart, gradeOf, examOnlyGrade, classOf, courseResult, transcriptData, MARKS, hasAccess, activeEnr, programReady, isAlumni, isStudent, feeFor, newEnrollment, awardLine, publicRuns, embedUrl, quizForStudent, gradeQuiz, countRight, writtenOf, moduleBlock, courseScore, assignmentsOf, extraEarly, giveExtraDays, EXTRA_DAYS, DAY_ONE, orientation, gradeOfStrict, progressOf, tryIssue, paystackOn, devPay, initPay, verifyPay, paidUsd, newPayment, settle, boardWhere, canProg, wrongQuestions, requireTests} from '../lib/domain.js';
 
 import {graduationStatus} from './academic.js';
 import {runsOn, upcomingRuns, findRun, runState, runLabel, todayISO, classesLine} from '../lib/runs.js';
@@ -160,7 +160,7 @@ export default function (r) {
         out.grading = progRow.grading; out.cert_kind = progRow.cert_kind; out.lc = lcOn(progRow);
         const tm = out.lc && trackModule(e.program_id), tracks = tm ? tracksOf(tm.id) : [], mine = tracks.find(t => t.code === e.track);
         if (tracks.length) out.track = {module_id: tm.id, code: mine ? mine.code : '', title: mine ? mine.title : '', locked: trackLocked(e), options: tracks.map(t => ({code: t.code, title: t.title}))};
-        if (e.status === 'active' && EXTRA_DAYS[e.title] && !e.extra_days && out.run.state === 'open' && out.run.days_left <= 7) out.extra = EXTRA_DAYS[e.title];
+        if (e.status === 'active' && EXTRA_DAYS[e.title] && !e.extra_days && out.run.state === 'open' && (out.run.days_left <= 7 || extraEarly(e.title))) out.extra = EXTRA_DAYS[e.title];
         if (orientation(e.title)) out.orient = {done: !!e.oriented_at, mentor: e.mentor_name || ''};
         if (e.status === 'active' && DAY_ONE[e.title] && out.run.state === 'open' && Date.now() < Date.parse(e.run_start) + 7 * 864e5) out.day_one = DAY_ONE[e.title];
         out.modules = all('SELECT * FROM modules WHERE program_id=? ORDER BY pos', e.program_id).map(m => {
@@ -319,7 +319,7 @@ export default function (r) {
   r('POST', 'learn/extra-days/:id', 'any', c => {
     const e = get('SELECT e.*,p.title FROM enrollments e JOIN programs p ON p.id=e.program_id WHERE e.id=? AND e.user_id=?', Number(c.p[0]), c.u.id); if (!e) bad('Not found', 404);
     const s = runState(e); if (e.status !== 'active' || s.state === 'ended') bad('Your intake has ended. Write to the school and ask for your extra days.', 409);
-    if (s.state === 'open' && s.days_left > 7) bad('You can ask for extra days in the last 7 days of your intake.', 409);
+    if (s.state === 'open' && s.days_left > 7 && !extraEarly(e.title)) bad('You can ask for extra days in the last 7 days of your intake.', 409);
     const g = giveExtraDays(e, e.title); logEvent(c.u, 'extra_days', `${e.title}: ${g.days} days, to ${g.end}`, {ref: 'enr:' + e.id, ip: c.ip}); return g;
   });
   r('GET', 'learn/transcript', 'any', c => transcriptData(c.u.id));

@@ -18,12 +18,12 @@ const srv = await start(0);
 const P = () => get('SELECT * FROM programs WHERE title=?', CHL_TITLE), mods = () => all('SELECT * FROM modules WHERE program_id=? ORDER BY pos', P().id);
 
 test('the handouts read well, and the bank draws what its settings say', () => {
-  assert.deepEqual(CHL_COURSES.map(c => c.handouts.length), [7, 7, 7, 7, 6, 8]); assert.deepEqual(SML_COURSES.map(c => c.handouts.length), [6, 6, 6, 6, 5, 5, 5, 7, 6]); assert.deepEqual(ADO_COURSES.map(c => c.handouts.length), [7, 6, 6, 6, 6, 6, 6, 6, 4]);
+  assert.deepEqual(CHL_COURSES.map(c => c.handouts.length), [7, 7, 7, 7, 6, 8]); assert.deepEqual(SML_COURSES.map(c => c.handouts.length), [6, 6, 6, 6, 5, 5, 5, 7, 6]); assert.deepEqual(ADO_COURSES.map(c => c.handouts.length), [7, 6, 6, 6, 6, 6, 6, 6, 4, 4]);
   for (const c of [...CHL_COURSES, ...SML_COURSES, ...ADO_COURSES]) {
     for (const h of c.handouts) { assert.equal(h.checkpoints.length, 3, h.title); assert.ok(h.reflect_q.length > 40, h.title); assert.doesNotMatch(h.body, /course forum|## Forum|@checkpoint|<[a-z]+|\u2014/, h.title); assert.ok(h.checkpoints.every(k => k.after >= 1 && k.after <= sectionsOf(h.body).length), h.title); }
-    assert.deepEqual(cleanExam(c.quiz), c.quiz); assert.ok(!c.quiz.some(q => /\*/.test(q.q + q.options.join(''))));
+    if (c.quiz) assert.deepEqual(cleanExam(c.quiz), c.quiz); assert.ok(!(c.quiz || []).some(q => /\*/.test(q.q + q.options.join(''))));
   }
-  for (const c of [...CHL_COURSES, ...SML_COURSES, ...ADO_COURSES]) { const groups = [...new Set(c.quiz.map(q => q.g))]; assert.ok(c.quiz.length >= 80 && c.quiz.length <= 98); assert.equal(groups.length, c.handouts.length);
+  for (const c of [...CHL_COURSES, ...SML_COURSES, ...ADO_COURSES].filter(c => c.quiz)) { const groups = [...new Set(c.quiz.map(q => q.g))]; assert.ok(c.quiz.length >= 80 && c.quiz.length <= 98); assert.equal(groups.length, c.handouts.length);
   for (let i = 0; i < 20; i++) { const x = drawExam(c.quiz, 30, a => [...a].sort(() => Math.random() - 0.5)); assert.equal(x.length, 30); assert.equal(x.filter(q => q.s).length, 10); assert.ok(groups.every(g => x.filter(q => q.g === g).length >= 3)); } }
 });
 const right = () => {
@@ -73,7 +73,7 @@ test('the Advanced Diploma in Organizational Leadership grows from five courses 
   const ok = () => {
     const p = ap(), m = am(); assert.equal(p.duration, '21 days, 10 courses, 33 credit units'); assert.match(p.about, /CHL 231-240/); assert.match(p.about, /all 10 courses \(33 credit units\)/); for (const o of ADO_GROW.more) assert.ok((p.about + p.outcomes).includes(o));
     assert.deepEqual(m.map(x => x.title.slice(4, 7)), ['231', '232', '233', '234', '236', '237', '238', '239', '240', '235']); assert.deepEqual(m.map(x => x.credits), [3, 3, 3, 3, 3, 3, 3, 3, 3, 6]);
-    ADO_COURSES.forEach((c, i) => { assert.equal(m[i].title, c.title); assert.equal(all('SELECT 1 FROM handouts WHERE module_id=?', m[i].id).length, c.handouts.length); assert.equal(JSON.parse(m[i].quiz).length, c.quiz.length); assert.match(m[i].notes, /## The Course Assignment: /); });
+    ADO_COURSES.forEach((c, i) => { assert.equal(m[i].title, c.title); assert.equal(all('SELECT 1 FROM handouts WHERE module_id=?', m[i].id).length, c.handouts.length); if (c.quiz) assert.equal(JSON.parse(m[i].quiz).length, c.quiz.length); else assert.equal(m[i].quiz, ''); assert.match(m[i].notes, /## The Course Assignment: /); });
     assert.match(m[9].notes, /It has no quiz/); assert.equal(JSON.parse(p.lc_rules).per_day, 4);
   };
   ok(); const p = ap(), m = am();

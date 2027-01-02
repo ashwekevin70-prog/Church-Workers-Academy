@@ -42,7 +42,8 @@ wrap('course', async id => {
       return `<li><div class="row sp"><span>${esc(x.title)} ${st}</span>${btn}</div>${!x.opened && !x.can_open && x === next ? `<p class="small muted">${esc(myTime(x.why))}</p>` : ''}</li>`;
     }).join('')}</ol></div>`;
     if (l.reflect !== false) h += reflectionBox(m, c);
-    if (m.project) h += `<div class="card substep" style="margin:10px 0"><h4>Your practicum page</h4><p class="small">Write your Project Brief and send it to your supervisor for approval by Day 3. Keep your Practicum Log. Upload your recorded presentation.</p><p><a class="btn" href="#practicum/${c.id}">Open my practicum</a></p></div>`;
+    if (m.project && /^CHL 235 /.test(m.title)) h += `<div class="card substep" style="margin:10px 0"><h4>Your capstone page</h4><p class="small">Write your Proposal and send it to your Pastor by Day 2, then your Design Page and your Halfway Page. Keep your log. Upload your recording, and book your defence.</p><p><a class="btn" href="#practicum/${c.id}">Open my capstone</a></p></div>`;
+    else if (m.project) h += `<div class="card substep" style="margin:10px 0"><h4>Your practicum page</h4><p class="small">Write your Project Brief and send it to your supervisor for approval by Day 3. Keep your Practicum Log. Upload your recorded presentation.</p><p><a class="btn" href="#practicum/${c.id}">Open my practicum</a></p></div>`;
     const exam = box.querySelector('.card'); if (exam) exam.insertAdjacentHTML('beforebegin', h); else box.insertAdjacentHTML('afterbegin', h);
   }
 });
@@ -68,7 +69,7 @@ P.handout = async id => {
 function handoutHead(h) {
   const cfg = (window.CWA.cfg && window.CWA.cfg()) || {}, site = (cfg.site && cfg.site.name) || 'Church Workers Academy';
   const logo = cfg.has_logo ? `/api/brand/logo?v=${esc(cfg.brand_ver || 0)}` : '/logo.png';
-  return `<header class="hhead"><img src="${logo}" alt="" class="hlogo2"><div class="hband"><b>${esc(site.toUpperCase())}</b>${h.programme ? `<span>${esc(h.programme)}</span>` : ''}<span>${esc(h.module_title)}</span>${h.sessions ? `<span>Session ${h.session} of ${h.sessions}</span>` : ''}${h.number ? `<span>Handout ${h.number}</span>` : ''}<span>${esc(location.host || 'churchworkersacademy.com')}</span></div></header>`;
+  return `<header class="hhead"><img src="${logo}" alt="" class="hlogo2"><div class="hband"><b>${esc(site.toUpperCase())}</b>${h.programme ? `<span>${esc(h.programme)}</span>` : ''}<span>${esc(h.module_title)}</span>${h.sessions ? `<span>Session ${h.session} of ${h.sessions}</span>` : ''}${/^Capstone Guide/.test(h.title) ? `<span>${esc(h.title.split(':')[0])}</span>` : h.number ? `<span>Handout ${h.number}</span>` : ''}<span>${esc(location.host || 'churchworkersacademy.com')}</span></div></header>`;
 }
 function showHandout(h) {
   const secs = h.sections.map((s, i) => `<section class="card lcsec" id="sec${i + 1}"><p class="small muted">Section ${i + 1} of ${h.total_sections}</p>${md(window.CWA.airy ? window.CWA.airy(s.body) : s.body)}</section>`).join('');
@@ -213,7 +214,7 @@ P.pastor = async token => {
 // ================= staff: review lists, flags and settings =================
 P.lcadmin = async () => {
   const tab = S.tab || 'answers', st = S.st || 'pending', admin = U().role === 'admin';
-  const tabs = [['answers', 'Checkpoint answers'], ['responses', 'Daily responses'], ['reflections', 'Reflections'], ['written', 'Quiz written answers'], ['practicum', 'Practicum'], ['flags', 'Flags']].concat(admin ? [['settings', 'Settings']] : []);
+  const tabs = [['answers', 'Checkpoint answers'], ['responses', 'Daily responses'], ['reflections', 'Reflections'], ['written', 'Quiz written answers'], ['practicum', 'Projects'], ['flags', 'Flags']].concat(admin ? [['settings', 'Settings']] : []);
   const bar = `<div class="chips" style="margin-bottom:12px">${tabs.map(x => `<button class="${x[0] === tab ? 'on' : ''}" data-act="lctab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
   const stbar = counts => `<div class="chips" style="margin-bottom:12px">${[['pending', 'To review'], ['done', 'Done'], ['not_done', 'Not done']].map(x => `<button class="${x[0] === st ? 'on' : ''}" data-act="lcst" data-v="${x[0]}">${x[1]} (${(counts || {})[x[0]] || 0})</button>`).join('')}</div>`;
   const head = `<h1>Learning checks</h1>${bar}`;
@@ -237,9 +238,9 @@ P.lcadmin = async () => {
   }
   if (tab === 'practicum') {
     const r = await api('staff/practicum');
-    return view(head + `<p class="small muted">Each Advanced Diploma student's practicum: the Project Brief and the supervisor's answer, the Practicum Log, and the recorded presentation. The report and the sign-off are marked with the other assignments.</p>` + (r.items.map(x => { const a = ANS[x.answer]; return `<details class="card"><summary><b>${esc(x.name)}</b> <span class="small muted">${esc(x.student_no || '')}${x.day > 0 ? `, Day ${x.day}` : ''}</span> ${a ? `<span class="tag ${a[1]}">Brief: ${a[0]}</span>` : x.sent_at ? '<span class="tag amber">Brief with supervisor</span>' : '<span class="tag">No brief sent</span>'} <span class="tag">${plural(x.log.length, 'log line')}</span> ${x.video ? '<span class="tag green">Video in</span>' : ''}</summary>
-<h3>Project Brief</h3>${x.brief.title ? briefRead(x.lines, x.brief) : '<p class="muted small">Not written yet.</p>'}<p class="small"><b>Supervisor:</b> ${esc(x.supervisor.name || 'not named')}${x.supervisor.role ? ', ' + esc(x.supervisor.role) : ''}${x.supervisor.email ? ', ' + esc(x.supervisor.email) : ''}</p>${x.answer ? `<p class="small"><b>${esc(x.answer_name)}</b>, ${fdate(x.answer_at)}: ${esc(x.answer_word)}. <span style="white-space:pre-wrap">${esc(x.answer_note)}</span>${x.answer_hold ? ` <b>Not to touch:</b> ${esc(x.answer_hold)}` : ''}</p>` : ''}${admin && x.brief.title && !x.approved ? `<p><button class="btn alt sm" data-act="pstaffok" data-id="${x.enrollment_id}">Record the supervisor's approval</button></p>` : ''}
-<h3>Practicum Log</h3>${logRead(x.log)}<h3>Recorded presentation</h3>${x.video ? `<video controls playsinline preload="none" src="${x.video.url}" style="width:100%;max-height:360px;background:#000;border-radius:6px"></video><p class="small muted">Uploaded ${fdate(x.video.at)}, ${mb(x.video.size)}.</p>` : '<p class="muted small">Not uploaded yet.</p>'}</details>`; }).join('') || '<p class="muted">No students in the practicum yet.</p>'));
+    return view(head + `<p class="small muted">Each Advanced Diploma student's practicum or capstone: the page the Pastor or supervisor approved, the log, and the recording. The report and the sign-off are marked with the other assignments.</p>` + (r.items.map(x => { const a = ANS[x.answer]; const cap = x.kind === 'capstone', has = cap ? x.brief.problem : x.brief.title; return `<details class="card"><summary><b>${esc(x.name)}</b> <span class="small muted">${esc(x.student_no || '')}${x.day > 0 ? `, Day ${x.day}` : ''}</span> ${a ? `<span class="tag ${a[1]}">Brief: ${a[0]}</span>` : x.sent_at ? '<span class="tag amber">Brief with supervisor</span>' : '<span class="tag">No brief sent</span>'} <span class="tag">${plural(x.log.length, 'log line')}</span> ${x.video ? '<span class="tag green">Video in</span>' : ''}</summary>
+<p class="small muted">${esc(x.course)}</p><h3>${cap ? 'Proposal' : 'Project Brief'}</h3>${has ? briefRead(x.lines, x.brief) : '<p class="muted small">Not written yet.</p>'}<p class="small"><b>${cap ? 'Pastor, or the leader named' : 'Supervisor'}:</b> ${esc(x.supervisor.name || 'not named')}${x.supervisor.role ? ', ' + esc(x.supervisor.role) : ''}${x.supervisor.email ? ', ' + esc(x.supervisor.email) : ''}</p>${x.answer ? `<p class="small"><b>${esc(x.answer_name)}</b>, ${fdate(x.answer_at)}: ${esc(x.answer_word)}. <span style="white-space:pre-wrap">${esc(x.answer_note)}</span>${x.answer_hold ? ` <b>Not to touch:</b> ${esc(x.answer_hold)}` : ''}</p>` : ''}${admin && has && !x.approved ? `<p><button class="btn alt sm" data-act="pstaffok" data-id="${x.enrollment_id}">Record the supervisor's approval</button></p>` : ''}
+${cap ? ['design', 'halfway'].map(k => x.papers[k].pages.map((g, i) => `<h3>${esc(x.papers[k].title)}${i ? ` ${i + 1}` : ''}</h3>${briefRead(x.papers[k].lines, {...g.v, measures: g.measures || []})}${capAns(g) || (admin && i === x.papers[k].pages.length - 1 ? `<p><button class="btn alt sm" data-act="pstaffok" data-id="${x.enrollment_id}" data-paper="${k}">Record the Pastor's approval</button></p>` : '')}`).join('')).join('') + `<h3>One Table, Nine Questions</h3>${briefRead(x.table.lines, {...x.table.v, measures: []})}` : ''}<h3>${cap ? 'Implementation' : 'Practicum'} Log</h3>${logRead(x.log, x.kind)}${cap ? `<h3>The defence</h3>${x.booking.sent ? briefRead(x.booking.lines, {...x.booking.v, measures: []}) : '<p class="muted small">Not booked yet.</p>'}<p class="small">${x.booking.set ? `<b>Time agreed:</b> ${esc(x.booking.set)} ` : ''}<button class="btn alt sm" data-act="pdefence" data-id="${x.enrollment_id}" data-v="${esc(x.booking.set)}">${x.booking.set ? 'Change the time' : 'Set the time'}</button></p>` : ''}<h3>Recorded presentation</h3>${x.video ? `${recPlay(x.video, 'none')}<p class="small muted">Uploaded ${fdate(x.video.at)}, ${mb(x.video.size)}.</p>` : '<p class="muted small">Not uploaded yet.</p>'}</details>`; }).join('') || '<p class="muted">No students in a practicum or capstone yet.</p>'));
   }
   if (tab === 'flags') {
     const r = await api('staff/lc/flags');
@@ -333,12 +334,14 @@ A.lccpdel = async t => { if (!confirm('Delete this checkpoint? Students\u2019 an
 F.lcmodset = async (d, f) => { await api('staff/lc/modules/' + f.dataset.id, 'PUT', {quiz_draw: +d.quiz_draw || 0, quiz_minutes: +d.quiz_minutes || 0, reflect_prompt: d.reflect_prompt}); toast('Saved.'); };
 // ================= the practicum (CWS 137): the brief, the supervisor's answer, the log and the presentation =================
 const ANS = {approved: ['Approved', 'green'], changes: ['Approved with changes', 'green'], no: ['Not this one', 'red']};
-const briefRead = (lines, b) => `<dl class="brief">${lines.map(([k, label]) => b[k] ? `<dt><b>${esc(label)}</b></dt><dd style="white-space:pre-wrap;margin:0 0 12px">${esc(b[k])}</dd>` : '').join('')}</dl>${b.measures.some(m => m.m) ? table(['Measure', 'Before', 'Target'], b.measures.filter(m => m.m).map(m => [esc(m.m), esc(m.before), esc(m.target)])) : ''}`;
-const logRead = log => log.length ? table(['Day', 'What was done', 'Who (by number)', 'What I learned'], log.map(x => [`Day ${x.day}${x.late ? '<br><span class="tag amber">Written later</span>' : ''}`, esc(x.done), esc(x.who), esc(x.learned)])) : '<p class="muted small">No lines yet.</p>';
+const measRead = a => { const x = a[0] || {}, mid = 'how' in x ? 'how' : 'now' in x ? 'now' : '', rows = a.filter(m => m.m); return rows.length ? table(['Measure', 'Before'].concat(mid === 'now' ? ['Now'] : [], ['Target'], mid === 'how' ? ['How we count, and who'] : []), rows.map(m => [esc(m.m), esc(m.before)].concat(mid === 'now' ? [esc(m.now)] : [], [esc(m.target)], mid === 'how' ? [esc(m.how)] : []))) : ''; };
+const briefRead = (lines, b) => `<dl class="brief">${lines.map(([k, label]) => b[k] ? `<dt><b>${esc(label)}</b></dt><dd style="white-space:pre-wrap;margin:0 0 12px">${esc(b[k])}</dd>` : '').join('')}</dl>${b.measures.some(m => m.m) ? measRead(b.measures) : ''}`;
+const logRead = (log, kind) => log.length ? table(kind === 'capstone' ? ['Day', 'What we did, or what happened', 'What we saw, or what somebody said', 'What follows from it'] : ['Day', 'What was done', 'Who (by number)', 'What I learned'], log.map(x => [`Day ${x.day}${x.late ? '<br><span class="tag amber">Written later</span>' : ''}`, esc(x.done), esc(x.who), esc(x.learned)])) : '<p class="muted small">No lines yet.</p>';
 const mb = n => n >= 1048576 ? `${Math.round(n / 1048576)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
 P.practicum = async id => {
   if (!U()) return go('login');
   const r = await api('practicum/' + Number(id)), b = r.brief, a = ANS[r.answer];
+  if (r.kind === 'capstone') return view(capstonePage(r));
   const status = a ? `<span class="tag ${a[1]}">${a[0]}</span>` : r.sent_at ? '<span class="tag amber">With your supervisor</span>' : '<span class="tag">Not sent yet</span>';
   let h = `<p class="small"><a href="#course/${r.enrollment_id}">Back to my programme</a></p><h1>My practicum</h1><p class="lede">${esc(r.course || r.title)}${r.day > 0 ? `. Today is Day ${r.day} of your intake.` : ''}</p>`;
   // 1. the brief
@@ -369,6 +372,61 @@ ${fld('sup_name', "Supervisor's name", {val: r.supervisor.name})}${fld('sup_role
   h += `</div><p class="small muted">Your Practicum Report (Form 5), Progress Reports and your supervisor's sign-off (Form 7) are handed in on your programme page, under CWS 137.</p>`;
   view(h);
 };
+// ----- the capstone (CHL 235): the same page with its own forms -----
+const capAns = g => g.answer ? `<div class="note"><b>${esc(g.name || g.answer_name)}</b> answered on ${fdate(g.at || g.answer_at)}: <b>${esc(g.answer_word)}</b>.${g.note || g.answer_note ? `<br><span style="white-space:pre-wrap">${esc(g.note || g.answer_note)}</span>` : ''}${g.hold || g.answer_hold ? `<br><b>Leave alone, or wait for my yes:</b> <span style="white-space:pre-wrap">${esc(g.hold || g.answer_hold)}</span>` : ''}</div>` : '';
+const capTag = g => ANS[g.answer] ? `<span class="tag ${ANS[g.answer][1]}">${ANS[g.answer][0]}</span>` : g.sent_at ? '<span class="tag amber">With your Pastor</span>' : '<span class="tag">Not sent yet</span>';
+const capLines = (lines, b) => lines.map(([k, label, must]) => fld(k, label, {area: 1, rows: 3, val: b[k], req: must})).join('');
+const capMeas = (a, mid, label) => a.map((m, i) => `<fieldset style="border:0;padding:0;margin:0 0 10px"><legend class="small"><b>Measure ${i + 1}${i ? ' (if there is one)' : ''}</b></legend>${fld('m' + i, 'What is counted', {val: m.m})}<div class="grid2">${fld('b' + i, 'Before', {val: m.before})}${mid === 'now' ? fld('x' + i, label, {val: m.now}) : ''}${fld('t' + i, mid === 'now' ? 'Target' : 'By Day 19', {val: m.target})}${mid === 'how' ? fld('x' + i, label, {val: m.how}) : ''}</div></fieldset>`).join('');
+const capRead = f => { const v = {}; for (const el of f.elements) if (el.name && !/^(m|b|t|x)\d$|^sup_/.test(el.name)) v[el.name] = el.value; const mid = f.dataset.mid, g = n => f.elements[n] ? f.elements[n].value : ''; return {v, measures: mid ? [0, 1, 2].map(i => ({m: g('m' + i), before: g('b' + i), target: g('t' + i), [mid]: g('x' + i)})) : undefined}; };
+const capIds = (html, k) => html.replace(/ (id|for)="f_/g, ` $1="${k}_`); // three forms on one page: each field keeps its own label
+function capstonePage(r) {
+  const id = r.enrollment_id, live = r.status === 'active', b = r.brief;
+  let h = `<p class="small"><a href="#course/${id}">Back to my programme</a></p><h1>My capstone</h1><p class="lede">${esc(r.course || r.title)}${r.day > 0 ? `. Today is Day ${r.day} of your intake.` : ''}</p><p class="small muted">Write offices and numbers, and never a name. Nothing about a child, an illness, or what anybody gives, owes or earns. Abuse, a crime or danger does not belong here: it goes the same day to your Pastor and the safeguarding lead, and to the authorities where somebody is in danger.</p>`;
+  h += `<div class="card"><div class="row sp"><h2 style="margin:0">1. Proposal</h2>${capTag({answer: r.answer, sent_at: r.sent_at})}</div><p class="small muted">Form 1. One page, approved by your Pastor by Day 2. Capstone Guide 1 teaches each line.</p>${capAns(r)}`;
+  if (r.can_edit && live) h += `<form data-form="capprop" data-id="${id}" data-mid="how">${capLines(r.lines, b)}<h3>Your measures</h3><p class="small muted">Up to three. The first is needed.</p>${capMeas(b.measures, 'how', 'How we count, and who')}
+<p class="row"><button type="button" class="btn alt" data-act="capsave">Save my proposal</button></p><h3>Send it to your Pastor</h3><p class="small muted">Your Pastor, or the leader your Pastor names, reads it on a private page and answers there. They do not need an account. If you are the senior Pastor, name somebody over you in the Lord, or a member of your board, as a witness. Nobody answers for another person.</p>
+${fld('sup_name', 'Their name', {val: r.supervisor.name})}${fld('sup_role', 'Their office, and who named them', {val: r.supervisor.role})}${fld('sup_email', 'Their email address (leave it empty to send them the link yourself)', {val: r.supervisor.email, type: 'email'})}<p class="row"><button class="btn cta">${r.sent_at ? 'Save and send it again' : 'Save and send to my Pastor'}</button></p></form>`;
+  else h += briefRead(r.lines, b);
+  if (r.link && r.sent_at) h += `<p class="small"><b>Your Pastor's private link</b> (the same link for all three pages):<br><span style="word-break:break-all">${esc(r.link)}</span><br><button class="btn alt sm" data-act="pcopy" data-v="${esc(r.link)}">Copy the link</button> Send it by WhatsApp or text if they do not use email.</p>`;
+  h += '</div>';
+  const paper = (k, n, hint) => {
+    const P0 = r.papers[k], pages = P0.pages, last = pages[pages.length - 1]; let o = `<div class="card"><div class="row sp"><h2 style="margin:0">${n}. ${esc(P0.title)}</h2>${last ? capTag(last) : ''}</div><p class="small muted">${hint}</p>`;
+    pages.forEach((g, i) => { if (g.can_edit && i === pages.length - 1 && live) return; o += `${pages.length > 1 ? `<h3>Page ${i + 1}</h3>` : ''}${capAns(g)}<details><summary class="small">Read the page</summary>${briefRead(P0.lines, {...g.v, measures: g.measures || []})}</details>`; });
+    const form = (v, m, fresh) => `<form data-form="cappaper" data-id="${id}" data-k="${k}" ${P0.measures ? 'data-mid="now"' : ''} ${fresh ? 'data-fresh="1"' : ''}>${capLines(P0.lines, v)}${P0.measures ? `<h3>2. The measures</h3>${capMeas(m, 'now', 'Now')}` : ''}<p class="row"><button type="button" class="btn alt" data-act="capsave">Save</button><button class="btn cta">Save and send to my Pastor</button></p></form>`;
+    if (!live) return o + '</div>'; if (!r.approved) return o + '<p class="small">This page opens when your Pastor has approved your proposal.</p></div>';
+    const start = b.measures.map(m => ({m: m.m, before: m.before, now: '', target: m.target}));
+    if (!last) o += capIds(form({}, start, 0), k); else if (last.can_edit) o += capAns(last) + capIds(form(last.v, last.measures, 0), k);
+    if (last && last.answer && last.answer !== 'no') o += `<details><summary class="small"><b>Begin a new page</b>, if something has to change again</summary>${capIds(form({}, last.measures || start, 1), k + '2')}</details>`;
+    return o + '</div>';
+  };
+  h += paper('design', 2, 'Form 2. Decided by your Pastor by Day 8. Nothing is tried before your Pastor says yes. Capstone Guide 2 shows one filled in.');
+  h += `<div class="card"><h2 style="margin-top:0">3. One Table, Nine Questions</h2><p class="small muted">Begun on Day 7, and added to each time a course opens. For each course write one of three: <b>carries</b>, <b>gives counsel</b>, or <b>not here, because ...</b> An honest "not here" counts as much as a tool that you used.</p>${live ? `<form data-form="captable" data-id="${id}">${r.table.lines.map(([k, l]) => fld(k, l, {area: 1, rows: 2, val: r.table.v[k]})).join('')}<p><button class="btn">Save my table</button></p></form>` : briefRead(r.table.lines, {...r.table.v, measures: []})}</div>`;
+  h += `<div class="card"><h2 style="margin-top:0">4. Implementation Log</h2><p class="small muted">Form 3. Days 1 to 19, on the same evening. First what happened, and then what it means. A line about an earlier day is marked "Written later", and that is honest. A line cannot be changed once it is saved.</p>${logRead(r.log, 'capstone')}${live ? `<form data-form="plog" data-id="${id}"><h3>Add a line</h3>${fld('day', 'Day of your intake', {type: 'number', val: r.day > 0 ? Math.min(r.day, 26) : 1})}${fld('done', 'What we did, or what happened', {area: 1, rows: 3, req: 1})}${fld('who', 'What we saw, or what somebody said', {area: 1, rows: 3})}${fld('learned', 'What follows from it', {area: 1, rows: 3})}<p><button class="btn">Add this line</button></p></form>` : ''}</div>`;
+  h += paper('halfway', 5, 'Form 4. Decided by your Pastor by Day 14. Use it again on any later day on which something has to be changed. Capstone Guide 3 shows one filled in.');
+  h += `<div class="card"><h2 style="margin-top:0">6. Recording</h2><p class="small muted">12 to 15 minutes, in your own voice, by Day 20 (by the evening of Day 19 if you wish to be questioned on Day 20). Only the voice is allowed too: say so in the first sentence. No other people in the picture or the sound. It is kept for marking only, and is deleted once your diploma is issued. If you do not receive the diploma, it is deleted when your intake, and any deferral or appeal, has closed.</p>${r.video ? `${recPlay(r.video, 'metadata')}<p class="small muted">Uploaded ${fdate(r.video.at)}, ${mb(r.video.size)}. It has been handed in for marking.</p>` : ''}${live ? `<p><label for="pvideo"><b>${r.video ? 'Upload a new recording in its place' : 'Choose your recording'}</b></label><input type="file" id="pvideo" accept="video/*,audio/*" data-id="${id}" data-max="${r.max_mb}" data-chunk="${r.chunk}"></p><p class="small muted">A video (MP4 or MOV) or sound only (M4A, MP3, OGG or WAV), up to ${r.max_mb} MB. Keep this page open until the upload is finished.</p><p id="pvbar" class="small muted" role="status" hidden></p><p><button class="btn" data-act="pvsend">Upload my recording</button></p>` : ''}</div>`;
+  const k = r.booking;
+  h += `<div class="card"><h2 style="margin-top:0">7. Book your defence</h2><p class="small muted">Form 8. By the evening of Day 18, if you can. You may change it once. The telephone numbers serve for this one call, are seen only by the Academy, and are removed afterwards.</p>${k.set ? `<div class="note"><b>Your defence:</b> <span style="white-space:pre-wrap">${esc(k.set)}</span></div>` : ''}${k.sent ? `<p class="small">Sent ${fdate(k.at)}.${k.set ? '' : ' The Academy will write to you with the time.'}</p>` : ''}${live && k.sent < 2 ? `<form data-form="capbook" data-id="${id}">${k.lines.map(([n, l, must]) => fld(n, l, {area: n === 'times' || n === 'help' ? 1 : 0, rows: 3, val: k.v[n], req: must})).join('')}${chk('ready', 'I have read the nine kinds of question, and know that number 5 and number 8 always come', false, 1)}<p><button class="btn cta">${k.sent ? 'Change my booking' : 'Book my defence'}</button></p></form>` : briefRead(k.lines, {...k.v, measures: []})}</div>`;
+  return h + `<p class="small muted">Your report (Form 5) with Form 6 behind it, and your Pastor's Sign-off (Form 7), are handed in on your programme page, under CHL 235.</p>`;
+}
+const recPlay = (x, pre) => x.sound ? `<audio controls preload="${pre}" src="${x.url}" style="width:100%"></audio>` : `<video controls playsinline preload="${pre}" src="${x.url}" style="width:100%;max-height:360px;background:#000;border-radius:6px"></video>`;
+// what is written in the page's other forms is saved before the page is drawn again
+const capKeep = async me => { for (const f of document.querySelectorAll('form[data-form=capprop],form[data-form=cappaper],form[data-form=captable]')) { if (f === me || f.dataset.fresh || ![...f.elements].some(el => el.name && el.defaultValue !== undefined && el.value !== el.defaultValue)) continue; try { await (f.dataset.form === 'captable' ? capTable(f) : capPut(f)); } catch {} } };
+const capTable = f => api(`practicum/${f.dataset.id}/paper/table`, 'PUT', {v: capRead(f).v});
+const capPut = f => { const o = capRead(f); return f.dataset.form === 'capprop' ? api('practicum/' + f.dataset.id, 'PUT', {brief: {...o.v, measures: o.measures}}) : api(`practicum/${f.dataset.id}/paper/${f.dataset.k}`, 'PUT', {...o, fresh: f.dataset.fresh === '1'}); };
+A.capsave = async t => { const f = t.closest('form'); await capPut(f); toast('Saved.'); if (f.dataset.fresh) await capKeep(f), P.practicum(f.dataset.id); };
+F.capprop = async (d, f) => {
+  const id = f.dataset.id; await capPut(f); await capKeep(f); if (!String(d.sup_name || '').trim()) throw new Error("Your proposal is saved. Write your Pastor's name to send it.");
+  if (!confirm('Send this proposal to your Pastor now? You cannot change it until they answer.')) return;
+  const r = await api('practicum/' + id + '/send', 'POST', {name: d.sup_name, role: d.sup_role, email: d.sup_email});
+  toast(r.supervisor.email ? 'Sent. Your Pastor has an email with the link.' : 'Saved. Now send your Pastor the private link on this page.'); P.practicum(id);
+};
+F.cappaper = async (d, f) => {
+  const id = f.dataset.id; await capPut(f); delete f.dataset.fresh; await capKeep(f);
+  if (!confirm('Send this page to your Pastor now? You cannot change it until they answer.')) return P.practicum(id);
+  const r = await api(`practicum/${id}/paper/${f.dataset.k}`, 'POST', {}); toast(r.supervisor.email ? 'Sent. Your Pastor has an email with the link.' : 'Saved. Now send your Pastor the private link on this page.'); P.practicum(id);
+};
+F.captable = async (d, f) => { await capTable(f); toast('Your table is saved.'); };
+F.capbook = async (d, f) => { await api(`practicum/${f.dataset.id}/paper/booking`, 'POST', {v: capRead(f).v}); await capKeep(f); toast('Your booking is sent.'); P.practicum(f.dataset.id); };
 const briefOf = f => { const brief = {measures: [0, 1, 2].map(i => ({m: f.elements['m' + i].value, before: f.elements['b' + i].value, target: f.elements['t' + i].value}))}; for (const el of f.elements) if (el.name && !/^(m|b|t)\d$|^sup_/.test(el.name)) brief[el.name] = el.value; return brief; };
 A.pbsave = async t => { const f = t.closest('form'); await api('practicum/' + f.dataset.id, 'PUT', {brief: briefOf(f)}); toast('Your brief is saved.'); };
 F.pbrief = async (d, f) => {
@@ -378,7 +436,7 @@ F.pbrief = async (d, f) => {
   const r = await api('practicum/' + id + '/send', 'POST', {name: d.sup_name, role: d.sup_role, email: d.sup_email});
   toast(r.supervisor.email ? 'Sent. Your supervisor has an email with the link.' : 'Saved. Now send your supervisor the private link on this page.'); P.practicum(id);
 };
-F.plog = async (d, f) => { await api('practicum/' + f.dataset.id + '/log', 'POST', {day: +d.day, done: d.done, who: d.who, learned: d.learned}); toast('Added to your log.'); P.practicum(f.dataset.id); };
+F.plog = async (d, f) => { await api('practicum/' + f.dataset.id + '/log', 'POST', {day: +d.day, done: d.done, who: d.who, learned: d.learned}); await capKeep(f); toast('Added to your log.'); P.practicum(f.dataset.id); };
 A.pcopy = async t => { try { await navigator.clipboard.writeText(t.dataset.v); toast('Link copied.'); } catch { toast('Press and hold the link to copy it.', true); } };
 A.pvsend = async t => {
   const inp = $('#pvideo'), file = inp && inp.files[0], bar = $('#pvbar'); if (!file) return toast('Choose your video first', true);
@@ -397,12 +455,19 @@ A.pvsend = async t => {
       }
       bar.textContent = `Uploading: ${Math.round((i + 1) / parts * 100)}%`;
     }
-    toast('Your presentation is uploaded and handed in.'); P.practicum(id);
+    await capKeep(); toast('Your recording is uploaded and handed in.'); P.practicum(id);
   } catch (x) { t.disabled = false; bar.hidden = true; toast(x.message || 'The upload failed. Please try again.', true); }
 };
 // the supervisor's page, by private link: no account is needed
 P.brief = async key => {
   const r = await api('practicum-brief/' + encodeURIComponent(key));
+  if (r.kind === 'capstone') {
+    const form = (paper, hold) => `<form data-form="pbanswer" data-key="${esc(key)}" ${paper ? `data-paper="${paper}"` : ''}><h3>Your answer</h3><label class="chk"><input type="radio" name="answer" value="approved" required> <span>Approved</span></label><label class="chk"><input type="radio" name="answer" value="changes"> <span>Approved with these changes</span></label><label class="chk"><input type="radio" name="answer" value="no"> <span>${paper ? 'Not yet, or not this' : 'Not this one'}</span></label>${fld('note', paper ? 'What may be tried or changed and from which day, what you have changed, and what is told to the Church, by whom' : 'The changes or the reason. Also, if you wish: with whom the student may speak, and who walks with them', {area: 1, rows: 4})}${fld('hold', hold, {area: 1, rows: 2})}${fld('name', 'Your name and office', {req: 1, val: r.supervisor || ''})}<p><button class="btn cta">Send my answer</button></p></form>`;
+    const sent = r.papers.filter(p => p.pages.length).reverse();
+    return view(`<h1>A capstone in your Church</h1><p class="lede">${esc(r.student)}${r.church ? ', ' + esc(r.church) : ''}</p><p>${esc(r.student)} is studying <b>${esc(r.title)}</b> at Church Workers Academy, and works for 21 days on one real problem in your Church. You decide what is looked at, what is tried and what is told. Your no, or your "wait", costs the student no mark. No names of people stand on these pages. If you see one, ask the student to take it out.</p>
+${sent.map(p => { const g = p.pages[p.pages.length - 1]; return `<div class="card"><h2 style="margin-top:0">${esc(p.title)}</h2>${briefRead(p.lines, {...g.v, measures: g.measures || []})}${capAns(g)}${g.answer === 'approved' ? '' : capIds(form(p.key, 'What has to wait for your yes'), p.key)}</div>`; }).join('')}
+<div class="card"><h2 style="margin-top:0">Proposal</h2>${briefRead(r.lines, r.brief)}${r.answer === 'approved' ? `<div class="note">This proposal was approved on ${fdate(r.answer_at)}. Thank you, and God bless you.</div>` : `${r.answer ? `<div class="note">Your last answer was: <b>${esc(r.answer_word)}</b>. You may answer again.</div>` : ''}${sent.length ? '' : form('', 'What you ask the student to leave alone')}`}</div><p class="small muted">Only you should answer on this page. The Academy records each answer with its date.</p>`);
+  }
   view(`<h1>Practicum project brief</h1><p class="lede">${esc(r.student)}${r.church ? ', ' + esc(r.church) : ''}</p><p>${esc(r.student)} is studying <b>${esc(r.title)}</b> at Church Workers Academy and has named you as the supervisor of their practicum: one real project in their own department, led over about three weeks. Please read the brief and give your answer. The student is marked on seeing a real need, planning with care, leading people well and telling the truth about the result, not on the size of the project.</p>
 <div class="card">${briefRead(r.lines, r.brief)}</div>
 ${r.answer === 'approved' ? `<div class="note">This brief was approved on ${fdate(r.answer_at)}. Thank you, and God bless you.</div>` : `${r.answer ? `<div class="note">Your last answer was: <b>${esc(r.answer_word)}</b>. The student may have changed the brief since. You may answer again.</div>` : ''}<form class="card" data-form="pbanswer" data-key="${esc(key)}"><h2 style="margin-top:0">Your answer</h2>
@@ -411,11 +476,13 @@ ${fld('note', 'The changes, or the reason (or a word to the student)', {area: 1,
 };
 F.pbanswer = async (d, f) => {
   if (!d.answer) throw new Error('Choose your answer');
-  const r = await api('practicum-brief/' + encodeURIComponent(f.dataset.key), 'POST', {answer: d.answer, note: d.note, hold: d.hold, name: d.name});
+  const r = await api('practicum-brief/' + encodeURIComponent(f.dataset.key), 'POST', {answer: d.answer, note: d.note, hold: d.hold, name: d.name, paper: f.dataset.paper});
+  if (r.paper) return view('<div class="card"><h1>Thank you</h1><p>Your answer is recorded and the Academy has told the student. God bless you and your Church.</p></div>');
   view(`<div class="card"><h1>Thank you</h1><p>${r.answer === 'no' ? 'The Academy has told the student, who will sit with you and choose again.' : 'Your answer is recorded and the Academy has told the student. Near the end of the project the student will ask you for a sign-off conversation of about thirty minutes.'} God bless you and your Church.</p></div>`);
 };
+A.pdefence = async t => { const when = prompt('The day, the time with its time zone, and how you will meet. The student receives these words by email.', t.dataset.v || ''); if (!when) return; await api(`staff/practicum/${t.dataset.id}/defence`, 'POST', {when}); toast('Saved. The student has been told.'); render(); };
 A.pstaffok = async t => {
   const name = prompt("The supervisor's name and role"); if (!name) return; const note = prompt('How did they approve it? For example: By phone on 3 March'); if (!note) return;
-  await api(`staff/practicum/${t.dataset.id}/approve`, 'POST', {name, note}); toast('Recorded.'); render();
+  await api(`staff/practicum/${t.dataset.id}/approve`, 'POST', {name, note, paper: t.dataset.paper}); toast('Recorded.'); render();
 };
 })();

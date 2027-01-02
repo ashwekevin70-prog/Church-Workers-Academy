@@ -363,5 +363,19 @@
    "CHL 237",
    "CHL 238"
   ]
- }
+ },
+  "drive_2027_01_02h": {
+    "site": [
+      [
+        "examination-policy",
+        "CWS 137 Ministry Practicum has no quiz. It is marked on the practicum report (60 percent), the recorded presentation (25 percent) and the supervisor's sign-off (15 percent).",
+        "CWS 137 Ministry Practicum has no quiz. It is marked on the practicum report (60 percent), the recorded presentation (25 percent) and the supervisor's sign-off (15 percent).\n\nCHL 235 Organizational Leadership Capstone has no quiz. It is marked on the capstone report (60 percent), and on the defence with the Pastor's sign-off (40 percent)."
+      ],
+      [
+        "assessment-grading-policy",
+        "Lecturers mark them online and give feedback.",
+        "Lecturers mark them online and give feedback. CWS 137 Ministry Practicum and CHL 235 Organizational Leadership Capstone have no exam: their parts carry all 100 marks, as the Examination Policy says."
+      ]
+    ]
+  }
 }
