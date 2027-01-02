@@ -1,0 +1,568 @@
+# EXL 420 quiz bank, from the Google Doc "CWA EXL 420 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 54
+@scenarios: 2
+@take: 5
+
+1 A What does Paul name last, after the shipwrecks and the robbers, as that which comes upon him daily (2 Corinthians 11:28)?
+A "The care of all the churches"
+B "The perils in the wilderness"
+C "The want of food and raiment"
+D "The envy of false brethren"
+
+2 C Why did Paul want to go back to the towns in which he had preached (Acts 15:36)?
+A To gather the collection for the saints in Jerusalem
+B To find out which towns had the largest Churches
+C To visit the brethren again and see how they do
+D To put new men in the place of those who led there
+
+3 D For what had Paul left Titus in Crete (Titus 1:5)?
+A To close the weak Churches, and to send their people to the strong ones
+B To preach in the largest city, and to leave the villages to the next one
+C To wait there for Paul, and to begin nothing until he had come himself
+D To set in order the things that were wanting, and to ordain elders in every city
+
+4 B What did Aaron carry on his shoulders and on his heart into the holy place?
+A The number of all the men of war
+B The names of the children of Israel
+C The law on two small tables of stone
+D The gifts that the tribes had sent
+
+5 C Who leads the single Church in a fellowship of independent Churches?
+A A Pastor whom the chairman of the fellowship puts in
+B A council of Pastors who take turns from year to year
+C Her own senior Pastor, whom God has set over her
+D The General Overseer, through the Pastor in that place
+
+6 B What holds for the one who stands at the top of a network?
+A He answers to God alone, and nobody on earth has the right to ask him anything
+B He has somebody over him, and the same rules hold for him as for the others
+C He answers to the largest branches, because they carry the most of the costs
+D He answers to nobody until something has gone wrong and has become public
+
+7 B What does the handout say about Samuel's yearly round (1 Samuel 7:16-17)?
+A He went round, and never came home again, because the work left him no time
+B He went round, and he came home again, for there was his house and his altar
+C He stayed at home, and the elders of the towns had to come round to him
+D He sent his sons round in his place, and they judged better than he did
+
+8 A True or false: In the handout the mother Church needs a shepherd of her own as the network grows, because her senior Pastor is often away.
+A True
+B False
+
+9 B True or false: The handout gives a fixed number of Churches that one man can carry, and it is taken from Scripture.
+A True
+B False
+
+10 A True or false: On a whole-day visit Pastor Sokari lets the Pastor of the house preach, and sits in the second row himself.
+A True
+B False
+
+11 D* A branch Pastor rings you up about a leaking roof, a drummer who has walked out and the time of the service. You know all three answers. What helps him most?
+A You give him all three answers quickly, so that he can go on working
+B You tell him that a good Pastor does not ring up about such things
+C You send somebody from the office who settles all of it for him
+D You ask him, "What would you do?", and wait until he has answered
+
+12 C* Forty members of a branch write to you that their Pastor is cold and cannot preach. They ask you not to tell him about the letter. What do you do?
+A You move him at the end of the month, since so many people cannot all of them be wrong
+B You keep the letter secret from him, and have somebody listen to his sermons for a time
+C You write back that you will tell him what it is about, and you go there for a whole day
+D You send the letter back, because members have no right to write about their own Pastor
+
+13 A* An independent Pastor with ten Churches wants to "come under you" with all ten, on Sunday week, with a great service. What is wise?
+A You rejoice with him, and take your time: what do the ten want, what do they believe, and why now?
+B You hold the service as he suggests, and go through the difficult questions with him afterwards
+C You refuse at once, because somebody who comes from outside always brings his old trouble along
+D You take in the five largest of them, and leave the others to him until they have grown stronger
+
+14 B* You have put an overseer in between for seven houses. One of their Pastors rings you up, because the overseer has refused him something. What do you do?
+A You grant it to him, because you stand higher, and you do not trouble the overseer with it
+B You listen, and then you send him back to the overseer, or you speak with both of them together
+C You grant it to him, and ask him to keep it from the overseer for the sake of the peace
+D You hang up, because a Pastor who goes past his overseer does not deserve any answer
+
+15 C* An old woman in the mother Church says to you, "It's so nice that you're visiting us." What does she bring to light?
+A That she has become forgetful, and that somebody ought to remind her who her own Pastor is
+B That the mother Church has become too comfortable, and should give more to the branches
+C That nobody knows who her shepherd is on a Tuesday, and that it has to be settled and said aloud
+D That you ought to give up all your journeys, because a Pastor belongs in his own Church
+
+16 A* You have been with a branch Pastor for a whole day. All was well. In the car your wife says, "She asked me whether one can die of being tired." What do you do?
+A You turn round and go back today, and ask about nothing but her
+B You write it down for the next visit, which is in six months
+C You ring him up tomorrow and tell him to look after her better
+D You ask your wife to send her a card with a word of comfort
+
+@group: Handout 55
+@scenarios: 1
+@take: 5
+
+17 A Whom or what did Paul send to Corinth, so that they would remember his ways in Christ (1 Corinthians 4:17)?
+A Timothy, his beloved son and faithful in the Lord
+B A book of rules that every Church had to copy out
+C Two elders who were to govern in the Pastor's place
+D A list of the customs of the Churches in Judaea
+
+18 A God is not the author of confusion, writes Paul, "but of ..." (1 Corinthians 14:33). Which word follows?
+A Peace
+B Order
+C Unity
+D Power
+
+19 D Over what two things does Paul rejoice when he thinks of the Colossians from far away (Colossians 2:5)?
+A Their number, and the size of the gifts that they had sent
+B Their wisdom, and the good name that they had in the city
+C Their songs, and the long prayers of those who led there
+D Their order, and the stedfastness of their faith in Christ
+
+20 A Which of the six books does the handout compare to the keel of a boat?
+A The Charter of the network
+B The Multi-Branch Playbook
+C The Departmental Handbook
+D The Book of Procedures
+
+21 A Who looks after each of the six books on the river?
+A One keeper for each book, and the name stands on the front
+B All ten Pastors together, so that nobody is left out
+C The General Overseer alone, for all six of the books
+D Whoever happens to need the book and finds a mistake
+
+22 A What is the most useful rule that they learned when two books disagreed?
+A Each thing stands in one place only, and everywhere else there is an arrow to it
+B Each thing stands in all the books, so that everybody is sure to come across it
+C Each thing is decided afresh, whenever somebody happens to ask about it again
+D Each thing that is in dispute is struck out of all the books until it is forgotten
+
+23 A What does the charter of the houses on the river say about a house that wants to leave?
+A She is heard for three months, and then let go with a blessing
+B She may not leave, because a covenant before God never ends
+C She may leave, but her people lose the blessing of the family
+D She is closed, and her people are divided among the others
+
+24 A True or false: In the table "Who decides?" there is no office that may decide to change what the Churches believe.
+A True
+B False
+
+25 B True or false: The handout advises putting the sums and the percentages into the charter, so that nobody can change them.
+A True
+B False
+
+26 B True or false: A network with only two houses has to write all six books in full before she may begin.
+A True
+B False
+
+27 B* At Two Waters they ask the General Overseer who has the say in the quarrel about the goat. What does he write on the back of the strip?
+A "I do."
+B "You do."
+C "Book six."
+D "Nobody."
+
+28 C* A branch has painted her sign green, and all the others are blue. Your media man wants you to forbid it. Into which basket does it belong?
+A The colour binds everybody, because the brand is part of the gospel itself
+B Neither of them matters, and the house may put up whatever name she likes
+C The name on the sign binds everybody, and the colour belongs to the house
+D Both of them belong to the media man, because he understands most about it
+
+29 B* The leader of a children's class has thirty children and one helper. A young woman would like to start, but her check is not finished. What is right?
+A An exception just this once, because everybody in the Church has known her since she was a child
+B No exception for her, and somebody who has been checked is sent over from another house at once
+C No exception for her, and the leader has to see how she manages alone until the check is there
+D An exception, if the General Overseer puts it in writing and carries the responsibility himself
+
+30 A* Your predecessor, the founder, hands you back the new charter. "In my day we had the Holy Spirit," he says. What is the best next step?
+A You let him tell how it all began, ask him what is missing, and have him read the charter aloud first
+B You explain to him with the Scriptures that order too is a gift of the Spirit, until he admits it
+C You put the charter into force without him, and wait until he sees for himself how good it is
+D You give the charter up, because nothing may be written down that hurts the founder of the work
+
+31 D* A branch Pastor has let his hall for a party that went on until three in the morning. "It isn't written anywhere that I can't," he says, and he is right. What do you do?
+A You punish him all the same, because a Pastor ought to know such a thing without having it in writing
+B You write four pages on the letting of halls yourself, and send them to all the houses the same week
+C You let the matter rest, because what is not written down cannot be a matter for the overseer either
+D You do not punish him, you go with him to the neighbours, and you let him write the missing sentence
+
+32 C* Before the charter is signed, you would like to know whether your smallest house has really understood it. What do you ask there?
+A "Are you for it or against it?"
+B "When can you sign it for us?"
+C "What would you be afraid of?"
+D "Who among you can read well?"
+
+@group: Handout 56
+@scenarios: 2
+@take: 5
+
+33 B What did Paul and Barnabas do when they had ordained elders in every Church (Acts 14:23)?
+A They wrote down their names, and sent them to Jerusalem
+B They prayed with fasting, and commended them to the Lord
+C They stayed there a year, and watched over their work
+D They took the best of them along, and left the others
+
+34 C "Lay hands suddenly on no man," writes Paul. What does he add as a reason (1 Timothy 5:22)?
+A For the harvest is not ready until the end
+B For a prophet has no honour in his house
+C Neither be partaker of other men's sins
+D Neither let the people choose for themselves
+
+35 A What was known about Timothy before Paul took him along (Acts 16:2)?
+A He was well reported of by the brethren in two towns
+B He had already led a large Church for several years
+C He came from a house in which all had been priests
+D He had asked Paul three times to be allowed to come
+
+36 D Which of these four comes to an end when a Pastor is moved to another place?
+A The call of God on his life
+B The laying on of hands
+C The gift that is in him
+D The posting to that house
+
+37 D What does God lay down for the Levites from the age of fifty (Numbers 8:25-26)?
+A They go home to their own fields, and come to the tabernacle only for the great feasts
+B They take over the heaviest work, because they know better than others how it is done
+C They choose a younger man each, and from then on he carries out their work in their name
+D They no longer do the service, but they minister with their brethren and keep the charge
+
+38 A Which reason for moving a Pastor does the handout call the most dangerous one?
+A He has done something grave, and nobody at the new place knows about it yet
+B His family needs a school, and there is none at the place where he is now
+C He has given what he had to give there, and he has begun to say so himself
+D Another house needs exactly him, and his own house can stand without him
+
+39 A What did Paul write about Apollos, who did not want to come when Paul wished it (1 Corinthians 16:12)?
+A That he would come when he had convenient time
+B That he was no longer to be received in Corinth
+C That he had to come, because he had been sent
+D That he had lost his gift through disobedience
+
+40 A True or false: In the handout the conversation at home, with husband and wife, takes place before the board has heard of the posting.
+A True
+B False
+
+41 B True or false: In the handout a Pastor's yearly conversation ends with marks, so that the Pastors can be compared with one another.
+A True
+B False
+
+42 B True or false: The Bible lays down after how many years a Pastor has to be moved.
+A True
+B False
+
+43 A* Nimi says no when Pastor Sokari asks her and Opubo to go upriver. He has the right to send them. What does he do?
+A He thanks her for telling him, and asks what is the matter with her mother
+B He explains to her that she is standing in the way of what God wants to do
+C He sends Opubo ahead alone, and hopes that she will follow him in time
+D He asks Opubo to speak with her again when the two of them are by themselves
+
+44 D* Uzezi preaches powerfully and is loved by all six Churches, but he is not to be the one who goes round. Who tells him, and how?
+A The secretary, in a friendly letter, after the other one has been introduced
+B Nobody, for he will notice it by himself when somebody else gets out of the boat
+C The six Churches, because they know him best and can comfort him most easily
+D Pastor Sokari himself, to his face, with the reason, before anybody else knows it
+
+45 A* In the case of Dry Pan a Pastor reads the letter about his transfer aloud to his Church and lets forty-four people sign. Who did wrong?
+A Both of them: the Bishop did not ask and did not answer, and the Pastor made his people into judges
+B Only the Bishop, because a father of a family may defend himself with every means that he can find
+C Only the Pastor, because whoever is sent has to go, and may not ask for any reasons or for any time
+D Neither of them, because in a large network such misunderstandings happen without anybody's fault
+
+46 B* A family has been asked and heard. Ways have been offered, with time and with help. They still say no to the hard place. What is just?
+A He is put out of his house the same week, so that the other Pastors see what becomes of somebody who says no
+B Nobody is forced to go, but the present house was entrusted to him, and the overseer may give him another task
+C He keeps his house for as long as he likes, because after a no the overseer has nothing more to say about it
+D His ordination is taken from him, because somebody who is not willing to go was never really called by God
+
+47 A* You ring up the former overseer of a man who would like to come to you. "A wonderful man," he says, after a pause. What do you do?
+A You ask into the pause: would he put his own family under this man's care?
+B You are glad about the good word, and thank him for having taken the time
+C You take the man on, and keep an eye on him quietly for the first few months
+D You ask no more, because one should not make people talk about each other
+
+48 D* For eleven years old Toborowei has rung the bell, because he was told, "Hold it till somebody comes." What does he need first of all?
+A That somebody praises him, and asks him to hold the rope for just a few more years
+B That somebody takes the rope from him quickly, before he can begin to weep about it
+C That somebody explains to him that he was never really a Pastor in the eyes of the law
+D That somebody tells him, in front of everybody, "You may sit down", and gives him a place
+
+@group: Handout 57
+@scenarios: 2
+@take: 5
+
+49 B Who are to eat together of the tithe of the third year (Deuteronomy 14:29)?
+A The king, the priests, the elders and the men of war
+B The Levite, the stranger, the fatherless and the widow
+C The Levite and his sons, each in his own town
+D The poor of Jerusalem, and those who serve the king
+
+50 D Why does God set the Levite at that table, according to the same verse?
+A "Because he is holier than the rest of the people"
+B "Because he hath many children and much work"
+C "Because he shall pray for thee all the days"
+D "Because he hath no part nor inheritance with thee"
+
+51 B What had happened when the portions of the Levites were not given (Nehemiah 13:10)?
+A They had gone over to another king
+B They had fled every one to his field
+C They had closed the gates of the temple
+D They had wept before the king's gate
+
+52 B What does Nehemiah do after he has contended with the rulers (Nehemiah 13:13)?
+A He proclaims a fast, until the people have begun to give again
+B He appoints faithful treasurers, who distribute to their brethren
+C He pays the Levites himself, out of what belongs to the king
+D He sends the Levites home, until the store rooms are full again
+
+53 D Which word does Paul use in 1 Timothy 5 both for the widows and for the elders who labour in the word?
+A Mercy
+B Reward
+C Comfort
+D Honour
+
+54 B What does "the floor" mean in the handout?
+A What the largest house gives to the smallest ones at the end of a year in which it has gone well
+B What everybody who serves in this family has, in whatever house, and nobody has to ask for it
+C What a Pastor may receive at the very most, so that there is no envy between the ten houses
+D What is paid out by the centre to those who have sent in a request and have given good reasons
+
+55 A Where does what is laid by for a Pastor's old age belong?
+A In his own name, with a body that is licensed for it, where the law watches over it
+B In the account of his own Church, so that she can use it in the meantime
+C With a brother whom everybody trusts, and who promises twice as much for it
+D In the account of the network, until it is certain that he will not leave it
+
+56 B True or false: If a Pastor leaves the network in anger, the handout allows the network to keep what was laid by for his old age.
+A True
+B False
+
+57 A True or false: In the handout Ebitari stands on two pages, because she was left a widow and because she herself has served.
+A True
+B False
+
+58 A True or false: James 1:27 speaks of visiting the fatherless and the widows in their affliction.
+A True
+B False
+
+59 B* Seven widows of Pastors live along your river, and nobody has visited them for years. What comes first?
+A A fund is set up for them, out of which each of the seven receives the same amount every month
+B Somebody who has been through it herself goes to them, stays, listens, and asks about their husbands
+C A form is sent to them, so that the office can see which of them fulfils the conditions and which does not
+D A service is held in their honour, at which each of them is given a gift in front of the people
+
+60 D* A widow tells your visitor that her husband's brothers took her house and her sewing machine in the week after the funeral. What does she need most?
+A A monthly sum from the Church, so that she does not have to think of it any more
+B A talk about forgiveness, so that she makes her peace with her husband's family
+C A new home far away from them, so that nobody reminds her of what has happened
+D Somebody who knows the law and goes with her, and a roof and a machine until then
+
+61 C* An elder offers to manage the pensions of all your Pastors himself. "I'd double it, and take nothing for it," he says. What do you answer?
+A Yes, with half of it at first, so that one can see whether he keeps his promise
+B Yes, if the whole council prays about it with him, and nobody has any doubts
+C No, and kindly: this money goes where the law watches over it, and nowhere else
+D No, and you warn the Church about him on Sunday, because he must be a deceiver
+
+62 B* The treasurer of your largest house asks why she should pay for a house with eleven people whom nobody has ever seen. What helps him in the handout?
+A He is told that whoever asks such questions has not yet understood the love of God
+B He learns who once paid for his own house, and then he goes there and sees the eleven
+C He is given the right to decide himself which of the houses his money goes to
+D He is shown that the smallest houses will one day be large, and will pay it back
+
+63 C* Somebody comes back from an old minister's widow and reports, "She says that she needs nothing." The secretary wants to draw a line under it. What do you do?
+A You draw the line, because one must believe what a grown-up person says
+B You send her a sum of money all the same, and do not say where it is from
+C You send somebody else, who stays longer, and who asks about her husband first
+D You ask her children to put in a request for her, if it should be necessary
+
+64 D* A hard year is coming, and not everything that was planned can be paid. What goes first?
+A What the widows and the old receive, because they have the smallest expenses of them all
+B What was laid by for old age, because it will not be needed until many years from now
+C What the smallest houses receive, because there are only a few people in each of them
+D What the centre had planned for itself, and then something from those who have the most
+
+@group: Handout 58
+@scenarios: 1
+@take: 5
+
+65 D Why does Paul not want to carry the great gift alone (2 Corinthians 8:20)?
+A So that the way would not be too heavy for him
+B So that every Church could see how much he had
+C So that the Churches would give him more the next time
+D So that no man should blame them in this abundance
+
+66 C Paul provides for honest things in the sight of the Lord, and in whose sight besides (2 Corinthians 8:21)?
+A In the sight of angels
+B In the sight of kings
+C In the sight of men
+D In the sight of Israel
+
+67 C Who chooses those who are to carry the gift of the Corinthians to Jerusalem (1 Corinthians 16:3)?
+A Paul alone, because it is he who has to answer for it
+B The elders in Jerusalem, who are going to receive it
+C The Corinthians themselves, who approve them by letters
+D Titus, because he knows all of the Churches the best
+
+68 D Why are the Gentile believers debtors to those in Jerusalem (Romans 15:27)?
+A They had borrowed money from them during the famine
+B They had promised it to them at the council in Jerusalem
+C They had taken land from them in the days of the kings
+D They have been made partakers of their spiritual things
+
+69 B Which are the three purses in the handout?
+A The Pastor's, the board's, and the purse of the one at the top
+B The house's own, the common purse, and the purse for what is new
+C The purse for the rich, the one for the poor, and the one for the dead
+D The daily purse, the monthly purse, and the purse for the whole year
+
+70 A With which question does Mr. Wokoma test every service of the office at the centre?
+A "Would they ask for it if they needn't?"
+B "Would it cost less somewhere else?"
+C "Would the board have thought of it?"
+D "Would another network do it like that?"
+
+71 B What is the first sentence on the page that is read aloud in all ten houses once a year?
+A What the largest house has given
+B What the centre used for itself
+C What the smallest house still owes
+D What is to be built in the next year
+
+72 B True or false: The handout says that the Bible lays down the share which every branch has to pay to the centre.
+A True
+B False
+
+73 A True or false: In the handout land stands in the name of a registered body so that nobody can carry it away, and it is there for the house that prays in it.
+A True
+B False
+
+74 A True or false: The books of the centre are checked as well, and on the river the treasurers of two other houses do it.
+A True
+B False
+
+75 B* On a visit somebody puts an envelope of money into the General Overseer's hand as he gets into the car. What does he do according to the page on the river?
+A He keeps it and thanks God for it, because nobody need know what one friend gives to another
+B He gives it to the treasurer of that same house before he leaves, and tells the one who gave it
+C He gives it back at once in front of everybody, because a man of God accepts no gifts at all
+D He takes it with him, and sends it on quietly to one of the houses that have less than the others
+
+76 C* For two months no money has come from one of your houses. What is the right thing to do?
+A The help for this house is stopped, until the whole amount has been paid
+B The other houses are told about it, so that they remind her in a friendly way
+C Somebody goes there, and not because of the money, but to see how they are
+D One waits for the yearly audit, since it will surely be explained by then
+
+77 B* In the case from the hills young Deepa rings at night and tells of the new account. Whom does one look after first the next morning?
+A The people in the hall: they are told everything before another day has gone by
+B Deepa: she is thanked, she need not sign anything, and somebody rings her every evening
+C Pastor Arun: he is suspended, and his name is read out in all the other Churches
+D The bank: everything else, and everybody else, has to wait until the money is safe
+
+78 D* Pastor Prakash travels up to Pastor Arun, who has had the land transferred to his own body. With what does he begin in the kitchen?
+A With the title to the land, and with the day by which it has to be given back
+B With the question of whether Arun still believes what the Churches believe
+C With an offer of a better house in the plain, if he gives up the hill country
+D With the four letters that he never answered, and with a request for forgiveness
+
+79 D* Somebody offers to solve the matter of the old mission's land by writing a paper with an earlier date. What does the handout say?
+A It can be done, if the trustees agree, and if the land is used for the gospel afterwards
+B It can be done, because the mission no longer exists, and nobody would be harmed by it
+C One ought to give the land up, because whatever belonged to others brings no blessing
+D A false date is a false balance: one takes the long way, with the lawyer and the land office
+
+80 D* The Pastor of your richest house asks whether those who give more should not also have more say. What do you answer?
+A Whoever gives more does have more say, otherwise he will soon give less
+B Whoever gives more should keep quiet about it, and may not ask any questions
+C All the houses give the same from now on, and then nobody can ask that again
+D Everybody may ask and is heard, but whoever gives more does not have more say
+
+@group: Handout 59
+@scenarios: 2
+@take: 5
+
+81 C What were they to do with the unity of the Spirit, according to Ephesians 4:3?
+A Endeavour to make it by means of good laws
+B Wait for it until the Lord has come again
+C Endeavour to keep it in the bond of peace
+D Pray for it once a year, all in one place
+
+82 A For what purpose did Paul call the elders of Ephesus to Miletus (Acts 20)?
+A To strengthen and warn the shepherds, and to commend them to God
+B To settle the question of whether the Gentiles must keep the law
+C To collect the gifts of the Church for the poor saints in Jerusalem
+D To choose the man who was to lead the Church in Ephesus after him
+
+83 C "Take heed therefore ...", says Paul to the shepherds in Acts 20:28. Unto whom first?
+A Unto the flock
+B Unto the wolves
+C Unto yourselves
+D Unto strangers
+
+84 C What do James and the elders do first when Paul has told what God has done (Acts 21:20)?
+A They ask him for proof
+B They count the converts
+C They glorify the Lord
+D They reproach him openly
+
+85 B What do they tell Paul to his face after that (Acts 21:21)?
+A That he may not preach in the city any longer
+B What is being said about him among the believers
+C That he has to return to Antioch the same day
+D What the other apostles have written about him
+
+86 C How often in the year did God call the whole people to a feast (Exodus 23:14)?
+A Once only
+B Seven times
+C Three times
+D Every month
+
+87 C Who decides in the council of the ten houses, when everybody has been heard?
+A The majority, by a show of hands at the very end
+B The oldest of those who are sitting at the table
+C The General Overseer, before God, and he says why
+D The board, which informs him of it in the evening
+
+88 A True or false: In the handout it is a good sign if a ministers' conference has a place on the programme where it says nothing.
+A True
+B False
+
+89 B True or false: In the council of the ten houses the oldest speaks first, and the young ones only after him.
+A True
+B False
+
+90 A True or false: If a matter is about the General Overseer himself, he leaves the room, and the one over him is there.
+A True
+B False
+
+91 C* You have called your council together for advice. Twelve people look at the table, and one says, "Whatever you decide, Papa." What do you do?
+A You thank them for their trust, and decide at once, because a council that is united is a gift from God
+B You scold them for their silence, and tell them that from now on each of them has to say something
+C You do not decide yet, say that you have taught them not to speak, and have each write down one objection
+D You let them vote in secret, and bind yourself to do whatever the larger number of them has written
+
+92 A* A young man calls the bell for the dead superstition. Old Toborowei rings it. What does the council do before anything is settled?
+A It asks the old man what he does when he rings, and opens the Scriptures
+B It forbids the ringing until the question has been studied by somebody
+C It tells the young man that he is too young to speak about such customs
+D It lets every house do as she likes, so that there is no dispute about it
+
+93 D* In the night somebody writes in the Pastors' group that one wonders how a certain brother has paid for his car. By morning there are forty-one answers. What do you do first?
+A You write in the group what you know about the car, so that the talk comes to an end
+B You wait for some days, because such things usually settle down again by themselves
+C You ask the treasurer to look quietly into his accounts, and tell nobody about it
+D You stop it with one sentence, and ring up the brother himself before breakfast
+
+94 C* One of your houses has sold her only bicycle, so that her Pastor can come to the conference in a new suit. What is wise?
+A You tell the story from the front, so that the others learn from it what true sacrifice for the work means
+B You ask the Pastor to sell the suit, and explain to him what his people need more urgently than he does
+C You see to it that they get a bicycle, and write clearly next time that it costs nothing and needs no suit
+D You say nothing about it to anybody, because a gift from the heart must not be spoken of afterwards
+
+95 C* Nine of ten advise you to do A. After prayer you are convinced that it has to be B. It is not about doctrine, and not about land. What comes before you tell them?
+A You tell one after another of the nine that he has misunderstood it all
+B You do A, because nine people before God cannot be mistaken together
+C You go to the one who stands over you, and ask him what you do not see
+D You announce B on the Sunday, before anybody can speak against it again
+
+96 D* You are drawing up the calendar for a network whose people live by fishing and farming. What do you enter first?
+A The large conference and the visits of guests, because they have to be planned the earliest
+B The board, the audit and the returns, because the authorities do not wait for anybody else
+C The reports that the houses have to send in, so that the office can keep up with its work
+D What is hard for the people, such as the flood and the harvest, and then the weeks of rest

@@ -1,0 +1,568 @@
+# EXL 419 quiz bank, from the Google Doc "CWA EXL 419 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 48
+@scenarios: 2
+@take: 5
+
+1 C Papa Alabo put Pastor Sokari's hand under a hen. What did he want to show him?
+A A father is the one who covers us, and God works for us only through his prayers
+B A Church is the one who covers her Pastor, and she does it by being loyal to him
+C God Himself is the one who covers us, and a father only calls us in under His wings
+D A Pastor is the one who covers his Church, and he needs nobody else to cover him
+
+2 A Who does the covering in Psalm 32:1, Psalm 91:4 and Psalm 140:7?
+A God does, and no human being is named beside Him
+B The prophet does, and God confirms it afterwards
+C The king does, for everyone who stays loyal to him
+D The priest does, for those who bring their offering
+
+3 D According to the handout, what do we mean when we rightly say "my covering"?
+A The one who has signed my certificate, whose name hangs on my wall, and to whom I pay my share
+B The one through whom the favour of God reaches me, and without whom I stand open to every arrow
+C The one who decides the great questions in my Church, so that I need not carry them before God
+D The one whom God has set over me as a father and overseer, who asks, prays and comes when I fall
+
+4 B What does Paul set against "ten thousand instructers" in 1 Corinthians 4:15?
+A "Yet have ye not many prophets"
+B "Yet have ye not many fathers"
+C "Yet have ye not many masters"
+D "Yet have ye not many helpers"
+
+5 B What did Elisha ask for when he asked for a "double portion" (2 Kings 2:9; Deuteronomy 21:17)?
+A Twice as many miracles, so that he would be seen to be the greater prophet
+B The share of the firstborn, so that he could carry the work on as an heir
+C Twice as much land as the other sons of the prophets, so that he could live
+D The cloak and the staff of Elijah, so that the people would have to obey him
+
+6 B What did Elisha call out at the river when Elijah had been taken away?
+A "Where is my father Elijah now?"
+B "Where is the LORD God of Elijah?"
+C "Where is the cloak of Elijah?"
+D "Where are the sons of Elijah?"
+
+7 B Malachi 4:6 speaks of hearts that turn. Whose heart is turned first?
+A The heart of the children to the fathers
+B The heart of the fathers to the children
+C The heart of the people to their king
+D The heart of the priests to the temple
+
+8 B True or false: A Christian who loses his spiritual father stands from that day on without God's protection.
+A True
+B False
+
+9 A True or false: David called Saul "my father" and nevertheless did not move back in with him.
+A True
+B False
+
+10 A True or false: Paul told the Corinthians that he was not seeking what was theirs, but them.
+A True
+B False
+
+11 C* A letter reaches you from a man you do not know. He says that your Church is without a covering, that this is why things are breaking, and that you must tell nobody. What do you do first?
+A You sign it for one year, because a blessing may be in it, and tell your elders about it at the end
+B You read it out on Sunday with his name, so that no other Pastor in the town is taken in by this man
+C You let it lie, show it to the one who stands over you, and see what is left when the fear is taken out
+D You answer the same evening with a list of Scriptures, so that he sees that you are not afraid of him
+
+12 D* The one who stands over you says, "Not this year," to a building. The man who brought you to faith says, "Do it!" What is the way through?
+A You do what the man of greater faith has said, since faith counts for more before God than a sheet of figures
+B You wait until both of them say the same thing, since a son must never decide anything while his fathers differ
+C You let your board vote between the two of them, since then nobody can say afterwards that it was your mistake
+D You tell each what the other said, pray, look at the figures, and decide before God as the one who answers for it
+
+13 A* A young minister asks you to be a father to him. What belongs in what you promise one another?
+A That he tells you the truth, and that you ask no money of him
+B That he does not leave you, and that you find him a good wife
+C That he keeps away from others, and that you protect him always
+D That he brings you his tithe, and that you open doors for him
+
+14 D* The young man whom you sent out nine years ago now has four times as many people as you, and it makes you quiet. What does the handout advise?
+A Call it concern for his doctrine, and ask his elders in confidence whether all is well in his house
+B Call it a lesson from God, and plan a year in which your own Church grows faster than his has done
+C Call it a test, say nothing to anybody, and keep away from him until the feeling has gone by itself
+D Call it jealousy before God, ring him up, let him tell you about it, and pray aloud for more for him
+
+15 A* Your covering says, "Whoever leaves me has never prospered." A friend is frightened by it. What do you tell him?
+A Christ has redeemed us from the curse, and a threat is no reason to stay with anyone
+B A father's word always comes true, so it is wiser to stay with him and to keep quiet
+C Such words mean nothing, so you can leave him today without saying goodbye to him
+D A curse can be lifted with a gift, so send him something before you tell him you are going
+
+16 B* A member of twenty-two calls you "Daddy" and asks you to decide whom she should marry. What do you do?
+A You pray about it for a week, and then tell her the name that the Lord has given you
+B You help her to weigh it, send her to her parents and to prayer, and let her decide
+C You refuse to talk about it, because marriage is no subject for a Pastor and a member
+D You decide it for her, because a father in the faith has to answer for his children
+
+@group: Handout 49
+@scenarios: 1
+@take: 5
+
+17 C For what reason did our Lord pray that they all may be one (John 17:21)?
+A That the Church may have one office and one leader
+B That the apostles may be honoured in all the nations
+C That the world may believe that the Father sent Him
+D That no one may ever be able to harm the disciples
+
+18 B What do the seven candlesticks in Revelation teach us about Churches?
+A All of them hang on one stem, and the first one gives light to the rest
+B Each stands on its own foot, and the Lord walks in the midst of them
+C Each has its own lord, and none of them has anything to do with the rest
+D All of them were put out, and the Lord lit a single new one in their place
+
+19 C What is a council or association of different Churches, as the handout describes it?
+A Churches that are one body under one oversight, with a common order and property
+B Churches that believe the same and may decide who becomes Pastor in each of them
+C Churches that do not agree in everything and have certain things to do together
+D Churches that have no Pastor of their own yet and are looked after from outside
+
+20 B What did the council in Jerusalem say about burdens (Acts 15:28)?
+A To lay on the whole law, but only after some years
+B To lay on no greater burden than these necessary things
+C To lay on no burden at all, and to leave all things open
+D To lay on each Church whatever its own elders asked for
+
+21 C Who said, "Wherefore my sentence is," when all the others had spoken?
+A Peter, who had been asked to speak the last
+B Barnabas, who had come up from Antioch for it
+C James, who had listened for a long time first
+D Silas, who was to carry the letter to Antioch
+
+22 C Why had the tribes beyond the Jordan built an altar that could be seen from a distance (Joshua 22)?
+A As a place of sacrifice, so that they would not have to travel to the tabernacle any more
+B As a sign of victory, so that the nations would be afraid of them and would not attack
+C As a witness, so that their children would not be told that they had no part in the LORD
+D As a border stone, so that the other tribes would no longer cross the river to them
+
+23 D John wanted to forbid somebody because "he followeth not us". What did Jesus answer?
+A "Bring him to me"
+B "Cast him out"
+C "Ask who sent him"
+D "Forbid him not"
+
+24 B True or false: After the council Jerusalem took over the Church in Antioch and put in a Pastor of its own.
+A True
+B False
+
+25 A True or false: The mark of a good council in Acts 15:31 is that the people rejoiced when they had read the letter.
+A True
+B False
+
+26 A True or false: In the handout nobody may speak for all the Pastors of the town unless all of them have said yes.
+A True
+B False
+
+27 D* Your council wants to publish a statement tomorrow. You agree with four sentences, and not with the fifth. "Everybody's signing," you are told. What do you do?
+A You sign it for the sake of unity, and explain to your own people on Sunday what you really think of it
+B You leave the council the same evening, because it has shown that it does not share your convictions
+C You do not answer the telephone, so that nobody can say later that you were for it or against it
+D You ask for the fifth to be taken out, and if it stays in, you ask for your Church's name to be left out
+
+28 D* Your denomination calls all its Pastors to a gathering on the day of your Vision Sunday. The order gives it the right to do so. What is the best way?
+A Stay at home, because the vision that God has given to your Church stands above every order of a denomination
+B Go there, and tell your people on the Sunday before how little the office understands about the life of a Church
+C Send your secretary with an excuse, and hold Vision Sunday quietly, so that nobody at the office hears about it
+D Ring up and ask whether another day is possible, and if not, go without making a face, and move your Sunday
+
+29 D* You see from a distance that a neighbouring Church has put up something which looks wrong to you. What does Joshua 22 teach you to do?
+A Warn your people on Sunday, and go there when they have calmed down
+B Tell the other Pastors first, so that you can go there all together
+C Say nothing, for what a neighbour builds is never your concern
+D Ask before you march: go there, and let them tell you what it is
+
+30 C* The new leader of your fellowship has doubled the contribution and shows no accounts. "Here we walk by faith," he says. What comes first?
+A You stop all your payments at once, and tell the other members why you have done it
+B You go on paying and keep silent, because honour does not ask a leader any questions
+C You go to him with one other who loves the fellowship, and ask to see the accounts
+D You found a second fellowship with those who feel as you do, and take the name along
+
+31 D* An elder is upset that you pray with a Pastor who baptises babies. How do you help him?
+A You tell him that doctrine divides, and that from now on baptism will no longer be spoken of in your Church
+B You promise him not to go there again, because a shepherd must not trouble the conscience of an elder
+C You tell him that he has no say in it, and that he should pray about his pride before he speaks to you again
+D You go through your statement of faith with him, and show him what that Pastor shares and what he does not
+
+32 D* You learn from a photograph that the Pastors of your town have been meeting without you. What is the way through?
+A You start a meeting of your own with those who were not there, and invite the others to join it later on
+B You write a letter to all of them, and ask each one to explain in writing why you were not invited to it
+C You say nothing, and take it as a sign from God that you should have nothing to do with those Churches
+D You ring up the one you know best, say that you would have liked to come, and ask when the next one is
+
+@group: Handout 50
+@scenarios: 2
+@take: 5
+
+33 B What does the Lord say to Peter three times on the shore of the lake about the lambs and sheep?
+A That he is to count them, and that they are his
+B That he is to feed them, and that they are His
+C That he is to lead them, and that they are few
+D That he is to guard them, and that they are weak
+
+34 A Why did Ibifuro and Tonbra leave the old stone Church?
+A He had asked a question, the telephone rang, and nobody ever came back to it
+B He had been offered a task on Jetty Road, and the Reverend had been angry
+C He had not agreed with the doctrine there, and had said so to the Reverend
+D He had been treated unkindly by the ushers, and nobody had believed him
+
+35 A What did Paul strive for, according to Romans 15:20?
+A To preach where Christ was not named, so as not to build upon another man's foundation
+B To preach where the largest Churches were, so as to strengthen what others had begun
+C To preach only in Jerusalem, so that everyone would know from where the gospel had come
+D To preach wherever he was paid, so that he would not have to work with his own hands
+
+36 C What are we to "study", according to 1 Thessalonians 4:11?
+A To be known, and to do what others praise
+B To be brave, and to judge what others do
+C To be quiet, and to do our own business
+D To be busy, and to do several men's work
+
+37 C Apollos watered what Paul had planted. What does Paul say about the two of them?
+A The one who plants is greater than the one who waters it
+B Each of them may keep for himself what he has worked for
+C Neither of them is anything, but God that gives the increase
+D The one who waters it may take over the whole of the field
+
+38 C What is a letter of commendation for a member who leaves, as the handout sees it?
+A A permit from the Pastor, and without it nobody may go
+B A warning to the new Church about everything that went wrong
+C A blessing with a date on it, and not a passport
+D A receipt for all the tithes which the member has given
+
+39 D What did Moses answer when Joshua wanted him to forbid two men to prophesy (Numbers 11:29)?
+A "Bring them to me, that I may judge between us"
+B "Let them go out of the camp for seven whole days"
+C "No man shall speak in the camp except he ask me"
+D "Would God that all the LORD's people were prophets"
+
+40 B True or false: 1 Timothy 5:19 means that you have to find three witnesses before you protect a child.
+A True
+B False
+
+41 A True or false: The handout asks for a goodbye from somebody who changes Church, and not for a release.
+A True
+B False
+
+42 A True or false: If somebody starts something new near another Church, he ought to tell that Church's Pastor beforehand.
+A True
+B False
+
+43 B* The best singer of another Church wants to come to you because she is "not valued there". Your choir needs her badly. What do you say?
+A "You're welcome. Sing here next Sunday, and then we'll both know whether God is in it."
+B "You're welcome. Tell your Pastor first, and if you do come, you won't sing here for a year."
+C "You're welcome. Say nothing over there yet, so that nobody puts any pressure on you."
+D "You can't come. Whoever leaves one Church in anger will only bring trouble to the next."
+
+44 C* A fellow Pastor rings up. "One of our women has run away from her husband. Is she with you? Just yes or no." She is with you, and she has been hurt. What do you say?
+A You tell him yes, in confidence, since an honest colleague has a right to the truth
+B You tell him no, so that he stops looking for her, and you ask God to forgive the lie
+C You tell him that you would say neither yes nor no about any woman who has run away
+D You tell him to send her husband to you, so that the two of them can talk it over at once
+
+45 A* At half past eleven at night a Pastor writes on the internet, for all to see, that "some Churches on the river" sell a cheap gospel. Everybody knows that yours is meant. What do you do?
+A You write nothing, have your own people take their answers down, and go to see him in the morning
+B You write a friendly answer underneath it at once, so that the matter does not grow in the night
+C You ask your young people to go on answering, but to do it politely and with verses from the Bible
+D You preach on it on Sunday without naming him, so that your people know what to think about him
+
+46 D* Nine Churches held an evening together. Sixty-four cards of people who want to begin with Jesus are lying in your office. Your team did most of the work. What happens with the cards?
+A They stay with you, because you have the best class for new believers and did the largest share of work
+B They are divided into nine equal piles by lot, so that no Church can say that it has been treated badly
+C They go back to the nine when all sixty-four have finished your class and have been baptised with you
+D Each person goes where somebody knows him and can look after him, and by Saturday all have been rung up
+
+47 C* An acquaintance tells you that the building fund of a friend, also a Pastor, is "not right". He has it from his cousin. What do you do?
+A You ask the other Pastors of the town to pray about it with you, and tell them what it is about
+B You inform the one who stands over him at once, so that he can look at the books without delay
+C You go to your friend alone, this week, tell him what is being said, and pass it on to nobody
+D You say nothing to anybody, because it is third-hand and a friend would only be hurt by it
+
+48 D* You have preached as a guest in another Church, and people come up to you afterwards with their worries and their telephone numbers. What fits the code of honour?
+A You take the numbers, and pass them on to their Pastor when you have spoken to each
+B You pray with each in private, and ask them not to tell their Pastor so as not to hurt him
+C You invite them to your own Church for one evening, so that they can be helped there properly
+D You listen kindly, send them to their own Pastor, and take no numbers home with you
+
+@group: Handout 51
+@scenarios: 2
+@take: 5
+
+49 B What had the Church in Antioch done before she sent Barnabas and Saul away (Acts 13:3)?
+A They had cast lots, and had counted those who were for it
+B They had fasted and prayed, and laid their hands on them
+C They had written to Jerusalem, and had waited for an answer
+D They had asked both of them to find somebody in their place
+
+50 D What does Luke tell us about who was right when Paul and Barnabas parted over Mark?
+A He says that Barnabas was in the wrong
+B He says that Paul was sorry the same day
+C He says that Mark had deserved no better
+D He does not tell us, and takes no side
+
+51 A What does Paul write about Mark years later, in 2 Timothy 4:11?
+A "He is profitable to me for the ministry"
+B "He hath forsaken me, having loved the world"
+C "He did me much evil: be thou ware of him"
+D "He went not with us to the work at Antioch"
+
+52 A Rehoboam had gathered his army to fetch the ten tribes back. What did the word of the LORD say?
+A "Ye shall not go up, nor fight against your brethren"
+B "Ye shall go up, for I have given them into your hand"
+C "Ye shall go up by night, and burn the golden calves"
+D "Ye shall wait three years, and then bring them home"
+
+53 D What did Abraham do for Lot after the two of them had parted (Genesis 14)?
+A He sent him a letter and reminded him of his foolish choice
+B He took back the plain, because Lot had not looked after it
+C He forbade his own herdsmen to speak to him or to his people
+D He rode out by night and fetched him back from captivity
+
+54 A What sort of parting is a "heavy yoke" in the handout?
+A They had asked for something more than once, and the one at the top did not hear it
+B They had been given too much work, and the one who went wanted to have some rest
+C They had fallen into false doctrine, and the one at the top had to put them out
+D They had grown too many for one hall, and the older one let the younger one choose
+
+55 B What does the handout say about a church bus, chairs or instruments that the Church has bought, when people part?
+A They are divided by the number of members on each of the two sides
+B They belong to the Church, and nobody takes a share along with him
+C They belong to the department that has used them for the most part
+D They go to the one who led the department at the time of the parting
+
+56 A True or false: Uzezi told Pastor Sokari of his call before he told anyone else in the Church.
+A True
+B False
+
+57 B True or false: After a breakaway it is wise to ask those who have stayed for an oath of loyalty.
+A True
+B False
+
+58 A True or false: To be at peace again with somebody does not mean that he has his office back.
+A True
+B False
+
+59 A* You believe that God is calling you to start a Church. Several members whisper, "If you go, we'll come along." What do you do?
+A You tell your Pastor to his face, invite nobody, and send those who ask to speak with him
+B You collect their names quietly, and tell your Pastor only when the new hall has been rented
+C You tell them that you can't say anything yet, but that they should be praying for a new thing
+D You ask each one to write to the Pastor first, so that he hears of it from them and not from you
+
+60 A* Your best associate says, "I believe that God is calling me away. I wanted you to hear it from me first." It hurts you. What does the handout suggest that you say first?
+A "Thank you for telling me first. Tell me how it came about."
+B "God hasn't told me anything about it. Let's leave it there."
+C "And who taught you to preach? Think of all that we've done."
+D "Then it's best for everybody if you hand in your keys today."
+
+61 A* On Monday you learn that your youth leader has gone to a breakaway Church with the forms on which it says who is ill and who may collect whom. What comes first?
+A The safeguarding lead gets the forms back, and every family is rung up at once
+B The Pastor and the youth leader are reconciled, and then one talks about the forms
+C The chairman goes to the police, and reports both the youth leader and the associate
+D The whole matter is left alone for a month, so that nobody is hurt any further by it
+
+62 B* The associate who broke away still lives with his family in the house that belongs to the Church. "Out by Friday!" says the chairman. What is the right way?
+A The locks are changed on Friday, because a house of God may not shelter a rebel
+B A date is agreed with him in writing, after a lawyer has been asked what the law says
+C The house is left to him for good, because a Pastor must never ask for anything back
+D The matter is put to the members on Sunday, and they decide by a show of hands on it
+
+63 B* Two hundred have left. What belongs in what the senior Pastor says to the Church on Sunday?
+A What has happened, the names of those who left, and a warning to those who waver
+B What has happened, his own share in it, and the request to greet the others first
+C Nothing about it at all, but a longer time of singing and a sermon on faithfulness
+D What the associate did wrong, point by point, so that nobody believes his version
+
+64 A* The Church that was founded with your people two years ago is in trouble. Their Pastor has gone, and they ring you up. What do you do?
+A You go, help them to find somebody who leads them, and never say that you told them so
+B You go, and take them all back, on condition that they ask for forgiveness in public
+C You do not go, since they have chosen their own road and must now walk it to the end
+D You go, and put in your own deputy, so that they come under your oversight once more
+
+@group: Handout 52
+@scenarios: 1
+@take: 5
+
+65 A For whom are we to pray "first of all", according to 1 Timothy 2:1-2?
+A For all men, for kings, and for all that are in authority
+B For all believers, and for kings who fear the living God
+C For our own nation, and for its victory over its enemies
+D For all the poor, and for those who suffer under kings
+
+66 D What were the captives in Babylon to seek, according to Jeremiah 29:7?
+A The fall of the city to which they had been carried away
+B The first way home that was offered to them by a prophet
+C The favour of the king, so that he would set them all free
+D The peace of the city to which they had been carried away
+
+67 B Why does the handout put Romans 13 and Revelation 13 side by side?
+A We obey the office in all things, because the one chapter cancels the other one
+B We honour the office, because God gave it, and for that reason we know its limit
+C We avoid the office wherever we can, because every power on earth is the beast
+D We judge the office by its party, because only some of the powers are from God
+
+68 D What did Daniel do before he read the writing to the king (Daniel 5:17)?
+A He asked for the king's ring
+B He thanked the king for them
+C He shared them with the poor
+D He refused the king's gifts
+
+69 D How did Daniel pray after the decree had been signed (Daniel 6:10)?
+A More loudly than before, out in the square before the palace
+B In secret from then on, with his windows shut and barred up
+C Not at all for thirty days, until the decree had run its time
+D As he had done before, with his windows open toward Jerusalem
+
+70 C What is the last of the six sieves about?
+A How many people will be listening
+B Which party is likely to win it
+C In whose name one is speaking
+D Whether the law of it is old
+
+71 A Why did Abraham refuse the goods of the king of Sodom (Genesis 14:23)?
+A So that the king could never say that he had made Abram rich
+B So that the king would offer him an even larger share later on
+C So that his own servants would not become proud and lazy by it
+D So that Lot would see that one can live without any possessions
+
+72 B True or false: In the sample Church the senior Pastor tells the members at table whom he is voting for, but not from the pulpit.
+A True
+B False
+
+73 A True or false: A rule that those who look after children must be checked is one to be obeyed gladly and at once.
+A True
+B False
+
+74 A True or false: A member may stand for office in his own name, and gives up the microphone in Church while he is standing.
+A True
+B False
+
+75 C* A candidate who is a believer offers your Church a roof, seven weeks before the vote, and would like to speak for ten minutes. Your people are getting wet. What do you say?
+A "Yes, brother. But only for five minutes, and please don't say which party you're from."
+B "No, brother. And please stay away from our services until the vote is over and counted."
+C "No, brother. But come on Monday by the back door, and we'll pray for you, win or lose."
+D "Yes, brother. But then we'll also invite the other one, and he can give us the windows."
+
+76 C* The same man says, "Good, without the speech. I'll give you the roof quietly." What does the handout suggest?
+A To accept it with thanks, because nobody can be influenced by what he does not know
+B To accept it, and to send the same sum to the other candidate so that it is balanced
+C To refuse it until the vote is over, and then to look at it openly, with the board
+D To refuse it for ever, because a Church may not take anything from a public person
+
+77 A* A brother tells you that the Lord has shown him who will win the election. He wants to say it on Sunday. What do you do?
+A You let him write it down with the date, and it is not read out
+B You let him say it, but only when the election is a week away
+C You let him say it without a name, so that people can guess it
+D You tell him that God never speaks about such matters to anyone
+
+78 B* A notice says that all religious acts outside closed buildings are forbidden. What comes before the sentence "We ought to obey God rather than men"?
+A To hold a loud service outdoors at once, so that the office sees that you are not afraid
+B To ask what law it rests on, and to object by lawful means, together with others
+C To stop every witness outside the building for good, since the powers are ordained of God
+D To tell the people that the last days have come, and that nobody should fill in any form
+
+79 B* One of your choir members has been voted on to the town council. Your treasurer wants her to get the land behind the hall for the Church. What do you do?
+A You ask her just this once, since the land would serve the whole quarter and not you alone
+B The Church applies like everybody else, and she goes out of the room when it is discussed
+C You ask her to leave the council, since nobody can serve both the Church and the town at once
+D You let the treasurer speak with her in private, so that you yourself know nothing about it
+
+80 D* Something terrible has happened in the country, and nobody knows yet what it was. On Saturday night people demand that you "say something" on Sunday. What do you do?
+A You name those who are being blamed on the internet, so that nobody can call you a coward afterwards
+B You say nothing about it, and explain that such things are politics and have no place in a service
+C You ask the people to come back in a week, when the newspapers have found out what really happened
+D You read a psalm of lament, pray for those who mourn and for the truth, and say that you do not know yet
+
+@group: Handout 53
+@scenarios: 2
+@take: 5
+
+81 A What does our Lord say about a city that is set on a hill (Matthew 5:14)?
+A That it cannot be hid
+B That it cannot be moved
+C That it must be guarded
+D That it will soon be full
+
+82 C For what purpose are people to see our good works, according to Matthew 5:16?
+A That they may speak well of our Church in the town
+B That they may give with us to those who are in need
+C That they may glorify our Father which is in heaven
+D That they may be ashamed of the works of darkness
+
+83 D Which question does the handout put to everything that a Church does in public?
+A How many people are going to see it this week?
+B What will it cost us if somebody takes it badly?
+C Who in the town has already done the same thing?
+D Whom will they be talking about on the way home?
+
+84 B How did Nehemiah deal with the open letter with lies in it (Nehemiah 6:8-9)?
+A He answered each of the lies, one by one, in a long letter
+B He answered in one sentence, prayed, and went on building
+C He stopped the work until the matter had been cleared up
+D He went to meet his enemies, so that they could talk it over
+
+85 B What did the widows show Peter when Dorcas had died (Acts 9:39)?
+A The money which she had put by for them
+B The coats and garments which she had made
+C The list of all those whom she had taught
+D The letter which she had written for them
+
+86 B What was the first thing that Paul called out to the jailer in Philippi (Acts 16:28)?
+A "Repent, and be baptized every one of you"
+B "Do thyself no harm: for we are all here"
+C "Open the doors, for the LORD hath freed us"
+D "Believe, and thou shalt see greater things"
+
+87 B Whose good report does 1 Timothy 3:7 ask for, for somebody who is to have oversight?
+A That of them which are elders
+B That of them which are without
+C That of them which are of old
+D That of them which are rulers
+
+88 B True or false: The first sentence of a public statement says who is behind the rumour.
+A True
+B False
+
+89 A True or false: In the sample plan nobody is photographed while he is receiving something.
+A True
+B False
+
+90 A True or false: If Church money has been taken, the Church may say that she is dealing with something herself, but she may not lie about it.
+A True
+B False
+
+91 C* Early in the morning a journalist rings up. Your administrator is alone in the office. What does she do?
+A She says "no comment" and puts down the receiver, so that nothing wrong can be written about it
+B She tells the journalist what she herself has heard about it, and asks her not to use her name
+C She writes down who, what and by when, and says when the journalist will hear from the Church
+D She asks the journalist to ring up the chairman, and she goes on with her own work in the meantime
+
+92 C* A false and hurtful post about you is being shared by thousands. You have written two full pages in the night. What is the wise thing to do?
+A You post the pages at once, because every hour in which you are silent looks like a confession
+B You post nothing, but send the pages to all your members, so that they can answer on your behalf
+C You give the pages to somebody you trust, and write five calm sentences with three or four others
+D You shorten the pages to the name of the one who is behind it, so that people know who he is
+
+93 C* Your minibus has had an accident. There were too many children in it, and three were hurt. The lawyer suggests, "An incident occurred." What should the statement say?
+A That an incident occurred, and that the Church will not say anything more about it
+B That the road is known to be dangerous, and that the town ought to have repaired it
+C That there were too many children in it, and that this was the Church's own fault
+D That God kept all the children alive, and that this is the only thing which matters
+
+94 A* A family asks you for food. They laugh at the Church and have never been to a service. What fits "Bread and the Word"?
+A You give them the food, and if they ask why you are doing it, you tell them about Christ
+B You give them the food when they have come to the service on at least one Sunday with you
+C You give them the food, and tell them that it has nothing at all to do with what you believe
+D You give the food to believers first, and keep something for them if there is any left over
+
+95 D* A firm offers to renovate your clinic if its name stands over the door. It makes a drink that is ruining many families in your quarter. What do you do?
+A You accept it, because the sick will get a good clinic and nobody reads what is over a door
+B You accept it, and preach against strong drink on the Sunday on which the clinic is opened
+C You refuse it without giving a reason, so that the firm does not become angry with the Church
+D You refuse it kindly, and tell them honestly why you cannot have that name over your door
+
+96 A* Your seventeen-year-old son is being laughed at by the whole town because of a video. Your board thinks that you should distance yourself from him. What do you do?
+A You go to his room first, stand by him, and help him to put it right with those whom he hurt
+B You make a public statement first, so that the town can see that your house is still in order
+C You send him to relations in another town, until the people here have forgotten the whole thing
+D You lay the matter before the members on Sunday, and let him apologise to them at the front
