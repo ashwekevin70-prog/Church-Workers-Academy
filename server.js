@@ -109,7 +109,7 @@ async function api(req, res, url) {
 }
 
 // ---------- static files (held in memory, gzip ready) ----------
-const MIME = {'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff': 'font/woff', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.webp': 'image/webp'};
+const MIME = {'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff': 'font/woff', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.pdf': 'application/pdf'};
 const STATIC = new Map();
 const walkPub = (d = '') => fs.readdirSync(path.join(PUB, d), {withFileTypes: true}).flatMap(e => e.isDirectory() ? walkPub(path.join(d, e.name)) : [path.join(d, e.name).split(path.sep).join('/')]);
 for (const f of walkPub()) {
