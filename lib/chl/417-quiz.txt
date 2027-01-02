@@ -1,0 +1,580 @@
+# EXL 417 quiz bank, from the Google Doc "CWA EXL 417 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 37
+@scenarios: 2
+@take: 5
+
+1 D Mrs. Inemo will not say, "Nothing has happened." What can she honestly say in its place?
+A "Nobody here would do that."
+B "It was all a long time ago."
+C "The keys prove that it did."
+D "I don't know of anything."
+
+2 D What does God charge the shepherds with in Ezekiel 34:4, besides what they left undone?
+A Ruling the flock at all, instead of serving it
+B Taking an income from the flock that they fed
+C Counting the flock too often and too carefully
+D Ruling the flock with force and with cruelty
+
+3 B According to John 10:12, what does the hireling do when the wolf comes?
+A He takes one of the sheep away for himself
+B He sees it coming, leaves the sheep alone and flees
+C He sleeps through it and notices nothing
+D He fights with it, but he is not strong enough
+
+4 C From which two directions does Paul expect wolves in Acts 20:29-30?
+A From Rome in the west, and from the east by the sea
+B From the unbelievers only, by day and also by night
+C From outside, and from among the very elders who hear him
+D From false apostles first, and later from the soldiers
+
+5 C Eli heard everything and spoke to his sons. What does God hold against him in 1 Samuel 3:13?
+A That he spoke too harshly to them
+B That he heard it from others
+C That he restrained them not
+D That he told the people about it
+
+6 D Which three things together make a gap in the wall, whoever is standing in it today?
+A Somebody is young in the faith, new in the town, and has no relatives in the Church
+B Somebody is gifted, unmarried, and has been known to the Church for a short time only
+C Somebody is poor, often absent, and does not speak the language of the other members
+D Somebody is alone with another, dependent on him, and not likely to be believed
+
+7 C Who decides in the sample Church whether harm to a child is reported?
+A The senior Pastor, after he has heard both of the sides
+B The board, in a special meeting held within three days
+C Nobody decides whether. It is reported on the same day
+D The parents, after they have prayed with the elders
+
+8 A What remains true of a person who took the Church's money and has been forgiven?
+A He never handles any money for her again, whatever else he does
+B He must be reported to the police, whatever the leadership thinks
+C He may never serve in the Church again, not even in the kitchen
+D He may hold the cash box again, once he has paid everything back
+
+9 A According to the handout, prayer and a watch belong together, as Nehemiah 4:9 shows.
+A True
+B False
+
+10 B According to the handout, the shepherd's round begins with the question, "Who in our Church would do such a thing?"
+A True
+B False
+
+11 B* The head of the women's work tells you, "so that you can protect him", that people say your friend the evangelist is too close to a girl of fifteen. What do you do today?
+A Ring up your friend and warn him kindly, so that he is more careful with the girl from now on
+B Tell the safeguarding lead what you heard and that he is your friend, and stay out of it
+C Call the girl in with her mother, and ask her in a fatherly way what there is to all this talk
+D Wait until a second person tells you the same, since one voice alone is not yet a witness
+
+12 A* You visit a woman of eighty-four. There is no food in the house. Her nephew holds her bank book and says, "She gets confused. You don't have to believe everything." What is right?
+A See that she eats today, and tell the lead today; somebody else talks with her alone
+B Accuse him to his face of robbing her, and take the bank book with you for safe keeping
+C Believe the nephew, as he is family, and pray with both of them for patience and health
+D Put her on the list for the visit in December, and ask the deacons to bring a parcel then
+
+13 A* Your own son helps with the children. His form, references and conversation are missing. What do you do?
+A He makes the tea until he has gone through the door like all the others
+B You sign for him yourself, since nobody knows him better than you do
+C You ask the lead to leave a gap beside his name and say nothing of it
+D You take him off the work for good, so that no one can talk about it
+
+14 C* In old papers you find a mother's letter about a helper. Under it is written in pencil, "Spoken to him. Settled." The man leads a teenage group tonight. What happens?
+A You talk to him yourself once more, and add a new note in pencil under the old
+B You burn the letter, since it was settled long ago and the family has moved away
+C The lead gets the letter at once and passes it on, and he does not lead tonight
+D You bring it to the next meeting of the elders, who decide whether it is serious
+
+15 D* A man who has come for six weeks offers to take over the boys' group, which has had nobody since June. "I've done it in three Churches." What is wise?
+A Announce it on Sunday, for God has plainly answered the prayers of the mothers
+B Send him away at once, for anybody who offers himself like that must be a wolf
+C Give him the group on trial, if he brings a letter from one of the three Churches
+D Thank him, let him walk the same road as all, and ring up the three Churches
+
+16 D* On the same Sunday the women's offering is missing, and a grandmother is worried about a helper and her grandson. How do you treat the two?
+A Both of them today by the police, since sin is sin and neither may be weighed up
+B Both of them calmly within the Church, since a family settles such things at home
+C The money first, as it can be proved; the boy when there is something more certain
+D The boy today, by the lead and the authorities; the money calmly and thoroughly, by the Church
+
+@group: Handout 38
+@scenarios: 1
+@take: 5
+
+17 A What does the law about the battlement in Deuteronomy 22:8 assume?
+A That there is an edge, and that one day somebody will come too close to it
+B That the owner of the house secretly wishes to push one of his guests down
+C That people who go up on a roof in the evening have only themselves to blame
+D That a railing is needed only after somebody has already fallen from the roof
+
+18 C On the road of the child, what happens if only one grown-up has come?
+A The group begins, and the second one joins them later on, as soon as the rain is over
+B The group begins with the door open, if the one who came has served for many years
+C The group does not begin; it joins another, or the children sit with their parents
+D The group begins, if the senior Pastor has given his permission for this one Sunday
+
+19 D What order does 1 Timothy 3:10 give for somebody who is to serve?
+A First appointed, and then proved in the office
+B First ordained, and then taught by the others
+C First invited, and then left to prove himself
+D First proved, and then let them use the office
+
+20 D Who walks the eight stations of the helper?
+A Everybody who is new, while those who have served long are excused
+B Only those who come from another Church, or from another town
+C Only the young ones, since the older ones have proved themselves
+D Everybody, the longest serving ones too, and the senior Pastor first
+
+21 D Why does the safeguarding lead need a second?
+A So that one of the two can always tell the board the names
+B So that the senior Pastor can choose which of them he prefers
+C So that the reporting of harm takes two days instead of one
+D For when she is ill or away, and above all for when it is about her
+
+22 A What is the first law of the road on which a worry travels?
+A Small things may go on it too, and nobody has to have proof
+B Only what two or three people have seen may go on it
+C Every worry is first taken to the person whom it is about
+D No worry is written down until the elders have prayed
+
+23 B In the sample Church, who gives the safeguarding policy, and who adopts it?
+A The board writes it by itself, and the senior Pastor has to sign it
+B The senior Pastor gives it after hearing counsel, and the board adopts it
+C The lawyer gives it, and the members vote on each point of it in turn
+D The safeguarding lead gives it, and nobody else has to know about it
+
+24 C What does the written arrangement say to somebody who has harmed a child and wants to worship?
+A He is welcome, and after five years without complaint he may help with children
+B He is not welcome, since people of that kind have no business in God's house
+C He is welcome, somebody sits beside him, and he never has a task with children
+D He is welcome, and the whole Church is told on Sunday what he has once done
+
+25 A According to the handout, a child may be comforted, where others can see it and for as long as the child needs it.
+A True
+B False
+
+26 B According to the handout, a book in which no worry was written for seven months shows that all is well with the children.
+A True
+B False
+
+27 C* A man who has taught the children for eighteen years is hurt by the new form. "You think that I might be one of those." What answer serves him and the children best?
+A "Oh, leave it, brother. Of course that doesn't mean you. It's only there for the new ones."
+B "Anybody who won't fill it in has something to hide, and that holds for you as well."
+C "If a stranger asks me whether you filled it in too, what shall I tell him? You're the door."
+D "It's the lawyer who wants it. I find it quite as foolish as you do, but what can one do?"
+
+28 B* Your best musician rehearses with singers one by one in a room without a window. "Either you trust me, or I'm the wrong man." What do you say?
+A "I trust you, so we'll leave it as it is, but please do be very careful."
+B "I trust you, and from Thursday somebody else is there, or the door is off."
+C "I don't trust you any longer, and I'd like to have your key by this evening."
+D "Let's pray about it, and talk about it again when the festival is over."
+
+29 D* At the gate a loud father wants to take his daughter. The sheet says that only the mother may fetch her. What does the helper do?
+A She gives him the girl, since he is the father and the girl is beaming at him
+B She asks the girl, in front of both, with whom she would rather be going home
+C She tells him in front of the people that his wife has warned her about him
+D She keeps to the sheet, stays kind, takes him aside, and the lead is fetched
+
+30 C* A fellow Pastor says of a former helper, "There was something. Nothing proven. But you haven't got that from me." It was about a young person. What follows?
+A You keep it to yourself, as he asked you to, and quietly choose somebody else
+B You take the man on, but keep an eye on him, since nothing was ever proven
+C He must report it today, and you tell your lead about this call, with his name
+D You warn all the Pastors in the town about the man, without saying who told you
+
+31 A* A woman of sixty-eight, who has told the little ones stories for thirty years, cannot write well, and wants to give up because of the form. What is right?
+A Somebody sits down with her and writes for her, and all the other stations stay
+B She is let off the form and the calls, since everybody knows how good she is
+C She is thanked, and has to stop, since a rule can have no regard for anyone
+D She is given a form that is already filled in, and only has to put her name to it
+
+32 C* In July your lead tells the board that there has been no single worry in her book since January. What do you do?
+A Thank God for the peace, praise the lead for it, and go on to the next item on the agenda
+B Put the blame on the lead, and look for somebody who will take her task more seriously
+C Ask whether people know the road and dare to walk it, and invite small worries on Sunday
+D Ask the helpers to write down at least one worry each month, so that the book gets filled
+
+@group: Handout 39
+@scenarios: 2
+@take: 5
+
+33 A "If somebody tells you something, do you have to tell other people?" How does Achieng answer?
+A "It depends. If somebody isn't safe, then I have to get help."
+B "No, of course not. It stays between the two of us for ever."
+C "Yes, always. I'm writing down everything that you tell me."
+D "Please go to the Pastor with it. I'm not allowed to listen."
+
+34 D What does "I believe you" mean in the first five minutes?
+A I have judged, and I know that he is guilty
+B I shall repeat this for you before the court
+C I want to hear all the details of it from you
+D I am taking you seriously, and I shall act
+
+35 D Which one question may the listener ask?
+A "Are you quite sure that you're not mistaken there?"
+B "How often did it happen, and where exactly was it?"
+C "Why did you get into his car in the first place?"
+D "Is there anything else that you'd like to tell me?"
+
+36 C How is what was said written down?
+A On the next day, when one has had time to put it in good order
+B In careful words of one's own, so that it is not embarrassing
+C At once, in the person's own words, signed and with the time
+D Only if the person agrees to come and sign it afterwards
+
+37 A What two things does Leviticus 19:16 forbid in one breath?
+A Going about as a talebearer, and standing by when it is about blood
+B Judging the mighty too mildly, and judging the poor too severely
+C Hating one's brother in one's heart, and lending him money at interest
+D Giving false witness in the gate, and refusing to pay what one owes
+
+38 C Why does the Church not first find out for herself whether it is true?
+A She is forbidden by Scripture to think about what goes on in the darkness
+B She has too few people, and the elders would have to travel too far for it
+C She has not learned it, and would warn him and make the child tell it again
+D She may do it if the family asks for it, and the man agrees to come as well
+
+39 C What do we say if it has become clear that the accused person did not do it?
+A Nothing more, so that it can be quietly forgotten by all
+B That he was lucky, and that we shall be watching him
+C That it was not so, as loudly and before the same people
+D The name of the child, so that people can avoid it
+
+40 C What does Psalm 10:14 say to somebody whom no office will hear?
+A That God hides his face, and that one has to keep silent
+B That the wicked will be put to shame before the evening
+C That God has seen it, and is the helper of the fatherless
+D That the poor should take the matter into their own hands
+
+41 A According to the handout, the safeguarding lead tells the senior Pastor that it has been reported, and does not ask him first whether it may be.
+A True
+B False
+
+42 A According to the handout, somebody who was harmed needs somebody at their side long after the day of the report.
+A True
+B False
+
+43 A* On the evening of the report the father begs you, "Let him kneel down before me, and leave quietly for reasons of health. For her sake." What do you answer?
+A "You may forgive him when your heart can. But it was his wrong, and I won't help to hide it."
+B "If you forgive him, then the matter is settled. I'll ring the office up, and we'll call it a mistake."
+C "Go home and sleep on it. We'll bring the two of them together tomorrow, and then we'll decide."
+D "That's a matter for the elders. I'll call them together tonight, and they'll vote on what to do."
+
+44 A* The man whom it is about writes to you that night, "Is something wrong?" The authority has said that he is not to be told yet. What do you do?
+A You don't answer tonight, and speak with him when and how the authority allows it
+B You write, "Nothing is wrong, sleep well," so that he doesn't become suspicious
+C You write, "Somebody has said something about you. Be careful what you say now."
+D You drive to him tonight, for he has a right to hear it first from his own Pastor
+
+45 C* A boy says, "I'd like to tell you something, but you've got to promise that it stays between us." What do you say?
+A That you promise it, since otherwise he'd go away, and then nobody at all could help him
+B That a Christian has no secrets, and that he should tell it to the whole group on Wednesday
+C That you can keep much, but must get help if somebody isn't safe, and would tell him first
+D That you don't want to hear it in that case, and that he should think it over until next week
+
+46 B* The police station says, "Settle it in your Church, Pastor." The child is at risk. What is right?
+A Hold a hearing in the vestry, and lay a fine on the man for the child's family
+B Write down who said it, go to the next door, and keep the child safe meanwhile
+C Let it rest, for you have done your duty, and the rest is in the hands of God
+D Tell the whole Church his name on Sunday, so that people can see to it themselves
+
+47 D* The wife of one of your ministers tells your wife that he has been hitting her for years. There are two small children. He is to preach on Sunday. What happens?
+A The two are invited to a conversation as a couple, and he preaches on forgiveness
+B She is asked to be patient until the conference is over, and your wife prays with her
+C You speak to him in private first, so that he has a chance to put it right by himself
+D The lead is told today because of the children, she is safe first, and he doesn't preach
+
+48 B* A helper comes in tears. Three weeks ago a child told her something, and she told nobody. What do you do?
+A Scold her in front of the others, so that nobody else ever waits for so long again
+B Pass it on now with the true date, see to the child, and then ask what held her up
+C Comfort her, and tell her that after three weeks it can't be so important any more
+D Write today's date in the record, so that she doesn't get into trouble because of it
+
+@group: Handout 40
+@scenarios: 2
+@take: 5
+
+49 D For which question do you need "two or three witnesses"?
+A May we listen to somebody who comes to us with it?
+B May we report harm to the authorities on that day?
+C May we ask him to step aside until we know more?
+D May we judge, and say before all that he did it?
+
+50 B What does 1 Timothy 5:20 say about an elder whose sin has been established?
+A That he is to be warned in private only
+B That he is to be rebuked before all
+C That he is to be sent to another city
+D That nobody is to speak of it any more
+
+51 A What does the matter of Naboth in 1 Kings 21 teach about witnesses?
+A Two are not enough if they are lying, so one has to look closely
+B Two are always enough, for the number is what Moses asked for
+C Two are too many, for one honest witness would have been enough
+D Two are needed only when it is about a king or a large vineyard
+
+52 B What does stepping aside mean?
+A He has admitted it, and the Church may begin to look for a successor
+B He does not stand where he could push the scales while it is looked into
+C He has resigned, so his wages and his house end on the very same day
+D He goes on preaching, but he takes no part in the meetings of the board
+
+53 D Who leads the matter if a grave sin of the senior Pastor is reported?
+A The first minister, since he knows the Pastor best and is already in the house
+B The board, which hears him and then decides about his office by taking a vote
+C The whole Church, which comes together and listens to him and to the witnesses
+D The covering, with two Pastors of good report who are neither friends nor rivals
+
+54 B A Pastor has a relationship with a woman who came to him for counsel. How is it named in the record?
+A They had an affair, and both of them are to blame in equal parts
+B He misused the trust of somebody who had come to him for help
+C She led him astray at a time when he was tired and very lonely
+D Mistakes were made on both sides, and both of them regret them
+
+55 A What does Nathan tell David in the same breath in 2 Samuel 12:13-14?
+A That the sin is put away, and that there are consequences all the same
+B That the sin is put away, and that nobody needs to hear about it
+C That the sin is not forgiven until David has laid down his crown
+D That the sin was Bathsheba's, and that David has to send her away
+
+56 D What does Mama Ebiere's net show about the word "restore"?
+A A torn net has to be thrown away, since it will never hold again
+B A net is mended quickest if it is left in the water while one sews
+C A mended net is always stronger than it was before, and goes deeper
+D To mend somebody is not the same as to put him back where he was
+
+57 A According to the handout, forgiveness, a place at the table, trust and office are four doors that do not open at the same time.
+A True
+B False
+
+58 B According to the handout, a shepherd who has fallen must be told after how many years he will get his office back.
+A True
+B False
+
+59 A* A mother tells the administrator that the senior Pastor harmed her son at the camp. Whom does she ring up first?
+A The safeguarding lead, and the authorities hear of it on the same day
+B The Pastor's wife, since she has known her for twenty years
+C The senior Pastor himself, so that he can explain it to the mother
+D The chairman, so that the board can talk about it on Monday
+
+60 D* Three people who don't know each other saw the senior Pastor at a hotel with a woman whom he counsels. He denies everything. In ten days he is to preach at the anniversary. What does the covering decide?
+A He preaches, for nothing is established until he has confessed it
+B He is dismissed at once, for three witnesses are more than enough
+C He preaches, but the Church is asked beforehand to pray for him
+D He steps aside now, doesn't preach, and two Pastors look into it
+
+61 B* In that matter the woman is said to have wanted to take her life. Everybody is talking about the hotel and the posters. What comes first?
+A The deacon is heard once more about the car behind the hotel
+B Somebody makes sure tonight that she is safe and not alone
+C The four countries are told that the main speaker may change
+D Pastor Lartey is asked to write down his version of events
+
+62 B* It is established, and he has confessed. He begs, "Let me tell the Church myself. I owe them that." What do you do?
+A He speaks himself, for a public confession with tears is the best healing for a Church
+B The covering says it; he may write three true sentences without a "but", to be read out
+C Nobody says anything, for the less a Church knows, the sooner she comes to rest again
+D His wife reads something out, so that people can see that the two have stayed together
+
+63 B* An evangelist speaks of "a difficult time some years ago" and says sadly, "I'd hoped that you'd be a house of grace." What is right?
+A Take him on, for anybody who asks any further does not know grace
+B Ask what it was, who was harmed, and whom you may ring up about it
+C Send him away, for nobody who has once fallen can ever serve again
+D Ask him no more, but tell your ministers that there was something
+
+64 C* After a careful hearing it has turned out that it was not so. What does the Church owe to the man who had stepped aside?
+A To say nothing more, since each new word would only remind people of the matter
+B To tell him privately, and ask him to take a smaller post for the sake of peace
+C To say it in the same place, just as clearly, and give him his keys back openly
+D To find out who had accused him, and have that person put out of the Church
+
+@group: Handout 41
+@scenarios: 1
+@take: 5
+
+65 D To whom or what is the senior Pastor accountable, according to the handout?
+A To the board, to the members' meeting, and to those who give the most
+B To nobody but God, since he alone has set him over the whole of the house
+C To his wife, to his friend in office, and to the elders, who may vote on him
+D To God, to the one over him, and to the promises about money and protection
+
+66 D What is the difference between "to" and "with" in the handout?
+A To some he speaks, and with others he keeps silent
+B To some he is a friend, and with others he is strict
+C To some he gives money, and with others he shares it
+D To some he answers, and with others he takes counsel
+
+67 C What does Paul say in 1 Corinthians 4:4, just before "he that judgeth me is the Lord"?
+A That he has done nothing wrong, and so need not answer
+B That others may judge him, if they are apostles as well
+C That he knows of nothing, and is not justified by that
+D That he has laid his accounts before the whole Church
+
+68 C Why did Paul go up to Jerusalem in Galatians 2:1-2?
+A Because the apostles had summoned him and might dismiss him
+B To receive from them the office which he had not had until then
+C By revelation, to lay his gospel before them, lest he had run in vain
+D Because the Churches in Galatia had voted that he should go
+
+69 B What does the word "particularly" in Acts 21:19 teach about giving account?
+A One gives account only on particular days, and never in between
+B One names one thing at a time, and does not stay in generalities
+C One gives account only to people who are particularly important
+D One speaks only about what God has blessed, and not of the rest
+
+70 C Which of these does a senior Pastor not have to lay open to his covering?
+A What he was given when he preached in another Church
+B Where he was on an afternoon that has no address in it
+C The names of people who have confided something to him
+D With how many people he was alone, how often and where
+
+71 B How does a Church rightly count on a Pastor's wife or husband?
+A As the one who watches over him, so that nobody else need
+B As a voice that is believed first, and not as his guard
+C As the one to blame, if she failed to notice something
+D As the one who has to keep silent about what she sees
+
+72 B By what can one tell a leash from a lamp?
+A A leash asks the questions that were agreed on beforehand
+B A leash has new questions each time that somebody is annoyed
+C A leash is held by the right person, in a room, once a year
+D A leash leaves off when the answer to the question is good
+
+73 A According to the handout, the board sits beside the senior Pastor and cannot be his covering as well.
+A True
+B False
+
+74 B According to the handout, an hour of good conversation once in one's life is enough as accountability.
+A True
+B False
+
+75 A* A minister's friend asked him every month, "Is everything all right?", and he always answered, "We're trusting God." After nine years he fell. What was missing?
+A Questions so concrete that one can't answer them with a mist
+B A second friend, who would have asked him the same question
+C Longer meetings, with more prayer and with much more fasting
+D A friend who was less busy, and who lived in the same street
+
+76 B* The office of your covering writes that from January every "son" has to send a fixed monthly seed. What do you do?
+A Pay it in secret out of the Church's money, since one does not haggle with one's own father
+B Go to him with honour, say that you can't pay for being a son, and ask for his questions
+C Preach on Sunday against false fathers, so that your people can see that you are a free man
+D Write back that from now on you need nobody over you, since the Lord alone is your covering
+
+77 A* A loud man asks you in the yard what you were given for a journey. It stands in the gift book. How do you answer?
+A You name the two people who see the book, and say that he may ask them
+B You tell him the sum in front of everybody, so that he is put to shame
+C You say that God's servant owes nobody on this earth any account at all
+D You promise to have it put up on the notice board from now on every month
+
+78 B* Your covering asks, "Is there anything else?" There is something, and you hear yourself say, "No, that's all." What now?
+A Leave it at that, and put it right by yourself before next time
+B Take it back in the same minute, and then say it particularly
+C Send him a message about it in some weeks, in general words
+D Tell him something small, so that the visit wasn't in vain
+
+79 C* A founder has nobody over him, and it will take him months to find a covering. What is wise for the time until then?
+A To let his own board be his covering until he has found one
+B To take the most famous name, and to ask about the rest later
+C To ask two Pastors of good report to stand in for that time
+D To do nothing, since he has managed well enough without one
+
+80 B* The young Pastor who has you over him asks you six times a day what he should do. What helps him most?
+A To go on answering everything, since a good father is there for his son at all hours
+B To let him say what he is going to do and why, and ask what he is overlooking
+C To stop answering him altogether, so that he learns it the hard way, as you had to
+D To send him a list of decisions for the whole year, so that he need not ask again
+
+@group: Handout 42
+@scenarios: 2
+@take: 5
+
+81 A What does this course teach about control in the Church?
+A Control led by the Holy Spirit is right, and manipulation is wrong
+B All control is wrong, and leaders should only accompany people
+C Control is right as long as the Pastor gets what he had wanted
+D Control is a necessary evil, until all the members are mature
+
+82 D How does the handout describe manipulation?
+A Telling somebody plainly what I want, and being disappointed when he says no to me
+B Warning somebody of a real danger, in words that frighten him and make him angry
+C Taking a post away from somebody, although he would have liked to go on with it
+D Getting somebody to do what I want in a way I could not tell him about while I do it
+
+83 C What did Pastor Sokari do wrong when Tarila wanted to go to the college?
+A He wanted her to stay on with the hundred and ten children
+B He told her as her Pastor what he thought about it himself
+C He hid his own wish and his fear behind God's Name
+D He did not leave the whole matter to the children's helpers
+
+84 A Which are the five marks of godly control?
+A Open, for the people's good, led by the Spirit and the Word, accountable, aimed at maturity
+B Strict, rare, quiet, led by the board and its minutes, and aimed at the peace of the Church
+C Kind, soft, shared by all, led by what people feel, and aimed at avoiding every conflict
+D Hidden, loyal, quick, led by the Pastor's impressions, and aimed at the growth of the work
+
+85 D How does Paul describe himself in 1 Thessalonians 2?
+A Gentle as a nurse, and therefore never giving anybody a charge
+B Strict as a father, for a nurse has no place in a Church of God
+C Like a friend among friends, who shares but never exhorts anyone
+D Gentle as a nurse, and charging them as a father does his children
+
+86 D What did Jesus do when the rich young man went away grieved?
+A He ran after him and offered him an easier way to follow
+B He told the crowd what would now happen to the young man
+C He sent two of the disciples to find out where he lived
+D He had loved him and told him the truth, and he let him go
+
+87 A On Jetty Road, how does one speak of a word from God about another person's life?
+A "I have an impression. I may be wrong. Take it to God yourself."
+B "Thus saith the Lord, and whoever contradicts it resists him."
+C "The Lord told me this about you, and the elders confirm it."
+D "I may not tell you what it is, but you're in great danger."
+
+88 A Why does the handout count three weeks of coldness as a weapon?
+A It punishes somebody without telling him what it is about
+B It takes longer than the elders have allowed for discipline
+C It is against the custom of greeting each other at the gate
+D It shows that the Pastor has no time for prayer any longer
+
+89 A According to the handout, it is right to ask openly for money, and to say what it is for and who counts it.
+A True
+B False
+
+90 A According to the handout, a true warning in a sermon is love and not manipulation.
+A True
+B False
+
+91 B* A guest takes the microphone: "Seven people here are to give a thousand. Whoever doesn't obey closes a door." Two widows are looking for their purses. What does the senior Pastor do?
+A He waits until the end, and speaks with the guest about it alone in the office
+B He takes the microphone at once, and says that here nobody gives of necessity
+C He lets it go on, since one doesn't touch the Lord's anointed in front of people
+D He gives the first thousand himself, so that the widows are not put under pressure
+
+92 A* On the Monday after the confession Mr. Dumo says, "You don't want to push anybody any more. So then, about the hall." What is the right answer?
+A "I confessed that I lied. I didn't confess that I lead. The hall is the children's."
+B "You're right. After what I've said, I can't refuse you anything for the moment."
+C "The Lord has shown me that your team has no place in this house on that evening."
+D "I'll let the board decide on it. I'd rather not decide anything more by myself."
+
+93 B* A couple wants to marry, and you have a bad feeling about it. "What does the Lord say, Pastor?" How do you lead them rightly?
+A Say that the Lord has shown you that he isn't the right one, so that they separate quickly
+B Say plainly what worries you and that you set no date yet, and send them to God themselves
+C Say nothing of your worry, since it is their own life and a Pastor must not control anybody
+D Say that it's wonderful, and tell her mother in private that she ought to stop the wedding
+
+94 B* You told a worship leader that he may not be alone at night with members of the band. "That's spiritual abuse. You're controlling people." How do you answer?
+A Apologise and take the rule back, since where the Spirit is there must be liberty
+B Hold it up against the five marks, name who is over you, and don't give way in it
+C Tell him that God will judge him, because he has lifted up his hand against you
+D Take no notice of him for three weeks, until he understands it by himself
+
+95 C* Years ago you harmed somebody from the pulpit. You want to put it right. How do you begin?
+A Go to the person's door unannounced, so that there is no way out for either of you
+B Have the person called to your office, and pray with both the elders in the room
+C Tell the one who is over you, and then ask the person whether you may come
+D Say on Sunday that if you have ever hurt anybody, then you are very sorry for it
+
+96 A* A minister never wants to hurt anybody. In his branch two families decide everything, and a mother is worried about a helper and her daughter. What comes first, and what then?
+A First the child, today; then you help him to take up the staff again
+B First a course for him on leadership; then a conversation with them all
+C First the two families are put out; then the child's mother is visited
+D First he prays for courage for a month; then he speaks to the helper

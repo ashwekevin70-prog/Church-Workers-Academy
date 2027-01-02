@@ -1,0 +1,592 @@
+# EXL 415 quiz bank, from the Google Doc "CWA EXL 415 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 30
+@scenarios: 1
+@take: 4
+
+1 C What does Paul put in place of a second "rule" when he comes to the Church of God?
+A "Be lord over"
+B "Sit before"
+C "Take care of"
+D "Stand apart from"
+
+2 D How does the handout describe the home of a Pastor in relation to the kingdom of God?
+A It is a rival to the kingdom
+B It is a rest from the kingdom
+C It is the reward of the kingdom
+D It is the first field of the kingdom
+
+3 C What stood in Ibinabo's exercise book besides the strokes?
+A Small circles for evenings when guests had come by
+B Short prayers for evenings when he had been ill
+C Small crosses for evenings when he was really there
+D The names of those who had kept him at the office
+
+4 D What marks "a season of all hands" and sets it apart from a habit?
+A It has a budget, and the board signs for it every single month
+B It comes over everybody at once, and nobody could have planned it
+C It has no end, and so the house has to grow used to it in time
+D It has a name and an end, and the house hears both beforehand
+
+5 A Whom did Jethro bring with him into the wilderness, before he gave Moses his advice?
+A Moses' wife and his two sons
+B The seventy elders of Israel
+C Aaron, Miriam and the Levites
+D Judges whom he had trained
+
+6 D What did David do after the ark had been brought up and the people had been blessed?
+A He stayed to eat with the priests
+B He went up alone to pray till dawn
+C He sent his servants home to Michal
+D He returned to bless his household
+
+7 B Who decides on Jetty Road whether something is a storm that may break the House Page?
+A Ibinabo, when she has asked Boma
+B Belema, and not the Pastor himself
+C The chairman, once in three months
+D The one who is ringing the Pastor up
+
+8 A According to the handout, when God sends more people into a young work, the posts that the early years laid on the Pastor's wife or husband are to be lifted off as they are for everybody else.
+A True
+B False
+
+9 B According to the handout, the Pastor should explain the reading first at family worship, so that the others know what to answer.
+A True
+B False
+
+10 A* You are at table, as you promised. A member rings up: his neighbour has let down his tyres again, and he wants you at once. Nobody is hurt or in danger. What do you do?
+A Tell him that you are at table, ring him back at half past eight, and keep to it
+B Go to him at once, since a shepherd never lets one of his people wait for him
+C Let it ring without an answer, since nobody may break into the family's evening
+D Hand the telephone to your wife, since she can calm him while you go on eating
+
+11 D* Your Church has fourteen members. Your wife leads the singing, teaches the children and cleans, and she says that she cannot go on. Nobody else is there. What is the best first step?
+A Remind her that all hands are needed, and that the reward will be great in heaven
+B Take over all three yourself as well, so that nobody in the Church notices anything
+C Close the Church for three months, since a wife must always come before the work
+D Believe her, and see together what can rest for a time or be shared by all fourteen
+
+12 B* You come home from a wonderful service, and your wife says at the door, "You forgot the eggs." What does the handout advise?
+A Tell her at once what God did today, so that she sees what really matters
+B Ask first how it was for her today, and tell her about the service afterwards
+C Say nothing until the evening, and then explain to her how you felt about it
+D Go back to the office for an hour, until both of you are in a better mood
+
+13 A* The head of your builders has been at the site six evenings a week for two years. The roof is on, and four others can do the work now. What is the Pastor's task?
+A To tell him that the season is over, to thank him, and to send him home at five
+B To praise him before everybody, and to ask him to begin the next building at once
+C To say nothing, since a grown man has to know for himself when it is enough
+D To wait until his wife complains, and then to have a serious talk with the two
+
+14 A* Your husband, who leads the Church, is at home every evening. But since October he has sat there silent, and the children tiptoe. What is wise?
+A Tell him kindly what you see, and ask him to go to a doctor and to his overseer
+B Count the evenings for him, and show him the list when the month has come to an end
+C Keep the children away from him, and wait until the heaviness has passed by itself
+D Ask the prayer group to pray for him, and tell them what it has been like at home
+
+@group: Handout 31
+@scenarios: 1
+@take: 4
+
+15 A Which question did Pastor Sokari write on the first clean page of the blue exercise book?
+A Who is Ibinabo's Pastor?
+B What does Ibinabo want from me?
+C Which post suits Ibinabo best?
+D Where will Ibinabo sleep later?
+
+16 A What does the handout say about the office of "the Pastor's wife"?
+A There is no such office in the Bible
+B It is named among the gifts of Christ
+C It belongs to every married elder's wife
+D It was given first to Peter's wife
+
+17 B What did Priscilla do together with her husband Aquila?
+A They led the king's men to the book of the law
+B They explained the way of God more exactly to Apollos
+C They kept the robes of the priests in Jerusalem
+D They travelled with Peter to the Churches in Asia
+
+18 C What may be hindered, according to 1 Peter 3:7, if a husband does not honour his wife?
+A His wages
+B His friends
+C His prayers
+D His sleep
+
+19 A Whom did the disciples rebuke, so that the Lord was much displeased?
+A Those who brought young children to Him
+B Those who asked Him about divorce
+C Those who had sold all that they had
+D Those who wanted to sit beside Him
+
+20 D Why, according to Colossians 3:21, are fathers not to provoke their children?
+A Lest they be ungrateful
+B Lest they be disobedient
+C Lest they be rewarded
+D Lest they be discouraged
+
+21 A What do we learn in Acts 21 about the daughters of Philip the evangelist?
+A All four of them prophesied
+B Two of them were married to Pastors
+C They made coats for the widows
+D They had left their father's faith
+
+22 B According to the handout, a wife who speaks with a trusted person about her marriage is always breaking faith with her husband.
+A True
+B False
+
+23 A According to the sample page, if somebody in the Pastor's house is in danger, the safeguarding lead and the authorities are told, and the Pastor is not asked whether he agrees.
+A True
+B False
+
+24 A* At the interview the chairman of a Church smiles and says, "We've heard that your wife sings. We're getting two for one!" What do you do?
+A Say kindly, there and then, that they are calling you, and that she'll answer for herself
+B Laugh along, and explain to your wife on the way home that they didn't mean it like that
+C Promise that she will sing at Easter, so that the evening doesn't end in embarrassment
+D Tell them that she will never do anything at all in the Church, and ask for a higher wage
+
+25 C* Your daughter of sixteen says, "I don't know whether I believe any of it." On Sunday she is to lead the children's singing. What is best?
+A Explain to her that it'll pass, and ask her to go on singing so that nobody notices
+B Give her three books on the truth of the Bible, and examine her on them next week
+C Thank her for telling you, listen for a long time, and take Sunday's task off her
+D Tell the Church openly about it, and ask everybody to pray for her after the service
+
+26 C* Seven boys are running in the hall. An elder takes only your son by the arm and says, "What are people to think of your father?" How do you deal with it?
+A Scold your son as well, so that the elder and the others see that you have no favourites
+B Correct the elder aloud before everybody, so that nobody ever speaks to your son again
+C Send all seven out, speak to the elder alone, and ask your son what it was like for him
+D Say nothing at all, since a Pastor's child has to learn to bear more than the others do
+
+27 D* Your wife has found an older woman to whom she goes for a talk once a month. "It's doing me good," she says. What do you ask her afterwards?
+A "What did you tell her about me?"
+B "Does she think that I am right?"
+C "May I come along with you next time?"
+D "Was it good?" and nothing more
+
+28 C* Your child of eight tells you that a friend of the family, a worker in the Church, has touched him in a way that frightened him. What do you do?
+A Ask the worker to come to your house, so that you can hear both sides of it before you judge
+B Tell the child to keep it to himself until you have found out whether he has understood it rightly
+C Believe him, say that it isn't his fault, and get the safeguarding lead and the authorities at once
+D Put the worker in another team for now, and speak about it to the board at its next meeting
+
+@group: Handout 32
+@scenarios: 2
+@take: 5
+
+29 B What does "agreed" mean in Amos 3:3, as the handout explains it?
+A That the two think the same about everything
+B That the two have met and made an arrangement
+C That the two families have signed the papers
+D That the two have never yet had a quarrel
+
+30 A Which four words from Genesis 2 carry the eight evenings of the Road?
+A Leave, cleave, one flesh, not ashamed
+B Name the beasts, sleep, build, rule
+C Ask, seek, knock, and it shall be opened
+D Love, honour, comfort, keep for ever
+
+31 D The men had agreed on everything, and the gold lay there. What did Rebekah's family still do before they sent her away?
+A They asked the servant to swear an oath again
+B They asked Isaac to come and fetch her himself
+C They asked her father what she was worth to him
+D They asked her herself whether she would go
+
+32 A What does the Church ask about the visit to the doctor?
+A Whether both have been, and have told each other
+B Whether both will bring the results to the office
+C Whether the doctor would advise the two to marry or not
+D Whether either of them would rather keep it hidden
+
+33 A Who, as a rule, walks beside a couple through the eight evenings?
+A A married couple who have been trained for it
+B The senior Pastor, who always does it by himself
+C The parents of the bride and the groom
+D The youngest elder and his secretary
+
+34 D What are the three answers that a couple can be given at the end of the Road?
+A Green; yellow; and red, with a number
+B Passed; passed with honour; failed
+C Soon; later; and ask somebody else
+D Yes; not yet, and this is missing; no
+
+35 C What is written on the sheet that is kept about a couple?
+A Everything that each of them said in the twenty minutes alone
+B The opinion of the mentors about each one's character
+C Dates, who was there, the subject, and what was agreed
+D The results of the doctor and the size of the gifts
+
+36 A According to the handout, Jetty Road conducts no wedding if one of the two is being forced, or is afraid of the other.
+A True
+B False
+
+37 A According to the handout, nobody leads the evenings of the Road for his own relations, and the senior Pastor keeps to this as well.
+A True
+B False
+
+38 B* A generous family wants a wedding in three weeks, without the evenings. They have just given the largest gift for the roof. What does the Pastor do about the gift?
+A Spend it on the roof at once, since a gift to God may never be refused by any of His people
+B Lay it aside, tell the board, and give it back if it was meant for the wedding
+C Keep it, and offer the family three short evenings in exchange, so that nobody is offended
+D Thank them once more from the pulpit, and leave the question to the treasurer after Easter
+
+39 C* In the twenty minutes alone a bride tells your wife, "He did push me once. Please don't tell anybody." What happens now?
+A The next evening is about anger, and your wife asks both of them gently how they quarrel at home
+B Your wife keeps it to herself, as she was asked to, and watches the two more closely from now on
+C The Road stops, the safeguarding lead is told that day, and he hears nothing from you
+D The bridegroom is asked that same evening whether it is true, so that it can be forgiven quickly
+
+40 C* Two leaders, both widowed and fifty-eight, smile and say, "Surely the two of us don't need the evenings." What do you answer?
+A That they are right, since they have both been married before and have served for twenty years
+B That they may choose two of the eight evenings, and can leave out the one about the families
+C That it applies to everybody, and that two families need much talking about
+D That they should teach the others instead, and may set the date with Belema in the meantime
+
+41 C* Eight evenings are over, and nothing is wrong. But both mentors notice that the two speak only to them and never to each other. What do you do?
+A Say nothing, since the evenings are over and nothing that is forbidden has been found
+B Tell them that God has shown you that the two of them don't really belong together
+C Tell them kindly what you've noticed, and give them evenings with just the two of them
+D Ask the parents of both whether the two have always been so quiet with each other
+
+42 B* On the sixth evening a young man says, "I have a son of four. She doesn't know." What is right?
+A The mentors tell her a year after the wedding, when the two have grown used to each other
+B He tells her before they go on; she gets time and help, and may still say no
+C He confesses it to God alone, since what has been forgiven must not be mentioned again
+D The mentors write it on the sheet, and she may read it there if she should ever ask for it
+
+@group: Handout 33
+@scenarios: 1
+@take: 4
+
+43 A With which sentence does family ministry begin, according to the handout?
+A The Church gives something back to the homes
+B The Church opens one group for every need
+C The homes send their children to the Church
+D The Pastor visits each of the homes in turn
+
+44 C Which four places for teaching one's children does Deuteronomy 6:7 name?
+A The temple, the field, the gate and the market
+B Sabbath, new moon, harvest and the yearly feast
+C Sitting at home, walking, lying down, rising up
+D The table, the altar, the well and the threshing floor
+
+45 D What does God say He has been between a man and the wife of his youth (Malachi 2:14)?
+A Avenger
+B Helper
+C Stranger
+D Witness
+
+46 B What does Paul call it when one person is unmarried and another is married (1 Corinthians 7:7)?
+A Each has his own share of blame
+B Each has his proper gift of God
+C Each has chosen his own burden
+D Each has still to find his half
+
+47 B What is the order that Paul gives for the care of a widow in 1 Timothy 5?
+A The Church first, and then her own family if something is left
+B Her own family first, and then the Church if she has nobody
+C The neighbours first, and then the elders of the town in the gate
+D She herself first, and then the Church when she is past eighty
+
+48 D What does Jesus give to His mother from the cross?
+A A sum of money for her old age
+B A place in the temple with Anna
+C A promise that she would marry
+D A son, and with him a home
+
+49 A What happens on Jetty Road on Mondays and Thursdays since July?
+A Nothing; the evenings belong to the homes
+B The men and the women meet separately
+C Everybody meets with the children at six
+D The five tables plan the next programme
+
+50 B According to the handout, somebody who lives alone has more time than others, and so he can be given several posts.
+A True
+B False
+
+51 A According to the handout, a Lamp Evening is not the place to send a couple if one of the two is afraid of the other.
+A True
+B False
+
+52 B* At the blessing of the families a helper tells a mother who brings up her daughter alone, "Only complete families, please." What should the Church change?
+A The blessing is held twice, first for the complete and then for the other families
+B Every household is called to the front, and one person may be a household too
+C The blessing is given up, so that from now on nobody has to feel left out of it
+D The mother is asked to stand with another family, so that the picture is complete
+
+53 B* The head of your ushers serves in four groups. His wife says that he is never at home. He asks you to talk to her about the kingdom of God. What do you do?
+A Talk to her about it, since a wife who understands the kingdom will not complain any more
+B Look at his week with him, and take away the posts that are too many, above all your own
+C Give her two posts as well, so that the two of them are together in the Church every evening
+D Tell him to leave all of the groups at once, since the work of God can always do without him
+
+54 B* It is the fifteenth day after the funeral of a member's wife. What does the sample page have the Church do?
+A The Pastor preaches a sermon about heaven, and the family is thanked for its faith
+B Somebody comes, the same person each time, and then every week for a good while
+C He is given a post with much to do, so that he does not sit at home and brood
+D The Church waits until he asks for something, since grief wants to be left alone
+
+55 A* A young mother who had sinned and has repented asks for her baby to be blessed before the Church. An elder is against it. What is right?
+A Bless the child openly, like every other, with the whole Church promising its help
+B Bless the child quietly in the vestry, so that nobody thinks that sin is approved of
+C Put it off until she is married, so that the child can be brought by both its parents
+D Let the Church vote on it, so that the elder and the mother can both accept the result
+
+56 B* A couple who have been married for nine years have no child. Members keep telling them what to do and what God will do. How do you protect them?
+A Call them to the front every month, so that the whole Church can lay its hands on them
+B Ask people to stop the advice and the dates, and let the two say when they'd like prayer
+C Tell them to look for the sin that is standing in the way, and help them to confess it
+D Put them in charge of the children's hour, so that they have a family of their own there
+
+@group: Handout 34
+@scenarios: 1
+@take: 4
+
+57 C Which three roads does the handout keep apart in the first hour?
+A The sin is small; the sin is great; the sin is public
+B The wife is right; the husband is right; both are wrong
+C The door creaks; the trust is broken; there is danger
+D They are members; they are leaders; they are strangers
+
+58 B How did David escape when Saul wanted to have him killed in his own house?
+A Jonathan hid him behind the great stone
+B Michal let him down through a window
+C Samuel sent the servants away by prayer
+D Abigail took him out among her asses
+
+59 C What does Hosea himself promise his wife in Hosea 3:3, besides what he asks of her?
+A "So will I watch over thy paths"
+B "So will I tell thy friends of it"
+C "So will I also be for thee"
+D "So will I give thee a bill"
+
+60 C In which two cases, by Scripture and Pastor Ashwe's books, is divorce allowed?
+A Long quarrels, and the wish of both the families to end it
+B Illness that lasts for years, and the lack of any children
+C Sexual unfaithfulness, and desertion by one who doesn't believe
+D Debts that were hidden, and a promise that has been broken
+
+61 D What does "allowed" mean here, as the handout explains it?
+A It must be done, before others follow the example
+B It may be done, if the board has voted for it
+C It must be done, if the elders find out about it
+D It may be done, but it is never commanded
+
+62 C Who decides, after honest questions and good counsel, whether the Church can conduct a second marriage?
+A The family elders
+B The two mentors
+C The senior Pastor
+D The first partner
+
+63 C Which three things does the handout keep apart when somebody has been harmed at home?
+A Praying, fasting, giving thanks
+B Confessing, weeping, kneeling down
+C Forgiving, trusting, living together
+D Listening, teaching, punishing
+
+64 A According to the handout, where there is violence or fear, the couple are not counselled together, and there is no mediation between them.
+A True
+B False
+
+65 B According to the handout, Hosea 3 is a law which obliges everyone who has been betrayed to take the other one back.
+A True
+B False
+
+66 B* A husband sits weeping in your office. His wife has gone to her sister with the children because, he says, he "shouts". He asks you to ring her up and bring her back. What do you do?
+A Ring her up in his presence, so that both can hear how sorry he is for what he did
+B Pass on nothing, listen to him, and have a woman ask her alone whether she is safe
+C Drive to the sister with him, since a talk between the four of you will calm it down
+D Tell him that she has sinned by leaving, and write her a letter about 1 Corinthians 7
+
+67 B* In the kitchen a wife shows you a bruise. Her husband leads the choir, there are two children, and one was hit too. The convention is in twelve days. What is right?
+A Wait until the convention is over, so that five Churches don't have to suffer for it
+B Stay with her, and bring in the safeguarding lead and the authorities within the hour
+C Ask for a second witness, since an elder may not be accused by one person on her own
+D Invite both of them this evening, so that he can confess it and ask her to forgive him
+
+68 B* A husband who betrayed his wife tells her a little more of the truth every few weeks. Each time she breaks down again. What should have happened, and can still happen now?
+A He tells her nothing more at all, since every further word would only hurt her once again
+B He tells all that she wants to know, once, prepared with his Pastor, so that nothing new comes later
+C She is asked to put no more questions, since she promised at the beginning to forgive him
+D The Pastor tells it to her in his place, and he himself may keep away until it has healed
+
+69 B* A wife whose husband confessed an affair six weeks ago is told by her friends that it is time to get over it. What do you say to her?
+A That her friends are right, since love keeps no record of what has been done to it
+B That nobody may hurry her, and that you'll stay with her whichever way she decides
+C That she has to leave him now, since otherwise he will certainly do it a second time
+D That she should lead the Lamp Evening with him, so that others can learn from it
+
+70 A* A girl of eight says in the children's hour, "We have to be quiet when Dad comes home, or else Mum falls down the stairs." What does her teacher do?
+A Thank her, write it down word for word, and tell the safeguarding lead at once
+B Ask the mother about it in the yard, while the father is fetching the car
+C Ask the girl many questions, so that there is no mistake about what happened
+D Send her home as usual, and pray for the family with the other teachers
+
+@group: Handout 35
+@scenarios: 2
+@take: 5
+
+71 D Which three screens does the handout put round every conversation?
+A The prayer, the Word and the oil
+B The Pastor, the board and the lawyer
+C The door, the roof and the cellar
+D The place, the people and the paper
+
+72 C What is the rule for the place, learned from the Lord's conversation at the well?
+A Heard, and not seen
+B Neither seen nor heard
+C Seen, and not heard
+D Seen and heard by all
+
+73 C Whom did the Lord take in with Him to the daughter of Jairus?
+A Only her father, because he had asked Him
+B All those who had been weeping in the house
+C Her father and mother, and three disciples
+D Nobody, because He wanted to be undisturbed
+
+74 D What was special about the day on which Joseph was accused (Genesis 39:11)?
+A The captain of the guard had come home too early
+B The servants had heard every word at the door
+C The other prisoners had given evidence for him
+D None of the men of the house was there within
+
+75 A What may be written on a card about a conversation?
+A What the next person has to know in order to help
+B What the listener himself finds it hard to carry
+C What the listener suspects but has not yet asked
+D What the listener thinks of the person's family
+
+76 A Which four lines about passing something on are drawn from Acts 23?
+A To the one who can help; as much as needed; at once; protect the one who told
+B To the whole Church; with all the details; on the Sunday; and with many tears
+C To nobody at all; for as long as one lives; on no account; not even in danger
+D To the prayer group; without any names; each Wednesday; and with fasting too
+
+77 A What is "the second chair"?
+A An experienced person who listens once a month to the one who listens
+B A seat in the small room that is kept free for the senior Pastor
+C A place in the vestry for those who are waiting to be called in
+D A chair on which the husband sits while his wife is speaking
+
+78 A According to the handout, an innocent person is also protected if somebody else is within sight.
+A True
+B False
+
+79 B According to the handout, a good listener promises at the beginning, "You can tell me everything, and it'll stay between us."
+A True
+B False
+
+80 B* An elder saw a sister come out of your office in tears. He asks what is wrong, "only so that I can pray for her". What do you say?
+A That it is about her marriage, but that he must please not tell it to anybody else
+B That you can't say anything about it, and that he may ask her himself how she is
+C That there is nothing at all the matter, so that he doesn't go on thinking about it
+D That he'll hear of it at the next elders' meeting, when you have spoken with her
+
+81 B* At the door, at the end of the fifth conversation, a man says, "Sometimes I think it'd be better if I weren't there any more." What do you do?
+A Pray with him for a moment, and make a new appointment for the same hour in the coming week as usual
+B Ask him directly whether he is thinking of taking his life, and don't leave him alone till help is there
+C Tell him that a Christian must never say such a thing, and read him a psalm that speaks about joy
+D Write it on his card, and ask the second chair about it when you meet at the end of this month
+
+82 C* A book with your notes about fourteen people was lost for an hour and a half. Somebody read four lines of it. What do you do about the fourteen?
+A Tell nobody, since the book has come back and they would only lose their trust in you
+B Announce it on Sunday without any names, so that each of them can work it out himself
+C Go to each of them yourself, say it honestly, ask forgiveness, and change something
+D Write to them all after some months, when nobody in the town is talking of it any more
+
+83 D* Late on Saturday a young woman from the choir writes, "You're the only one who understands me." She is in no danger. What is wise?
+A Ring her up and talk until she is calm again, and delete the messages before you go to bed
+B Don't answer at all, and take care to walk past her on Sunday without saying good morning
+C Meet her after the service in your office, since a shepherd knows each of his sheep by name
+D Answer briefly, delete nothing, and see that a woman rings her up in the morning
+
+84 D* You know from your listening that a man who is suggested for the youth work has a struggle that speaks against it. Nobody else knows it. Where do you begin?
+A With the board: give them a hint without saying what it is
+B With his wife: ask her whether she knows of it and agrees
+C With the vote: be silent, and hope that another man is chosen
+D With him: ask him what he himself thinks he ought to do
+
+@group: Handout 36
+@scenarios: 2
+@take: 4
+
+85 D What does the Samaritan say that makes the difference between handing over and getting rid of?
+A "I have done my part"
+B "Let him pay thee"
+C "He is not my kin"
+D "When I come again"
+
+86 C What did Isaiah have laid on the boil, although God had already promised that Hezekiah would live?
+A Oil and wine
+B Water from Jordan
+C A lump of figs
+D Salt and honey
+
+87 B How does Paul speak of Luke in Colossians 4:14?
+A As "the former physician"
+B As "the beloved physician"
+C As "my own son in the faith"
+D As "the keeper of the books"
+
+88 C What is the order of the four circles of those who listen?
+A The senior Pastor; the board; the elders; and then the other members
+B The family; the neighbours; the police; and last of all the Church
+C Everybody; those who listen; the senior Pastor; the helpers in the town
+D The deacons; the mentors; the lawyers; and then the General Overseer
+
+89 A What happens, according to the sample policy, after about six conversations if nothing has moved?
+A It is looked at again, and somebody who can help is brought in as well
+B The person is told in a kind way that he himself has to do more now
+C The conversations are ended, so that somebody else can have the hour
+D The person is asked to fast, and to come back when he has finished
+
+90 B For whom does the counselling policy hold first of all?
+A For the new listeners
+B For the senior Pastor
+C For the younger elders
+D For those who are paid
+
+91 D How does one find out whether a helper in the town is good?
+A By reading the sign on his door
+B By asking what he pays for each one
+C By sending somebody there to try it
+D By going there oneself, and asking
+
+92 A According to the handout, prayer for the sick and a visit to the doctor belong together and are not two roads between which one has to choose.
+A True
+B False
+
+93 A According to the handout, we never tell anybody to stop taking a medicine that has been prescribed.
+A True
+B False
+
+94 D* A man in your office has not slept for days, talks without a pause, and believes that he is being followed. You have prayed with him several times. What is right now?
+A Pray on until he is calm, since to go to a doctor now would be unbelief
+B Send him home to rest, and ask his wife to bring him back on Friday
+C Keep him in the Church for a week without food, until it has left him
+D Go with him to a doctor today, stay beside him, and go on praying
+
+95 A* A doctor to whom you take people thanks you with a large sum "for the building". What do you do?
+A Send it back with thanks, tell the board, and note it as returned
+B Keep it, since it is for the building and not for your own pocket
+C Take half of it, and agree on the same share for the next time
+D Keep it quietly, and take your people to another doctor from now on
+
+96 D* One of your listeners has met a woman every week for eleven months. "She'd be dead without me," she says, and she's worn out herself. What do you do?
+A Praise her for her faithfulness, and ask her to come twice a week until it's better again
+B Forbid her to see the woman, and tell the woman by letter that the conversations are over
+C Ask other listeners to pray for both of them, and look at it again when the year is over
+D Have her asked directly about it today, go to a doctor with both, and give your listener a rest
+
+97 D* Somebody needs more help than you can give. Which words hand him over without letting go of him?
+A "I can't do any more for you. Here is a number, and please let me know if it's any good"
+B "Your case is too hard for the Church. They have people over there who are paid to do it"
+C "If you had more faith, you wouldn't need it. But go, and we'll see whether they can help"
+D "On Wednesday I'll be at your door. I'll go in with you, and on Friday I'll ask how it was"
+
+98 D* Somebody complains that one of your listeners has passed on what was told to her. What does the sample policy provide?
+A The listener herself goes to the person, and finds out who has been complaining
+B It is dealt with in front of the whole group, so that all of them can learn by it
+C Nothing is done until a second person comes who has had the same experience
+D Somebody else looks into it, and until it is clear she doesn't listen to anybody
