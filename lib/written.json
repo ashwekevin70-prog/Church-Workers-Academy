@@ -1,63 +1,4 @@
 {
- "CWS 136": {
-  "take": 2,
-  "marks": 5,
-  "words": [
-   120,
-   180
-  ],
-  "how": "The portal draws 2 of these 4 questions for each student. Each answer is worth 5 marks and should be about 120 to 180 words. Tutors mark with the guide under each question. Award marks for clear understanding in the student's own words, not for exact wording. Do not ask students to name people or to describe private matters in their Church, and do not mark down an answer because it is general where the question allows it.",
-  "items": [
-   {
-    "n": 1,
-    "from": "Handout 27",
-    "q": "Your Pastor asks you to begin a small team that will see that no elderly member waits alone at the roadside after the service. In 120 to 180 words, explain what you will do before you ask anyone to join you, and why each step matters. Use at least one truth from Nehemiah 2 in your answer.",
-    "guide": [
-     "A mandate in writing, agreed with the Pastor (at least three of its lines named, such as purpose, what is ours and not ours, decisions, people, money, review date, what would make us stop) (1 mark)",
-     "Two or three Sundays of watching and counting, with what would be counted (how many wait, for how long, who already helps) (1 mark)",
-     "Borders agreed with at least two neighbours, such as security, welfare or visitation (1 mark)",
-     "Names go to the Pastor first, then to the worker's own head, and safeguarding checks come before the first duty (1 mark)",
-     "Nehemiah 2 used truly, for example that he was sent with letters and timber, viewed the wall before he spoke, or told of both God's hand and the king's words (1 mark)"
-    ]
-   },
-   {
-    "n": 2,
-    "from": "Handout 28",
-    "q": "You have been posted to a team of six whose members are late, divided into two groups and mostly silent. In 120 to 180 words, explain how you will use the first two weeks: what you will do at once, what you will leave until later, and how you will find out what has happened to them. Show how Ezekiel 34:16 shapes the way in which you look at the workers.",
-    "guide": [
-     "Goes as one who is sent, with the charge and limits from the Pastor, and is introduced by him (1 mark)",
-     "Doors today: stops what is unsafe, supplies one or two small needs, and begins to pray with them (1 mark)",
-     "Walls later: no new rule, rota or removal until after listening and the Pastor's agreement (1 mark)",
-     "Twenty-minute sittings with all six, the same questions, honest limits on privacy, and asking whether each has never been told, cannot or will not (1 mark)",
-     "Ezekiel 34:16 used truly: lost, driven away, broken and sick are different hurts that need different hands (seek, bring again, bind up, strengthen), described without labelling anybody (1 mark)"
-    ]
-   },
-   {
-    "n": 3,
-    "from": "Handout 29",
-    "q": "You have just been made head of a department that has kept no records for years, and there is talk that things have been stolen. In 120 to 180 words, explain how you will carry out the first count and what you will and will not say about the differences.",
-    "guide": [
-     "Brings it to the team as protection for honest workers and not as a search for a thief, and gives notice so that things at home can come back (1 mark)",
-     "Asks the office for any old list, and counts with one other person who knows the store, one calling and one writing, both signing (1 mark)",
-     "Writes only what was seen, with a condition word, and separates what is more than the list, less than the list, and not ours (1 mark)",
-     "States differences as facts (\"we have 41, the list says 60\") and accuses, searches and charges nobody, and does not blame the former head (1 mark)",
-     "Reports in writing to the Pastor the same day, asks his permission to begin a new register from the count, and returns what belongs to others with his approval (1 mark)"
-    ]
-   },
-   {
-    "n": 4,
-    "from": "Handout 30",
-    "q": "Your department has never made a budget. In 120 to 180 words, explain to your assistant the five steps by which you will make one together, and what you will do if less is approved than you ask for.",
-    "guide": [
-     "Lists the year's work from the calendar and from goals that serve the Pastor's sentence for the year, and prays over it before and after (1 mark)",
-     "Counts and prices each line (asking the price at three places), and writes no \"miscellaneous\" and no padding (1 mark)",
-     "Multiplies, adds and checks, and marks each line as essential, core or developmental (1 mark)",
-     "Spreads the amounts across the months, and remembers that a request is not an approval and that a requisition still comes before each purchase (1 mark)",
-     "Receives a smaller amount with thanks; looks first for another way, then for how often, then for when; cuts safety and hygiene last; and does not go round to members for the rest (1 mark)"
-    ]
-   }
-  ]
- },
  "CWS 111": {
   "take": 2,
   "marks": 5,
@@ -1279,6 +1220,1651 @@
    }
   ]
  },
+ "CWS 128": {
+  "take": 2,
+  "marks": 5,
+  "words": [
+   120,
+   180
+  ],
+  "how": "One question comes from the 6 shared questions and one from the student's own track. Each answer is worth 5 marks and should be about 120 to 180 words. Tutors mark with the guide under each question. Award marks for clear understanding in the student's own words, not for exact wording. Do not mark down an answer because it is general rather than personal where the question allows either.",
+  "items": [
+   {
+    "n": 1,
+    "from": "Handout 22",
+    "q": "Using Exodus 35:34, 1 Chronicles 15:22, 1 Chronicles 25:7-8 and Psalm 78:72, explain what makes a worker a specialist in God's house and how a worker grows in skill. Then describe two ways you will receive supervision well during the rest of your supervised service. Do not name any person. Write 120 to 180 words.",
+    "guide": [
+     "Explains from Psalm 78:72 that a specialist needs both integrity of heart (*tom*) and skilfulness of hands (*tevunot*), and that either one without the other falls short",
+     "Uses 1 Chronicles 15:22 to show that Chenaniah instructed \"because he was skilful\" (*mebin*), placed through the order of the house, so leadership flows from skill joined to instruction",
+     "Uses 1 Chronicles 25:7-8 to show that the singers were \"instructed\" (*lamad*) and \"cunning\", with the teacher and the scholar serving side by side, and uses Exodus 35:34 to show that the skilled worker also teaches",
+     "Describes growth in skill up the Skill Ladder (Learner, Server, Skilled Worker, Lead Worker, Trainer) by shown skill, not years, through show, do it together, watch, hand it over, with practice, feedback and drills",
+     "Gives two specific ways of receiving supervision (for example asking for the standard before duty, asking for one piece of feedback, reporting own mistakes first, writing the log the same day, not going around the supervisor)",
+     "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+    ]
+   },
+   {
+    "n": 2,
+    "from": "Handout 23",
+    "q": "Using Exodus 25:40, Numbers 4 and 1 Chronicles 28:11-19, explain why written procedures are biblical and how they serve the Spirit rather than replace Him. Then name one task in your department and describe how you would write an SOP for it that workers will actually use: the main parts it would contain, how you would test and train it, and who would approve it. Do not name any member or share anything confidential. Write 120 to 180 words.",
+    "guide": [
+     "Explains from Exodus 25:40 (and Hebrews 8:5) that God gave a pattern (*tabnit*) out of His presence, and that the work was checked against it before the glory came",
+     "Uses Numbers 4 (the Kohathites' step-by-step carrying procedure, \"that they may live, and not die\") and 1 Chronicles 28 (the pattern given \"by the spirit\" and \"in writing\") to show that written procedures are God's way and protect workers",
+     "States that the SOP does not replace prayer or the Holy Spirit and prayer does not replace the SOP, for example by including a spirit line",
+     "Names a real task and lists the main parts: purpose, scope, who is responsible, numbered steps before, during and after, standards, do's and don'ts, escalation and expected outcomes",
+     "Describes writing it with the workers, testing it on the floor, walking the team through it, giving it a version and date, and approval by the head (and the Pastor's office where it touches money, children, safety or the public)",
+     "Writes clearly in 120 to 180 words, with accurate Scripture and no names or confidential details"
+    ]
+   },
+   {
+    "n": 3,
+    "from": "Handout 24",
+    "q": "Explain how a department confidentiality system works, using the four levels, the need-to-know and minimum-necessary rules, and channels, and then explain when a confidence must not be kept and what a worker does in that case. Write 120 to 180 words, with at least one Scripture.",
+    "guide": [
+     "Names the four levels (Open, Internal, Restricted, Strictly Confidential) with an example of each from a department, and the rule to treat it one level higher when unsure",
+     "Explains need to know (only those who need it for their work) and minimum necessary (only as much as the task needs), with a clear example",
+     "Explains channels: each kind of matter goes to the right person by the right channel, and some matters go nowhere",
+     "Names the situations that override confidentiality: abuse or risk to a child or vulnerable adult, danger to life, serious crime, a threat to the Church",
+     "Describes the response: never promise total secrecy, listen, do not investigate or confront, write it down, report at once to the safeguarding lead or the Pastor (and the authorities where needed), then keep it confidential",
+     "Uses Scripture accurately, for example Proverbs 11:13-14, Leviticus 19:16, Esther 2:22-23 or 2 Samuel 13:20"
+    ]
+   },
+   {
+    "n": 4,
+    "from": "Handout 25",
+    "q": "Using at least two of the big days in Scripture studied in Handout 25 (for example 2 Chronicles 29 and 30, 2 Chronicles 35, Mark 6 and John 6, or Acts 2), and Proverbs 21:31, explain how a department should prepare for and serve at a big programme. Describe at least four stages of the Programme Cycle, including the double rota and the debrief, and explain how lessons from the programme go back into the department's SOPs. Write 120 to 180 words.",
+    "guide": [
+     "Uses at least two big days in Scripture accurately (for example trained Levites helping when the priests were too few, workers set in their charges and courses, the overflow when the altar was too little, the crowd seated in ranks, the follow-up load after Pentecost)",
+     "Explains both sides of Proverbs 21:31: thorough preparation (the horse is prepared) and dependence on the LORD for the victory, with neither replacing the other",
+     "Describes at least four stages of the Programme Cycle in order (for example the brief, planning meeting, department plan, budget request, double rota, walk-through, briefing, run sheet and command point, close-down, debrief, report, thanks and rest)",
+     "Explains the double rota (Team A and Team B, confirmed names, breaks, relief, a trained standby list, borrowed helpers paired and kept within their training)",
+     "Explains the debrief and how lessons go into the Lessons Log, the SOP Writing Template and the continuity binder, with an owner and a date (2 Chronicles 31:2)",
+     "Writes clearly in 120 to 180 words, with accurate Scripture and without naming or judging anyone"
+    ]
+   },
+   {
+    "n": 5,
+    "from": "Handout 26",
+    "q": "Using 2 Timothy 2:2 and Mark 3:14, explain why every skilled worker must train others and how training should be done. Name the five stages of teaching by showing and apply them to one real task in your own department. Then describe two marks of good feedback and one way you will prepare someone who could take your place. Do not name anyone. Write 120 to 180 words.",
+    "guide": [
+     "Explains from 2 Timothy 2:2 the four generations and at least one key word (*paratithemi* commit as a deposit, *pistos* faithful, *hikanos* able, or training \"among many witnesses\" (2 Timothy 2:2) in the open)",
+     "Uses Mark 3:14 to show that being \"with him\" (Mark 3:14) comes before being sent forth: nearness and showing before sending, without skipping or never letting go",
+     "Names the five stages in order (I do, you watch; we do together; you do, I watch and coach; you do alone and report; you teach someone else) and applies them to a specific task in their track",
+     "Describes two marks of good feedback (for example specific, timely, private for correction and public for praise, about the work not the person, the SOP as the standard, with a next step)",
+     "Gives one practical way to prepare an understudy (for example a handover through the head of department, putting some of their honour on them in front of the team, refusing the fear of being replaced)",
+     "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+    ]
+   },
+   {
+    "n": 6,
+    "from": "Handout 27",
+    "q": "Using Exodus 39:42-43, 1 Timothy 3:10 and 1 Chronicles 9:22, explain why godly evaluation is right in a Church department and how inspection and blessing go together. Then describe how self, peer and head of department evaluation work together, and explain what happens when a worker is \"Not Yet\" competent in a core task. Give one example from your own track. Do not name any person. Write 120 to 180 words.",
+    "guide": [
+     "Explains from Exodus 39:42-43 that the standard was given, the work was looked upon and compared with what the LORD commanded, and that \"Moses blessed them\" (Exodus 39:43): inspection and blessing go together",
+     "Uses 1 Timothy 3:10 (\"first be proved\") and 1 Chronicles 9:22 (\"set office\", *emunah*, trust) to show that testing comes before an office and that a role is held in trust",
+     "Describes self-evaluation (honest, against the written standard, with evidence), peer evaluation (kind, specific, about the work, private, never gossip) and the head of department's evaluation (godly oversight with evidence and a face-to-face conversation)",
+     "Explains that \"Not Yet\" is not \"never\": the worker serves beside an experienced worker, follows a development plan and is looked at again on a set date, without shame",
+     "Gives one clear example of a core task or standard from the student's own track and distinguishes godly evaluation from manipulation and flattery",
+     "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+    ]
+   }
+  ],
+  "tracks": {
+   "A": [
+    {
+     "n": 1,
+     "from": "Handout A1",
+     "q": "Using Psalm 84:10, Numbers 16:9-10 and 1 Chronicles 9:17-27, explain who an usher is in God's house and the standard an usher must keep. Then describe two specific ways you will keep that standard at your own post during the rest of your supervised service. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Explains from Psalm 84:10 and the Hebrew *histopheph* that the doorkeeper stands at the threshold so that others may come in, and counts a day there better than a thousand",
+      "Uses Numbers 16:9-10 and Numbers 26:11 to contrast Korah, who called standing before the congregation a small thing, with his sons who became keepers of the gates",
+      "Draws at least two marks of the porters from 1 Chronicles 9:17-27 (for example named keepers with one chief, a leader with whom the LORD was, every side covered, the charge upon them, the key every morning)",
+      "Names at least three of the Ten Standards of an Usher accurately (for example no respect of persons, order without harshness, clean hands with the offering, watchful eyes)",
+      "Gives two specific, practical commitments for their own post (for example arriving before the call time, leading not pointing, never holding money, reporting a suspicious bag to security)",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 2,
+     "from": "Handout A2",
+     "q": "Using Numbers 4:19, 1 Chronicles 26:12-18 and 1 Corinthians 12:18, explain why an ushering department needs a clear structure, and describe the main parts of that structure as taught in Handout A2. Then say how one part of that structure (for example your job description, your zone, the rota or the escalation chart) will shape what you do at your next duty. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Explains from Numbers 4:19 that every worker was appointed to a service and a burden, and that the structure was given in mercy so that workers may live and not die",
+      "Draws from 1 Chronicles 26:12-18 the divisions of the porters under chief men, posts given fairly by lot for every gate, and at least one principle of posting (by need, in advance, in pairs where the stores are)",
+      "Uses 1 Corinthians 12:18 to show that God sets the members and leaders arrange what God has set, so a post is received as God's setting",
+      "Names at least three parts of the structure accurately (for example roles, the organogram, the eight-part job description, zones, the rota and posting sheet, reporting lines, the Decision Ladder, the escalation chart)",
+      "Gives one specific, practical way that part of the structure will shape their own next duty (for example knowing whom they report to, keeping their limits of authority, reporting a security concern to security at once)",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 3,
+     "from": "Handout A3",
+     "q": "Using Mark 6:39-40, Luke 14:8-10 and James 2:1-4, explain why seating is ministry and how an usher should handle reserved seats and the moving of people in God's house. Then describe two things you will do in your own zone, during your supervised service, to fill from the front and keep aisles and exits clear. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Explains from Mark 6:39-40 (and Luke 9:14-15) that Jesus seated the crowd in companies before feeding them, with the order given by the Lord and carried out by the disciples, so planned seating prepares people to receive",
+      "Uses Luke 14:8-10 to show that the host decides places, that a move down brings shame and a move up brings honour, so reserved seats are planned and marked before people arrive",
+      "Uses James 2:1-4 to show that partiality happens at a seat, so every person is seated by one policy and reserved seats are only for approved reasons",
+      "Describes the courteous move (is it needed, come down to their level, short reason and good alternative, walk and thank, never argue but refer)",
+      "Gives two specific practical steps in the student's own zone (for example opening rows in stages, seating from the centre outward, checking aisles and exits before each movement, keeping latecomer seats)",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 4,
+     "from": "Handout A4",
+     "q": "Using 2 Kings 12:9-11, 2 Corinthians 8:20-21 and Mark 12:41, explain why the offering is holy and why it must be handled by a system with two people at every step. Then describe the steps of the offering in your Church from the basket to the counting room, naming two golden rules you will keep at your next duty. Do not name any person or mention any amount. Write 120 to 180 words.",
+     "guide": [
+      "Explains from Mark 12:41 (and the widow's two mites) that the offering is worship given in the Lord's sight, so ushers handle it with reverence, treat every giver the same and keep giving confidential",
+      "Uses 2 Kings 12:9-11 (and 2 Chronicles 24:11) to show that the doorkeepers received and placed the money while two officers from two offices bagged and counted it, so ushers receive and carry but never count",
+      "Uses 2 Corinthians 8:20-21 to show that Paul arranged precautions beforehand (*stellomai*) so that no man could blame them, and that honesty must be seen by people as well as by the Lord",
+      "Describes the procedure in order: plan and briefing, containers numbered, counting room confirmed, collection in pairs, two at the offering point, slip signed for containers, escort of usher, counting team and security, handover to two counters",
+      "Names two golden rules accurately (for example never alone, never out of sight, number not amount, keep nothing even for a moment) and how they will be kept",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone or mentioning amounts"
+     ]
+    },
+    {
+     "n": 5,
+     "from": "Handout A5",
+     "q": "Using Acts 2:41, Luke 5:18-19 and 1 Corinthians 11:23-26, explain how an usher serves the altar call and the Lord's table with reverence and in order. Name two parts of the catcher's protocol and one rule for deliverance moments, and describe how a responder is handed over to follow-up. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Explains reverence from Psalm 89:7 (\"all them that are about him\") or Hebrews 12:28, showing that those nearest holy moments must serve with the greatest care",
+      "Uses Acts 2:41 (\"gladly received\", \"the same day there were added\") to show that responses are free and responders are recorded with consent and handed over the same day, face to face, with \"Received\"",
+      "Uses Luke 5:18-19 to show that ushers keep the paths open and never become the multitude that blocks the way to Jesus",
+      "Uses 1 Corinthians 11:23-26 (and \"tarry one for another\", 11:33) to show that the table is served reverently, in an agreed order, so that nobody is missed, following the Church's own practice",
+      "Names two parts of the catcher's protocol accurately (for example the angle and ready stance, the five steps, the Two-Usher Rule, protecting the head, the modesty cloth) and one deliverance rule (the Pastor or appointed minister leads; never harm; stay in your role)",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 6,
+     "from": "Handout A6",
+     "q": "Using Luke 14:21-23, 1 Timothy 5:1-2 and Proverbs 15:1, explain how an usher serves latecomers, the elderly and others who need care, and how an usher responds to a disruption. Describe the green and red windows, one way of caring for a person with a disability or a mother, and the line between ushering and security. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Uses Luke 14:21-23 (\"yet there is room\", \"compel them to come in\", *anankazo* as the urgency of love) to show that ushers know the empty seats and receive the late, the weak and the poor warmly",
+      "Explains green and red windows: seat in praise, transitions and the offering; hold gently during prayer, the Scripture reading, the sermon's core, the altar call and solemn moments; \"Redeem, don't rebuke\"",
+      "Uses 1 Timothy 5:1-2 to show that elders are never rebuked sharply but intreated as fathers and mothers, and the young are treated with all purity",
+      "Gives one accurate care practice (for example ask first, a wheelchair space with a companion seat, guiding a blind person by the elbow, the mothers' room, bringing the offering and communion to those who cannot move)",
+      "Uses Proverbs 15:1 to show the soft answer, and explains the three levels: ushers settle small distractions, two ushers and the head usher handle persistent ones, and security handles threats while ushers observe and report and never confront",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 7,
+     "from": "Handout A7",
+     "q": "Using Nehemiah 7:3 and 1 Corinthians 14:40, explain why an ushering department needs written SOPs and also a praying, dignified heart. Show how one SOP from Handout A7 (for example USH-03 or USH-07) carries both sides, and say who approves it and how it is kept alive by checklists, drills and the sign-off. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Uses Nehemiah 7:3 accurately, linking at least two phrases (a set time, leaders standing by, shutting and barring the doors, watches, every one in his watch) to fields of the SOP template",
+      "Explains \"decently and in order\" (1 Corinthians 14:40): *taxis* as the agreed sequence the SOP gives and *euschemonos* as the dignified manner the usher gives",
+      "Shows the spiritual side (the spirit line, prayer, cleansing before keeping the gates) and the physical side (steps, standards, records) together, neither replacing the other",
+      "Describes one SOP correctly, for example two at every step and the escort of usher, treasury and security in USH-03, or green and red windows in USH-07",
+      "Names approval by the head of department and the Pastor's office where needed, and the checklists, fifteen-minute drills and four-level sign-off that keep it alive",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 8,
+     "from": "Handout A8",
+     "q": "Using John 6:10-13, Nehemiah 8:1-8 and 1 Chronicles 26:17, explain what Scripture teaches ushers about serving a large crowd on a big day. Then describe how you would plan and carry out the ushering for one big day in your Church (a convention, wedding, funeral or crusade), including one thing you will do for your own stamina. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Explains from John 6:10-13 that Jesus seated the crowd before serving it (\"Make the men sit down\", *anapipto*), divided it into companies (Luke 9:14), distributed through the disciples to those seated, and gathered the fragments \"that nothing be lost\"",
+      "Uses Nehemiah 8 to show the crowd moving as one in worship, \"the people stood in their place\" (*al-omdam*), workers among the people, and a calm word carried through the crowd (8:11)",
+      "Uses 1 Chronicles 26:17 to show that staffing follows the traffic (more at busy doors, pairs at sensitive places, nobody alone), with relief \"ward against ward\"",
+      "Describes a practical plan: counting posts, zones with leaders, reserved sections with a release time, an overflow trigger, a planned dispersal, and the event-specific care (wedding order, funeral tone, crusade walkways)",
+      "Names one personal stamina step (rest, food, water, relief, worship while serving) and keeps the boundaries on money, security and confidentiality",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    }
+   ],
+   "B": [
+    {
+     "n": 1,
+     "from": "Handout B1",
+     "q": "Using Romans 15:7 in its setting, Ephesians 2:19 and the Shunammite's welcome in 2 Kings 4:8-13, explain why welcome in God's house is a ministry and not only a courtesy. Then describe two specific things you will do at your own post to make your welcome a prepared welcome. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Explains that \"Wherefore\" in Romans 15:7 concludes Romans 14:1 to 15:13: receive one another as Christ received us, across every line of difference, \"to the glory of God\", so that welcome is an act of worship",
+      "Uses Ephesians 2:19 to show that the welcome ministry stands where strangers and foreigners begin to become fellowcitizens and household of God",
+      "Draws at least two of the seven marks from 2 Kings 4:8-13 (welcomes before it knows; constant; discerning; under authority; planned and built; furnished for real needs; does not seek its own)",
+      "Refers to the four things in the chamber (bed, table, stool, candlestick) or to the care of 2 Kings 4:13, and shows that preparation is part of love",
+      "Gives two specific, practical actions at the student's own post (for example walking the station before the doors open, preparing the desk, greeting strangers first, walking guests to the usher)",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 2,
+     "from": "Handout B2",
+     "q": "Using 1 Chronicles 9:17-27, 2 Chronicles 35:15 and Acts 6:3, explain why the Greeters and Welcome Desk department needs a clear structure and the right people in it. Describe at least three parts of that structure as taught in Handout B2, and say how one of them will shape your next duty. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Draws from 1 Chronicles 9:17-27 at least two features of the porters' structure (for example a named chief, set office, wards, four quarters, the charge and the key)",
+      "Explains station discipline from 2 Chronicles 35:15: the porters did not depart from their service because their brethren prepared for them",
+      "Gives the three qualifications of Acts 6:3 (honest report, full of the Holy Ghost, wisdom) and applies them to welcome workers",
+      "Names at least three parts of the structure accurately (for example roles, the organogram, stations, job descriptions, the rota rules, the greeting station plan, the clean line, the Decision Ladder, the escalation chart)",
+      "Keeps the clean line: greeters greet, ushers direct, seat and distribute, security matters go to security, and New Timers lead follow-up",
+      "Gives one specific way the structure will shape their own next duty, writes 120 to 180 words, and names no one"
+     ]
+    },
+    {
+     "n": 3,
+     "from": "Handout B3",
+     "q": "Using Romans 16:16, 3 John 14 and Ruth 2:4, explain what makes a greeting excellent in the house of God. Then describe how you will greet a first-time visitor who arrives alone at your station, giving the words you will use, and name two things you will never do at the door. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Explains from Romans 16 that Paul greeted persons one by one and remembered something about them, and that the \"holy kiss\" means a warm greeting of the culture kept pure, sincere, for all, respectful and safe",
+      "Explains from 3 John 14 that greetings are \"face to face\" and \"by name\" (*kat' onoma*), and shows how names are learned and used (for example the Name Habit)",
+      "Explains from Ruth 2:4 that a godly greeting carries a blessing (\"The LORD be with you\") and runs in every direction, including to fellow workers",
+      "Describes a first-timer greeting that follows the seven moves (See, Smile, Step, Speak, Name, Serve, Send), with real words and a hand-over by name to an usher or the welcome desk",
+      "Names two genuine \"never\" rules (for example never interrogate, never force touch, never block the door, never use a phone at the post, never criticise leaders, never take details on a personal phone) and shows warmth without pressure",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 4,
+     "from": "Handout B4",
+     "q": "Using Proverbs 15:13 or 15:30, Matthew 9:36 and 1 Samuel 1:13-17, explain how a greeter should read and respond to guests' body language. Describe the Traffic-Light Guide and the Stop Line, and give one example of how you will use the four Rs at your next duty. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Explains from Proverbs 15:13 or 15:30 that the face shows the heart and the light of the eyes gladdens others, with that light coming first from God",
+      "Uses Matthew 9:36 to show that Jesus saw, was moved with compassion (*splanchnizomai*) and acted",
+      "Uses Eli and Hannah to teach that a signal is a clue, not a conclusion, and that a greeter asks before acting; reading needs, never profiling people",
+      "Describes the guide accurately: green and red are the greeter's own signals (practise and avoid), yellow are the guest's needs, and the Stop Line goes to security at once, never confronted",
+      "Gives one practical example of Read, Reflect, Respond, Refer and release at their own station, handing on the need and keeping confidence",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 5,
+     "from": "Handout B5",
+     "q": "Using John 1:40-42, Acts 9:26-27 and Proverbs 11:13, explain what a welcome desk does for a first-time guest and why it must both make the guest known and keep the guest's information covered. Then describe two practical things you will do at the desk to collect a guest's details with real consent. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Uses John 1:40-42 to show that Andrew, who had first been received, brought his brother to Jesus (not to himself), and that Jesus used his name, family and future, so the desk brings guests into the Church's care and honours names",
+      "Uses Acts 9:26-27 to show that Barnabas took hold of the guest others feared, listened, brought him to the apostles and declared his story accurately, so the desk receives warmly, wisely and hands over well",
+      "Uses Proverbs 11:13 to show that a faithful spirit covers what is entrusted, so cards are kept closed, unread by those who do not need them, never photographed, and spoken of only in the handover",
+      "Explains that the desk makes guests known to those who will care for them (no guest should say \"no man cared for my soul\" (Psalm 142:4)) and covers them from everyone else",
+      "Gives two specific consent practices (for example explaining who will see the card and why, offering contact choices including do not contact, confirming the number quietly, never adding guests to groups without asking)",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 6,
+     "from": "Handout B6",
+     "q": "Explain from Handout B6 why a welcome department needs written SOPs, using Luke 14:28, 1 Corinthians 14:40 and Ezra 8:34. Then describe how one SOP of your choice (GRT-01 to GRT-06) protects both guests and workers, naming two of its steps and its spirit line. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Uses Luke 14:28 to show that the SOP is the department sitting down first and counting the cost (*psephizo*), planning the welcome through to its finish (the card reaching New Timers the same day)",
+      "Uses 1 Corinthians 14:40 to explain the two tests: decently (*euschemonos*, gracious to the guest) and in order (*kata taxin*, each worker knowing place, time and next person), given to a Spirit-filled Church",
+      "Uses Ezra 8:34 to show that what is entrusted is counted by more than one and written at that time, applied to the card box, the two-person count and the signed handover record",
+      "Names one GRT SOP and two accurate steps from it, with how they protect guests (consent, privacy, honour) and workers (never alone with cards or keys, clear escalation)",
+      "States the SOP's spirit line or explains that every SOP carries one: pray, and follow the pattern",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 7,
+     "from": "Handout B7",
+     "q": "Using Acts 2:41-42 and John 1:43-46, explain why greeters hand over first-timers to the New Timers department the same day, and how greeters help a guest come back and belong without following them up privately. Then describe two steps of the after-service handover that protect guests. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Uses Acts 2:41 to show that \"the same day there were added unto them\" (Acts 2:41), so the handover happens on the day of the visit and guests are added to people, not only to a list",
+      "Uses Acts 2:42 to show that the goal is that guests \"continued stedfastly\" (Acts 2:42) in doctrine, fellowship, breaking of bread and prayers, so greeters point guests to people and to the next step",
+      "Uses John 1:43-46 to show that one received person brings the next, that doubt is answered with \"Come and see\" (John 1:46) and not argument, and that the welcome on return must match the invitation",
+      "Explains the line between departments: greeters welcome, collect cards with consent and hand over; New Timers owns contact; greeters never call, save numbers or add guests to groups, but welcome back by name and report returns",
+      "Describes two protective handover steps (for example counting cards together and both signing, putting \"Please do not contact me\" on top, saying special handovers in person, mentioning only that a matter went to the Pastor, keeping no copy)",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    }
+   ],
+   "C": [
+    {
+     "n": 1,
+     "from": "Handout C1",
+     "q": "Using Romans 13:7, 1 Peter 2:17 and 1 Kings 10:4-9, explain what protocol is and why honour and order belong together in the house of God. Then describe two ways you will give honour without partiality in your own protocol service. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Defines protocol as agreed procedures that keep services, events and relationships dignified and orderly, so that God, His servants and His people are honoured",
+      "Uses Romans 13:7 to show that honour is a debt to be paid (*apodote*, *opheilas*), planned and measured, \"honour to whom honour\"",
+      "Uses 1 Peter 2:17 to show honour in four directions, with the fear of God above every honour given to people",
+      "Uses 1 Kings 10:4-9 to show that order is a witness: attendants at their stations (*maamad*, *mesharet*), happy servants, and a guest who ends by blessing God",
+      "Gives two specific ways of honouring without partiality (for example honouring the driver and the elderly, following the approved seating, taking the low place)",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 2,
+     "from": "Handout C2",
+     "q": "Using 1 Kings 4:1-7, 1 Chronicles 27:1 and Acts 6:3, explain why a Protocol Department needs a clear structure, qualified workers and a fair rota. Then describe your own protocol role in terms of whom you report to, one duty, one limit of authority and one matter you must escalate. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Uses 1 Kings 4:1-7 to show named, distinct offices (scribes, recorder, one over the household, a supervisor of officers) and the load shared \"each man his month\"",
+      "Uses 1 Chronicles 27:1 to show leaders at every level and a known rhythm of coming in and going out, so the rota shares the load and gives rest",
+      "Uses Acts 6:3 to show the qualifications (honest report, full of the Holy Ghost and wisdom) and appointment over a defined task with prayer",
+      "Describes own role accurately: one supervisor, at least one duty from an eight-part job description and one clear limit of authority",
+      "Names one matter that must be escalated, to whom and how fast, in line with the protocol escalation chart and the firm rule",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 3,
+     "from": "Handout C3",
+     "q": "Using Proverbs 22:29, Proverbs 25:6-7 and Acts 26:2-3, explain how a protocol officer should carry themselves before leaders, guest ministers and government officials. Then describe two practical standards of conduct, dress, speech or discretion you will keep at your next duty. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Uses Proverbs 22:29 to show that diligence and readiness (*mahir*) in the assigned work bring a worker to stand before kings as a servant in attendance",
+      "Uses Proverbs 25:6-7 (*hadar*) to show that the officer must not claim honour, borrow glory or take the place of the great, but wait to be invited up",
+      "Uses Acts 26:2-3 to describe Paul's etiquette: permission, gladness, correct titles, honest commendation without flattery, a polite request and composure",
+      "Shows that courtesy never silences conviction, and that officials are honoured for their office, not their party, without seeking favours or gifts",
+      "Gives two specific, practical standards (for example correct titles confirmed in writing, dress to the standard, no photographs or contacts, quiet notes for corrections)",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 4,
+     "from": "Handout C4",
+     "q": "Using 2 Kings 3:11, Exodus 24:13-18 and Proverbs 25:17 or Psalm 123:2, explain how a Pastor's aide serves the Pastor faithfully while staying present without being intrusive. Describe the Three Distances and the right way to manage the gate, and say how you will apply one of them at your next duty. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Explains from 2 Kings 3:11 that Elisha was known by humble, faithful, private service (pouring water) and that others recognised him",
+      "Uses Joshua (Exodus 24:13-18) to show that the aide goes near as assigned but not into the cloud, waiting faithfully",
+      "Uses Proverbs 25:17 (make your foot rare) or Psalm 123:2 (eyes on the master's hand) to teach the balance of nearness, agreed signals and restraint",
+      "Names and explains the Three Distances (platform, vestry, private) and the gate as a doorway guarded with love and order, neither Gehazi's wall nor Absalom's toll gate",
+      "Keeps confidentiality and godly order without manipulation, with harm always taken at once to the safeguarding lead or the Pastor",
+      "Gives one specific practical application for their next duty, writes 120 to 180 words, and names no one"
+     ]
+    },
+    {
+     "n": 5,
+     "from": "Handout C5",
+     "q": "Your Church is hosting a guest minister for a weekend programme, and you have been named as the host. Using Handout C5, describe how you will carry out the visit from the moment the guest accepts until they are safely home. Show how at least four of Pastor Kevin Ashwe's eight pillars of hosting with honour will shape what you do, and explain the limits of your role. Answer in 120 to 180 words.",
+     "guide": [
+      "Grounds the work in Scripture, for example Matthew 10:40-41 (receiving the sender), the Shunammite's prepared room (2 Kings 4:10), 3 John 6 (after a godly sort) or Romans 16:2 (assist her in whatsoever business)",
+      "Describes the host as one named contact from acceptance to safe arrival home: first call to the guest's office, information sheet, inspection of room and vehicle, early pickup, staying near during the visit, seeing off and confirming arrival",
+      "Applies at least four pillars correctly, such as the food they want asked in advance, full transport, enough time to rest and minister, the checked introduction card, and the same honour whatever the guest asks for",
+      "States the limits: the Pastor decides who is invited, the honour and any appeal; protocol never discusses or handles the honorarium alone, and passes every member's request to see the guest through the Pastor",
+      "Shows boundaries and confidentiality: no favours or photographs sought, lodging and movements kept private, the guest never left alone in private with a member of the opposite sex",
+      "Closes the visit properly: thank-you letter through the Pastor, host team review and the Guest Minister Record completed"
+     ]
+    },
+    {
+     "n": 6,
+     "from": "Handout C6",
+     "q": "Your head of protocol asks you to plan the travel, lodging and departure for a guest minister who will fly in for a two-day programme. Using Handout C6, describe what you will do from the booking to the confirmation of safe arrival home, and explain how the honour will be handed over without blame. Answer in 120 to 180 words.",
+     "guide": [
+      "Grounds the work in Scripture, for example Titus 3:13 (diligently, that nothing be wanting), *propempo* in Acts 15:3 or 3 John 6, Luke 22:12 (the room made ready), Acts 23:22 (tell no man) or Ezra 8:34 (weighed and written)",
+      "Describes the travel steps: details gathered, tickets paid through finance and sent to the guest's office, confirmation 48 hours before and on the morning, vehicle checked, host at the airport at least 45 minutes early",
+      "Describes the lodging steps: clean, safe, quiet lodging, personally inspected the day before and on the day, bill settled so the guest is never asked to pay, careful check-out",
+      "Describes the itinerary in two versions, approved by the Pastor's office, owned by the host, shared only with those who act on it; movements and lodging kept private",
+      "Describes the honour chain: the Pastor decides, written request and two signatories, prepared by transfer or by two counters and sealed, handed to the Pastor with a witness and record, presented privately; protocol never handles it alone",
+      "Closes well: guest prayed for and seen off, host stays until check-in, safe arrival confirmed and reported, records and receipts handed in"
+     ]
+    },
+    {
+     "n": 7,
+     "from": "Handout C7",
+     "q": "You are the protocol officer responsible for the front of the house at a Sunday thanksgiving service with a guest minister and two dignitaries. Describe how you would prepare and serve the reserved seats, the platform and one transition, using the teaching of Handout C7. In 120 to 180 words, include at least one Scripture.",
+     "guide": [
+      "Settles the seating plan before the day from the approved guest list, with cards, a spare seat and a release time, so that nobody is moved in public (Luke 14:9)",
+      "Places the guest minister at the host's right hand and refers any unplanned platform seating to the Pastor",
+      "Prepares the platform to the checklist at least fifteen minutes before service: microphone with media, water, towel, Bible, clear steps",
+      "Uses Warn, Position, Release for one named transition, such as bringing the guest to the pulpit for the Pastor's handover",
+      "Shows the heart of Luke 14:10: humility, honour without partiality, and moving low and quiet so that all eyes are on God",
+      "Briefs the ushers and media, and leaves offerings to the ushers and counting team"
+     ]
+    },
+    {
+     "n": 8,
+     "from": "Handout C8",
+     "q": "Choose one protocol SOP from Handout C8 and explain how it carries both the spiritual side and the physical side of protocol work. In 120 to 180 words, name its key steps before, during and after, at least two of its firm rules, how problems are escalated, and one Scripture from Handout C8.",
+     "guide": [
+      "Names one SOP by code and title (for example PRO-01 Guest Minister Handling or PRO-05 VIP Seating) and its owner by role",
+      "Gives key steps before, during and after, in order, with times or roles where they matter",
+      "States at least two firm rules, such as one lead and one support, never handling money, nothing promised outside the plan, or guest details only to those who must act",
+      "Explains the escalation for one likely problem, with who hears first and the speed word (At once, Same day)",
+      "Shows the spiritual side through the spirit line and a Scripture used correctly, such as 1 Corinthians 14:40, Proverbs 27:23 or 1 Chronicles 9:28",
+      "Writes clearly and within the word limit"
+     ]
+    },
+    {
+     "n": 9,
+     "from": "Handout C9",
+     "q": "Using Ecclesiastes 3:1-8, John 2:1-11 and Colossians 4:5-6, explain how protocol keeps the same principles while changing its shape in different settings, crises and the digital age. Give examples from at least two settings taught in Handout C9, and say how you will apply one of these lessons at your next duty. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Uses Ecclesiastes 3:1-8 to show that there is a fitting time for every purpose: the principles stay, while the centre, tone, dress, voice and pace change with the setting",
+      "Draws from the wedding at Cana at least one lesson (take a problem quietly to the one who can solve it, do whatever He says, those who knew kept it)",
+      "Gives accurate examples from at least two settings (for example the bereaved family at the centre of a funeral, stillness at the laying on of hands, a speakers' session sheet at a conference)",
+      "Explains calm in a crisis or conflict (protocol's four jobs, one voice, or the CALM response with Proverbs 15:1)",
+      "Applies Colossians 4:5-6 to the digital age: consent, the Pastor's office approval, the Posting Test, guest details on need to know",
+      "Gives one specific practical application for their next duty, writes 120 to 180 words, and names no one"
+     ]
+    }
+   ],
+   "D": [
+    {
+     "n": 1,
+     "from": "Handout D1",
+     "q": "Using Isaiah 62:6-7 and Acts 12:5, explain why prayer in a Local Church must be an assignment and not a feeling, and describe how your own prayer department could keep its watch on both its spiritual side and its physical side. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Explains from Isaiah 62:6-7 that God sets the watchmen, that they are remembrancers (*mazkirim*) who keep not silence (*domi*) and give Him no rest until He establishes His word",
+      "Uses Acts 12:5 to show prayer that was earnest (*ektenes*), corporate, aimed at God and specific, and notes that someone organised the meeting at Mary's house",
+      "States that prayer left to mood fades while prayer that is scheduled happens, and that the prayer department is the engine room under the Pastor",
+      "Names at least two physical-side arrangements (for example a fixed meeting, a named leader, a rota, a prayer request process, a prayer record) and at least one spiritual-side reality (burden, faith, the presence of God)",
+      "Gives one specific, practical step for their own department and keeps the order of the house (revelations to the Pastor, confidentiality, never against leaders)",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 2,
+     "from": "Handout D2",
+     "q": "Using Ezekiel 22:30, Colossians 4:12 and James 5:16, explain what it means to be called and qualified as an intercessor in a Local Church, and why intercessors must be spiritually mature. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Explains from Ezekiel 22:30 that God seeks an intercessor among the people to make up the hedge (*gader*) and stand in the gap (*perets*) before Him, and that this is done with the Pastor, under Christ the one Mediator",
+      "Draws from Colossians 4:12-13 at least two marks of Epaphras (one of you, a servant of Christ, always, labouring fervently, the right goal, known to his leader)",
+      "Uses James 5:16-17 to show that the effectual fervent prayer of a righteous person avails much, and that Elijah was a man like us, so righteousness and earnest prayer qualify",
+      "Names at least three of Pastor Kevin Ashwe's ten qualifications and notes that \"desire is good, but desire is not enough\"",
+      "Explains why maturity matters (burdens, sensitive requests, impressions, the danger of pride) and gives one mark of a mature intercessor",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 3,
+     "from": "Handout D3",
+     "q": "Your Church has a prayer team of about twelve faithful people but no written structure: whoever comes leads, requests are collected but seldom mentioned again, and nobody keeps records. Using Handout D3, describe the first structural steps you would recommend to your head of department, with at least one Scripture.",
+     "guide": [
+      "Names the four bones (a time, a place, a leader and a record) from Pastor Kevin Ashwe and the upper room (Acts 1:13-15)",
+      "Recommends a named leader for every gathering and a second person trained to lead; job descriptions with limits of authority",
+      "Recommends a simple rota with a standby, watches kept by sign-up and reported, and rest for intercessors",
+      "Recommends a named person for prayer requests, a confidential record, follow-up, and testimonies shared only with consent",
+      "Keeps the line to the Pastor: prayer focus from the Pastor, burdens and revelations submitted privately through the head",
+      "Uses Scripture correctly, for example Acts 1:14, Acts 3:1, Daniel 6:10 or 1 Corinthians 14:40, and keeps both the spiritual and physical sides"
+     ]
+    },
+    {
+     "n": 4,
+     "from": "Handout D4",
+     "q": "Using Exodus 17:10-12, Ephesians 6:18-20 and 2 Thessalonians 3:1-2, explain how a prayer department upholds the Pastor and the vision of the house, and how it guards itself against disloyalty and division in prayer, as taught in Handout D4. Then describe the daily prayer plan you will keep for your Pastor, the Pastor's family and the vision during your supervised service. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Explains from Exodus 17:10-12 the practical stone and the stayed-up hands on both sides, until the going down of the sun, and that the rod is the Pastor's, not the intercessor's",
+      "Uses Ephesians 6:18-20 and 2 Thessalonians 3:1-2 to name at least two prayer needs of a minister (utterance and boldness, the word having free course, deliverance from unreasonable and wicked men)",
+      "Shows how the department covers the Pastor daily and in order (for example the Aaron and Hur rota, the fourteen areas, the right channel for the Pastor's prayer needs) and covers the family with discretion",
+      "Explains at least one guard against division (for example intercessors see, Pastors interpret, leadership decides; the warnings of Miriam and Aaron, Korah or Absalom; godly order versus manipulation)",
+      "Describes a specific daily plan of their own that covers the Pastor's ministry, the Pastor's person and home, and the vision as the Pastor has shared it, with a record kept and no private details",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 5,
+     "from": "Handout D5",
+     "q": "Using one of the three scenes of covering in Handout D5 (Antioch in Acts 13:2-3, Judah in 2 Chronicles 20 or Jerusalem in Acts 4:31), explain what it means for the prayer department to cover a service or programme in prayer. Then describe how your department would cover one Sunday service through its three watches, and name one part of the Prayer Coverage Plan you would write for a programme. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Explains one scene accurately with its Scripture (for example ministering to the Lord before the Spirit spoke and the Church sent in order; Jehoshaphat seeking, proclaiming, the people gathering and the thanksgiving at Berachah; or prayer coming first and the fruit being boldness in the Word)",
+      "Describes the first watch correctly (arrival time, settling the heart, briefing, walk-through by stations without interfering, the prayer room, and confirming that prayer is in place)",
+      "Describes the second watch correctly (posts such as the prayer room, in-hall intercessors and the altar team; praying through the order of service; silence during the Word; staying at the post)",
+      "Describes the third watch correctly (thanksgiving, covering the seed and the new converts, the report, restoring the room)",
+      "Names at least one part of the Prayer Coverage Plan accurately (for example the Prayer Brief approved by the Pastor's office, the lead-up schedule, session prayer points, the prayer room, the links with other departments, the close and the report)",
+      "Writes clearly in 120 to 180 words, with accurate Scripture, without naming anyone"
+     ]
+    },
+    {
+     "n": 6,
+     "from": "Handout D6",
+     "q": "Using Joel 2:15-17, Ezra 8:21-23 and Luke 6:12 (or Acts 16:25), explain what makes the leading of corporate prayer, vigils and fasts both orderly and powerful, as taught in Handout D6. Then describe how you will prepare, lead and close the prayer slot you lead in your supervised service. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Explains from Joel 2:15-17 that the call comes from those set over the people, the trumpet gives a certain sound, and the leader stands between the porch and the altar, praying first and facing God",
+      "Uses Ezra 8:21-23 to show a corporate fast called by the leader set over the company, with a clear purpose (a right way for us) and focused prayer, and states that any Church fast is called by the Pastor",
+      "Uses Luke 6:12 or Acts 16:25 to show a vigil held for a weighty purpose, with prayer and praise, and names at least two parts of order and safety (approval, a plan by watches, named roles, safe exit)",
+      "Names the seven parts of a prayer slot or describes its key steps accurately (a written plan, focus, Scripture and faith in the first minute, a clear instruction for each point, close and hand over)",
+      "Gives specific, practical steps for their own observed slot, including keeping time, following the meeting leader and never speaking a private matter or an unsubmitted word",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 7,
+     "from": "Handout D7",
+     "q": "Explain from 1 Corinthians 14:29-33, 1 Thessalonians 5:19-21 and Proverbs 11:13 how a prayer department should handle revelations, impressions and prayer requests. Describe the five lanes, the main steps for submitting a revelation to the Pastor, and how a prayer request is protected from the card to its destruction. Do not name any person or share any real request. Write 120 to 180 words.",
+     "guide": [
+      "Explains from 1 Corinthians 14:29-33 that words are weighed (let the other judge), that the spirits of the prophets are subject to the prophets, and that God is not the author of confusion",
+      "Uses 1 Thessalonians 5:19-21 to show the balance: do not quench the Spirit or despise prophesyings, but prove all things and hold fast what is good",
+      "Names the five lanes correctly (prayer, general edification, direction for the Church, about a person, safety) and where each goes",
+      "Describes the submission steps: weigh it, write what was received (not the conclusion), give it privately to the head, tell no one else, accept the Pastor's decision",
+      "Uses Proverbs 11:13 and the seven stages or four levels to show how requests are kept, shared only with consent, and passed at once to the safeguarding lead if they show harm",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 8,
+     "from": "Handout D8",
+     "q": "Using Nehemiah 4:9 and one other passage from Handout D8, explain why a prayer department needs both prayer and written SOPs. Then choose one of the eight prayer department SOPs and describe three of its steps, one firm line it keeps, and how its spirit line guards the heart of the work.",
+     "guide": [
+      "Explains Nehemiah 4:9: the builders prayed (palal) and set a watch (mishmar) day and night; the spiritual and physical sides are joined, and an SOP is a watch written down",
+      "Uses a second passage correctly, such as the one trumpeter beside the leader (Nehemiah 4:18-20), the two silver trumpets and the difference between a call and an alarm (Numbers 10), the watchman who must warn (Ezekiel 33:6), or decently and in order (1 Corinthians 14:40)",
+      "Names one SOP by its code and title and describes three of its steps accurately and in order, with the roles that carry them",
+      "States one firm line correctly, such as: only the Pastor calls a Church fast; revelations go to the Pastor in order; requests are shared only as the person agreed; safeguarding goes at once to the Pastor or safeguarding lead; money is handed at once to the counting team with a witness",
+      "Explains the spirit line of the chosen SOP and how it keeps the work from becoming only a box to tick",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone or sharing any request"
+     ]
+    },
+    {
+     "n": 9,
+     "from": "Handout D9",
+     "q": "Using Luke 18:1, Jude 20-21 and 1 Peter 4:7, explain what it means for a prayer worker to be stable. Describe two dangers that shake intercessors (for example soulish intercession, praying against people, fear, pride in revelation or competition) and how each is guarded against, and name one rhythm that will keep you steady after your supervised service. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Explains from Luke 18 the two dangers of fainting (18:1-8) and exalting oneself and despising others (18:9-14), and that the stable intercessor is persistent and humble",
+      "Names Jude's four disciplines (building up on the most holy faith, praying in the Holy Ghost, keeping oneself in the love of God, looking for His mercy) and that the Word comes first",
+      "Uses 1 Peter 4:7 to show a sober, sound and alert mind in prayer, not fear, panic or emotional excess",
+      "Describes two named dangers accurately with a fitting guard for each (for example emotions subject to the spirit, bless and curse not, think soberly of oneself, no ranking in the spirit)",
+      "Names one practical rhythm (own altar, rota faithfulness, rest after programmes, prayer partner, monthly check with the head) and how it will be kept",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    }
+   ],
+   "E": [
+    {
+     "n": 1,
+     "from": "Handout E1",
+     "q": "Using John 4:23-24 and at least one other passage from Handout E1 (Psalm 95 or 2 Chronicles 5), explain what it means for a music minister to be a minister and not a performer, and describe two specific things you will do in your own music department to worship in spirit and in truth while leading others. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Explains from John 4:23-24 that the Father seeks true worshippers who worship in spirit (from a heart made alive by the Holy Spirit, sincere) and in truth (according to God's Word and with an honest heart)",
+      "Uses Psalm 95 (praise, reasons, bowing, hearing His voice) or 2 Chronicles 5 (sanctified, ordered, skilled, in place, as one, a God-centred song) accurately",
+      "Shows the difference between a minister and a performer: God is the audience, the congregation are the worshippers, the music team leads, and the glory belongs to God (for example Deuteronomy 10:8, 1 Chronicles 16:4 or Psalm 115:1)",
+      "Gives two specific and practical actions for their own service (for example checking songs for truth, praying before playing, receiving parts humbly, following the worship leader and the Pastor)",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 2,
+     "from": "Handout E2",
+     "q": "Using 1 Chronicles 15, 16 and 25 as taught in Handout E2, explain how David set the music of God's house in order, and describe how a music department today is structured so that every member knows their place, their leader and what they may decide.",
+     "guide": [
+      "Explains that after the breach of 1 Chronicles 13, David did not stop the music but ordered it \"after the due order\" (1 Chronicles 15:13): the chiefs appointed Heman, Asaph and Ethan with \"their brethren of the second degree\" (1 Chronicles 15:18) and Chenaniah \"for song\" (1 Chronicles 15:22) because he was skilful",
+      "Draws from 1 Chronicles 16:5 the pattern of a head and a \"next to him\" (1 Chronicles 16:5), an assistant,, and from 1 Chronicles 25 the 288 trained leaders in 24 courses of 12, each with a named leader, turns fixed by lot, and teacher and scholar together",
+      "Names at least five roles of the music department (for example head of music, assistant, worship leader, choir master, section leader, singer, band leader, instrumentalist, music secretary, trainee) and notes that sound and projection belong to media",
+      "States the reporting lines: every member reports to one person, the team follows the worship leader, and the worship leader follows the Pastor or the minister in charge",
+      "Mentions at least two of the written tools: eight-part job descriptions, a fair rota with backups and paired trainees, the Music Decision Ladder, or the escalation chart",
+      "Notes both sides of the structure: prayer, anointing and unity of heart, together with written order under the Pastor"
+     ]
+    },
+    {
+     "n": 3,
+     "from": "Handout E3",
+     "q": "Using Psalm 24:3-4 and Ephesians 5:18-19 from Handout E3, explain why the life of a music minister off the platform decides what happens on the platform, and describe the habits that keep that life strong.",
+     "guide": [
+      "Explains Psalm 24:3-4: who may ascend and stand, and the four marks (clean hands, a pure heart, a soul not lifted unto vanity, an honest mouth)",
+      "Explains the two wells from Ephesians 5:18-19 and Colossians 3:16: the song overflows from being filled with the Spirit and from the Word dwelling richly",
+      "Uses Pastor Kevin Ashwe's teaching, such as the difference between an entertainer and a Minister being prayer, and the rule to pray as much as you rehearse",
+      "Names practical habits: daily private worship and prayer, Bible study on a plan, feeding on the Pastor's teaching, guarding the rooms of private life",
+      "Shows godly order: telling the music director early when not right with God, restoration under the Pastor, and the spiritual and physical sides held together"
+     ]
+    },
+    {
+     "n": 4,
+     "from": "Handout E4",
+     "q": "Using Psalm 33:3, 1 Chronicles 25:7 and 1 Samuel 16:16-18 from Handout E4, explain why a music minister must keep growing in skill, and describe how practice and evaluation help that growth.",
+     "guide": [
+      "Explains Psalm 33:3: a new song, play skilfully (hetivu naggen, to do well and thoroughly) and with a loud noise (teruah), not perfection or showing off",
+      "Shows from 1 Chronicles 25:1-7 that David's singers were trained in singing, instruments and the songs of the LORD, under the hands of named leaders, all skilled",
+      "Uses 1 Samuel 16:16-18: skill was sought when the need came, David was found ready because he had been seen, and the LORD was with him",
+      "Describes personal practice (Warm, Work, Worship, Write; slow first, with a click; knowing parts without charts) as distinct from team rehearsal",
+      "Describes evaluation as godly order, using Pastor Kevin Ashwe's Musician Performance Evaluation (two-way, agreed goals, signatures, confidential) and the question cannot or will not",
+      "Keeps both sides together: prayer does not replace practice, and practice does not replace prayer"
+     ]
+    },
+    {
+     "n": 5,
+     "from": "Handout E5",
+     "q": "Using 2 Chronicles 29:25-28 and Nehemiah 12, explain why a music department must rehearse, and describe how a good rehearsal is prepared and run according to Pastor Kevin Ashwe's teaching in Handout E5.",
+     "guide": [
+      "Explains from 2 Chronicles 29:25-28 that the musicians were set in order under God's commandment, started on cue and continued until the offering was finished, and that order made the sudden restoration possible (29:35-36)",
+      "Draws from Nehemiah 12 that the singers were sought and gathered, purified themselves, were appointed in companies with an overseer, and kept the ward of their God",
+      "Names at least four of Pastor Kevin Ashwe's preparations for members (for example learn parts, timing and lyrics, warm up, come rested and on time, come with an overflowing heart)",
+      "Describes the shape of a good rehearsal: prayer and the Word, review of last service, warm-up, hardest work first, full set to time with transitions, notes and prayer",
+      "Mentions at least two rules (for example no noodling or phones, separate rehearsal from sound check, rehearse fully or step aside with grace for real absences)",
+      "Mentions the Rehearsal Plan and sending the final list to media the same night"
+     ]
+    },
+    {
+     "n": 6,
+     "from": "Handout E6",
+     "q": "Using 2 Kings 3:15, 2 Chronicles 20:21-22 and Colossians 3:16 as taught in Handout E6, explain how a worship leader can be well prepared and still truly follow the Holy Spirit and the Pastor.",
+     "guide": [
+      "Explains from 2 Kings 3:15 that the minstrel came when called, served the prophet's moment, stayed unnamed and played, and that the music prepared the way for \"Thus saith the LORD\" (2 Kings 3:16) without commanding God",
+      "Draws from 2 Chronicles 20 that the singers were appointed after seeking, the word of God and counsel (*ya'ats*), and sang a true, singable, fitting song; God moved \"when they began to sing and to praise\" (2 Chronicles 20:22) in His own timing",
+      "Explains from Colossians 3:16 that songs teach and admonish, so every song is tested (for example by the Twelve Questions and the doctrine check, with the Pastor deciding)",
+      "Describes preparation: the monthly list, a set list with flow notes, the four movements, planned transitions, the Spirit room, the spare song and the ready list",
+      "Shows that following the Holy Spirit and the order of the house are one road (1 Corinthians 14:32-33, 40): words go quietly to the worship leader or music director and then the Pastor, and the worship leader follows the Pastor's signals at once",
+      "Mentions Pastor Kevin Ashwe's standard of no emotional manipulation and no spiritual claims beyond the song, and a clean handover to the preacher"
+     ]
+    },
+    {
+     "n": 7,
+     "from": "Handout E7",
+     "q": "Choose one of the seven music SOPs in Handout E7. Explain from 1 Chronicles 15:22 or 2 Chronicles 5:12-14 why the music department keeps written ways, then describe three steps of your chosen SOP, its spirit line, and one way it protects the joint with another department or protects the Church's property, money or people. Say what you will do differently at your next rehearsal or service.",
+     "guide": [
+      "Gives a sound biblical reason for written ways from Chenaniah (*massa*, instructing, *mebin*) or the temple singers who were \"as one, to make one sound\" (2 Chronicles 5:13), *ke'echad* and *qol echad*",
+      "Names a real SOP (MUS-01 to MUS-07) and describes three of its steps accurately and in order",
+      "States the SOP's spirit line and explains that prayer does not replace the SOP and the SOP does not replace prayer",
+      "Shows one protection the SOP gives: the joint with media (the sound desk serves the platform and never fights it), money passed at once with a witness, Church instruments on the asset register, or the Pastor's order of service",
+      "Names one specific change in the student's own practice and writes clearly in 120 to 180 words without naming anyone"
+     ]
+    },
+    {
+     "n": 8,
+     "from": "Handout E8",
+     "q": "Using Psalm 133 and 1 Peter 5:2-3 from Handout E8, explain what a healthy music team culture looks like, and describe two practical things you will do (as a member or as a leader) to build it in your own department, including one about dress or punctuality.",
+     "guide": [
+      "Explains Psalm 133 accurately: unity is good and pleasant, a dwelling (yashab, yachad), flowing from the head down like the oil, kept by small daily things like the dew, and the place where the LORD commanded the blessing",
+      "Uses 1 Peter 5:2-3 correctly: leaders shepherd willingly, eagerly, not as lords but as examples (tupos), under the Pastor; or members honour such leaders and serve as examples themselves",
+      "Names at least two marks of a healthy culture (for example worship before performance, under authority, no cliques, honour, humility, teachability, punctuality, joy) or one sickness and its cure",
+      "Gives one specific, practical step on dress (for example the Platform Mirror Test, modest and undistracting clothing, keeping the uniform of the day) or on punctuality (call times, telling in time, the absence procedure)",
+      "Gives a second practical step for their own department, shown by Pastor Kevin Ashwe's five mechanisms or the do's and don'ts, without naming or judging anyone",
+      "Writes clearly in 120 to 180 words, with accurate Scripture"
+     ]
+    }
+   ],
+   "F": [
+    {
+     "n": 1,
+     "from": "Handout F1",
+     "q": "In 120 to 180 words, explain what it means to be a carrier of the Word in the media department. Use at least two of the main passages (Habakkuk 2:2; Mark 16:15; Acts 19:10; Psalm 68:11) and one of the carriers in Scripture taught in Handout F1 (the four men of Mark 2, Baruch, Ahimaaz or the posts of Esther 8), and say how this will shape your next duty. Do not name any person.",
+     "guide": [
+      "Explains from Habakkuk 2:2 that God commanded His word to be written, made plain (ba'er) and carried, so clarity is a command and not an option",
+      "Uses Mark 16:15 or Acts 19:10 to show the reach the Lord intends (all the world; all Asia heard) and that the Lord works with those who carry the Word",
+      "Uses Psalm 68:11 or the idea of the herald to show that the Lord gives the word first and the media department carries it faithfully without changing it, under the Pastor's direction",
+      "Applies one carrier accurately (for example Baruch's faithful writing and backups, Ahimaaz running with no tidings ready, the sealed decree of Esther 8, or the four men who brought the sick man to Jesus)",
+      "Gives one specific, practical way this will shape their own next duty (for example praying before setup, keeping the approval rule, protecting dignity on camera, backing up recordings)",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 2,
+     "from": "Handout F2",
+     "q": "In 120 to 180 words, explain how the structure of a media and technical department helps the Word to be carried clearly. Use at least two of the main passages (Exodus 35:10; 1 Corinthians 12:18; Nehemiah 4:16-21), name at least three parts of the structure taught in Handout F2, and say how one of them will shape your next duty. Do not name any person.",
+     "guide": [
+      "Uses Exodus 35:10 to show that God builds with many wise-hearted, willing people, each with a named craft, making what is commanded rather than what each prefers",
+      "Uses 1 Corinthians 12:18 (or 12:17) to show that God sets each member, that every unit is needed, and that sound must not be neglected for the cameras",
+      "Uses Nehemiah 4:16-21 to explain backups (one hand at work, the other holding a weapon), workers spread out, and one agreed signal given beside the leader",
+      "Names at least three parts of the structure accurately (for example the seven units, the organogram, the eight-part job description, the rota with backups, the Media Decision Ladder, the Media Run Sheet and cue sheets, the escalation chart)",
+      "Gives one specific, practical way that part will shape their own next duty (for example knowing their backup, following the duty leader's cues, recommending and waiting on posts, keeping the Ready Standard)",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 3,
+     "from": "Handout F3",
+     "q": "Using Numbers 10:1-7, 1 Corinthians 14:7-9 and 2 Chronicles 5:13, explain why clear sound matters in a Local Church. Then describe how you would prepare the preacher's microphone and the platform's sound for one Sunday service, using at least three of these: the right power order, gain staging, the high-pass filter, preventing feedback, monitors, batteries and a backup microphone. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Draws from Numbers 10:1-7 that God commanded the trumpets, gave each sound its meaning, and appointed trained people to blow (the right sound for the right moment)",
+      "Explains from 1 Corinthians 14:7-9 that an uncertain sound (adelos phone) keeps people from understanding, and that the goal is words easy to be understood, not loudness",
+      "Uses 2 Chronicles 5:13 to show that the platform and the desk serve as one sound under the order of service, so that God is praised and the people can join",
+      "States that the preacher's microphone comes first, tested with a backup and fresh batteries before any instrument",
+      "Describes at least three accurate practical steps (for example mixer on before amplifiers, gain set with the real voice at full strength, high-pass filter on voices, monitors low and in the dead zone, unused microphones muted)",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 4,
+     "from": "Handout F4",
+     "q": "Using Habakkuk 2:2, Matthew 5:14-16 and Isaiah 52:7, explain the purpose of the screens, the cameras and lighting, and the live stream in a Local Church. Then describe how you would protect people's dignity and consent on camera, and one step you would take to make the screens or the stream serve the people better at your next service. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Explains from Habakkuk 2:2 that the screens make the message plain (*baar*), readable at a glance, with approved, correct words",
+      "Explains from Matthew 5:14-16 that light and cameras let the light be seen so that God, not the media team, is glorified, and notes the caution of Matthew 6:1",
+      "Explains from Isaiah 52:7 that the stream carries good tidings across distance to a real online congregation",
+      "Gives the camera rules accurately (for example no zoom on people at the altar or in deliverance, no children's faces for public use without consent, no giving or private moments, when in doubt do not film), and may use Shem and Japheth as the picture",
+      "Names one specific, practical step (for example larger letters and fewer lines, a proofreader, manual white balance, watching the stream on a second device with headphones, a tested hotspot)",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 5,
+     "from": "Handout F5",
+     "q": "Using Jeremiah 36 and Luke 1:1-4, explain why a Local Church should record, keep and catalogue its sermons, and describe the steps your department should follow from the moment the sermon begins to the moment the recording is safely in the library. (120 to 180 words)",
+     "guide": [
+      "Draws on Jeremiah 36 (Baruch wrote from the mouth of Jeremiah; the roll was read where the preacher could not go, laid up in a named chamber; the burned roll and the second copy) or Luke 1:1-4 (in order, accurately, for certainty)",
+      "Gives the purpose: that people may hear again and be changed; the absent, the sick, new believers, the class and future generations",
+      "Describes the recording steps: pre-service checks with a second recorder, start at the agreed point, keep the log, never stop during the message",
+      "Describes after the service: ingest, two copies checked before leaving the building, renaming by the convention, the card rule and a third copy away from the building (3-2-1)",
+      "Includes the catalogue entry with access level, and keeps release and edits under the approval rule with the Pastor's authority respected",
+      "Writes clearly in full sentences, within 120 to 180 words"
+     ]
+    },
+    {
+     "n": 6,
+     "from": "Handout F6",
+     "q": "Using Acts 17:16-17, Colossians 4:5-6 and Philippians 4:8 as taught in Handout F6, explain how the Church's social media unit should plan, approve and post content, and how it should respond to and care for the people who reach the Church online.",
+     "guide": [
+      "Explains from Acts 17:16-17 that Paul's spirit was stirred and he reasoned (*dialegomai*) daily in the *agora* with whoever met him, so the page serves believers and strangers and listens as well as speaks",
+      "Draws from Colossians 4:2-6 prayer for \"a door of utterance\" (Colossians 4:3), wisdom toward those outside, redeeming the time, and speech \"alway with grace, seasoned with salt\" (Colossians 4:6)",
+      "Uses the eight gates of Philippians 4:8 as a filter before every post, with at least two gates explained (for example true, pure, of good report, praise)",
+      "Describes planning: the five pillars, the weekly rhythm, the monthly calendar and one sermon, many pieces",
+      "States the approval rule (\"Everything posted in the Church's name is approved by the media head or the Pastor\") and names some stages of the approval queue, including consent and rights checks",
+      "Describes replies and online care: the reply guide, prayer requests answered privately and passed to the prayer department, seekers handed to follow-up the same day, no arguing, boundaries kept and handovers logged"
+     ]
+    },
+    {
+     "n": 7,
+     "from": "Handout F7",
+     "q": "Using Proverbs 22:1, Exodus 20:15 and 2 Corinthians 8:21, explain why the media department must guard the Church's image online, and describe how copyright checks, consent (especially for children) and the online crisis rule put that teaching into practice. Then say how one of these will shape what you do at your next duty. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Explains from Proverbs 22:1 that a good name is worth more than great riches and is built or spoiled by small choices (Ecclesiastes 10:1 may be used)",
+      "Uses Exodus 20:15 to show that using songs, pictures, fonts or clips without the right is taking what is not ours, and describes the copyright check (find the owner, check the register, stop if not covered, credit, record)",
+      "Uses 2 Corinthians 8:21 to show planning beforehand so the work is right before God and seen to be right before people",
+      "Explains consent accurately: the levels, written parental consent for any recognisable child, no names, schools or tags, and covering people in vulnerable moments",
+      "States the crisis rule correctly (the head of media and the Pastor speak; workers never reply alone) and gives one specific, practical way it will shape their own next duty",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    },
+    {
+     "n": 8,
+     "from": "Handout F8",
+     "q": "Your Church has a sound desk, two screens and a generator, but none of its media procedures are written down. Explain which media SOP you would write first and why, and describe how you would write it so that the workers actually use it, using the teaching of Handout F8 on the silver trumpets of Numbers 10 and the SOP Writing Template.",
+     "guide": [
+      "Names a first SOP and gives a sound reason from risk, frequency or confusion (for example MED-11 for safety, or MED-03 so the Word is heard)",
+      "Draws a clear lesson from Numbers 10, such as miqshah (hammered out of one piece), two trumpets (backups), or blowing by the appointed (sign-off)",
+      "Describes writing it with the workers, walking it through at a real service, and numbering the steps before, during and after with roles",
+      "Includes approval by the head of media and the Pastor's office where needed, a version, a review date and a spirit line",
+      "Mentions training, a fifteen-minute drill and a checklist at the post so that the SOP is kept, not filed away"
+     ]
+    },
+    {
+     "n": 9,
+     "from": "Handout F9",
+     "q": "Using Numbers 4:15, 1 Chronicles 28:11-12 and 2 Timothy 2:2, explain why a media department must care for its equipment and make sure its work does not depend on one person. Describe the Equipment Care Record, the media continuity binder and the bus factor test as taught in Handout F9. Then say what one step you will take in your own unit. Do not name any person. Write 120 to 180 words.",
+     "guide": [
+      "Uses Numbers 4:15 (covering before carrying, not touching holy things carelessly, assigned burdens) to show careful, ordered handling of equipment",
+      "Uses 1 Chronicles 28:11-12 to show that the pattern received by the Spirit was written down and handed on, pointing to the media continuity binder",
+      "Uses 2 Timothy 2:2 to show that skills are committed to faithful people who will teach others, and may mention Pastor Kevin Ashwe's rule that seniors certify two others",
+      "Describes the Equipment Care Record (condition before and after, care done, faults tagged and reported) and at least two media binder sections (for example signal flow, saved settings, account register with no passwords, decisions log)",
+      "Explains the bus factor test correctly (how many can do a task alone; one is red and calls for training and writing down) and gives one specific step for their own unit",
+      "Writes clearly in 120 to 180 words, with accurate Scripture and without naming anyone"
+     ]
+    }
+   ],
+   "G": [
+    {
+     "n": 1,
+     "from": "Handout G1",
+     "q": "Explain what Matthew 28:18-20 and Luke 15:4-7 together teach an evangelism worker about both the command to win souls and the heart behind it, and describe how this should shape the way your department plans an outreach and handles its converts.",
+     "guide": [
+      "Names the authority of Christ (exousia) and His presence as the basis of going",
+      "Explains that the goal is disciples (matheteuo), so converts are baptised, taught and brought into the Local Church",
+      "Shows Christ's compassion and the value of one soul from the lost sheep, including going after the lost until found and joy in heaven",
+      "Applies it to planning: prayer, approval under the Pastor, clear gospel, gentleness",
+      "Applies it to converts: records kept with consent and handover to follow-up within 48 hours",
+      "Writes clearly in 120 to 180 words with correct Scripture references"
+     ]
+    },
+    {
+     "n": 2,
+     "from": "Handout G2",
+     "q": "Using Luke 10:1-17 and Acts 13:2-3 with Acts 14:26-27, describe how an evangelism department should be organised for one outreach, from planning to report, naming the roles involved and the records kept.",
+     "guide": [
+      "Uses Luke 10: appointed workers, two by two, every place, prayer first, instructions, return and report",
+      "Uses Acts 13 and 14: prayer and fasting, the Spirit's leading, commissioning by the Church, report to the Church",
+      "Names roles: head, team leader, pairs, prayer coordinator, follow-up link, records officer",
+      "Names records kept with consent: outreach plan, contact cards, register, handover log, report",
+      "States that the outreach is approved under the Pastor and every convert is handed to follow-up within 48 hours",
+      "Writes clearly in 120 to 180 words with correct Scripture references"
+     ]
+    },
+    {
+     "n": 3,
+     "from": "Handout G3",
+     "q": "Using 2 Timothy 1:7-8 and Acts 4:23-31, explain how a soul winner overcomes fear, and describe how you will prepare yourself and your partner before your next outreach.",
+     "guide": [
+      "Explains the spirit of fear (deilia) as not from God, and power, love and a sound mind (sophronismos) as God's provision, working together",
+      "Distinguishes natural fear of real danger (wisdom) from the spirit of fear (bondage)",
+      "Uses the Acts 4 pattern: going to the company, praying together, asking for boldness (parrhesia), being filled again with the Holy Ghost",
+      "Names practical preparation: prayer with partner, prepared testimony, one gospel presentation, the boldness ladder",
+      "Shows how to handle rejection with a soft answer and a graceful exit, and to debrief afterwards",
+      "Writes clearly in 120 to 180 words with correct Scripture references"
+     ]
+    },
+    {
+     "n": 4,
+     "from": "Handout G4",
+     "q": "Using 1 Corinthians 15:1-4 and the Romans Road, explain what the gospel is, and describe how you would present it clearly to a market trader who has little knowledge of the Bible.",
+     "guide": [
+      "States the gospel from 1 Corinthians 15:3-4: Christ died for our sins, was buried and rose again, as of first importance",
+      "Includes the four truths: God, man, Christ, response (repent and believe)",
+      "Quotes or correctly references the Romans Road verses (3:23; 6:23; 5:8; 10:9; 10:13)",
+      "Chooses a fitting tool for the person (for example the Three Circles or the Bridge) and uses plain words, explaining Church words",
+      "Mentions grace not works and dependence on the Holy Spirit to convict",
+      "Writes clearly in 120 to 180 words with correct Scripture references"
+     ]
+    },
+    {
+     "n": 5,
+     "from": "Handout G5",
+     "q": "Using John 4:7-26 and 1 Peter 3:15, explain how a soul winner should lead a conversation with a stranger, including how to handle a hard question or pushback.",
+     "guide": [
+      "Uses John 4: begins with an ordinary need, crosses barriers, arouses curiosity, deals with the real issue gently, answers side issues briefly, leads to Christ",
+      "Mentions listening for pain and passion points and asking open questions (James 1:19)",
+      "Explains 1 Peter 3:15: Christ set apart in the heart, ready with an answer (apologia), with meekness and respect",
+      "Shows how to handle pushback or an attack: questions not lectures, honesty when unsure, never mocking",
+      "Mentions recovering a stall or ending gracefully, leaving a seed and handing contacts to follow-up with consent",
+      "Writes clearly in 120 to 180 words with correct Scripture references"
+     ]
+    },
+    {
+     "n": 6,
+     "from": "Handout G6",
+     "q": "Using Acts 2:37-41, Acts 8:35-38 and Luke 14:28-33, describe how you would lead a person to Christ at an outreach, from the invitation to the handover, without pressure and with understanding.",
+     "guide": [
+      "Explains that conviction is the Holy Spirit's work and the response follows hearing the gospel (Acts 2:37)",
+      "Uses Philip's heart check (Acts 8:37) and the five checks, including the honest question about lordship and counting the cost",
+      "Describes inviting without pressure and honouring not yet or no",
+      "Describes praying with the person and giving assurance from Scripture and first steps",
+      "Describes recording the decision only with consent and handing the card to the team leader for follow-up within two days",
+      "Writes clearly in 120 to 180 words with correct Scripture references"
+     ]
+    },
+    {
+     "n": 7,
+     "from": "Handout G7",
+     "q": "Using Luke 10:1-11 and the evangelism SOPs, describe how a department should plan, run and close a street or market outreach so that it is fruitful, safe and orderly.",
+     "guide": [
+      "Links Luke 10 to the SOP: appointed, two by two, praying first, warned of danger, peaceful greeting, leaving peacefully when refused, returning to report",
+      "Planning by EVG-01: approved plan, permission, prayer cover, follow-up link named, linked departments told",
+      "On the field by EVG-02 and EVG-07: sign-in, prayer, briefing, pairs, courtesy, the five checks and consent, mid-time check, withdrawing from danger",
+      "Closing by EVG-06 and EVG-08: every worker counted, cards handed over the same day, debrief and report within two days",
+      "Mentions honest handling of materials and gifts (EVG-09) or the escalation card",
+      "Writes clearly in 120 to 180 words with correct Scripture references"
+     ]
+    },
+    {
+     "n": 8,
+     "from": "Handout G8",
+     "q": "Using 1 Corinthians 9:19-23 and Jude 22-23, explain how a soul winner adapts the approach to particular people without changing the gospel, and describe how you would reach two different groups in your area.",
+     "guide": [
+      "Explains Paul's servant heart and flexibility, and the limit of 9:21 (under the law to Christ)",
+      "States what may change (approach, language, tool, pace, place) and what never changes (the gospel, holiness, consent)",
+      "Uses Jude 22-23: compassion for the wavering, urgent rescue, guarding purity",
+      "Describes a fitting approach for two groups, for example children with parents' consent (EVG-10), the grieving, sceptics, people of other faiths or nominal churchgoers",
+      "Mentions respect, safety and handing contacts to follow-up",
+      "Writes clearly in 120 to 180 words with correct Scripture references"
+     ]
+    },
+    {
+     "n": 9,
+     "from": "Handout G9",
+     "q": "Using 1 Thessalonians 2:7-8, 11, Acts 9:26-28 and Acts 14:21-22, explain how the evangelism department helps a new believer become a lasting disciple, and describe what you would do when a decision does not seem to stick.",
+     "guide": [
+      "Explains the nursing mother's and father's care (gentleness, love, sharing life, exhorting, comforting, charging)",
+      "Explains the Barnabas role: take hold, bring in, speak for them with consent, stay until they are received",
+      "Explains Paul returning to confirm and exhort new believers to continue",
+      "Describes the same-day handover (never later than 48 hours), New Timers' ownership and checks at 2 weeks, 1 month and 90 days",
+      "Describes a non-judgmental response: extend the window, vary contact, re-engage without guilt, respect a clear no",
+      "Writes clearly in 120 to 180 words with correct Scripture references"
+     ]
+    }
+   ],
+   "H": [
+    {
+     "n": 1,
+     "from": "Handout H1",
+     "q": "Using John 6:37-39, Romans 15:7 and Luke 15:4-7, explain why a Church that receives new timers but does not retain them has failed the people God sent, and describe what the New Timers department must do about it.",
+     "guide": [
+      "Explains that new timers are drawn by the Father and Jesus will in no wise cast them out, and wills that none be lost",
+      "Explains receiving (proslambano) as Christ received us, and the difference between greeting and receiving",
+      "Uses the shepherd who counted, went until he found it, carried and brought home the sheep",
+      "Refers to Ezekiel 34 (none did search) and the front door and back door",
+      "Names practical steps: same-day handover, contact within 48 hours, a schedule, prayer by name, connection, no pressure",
+      "Writes clearly in 120 to 180 words with correct Scripture references"
+     ]
+    },
+    {
+     "n": 2,
+     "from": "Handout H2",
+     "q": "Using Acts 6:1-7, Proverbs 27:23 and 1 Samuel 12:23, describe how a New Timers department should be structured, how it should keep its records, and how it should pray for new timers.",
+     "guide": [
+      "Uses Acts 6: neglect of the newest, qualifications (honest report, Holy Ghost, wisdom), appointed roles, leaders freed for prayer and the Word",
+      "Names key roles (Coordinator reporting to the Pastor, follow-up lead, prayer liaison, records officer) and adapts to Church size",
+      "Explains records as knowing the flock: same-day entry, consent, minimal data, locked, need-to-know, do-not-contact honoured",
+      "Mentions the law and the Church's written data policy without legal detail",
+      "Explains praying by name (Samuel, Paul) and the division between the department and the prayer team, with burdens to the Coordinator",
+      "Writes clearly in 120 to 180 words with correct Scripture references"
+     ]
+    },
+    {
+     "n": 3,
+     "from": "Handout H3",
+     "q": "Using Acts 9:26-28 and Proverbs 18:24, describe how the New Timers department should receive a new timer on the day of their first visit and in the first 48 hours.",
+     "guide": [
+      "Explains Barnabas: saw Saul trying to join, took hold of him (epilambanomai), brought him in, spoke for him, stayed until he belonged",
+      "Explains showing yourself friendly first (Proverbs 18:24)",
+      "Describes the same-day handover: count, sign, store, enter, assign, pray",
+      "Describes the welcome point and a short first conversation that listens and gives one next step",
+      "Describes the thank-you message within 24 hours and the first call within 48 hours, recorded the same day, with respect for consent and do-not-contact",
+      "Writes clearly in 120 to 180 words with correct Scripture references"
+     ]
+    },
+    {
+     "n": 4,
+     "from": "Handout H4",
+     "q": "Using Luke 14:23, Acts 15:36 and 2 John 12, explain how the New Timers department should plan follow-up touchpoints in the first 30 days and how it should respond when a person does not return.",
+     "guide": [
+      "Explains anankazo as earnest loving invitation, never pressure or guilt; going again and farther; yet there is room",
+      "Explains going again to visit (episkeptomai) and see how they do, with establishment and growth",
+      "Explains moving from paper and ink toward face to face",
+      "Names a realistic touchpoint schedule (thank-you within 24 hours, call within 48 hours, reminder, greeting by name, visits by agreement in pairs, class invitation, Day 30 check)",
+      "Describes re-engagement without pressure, Pastor Kevin Ashwe's listening questions, and releasing with blessing when asked",
+      "Writes clearly in 120 to 180 words with correct Scripture references"
+     ]
+    },
+    {
+     "n": 5,
+     "from": "Handout H5",
+     "q": "Using Acts 2:41-42, Ephesians 2:19 and Romans 16:5, explain the difference between attending and belonging, and describe how the New Timers department helps a returning new timer to belong.",
+     "guide": [
+      "Explains attending versus belonging and Pastor Kevin Ashwe's \"Assimilation builds the house\"",
+      "Explains continuing stedfastly (proskartereo) in doctrine, fellowship, breaking of bread and prayers, in the temple and from house to house",
+      "Explains the move from strangers and foreigners to fellowcitizens and the household of God",
+      "Uses Romans 16 (the Church in their house, names, Priscilla and Aquila taking people in)",
+      "Describes the three connections (a friend, a group, a class) with consented handovers and no pressure, and the whole Church's part against cliques",
+      "Writes clearly in 120 to 180 words with correct Scripture references"
+     ]
+    },
+    {
+     "n": 6,
+     "from": "Handout H6",
+     "q": "Using Matthew 28:19-20, Colossians 1:28 and 2 Timothy 2:2, describe the discipleship and deployment stages of the 90-day pathway and explain when the New Timers department's work with a person is finished.",
+     "guide": [
+      "Explains making disciples and teaching them to observe (tereo), not only to know",
+      "Explains presenting every man perfect (teleios) in Christ, warning and teaching, by God's working",
+      "Explains the chain of faithful people able to teach others (2 Timothy 2:2)",
+      "Describes discipleship: the foundation class (Pastor Kevin Ashwe's subjects), follow-up partner, habits, baptism as the Church orders",
+      "Describes deployment: membership welcome, placement by grace and interest with a mentor, two-week check-in, and Pastor Kevin Ashwe's test (a place to serve, a mentor, a group)",
+      "Writes clearly in 120 to 180 words with correct Scripture references"
+     ]
+    },
+    {
+     "n": 7,
+     "from": "Handout H7",
+     "q": "Using 1 Corinthians 14:40, Proverbs 27:23 and Colossians 2:5, explain why the New Timers department needs written SOPs, and describe the main steps of receiving the handover (NTM-01) and honouring a request not to be contacted (NTM-06).",
+     "guide": [
+      "Explains decently and in order (kata taxin) and God's pattern, with the gatekeepers in their set office",
+      "Explains knowing the state of the flock through records and review, and Paul rejoicing at order and faith together; mentions the spirit line",
+      "Describes NTM-01: be there, count with the hander, check consent, special cards on top, both sign, store, enter, assign, pray, all the same day",
+      "Describes NTM-06: thank, apologise, promise not to contact, bless, record the same day, keep the promise, still welcome them if they come",
+      "Mentions checklists or drills as the way SOPs become habit",
+      "Writes clearly in 120 to 180 words with correct Scripture references"
+     ]
+    },
+    {
+     "n": 8,
+     "from": "Handout H8",
+     "q": "Using 1 Corinthians 9:22, Luke 14:13 and Matthew 13:20-21, explain how the New Timers department should receive online visitors and people with disabilities, protect the vulnerable, and respond when a decision does not seem to take root.",
+     "guide": [
+      "Explains adapting the approach without changing the gospel (1 Corinthians 9:22)",
+      "Describes online reception: personal replies within Pastor Kevin Ashwe's times, permission for chats and groups, no screenshots, first physical visit treated as first",
+      "Uses Luke 14:13 (and Mephibosheth or Matthew 20:32) to describe accessible, integrated welcome and adapted follow-up",
+      "States safeguarding rules: children through parents, two adults, listen without investigating or promising secrecy, tell the Pastor or safeguarding lead at once",
+      "Explains the stony ground and Pastor Kevin Ashwe's gentle assessment: no judging, pastoral review, careful records, patient discipleship",
+      "Writes clearly in 120 to 180 words with correct Scripture references"
+     ]
+    }
+   ],
+   "I": [
+    {
+     "n": 1,
+     "from": "Handout I1",
+     "q": "Using Luke 1:68, Matthew 25:36 and James 1:27, explain why visitation is rooted in the heart of God, and describe how a visitation team should carry it out in a local Church.",
+     "guide": [
+      "Explains God as a visiting God (paqad; episkeptomai): He looked upon affliction and visited and redeemed His people in Christ",
+      "Explains that Jesus identifies Himself with the sick and the least, so not visiting is not neutral",
+      "Explains pure religion as care plus holiness: visiting the afflicted and staying unspotted",
+      "Describes the three pillars, practical help and connection, visiting in the name of the Church and the Pastor, by need not status, and going again"
+     ]
+    },
+    {
+     "n": 2,
+     "from": "Handout I2",
+     "q": "Using Mark 6:7, Luke 10:1 and Acts 11:22-24, describe how a visitation department should be structured so that no one is forgotten and no visitor burns out.",
+     "guide": [
+      "Explains called, sent two by two, empowered and reporting back (Mark 6:7, 13, 30), and Pastor Kevin Ashwe's two-by-two rule with exceptions approved by coordinator and Pastor",
+      "Explains the seventy going before the Lord's face as a picture of the team preparing the way for the Pastor",
+      "Explains the Church choosing the right person (Barnabas) and clear channels for requests",
+      "Describes roles, pairing wisdom, priorities, the weekly review, private records and the monthly report"
+     ]
+    },
+    {
+     "n": 3,
+     "from": "Handout I3",
+     "q": "Using Proverbs 25:17, Nehemiah 1:4 and Acts 10:24, 33, describe how a visitation pair should prepare for a visit, from the visit brief to the moment they knock on the door.",
+     "guide": [
+      "Explains Proverbs 25:17: make the visit precious; timing, length and frequency fit the person (hospital 15 to 20 minutes, home 20 to 30)",
+      "Explains Nehemiah asking, listening, weeping, fasting and praying before going",
+      "Explains Acts 10: prayer, the Spirit's leading, going with others, and a booked visit bringing a prepared host",
+      "Describes the visit brief (need to know), booking and confirming, honouring a no, preparing one word in season, three layers of prayer, the kit and the safety plan"
+     ]
+    },
+    {
+     "n": 4,
+     "from": "Handout I4",
+     "q": "Using Job 2:11-13, Acts 20:20 and James 5:14-15, describe how a visitation pair should conduct a visit from the greeting to the closing.",
+     "guide": [
+      "Explains bringing peace, greeting in the name of the Church and the Pastor, and respecting customs",
+      "Explains what Job's friends did right (came, wept, sat, silent) and wrong (explaining, blaming), and the five ears of listening",
+      "Explains sharing one profitable Scripture briefly with permission, and the prayer of faith with permission, anointing as the Church directs, no promised outcomes",
+      "Describes practical help, reporting not promising, reading the signs, and closing with only real follow-up, a card, thanks and a blessing"
+     ]
+    },
+    {
+     "n": 5,
+     "from": "Handout I5",
+     "q": "Using Mark 6:30, Acts 11:22-23 and Proverbs 27:23, explain what a visitation pair and department must do after a visit so that care continues and no one is forgotten.",
+     "guide": [
+      "Explains reporting all things (done and taught) to those who sent them, and rest for visitors (Mark 6:30-31)",
+      "Explains reporting the grace of God seen and specific reports in Acts, and the Pastor knowing the state of the flock",
+      "Describes Pastor Kevin Ashwe's timeline, the debrief questions, a good visit report and follow-up with owner, date and check",
+      "Describes referral speeds (At once for risk to life, abuse, death, threats), never promising secrecy, the monthly report and five measures"
+     ]
+    },
+    {
+     "n": 6,
+     "from": "Handout I6",
+     "q": "Using 1 Thessalonians 5:22, 1 Timothy 5:1-2 and 2 Corinthians 8:21, explain the ethics, safety and boundaries that keep visitation unspotted from the world.",
+     "guide": [
+      "Explains abstaining from evil and its appearance: professional distance with personal warmth; boundaries for visits to the opposite sex",
+      "Explains confidentiality within the approved circle, consent, and never promising secrecy where safety is at risk; safeguarding and reporting at once",
+      "Explains honesty with gifts and money (Elisha and Gehazi), no business, welfare handled in twos with records",
+      "Covers personal safety, equal care without respect of persons, photos only with consent, and godly oversight versus manipulation"
+     ]
+    },
+    {
+     "n": 7,
+     "from": "Handout I7",
+     "q": "Using 2 Corinthians 1:3-4, Romans 12:15, Galatians 6:1 and 3 John 2, explain how a visitor should care for people in special circumstances.",
+     "guide": [
+      "Explains God as the source of comfort and paraklesis (coming alongside); comforting with the comfort received",
+      "Explains matching the season: rejoicing with new parents, weeping with the bereaved; hospital and bereavement guidance with follow-up over months",
+      "Explains restoring backsliders in meekness, listening first to the offended, and honouring and validating the elderly",
+      "Explains virtual visits (Pastor Kevin Ashwe's five rules) and diaspora care (list, one point of contact, moments that matter, local connection)"
+     ]
+    },
+    {
+     "n": 8,
+     "from": "Handout I8",
+     "q": "Using 1 Corinthians 14:40 and Luke 10:1, explain why a visitation department needs SOPs, and describe the key steps of the home visit, the visit report and the response to a serious concern.",
+     "guide": [
+      "Explains decently and in order, God's pattern, and Jesus' clear instructions to the seventy as an SOP; the spirit line keeps prayer alive",
+      "Describes VIS-02: by agreement, in pairs, 20 to 30 minutes, prayer and Scripture with permission, one practical thing, no promises, report within 24 hours",
+      "Describes VIS-05: debrief with five questions, private report within 24 hours, promises and follow-up recorded, register updated",
+      "Describes VIS-06: calm, protect life, listen, never promise secrecy, never investigate or confront, report at once, facts only"
+     ]
+    },
+    {
+     "n": 9,
+     "from": "Handout I9",
+     "q": "Using Acts 5:42, Acts 20:20 and Acts 15:36, 41, explain how faithful visitation grows the local Church, and describe how the visitation department should work to close the back door and help new people belong.",
+     "guide": [
+      "Explains the temple and every house, house-to-house teaching of every one, and Pastor Kevin Ashwe's retention not attraction with love as the goal",
+      "Explains Paul's return visits confirming and strengthening the Churches so they were established and increased (Acts 16:5)",
+      "Describes household salvation and wise sharing of Christ, discipleship visits, and the 30-day handover with New Timers",
+      "Describes the absent member pathway (A1 to A6) without pressure, every member a carer, and honest measures with stories reviewed with the Pastor"
+     ]
+    }
+   ],
+   "J": [
+    {
+     "n": 1,
+     "from": "Handout J1",
+     "q": "Using 2 Timothy 2:2, James 3:1 and Ezra 7:10, explain why teaching in Sunday School is a sacred trust, and describe the character and preparation that this trust requires of a teacher.",
+     "guide": [
+      "Explains the chain of faithful teachers in 2 Timothy 2:2 and the truth as a deposit committed to the teacher",
+      "Explains the stricter judgment of James 3:1 as seriousness and preparation, not fear, with the reward of Matthew 5:19",
+      "Explains Ezra's order of seek, do and teach and how it shapes a teacher's week",
+      "Describes the teacher's own walk (1 Timothy 4:16), character (patience, humility, consistency, self-control, T.E.A.C.H.E.R.) and serving under the Pastor"
+     ]
+    },
+    {
+     "n": 2,
+     "from": "Handout J2",
+     "q": "Using Nehemiah 8:7-8, 1 Corinthians 12:28 and Acts 6:3, explain why a children's and Sunday School department needs a clear structure, and describe the roles, classes, ratios, rota and reporting lines of a well-run department.",
+     "guide": [
+      "Explains Nehemiah 8 as a teaching department: leader, named team, prepared place, order and understanding",
+      "Explains teachers, helps and governments as gifts God set, and Acts 6:3 as naming the business, setting qualifications and freeing the Pastor",
+      "Describes the main roles, classes by age, the two-adult rule and ratios of screened adults",
+      "Describes the rota rules, the escalation chart with speed words, records kept safely, and the policies every worker signs"
+     ]
+    },
+    {
+     "n": 3,
+     "from": "Handout J3",
+     "q": "Using Proverbs 22:6, 1 Corinthians 13:11 and Luke 2:52, explain why a teacher must know their learners, and describe how young children, older children, teenagers and adults each learn and what each needs.",
+     "guide": [
+      "Explains Proverbs 22:6 (God's way, fitted to the child) and 1 Corinthians 13:11 (stages are real; the goal is maturity)",
+      "Uses the four areas of Luke 2:52 to describe how a teacher knows a learner",
+      "Describes at least three age groups with Pastor Kevin Ashwe's teaching on how each learns, the best methods and what to avoid",
+      "Explains discerning where learners are spiritually, layered questions, and care for learners with special needs or burdens"
+     ]
+    },
+    {
+     "n": 4,
+     "from": "Handout J4",
+     "q": "Using Nehemiah 8:8, Ecclesiastes 12:9-10 and 2 Timothy 2:15, explain how a Sunday School teacher should prepare a lesson, and describe the steps from studying the passage to the finished lesson plan.",
+     "guide": [
+      "Explains reading distinctly, giving the sense and causing understanding; seeking acceptable words that are words of truth; studying as a workman approved unto God",
+      "Describes preparing the heart and studying the passage with observe, interpret and apply, including finding Christ and handling hard parts",
+      "Explains the one main truth with Pastor Kevin Ashwe's teaching and the five tests, and the know, feel, do aim",
+      "Describes building a timed lesson plan fitted to the age group, adapting the method but not the message, and preparing and rehearsing"
+     ]
+    },
+    {
+     "n": 5,
+     "from": "Handout J5",
+     "q": "Using Matthew 13:34, Mark 4:30-33 and Luke 10:25-37, explain how Jesus taught, and describe how a Sunday School teacher can use storytelling, questions and at least two other methods well with their age group.",
+     "guide": [
+      "Explains parables, searching for the right picture, the familiar, and teaching as they were able to hear it",
+      "Shows the steps of Luke 10:25-37 from question to \"Go, and do thou likewise\"",
+      "Describes good storytelling (Pastor Kevin Ashwe's qualities and the story's shape) and good questions (kinds, waiting, follow-up)",
+      "Describes at least two other methods (visuals, purposeful activity, memory, song, discussion, testimony) and mixing methods for the age group"
+     ]
+    },
+    {
+     "n": 6,
+     "from": "Handout J6",
+     "q": "Using 1 Corinthians 14:40, Ephesians 6:4 and Proverbs 29:15, explain how a Sunday School teacher should keep order with love, and describe how to prevent problems, respond to misbehaviour and keep the classroom environment safe.",
+     "guide": [
+      "Explains order for the sake of peace and hearing, and Pastor Kevin Ashwe's teaching that management is about clarity and consistency",
+      "Explains nurture and admonition without provoking, and correction as necessary but never physical in the Church classroom, with Pastor Kevin Ashwe's SOP rules",
+      "Describes prevention (room, welcome, rules, routines, engagement, helpers) and the response ladder, with restoration after correction",
+      "Describes the physical, emotional and welcoming environment and hygiene, fitted to the age"
+     ]
+    },
+    {
+     "n": 7,
+     "from": "Handout J7",
+     "q": "Using Matthew 18:6, 10, Mark 10:13-16 and Deuteronomy 6:7, explain why safeguarding children and partnering with parents are central to children's ministry, and describe how a worker prevents harm, responds to a disclosure and works with parents.",
+     "guide": [
+      "Explains Jesus' welcome of children, the millstone warning and \"despise not\", and why boundaries make love safe",
+      "Describes prevention: safer recruitment, the two-adult rule, Pastor Kevin Ashwe's safe-touch lists, safe communication and safe mentoring",
+      "Describes recognising signs and the Five R's, never promising secrecy, never going to the accused, and Level 4 records",
+      "Explains Deuteronomy 6:7 and parents as partners, with practical communication, consent and equipping families"
+     ]
+    },
+    {
+     "n": 8,
+     "from": "Handout J8",
+     "q": "Using Matthew 18:10, John 17:12 and 1 Corinthians 14:40, explain why a children's department needs written SOPs, checklists and drills, and describe how the department registers and releases children and responds to a sick child and an emergency.",
+     "guide": [
+      "Explains heaven watching over children, the goal that none is lost, and order by pattern with foresight (Proverbs 22:3)",
+      "Describes CHM-01 child safety and CHM-02 registration and pick-up with Pastor Kevin Ashwe's rules, including lost tags and unclaimed children",
+      "Describes CHM-05 a sick child (no medication, levels, parent) and CHM-06 evacuation (register, count, clearance)",
+      "Explains how checklists, drills, the escalation card and sign-off keep the SOPs alive"
+     ]
+    },
+    {
+     "n": 9,
+     "from": "Handout J9",
+     "q": "Using Matthew 19:14, 2 Timothy 3:15 and Colossians 1:28, explain how a Sunday School teacher should lead learners to Christ and help them grow, and describe how growth is measured without making faith a score.",
+     "guide": [
+      "Explains that children can come to Christ (Matthew 19:14; 18:6; Samuel, Josiah, Timothy) and Pastor Kevin Ashwe's teaching on genuine faith without pressure",
+      "Explains that the Scriptures make wise unto salvation through faith in Christ, and describes Pastor Kevin Ashwe's four-point presentation, open questions, prayer in view, assurance and telling parents",
+      "Explains Colossians 1:28 and the three areas of knowledge, faith and conduct, with ways of tracking growth kindly and privately",
+      "Describes the department dashboard, planned transitions, and the teacher's own growth, rest and finishing well"
+     ]
+    }
+   ],
+   "K": [
+    {
+     "n": 1,
+     "from": "Handout K1",
+     "q": "Using Numbers 3:6-8, Ezekiel 44:10-16 and Psalm 96:6, explain what it means to keep and to beautify the house of God, and describe the special temptation of the keeper and of the decorator and how each is overcome.",
+     "guide": [
+      "Explains being brought near, keeping the charge and the service of the tabernacle as worship (Numbers 3:6-8)",
+      "Contrasts the Levites who went astray with the sons of Zadok and applies faithfulness in unseen service",
+      "Explains strength and beauty in the sanctuary and the beauty of holiness, with the ointment in Mark 14 or John 12",
+      "Names the keeper's temptation (despising small things) and the decorator's (pride), with Colossians 3:23 or Psalm 115:1"
+     ]
+    },
+    {
+     "n": 2,
+     "from": "Handout K2",
+     "q": "Using Numbers 4:16-19 and 1 Chronicles 9:26-32, describe the structure of a Church's Sanctuary Keepers and Decorators departments, and explain how zones, job descriptions, the rota, the escalation chart and records help the two departments work hand in hand.",
+     "guide": [
+      "Explains service and burden, oversight and authorised tasks from Numbers 4, and set office, opening and counting by tale from 1 Chronicles 9",
+      "Lists Pastor Kevin Ashwe's roles for both departments and how they match the SOP Package and Job Description Manual",
+      "Explains zones and the eight-part job description, with at least one role's limits of authority",
+      "Describes the rota rules, the escalation chart with speed words, working with other departments and the records kept"
+     ]
+    },
+    {
+     "n": 3,
+     "from": "Handout K3",
+     "q": "Using Acts 17:24, Exodus 3:5, Psalm 89:7 and 2 Chronicles 29:5, 15-17, explain the theology of the sanctuary that keepers and decorators must hold, and describe how they prepare, consecrate and guard the atmosphere of the sanctuary in practice.",
+     "guide": [
+      "Holds both truths: God is not confined to buildings, yet meets His people in places set apart, and explains what goes wrong if only one is held",
+      "Explains reverence as the posture of the heart, not silence, with examples",
+      "Explains Hezekiah's order (sanctify yourselves, then the house) and consecration by the word and prayer as the Pastor directs",
+      "Describes praying over the sanctuary, checking the practical first, and guarding the atmosphere with gentle words and weekday care"
+     ]
+    },
+    {
+     "n": 4,
+     "from": "Handout K4",
+     "q": "Using 1 Chronicles 23:28-32, Mark 14:15 and Mark 13:34, describe the duty cycle of a Sanctuary Keepers department before, during and after a Sunday service, including the Saturday preparation, the opening, standby duties, the turnaround, the closing and the deep cleaning calendar.",
+     "guide": [
+      "Explains the Levites' office and rhythm and the furnished and prepared room as the goal of the before",
+      "Describes arrival times, the Saturday preparation and the opening steps, ending with all ready 30 minutes before",
+      "Describes watchfulness, standby positions, quiet responses and toilet checks during the service",
+      "Describes the turnaround, the closing steps with double-check locking, lost property, the closing report and weekly, monthly and quarterly care"
+     ]
+    },
+    {
+     "n": 5,
+     "from": "Handout K5",
+     "q": "Using Numbers 4:5-15, 2 Kings 12:4-15 and Nehemiah 13:4-9, explain how a Sanctuary Keepers department keeps the house of God clean, in good repair, and how it cares for the altar, the pulpit and the communion table.",
+     "guide": [
+      "Draws lessons from the covering and handling of the holy things, including the due order (1 Chronicles 15:13) and clean hands",
+      "Describes a standard of cleanliness that can be seen or checked, the white glove test and safe cleaning rules",
+      "Explains the unrepaired breaches, named owners, the maintenance log, what keepers may and may not repair, and following up without pressure",
+      "Describes the care of the altar, pulpit and communion table from Pastor Kevin Ashwe's manuals, including the keepers' part with the elements, vessels and linen"
+     ]
+    },
+    {
+     "n": 6,
+     "from": "Handout K6",
+     "q": "Using Exodus 35:30-35, 2 Chronicles 3:5-7 and Psalm 96:6, explain how a decorator designs for the house of God, describing the design process and the principles of colour, balance, focal point, sightlines, symbolism and safety.",
+     "guide": [
+      "Explains Spirit-given skill, those who devise and those who make, the gift to teach and the pattern given through leaders",
+      "Explains meaning in the temple's decoration and the finishing of the details",
+      "Describes the design process from brief to review, the three-colour rule and Pastor Kevin Ashwe's colour meanings as servants, not rules",
+      "Explains focal point, balance, proportion and sightlines, what symbols to use and avoid, and the key safety and ladder rules"
+     ]
+    },
+    {
+     "n": 7,
+     "from": "Handout K7",
+     "q": "Using Ecclesiastes 3:1-4 and Deuteronomy 16:13-15, explain how decoration changes for the ordinances, ceremonies and seasons of a Local Church, and how a decoration plan with a budget is prepared, approved and reported.",
+     "guide": [
+      "Explains asking \"What time is this?\" with moods for different times, and the lessons of the feast of tabernacles, including the stranger and the fatherless",
+      "Describes simplicity at Communion and baptism, with baptism safety and modesty, and dedications",
+      "Describes wedding and funeral decoration with the Ceremonial Events Policy rules, outside decorators and the family's wishes",
+      "Describes seasonal planning centred on biblical meaning, storage for next year, and the plan, budget, approval and variance report"
+     ]
+    },
+    {
+     "n": 8,
+     "from": "Handout K8",
+     "q": "Choose one SOP your Sanctuary Keepers or Decorators department needs. Explain its purpose, write its steps before, during and after, give two standards and its escalation, and show how Luke 14:28 or Luke 16:10-11 shapes it.",
+     "guide": [
+      "Clear purpose in the form To ... so that ...",
+      "Steps before, during and after, numbered straight through, each with who does it",
+      "At least two measurable standards",
+      "Escalation with who to tell and how fast",
+      "A spirit line or prayer link",
+      "Luke 14:28 (count the cost, plan to finish) or Luke 16:10-11 (faithful in the least, money and things of another) applied correctly"
+     ]
+    }
+   ],
+   "L": [
+    {
+     "n": 1,
+     "from": "Handout L1",
+     "q": "Using Ezekiel 33:2-9, Nehemiah 4:9 and 17, and Psalm 127:1, explain the watchman's ministry in a Local Church, and describe how a security worker keeps both the spiritual and the physical sides of the watch, stays firm and kind, and keeps confidential what is seen on duty.",
+     "guide": [
+      "Explains the watchman chosen and set, who sees, sounds and warns, and is accountable (Ezekiel 33:6), with the people's own responsibility and the freedom from silence and control",
+      "Explains prayer and a watch together (Nehemiah 4:9) and the builder who watches with one hand on the work (Nehemiah 4:17), with no weapons and no heroics",
+      "Explains that the LORD keeps the city (Psalm 127:1), security as first spiritual then physical, and the three errors of carelessness, harshness and self-reliance",
+      "Gives Pastor Kevin Ashwe's purpose statement and the balance of alert eyes, a calm face and a courteous voice",
+      "Shows how the worker keeps confidential what is seen at the post and shares information upwards, not sideways"
+     ]
+    },
+    {
+     "n": 2,
+     "from": "Handout L2",
+     "q": "Using Nehemiah 4:7-15, Matthew 10:16 and Proverbs 22:3, explain how a security department foresees and prevents the threats a Local Church faces, giving at least three kinds of threat, and show how it stays wise without becoming suspicious and guards information without spreading fear.",
+     "guide": [
+      "Explains the enemies' plan in Nehemiah 4 (many sides, to hinder, by surprise) and that it failed when it was known (4:15), so prevention is the main work",
+      "Explains wise as serpents and harmless as doves (phronimos and akeraios) and the prudent man who foresees and hides (Proverbs 22:3)",
+      "Names at least three threats from the threat map with a warning sign and a prevention measure for each, including one threat from inside",
+      "Explains rating threats by likelihood and seriousness and keeping a confidential threat register",
+      "Shows watching behaviour, not appearance, keeping information doors shut and speaking about threats without creating fear"
+     ]
+    },
+    {
+     "n": 3,
+     "from": "Handout L3",
+     "q": "Using Nehemiah 7:1-3, 2 Samuel 18:24-27 and 1 Chronicles 26:12-16, describe the structure of a Local Church security team and explain how the chain of command, the job descriptions with their limits of authority, the rota and the escalation chart work together to keep a Church safe and its information confidential.",
+     "guide": [
+      "Draws at least two lessons from the passages, such as a faithful head who fears God, every one in his watch, reporting at once and upwards, or every gate named on a fair rota",
+      "States the settled chain of command and names the main roles, including the Assistant Head, the hub, the team leaders and the children's wing officer",
+      "Explains that every role has an eight-part job description with limits of authority, including no search without consent, force only to protect life and who decides on removing a person",
+      "Describes the rota (every post named, a duty leader and a standby) and the escalation chart (who hears first and how fast)",
+      "Explains that information goes upwards, not sideways, only to those who need it, and that harm is always reported to the Pastor or safeguarding lead"
+     ]
+    },
+    {
+     "n": 4,
+     "from": "Handout L4",
+     "q": "Using Psalm 147:13-14 and Nehemiah 13:19-22, explain how a Local Church security team keeps its gates, doors, perimeter and car park both welcoming and safe, and what a Post Assignment Plan for one service must contain.",
+     "guide": [
+      "Explains the order of blessings in Psalm 147:13-14 (strong gates, blessed children, peace in the borders, the finest of the wheat) and the purpose of security",
+      "Draws lessons from Nehemiah 13:19-22: set times, clear commands, servants at the gates, noticing loiterers, warning first, consecrated keepers, and that officers are servants, not policemen",
+      "Describes gate states and door rules: no gate locked on a crowd, exits never locked or chained during services, one monitored children's entry, polite bag request with consent",
+      "Describes perimeter sweeps and varied patrols every 20 to 30 minutes, and safe parking: zone plan, emergency lane, vests and signals, never behind reversing vehicles, people before vehicles",
+      "Lists what a Post Assignment Plan names: the service, duty leader, timeline, posts with officers and times, sweeps, patrols, parking, standby, emergency roles and sign-off",
+      "Shows that what the gate sees stays at the gate"
+     ]
+    },
+    {
+     "n": 5,
+     "from": "Handout L5",
+     "q": "Using 2 Kings 11:4-12, Ezra 8:21-31 and 2 Corinthians 8:20-21, explain how a Church security team protects the offering, the Pastor and guest ministers, and the children, and how confidentiality protects all three.",
+     "guide": [
+      "Draws at least two lessons from Jehoiada's plan (covenant, need to know, posts, a ring round the king, going out and coming in) and explains why volunteer officers carry no weapons",
+      "Explains Ezra's chain of custody and Paul's 'that no man should blame us', and the escort of usher, counting team member and security, with Security never touching or counting the money and staying until receipt is confirmed",
+      "Explains close protection without building a wall between the shepherd and the sheep, the five moments of movement and Protocol's role with guests",
+      "Explains Security's part at the children's area: the one monitored entry, doors that open from inside, support at pick-up, Code 4 and Track J's missing child procedure",
+      "Names what is kept confidential (route, amounts, banking times, the Pastor's movements, guests' details, children's records, threats) and at what level"
+     ]
+    },
+    {
+     "n": 6,
+     "from": "Handout L6",
+     "q": "Using Luke 4:28-30, Romans 12:18 with Romans 13:3-4, Proverbs 15:1 and Proverbs 16:32, explain how a Church security team watches for suspicious activity without alarming people, calms a disruptive person without force, and decides when to call the police.",
+     "guide": [
+      "Draws lessons from Luke 4:28-30 (and 4:33-35) for disturbance in worship: do not fight or stay in danger; the minister ministers while Security keeps space",
+      "Explains Romans 12:18 (as much as lieth in you) and Romans 13:3-4 (the authority as God's minister for good) as the basis for settling matters peacefully and calling the police when peace is not possible",
+      "Describes watching without alarming: greet first, behaviour not a person's group, out of place, time or pattern, share upwards, and Identify, Verify, Act, including that a refused bag check is reported, not forced",
+      "Explains the soft answer and ruling one's spirit (Proverbs 15:1; 16:32) and the four rungs of the Calm Ladder, with who decides removal and the rule on force",
+      "States when and how to call the police: danger to life at once with one caller, the Head of Security consulting the Pastor for other matters, and confidentiality of notes, footage and radio talk"
+     ]
+    },
+    {
+     "n": 7,
+     "from": "Handout L7",
+     "q": "Using Acts 20:9-12 and Genesis 19:15-17, describe the security worker's part in a medical emergency and in a calm evacuation, and explain how the team keeps dignity and confidentiality before, during and after an emergency.",
+     "guide": [
+      "Draws lessons from Eutychus: go at once, calm the crowd (\"Trouble not yourselves\"), let the service continue where safe, care afterwards, and the line between the worker's part and the professional's part",
+      "Describes Code 1 and the first five minutes from Security's side: one caller, space and screening, phones down, the gate and fire lane open, meeting the ambulance",
+      "Draws lessons from Lot for evacuation (urgency, help by the hand, no going back for belongings, a named assembly point) and Pastor Kevin Ashwe's order Signal, Direct, Assist, Count, Report",
+      "Explains the count at the assembly point, children released only by the register and tag, and no re-entry until it is declared safe",
+      "Explains confidentiality: no names or illnesses on the radio or WhatsApp, no filming, the incident report kept on a need-to-know basis, information shared upwards, not sideways"
+     ]
+    },
+    {
+     "n": 8,
+     "from": "Handout L8",
+     "q": "Choose one Security SOP your Church needs or should improve. In 120 to 180 words, explain its purpose, give its main steps before, during and after, two standards, and its escalation with speed words. Show how Nehemiah 4:16-23 or Mark 13:33-37 shapes it, and how it keeps confidentiality.",
+     "guide": [
+      "A clear purpose in the form To ... so that ...",
+      "Steps before, during and after, each with who does it",
+      "At least two standards that can be seen or counted",
+      "Escalation naming who is told and how fast (At once, Same day, Within 48 hours, Next meeting), with one caller for danger to life",
+      "Nehemiah 4:16-23 (work and watch together, the trumpet by the leader, one signal) or Mark 13:33-37 (the porter commanded to watch at every hour) applied correctly",
+      "A confidentiality point: no names or private details on the radio or WhatsApp, and records seen only by those who need them"
+     ]
+    }
+   ],
+   "M": [
+    {
+     "n": 1,
+     "from": "Handout M1",
+     "q": "Using Acts 6:1-7 and at least two other passages taught in Handout M1, explain why the ministry of welfare needs both compassion and records, and describe how the Welfare, Hospitality and Catering Department protects fairness, dignity and confidentiality.",
+     "guide": [
+      "Explains the neglect of the Grecian widows, its cause (no system), and the appointment of seven men of honest report, full of the Holy Ghost and wisdom, with the result in Acts 6:7",
+      "Uses at least two other passages correctly, for example the gleaning laws, Job 29:16, Acts 4:34-35, Acts 11:29-30 or 2 Corinthians 8:20-21",
+      "States Pastor Kevin Ashwe's teaching that compassion without records leads to favouritism, double-dipping and suspicion, and records without compassion to cold bureaucracy, and names at least two records",
+      "Shows how fairness is protected: one policy and register for all, need deciding rather than nearness, two people for every delivery",
+      "Shows how dignity and confidentiality are protected: private conversations, no announcements or photos, Level 4 case details, no WhatsApp, and the safeguarding exception"
+     ]
+    },
+    {
+     "n": 2,
+     "from": "Handout M2",
+     "q": "Using Acts 6:1-7 and either Exodus 18:21-22 or 2 Chronicles 31:11-15, explain how the Welfare, Hospitality and Catering Department should be structured, and show how its roles, decision ladder, rota and links with other departments protect fairness, honesty and confidentiality.",
+     "guide": [
+      "Explains the Acts 6 pattern (a named need, the leaders freed for prayer and the Word, qualified people of honest report, full of the Holy Ghost and wisdom, appointed over a defined work) and links it to Exodus 18 or 2 Chronicles 31 (levels, small and great matters, faithful officers, fair distribution)",
+      "Describes the department: the HOD and Assistant HOD, the Welfare, Hospitality and Kitchen and Catering units with their leads, the Welfare Committee and the Pastor's Welfare Team beside the department answering to the Pastor",
+      "States the decision ladder for welfare help (committee within Limit 1 with two signatures, the Pastor above it, the Pastor after counsel for large or unusual cases, urgent needs the same day) and that nobody decides for a relative",
+      "Shows the checks in the structure: the person who approves never pays, the buyer never counts the stock alone, finance holds and pays, and the welfare department never collects or keeps money",
+      "Explains a fair rota with a rest rule and at least two links with other departments (Visitation, Protocol, finance, Security or Children)",
+      "Shows confidentiality in the structure: welfare cases Level 4, need to know, numbers never names in reports, and the safeguarding exception"
+     ]
+    },
+    {
+     "n": 3,
+     "from": "Handout M3",
+     "q": "Using Acts 4:34-35, 1 Timothy 5:3-16 and 2 Thessalonians 3:10-12, explain how a Local Church can meet needs fairly, and describe the welfare request process from receiving a request to closing the case, including how confidentiality is kept.",
+     "guide": [
+      "Explains distribution by need through one channel under oversight (Acts 4:34-35) and the Acts 6 lesson that care needs a system",
+      "Explains widows indeed, the family's duty first, written conditions and \"let not the Church be charged\" (1 Timothy 5:16), as principles and not legalism",
+      "Explains that 2 Thessalonians 3:10 is for those who would not work, and describes help that lifts rather than traps, without shaming the poor",
+      "Describes the stages: the Welfare Assistance Request Form, listening without promising, verifying only what is needed, the five questions and fairness tests, and the decision ladder with blank limits",
+      "Describes payment through finance with two signatures directly to providers, two-person delivery with a signed record, follow-up, monthly review and closure",
+      "States the confidentiality rules: Level 4, locked records with an access log, numbers not names in reports, and the safeguarding exception"
+     ]
+    },
+    {
+     "n": 4,
+     "from": "Handout M4",
+     "q": "Using James 1:27 and Romans 12:15, explain how the Welfare, Hospitality and Catering Department weeps with the bereaved, rejoices with the joyful and cares for the sick, fairly and confidentially, under WEL-03, WEL-04 and WEL-05.",
+     "guide": [
+      "Explains *episkeptomai* and *thlipsis* in James 1:27 and why care continues over months, and how a written standard helps the Church obey Romans 12:15 fairly",
+      "Describes the bereavement process: HOD and Pastor told at once, the Pastor leads, practical help as the family welcomes, the standard gift, contributions only through finance, care over the year with Visitation",
+      "Describes the celebrations standard: the same for every member in the same category (James 2:1-4), and consent before any announcement or photograph",
+      "Describes practical help for the sick and the care plan, with Visitation visiting, the Pastor praying and anointing, and no medical advice",
+      "Shows how health and welfare details are kept at Level 4: no photos, no diagnosis in prayer requests, numbers not names in reports"
+     ]
+    },
+    {
+     "n": 5,
+     "from": "Handout M5",
+     "q": "Using Galatians 6:6 and the example of the Shunammite woman in 2 Kings 4:8-13, explain what it means to honour your Pastor generously without excess. Describe how a Pastor's Welfare Team should plan its care, handle a voluntary group gift and keep the Pastor's affairs confidential.",
+     "guide": [
+      "Explains Galatians 6:6: the taught share with the teacher in all good things (koinoneo, partnership), so honour and care for the Pastor are commanded and generous",
+      "Uses the Shunammite: she discerned the man of God, asked her husband first, gave a simple sufficient room, left it free, and asked for nothing in return",
+      "Shows the care plan is agreed with the Pastor (and spouse): never assume, always confirm; ask before acting; serve only on agreed assignments; never speak for the Pastor or control access",
+      "Describes a voluntary group gift: agreed with the Pastor's Assistant, two unrelated collectors, no fixed amount or pressure, a record, an account to contributors and a presentation without showmanship",
+      "States that the Pastor's home, health, family and travel are Level 4, never posted or discussed, with the safeguarding exception that confidentiality never hides harm",
+      "Names the guard against excess: no flattery, no pride of access, no competition between departments, and the Pastor's pay set by the governing body, not the team"
+     ]
+    },
+    {
+     "n": 6,
+     "from": "Handout M6",
+     "q": "Using Mark 6:34-44, John 6:5-13 and John 21:9-13, explain how a Church's Welfare, Hospitality and Catering Department should plan and serve the food at a programme so that everyone is fed, nobody is forgotten, nothing is wasted and every receipt is accounted for.",
+     "guide": [
+      "Draws from the passages: compassion first, \"go and see\" (counting), seating by companies, prayer and serving through the disciples, all filled, gathering the fragments, and \"Come and dine\" for tired workers",
+      "Describes planning back from the date: numbers with a margin, a simple menu with allergens labelled, quantities, an approved budget and buying through finance, and a rota with rest",
+      "States the serving order (guests and ministers, the elderly and those with special needs, children, then everyone else; long-hour workers first among workers) and fairness: the same food for all in each group",
+      "Explains the leftovers rule (store safely within two hours, share the same day through welfare, or dispose; never serve doubtful food; record it; nothing taken home privately)",
+      "Shows how shortages are handled calmly and the after-programme report records numbers, spending, stock, leftovers and lessons",
+      "Keeps confidentiality: diets, allergies, who received food through welfare and what is heard at the table stay private"
+     ]
+    },
+    {
+     "n": 7,
+     "from": "Handout M7",
+     "q": "Explain how Luke 16:10 and 2 Corinthians 8:21 shape the way a Church kitchen buys, stores and accounts for food and money. Describe at least four practices from Handout M7 that put these verses into action in your own department, and show how they protect both the people served and the workers.",
+     "guide": [
+      "Luke 16:10 applied correctly: faithfulness in the least (change, a tin, a bag) shows faithfulness in much",
+      "2 Corinthians 8:21 applied correctly: honest before the Lord and seen to be honest by people, with Paul's travelling companion as the example",
+      "At least four practices named, such as budget first, buying through finance, quotes by tier, receipts or a market purchase record signed by two, the stock register with a second person at the stock-take, differences reported the same day",
+      "Conflict of interest and supplier gifts handled: declared, the worker out of the choice, gifts that could sway refused (Form 37)",
+      "Shows that the system protects faithful workers from suspicion and the Church from loss, without judging anyone's heart",
+      "Written about the student's own department, with no names or confidential details"
+     ]
+    },
+    {
+     "n": 8,
+     "from": "Handout M8",
+     "q": "Choose one SOP from Handout M8's register (for example WEL-01, WEL-02, KIT-05, KIT-07 or PWT-02). In 120 to 180 words, give its purpose, its main steps before, during and after, two standards, and its escalation with speed words. Show how 1 Corinthians 14:40 or 2 Corinthians 8:21 shapes it, and how it keeps confidentiality.",
+     "guide": [
+      "A clear purpose in the form To ... so that ..., with the right owner role",
+      "Steps before, during and after, each naming who does it",
+      "At least two standards that can be seen or counted (for example, two people at every delivery, an allergen card for every meal, decided within 7 days)",
+      "Escalation naming who is told and how fast (At once, Same day, Within 48 hours, Next meeting)",
+      "1 Corinthians 14:40 (decently, *euschemonos*; in order, *kata taxin*) or 2 Corinthians 8:21 (providing for honest things in the sight of men) applied correctly",
+      "A confidentiality point: Level 4 details kept locked and shared only as needed; no names announced, no photos, nothing on WhatsApp"
+     ]
+    }
+   ],
+   "N": [
+    {
+     "n": 1,
+     "from": "Handout N1",
+     "q": "Using Numbers 1:1-3, Nehemiah 7:5 and 7:64-65, and Luke 1:1-4, explain why the Church office is a ministry and not only paperwork, and describe how an office worker should keep records so that they are both certain and safe.",
+     "guide": [
+      "Explains Numbers 1: the count came from God at the tabernacle; \"take ye the sum\" (Numbers 1:2) means lift up the head and \"with the number of their names\" (Numbers 1:2) shows every record is a person; *paqad* means to number, visit and appoint; contrasts Moses' count with David's census of pride, so the office never inflates or invents a figure",
+      "Explains Nehemiah 7: the register kept by someone he never met served God's work; a lost register cost priests their place; the Tirshatha neither invented a record nor acted harshly, so the office reports gaps to the Administrator and the Pastor",
+      "Explains Luke 1:1-4: first hand sources (*autoptai*, *hyperetai*, the keeper of the book is a minister), tracing facts accurately (*akribos*), writing in order (*kathexes*) for a person, and *asphaleia* as both certainty and safety",
+      "Applies certainty: records only from signed forms and verified registers, checked and proofread, written as if the person will read them; and safety: locked cabinet, password, backup in a second place, Records Access Log, release only with authority or consent",
+      "Names Pastor Kevin Ashwe's teaching, such as the five vital issues, \"Administration is not carnal, it is spiritual\", \"Forms do not replace love. They protect it\" or \"Records are the memory of the Church\"",
+      "Shows both sides together: prayer over the register and the people behind the names, with order and checks; avoids the careless office and the cold office"
+     ]
+    },
+    {
+     "n": 2,
+     "from": "Handout N2",
+     "q": "Using Exodus 18:21-22 and Acts 6:3-4, and one other passage from Handout N2 (Romans 16:22, 1 Timothy 3:10 or Isaiah 22), explain how a Church office should be structured and staffed so that it serves the Pastor and the departments in order.",
+     "guide": [
+      "Explains Jethro's counsel: one person cannot carry the load (Exodus 18:18); the leader is kept \"to God-ward\" (Exodus 18:19); the way is written and taught; \"every great matter\" (Exodus 18:22) goes up while \"every small matter\" (Exodus 18:22) is settled below, which is the Decision Ladder",
+      "Explains the qualities of Exodus 18:21 and Acts 6:3 (able, fearing God, truth, hating covetousness; honest report, full of the Holy Ghost and wisdom), and character before skill: \"You can train skills; you cannot easily install character\"; workers first proved, sign the Confidentiality Undertaking, serve a trial season and are commissioned",
+      "Describes the roles: Church Administrator answering to the Pastor, Assistant Administrator, Church Secretary and Records Officer, Front Desk Officers, Reports and Data Clerk, Office Workers, Minutes Secretary, and the Pastor's Assistant answering to the Pastor directly; heads report to the Pastor or their overseer but send reports through the office",
+      "Names the safeguards: written eight-part job descriptions, the two-hat rule and never combining roles that check each other, the office never handling money, two people able to reach every key and account, office hours kept and a written rota",
+      "Uses the Decision Ladder and escalation chart correctly: Reserved Decisions with the Pastor (signing for the Church, releasing confidential records outside, removing a member, the Pastor's diary) and crisis cases, outside records requests and lost devices sent up at once",
+      "Applies the third passage: Tertius' hidden faithfulness, being proved before using the office, or Shebna and Gehazi as warnings against using access or nearness to the Pastor for influence"
+     ]
+    },
+    {
+     "n": 3,
+     "from": "Handout N3",
+     "q": "Using Nehemiah 7:5 and 7:61-65 together with either Luke 10:20 or Proverbs 11:13, explain how the Church office should keep membership records, ordinance registers and certificates so that they are accurate, honest and private.",
+     "guide": [
+      "Explains Nehemiah's register: careful records protect people's place, and when the register was not found the governor did not invent a record but waited for a priest with Urim and Thummim, so the office never certifies what it cannot verify and refers such matters upward",
+      "Uses Luke 10:20 (the register serves but does not save; never a badge or a weapon; pray for the names) or Proverbs 11:13 (a faithful spirit concealeth the matter; no talebearing; access is a trust)",
+      "Describes the register: one master register kept by the Church Secretary and Records Officer with a backup; entry only after the membership class from a signed form with purpose, consent and status lines; statuses changed on approval and history never deleted; giving records with finance alone",
+      "Describes certificates: prepared from a verified register entry, approved, signed by the Pastor or authorised signatory, sealed by one custodian, numbered in a Certificate Register, duplicates and corrections handled with a new line and evidence",
+      "Explains privacy and access: Level 3 and Level 4, approved lists with minimum fields, letters only with the consent of the person named, written records requests answered within set times, outside bodies to the Administrator and the Pastor, every opening in the Records Access Log",
+      "Mentions safe storage and disposal (locked cabinet, password, weekly backup, retention to confirm with the lawyer and accountant, shredding with a record of destruction) or the safeguarding exception"
+     ]
+    },
+    {
+     "n": 4,
+     "from": "Handout N4",
+     "q": "Using Colossians 4:6, Proverbs 15:1, 23 and Esther 8:9-10, explain how the Church office should write letters, handle announcements, answer the phone and receive visitors so that its words are gracious, approved, timely and confidential.",
+     "guide": [
+      "Explains Colossians 4:6: speech always with grace (kindness the caller did not earn) and seasoned with salt (truthful, honest even when the answer is no); grace without salt becomes flattery and false promises, salt without grace becomes harsh; answers are prepared through scripts, the Decision Ladder and the escalation chart",
+      "Uses Proverbs 15:1 and 15:23: the soft answer that turns away wrath, and the word spoken in due season, so timing and tone are part of truth; applies this to angry callers with LEARN and Drill 3 (listen, empathise, apologise, take details, pass to the Pastor and welfare at once, call back with an update)",
+      "Draws from Esther 8:9-10 that the office writes exactly what was approved, in words people understand, in the leader's name only with authority, sealed by the named custodian and sent by a known route with a copy kept; notes that Esther 3 and 1 Kings 21 show the same machinery misused, so manipulation, not order, is the sin",
+      "Describes letters: request in writing, facts verified from records, letterhead, reference number from the correspondence register, signed by the Pastor or the Administrator for approved routine letters; incoming items logged the same day, acknowledged within 48 hours, answered within 7 working days",
+      "Describes announcements through one gate (form by Wednesday, office check, Pastor's approval, final sheet by Friday, read only as approved, consent for private matters) and the phone (three rings, greeting script, message slip with name, number, reason and time passed the same day)",
+      "Explains confidentiality at the front desk and on the phone: the Pastor's movements, private number and home never given; no member's details released; the visitors' book signed; no visitor left alone with files or screens; no meeting with the Pastor promised, requests to the Pastor's Assistant; no Level 3 or 4 information in groups"
+     ]
+    },
+    {
+     "n": 5,
+     "from": "Handout N5",
+     "q": "Using Acts 15:6-31 and either Habakkuk 2:2 or Jeremiah 32:10-14, explain how the Church office should prepare and support a meeting and how it should write, sign, keep and share the minutes, so that leaders' decisions are carried out and confidential matters are protected.",
+     "guide": [
+      "Traces the Acts 15 pattern: the matter brought to the right people (Acts 15:2, 6), reports and ordered hearing, Scripture and the chair's summary, a clear decision \"with one accord\" (Acts 15:25), named chosen men, the letter written, delivered and read with joy",
+      "Links Habakkuk 2:2 (write, make it plain, so the reader can run) or Jeremiah 32:10-14 (subscribed, witnessed, sealed, kept to continue many days) to plain, signed and safely kept minutes",
+      "Describes the Minutes Secretary's work before (agenda and papers on time, room, attendance sheet), during (present and apologies, decisions with one owner and a date, reading back decisions) and after (circulating, action tracker, filing)",
+      "States the two levels: agenda 24 hours before and minutes within three days for office, department and leadership meetings; seven days' notice and minutes drafted within seven and circulated within fourteen days for the governing body; confirmed and signed by the chair and secretary at the next meeting",
+      "Explains decisions and actions, not every word; neutral language; sensitive items in the brief form with details held by the person responsible at Level 4; corrections only at the next meeting",
+      "Shows that minutes are Level 3 Restricted, shared only with those the Church names, filed by the Church Secretary and Records Officer, and that confidentiality never hides harm"
+     ]
+    },
+    {
+     "n": 6,
+     "from": "Handout N6",
+     "q": "Using 1 Corinthians 14:40 (\"Let all things be done decently and in order\") and Proverbs 27:23, explain why the Church office writes its work down as SOPs, and show how one full SOP from Handout N6 (OFF-01, OFF-03, OFF-04, OFF-05, OFF-08, OFF-09, OFF-10, OFF-11 or OFF-12) protects both the people in the records and the Pastor.",
+     "guide": [
+      "Explains *euschemonos* (seemly, honourable) and *kata taxin* (in order, in proper sequence) and applies both tests to office work",
+      "Uses Proverbs 27:23 (*yadoa teda*, know thoroughly; *pene*, the faces; set thy heart) or verse 24 (records outlast people) to show why records are accurate and procedures written down",
+      "Names one full SOP with its owner and gives its main steps before, during and after, with at least two standards (for example within 48 hours, 7 working days, three rings, the 12th, weekly backup)",
+      "Shows how confidentiality is written into that SOP: Level 3 or Level 4, minimum necessary, access logged, nothing in groups, the Pastor's movements never told",
+      "Shows how it protects the Pastor: nothing promised, signed or released in the Pastor's name without the Pastor; outside bodies to the Administrator and the Pastor",
+      "Gives the escalation with speed words (At once, Same day, Within 48 hours, Next meeting) or the spirit line: prayer does not replace the SOP, and the SOP does not replace prayer"
+     ]
+    },
+    {
+     "n": 7,
+     "from": "Handout N7",
+     "q": "Using Jeremiah 36 and Colossians 4:7-9, explain how the Church office should support the Pastor and the departments, and show how the warnings of Gehazi, Shebna or Ziba guard the office against using its place for gain or influence.",
+     "guide": [
+      "Explains Baruch's faithfulness in Jeremiah 36 (wrote from the mouth of Jeremiah, did all that was commanded, read with courage, hid and kept the leader's whereabouts private, wrote the roll again) and Jeremiah 45:5 (seek not great things for thyself), and links it to office work: letters and minutes exact, instructions carried out fully, the Pastor's movements and home kept at Level 4, backups",
+      "Explains Tychicus (beloved brother, faithful minister and fellowservant; sent to make things known and comfort hearts; sent with Onesimus) and applies it to carrying information accurately and with comfort both upward and downward",
+      "Describes at least three ways the office supports the Pastor: the diary held by the Pastor's Assistant with requests logged and never promised, briefing notes with facts only, letters drafted for approval and signed by the Pastor, the members' requests flow, crisis cases passed at once, speaking for the Pastor only when authorised",
+      "Describes support for departments: bookings, the calendar, approved lists with the minimum necessary, and the Monthly Departmental Report Form collected, checked, followed up kindly, never changed, filed and summarised for the Pastor without private details",
+      "Uses Gehazi (access for gain, speaking unsent), Shebna (office as a monument) or Ziba (twisted report) to show the guards: no gifts for access, the Decision Ladder, key register and two leaders, facts only and never changing a figure",
+      "States that godly order and the Pastor's oversight are right and manipulation is wrong, and that the office handles no Church money"
+     ]
+    }
+   ],
+   "O": [
+    {
+     "n": 1,
+     "from": "Handout O1",
+     "q": "Using 2 Corinthians 8:16-24 and 1 Corinthians 4:1-2, explain what it means to handle God's money with integrity, accuracy and transparency, and show why the finance department's systems are love and not suspicion.",
+     "guide": [
+      "Explains Paul's handling of the offering: Titus, the brother chosen of the churches (cheirotoneo) and a third proven brother, \"that no man should blame us\" (2 Corinthians 8:20), and providing (pronoeo) for honest things in the sight of the Lord and of men (2 Corinthians 8:21)",
+      "Explains stewardship from 1 Corinthians 4:1-2: the steward (oikonomos) owns nothing, the money is God's and the givers', and faithfulness (pistos) is found when the work is examined, so checks are welcome",
+      "Describes the three pillars with practices: integrity of the heart (nothing taken, borrowed or mixed), accuracy of the hands (counted twice, by fund, in words and figures, open corrections) and transparency of the records (signed handovers, matched deposits, reconciliation and reports)",
+      "Shows that systems protect the givers, the money, the workers and the Pastor from temptation and false accusation, quoting or explaining \"A good system keeps a good man good\" and the Pastor's own rules as honour",
+      "Links transparency with confidentiality: transparent about the money, confidential about the givers, giving records Level 3 and passwords Level 4, and what is seen never changing how a member is treated (James 2:1)",
+      "Shows both the spiritual side (prayer, the fear of God, the Holy Spirit's help) and the physical side (records, two people, SOPs) working together"
+     ]
+    },
+    {
+     "n": 2,
+     "from": "Handout O2",
+     "q": "Using 2 Kings 12:9-15 and Pastor Kevin Ashwe's five stages, explain how separation of duties protects both the money and the people in a Church's finance department. Describe how your own Church (by roles, never by names) can make sure that no task in the control matrix is left with only one name, including the place of the Pastor.",
+     "guide": [
+      "Explains Jehoiada's chest: receivers at the door, the king's scribe and the high priest counting together, money counted before it was spent, funds kept apart, and trust in faithful workers inside a system that had already counted (2 Kings 12:15)",
+      "Names the five stages (Receive, Count and record, Bank, Spend, Check) and shows that different people do each stage, with Pastor Kevin Ashwe's rule that if one person does all five there is no control",
+      "Applies the two-hat rule: no one counts and banks the same money, approves and pays the same payment, or records while holding cash; relatives never check each other",
+      "Describes the Pastor's place warmly: oversight, budget and reading reports, but not counting, keeping, banking or approving alone, and nothing from the offering before it is counted",
+      "Shows how the Church closes a row with one name: a second person, a second signature or a record, with the Reconciler and Internal Reviewer outside the team",
+      "Uses roles, not names, and says nothing confidential about givers or amounts"
+     ]
+    },
+    {
+     "n": 3,
+     "from": "Handout O3",
+     "q": "Using Ezra 8:24-34 and 2 Kings 12:9-11 and 22:4-7, explain why the Local Church counts the offering by number and in writing, and describe the count from receiving the offering at the counting room door to banking it, including how differences and confidentiality are handled.",
+     "guide": [
+      "Explains Ezra 8: prayer first, the offering weighed into named hands, \"Ye are holy unto the LORD\", \"Watch ye, and keep them\", and \"By number and by weight of every one: and all the weight was written at that time\" (Ezra 8:34)",
+      "Explains 2 Kings 12 and 22: two people \"told the money\" and the high priest was to \"sum the silver\", and the trust of 2 Kings 22:7 rested on a sound system, not instead of one",
+      "Describes receiving at the door (two counters, containers and seals, the Offering Movement Slip) and the room rules (door locked, phones outside, nobody alone with money, no change given)",
+      "Describes the count: sorting by fund and type, envelopes checked, each fund counted twice by note value, total in words and figures, irregular items on their own lines, transfers and POS kept out, all sign, seal number recorded",
+      "Describes differences (recount, record the agreed total and difference, never make up or remove money, report the same day) and the handover, safe, Safe Register, banking by two with an escort and the matched deposit slip",
+      "States the confidentiality rules: giving records and totals are Level 3, counters never discuss who gave what, and count sheets are never photographed onto personal phones"
+     ]
+    },
+    {
+     "n": 4,
+     "from": "Handout O4",
+     "q": "A department in your Church needs to buy new equipment that is in its approved budget. Describe, step by step, how the request should pass through the finance department from the request to the filed receipt, naming who does each step (by role), what documents are needed, and how the Church makes sure no single person controls the payment. Support your answer with at least one Scripture from Handout O4.",
+     "guide": [
+      "Describes the written Purchase and Payment Request with purpose, amount, payee, date and budget line, signed by the budget holder, with quotes by the tier and the reason for the choice recorded",
+      "Explains the budget check by the Finance Clerk and approval in writing at the right level of the Church's written levels, with no self-approval, no splitting and no verbal approval",
+      "States that payment is set up by an authorised person who did not approve it and authorised by a second signatory (two signatures or two online authorisations), preferably by transfer directly to the supplier's business account",
+      "Includes the delivery check by two people, the receipt and the numbered payment voucher, recording by fund and budget line, and filing as one packet kept locked for at least six years",
+      "Shows separation of duties: no single person asks, approves, pays, records and reconciles; the Reconciler checks the bank monthly",
+      "Supports the answer with Scripture, for example Luke 14:28, Nehemiah 13:13, 1 Corinthians 16:3, 2 Corinthians 8:21 or Romans 12:17, explained correctly"
+     ]
+    },
+    {
+     "n": 5,
+     "from": "Handout O5",
+     "q": "Choose one of the finance SOPs written in full in Handout O5 (FIN-02, FIN-03, FIN-05, FIN-07, FIN-08 or FIN-10). Explain its purpose, three of its key steps or standards, who does what, and how it protects both the money and the workers. Say how you would use one drill to keep it alive in your department. (120 to 180 words)",
+     "guide": [
+      "Names the SOP correctly and states its purpose in Handout O5's terms",
+      "Gives three accurate key steps or standards from that SOP",
+      "Shows separation of duties and the two-person rule in that SOP",
+      "Explains how the SOP protects the givers, the money, the workers and the Pastor",
+      "Links one named drill and its rhythm (quarterly or at least twice a year) to the SOP",
+      "Keeps confidentiality: no real names, amounts or account details"
+     ]
+    },
+    {
+     "n": 6,
+     "from": "Handout O6",
+     "q": "Using Joshua 7, John 12:1-8 and Acts 5:1-11, explain how temptation grows in finance work and how a Local Church's systems, a worker's inner life and the practice of confidentiality and accountability protect both the money and the people.",
+     "guide": [
+      "Explains Achan's four steps (saw, coveted, took, hid; Joshua 7:21), that what was consecrated was the Lord's (Joshua 6:19), the whole camp affected, the sin found out, and draws a rule such as never taking Church money home and reporting every difference",
+      "Explains Judas as the single keeper of the bag (John 12:6; 13:29) who sought opportunity (Luke 22:6), and Ananias and Sapphira as a shared secret and a false figure (Acts 5:2, 8, 9), linking them to two unrelated counters, rotation and signing only what is verified",
+      "Names the three things behind most theft (pressure, opportunity, excuse), shows that the systems close opportunity, and gives at least two systems and the doors they shut",
+      "Describes the inner life: godliness with contentment (1 Timothy 6:6), early disclosure of money pressure and stepping back from cash duty without shame, declarations of interests and gifts, rotation and leave",
+      "Explains finance confidentiality (giving records Level 3, salaries and passwords Level 4, no figures in groups or photos) and its limits (theft, fraud, abuse and danger to life are reported at once)",
+      "States where a concern goes (Finance Officer, Pastor, the named independent person for the top), within 24 hours, without investigating, with no retaliation, and how a fall is first handled (immediate suspension while the Pastor and board look into it, confession and restitution, and the weak control fixed)"
+     ]
+    }
+   ]
+  }
+ },
  "CWS 129": {
   "take": 2,
   "marks": 5,
@@ -1716,6 +3302,65 @@
      "What everybody saw is put right before everybody, and what was private is put right in private (1 mark)",
      "The student passes on the names and prayers, blesses the successor aloud, and teaches the team to bring their questions to the successor (1 mark)",
      "Afterwards the student prays, answers only when the successor asks, serves somewhere under somebody, and does not ring the team for news, correct the successor or carry complaints (1 mark)"
+    ]
+   }
+  ]
+ },
+ "CWS 136": {
+  "take": 2,
+  "marks": 5,
+  "words": [
+   120,
+   180
+  ],
+  "how": "The portal draws 2 of these 4 questions for each student. Each answer is worth 5 marks and should be about 120 to 180 words. Tutors mark with the guide under each question. Award marks for clear understanding in the student's own words, not for exact wording. Do not ask students to name people or to describe private matters in their Church, and do not mark down an answer because it is general where the question allows it.",
+  "items": [
+   {
+    "n": 1,
+    "from": "Handout 27",
+    "q": "Your Pastor asks you to begin a small team that will see that no elderly member waits alone at the roadside after the service. In 120 to 180 words, explain what you will do before you ask anyone to join you, and why each step matters. Use at least one truth from Nehemiah 2 in your answer.",
+    "guide": [
+     "A mandate in writing, agreed with the Pastor (at least three of its lines named, such as purpose, what is ours and not ours, decisions, people, money, review date, what would make us stop) (1 mark)",
+     "Two or three Sundays of watching and counting, with what would be counted (how many wait, for how long, who already helps) (1 mark)",
+     "Borders agreed with at least two neighbours, such as security, welfare or visitation (1 mark)",
+     "Names go to the Pastor first, then to the worker's own head, and safeguarding checks come before the first duty (1 mark)",
+     "Nehemiah 2 used truly, for example that he was sent with letters and timber, viewed the wall before he spoke, or told of both God's hand and the king's words (1 mark)"
+    ]
+   },
+   {
+    "n": 2,
+    "from": "Handout 28",
+    "q": "You have been posted to a team of six whose members are late, divided into two groups and mostly silent. In 120 to 180 words, explain how you will use the first two weeks: what you will do at once, what you will leave until later, and how you will find out what has happened to them. Show how Ezekiel 34:16 shapes the way in which you look at the workers.",
+    "guide": [
+     "Goes as one who is sent, with the charge and limits from the Pastor, and is introduced by him (1 mark)",
+     "Doors today: stops what is unsafe, supplies one or two small needs, and begins to pray with them (1 mark)",
+     "Walls later: no new rule, rota or removal until after listening and the Pastor's agreement (1 mark)",
+     "Twenty-minute sittings with all six, the same questions, honest limits on privacy, and asking whether each has never been told, cannot or will not (1 mark)",
+     "Ezekiel 34:16 used truly: lost, driven away, broken and sick are different hurts that need different hands (seek, bring again, bind up, strengthen), described without labelling anybody (1 mark)"
+    ]
+   },
+   {
+    "n": 3,
+    "from": "Handout 29",
+    "q": "You have just been made head of a department that has kept no records for years, and there is talk that things have been stolen. In 120 to 180 words, explain how you will carry out the first count and what you will and will not say about the differences.",
+    "guide": [
+     "Brings it to the team as protection for honest workers and not as a search for a thief, and gives notice so that things at home can come back (1 mark)",
+     "Asks the office for any old list, and counts with one other person who knows the store, one calling and one writing, both signing (1 mark)",
+     "Writes only what was seen, with a condition word, and separates what is more than the list, less than the list, and not ours (1 mark)",
+     "States differences as facts (\"we have 41, the list says 60\") and accuses, searches and charges nobody, and does not blame the former head (1 mark)",
+     "Reports in writing to the Pastor the same day, asks his permission to begin a new register from the count, and returns what belongs to others with his approval (1 mark)"
+    ]
+   },
+   {
+    "n": 4,
+    "from": "Handout 30",
+    "q": "Your department has never made a budget. In 120 to 180 words, explain to your assistant the five steps by which you will make one together, and what you will do if less is approved than you ask for.",
+    "guide": [
+     "Lists the year's work from the calendar and from goals that serve the Pastor's sentence for the year, and prays over it before and after (1 mark)",
+     "Counts and prices each line (asking the price at three places), and writes no \"miscellaneous\" and no padding (1 mark)",
+     "Multiplies, adds and checks, and marks each line as essential, core or developmental (1 mark)",
+     "Spreads the amounts across the months, and remembers that a request is not an approval and that a requisition still comes before each purchase (1 mark)",
+     "Receives a smaller amount with thanks; looks first for another way, then for how often, then for when; cuts safety and hygiene last; and does not go round to members for the rest (1 mark)"
     ]
    }
   ]

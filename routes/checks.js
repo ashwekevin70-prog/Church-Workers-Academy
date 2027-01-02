@@ -6,7 +6,7 @@ import path from 'node:path';
 import {get, all, run, tx, ROOT} from '../lib/db.js';
 import {bad, v, setting, setSetting, saveStream, sniff, rid, now, Raw, intOr, audit, throttle, BASE} from '../lib/core.js';
 import {notify} from '../lib/mail.js';
-import {activeEnr, canProg, examLive, hasAccess, assignmentsOf, writtenOf} from '../lib/domain.js';
+import {activeEnr, canProg, examLive, hasAccess, assignmentsOf, writtenOf, drawWritten} from '../lib/domain.js';
 import {handoutText} from '../lib/exams.js';
 import {LC, words, lcOn, sectionsOf, sectionTitle, handoutsOfModule, handoutsOfProgram, handoutNo, releaseOrder, checkpointsOf, opts, readState, stateRow, responseOf, reflectionOf, canOpen, courseChecks, quizGate, windowEnd, drawForStudent, tracksOf, trackModule, trackLocked} from '../lib/checks.js';
 import {todayISO} from '../lib/runs.js';
@@ -162,7 +162,7 @@ export default function (r) {
       const pick = drawForStudent(e, m, shuffle);
       const items = pick.map(q => ({q: String(q.q || ''), options: Array.isArray(q.options) ? shuffle(q.options.map(String)) : undefined, answer: q.answer}));
       const deadline = m.quiz_minutes > 0 ? Date.now() + m.quiz_minutes * 6e4 : 0;
-      const W = writtenOf(m), written = W ? shuffle(W.items).slice(0, W.take || 2).map(x => ({n: x.n, from: x.from, q: x.q, guide: x.guide, marks: W.marks || 5, words: W.words})) : [];
+      const W = writtenOf(m), written = W ? drawWritten(e, W, shuffle).map(x => ({n: x.n, from: x.from, q: x.q, guide: x.guide, marks: W.marks || 5, words: W.words})) : [];
       const id = Number(run('INSERT INTO quiz_sessions(enrollment_id,module_id,items,started,deadline,written) VALUES(?,?,?,?,?,?)', e.id, m.id, JSON.stringify(items), now(), deadline, written.length ? JSON.stringify(written) : '').lastInsertRowid);
       return {session_id: id, deadline, minutes: m.quiz_minutes, questions: items.map((q, i) => ({i, q: q.q, options: q.options})), written: written.map(x => ({q: x.q, words: x.words}))};
     });

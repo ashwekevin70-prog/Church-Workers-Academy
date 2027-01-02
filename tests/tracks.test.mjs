@@ -92,6 +92,9 @@ test('the quiz opens when the shared handouts and the track are done, and is dra
   finish(A.id, in128('A').slice(3)); run("INSERT OR IGNORE INTO handout_state(enrollment_id,handout_id) VALUES(?,0)", A.id);
   run('UPDATE handout_state SET finished_at=? WHERE enrollment_id=?', plus(-1), A.id);
   const r = await A.s('POST', `lc/quiz/${M.id}/start`, {}); assert.equal(r.s, 200, JSON.stringify(r.j).slice(0, 200)); assert.equal(r.j.questions.length, 30);
+  const W = JSON.parse(get('SELECT quiz_written w FROM modules WHERE id=?', M.id).w); assert.equal(W.items.length, 6);
+  for (const t of DIP_TRACKS) { assert.equal(W.tracks[t.code].length, t.handouts.length, t.code); assert.ok(W.tracks[t.code].every(x => x.from.startsWith('Handout ' + t.code) && x.q && x.guide.length >= 4)); }
+  assert.equal(r.j.written.length, 2); assert.ok(W.items.some(x => x.q === r.j.written[0].q), 'one shared question'); assert.ok(W.tracks.A.some(x => x.q === r.j.written[1].q), "one from the student's own track");
   const own = new Set(DIP_TRACKS.find(t => t.code === 'A').quiz.map(q => q.q)); assert.ok(r.j.questions.filter(q => own.has(q.q)).length >= 18);
   assert.ok(!JSON.stringify(r.j).includes('"answer"'));
 });
