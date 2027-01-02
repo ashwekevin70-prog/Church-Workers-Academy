@@ -1,0 +1,580 @@
+# CHL 221 quiz bank, from the Google Doc "CWA CHL 221 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 1
+@scenarios: 2
+@take: 5
+
+1 B What is the difference between a burden and a mandate, as this handout uses the words?
+A A burden is a duty that tires a worker; a mandate is a duty that a worker has chosen freely
+B A burden is laid on the heart to be prayed over; a mandate is work handed over by the Pastor
+C A burden belongs to new leaders; a mandate belongs to those who have served for many years
+D A burden is written on paper for the team; a mandate is kept private until the work is over
+
+2 A What did Nehemiah's exact answers to the king in Nehemiah 2:5-8 show?
+A He had thought through the journey and the work while he prayed
+B He had already sent men ahead to begin work on the wall
+C He had been given a written list by the nobles of Jerusalem
+D He had learned the king's wishes from the queen beforehand
+
+3 B What was the purpose of Nehemiah's ride around the walls by night?
+A To show the people that he wasn't afraid of the dark
+B To see for himself how and where the wall was broken
+C To find out which of the nobles were still loyal to him
+D To choose a place for the great assembly on the next day
+
+4 C In its own setting, what was the vision that Habakkuk was told to write plainly on tables?
+A God's plan for the rebuilding of the temple after the exile
+B Habakkuk's own hopes for the growth of his people in Judah
+C God's word about judgement on the proud and life for the just
+D A list of the duties which each tribe had to carry out yearly
+
+5 A What picture lies in the Hebrew word gol, translated "commit" in Proverbs 16:3?
+A Rolling something heavy on to somebody stronger
+B Tying something loose on to a strong foundation
+C Carrying something precious to a hidden place
+D Counting something small into an open hand
+
+6 D On the Stairs, what does a leader find out by asking "Why?" of a task again and again?
+A Whether the task can be given to a younger worker
+B Whether the task has been done in this way before
+C Whether the task will cost more than was planned
+D Whether the task leads up to the goal and the vision
+
+7 D Which of these is a good objective by the five tests?
+A Our cells will be stirred up afresh, and every member will feel deeply at home
+B Our cells will hold several lively meetings and a dinner some time in the new year
+C Very soon all the cell leaders together will mobilise everybody for greater impact
+D By the last Sunday of the month, each of our ten cells has one trained assistant
+
+8 C Why does the handout advise against setting a number for people who will be saved?
+A Such numbers are always too low, and they make a team work less
+B That work belongs to guest ministers, and they bring their own count
+C That work belongs to God, and such numbers tempt us to press people
+D Such numbers must first be agreed with the other Churches in the town
+
+9 B True or false: When Nehemiah told nobody in Jerusalem what God had put in his heart, the king who had sent him did not know of it either.
+A True
+B False
+
+10 A True or false: A plan for painting a hall should still name the people for whom it is done and say what will be different for them.
+A True
+B False
+
+11 D* After the service your Pastor says quickly, "Do something for the young parents this year. I trust you." What is your best first step?
+A I call my team together that evening and ask each of them to suggest a programme
+B I tell the young parents the good news and ask them which date would suit them
+C I wait until he speaks about it again, because he may have said it in passing
+D I write down what I have understood in six short lines and send it to him to correct
+
+12 B* A flyer from your department has gone out with a wrong date. It reached three hundred telephones yesterday. What do you do?
+A I send out a new flyer next week, and trust that people will notice the new date
+B I write to the same people today, say what is wrong, and own the mistake myself
+C I ask the one who designed it to explain to people how the mistake came about
+D I ring the heads of department and ask them not to mention it until it is settled
+
+13 D* You and the head of Youth have each been told by the Pastor to take charge of the same afternoon. What do you do?
+A We share the afternoon between us, and let him see the result when the day comes
+B I give way for the sake of peace, and tell my team that the plan has been changed
+C I go to him alone first, so that he hears my side before the other head speaks to him
+D We go to him together with what each of us has written down, and ask what he meant
+
+14 C* You are to plan the repair of the children's hall. Where do you begin?
+A I ask three painters for their prices, so that I can bring the board a figure this week
+B I announce the repair to the parents, so that those who can give have enough time for it
+C I stand in the hall on a full Sunday and on a wet day, and ask the teachers what they need
+D I copy the plan of a Church which has finished its own hall, and change the names and dates
+
+15 B* In your draft plan one line reads, "All heads to arrange transport, as soon as possible." How do you mend it?
+A I add the words "with prayer and in unity", so that the heads will take it more seriously
+B I ask one person to answer for it, and we write down the name and the last day together
+C I move the line to the top of the page, so that nobody can say that they have not seen it
+D I read it aloud at each meeting, and ask who would like to do something about it this time
+
+16 C* A respected intercessor tells you before others that God wants your market outreach held this month. The Pastor has not been asked. What do you do?
+A I begin to prepare at once, and tell the Pastor when the first things are in place
+B I tell them before the others that such words are not received in our department
+C I thank them for praying, and I bring the word to the Pastor to weigh that same day
+D I go to the Pastor and say that God has spoken, so that the date has to be this month
+
+@group: Handout 2
+@scenarios: 1
+@take: 5
+
+17 D What was our Lord first speaking about when He told of the man who wanted to build a tower?
+A What it costs to build a house for worship
+B How a rich man ought to use his savings well
+C How a town should defend itself against a king
+D What it costs a person to follow Him as His disciple
+
+18 D What does the king in Luke 14:31-32 teach a coordinator about counting the cost?
+A To count secretly, so that the team keeps its courage
+B To count once only, and never return to the figures
+C To count the enemies first, and the helpers afterwards
+D To count early, while the plan can still be changed
+
+19 A Ebun's first dream needed 212 helpers on the Saturday. Why couldn't she simply rely on the 140 on the workers' roll?
+A Only 104 of them were truly able to give that day
+B Only 104 of them had been baptised in the Church
+C Most of them belonged to heads who were against it
+D Most of them had asked for a small payment that day
+
+20 A What belongs in the count called goodwill?
+A What the work takes from other departments and from homes
+B What the members promise to give when an appeal is made
+C What the guests say about the event on the following day
+D What the coordinator has done for the Church in past years
+
+21 B How should a margin appear in the first figures of a project?
+A As a small amount added quietly to each one of the other lines
+B As a separate line which the Pastor and finance officer can see
+C As a private note which only the coordinator and secretary know
+D As a sum which is asked for later, when something has gone wrong
+
+22 D What does the handout point out about Nathan's first answer to David in 1 Chronicles 17:2?
+A It was a flattering answer, given because he feared the king
+B It was God's word at first, until David had changed his mind
+C It was a careful answer, for he had prayed about it all day
+D It was his own good opinion, and God corrected it that night
+
+23 D What did David do after God had told him that he was not to build the temple?
+A He mourned, and he gave no more thought to the temple until his last days
+B He obeyed, and he used the gold and cedar to enlarge his own house instead
+C He asked again, and he was allowed to lay the foundation before his death
+D He worshipped, and then he prepared materials for the house which his son would build
+
+24 C What is the main use of a Not Now Page?
+A It reminds the Pastor each month of what he has not yet allowed
+B It shows the board which leaders have had their plans refused
+C It keeps a good desire safe until its season, without pushing it
+D It lets a team begin a small part of the work before approval
+
+25 B True or false: If a Pastor hasn't answered a project brief after a fair time, the coordinator may take his silence as a yes.
+A True
+B False
+
+26 A True or false: In 1 Kings 8:18 God commended the desire in David's heart, although He had refused the plan.
+A True
+B False
+
+27 A* The board has approved a sixth less than you asked for. The finance officer offers to take a sixth off every line. What do you say?
+A "Please leave the food and the children's safety whole, and take it from the banners and lights."
+B "Please take it from every line alike, so that no department can say that it was treated unfairly."
+C "Please leave it all as it was, and I'll quietly ask two of our members to give us the difference."
+D "Please take it from the margin and the first aid, because we have never once had to use either."
+
+28 A* Your Pastor says of the part that is dearest to you, "It is good, but not this year." What do you do that week?
+A I ask when I may bring it again, and I write down what it would need
+B I speak to two board members, so that they can raise it with him again
+C I bring in a small part of it under another name, to show that it works
+D I tell my team that I had fought for it, and that we must now accept it
+
+29 C* A member offers to pay for all the canopies if a company's name is put on them and there are five minutes at the microphone. How do you answer?
+A I accept with thanks, because the canopies are needed and five minutes do little harm
+B I refuse it at once, and tell the team that this member wanted to buy a place of honour
+C I thank them, and take the offer and its conditions to the Pastor and the finance office
+D I accept the canopies, and explain on the day that there is sadly no time left for the speech
+
+30 A* You have a quick yes for a three-day camp. That night you count, and find half of the helpers it needs. What do you do?
+A I go back to the Pastor with the figures and with a smaller plan which I can recommend
+B I go ahead as approved, and trust that more helpers will come forward as the day approaches
+C I go ahead with the helpers I have, and ask each of them to do the work of two for three days
+D I let the matter rest, and tell him in the last week that the camp could not be held after all
+
+31 C* You are in the Pastor's office with your brief. You've said what is needed, and he is silent for a long time. What do you do?
+A I go through the main points again, so that he sees them
+B I tell him that the other leaders are already in favour
+C I stay quiet and let him think, and answer what he asks
+D I offer to leave out the costs, so that he can say yes now
+
+32 D* You need twenty helpers from a department whose head never refuses. You hear that the people there are worn out. What do you do?
+A I accept the twenty, since a head who is asked must answer for that department
+B I ask the helpers themselves, one by one, whether they would rather stay at home
+C I accept the twenty, and promise the head that it will be the last time this year
+D I ask the head what number would be fair this time, and change the plan to fit it
+
+@group: Handout 3
+@scenarios: 2
+@take: 5
+
+33 D In 1 Chronicles 13:4 the whole congregation agreed to David's plan. What had nobody asked?
+A What the elders of the other tribes wished to give for the feast
+B What the Philistines would do when they heard the trumpets
+C What the singers and the players would need on so long a road
+D What God had already said about how the ark was to be carried
+
+34 A How did David find his singers for the second journey with the ark?
+A He asked the chiefs of the Levites to appoint them from their brethren
+B He listened to all who wished to sing and chose the best of them himself
+C He took those who had played on the first day and added some trumpets
+D He let each tribe send its own players and placed them along the road
+
+35 D What does kata taxin, "in order", mean in 1 Corinthians 14:40?
+A According to age, as the older ones speak before the younger
+B According to silence, as nobody speaks until the service ends
+C According to custom, as it has always been done in one place
+D According to arrangement, as each one has a turn or a place
+
+36 A Why is the guest's road walked a second time?
+A To find the faults that are still there in what has been mended
+B To show the board how much work the heads have already done
+C To give the heads who missed the first walk a chance to attend
+D To measure the path again before the canopies are hired
+
+37 A Why did Jummai plan 450 plates when 300 neighbours and 104 workers were expected?
+A She wanted plates to spare, because food cannot be got once the day has begun
+B She had been told by the Pastor that each worker would need two plates
+C She had misread the figures, and nobody noticed it before the food was bought
+D She wanted to send a plate to every compound that had not been visited
+
+38 B Who may invite a guest minister to the Church's event?
+A The coordinator, as soon as the date has been approved
+B The Pastor, first by his own voice and then by a letter
+C The committee, after the heads have voted on the names
+D The host, who will look after the guest from that day on
+
+39 A What is shown in the fourth column of the run sheet?
+A What must be ready before that line can happen
+B What each line will cost when the bills come in
+C What went wrong with that line in the year before
+D What the guests have said that they would enjoy
+
+40 A According to the handout, what is the first thing to be cut when the budget shrinks?
+A Size before quality, and what is for show before what serves people
+B Food before sound, and what is for guests before what workers need
+C Quality before size, so that no one who was invited is turned away
+D Safety before music, as most events end without anybody being hurt
+
+41 A True or false: On the day of the event the coordinator should carry no task of their own between the briefing and the thanks, so that somebody is free when something breaks.
+A True
+B False
+
+42 A True or false: In 2 Chronicles 29 the house was made ready in sixteen days, and the same chapter says that the thing was done suddenly because God had prepared the people.
+A True
+B False
+
+43 B* Your head of Media wants to send out the flyer tonight. The guest minister has said "I think so" by telephone. What do you say?
+A "Send it tonight, and put 'to be confirmed' in small letters under his name."
+B "We wait until he has said yes in writing and two people have read it aloud."
+C "Send it only to our own members tonight, and to the town when he confirms."
+D "Leave his picture out, and write that a well known preacher will be with us."
+
+44 B* At an open day a grandmother asks for a child. The tag cannot be read, and only the mother's name is on the card. People are watching. What should the worker do?
+A Let the child go with her, since he plainly knows her and has waved
+B Keep the child there kindly, give her a seat, and wait for the mother
+C Ask two people nearby whether they know her, and then let him go
+D Write down her name and compound, and let her take him home with her
+
+45 B* On the day, the head of Music wants to begin the songs twenty minutes later. This would move the meal. How is it decided?
+A The head of Music decides, as songs are in that area, and tells the kitchen later
+B The coordinator decides after asking the kitchen, and a runner tells the heads
+C The heads write their views in the telephone group, and the larger number decides
+D The kitchen decides, because food comes first, and the others learn of it at noon
+
+46 B* An hour before a youth rally you find the back exit chained because of thieves. What do you do?
+A Leave it chained, and give the key to an usher who will sit near the front
+B Have it opened before anyone goes in, and put two people to stand at it
+C Leave it chained until the songs end, and ask the board about it next week
+D Have a sign put on it which tells people to use the main door if there is a fire
+
+47 C* A member of your Church has died and will be buried in six days. Nine departments want to help. What do you arrange first?
+A A meeting of the nine heads with the widow, so that each can ask what it needs
+B A printed book with photographs, so that the family sees how much he was loved
+C One calm person near the family who rings them, while all others ring that person
+D A list of what each department will give, which is read out to the family at once
+
+48 B* At your marriage seminar forty couples were expected. It is ten past the hour and nine people have come. What do you do?
+A Wait for an hour, and ask the nine to ring their friends in the meantime
+B Begin now, take away the empty chairs, and say nothing about the numbers
+C Begin now, and tell the nine how disappointed you are in those who stayed away
+D Send the nine home kindly, and choose another day when more people can come
+
+@group: Handout 4
+@scenarios: 2
+@take: 5
+
+49 B What does "over against his house" in Nehemiah 3 show about how the work was shared?
+A Those who owned no house in the city were not allowed to build with them
+B Where it could be done, a man built the piece he saw from his own door
+C Each man first repaired his own house, and the wall had to wait for that
+D The rulers paid for the pieces that stood nearest to where they lived
+
+50 A What does chazaq, the word behind "repaired" in Nehemiah 3, mean?
+A To be strong, or to make something strong and firm
+B To be quick, or to finish a thing before its day
+C To be clean, or to set something apart for the priests
+D To be joined, or to tie two things with one rope
+
+51 A From where does a coordinator's authority over a project with many units come?
+A It is lent by the Pastor, for one work and until a certain day
+B It grows from long service, and each year it becomes a little wider
+C It is given by the committee, which votes at its first meeting
+D It comes with the gift of planning, and needs no one to name it
+
+52 B What do the words "wise hearted" mean in Exodus 35?
+A Aged, so that the heart has learned to keep out of every quarrel
+B Skilled, so that the heart knows how to do a thing with the hands
+C Wealthy, so that the heart can give gold without counting it first
+D Silent, so that the heart never tells others what it has been given
+
+53 D Who belongs on a project committee?
+A Everyone who came to the first meeting, so that nobody feels left out of it
+B The oldest member of each department, with the Pastor's family as guests
+C The coordinator's own department, as they already know how the leader works
+D One from each area that carries work, with a secretary, prayer and finance
+
+54 C What is the eighth line of a role card for?
+A It says how much I shall be paid for the day
+B It says which other posts I may visit at noon
+C It says whom I call if something goes wrong
+D It says what I think of the plan as a whole
+
+55 C Why did Jummai say that the workers should eat before the gate opens?
+A Hot food cannot be kept after the guests arrive
+B Guests feel shy when they see the workers eating
+C Hungry people serve with their eyes on the pot
+D Cooks need to practise on a small number first
+
+56 A What belongs on a worker's home line, and not on the project line?
+A Care, correction, leave and growth, which go through the worker's own head
+B The post, the hour and the words to say, which are written on the card
+C The meal, the water and the shade, which are settled for that one day
+D The signal for rain and the place to go, which are tried out on Friday
+
+57 B True or false: In Nehemiah 3 the Tekoites stopped working on the wall because their nobles would not join in.
+A True
+B False
+
+58 A True or false: When the gifts for the tabernacle were more than enough, Moses had it proclaimed in the camp that the people should bring no more.
+A True
+B False
+
+59 C* You need eight people from the Ushering department. Two ushers tell you after the service that they would love to help. What do you do?
+A I write their names down at once, and tell their head when the list has been filled
+B I accept the two of them, and ask them to bring six friends whom they work well with
+C I thank them, and ask them to speak to their head tonight, while I go to the head myself
+D I send them to the Pastor, so that he can tell their head that I need both of them
+
+60 C* On the day an elder tells a young cook's helper to leave the serving table and carry benches. What has the helper been taught to say?
+A "No, sir. I don't have to do what anybody except the Pastor says."
+B "Yes, sir. I'll leave this table now and explain it to her tonight."
+C "Yes, sir. I'm with Mama Jummai until two. May I take you to her?"
+D "Sorry, sir. You will have to put that in writing before the event."
+
+61 B* Two heads both claim the same thirty chairs in your first committee meeting. How do you settle it?
+A We leave it open, as the two of them are old friends and will find a way on the day itself
+B We decide now whose they are, who lends them, and when they go back, and it is written down
+C I buy or hire thirty more this week, so that neither of them needs to give anything up
+D I let the older of the two have them, and tell the younger one about it after the meeting
+
+62 C* The head of Music refuses to give you singers, saying that they are worn out. What is your first step?
+A I ring three singers who like me, and bring their names to the head afterwards
+B I tell the committee that Music will not help, and ask them to pray about that head
+C I believe it, and ask whether it is the date, the number, or something between us
+D I remind the head that the Pastor wants this, and that he will hear of the answer
+
+63 D* A sister Church offers fifteen helpers, and three of them would like to work with the children. What do you do?
+A I accept them all today, and put each of the three beside one of our own children's workers
+B I refuse them all, because people who belong to another Church cannot share in our work
+C I accept the three if they have children of their own, and ask our Pastor about the others
+D I take it to our Pastor, and if they come, the three are given work away from the children
+
+64 D* One helper always says yes before you have finished asking, and looks exhausted. The event is in two weeks. What is the wise step?
+A I give them a lighter task for each day, so that they don't feel forgotten by us
+B I praise them before the others, so that the tired ones are ashamed to complain
+C I keep them on the list, for God gives strength to all those who are willing
+D I speak with their head, take the name off the list, and invite them as a guest
+
+@group: Handout 5
+@scenarios: 1
+@take: 5
+
+65 C According to Ezra 5 and 6, in what order did the work on the house of God begin again?
+A A gift of gold, then a new governor, and later a word from the prophets
+B A letter from the king, then a feast for the people, and later a word from God
+C A word from God, then leaders who rose and built, and later a written record
+D A vote of the elders, then a search for timber, and later a visit from the king
+
+66 A What did the roll found at Achmetha do for the builders in Jerusalem?
+A It gave them back their permission, their measurements and their money
+B It gave them the names of the enemies who wrote against them
+C It gave them a list of the families who had refused to work
+D It gave them a new site for the house, and a day to open it
+
+67 B What does the handout draw from the plummet in Zechariah 4:10?
+A Work that is led by God's Spirit has no more need of measuring
+B Work that is done by God's Spirit is also measured with care
+C Work that is measured each week will always be finished early
+D Work that is begun by leaders should be measured by strangers
+
+68 B What is the "done means" of a task?
+A One line which says how hard the owner has worked, so that all thank them
+B One line which says what will be there, so that anybody can look and see it
+C One line which says who will be blamed, so that nobody lets the day go by
+D One line which says what it has cost so far, so that the office can pay it
+
+69 C Which strip belongs in the column "Stuck"?
+A One whose owner hasn't begun, but has been given a day
+B One whose owner has worked slowly and ought to be warned
+C One that can't go on until somebody else does something
+D One that was finished, but hasn't been seen by the Pastor
+
+70 A Where do eight of the twenty minutes of the weekly meeting go?
+A To the strips that are stuck, and what each of them needs
+B To the work that is done, and who should be praised for it
+C To the costs of the week, and which of them can be paid
+D To the plans of each unit, and which one should go first
+
+71 D What are the four headings of the Friday Half-Page?
+A Prayer, people, money, and what I did this week
+B Vision, goal, owners, and what it has all cost
+C Praise, blame, lessons, and who should be moved
+D Done, next, slipping, and what I need from you
+
+72 A In the Coordinator's Sorting, which question belongs to the heading "Somebody could learn it"?
+A Who would grow by it, with two check days?
+B Who would do it at the lowest possible cost?
+C Who has complained most about being left out?
+D Who is free tonight, so that it's soon over?
+
+73 A True or false: a remedy such as doing less than was approved, or moving the day, is for the Pastor to decide.
+A True
+B False
+
+74 A True or false: a record kept in writing can save a project years after those who began it have gone.
+A True
+B False
+
+75 B* You coordinate a convention. The head of Media has said "almost ready" about the programme booklet for three weeks. What do you say at the board?
+A "Why is it always your department that keeps us waiting?"
+B "What does it still need before I can hold it in my hand?"
+C "Is it ready yet? I'll ring you every morning until it is."
+D "Leave it with me, and I'll finish it myself this evening."
+
+76 D* You lead a harvest thanksgiving. On the wall, 15 of the 34 strips have your own name on them, and two heads are waiting for answers from you. What do you do first?
+A Keep all the strips, and ask the two heads to be patient until you've come as far as them
+B Take your name off the wall, so that nobody loses heart when they see how much is still undone
+C Share the strips out by lot at the next meeting, so that each head carries the same number
+D Give the two answers today, and then sort your strips to see which could go to a head or a learner
+
+77 D* A member of many years promises you a generator for the youth camp, and says that no paper is needed between brethren. What do you do?
+A Accept the promise, and mark it as done, as this member is always faithful
+B Accept the promise, and ask your Pastor to preach on faithfulness before the camp
+C Refuse the offer, and quietly hire a generator without telling anybody the reason
+D Ask kindly for a signed paper, and note down a second person who could bring one
+
+78 B* You're having a hall painted. At the halfway mark only a third of the walls are done. Two helpers say that it's going slowly because the old paint has to be scraped off. What comes next?
+A Tell the helpers to skip the scraping, and then promise the Pastor the same day
+B Count what was really done in a day, and then test each remedy against that number
+C Call the whole Church to come on Saturday, and then see how far that will bring you
+D Say nothing in the Friday report, and then hope that the second half goes faster
+
+79 C* One head carries all the figures for the food in their memory, and hands in every form empty. The finance office needs quantities by Thursday. What is the wise way?
+A Explain the form once more before the whole committee, and have it filled in there
+B Guess the quantities from last year's event, and hand them in under your own name
+C Let the secretary write while the head speaks, and read it back before it's filed
+D Give the kitchen to somebody who writes well, and let this head help with the serving
+
+80 A* A classroom block has stood unfinished for four years. Your Pastor asks you to take it up again. What do you begin with?
+A The old papers, a look at what stands there, and one sentence on why it stopped
+B A new drawing, a larger budget, and an announcement that it will open by Christmas
+C A special collection, a list of who gave nothing, and a date on which to start work
+D A lorry of cement, a team of young men, and a promise not to speak about the past
+
+@group: Handout 6
+@scenarios: 2
+@take: 5
+
+81 C From where in the Jordan were the twelve stones of Joshua 4 taken?
+A From the bank on which the people had waited for days
+B From the field in Gilgal where they set up their camp
+C From the place where the priests' feet had stood firm
+D From the road by which the spies had come from Jericho
+
+82 C What do we learn from the fact that the twelve men were chosen before the crossing (Joshua 3:12; 4:4)?
+A The leading of a project belongs to a council of twelve men
+B The hardest work in any project belongs to its oldest people
+C The keeping of the memory belongs in the plan from the start
+D The thanks after a project belong to those who planned it
+
+83 A In Luke 10:20, to what does our Lord tie the joy of the seventy who came back?
+A To their names, which are written in heaven
+B To the number of towns which had heard them
+C To the power which they now had over spirits
+D To the next journey on which He'd send them
+
+84 A What does the handout point out in Nehemiah 12:44, on the very day of joy?
+A People were appointed to look after the stores from then on
+B People were sent home early because the work began next day
+C People were asked to give a second time for the city gates
+D People were counted so that the largest family could be praised
+
+85 B What is a Next-Time Line?
+A A complaint which everybody shares, with the name of the one who caused it
+B An instruction which a stranger could follow, with who does it and by when
+C A promise which the workers sign, with the penalty for those who break it
+D A wish which the committee has, with a prayer that it may be better next year
+
+86 C Which of these is kept out of the Event File?
+A The run sheet of the day with its changes made by pen
+B The names of suppliers, and whether we'd ask them again
+C The cards of guests with their names, numbers and troubles
+D The council's letter with its stamp and the day it came
+
+87 B What went wrong with the follow-up in the sample Church?
+A The line in the plan carried too low a cost, and the money for the visits ran out
+B The line in the plan carried the name of a team, and its head had never been told
+C The head of Follow-Up had refused the work, and nobody had passed on the refusal
+D The cards had been filled in badly, and most of the compounds could not be found
+
+88 B How did David speak of the failure with the ark in 1 Chronicles 15:13?
+A He named Uzza as the cause, and sent his family away
+B He named the cause in one sentence, and counted himself in
+C He said that nobody could know why it had happened
+D He blamed the oxen, and had a better cart built
+
+89 A True or false: a request for a visit has been properly handed over when the one who receives it has counted it and written down the number.
+A True
+B False
+
+90 B True or false: a worker's serious misconduct should be dealt with in the review meeting, so that all the heads can learn from it.
+A True
+B False
+
+91 D* You open the review of a youth camp. The heads sit there with folded arms, and each is waiting to be blamed. How do you begin the part called Truth?
+A You name the department that did worst, and ask its head to explain it first
+B You ask everybody to write down one fault of another head, without signing it
+C You say that all went well, and ask them to bring any trouble to you later on
+D You name one thing that you yourself did late or badly, and what it cost them
+
+92 D* Nine days after a marriage seminar you find a list of twelve couples who had asked for a talk with the Pastor. Nobody has written to them. What do you do?
+A Wait for the next seminar, and invite the twelve couples to sit at the front as guests of honour
+B Send a general greeting to everybody who came, and hope that the twelve couples will ask again
+C Find out who mislaid the list, and let that worker explain the delay to each of the couples
+D Tell the Pastor today, and write to each couple that you're late and that it was your fault
+
+93 C* From the platform somebody said that over five hundred came to your outreach. Your ushers had counted 290. What is the right course?
+A Let it stand, since it honours God to speak in faith, and put the lower number only in your own file
+B Correct it at once from your seat, so that the whole Church hears who it was that made the mistake
+C Speak with that person in private, tell the Pastor, and have the true number given where the other was said
+D Ask the ushers to count again from memory, and settle on a number between the two that all can accept
+
+94 D* In the review a worker mentions that a helper was alone with a small child behind the hall for a long time. What do you do?
+A Note it for next time, and ask the children's department to write a better rule for the washing of hands
+B Call in the helper at once, and let the committee hear both sides before anyone else is troubled
+C Ask the child's mother after the next service whether the little one has said anything unusual
+D End the sitting, and take the worker's own words to the Pastor or safeguarding lead the same hour
+
+95 C* Your convention is over, and the Pastor wants to thank the workers on Sunday. What would help him to honour them well?
+A A prize for the best department, chosen by the committee, and a second one for the best worker
+B A general word to all, with no names in it, so that nobody can feel that they were left out
+C A short list of names, each with one thing which that person did, and some whom nobody saw
+D A list of the heads only, in order of rank, since each head can pass on the thanks at home
+
+96 D* Two months after a building project, three people still have keys, the telephone group is still busy, and a lent worker is still being called. What is missing?
+A A new project: work for the same team, so that the friendship which has grown isn't lost again
+B A firmer leader: someone who will collect the keys and report the three to the whole Church
+C A longer review: an evening on which each of the three must explain why the keys were kept
+D A proper closing: things returned, promises handed over, the group ended, and people released

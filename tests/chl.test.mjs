@@ -8,20 +8,21 @@ import path from 'node:path';
 process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'cwa-chl-'));
 delete process.env.SEED_SAMPLE;
 const {start} = await import('../server.js');
-const {all, get, run, chlAddCourses} = await import('../lib/db.js');
+const {all, get, run, chlAddCourses, smlAddCourses} = await import('../lib/db.js');
 const {CHL_COURSES, CHL_TITLE, CHL_WAS} = await import('../lib/chl-course.js');
+const {SML_COURSES, SML_TITLE, SML_GROW} = await import('../lib/sml-course.js');
 const {drawExam, sectionsOf} = await import('../lib/checks.js');
 const {cleanExam} = await import('../lib/exams.js');
 const srv = await start(0);
 const P = () => get('SELECT * FROM programs WHERE title=?', CHL_TITLE), mods = () => all('SELECT * FROM modules WHERE program_id=? ORDER BY pos', P().id);
 
 test('the handouts read well, and the bank draws what its settings say', () => {
-  assert.deepEqual(CHL_COURSES.map(c => c.handouts.length), [7, 7, 7, 7, 6, 8]);
-  for (const c of CHL_COURSES) {
+  assert.deepEqual(CHL_COURSES.map(c => c.handouts.length), [7, 7, 7, 7, 6, 8]); assert.deepEqual(SML_COURSES.map(c => c.handouts.length), [6]);
+  for (const c of [...CHL_COURSES, ...SML_COURSES]) {
     for (const h of c.handouts) { assert.equal(h.checkpoints.length, 3, h.title); assert.ok(h.reflect_q.length > 40, h.title); assert.doesNotMatch(h.body, /course forum|## Forum|@checkpoint|<[a-z]+|\u2014/, h.title); assert.ok(h.checkpoints.every(k => k.after >= 1 && k.after <= sectionsOf(h.body).length), h.title); }
     assert.deepEqual(cleanExam(c.quiz), c.quiz); assert.ok(!c.quiz.some(q => /\*/.test(q.q + q.options.join(''))));
   }
-  for (const c of CHL_COURSES) { const groups = [...new Set(c.quiz.map(q => q.g))]; assert.equal(c.quiz.length, {6: 90, 7: 98, 8: 96}[c.handouts.length]); assert.equal(groups.length, c.handouts.length);
+  for (const c of [...CHL_COURSES, ...SML_COURSES]) { const groups = [...new Set(c.quiz.map(q => q.g))]; assert.ok(c.quiz.length >= 90 && c.quiz.length <= 98); assert.equal(groups.length, c.handouts.length);
   for (let i = 0; i < 20; i++) { const x = drawExam(c.quiz, 30, a => [...a].sort(() => Math.random() - 0.5)); assert.equal(x.length, 30); assert.equal(x.filter(q => q.s).length, 10); assert.ok(groups.every(g => x.filter(q => q.g === g).length >= 3)); } }
 });
 const right = () => {
@@ -45,5 +46,21 @@ test('a running school moves from three courses to six once, and an edited page 
   // the course page with the four lecture sessions gives way to the new one, and is kept
   run("DELETE FROM settings WHERE key='chl_course_CHL 212'"); run('UPDATE modules SET notes=? WHERE id=?', '## Session 1: The Divine Order of Pastoral Oversight\n\nOld lecture.', m[1].id);
   chlAddCourses(); assert.match(mods()[1].notes, /## The Course Assignment: My Alignment Charter/); assert.match(get("SELECT value FROM settings WHERE key='chl_page_before_CHL 212'").value, /Old lecture/);
+});
+test('the Diploma in Strategic Ministry Leadership grows from four courses to nine once, and stays closed', () => {
+  const sp = () => get('SELECT * FROM programs WHERE title=?', SML_TITLE), sm = () => all('SELECT * FROM modules WHERE program_id=? ORDER BY pos', sp().id);
+  const ok = () => {
+    const p = sp(), m = sm();
+    assert.equal(p.duration, '21 days, 9 courses, 27 credit units'); assert.match(p.about, /CHL 221-229/); assert.match(p.about, /all 9 courses \(27 credit units\)/); for (const o of SML_GROW.more) assert.ok((p.about + p.outcomes).includes(o));
+    assert.deepEqual(m.map(x => x.title.slice(0, 7)), [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => 'CHL 22' + n)); assert.equal(m.reduce((n, x) => n + x.credits, 0), 27);
+    SML_COURSES.forEach((c, i) => { assert.equal(m[i].title, c.title); assert.equal(all('SELECT 1 FROM handouts WHERE module_id=?', m[i].id).length, c.handouts.length); assert.equal(JSON.parse(m[i].quiz).length, c.quiz.length); assert.match(m[i].notes, /## The Course Assignment: /); });
+  };
+  ok(); const p = sp(), m = sm();
+  for (const x of m.slice(4)) run('DELETE FROM modules WHERE id=?', x.id);
+  for (const x of m.slice(0, 4)) { for (const h of all('SELECT id FROM handouts WHERE module_id=?', x.id)) run('DELETE FROM checkpoints WHERE handout_id=?', h.id); run('DELETE FROM handouts WHERE module_id=?', x.id); run("UPDATE modules SET notes=?,quiz='',assignments='',reflect_prompt='',exam_src='' WHERE id=?", '## Sessions\n' + SML_GROW.was[x.title.slice(0, 7)], x.id); }
+  run('UPDATE programs SET duration=?,about=?,outcomes=? WHERE id=?', SML_GROW.duration[0], SML_GROW.swap.map(x => x[0]).join('\n'), SML_GROW.last, p.id);
+  run("DELETE FROM settings WHERE key LIKE 'sml_%'");
+  assert.equal(smlAddCourses(), SML_COURSES.length); ok(); assert.equal(sp().admission, p.admission); assert.match(sm()[1].notes, /The Fear of God With Ministry Money/);
+  assert.equal(smlAddCourses(), 0);
 });
 test('shutdown', () => { srv.close(); setTimeout(() => process.exit(0), 100); });
