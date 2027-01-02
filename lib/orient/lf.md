@@ -101,7 +101,7 @@ Read and accept the Student Rules and Regulations on the portal. They cover hone
 
 ## How the 21 Days Run
 
-**Two handouts a day, and then three.** Each handout opens only when you have submitted the daily response of the handout before it. If you fall behind, the handouts already open wait for you. Each day is counted in your own time zone.
+**Two handouts a day, and then three.** Each handout opens only when you have submitted the daily response of the handout before it. If you fall behind, the handouts already open wait for you, and you may catch up at up to four a day. Each day is counted in your own time zone.
 
 **Days 19 to 21 bring no new handout.** They are for your last quizzes, your conversations and signatures, and your projects.
 

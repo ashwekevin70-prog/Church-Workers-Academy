@@ -81,6 +81,7 @@ test('a student reads section by section: a checkpoint holds the next section un
 
 test('the daily response has a minimum length, and the next handout opens the next school day after it is in', async () => {
   const {s, e} = await student('daily');
+  run('UPDATE enrollments SET run_start=?,run_end=? WHERE id=? AND run_start IS NOT NULL', R.todayISO(), plus(20), e.id); // Day 1 of the intake, so nothing is owed
   assert.equal((await s('GET', 'lc/handout/' + H2)).s, 403, 'handout two waits for handout one');
   await s('GET', 'lc/handout/' + H1); await s('POST', 'lc/checkpoint/' + CP1, {answer: 1}); await s('POST', 'lc/checkpoint/' + CP2, {answer: 'I learnt to serve with order'});
   const short = await s('POST', 'lc/response/' + H1, {body: essay(20)}); assert.equal(short.s, 400); assert.match(short.j.error, /at least 80/);
@@ -92,6 +93,25 @@ test('the daily response has a minimum length, and the next handout opens the ne
   h2 = await s('GET', 'lc/handout/' + H2); assert.equal(h2.s, 403); assert.match(h2.j.error, /do not open on/, 'no new handout on a day off');
   setSetting('lc_days', '0,1,2,3,4,5,6');
   h2 = await s('GET', 'lc/handout/' + H2); assert.equal(h2.s, 200); assert.equal(h2.j.title, 'Handout two');
+});
+
+test('a student who is behind in an intake may catch up, at no more than four handouts a day', async () => {
+  const {e} = await student('catchup'), C = await import('../lib/checks.js'), per = C.LC({id: e.program_id}).per_day, t = R.todayISO();
+  const list = Array.from({length: 40}, (_, i) => ({id: 9000 + i, title: 'H' + i, module_id: M})), enr = () => get('SELECT * FROM enrollments WHERE id=?', e.id);
+  const open = (i, day) => { run('INSERT INTO handout_state(enrollment_id,handout_id,opened_at,opened_day) VALUES(?,?,?,?)', e.id, 9000 + i, day, day); run("INSERT INTO daily_responses(enrollment_id,handout_id,body,words,status,created) VALUES(?,?,'x',80,'done',?)", e.id, 9000 + i, day); };
+  const today = n => { let k = get('SELECT COUNT(*) n FROM handout_state WHERE enrollment_id=?', e.id).n, c = 0; while (C.canOpen(enr(), list[k], list, t).ok && c < 9) { open(k++, t); c++; } assert.equal(c, n); return C.canOpen(enr(), list[k], list, t); };
+  setSetting('lc_days', '0,1,2,3,4,5,6'); run('UPDATE enrollments SET run_start=NULL,run_end=NULL WHERE id=?', e.id);
+  assert.match(today(per).why, per === 1 ? /tomorrow/ : /most allowed\. /, 'no intake dates: the plain daily number');
+  run('DELETE FROM handout_state WHERE enrollment_id=?', e.id); run('DELETE FROM daily_responses WHERE enrollment_id=?', e.id);
+  run('UPDATE enrollments SET run_start=?,run_end=? WHERE id=?', plus(-2), plus(18), e.id); // today is Day 3
+  for (let i = 0; i < per * 2; i++) open(i, plus(-1)); // everything due by yesterday is open
+  assert.doesNotMatch(today(per).why, /catch up/, 'on time: the plain daily number');
+  run('DELETE FROM handout_state WHERE enrollment_id=?', e.id); run('DELETE FROM daily_responses WHERE enrollment_id=?', e.id);
+  for (let i = 0; i < per * 2 - 1; i++) open(i, plus(-1)); // one handout owed
+  assert.match(today(Math.min(Math.max(4, per), per + 1)).why, per >= 4 ? /most allowed/ : /while you catch up/);
+  run('DELETE FROM handout_state WHERE enrollment_id=?', e.id); run('DELETE FROM daily_responses WHERE enrollment_id=?', e.id);
+  run('UPDATE enrollments SET run_start=? WHERE id=?', plus(-9), e.id); // Day 10, and nothing opened yet
+  assert.match(today(Math.max(4, per)).why, per >= 4 ? /most allowed/ : /while you catch up/, 'far behind: four a day and no more');
 });
 
 // take the drawn quiz and answer every question correctly

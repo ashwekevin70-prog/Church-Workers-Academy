@@ -103,7 +103,7 @@ Read and accept the Academy's Student Rules and Regulations on the portal. They 
 
 ## How the 21 Days Run
 
-**Two handouts a day, sometimes three.** Two handouts open each day from Day 1 to Day 12. From Day 13 the portal opens two or three a day, so that all of your handouts are open by Day 19 whatever your track. Each handout opens only when you have submitted the daily response of the handout before it. If you fall behind, the handouts already open wait for you. Each day is counted in your own time zone.
+**Two handouts a day, sometimes three.** Two handouts open each day from Day 1 to Day 12. From Day 13 the portal opens two or three a day, so that all of your handouts are open by Day 19 whatever your track. Each handout opens only when you have submitted the daily response of the handout before it. If you fall behind, the handouts already open wait for you, and you may catch up at up to four a day. Each day is counted in your own time zone.
 
 **Your supervised service runs alongside.** From Day 1 to Day 21 you serve on your department's rota under supervision. Days 20 and 21 are kept for the last quizzes, the last assignments and your signed evaluation.
 
