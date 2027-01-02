@@ -1,0 +1,580 @@
+# CHL 224 quiz bank, from the Google Doc "CWA CHL 224 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 19
+@scenarios: 2
+@take: 5
+
+1 A What did the nine slips of paper show in week 47?
+A All nine heads knew the vision, but seven could name nothing that had changed because of it
+B All nine heads had forgotten the vision, though it had been hanging over the church door for years
+C Seven heads knew the vision, and the other two had put a sentence of their own in its place
+D All nine heads had a plan for the year, but seven of these plans had never been shown to the Pastor
+
+2 C According to the handout, what was Habakkuk actually given when God answered him on the tower?
+A A statement of mission by which the leaders of Judah were to plan the year
+B A promise that Babylon would fall before any harm had come to Judah
+C God's word about coming judgement and the faith by which the just live
+D A command to build a watchtower from which the people could be taught
+
+3 A What does the handout draw from the words "what I shall answer when I am reproved" (Habakkuk 2:1)?
+A A leader goes to listen ready to be corrected, and not only to have a plan signed
+B A leader prepares an answer beforehand, so that nobody can find fault with the plan
+C A leader who has truly heard from God will not need to be corrected by anybody
+D A leader waits until others have been corrected before bringing a plan of their own
+
+4 A How does the handout read Proverbs 29:18 when its two halves are put together?
+A Where people no longer hear what God has shown, they throw off restraint and run loose
+B Where a Church has no written aim for the year, its members will leave it one by one
+C Where leaders do not dream of great things, the people will be poor and discouraged
+D Where the law is taught too strictly, people lose the joy of looking to the future
+
+5 A In this course, what is "the department's vision"?
+A The piece of the one vision put into its hands, said in its own words
+B The plan that its members agree on, added to the vision of the house
+C The burden that its head has received, which the Pastor then adopts
+D The list of its yearly activities, arranged under the Church's motto
+
+6 D How does the handout explain the difference between a priority and a task?
+A A priority is what the Pastor asks for; a task is what the department has thought of for itself
+B A priority is a thing that is urgent this week; a task is a thing that may wait until next year
+C A priority is one of ten or more wishes for the year; a task is the wish which comes out on top
+D A priority is one of the few things that carry the sentence; a task is what somebody does on Tuesday
+
+7 D After Nehemiah had named the distress, the work, the hand of God and the king's words, what did he do that many leaders miss?
+A He wrote it down and had every family put its name to it
+B He told them whose fault it was that the wall had fallen
+C He repeated the speech at each gate until all had agreed
+D He stopped and left room, and the people answered him
+
+8 B What belongs on the page headed "Not this year"?
+A The idea, what it would cost, and the reasons why it should not have been raised
+B The idea, who brought it, why not now, and when it will be looked at again
+C The work that was done badly last year, and the names of those who answered for it
+D The tasks that have been started late, with a new date beside every one of them
+
+9 A True or false: If a department's sentence could come true while the vision of the house fails, it should be written again.
+A True
+B False
+
+10 B True or false: If your Church has no written vision, you should compose one for the Pastor and teach it to your team until he has settled his own.
+A True
+B False
+
+11 D* You lead the security unit. Your draft reads, "To ensure the safety of lives and property." What is the best next step?
+A Add the words "with excellence and integrity", so that the unit has a standard to reach for each week
+B Keep it as it stands, because a security unit serves the building and need not be joined to the vision
+C Ask the other units for their sentences first, and choose the one that could also be used for yours
+D Ask for whom you are there and what would be different on a Tuesday, and write it with people in it
+
+12 A* Near the end of your hour with the Pastor you notice that his words fit the plan in your bag very well. What do you do?
+A Leave the plan in the bag, say back what you have heard, and let him correct it
+B Take the plan out at once, so that he can sign it while the matter is still fresh
+C Tell him that the Lord gave you the same thing, and ask for a date to launch it
+D Say nothing about what you have heard, and send him the plan in writing next week
+
+13 D* A worker's idea for monthly prison visits will not be in this year's plan. How does a good leader handle it?
+A Lets the worker find it out at the meeting, where the whole team can hear the reasons at the same time
+B Adds it as a sixth priority with no date, so that the worker will not be discouraged by being refused
+C Tells the worker that the Pastor has turned it down, so that the friendship between the two of them is not harmed
+D Speaks to the worker before the plan is seen, gives the reason, and keeps the idea and the name on a page
+
+14 B* You lead a zone, and your six cell leaders have each written a different sentence. All of them are good. What do you do?
+A Thank them all and keep the six, since each cell leader knows best what God wants there
+B Lead them to one sentence for the zone, and then ask what it will look like on each street
+C Choose the sentence of the most experienced leader, and give it to the other five to use
+D Join the six into one paragraph, so that nobody's sentence has to be left out of the year's plan
+
+15 D* Five months into the year your pairs have gone faithfully to the same gates, and few homes have opened. What fits the handout's teaching on a vision that tarries?
+A Change the sentence to "raising awareness on the road", so that the team can see that it has succeeded
+B Move the pairs to a new street, since a closed gate shows that God has not given us this one
+C Ask each pair to press for a decision at the next visit, so that the year will still bear its fruit
+D Go on with the visits, leave the sentence as it is, and tell the Pastor truthfully how far it has come
+
+16 D* The Pastor moves your third priority to the other page, and you can see that this will disappoint two of your workers. What is the right thing to say, and to whom?
+A Tell the two workers in confidence that you had argued for it and were overruled
+B Tell the team nothing, and let the two of them go on with it quietly until somebody asks
+C Tell him that the page is settled, since your people have already begun to pray
+D Ask him the reason so that you can explain it, and then carry it to the team as ours
+
+@group: Handout 20
+@scenarios: 1
+@take: 5
+
+17 B According to 1 Chronicles 28, how did David come to have the pattern of the temple?
+A By the counsel of the princes, who drew it up when the assembly had met
+B By the Spirit, and also in writing, so that it could be handed on exactly
+C By a dream, which he told to Solomon aloud because it was not to be written
+D By studying the temples of other nations and choosing the best from each
+
+18 A What does the camp in Numbers 2 show about departments in one Church?
+A Each may keep its own standard, as long as every tent faces the same centre
+B Each should give up its own standard, so that none is seen above another
+C Each should move when it is ready, so that the camp is never kept waiting
+D Each may choose its own place, as long as it pays what the centre needs
+
+19 A Why does the Pastor in the sample set no number of converts as a goal?
+A A visit can be asked of people, but the new birth is God's to give
+B A number would have to be told to the board before it could be used
+C A number for one street would be too small to stir the people's faith
+D A visit matters more to the neighbours than hearing the gospel does
+
+20 C Which of these is a good target, by the handout's five questions?
+A "Throughout this year the kitchen roof will be given the attention which it has long deserved."
+B "In the month of May the Maintenance and Hospitality committees will look into the roof together."
+C "By the first Saturday in May the kitchen roof is dry. The head of Maintenance answers for it."
+D "By the grace of God our kitchen will become the best-kept building in the whole of our district."
+
+21 D How were the 70 neighbours divided at the long table?
+A By equal shares for every department, with the cells taking the few who were left at the end
+B By the choice of each head, in the order in which their sheets were lying on the table
+C By the streets on which they lived: 23 to Youth, 30 to Follow-Up and 17 to the cells
+D By who stood nearest to them already: 17 went to Youth, 23 to Follow-Up and 30 to the cells
+
+22 B Why does "Names" come before "Friends" in the four quarters of the sample?
+A The first is easier to count, so the heads will have good figures for the review
+B The first makes the second possible, so the order follows from the thing itself
+C The first is less tiring, so the workers can rest before the real work begins
+D The first belongs to the ushers, and their department is always asked to begin
+
+23 D Which line does the handout say is missing on most ninety-day cards?
+A Who will be thanked for it
+B What it cost us last year
+C Which verse goes with it
+D What we put down for it
+
+24 B What are the five parts of a handover line between two departments?
+A From whom, to whom, why, at what cost, and who will check it later
+B From whom, to whom, what, by when, and how I know that you have it
+C From whom, by whose order, what, how often, and who is to be thanked
+D From what day, to what day, where, with whom, and what we do if it rains
+
+25 A True or false: When the Pastor himself brings something new in the middle of a quarter, a head may respectfully show him what it will cost, and then does as he says.
+A True
+B False
+
+26 A True or false: A head who needs two people from another department speaks to that department's head first, and does not give the task to the two directly.
+A True
+B False
+
+27 C* You lead twelve volunteers, and the Pastor has just given the house its goals. You have thought of twenty-six useful things your team could do. What do you send them tonight?
+A All twenty-six, marked in order of importance, so that they can see the whole picture
+B Two or three for each of them, shared out equally, so that nobody can feel overlooked
+C Nothing yet; you find out with them what comes first, and bring each one a single line
+D The goals of the house, word for word, so that each one can choose what to do
+
+28 A* Your sum shows that your team can make forty hospital visits in the quarter. Everyone at the table expects you to promise ninety. What do you say?
+A "I can promise forty. I can't promise ninety. Who could stand with us for the rest?"
+B "We'll write down ninety, and trust the Lord to send us the people before the end."
+C "I'd rather not give a number, because hospital visits are a work of love and not of sums."
+D "We'll take the ninety for now, and I'll let you know in the last week how far we came."
+
+29 C* At the long table the head of Maintenance has an empty sheet, and says that the year's goal has nothing to do with buildings. How do you help?
+A Write a target for him that evening, and hand it to him when the others have left
+B Tell the table that a unit without a target should be joined to a larger department
+C Ask which of those people pass the place where his unit does its work, and let him write
+D Assure him that units which serve behind the scenes do not need to have a target
+
+30 B* In week four of the quarter a friendly ministry offers your Church a big weekend of meetings. Your teams are busy with visits which they have promised. The Pastor asks for your advice. What do you give him?
+A A plan for doing both, in which the same teams visit in the morning and prepare in the evening
+B What would have to be put down for it, and a reply that honours them and says, "Not this quarter"
+C The advice to accept, since an offer that comes without being asked for is a sign from God
+D A short reply which says that the Church has its own programme and doesn't need outside help
+
+31 D* For three weeks another head hasn't sent you the names which your target depends on. What is your first step?
+A Collect the names through your own people, and say nothing about it
+B Raise it at the heads' meeting, so that everybody knows where it lies
+C Write to the Pastor with the dates, so that he can speak to the head
+D Go to the head alone, say what you need, and ask what is in the way
+
+32 C* A willing worker says yes at once to a third line for this quarter. You know that there is a young family at home. What is the wisest answer?
+A "Thank you. The Lord sees your heart." You give it, and ask somebody to pray for the family
+B "Take it for a month." You give it, and wait to see whether any complaint comes from the home
+C "What would you have to stop, to do this?" If the answer is "Nothing", you don't give it yet
+D "You do too much." You take all three lines away, so that the worker can learn how to rest
+
+@group: Handout 21
+@scenarios: 2
+@take: 5
+
+33 A What does the Hebrew word behind "state" in Proverbs 27:23 mean, and what does it ask of a leader?
+A It means face: to know how each one in the flock really is
+B It means sum: to know how many there are in the whole flock
+C It means price: to know what the flock will bring at the market
+D It means place: to know on which hill the flock has been left that night
+
+34 D Why does the handout point out that the tribe of Levi was left out of the numbering in Numbers 1?
+A Those who serve in God's house should never be counted at all
+B Spiritual workers should be counted before all the others are
+C A small group makes no difference to the total that is reported
+D Different kinds of servants are not all measured with one line
+
+35 B What is the Joab Question?
+A Who has the smallest number?
+B Why is this number asked for?
+C How can this number be raised?
+D When was this last counted?
+
+36 A What can a leader learn from the way in which Luke reports in Acts 2:41-47?
+A He gives one careful figure, then tells what those people were like afterwards
+B He gives a figure for each day, so that the growth of the Church can be seen
+C He leaves out every figure, because souls are not to be numbered by anybody
+D He gives the apostles credit for the figure and then tells what they preached
+
+37 C Which line should stand first on a department's scorecard, and why?
+A The one for conversions, since everything else in a department is there to serve it
+B The reddest, since a review ought to begin where the need for help is the greatest
+C The leader's own, since whoever asks others begins by putting the question to themselves
+D The one that the Pastor likes best, since he is the one to whom the page is going
+
+38 A What is a "false friend" in this handout?
+A A number that is pleasant to hear but tells about something else
+B A worker who reports good results but has written them down falsely
+C A leader who praises your figures but complains of them elsewhere
+D A target that is easy to reach but was set by another department
+
+39 C Which of these may stand on a department's scorecard?
+A Which of the workers had not finished by the last day
+B How much each of the workers gave in the offering
+C How many of the workers had one free week this month
+D How many people must be converted by each quarter
+
+40 D In the fifty-minute review, what happens with the lines that are green?
+A They are discussed first, so that the meeting begins with joy
+B They are left off the page until they have turned to amber
+C They are compared, so that the best one can be honoured
+D They are read out with their colour and not discussed
+
+41 B True or false: a missed target is a matter of conduct, and the Pastor has to be told of it before it is talked about a second time.
+A True
+B False
+
+42 A True or false: Isaiah 49:4 may comfort faithful workers whose number fell, but the leader first looks at whether the work was really done.
+A True
+B False
+
+43 B* You discover that one of your visitors wrote down three visits which were never made. It is the first time. How do you begin?
+A Before the whole team: "Some of you have written what isn't so"
+B Alone with the visitor: "Tell me about these three"
+C By message that night: "Why did you lie to me about these?"
+D With a witness: "Sign here that you'll never do this again"
+
+44 B* You gave the heads a figure of 11. The true figure is 8, because of something a worker of yours wrote. The next review is in three weeks. What do you do?
+A Keep it until the review, and then explain to the heads which of your workers was at fault
+B Tell the Pastor the same day, and correct it yourself before the heads at the review
+C Leave it, since the next month's figure will be higher and the difference will not show
+D Ask the worker to write to the Pastor and to the heads, as it was not your mistake
+
+45 C* At your review the leader of a small unit says quietly, "Two out of twelve." The others look at the table. What do you say first?
+A "Thank you. Who has a better number, to encourage us a little?"
+B "Never mind, God looks at the heart. Let's go on to the next."
+C "Thank you for telling us as it is. What's the hardest part?"
+D "Two is very low. What will you promise us for next month?"
+
+46 C* A unit leader has now failed three times to send the list of helpers that was promised, without a word beforehand. You have already asked, and you have already agreed on something smaller and helped. What now?
+A Without telling anyone, make the list yourself each month, so that no one is put to shame by it
+B Ask about it openly at the next review, so that the others help the unit leader to keep the promise
+C With the Pastor told, give the list to somebody else and look with them for a place that fits
+D Say nothing further and wait for the end of the year, when all duties are given out again
+
+47 D* The cells report 27 of 30, and it looks like a little missing here and there. As the leader, what do you ask?
+A Who can add three more before the page is handed in?
+B Why can the cells not do what Youth has already done?
+C Can we call it thirty, since it is so nearly finished?
+D Where are the three, and who is standing there alone?
+
+48 A* The committee for an anniversary wants to print "212 souls won" from your figures. You know that 212 people raised a hand, and that 61 of them have been visited. What do you bring to the Pastor?
+A A sentence that says what was seen: about 200 asked for prayer, and 61 have been visited so far
+B The figure of 212 as it stands, since only God knows which of those people truly believed
+C The figure of 61 as souls won, since a visit at home shows that the decision was a real one
+D No sentence at all, since a department may never put into print what happened at its evenings
+
+@group: Handout 22
+@scenarios: 2
+@take: 5
+
+49 D What does epidiorthoo, the word behind "set in order" in Titus 1:5, tell us about Titus's task in Crete?
+A He was to begin a new work, since nothing had been done there
+B He was to gather the towns, so that each could set its own rules
+C He was to close the Churches in which there had been deceivers
+D He was to carry further, with authority, a work that had been begun
+
+50 B What does "blameless" (anegkletos) mean in Titus 1?
+A No sin has been committed since the person believed
+B No open charge can be brought against the person
+C No member of the Church disagrees with the person
+D No one has ever complained about the person's work
+
+51 B How does the handout explain who is spoken of in 1 Timothy 3?
+A First the deacons, who do the daily work, and then the bishop who helps them
+B First the bishop, who oversees the house, and "likewise" those who serve under him
+C Only the bishop, so that heads and cell leaders may be measured by something else
+D Several elders of equal rank, who oversee the house with no one over them
+
+52 A In Exodus 18:20, which two things was Moses to show the people, and which of them does a code deal with?
+A The way and the work; a code deals with the way
+B The law and the land; a code deals with the law
+C The way and the work; a code deals with the work
+D The great and the small; a code deals with the great
+
+53 C What belongs on the "Table" in the handout's three pictures?
+A What God has commanded, which binds everybody and cannot be changed
+B What the leaders like best, which is written down to please the others
+C What our house has agreed, which binds its leaders and can be changed
+D What another Church has written, which can be taken over as it stands
+
+54 C Which of these lines fits the six marks of a finished line best?
+A "Leaders must at all times respond to questions in an appropriate manner"
+B "I always try to have a respectful attitude towards those who ask me things"
+C "I answer a question within seven days, even if the answer is 'not yet'"
+D "Slow answers will not be tolerated from any leader in this department"
+
+55 D Why does line 9 of the sample code, "One voice", end with a sentence about sin, crime and harm?
+A So that the leaders may choose for themselves which decisions they wish to carry
+B So that every disagreement between two leaders is reported to the authorities
+C So that the heads may speak in public about what they argued against in the room
+D So that a line about unity can never be used to silence somebody who was hurt
+
+56 D What lies above a Church's code of conduct, so that the code gives way if the two contradict each other?
+A The department's own sheet, the duty rota and the job descriptions
+B The custom of the founding members and whatever was done in the past
+C The wishes of the drafting group and the code of a larger Church
+D Scripture, the law of the land, the constitution and the Church's policies
+
+57 A True or false: in the sample Church the Pastor put his own name first under the code, and his authority to decide remained as it was.
+A True
+B False
+
+58 B True or false: a leader who keeps every line of a good code is made holy by it, and no longer needs to be asked how things are.
+A True
+B False
+
+59 B* Somebody in your drafting group proposes, "What happens among us stays among us; we don't go to strangers or to the police." Nobody objects. What do you do?
+A Let it pass in the meeting, and ask the secretary afterwards to write it more gently before the Pastor sees it
+B Object in the meeting, say why it is dangerous, and propose a line which sends harm to the right people at once
+C Agree to it for small matters, and leave it to each leader to judge which matters are too serious to be kept inside
+D Propose that the group should take a vote on it, so that the one who wrote the line does not feel put to shame
+
+60 C* The draft says, "I come to the prayer on Thursday at 5:30." One head works nights and cannot keep it. What is the best way to change the line?
+A Write an exception beneath it which names those heads who have to work at night
+B Leave it as it stands, and agree quietly with that head that nobody will mention it
+C Write it again for everybody, so that it speaks of each leader's own time with God
+D Move the prayer to a later hour, so that the line can stay just as it was written
+
+61 C* A new assistant hands you a draft of forty-eight rules for your department. Many are useful and some are only taste. How do you go on?
+A Thank the assistant, put the draft in the cupboard, and write ten lines of your own so that no time is lost
+B Accept all of them for one year, and then see which of them the people in the department have really kept
+C Put each through the same questions, and give the useful ones their right place, in the code or elsewhere
+D Keep the ten that are easiest to check, and tell the assistant that the others were of no use to anybody
+
+62 D* Your group is divided: should the code say "I drink no alcohol"? It is becoming loud. What do you do as the one who leads the group?
+A Hold a vote that evening, and write down what the larger half of the group has decided
+B Leave the line out, and tell the group never to speak of that matter to the Pastor
+C Write the stricter line, since a code can never ask too much of those who lead others
+D Stop the discussion, and ask the Pastor how what he teaches should stand on the page
+
+63 C* You lead a department whose Church already has a code. For your project you want to write a page for your own leaders. What do you write?
+A The Church's ten lines once more in our own words, so that our leaders feel they are ours
+B Stricter lines than the Church's, with a small fine for those of our leaders who break them
+C That we keep the Church's code, and then three to five lines which our special work needs
+D Lines which take the place of the Church's code for as long as somebody serves with us
+
+64 C* The draft is ready and the group is pleased with it. The signing is planned for Sunday. What has to happen before that?
+A The group signs it first, so that the Pastor can see how much they are behind it, and the others can read it in the service
+B The heads send it to their telephone groups, and if nobody objects to it in the same week it is taken as approved by all
+C Those who'll live under it and those who know the constitution, safeguarding and law read it, and the Pastor approves it
+D The secretary makes a clean copy of it, since changes at this point would only confuse those who have to put their name to it
+
+@group: Handout 23
+@scenarios: 1
+@take: 5
+
+65 C In James 2, why does James call the one who points to a seat a judge?
+A He has been appointed by the assembly to settle its quarrels about seats
+B He has asked the poor man questions which he did not ask the rich one
+C He has given a sentence on two people, and his evidence was a ring
+D He has sent a man out of the assembly before anyone could hear him
+
+66 B What is the Hebrew picture behind "Ye shall not respect persons in judgment" in Deuteronomy 1:17?
+A Do not raise your voice
+B Do not recognise faces
+C Do not count the gifts
+D Do not sit down alone
+
+67 C What is the difference between prokrima and prosklisis in 1 Timothy 5:21?
+A The first is favouring the rich in a case, and the second is favouring the poor in it
+B The first is correcting too early in the week, and the second is correcting too late
+C The first is deciding before I have heard, and the second is leaning while I hear
+D The first is an accusation with no witness, and the second is one that has two or three
+
+68 B How does the handout keep a report and a verdict apart?
+A A report needs two witnesses, while a verdict needs only the Pastor
+B A verdict needs witnesses, while one voice is enough for a report
+C A verdict is written down, while a report is always given by mouth
+D A report is for small matters, while a verdict is for grave ones
+
+69 A Which of these may make a difference to what is asked of somebody at the end of the road?
+A They came and said so themselves before anyone had found out
+B They have served in this house for more than eleven years
+C They are the only one who can play on the coming Sunday
+D They have given largely to the work and never spoken of it
+
+70 D Which entry belongs in the register?
+A The date, the line, and how sorry the person seemed
+B The line, the family's name, and what people are saying
+C The line, the reason, and what the leader expects next
+D The date, the line, what was done and who did it
+
+71 A What does a signature under the code NOT mean?
+A That the leader will keep quiet about harm, sin or crime
+B That the leader may be asked about the lines, and will answer
+C That the leader knows which road is taken if a line is broken
+D That the leader means to live by it with the help of God
+
+72 C What was Eli's failure, as the handout reads 1 Samuel 2 and 3?
+A He heard about his sons from all the people and never said a word to them
+B He removed his sons at once and did not first hear what they had to say
+C He talked to his sons as a father and did nothing as the priest over them
+D He handed his sons to other judges and then tried to change the decision
+
+73 A True or false: The same measure means the same road for everybody, while what is asked at the end of it may differ for reasons that can be said aloud.
+A True
+B False
+
+74 A True or false: A leader can be unfair by being twice as hard on a member of their own family as on anybody else.
+A True
+B False
+
+75 C* You read a new code aloud to twenty leaders and ask for questions. Nobody has one, and they look at the table. What do you do?
+A Thank them for their unity, and let them sign while the evening is still fresh
+B Tell them that silence will be taken as agreement once two weeks have gone by
+C Have each of them write a question on a slip without a name, and read the slips out
+D Ask the two youngest by name what it is that they are not willing to say aloud
+
+76 B* Your best singer has broken the same line for which a young cameraman was corrected two weeks ago. You are her leader. What do you do?
+A Remind her kindly in passing, since she has served long and knows the line already
+B Hear her first, have it put right, and write four lines, in the order used with him
+C Correct her before the choir, so that the young cameraman can see that you are fair
+D Wait until her next concert is over, and then speak about the line to everyone at once
+
+77 B* You corrected a player about using Church equipment and wrote four lines. Two weeks later he does it again. What is your next step?
+A Correct him again with a witness beside you, and tell the Pastor how it went
+B Go to the Pastor with the facts and the four lines before you correct him again
+C Rest him from playing for some weeks, and let the Pastor know that you have done so
+D Ask the other players whether they have seen it, and then speak to all of them
+
+78 C* Your brother's son, who serves in your department, has broken a line for the first time. What is the wisest way?
+A Correct him harder than you would others, so that no one can say that you have favourites
+B Deal with him at home as his uncle or aunt, and let the department know that it is settled
+C Tell your own leader what you have seen, ask who will lead it, and then keep out of it
+D Ask a friend in the department to have a word with him, and have them tell you what he said
+
+79 B* A mother tells you that a well-known leader frightened her child. Nobody else saw it. What do you do?
+A Ask her to come back with one more witness, as Paul teaches in his letter
+B Take it at once to the safeguarding lead and the Pastor, on her word alone
+C Ask the leader for his side first, and then decide whether it goes further
+D Write four lines about it, and look at it again with her in two weeks' time
+
+80 D* Your Church has had a code for a year, and nobody has ever applied it. You want to begin. What comes first?
+A Correct the next person who breaks a line, so that everyone sees that it is in force
+B Make a list of what was seen this year, and go through it with each of the leaders
+C Put the old page away without a word, and write a shorter one with stricter measures
+D Say openly that the leaders looked away, and name a day from which all will live by it
+
+@group: Handout 24
+@scenarios: 2
+@take: 5
+
+81 B What did Luke and the others do in Acts 21 when Paul would not be persuaded?
+A They ceased, stayed with Philip, and sent word ahead to the brethren in Jerusalem
+B They ceased, gave the matter to the Lord, and went up to Jerusalem with him
+C They went on beseeching him, and only Mnason was willing to go on with him
+D They asked Agabus for another word, and waited in the city until it was given
+
+82 A What does no'adu in Amos 3:3 say about two who walk together?
+A They have met by appointment, and the place was settled beforehand
+B They have the same opinion, and neither has ever raised a question
+C They have met by chance, and have decided to share the same road
+D They have signed a covenant, and a witness has been called for both
+
+83 B What picture lies in the word schismata, the "divisions" of 1 Corinthians 1:10?
+A A wall between two rooms, which hides the light
+B A tear in a cloth, which begins with one thread
+C A fire in dry wood, which one spark has started
+D A ship with two captains, which turns in circles
+
+84 D Which part of the one page before a disagreement is most often left out, and opens the other's ear?
+A What I have understood so far
+B What worries me the most
+C What I propose instead
+D What I will do either way
+
+85 A Which of these belongs to a unified front as the handout describes it?
+A Opinions may differ in the room, and the decision is carried by all
+B Opinions may differ at the gate, as long as they are kindly spoken
+C Everybody thinks the same about it before the decision is announced
+D Nobody mentions a worry to others, so that the one who decides is not burdened
+
+86 D Why does each of the lines nobody crosses need a guard?
+A So that the team knows who is not to be trusted, and can watch that person closely
+B So that a leader can be rested at once, and no one has to hear the person beforehand
+C So that nothing has to be reported, and the matter can be settled within the team
+D So that we do not come near the edge, and honest people are protected from suspicion
+
+87 C In Acts 5:29, what had the apostles been commanded, which they could not obey?
+A To leave the city before the next feast
+B To pay for the damage done in the temple
+C To stop teaching in the name of Jesus
+D To hold their meetings in private homes
+
+88 A What did the tribes of Reuben and Gad promise, which the handout sets before departments?
+A To go armed before their brothers until these had their place too
+B To stay beside the river and guard the cattle of all the tribes
+C To give a part of their own land to those of their brothers who had none
+D To send one man from each family when the others asked for help
+
+89 B True or false: A leader who spoke against a decision should tell people afterwards that they had been for it, so that the front stays united.
+A True
+B False
+
+90 A True or false: A decision can be undermined by a sigh or lifted hands from a leader who is not even against it.
+A True
+B False
+
+91 B* A young worker says to you at the gate, "We heard you fought it." You did. What do you answer?
+A "I had my reasons, and time will show. For now we all have to do as we've been told."
+B "I said what I had to say to the one who decides. It's ours now. Where are you helping?"
+C "Who told you that? I was for it from the start, and I want you to tell the others."
+D "I'd rather not speak about it. You know who decides in this house, and it isn't me."
+
+92 A* You lead eight heads and are thinking about a change that will cost one of them most. How do you open the meeting?
+A Say that it is still open, ask for what you cannot see, and turn first to the one who will pay
+B Say that it is still open, and ask for a show of hands so that you know where each of them stands
+C Explain the plan with all its reasons, and ask at the end whether anyone has something against it
+D Tell the one who will pay in private that it is decided, and then ask the others for their counsel
+
+93 B* On Monday you learn that one of your heads sighed at the gate about a decision, and three people heard it. What do you do?
+A Write to the heads' group that sighs like this one must not be heard at the gate
+B Tell the head alone what you heard, so that they can go back to all three people
+C Ring the three people yourself, and explain to them what the head really meant
+D Leave it, since a sigh is not a sentence, and watch whether it will happen again
+
+94 D* A senior leader asks you to leave borrowed money out of a report, "so that we go in there as one." What do you do?
+A Leave it out this once, and ask for it to be paid back before June
+B Put it in quietly, and let the board find out about it in the meeting
+C Ask the other heads what they think, and then do as most of them say
+D Say that you will write it as it is, and go to the Pastor the same hour
+
+95 A* You have prayed for two weeks, and you cannot carry a decision before God in peace, though it breaks no command of His. What is the right way?
+A Tell the Pastor alone, ask if another can lead that part, and if need be hand over the office in peace
+B Tell your team honestly why you cannot do it, so that each of them can follow their own conscience
+C Do your part as late and as little as you can, and wait until the decision is looked at once more
+D Write to the heads that you have to obey God rather than men, and lay down the office the same day
+
+96 A* After a quarter a plan has failed, just as you had warned. Your team looks at you. What do you say?
+A "We'll look at it together on the 20th. What did you see, and what did it cost?"
+B "I did warn them about it. Let's hope that they ask us first the next time."
+C "We can't say anything about it. Let's wait until somebody explains it to us."
+D "It didn't really fail. Please tell everybody that it went well in our yard."

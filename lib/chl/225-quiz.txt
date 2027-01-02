@@ -1,0 +1,484 @@
+# CHL 225 quiz bank, from the Google Doc "CWA CHL 225 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 25
+@scenarios: 2
+@take: 6
+
+1 C At the heads' meeting in week 79 there were seven answers in nine minutes. Which verse does the handout use to show what was wrong with that?
+A Proverbs 11:14, on the safety which lies in many counsellors
+B Psalm 15:4, on keeping an oath even to one's own hurt
+C Proverbs 18:13, on answering a matter before one has heard it
+D Ecclesiastes 11:4, on the man who watches the wind and never sows
+
+2 C In 1 Chronicles 13 David consulted every leader and all the people agreed. What was missing?
+A Nobody had told the tribes in the far cities that the ark would move
+B Nobody had thought of the music which the people would need
+C Nobody had looked at what God's Law said about carrying the ark
+D Nobody had asked the family in whose house the ark had stood
+
+3 B What does 1 Chronicles 14 teach a leader about last year's success?
+A A method which God has blessed once may be used again without any further asking
+B Guidance given for one day does not become a rule for the next, so he asks again
+C A victory should be followed by a long rest before the next work is taken in hand
+D A second attempt usually fails, so he looks for a new place and a new team
+
+4 A What is the difference between the two Hebrew words behind Proverbs 15:22?
+A Sod is the close circle that talks in confidence, and yo'atsim are those who advise
+B Sod is the advice of old men, and yo'atsim are the young men who carry it out
+C Sod is the plan written in a book, and yo'atsim are those who read it to the people
+D Sod is a vote taken by the elders, and yo'atsim are the ones who count the hands
+
+5 C How was the decision reached in Acts 15?
+A After a short prayer the apostles cast lots, and the lot was obeyed
+B After a count of hands, the larger party wrote to the smaller one
+C After much disputing, facts and Scripture, one man gave the sentence
+D After three months of waiting, the last objection had been dropped
+
+6 D Which line in the Decision Record keeps a decision from being reopened every time somebody is displeased?
+A "Who carries it", with an office and a telephone number
+B "What was weighed and not taken", with every option in full
+C "By whom, and when", with the signatures of all the heads
+D "What would make us look again", with a fact and a date
+
+7 A In the sample, which number carried the most weight for the decision, and why?
+A 29, for it showed how many had a place where they would be missed
+B 341, for it showed how many people would come to an open gate
+C 104, for it showed how many workers were willing to serve again
+D 74, for it showed how many neighbours had asked for a visit
+
+8 C What marks a good question for a decision page?
+A It names the writer's favourite answer, so that time may be saved
+B It is short enough to be answered by everybody with a yes or a no
+C It can honestly be answered in more than one way and hides no wish
+D It asks how the plan of last year can be made better and greater
+
+9 A True or false: A decision page should tell the Pastor what is not yet known and who will lose by the recommendation.
+A True
+B False
+
+10 A True or false: A decision that was made with prayer, counsel and facts may still turn out badly, and it should be judged by how it was made.
+A True
+B False
+
+11 D* Your Pastor asks you to look into moving the midweek meeting. You are not sure how much of it he has put into your hand. What do you say?
+A "I'll ask the heads to vote, and I'll bring you what the most of them want."
+B "I'll settle it this week, so that you needn't think about it again."
+C "Shall I wait until you've had a word from the Lord about the day?"
+D "Am I to decide this, to recommend something, or only to find out?"
+
+12 D* You want the concert to be held in the big hall. You are about to ask the head of Security for counsel. How do you begin?
+A "We're thinking of the big hall, and everyone is so glad. What do you say?"
+B "The Pastor would love the big hall. Is there anything to be said against it?"
+C "Most of the heads have agreed to the big hall. May I put you down as well?"
+D "What should we do about the concert, and what would it cost your people?"
+
+13 A* It has been decided that the workers' retreat will be one day and not three. One head has built the whole three-day programme. When does that head hear of it?
+A Shortly before the other heads hear it, face to face, with time to answer
+B Together with the other heads, so that nobody can say they were favoured
+C After the workers have been told, when the first disappointment is over
+D In a kind written message on the evening before it is given out in Church
+
+14 A* At the gate a worker says, "We hear the Pastor stopped your plan. What did you really want?" The decision is made, and you had leaned another way. What do you answer?
+A "The Pastor has decided it, I prepared it, and it's ours. What would you like to know?"
+B "I'd have done it otherwise, but he's the Pastor, and we have to respect that."
+C "I only carry the papers. You'd have to ask those who sit higher up than I do."
+D "It's only for this year. Next year we'll surely do it in the way we all wanted."
+
+15 C* A month after a decision, a respected member comes for the third time and demands that it be opened again. The facts are what they were. What do you do?
+A Open it again, since somebody who comes three times must have a good reason
+B Ask the other heads to speak with the member until they have grown quiet
+C Hear them kindly, and leave the decision standing until new facts appear
+D Promise a new decision for next quarter, so that there's peace for a while
+
+16 A* You moved another department's practice for the sake of your project. You had the right to. Now you learn that six of their people can no longer come. What is your first step?
+A Go to the head, ask what it has cost them, and hear the whole of it
+B Send the head your mandate, so that it is clear that you had the right
+C Ask the Pastor to explain to the head why your project had to go first
+D Wait until the project is over, and then thank the whole department
+
+@group: Handout 26
+@scenarios: 2
+@take: 6
+
+17 B In 2 Kings 4:38-41, what does the handout notice about the man who brought the wild gourds?
+A He was careless, and he had been warned about that vine on an earlier day
+B He was willing and meant well, and he did not know what he had gathered
+C He was hungry, and he had hidden the best of the herbs for his own use
+D He was ordered to go, and he went into the field against his own will
+
+18 A What should a problem written in one sentence leave out?
+A The cause and the culprit
+B The place and the time
+C The number and the day
+D The people it touches
+
+19 A What had made the daily ministration in Acts 6 go wrong?
+A The number of disciples had grown, and a good arrangement had been outgrown
+B The gifts had become fewer, and there was no longer enough bread for everyone
+C The apostles had grown tired of prayer and had turned to the serving of tables
+D The Greek-speaking widows had come too late in the day to be given their part
+
+20 C What did Nehemiah find under the three cries of Nehemiah 5?
+A The builders had been given too little corn by him
+B The king had doubled the tax because of the wall
+C Brothers were taking usury from their own brothers
+D The enemies outside had burned the fields at night
+
+21 A When Timi's team counted the 31 who had stopped coming, which finding showed them where to look?
+A 19 of them had come for the last time on the third or fourth Sunday
+B 5 of them had come only once and had not liked what they had found
+C 10 of them had been passing through or belonged to another Church
+D 4 of them had stayed for a long time before they stopped coming
+
+22 B What was the root which the team found in the sample?
+A From the first Sunday on, the ushers were too busy with the seats to greet a newcomer
+B From the third Sunday until the class began, no person's name stood beside the newcomer
+C Since the class had moved to a Tuesday, the teacher no longer wished to have newcomers
+D Since the office was short of help, many of the yellow cards had been lost or forgotten
+
+23 B According to the handout, when has one asked "And why is that?" for long enough?
+A When one reaches the person who was on duty when it happened
+B When one reaches something that somebody in the house can change
+C When one reaches the fifth answer, whatever that answer may be
+D When one reaches a cause in the times in which people now live
+
+24 D What are the three kinds of mending named in the handout?
+A Preach on it, pray over it, or write a rule for it
+B Change the head, change the hour, or change the hall
+C Ask for money, ask for workers, or ask for more time
+D Stop something, mend something, or give it a name
+
+25 B True or false: If somebody tells you about harm to a child while you are looking into something else, you should first finish your inquiry so that the facts are complete.
+A True
+B False
+
+26 A True or false: Six of seven newcomers still coming on their sixth Sunday is a good sign, but it does not prove that the new way will work with many.
+A True
+B False
+
+27 A* Three different heads have led the store in four years, and under each of them things have gone missing from the list. People say that the present head is careless. What do you do first?
+A Look at how the store is set up, for the same failure has come under different people
+B Correct the present head firmly, for the failure has now gone on for a fourth year
+C Look for a fourth head, and choose somebody with a better name for being careful
+D Call the workers together and teach them on faithfulness in the things which are least
+
+28 B* You visit a family that has stopped coming. The mother says, "Your ushers made us feel like beggars." You know how hard the ushers work. What do you say?
+A "I'm so sorry. Come this Sunday, and I'll meet you at the gate myself."
+B "Thank you for telling me. Please go on. What did you see that day?"
+C "They're volunteers, and that was a heavy Sunday. Please forgive them."
+D "Thank you. Which of them was it? I'll see that he's spoken to today."
+
+29 C* You find that the trouble comes from a rule which an elderly leader wrote when the Church was far smaller. How do you speak to that leader?
+A "I've found the mistake, and we'd like to correct it without a fuss."
+B "We've written a new rule, and we wanted you to hear of it first."
+C "I've found something you wrote. What did it solve at that time?"
+D "The young people find this rule hard. Could you explain it to them?"
+
+30 C* A head has a fresh idea for thanking volunteers and wants to bring it in everywhere on Sunday. What do you advise?
+A Bring it in everywhere, since thanks can do nobody in the Church any harm
+B Wait for a year, until all the other departments have asked for it as well
+C Try it once, in one place, and say beforehand what would make us stop
+D Try it for as long as people clap, and ask the volunteers about it later on
+
+31 A* You have traced a delay in your project to a habit of your Pastor's. What is the right way to go on?
+A Tell him alone what you have seen, and ask what would help him
+B Tell the other heads first, so that you don't stand there alone
+C Leave it out of your report, for it isn't yours to speak about
+D Write in the report that people have been complaining about it
+
+32 A* Your mended practice time has held for a month, and the choir is glad. What do you still need to settle?
+A Who keeps it, what the first sign of a relapse would be, and when we look again
+B Who deserves the praise for it, and on which Sunday the Church should be told
+C Who was to blame for the old delay, so that it can be written into the record
+D Which other departments must take over the same hour before the month is out
+
+@group: Handout 27
+@scenarios: 2
+@take: 6
+
+33 B According to the handout, what is fastened to a thing in the Church, so that it moves when the thing is moved?
+A The money, the building and the constitution that stand behind it
+B The work, the place and the memories of the people who live with it
+C The prayer, the fasting and the teaching that first brought it about
+D The heads, the board and the deacons who once gave their vote for it
+
+34 D What did Nehemiah do before he said "come, and let us build"?
+A He called the nobles together and asked each of them for a written opinion
+B He showed the king's letters to the priests and had them read in the gate
+C He chose the builders for every gate and told them where they would stand
+D He viewed the wall by night, and told nobody as yet what was in his heart
+
+35 B What are "the former things" in Isaiah 43:18, in their setting?
+A Above all the sins for which Israel had been carried away to Babylon
+B Above all the way through the sea, when God brought Israel out of Egypt
+C Above all the idols which the people had brought with them from home
+D Above all the houses and fields which the exiles had left in Jerusalem
+
+36 B Why did God not lead Israel by the way of the land of the Philistines?
+A The road was longer, and the flocks would have found no water beside it
+B The people might change their minds when they saw war, and go back to Egypt
+C The Philistines had asked Moses for a payment which Israel could not make
+D The people had asked Moses for a road on which they could rest every day
+
+37 D Who should be the first to hear of a change that has been decided?
+A The one who talks most about it
+B The one who gives most towards it
+C The one who is most in favour of it
+D The one who loses most by it
+
+38 B What made the ten spies differ from Joshua and Caleb at Kadesh?
+A They had walked through another part of the land and had seen other cities there
+B They measured the giants against themselves, and the two measured them against God
+C They had brought back no fruit, and so nobody could believe the good they told
+D They spoke to Moses alone, and the two had spoken first to the whole congregation
+
+39 C Which of these belongs to a fair trial run, as the handout describes it?
+A It is held with the most gifted teacher, so that others see how good it can be
+B It is begun in every cell on the same day, so that nobody feels passed over
+C It is settled beforehand who may say stop, and when it will be looked at
+D It is kept quiet from those who take part, so that they behave as they always do
+
+40 D What does the handout say about the third week of a change?
+A The leaders can rest now, for what has lasted until then will go on by itself
+B The second change should be brought in now, while people are still used to moving
+C The decision should be taken now whether the new way will be kept or given up
+D The newness has gone and the skill has not come yet, so the old way may look better
+
+41 B True or false: A person who is sad about a change has shown by it that they are against the decision.
+A True
+B False
+
+42 A True or false: In the sample's plan, all nine lessons of the Foundation Class stayed when the class moved into the houses.
+A True
+B False
+
+43 A* You lead a change which your Pastor has approved. On the night before you were to visit Brother Sule, who began the work, you find that you have mentioned it in the workers' group. What do you do?
+A Go to him, say that he should have heard it from you first, and give no reasons
+B Delete the line before he wakes, and make the visit as if nothing had happened
+C Write to him that you are sorry if he was hurt, and that somebody had asked you
+D Ask the Pastor to announce it on Sunday, so that the line no longer stands alone
+
+44 C* You see that the workers' retreat ought to be held in another way. Your Pastor listens and says, "Not now." What is the best way to go on?
+A Ask three of the other heads to raise the same matter with him in the coming month
+B Try it out quietly with your own unit, and bring him the good result when it is over
+C Ask him what he would need to see before he could say yes, and tell nobody about it
+D Pray about it aloud in the workers' meeting, so that the Lord may open his heart
+
+45 B* In your zone the prayer meeting is to move into homes. One leader says, "In two of our homes there are two families in one room." How do you take this?
+A As a sign of fear: you explain again how well it went in the other homes
+B As a true objection: you thank the leader and change that part of the plan
+C As hurt pride: you are friendly, but you leave every part of the plan alone
+D As a lack of faith: you teach on hospitality before you ask the homes again
+
+46 D* You have spoken alone with a worker who spreads something untrue about a change. Two days later he writes it in the group again. What is your next step?
+A You answer him in the group with the facts, so that the others are not misled
+B You visit him a second time with two friends of his, and tell the Pastor afterwards
+C You take him off the rota for a month, and tell him that he may come back later
+D You tell the Pastor what was written and when, before you speak to the man again
+
+47 C* Your Pastor has decided that workers will meet before the service. At your first meeting with them you want their help, and you do not want to deceive them. What do you say?
+A "Nothing is settled yet. Tell me what you'd like, and we'll see what comes of it"
+B "The Lord has shown us this hour. Let nobody speak against what He has said"
+C "The hour is settled. What is open is how we do it, and I need you for that"
+D "The Pastor wants this hour. I'd have chosen another, but we have to obey him"
+
+48 B* You were openly of another opinion before a decision. Six workers now tell you, "We'll go with you. Say the word." What is your answer?
+A "I can't say anything about it here. Come to my house this evening, all of you"
+B "I said it to our Pastor, and he has decided. I'm going with him. Come with me"
+C "I thank you for your trust. Let us wait for a month and see if it goes wrong"
+D "I've nothing more to do with it. You must each do what your conscience says"
+
+@group: Handout 28
+@scenarios: 2
+@take: 6
+
+49 D According to Acts 27:9-15, as the handout opens it, what stood behind the decision to leave the harbour in Crete?
+A The order of the emperor, a shortage of bread, and the threats of the soldiers
+B A warning dream, a change in the wind, and the silence of the prisoner Paul
+C The fear of pirates, a leak in the ship, and the impatience of the merchants
+D The expert and owner, an uncomfortable bay, and the wish of the greater number
+
+50 B What does the handout draw from the wall round the roof in Deuteronomy 22:8?
+A To build well is a way of showing the neighbours that God has blessed the household
+B To think of the danger beforehand is a way of loving the one who will walk there
+C To mention the danger beforehand is a way of finding out who has too little faith
+D To wait until somebody falls is a way of learning where a wall is really needed
+
+51 A In what order does the handout sort the lines of a risk list?
+A What could harm somebody, then what is likely and costs the day, then the nuisances
+B What is most likely to happen, then what costs the most money, then what harms somebody
+C What the Pastor fears, then what the heads of departments fear, then the workers' slips
+D What comes first on the day, then what comes at the end of it, then the days afterwards
+
+52 B Which of these may a leader NOT do with a risk?
+A Avoid it by leaving out the part of the plan which carries the danger
+B Accept it quietly on behalf of other people who do not know about it
+C Share it with somebody who knows more about such a danger than we do
+D Carry it knowingly after speaking about it with the one who decides
+
+53 A What are the four parts of a message in a hard hour, as Tabitha's shows them?
+A What we know, what we don't know, what we're doing, when we'll speak again
+B What happened, who was at fault, what it will cost, whom we have already told
+C What we believe, what we regret, what we promise, when it will all be over
+D What people are saying, why it is false, who began it, what we ask of them
+
+54 D What did the review in week 101 find that the nine lines had missed?
+A Nobody had thought of the darkness, and there were no lamps on the road
+B Nobody had trained the cooks, and there was no portion of the food kept
+C Nobody had prepared a vehicle, and there was no one who knew first aid
+D Nobody had thought of stopping the food, and there was no agreed word for it
+
+55 C How does the handout tell neglect apart from a mistake?
+A It was done by somebody who had served for a long time
+B It was costly, and the Church had to pay for it
+C It was known and asked for, and it was left undone
+D It was seen by many, and the whole road talked
+
+56 B What does aporoumenoi, all' ouk exaporoumenoi in 2 Corinthians 4:8 say about Paul?
+A He was struck often, but never really hurt
+B He was at a loss, but he was not utterly at a loss
+C He was poor in money, but rich in friends
+D He was often alone, but never truly afraid
+
+57 A True or false: Somebody who sees that a life is in danger acts and rings for help at once, and tells the leader and the Pastor afterwards.
+A True
+B False
+
+58 A True or false: After a crisis the one voice should write again at the promised hour even when there is nothing new to report.
+A True
+B False
+
+59 A* You lead a harvest project with six departments. You bring your Pastor a list of dangers, and he says, "My dear, have faith." What do you do?
+A Tell him that you are going, show him the gravest lines, and ask what only he can decide
+B Put the list away, since he has spoken, and ask the heads to keep their worries to themselves
+C Show the list to two members of the board, so that they can speak with him before the day
+D Read him all the lines again slowly, until he agrees that each of them has to be prepared for
+
+60 B* On the eve of a street outreach somebody in the road has died, and nine households were to host you. Your Pastor has decided to put it off. How do the hosts hear of it?
+A From one clear message in the telephone group, so that all nine have the same words
+B From a person, at their own door, that same morning, with no guess about a new day
+C From the front on Sunday, so that they hear it together with the rest of the Church
+D From a person at the door, who also brings them the likely new date to cheer them
+
+61 B* At a convention a guest becomes violently ill soon after the meal. The nurse does not know why, and three hundred people are still to be served. What do you decide about the food?
+A Go on serving, but watch closely whether a second person becomes ill
+B Stop serving in every place, keep the food, and say in one sentence why
+C Stop serving, throw the food away at once, and give no reason for it
+D Go on serving the adults, and give the children bread until it is clear
+
+62 C* After an accident at your choir's concert a young worker shows you an angry reply which he is about to post in eleven groups. What do you say?
+A "Thank you. Please take out the two angriest lines, and then send it to the eleven groups."
+B "Thank you. Send it to me instead, and I'll post it under my own name this evening."
+C "Thank you. We all write nothing until our one voice has spoken. Will you ring these families?"
+D "Thank you. Write only that it's all false, and that our Church has done nothing wrong."
+
+63 D* A journalist asks one of your ushers what happened to the man who collapsed and what illness he had. What should the usher have been taught to do?
+A Say that there is no comment, and ask the journalist to leave the Church's premises
+B Tell what the usher saw with their own eyes, and leave out whatever was only heard
+C Explain the illness in general words, so that the Church's food is not blamed for it
+D Ask for a name and number, and pass them on to the person who speaks for the Church
+
+64 A* A child was burnt at your event because a rope that stood on the list had been left in the store. The head of cooking asks you not to write it down. What do you do?
+A Write it down, beginning with your own part, and bring it to the Pastor the same hour
+B Leave it out of the log, but tell the Pastor about it by mouth when the child is well
+C Write it down, and let the head of cooking explain to the parents why it was forgotten
+D Leave it out for her sake, and make sure that the rope is there at the next event
+
+@group: Handout 29
+@scenarios: 2
+@take: 6
+
+65 D In the handout's reading of Mark 2:22, what is the new wine?
+A The songs and instruments which younger people bring into a Church
+B The plans for a new year which the leaders have prayed over together
+C The workers who have joined a department since the last yearly review
+D Christ Himself, and with Him the gospel and the kingdom of God
+
+66 A What is lost when new wine is put into an old skin?
+A Both of them, the wine and the skin
+B Only the skin, for the wine is caught
+C Only the wine, for the skin is mended
+D Neither of them, if done slowly
+
+67 C Who or what are the branches in John 15?
+A The departments of a Church, which its leaders have to cut back
+B The good works of a believer, of which the best ones are to be kept
+C People who are in Christ, and never the programmes of a Church
+D The leaders of a Church, whom its members are to test by their fruit
+
+68 D Why did Hezekiah break the brasen serpent in pieces?
+A The people had forgotten who had made it and why it stood upon a pole
+B The brass was needed for the doors of the temple, which were being mended
+C The prophets had told him that Moses had made it without asking the LORD
+D The people were burning incense to what God had once given them as a help
+
+69 D What does the dresser of the vineyard ask for in the parable of the fig tree?
+A Three years more, in which the tree will be left to grow in peace
+B A better place in the vineyard, in which the tree will have more sun
+C A second tree beside the first, in which the owner may find his fruit
+D One year more, in which he will dig about the tree and dung it
+
+70 D Which of these was NOT to have a strip of paper on the wall in the sample?
+A The visits to the ward of the hospital
+B The workers' meeting in every quarter
+C The holiday week for the children in August
+D The preaching and the Lord's Supper
+
+71 D What does the handout advise when a work has just been brought to an end?
+A Fill the gap within a week, so that no worker loses the habit
+B Tell people that it is only resting, so that nobody is grieved
+C Move the workers at once to the department that has the fewest
+D Leave the gap open for a time, and see what is really missed
+
+72 B What question is asked at the end of every monthly meeting, to make a good thing better?
+A "Which of us has done the least in this month?"
+B "What one thing can we do better by next month?"
+C "How many more people can we bring next month?"
+D "What does the Church next to ours do better?"
+
+73 B True or false: A meeting to which few people come should be brought to an end.
+A True
+B False
+
+74 A True or false: When a work comes to an end, its keys, its money and its records go back through the Church's office.
+A True
+B False
+
+75 C* You have seen that a visiting work which Mother Adaku has carried for ten years has lost its reason. Your Pastor asks you to speak with her. How do you begin?
+A You send for her, and show her how few are left
+B You write to her, and thank her for ten years of service
+C You go to her, and ask how it began and what it was for
+D You tell her team first, and ask them how she will take it
+
+76 D* A Saturday fellowship in a market is to end. One trader believed there and has never belonged anywhere else. What has to happen before the last day?
+A A notice is put up in the market which gives the hours of the Sunday services
+B The trader is asked to keep the fellowship going with whoever still wishes to come
+C The trader is given the numbers of three cell leaders and may choose one of them
+D Someone goes with the trader to a cell nearby, until there is a place for them there
+
+77 A* At the wall, a head says about another department's work, "That could go." You are leading the afternoon. What do you do?
+A You let the one who carries the work speak first, and then put the five questions
+B You ask all the heads to raise a hand, and hang the strip where most of them wish
+C You take the strip down for today, and speak with the two heads when the others leave
+D You hang the strip under "Bring to an end", since an outsider often sees more clearly
+
+78 B* A worker of nineteen sends you an idea for the youth camp in a long voice note. It is good, but this is not the time for it. What do you do?
+A Say nothing for now, and bring the idea out again when the time for it has come
+B Answer within seven days: not yet, for this reason, and when to ask you again
+C Answer that it is a wonderful idea, and that you will surely think about it some day
+D Pass it on to the camp's planners as it is, and let them decide whether to answer
+
+79 C* Two departments visit the same prison on different days and do much the same there. Your Pastor wants the two joined. What belongs to a good joining?
+A The two heads lead it side by side, so that no one feels passed over
+B The larger side takes it over, and the smaller is given other work
+C One person leads the joined work, and one good habit of each side is kept
+D The two go on as before, and send in one report between them
+
+80 C* You have been head of a department for three weeks. Its weekly meeting seems dull to you, though it harms nobody and people are glad of it. What is wise?
+A Change the order of it at once, for a new head is listened to best in the first weeks
+B Ask the youngest worker to lead it from now on, and tell the older ones afterwards
+C Wait three months before you change it, and ask yourself first whether you are only bored
+D Stop it for a quarter, and see whether anyone comes to ask you why it is not held

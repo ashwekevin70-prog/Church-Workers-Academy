@@ -1,0 +1,544 @@
+# CHL 226 quiz bank, from the Google Doc "CWA CHL 226 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 30
+@scenarios: 2
+@take: 6
+
+1 A In Exodus 18:26, what did Moses have to bear once the rulers of tens and fifties had been appointed?
+A Small matters were settled without him, perhaps otherwise than he would have done it
+B The people stopped coming to him for teaching and looked to the rulers for the law
+C The rulers of tens were older than he was and were slow to accept what he had said
+D The hard causes were settled by the rulers of thousands before he had heard of them
+
+2 B According to Deuteronomy 1:16-18, which three things did Moses give the judges when he sent them out?
+A A title, a share of the offerings, and a tent near the door of the tabernacle
+B A charge, a measure for judging, and a road upward for what was too hard
+C A staff, a written list of the families, and a day in the week to rest
+D A helper, a portion of the land, and the right to choose those who came after
+
+3 D Who read the Area Letter aloud to the three heads in week 106, and why does this matter?
+A Mr. Gado, so that it is entered in the calendar of the Church
+B Ebun, so that the heads grow used to hearing her voice in front
+C Kande, so that the two others accept her as the new head at once
+D The Pastor, so that no head has to ask by what right she asks
+
+4 C In the handout, whose "key" is it when Kande decides who walks with whom on a Saturday?
+A The area leader's, since the pairs belong to three departments at the same time
+B The Pastor's, since the workers stand before the whole road in the Church's name
+C The head's, and Ebun need not say that she would have done it in another way
+D The head's, once the area leader has looked through the list on the Friday before
+
+5 A What does the handout point out about the company whom Jesus ordained in Mark 3:13-19?
+A They would hardly have chosen each other, and He made them one table
+B They had all known each other as fishermen before He called them to come
+C They were called one by one, so that each had Him to himself
+D They were chosen by the people first, and He confirmed them afterwards
+
+6 A What was the Lord's first answer when the apostles had told Him all things (Mark 6:30-31)?
+A He called them apart into a desert place, to rest a while
+B He asked each of them what they would do otherwise next time
+C He sent them out again at once, because the people were many
+D He told them which of the reports had pleased Him most
+
+7 A What did Timi show Ebun at the gate after the first meeting of the four?
+A That she had spoken for forty-one of the fifty-five minutes
+B That two of the three heads had written nothing down all evening
+C That the meeting had begun eleven minutes later than was agreed
+D That nine questions had been asked and only four of them answered
+
+8 D How many things does the handout advise an area leader to build in each head during one quarter?
+A Three, one for prayer, one for planning and one for people
+B As many as the area leader has noticed, in the order of their importance
+C One, chosen by the area leader and told to the head at the end of the quarter
+D One, chosen together with the head, which helps the people under them most
+
+9 C What does the Greek word parathou, "commit", in 2 Timothy 2:2 bring out?
+A Something is explained until it can be repeated
+B Something heavy is laid on another because one is too tired
+C Something precious is handed to another for safe keeping
+D Something is lent to another and asked for again at the end
+
+10 A What has to happen before a head, or anyone else, is corrected a second time?
+A The Pastor is told of it
+B The team is asked about it
+C The head is rested for a month
+D The other heads are told of it
+
+11 A True or false: Under the Area Letter each of the three heads may speak with the Pastor at any time and does not need Ebun's leave for it.
+A True
+B False
+
+12 A True or false: When a worker complains about the head, the area leader listens and hears the head's side too before forming an opinion, unless it concerns harm, money or somebody's body, which goes to the Pastor at once.
+A True
+B False
+
+13 C* You handed the ushers to a new head two weeks ago. Before the harvest service six ushers come to you one after the other and ask where they are to stand. You know every answer. What do you do?
+A Answer quickly this once, since the service is near, and tell the head later
+B Tell them that you have nothing more to do with the ushers, and turn away
+C Walk across with each of them to the new head, and let the head give the answer
+D Answer all six, and ask the new head to stand beside you and listen to how it is done
+
+14 A* At the youth camp's planning evening the new head of catering orders the meals in another sequence than you always did. It will work, but you find your own way better. What do you do as area leader?
+A Leave it as it is, and ask at the next one-to-one what they would do the same way again
+B Explain your way before the team, so that all of them can compare the two ways
+C Change it quietly in the plan that evening, so that the head is not put to shame
+D Ask the Pastor to decide between the two ways before the food is bought
+
+15 A* You visit the children's department. A helper is about to take two children to the road alone to buy water, against the Church's rule, and the head is at the other end of the building. What do you do?
+A Step in at once yourself, and speak with the head in private afterwards
+B Note it on your sheet, and raise it at the next one-to-one
+C Go and look for the head, since a visitor never speaks to the workers
+D Let it pass, as a new head has to be free to make their own mistakes
+
+16 B* Two heads have both promised their people the same Saturday, one for a choir's concert and one for painting the hall. Each of them comes to you alone to explain. What is your next step?
+A Hear each of them alone once more, and then send both of them your decision in writing
+B Bring both into one room on the same day, and let each state what the other needs
+C Give the day to the one who told their people first, and ask the other to understand it
+D Take it to the Pastor straight away, because a date has been promised to the workers
+
+17 D* You are set over a head who is twenty years older than you and has been in the Church from its beginning. Something in the store has to be put right. How do you go about it?
+A Ask somebody of their own age to tell them, so that no honour is hurt by your words
+B Send for them and show them the Area Letter, so that they see who leads the area now
+C Put it on the agenda of the next meeting, so that it is not aimed at them alone
+D Go to them, ask what they have seen in this work, and then say what has to be said
+
+18 C* In your first one-to-one a head says, "Can I tell you something, and you promise that nobody will ever hear of it?" What do you answer?
+A "You have my word. Whatever is said between the two of us in this room will stay here for as long as I live."
+B "Then please don't tell me. An area leader must be able to pass on everything to the other heads at the table."
+C "I'll keep it to myself, unless somebody is in danger or it must go to our Pastor, and then I'll tell you first."
+D "Tell me, and I'll decide afterwards whether it's serious, so there's no need to speak about that just now."
+
+@group: Handout 31
+@scenarios: 2
+@take: 6
+
+19 B What did Oche find out at the gate after Ebun's first briefing of thirty-five minutes?
+A Five workers had left before the end because of the heat
+B Five workers gave five different answers to when they come
+C Five workers wanted the old service times to be kept as they were
+D Five workers knew the new hours, but nobody knew the reason
+
+20 A When, according to the handout, has a message arrived?
+A When the people can say it back, and when they do it
+B When it has gone to every group by telephone
+C When all have clapped and no one has a question
+D When it has been read from the front three times
+
+21 D What did the thirteen named in Nehemiah 8:7 and the Levites do while the people stood in their place?
+A They stood at the gates and counted those who came in late to hear
+B They stood on the pulpit and read in turn until Ezra had rested
+C They wrote down the words and carried them to the other cities
+D They were among the people and caused them to understand the law
+
+22 B Which of these belongs to the "order" of Nehemiah 8 as the handout opens it?
+A The people are sent home in silence, so that each of them may think about what was read
+B The people are sent home with a next step, which includes those for whom nothing is prepared
+C The people are divided by their tribes beforehand, so that no one hears it with strangers
+D The heads are told on the second day, when all the people have already gone home again
+
+23 B How did Israel know by the two silver trumpets that only the heads were being called (Numbers 10:4)?
+A Both trumpets were blown twice
+B Only one of the two trumpets was blown
+C An alarm was blown at the east side
+D The trumpets were blown at evening
+
+24 C Why did the apostles send Judas and Silas along with the letter, as the handout explains it?
+A The letter was for the leaders only, and the two men were to tell the people
+B The letter was not finished, and the two men knew how the rest of it would run
+C The letter keeps the words the same, and living mouths can answer questions
+D The letter was in a strange language, and the two men had to put it into another
+
+25 A How does the handout say a good "one sentence" is built?
+A Somebody does something, at a place, by a time
+B Somebody gives the reason, and then the blessing
+C A verse comes first, and then a word of thanks
+D A question is put, and everyone answers it alone
+
+26 D Who announces a change in the worship of the whole Church to the members?
+A The project's coordinator, since nobody else knows all the details
+B Each head in turn, so that the members hear it from nine mouths
+C The one who speaks best, whoever has or has not been asked to do it
+D The Pastor, or somebody to whom he has said that they may do it
+
+27 C What do good minutes record, according to the handout?
+A What each person said, in order, so that no one can deny it later
+B What was prayed, what was read, and who came late to the meeting
+C What was decided, who does it and by when, and what is still open
+D What was discussed, who was for it and who was against the decision
+
+28 B Which five lines make up the half page to the Pastor?
+A Who was present, what was said, who was against it, what was spent, and when we meet again
+B Where we are, what has changed, what worries me, what I need and by when, what comes next
+C What went well, whom we thank, what we prayed, whom we met, and what the members say of it
+D What was planned, what it cost, who has failed, what others think, and what I would advise
+
+29 A True or false: In the announcement, the telephone message and the board at the gate the day and the hours should be word for word the same.
+A True
+B False
+
+30 B True or false: When two people have been in sharp disagreement at a leaders' meeting, the minutes should name them and set down what each of them said.
+A True
+B False
+
+31 A* You are to brief ninety workers on a change in the order of a convention. You have one evening for it, and one more evening free in the same week. How do you use the two?
+A First the heads with all their questions, then the workers: short from the front, and long in the groups
+B Both evenings with all ninety, so that they hear the whole of it twice from you in the same words
+C First the workers, so that nobody feels passed over, and then the heads, to hear what was unclear
+D One evening with the workers, and the second kept free for those who could not come on the first
+
+32 C* You have written the announcement of a new midweek evening for your Pastor to read. Which ending serves the members best?
+A "As you all know, we have often spoken about this."
+B "And those who always come late will please take note."
+C "If this is hard for you, tell your cell leader or me."
+D "The details may be discussed in the telephone groups."
+
+33 B* In your area meeting one cell leader has talked for eight minutes, and another has not said a word, though the matter concerns that leader's own street. What do you do?
+A Let the first finish, and ask the second after the meeting why nothing was said all evening
+B Take up one point from the first by name, and give the second something definite to answer
+C Remind them all that everybody has the same right to speak, and go on to the next point
+D Ask the first to be silent from now on, and take the vote before the second has to speak
+
+34 A* On the day before your update is due you discover that one of the ten teams which you had marked as informed has heard nothing of the new store rules. What do you write?
+A That one team has not been told, that you had ticked it, and when you will have gone to it
+B That the teams have on the whole been informed, and that the rest will follow very soon
+C That one head has failed to pass it on, and that you would like the Pastor to speak to them
+D Nothing about it, since it will be put right tomorrow and would only cause him needless worry
+
+35 D* A head assures you, "I've told all my people." You would like to know whether the message has really arrived. Which question helps most?
+A "Are you quite sure that you told every one of them?"
+B "Did you tell it to them just as I told you?"
+C "Who was not listening while you spoke?"
+D "What did they want to know when you told them?"
+
+36 A* On Saturday a photograph goes round with the words, "They're closing the evening class." This is false; only the room is changing, and the Pastor means to announce it on Sunday. What do you do first?
+A Tell the Pastor, so that one true line goes out tonight on the official channel
+B Write to every group yourself and explain the whole plan before it is Sunday
+C Find out who took the photograph, and have it taken down before anything else
+D Wait until Sunday, since a rumour dies by itself when nobody pays attention to it
+
+@group: Handout 32
+@scenarios: 2
+@take: 6
+
+37 C What kind of question does Samuel put to Israel at Gilgal when he hands over his office?
+A A question about his preaching, and whether his words had been clear to everybody
+B A question about the new king, and whether the tribes were truly pleased with him
+C A question about things which people can count and remember, such as an ox or an ass
+D A question about the years to come, and whether they would still ask his counsel
+
+38 C How often do the words "he will take" come back in 1 Samuel 8:11-17?
+A Two times
+B Three times
+C Six times
+D Ten times
+
+39 D According to the handout, whose eyes does a gift blind in Exodus 23:8?
+A The eyes of people who are greedy by habit
+B The eyes of people who have never been taught
+C The eyes of people who give the gift in secret
+D The eyes of people who otherwise see well
+
+40 C How does the handout read Proverbs 18:16, which says that a man's gift makes room for him?
+A It commands suppliers to honour a leader before the prices are opened
+B It promises that every generous giver will in the end become a leader
+C It describes how things go in the world, and gives nobody leave to do it
+D It speaks only of spiritual gifts, and so has nothing to do with money
+
+41 D Which are the three questions by which a leader tells one kind of gift from another?
+A What did it cost? Can the giver afford it? Will my family really have a use for it?
+B Is it old or new? Is it wrapped or open? Was it brought by the giver or by a boy?
+C Did I ask for it? Have I prayed about it? Has any other leader received the same?
+D What is coming? Would it have come to my neighbour? Could I tell it in the meeting?
+
+42 D What new point does the handout add about leaving the room when a leader of leaders has an interest?
+A Everybody who remains must first promise to keep the matter from the Pastor
+B The leader must wait outside the door, so that questions can be put to them
+C The heads who remain must choose the firm which the leader would have chosen
+D Somebody must be among those who remain who does not depend on that leader
+
+43 B What does the handout notice about the servants of the former governors in Nehemiah 5:15?
+A A leader should have no helpers, because helpers always misuse their place
+B A leader answers also for the way in which others act in that leader's name
+C A leader may leave the money to servants, as long as he himself takes none
+D A leader should pay his helpers more, so that they are not tempted to take
+
+44 C What is the rule about somebody who has once taken Church money?
+A They may handle money again after one year, if two heads will speak for them
+B They may handle small sums again, as long as a second person counts with them
+C They may be restored and serve elsewhere, but never with Church money again
+D They may never serve in any place in the Church again, even if they are sorry
+
+45 C What did Ahimaaz do when David asked him about Absalom?
+A He told the king at once that his son was dead, and then begged his pardon
+B He said that Joab had forbidden him to speak and that he would rather wait
+C He became unclear about the one painful thing, although he had been told it
+D He asked the king to send somebody else to the battlefield to find it out
+
+46 B Whom should a leader choose to put the seven questions to them?
+A One of their own heads, because nobody else sees their work from so close by
+B Somebody mature who does not need anything from them and is not afraid of them
+C Their husband or wife, because nobody else would be told the truth about them
+D A good friend from another town, who will never see them at their daily work
+
+47 B True or false: To have a conflict of interest is in itself a sin, and a leader with a family and a job should therefore not lead several departments.
+A True
+B False
+
+48 A True or false: A half-true report, each word of which can be defended, is untrue if it leaves the Pastor believing something that is not so.
+A True
+B False
+
+49 A* You will have a say in who prints for the Church this year. Three days before the prices are opened, one of the printers sends a new kettle to your house. What do you do?
+A Return it that day with a kind note, and have it written in the gift book
+B Keep it unopened until the prices are known, and then decide about it
+C Keep it, but tell the other two printers so that they may do the same
+D Return it that day, and take his name off the list of those who may offer
+
+50 D* A widow who sells oranges puts four into your hand as you leave her yard, and she will not take money. Nothing is being decided about her. What is the best answer?
+A Hand them back, and explain the gift book to her
+B Take them to the finance office to be written down
+C Receive them, and send her twice their price tomorrow
+D Receive them, thank her by name, and eat them
+
+51 D* You find out that the electrician in your media team has repaired the wiring in your own house on three Saturdays. You never spoke of payment, and he never mentioned it. What do you say first?
+A "You could have said no to me at any time, and I'd have understood it well."
+B "I hope you know how much good this will do you when I write about the team."
+C "I meant it well, and I've had so much to carry this year, as you've seen."
+D "I asked you for this, and I didn't think what it's like to be asked by me."
+
+52 A* On Monday you reported that all nine cells had been visited. On Wednesday you learn that two have not. Your Pastor has already told the board. What do you do?
+A Go to him that day, say what is untrue, what has been done since, and what you need
+B Visit the two cells by Sunday, so that the report has become true before he asks
+C Send the head concerned to him, since the visits were that head's work and not yours
+D Put the right figure into next month's report, with a line on why the two were missed
+
+53 B* Your own brother's firm offers chairs for the harvest thanksgiving, which one of your heads is arranging. You have told everybody that he is your brother. What else is needed?
+A You look through the prices beforehand, so that that head makes no mistake with them
+B You stay out of it, and somebody who does not report to you decides with that head
+C You ask that head privately to choose another firm, so that nobody can talk about it
+D You stay in the room but say nothing, so that everybody can see that you are neutral
+
+54 A* A wealthy member offers your area a generator and adds that he would like to sit in your planning meetings from now on. What do you do?
+A Thank him, accept nothing yourself, and take both the offer and the wish to the Pastor
+B Accept it gladly, and let him sit in the meetings for as long as the generator is running
+C Refuse it at once in front of others, so that he learns that the Church can't be bought
+D Accept the generator now, and tell him after some weeks that the meetings are for heads
+
+@group: Handout 33
+@scenarios: 2
+@take: 6
+
+55 D In the week in which Ebun counted, what did she find out about her own praying?
+A She had prayed every morning, but only for her own family
+B She had prayed alone eleven times, and never with others
+C She had prayed in the chair daily, but always too briefly
+D She had prayed eleven times before others, and not once alone
+
+56 A What does Psalm 127:1-2 set itself against, according to the handout?
+A Labour that lives on worry, as if we ourselves were carrying the house
+B Labour that begins early, since God's people ought to rest in the morning
+C Labour that follows a plan, because God builds without the help of builders
+D Labour that is done at night, because no watchman is needed in God's city
+
+57 C With what does Nehemiah's prayer in chapter 1 begin, before he asks for anything?
+A With the names of the enemies who had broken down the wall
+B With a promise to God of what he will give if he is heard
+C With who God is, and with the sin in which he includes himself
+D With the plan of the wall, and with the timber that it needs
+
+58 B What stands directly before and after the fast at the river Ahava in Ezra 8?
+A A letter to the king before it, and the arrival of a band of horsemen after it
+B The search for missing Levites before it, and the weighing of silver after it
+C A quarrel among the priests before it, and the choosing of a new leader after it
+D The crossing of the river before it, and the building of an altar on the bank after it
+
+59 D Nehemiah took the king's horsemen, and Ezra did not ask for them. What does the handout conclude?
+A That Ezra had the greater faith, and that leaders today should do as he did
+B That Nehemiah had prayed too little, and that he was therefore in need of men
+C That the road had become more dangerous, and that God no longer guarded it
+D That neither is a law, and that nobody should refuse protection in God's name
+
+60 B What came to light when four leaders prayed over the line "Return, Friday"?
+A That nobody had written down when the two buses would come back
+B That nobody would be with the young people on the Monday after
+C That nobody had asked the parents to fetch their children at the gate
+D That nobody had thought of a meal for the evening of the return
+
+61 B Who calls a fast for the whole Church?
+A The head whose project is most in need of it
+B The Pastor, who watches over the Church
+C The prayer group, when most of them agree to it
+D The area leader, after speaking with the heads
+
+62 B What do the Greek words in Paul's letters and in Acts show about the ways in which he was stopped?
+A A special word is kept for Satan, so that one can always recognise his hand in a text
+B The same words are used, whether it was Satan, the Spirit or the work that stopped him
+C The words became milder as Paul grew older and had learned to be patient with delays
+D The words speak only of bad roads and weather, and never of anything that is spiritual
+
+63 B How did Nehemiah know that Shemaiah's word had not been sent by God?
+A It was spoken in a house, and a true word from God is always spoken in the open
+B It would have led him to hide in fear, and to do what God's law did not allow him
+C It came from a man with whom he had quarrelled before the work on the wall began
+D It did not name a day or an hour, and so there was no way in which to put it to the test
+
+64 A What does Luke 5:15-16 tell us about the Lord Jesus at the time when His fame was growing?
+A He withdrew into the wilderness and prayed, though many had come to be healed
+B He stayed with the multitudes day and night until each of the sick was healed
+C He sent the twelve into the wilderness to pray, while He healed the people
+D He prayed aloud before the multitudes, so that they might learn from Him
+
+65 A True or false: A leader should not ask people afterwards whether they fasted on a day which the Pastor had called.
+A True
+B False
+
+66 A True or false: In the handout, the right answer to an obstacle may sometimes be that we do not know where it comes from, and that we do the next right thing.
+A True
+B False
+
+67 D* Your team has fasted for a journey to a convention. In the morning the mechanic finds that the brakes are not safe. One head says that waiting would be unbelief. What do you do?
+A Travel slowly and keep praying on the way, since the team has already fasted
+B Let each person decide freely whether they have enough faith to get into the bus
+C Travel at once, but leave the children at home, since they have not fasted
+D Wait until they're mended, and say that God may be answering us through the mechanic
+
+68 B* A member of your prayer group says that in prayer she saw who is causing the trouble in your project, and that she has told two others. What is your first step?
+A Ask her to pray for three more days, and to come back if she sees the same face again
+B Tell her that it must not go further, have her stop it with the two, and tell the Pastor
+C Invite the accused person to the prayer group, so that the matter can be put to her there
+D Keep the name to yourself, and quietly take that person off the project for the time being
+
+69 D* The owner of the field for your youth day withdraws his permission a week before. Your team wants to begin to pray against the enemy at once. What do you suggest first?
+A That the team fasts until the owner has been made to change his mind
+B That the whole Church is told that the youth day is under an attack
+C That another field is hired, and that nobody speaks with him again
+D That somebody goes to the owner and asks him kindly for his reason
+
+70 D* You are passing on your Pastor's call to a day of prayer and fasting to the heads and workers of your area. What belongs in your words?
+A That those who do not fast should tell their head the reason before the day begins
+B That those who are under eighteen should fast only until noon, and then eat lightly
+C That those who are on medicine should leave it off for the day, and trust God for it
+D That those who are ill, pregnant, nursing or on medicine ask a health worker first
+
+71 A* You notice that for weeks you have read Scripture only to prepare talks for other people. What does the handout advise you to do?
+A Read another part of Scripture besides, over which you will never speak to anyone
+B Give up all speaking until you have read through the whole of the Bible for yourself
+C Prepare your talks more thoroughly, since they will then feed you just as well as them
+D Read the same passage aloud to your heads first, and ask them what it says to them
+
+72 C* During a planning meeting somebody says, "God told me that we must change the date." The date was set by the Pastor. What do you answer?
+A "Thank you. If God has said so, then we'll change it now and tell our Pastor later."
+B "God doesn't speak about dates, so let's go back to what is on our list for tonight."
+C "Thank you. I'll take it to our Pastor tomorrow, and until then the date stands."
+D "Let's vote on it, and if most of us feel the same, then it must be from the Lord."
+
+@group: Handout 34
+@scenarios: 2
+@take: 6
+
+73 C Why does Paul wish to send Timothy to Philippi, according to Philippians 2:19?
+A So that Timothy may lead them in place of Paul from now on
+B So that the Philippians may send a gift back with Timothy
+C So that Paul may be comforted when he knows how they are
+D So that Timothy may learn how to speak before many people
+
+74 C What does the handout point out in the words "he hath served with me in the gospel" (Philippians 2:22)?
+A We expect "served me", and Paul writes that Timothy now leads him
+B Paul speaks of a son because Timothy had no work but to obey
+C We expect "served me", and Paul writes that both serve the gospel
+D Paul speaks of serving because Timothy had been paid for his work
+
+75 B In the Working Agreement of the sample, what is Ebun to do when she has heard nothing for seven days?
+A Take it as a yes, and tell her three heads to begin
+B Ask Mr. Gado to put the matter on top of the pile
+C Take it as a no, and put the page into the folder
+D Ask a member of the board to remind the Pastor of it
+
+76 D What does Nehemiah speak of first when the king asks why he is sad?
+A The timber which he needs for the gates and for the wall
+B The letters which the governors on the road must receive
+C The enemies of Jerusalem, who had written to the king
+D The place where his fathers are buried, which lies waste
+
+77 A Which question does the handout give for telling what is urgent from what only feels urgent?
+A Will anybody be harmed if this waits until Tuesday?
+B Will the owner be offended if this waits until Tuesday?
+C Will my heads be disappointed if they hear it on Tuesday?
+D Will another leader ask for the same thing before Tuesday?
+
+78 C What serious mistake did Ebun find in her page during the nineteen days?
+A The vision of the house had been written down in the wrong words
+B The owner had asked for the rent of two years and not of one year
+C The four people who could come every week were already visiting for Timi
+D The nine people who had offered themselves had never been asked at all
+
+79 B You want your Pastor's counsel, but the decision lies within what is yours. Which of the four sorts is this?
+A A proposal
+B A question
+C A warning
+D A report
+
+80 B What did Paul and Barnabas do on the road to Jerusalem, where a hard matter was waiting (Acts 15:3)?
+A They asked each of the churches to send a letter in their support
+B They told of the conversion of the Gentiles, and caused great joy
+C They kept silent about the journey, so that nobody would be troubled
+D They warned the brethren against those who had taught otherwise
+
+81 D What was Moses given to do in the same answer in which God refused him the land (Deuteronomy 3:28)?
+A To choose twelve men who would search out the land again
+B To write down the names of all who would go over Jordan
+C To build an altar upon Pisgah and to remain there alone
+D To charge Joshua, to encourage him and to strengthen him
+
+82 D What is wrong with letting five people "happen" to mention your plan to the Pastor in the same week?
+A He may forget which of them was the first to speak about the plan
+B The five may explain the plan less clearly than you would yourself
+C The five may afterwards want to have a part in leading the plan
+D He believes that he hears the people, and he hears you five times
+
+83 A True or false: When your Pastor has said no, you may ask one question so that you can carry the no rightly to your leaders.
+A True
+B False
+
+84 B True or false: An area leader should let the heads reach the Pastor only through the area leader.
+A True
+B False
+
+85 C* Your Pastor has refused your plan for a youth camp this year, and his reason may be told. Your three heads are waiting. What do you say?
+A "He doesn't want it this year. I tried everything, and I'm as sorry about it as you are."
+B "It's no for now. If enough of the parents ask him for it, he may look at it again."
+C "It's no for this year. This is his reason, and it's our decision now, mine as well."
+D "There's no answer yet. Let us keep praying, and prepare quietly in the meantime."
+
+86 C* You told the seller of a plot that your Church would probably buy it. Your Pastor now says no. How do you go to the seller?
+A You go in person, and say that your Pastor has sadly seen the matter differently
+B You let some weeks pass, since the seller will understand when no one comes back
+C You go in person, and say that you spoke too soon and that the mistake was yours
+D You ask the Church office to write that the plans of the Church have been revised
+
+87 D* Presenting a proposal for a second service, you are asked by your Pastor how many ushers would be free at seven. You have never counted. What do you answer?
+A "Enough of them, sir, if we ask them early."
+B "About thirty, sir. It may be a few more."
+C "That can be settled when you've said yes."
+D "I don't know, sir. I can tell you by Friday."
+
+88 C* A board member offers to get your office project approved, since the Pastor owes them a favour. What do you do?
+A You accept, as long as the board member tells the Pastor that you have agreed
+B You accept, since the Pastor can still say no to a member of his own board
+C You thank them and decline, and ask the office whether your page has been read
+D You decline, and ask the Pastor's wife to remind him of the page at home
+
+89 A* Your Pastor gives you a question which has weighed on him for a long time. You had hoped for something else. How do you begin?
+A You ask where the question comes from, and write only when he has finished
+B You tell him about your own plan first, so that it will not be forgotten
+C You thank him, and hand the question that same evening to your secretary
+D You write down each of his words from the start, so that nothing is lost
+
+90 B* At a thanksgiving your Pastor praises you for a new order at the gates. One of your heads had thought of it. What do you do?
+A You thank the head in private, and leave the Pastor's public word as it was spoken
+B You tell the Pastor the same day whose work it was, and ask him to say a word to them
+C You say nothing now, and mention it at the head's review at the end of the year
+D You explain to the head that the praise was meant for all who serve in your area
