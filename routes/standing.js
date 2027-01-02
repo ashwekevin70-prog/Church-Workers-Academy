@@ -86,13 +86,13 @@ export default function (r) {
     for (const a of admins()) notify(a, 'A video review is waiting', `${c.u.name} has recorded a video review of ${e.title}. Watch it, then accept it or ask for a new one.`, {text: 'Watch it', url: BASE + '/#reviewsadmin'});
     audit(c.u.id, 'review-upload', 'enr:' + e.id, String(size)); return {ok: true, review: reviewOut(reviewOf(e.id))};
   }, {raw: true});
-  // feedback in writing, in place of the video: any honest feedback is accepted, it does not need to be praise
+  // feedback in writing, in place of the video, as long as the student wishes: any honest feedback is accepted, it does not need to be praise
   r('POST', 'review/:id/text', 'any', c => {
     const e = ownEnr(c), pr = progressOf(e.id, e.program_id), old = reviewOf(e.id);
     if (!mayRecord(e, old)) bad(e.status === 'completed' ? 'You have already graduated from this programme' : 'Your programme is not active');
     if (!reviewOpen(pr.done, pr.total)) bad(`You can send your feedback once you have completed ${Math.ceil(pr.total / 2)} of your ${pr.total} courses`);
     if (old && old.status === 'accepted') bad('Your feedback has already been accepted');
-    const text = v(c.b.text, 6000), n = text.split(/\s+/).filter(Boolean).length; if (n < 60) bad(`Please write at least 60 words. You have written ${n}.`);
+    const text = v(c.b.text, 30000), n = text.split(/\s+/).filter(Boolean).length; if (n < 5) bad('Please write your feedback in your own words.');
     if (old && old.file) fs.unlink(path.join(DIR, path.basename(old.file)), () => {});
     run(`INSERT INTO video_reviews(enrollment_id,user_id,file,mime,size,consent,status,note,created,sends,text) VALUES(?,?,'','',0,?,'submitted','',CURRENT_TIMESTAMP,1,?)
       ON CONFLICT(enrollment_id) DO UPDATE SET sends=video_reviews.sends+1,published_at=NULL,file='',mime='',size=0,consent=excluded.consent,status='submitted',note='',created=CURRENT_TIMESTAMP,reviewed_at=NULL,reviewed_by=NULL,text=excluded.text`, e.id, c.u.id, c.b.consent === true || c.b.consent === '1' ? 1 : 0, text);
