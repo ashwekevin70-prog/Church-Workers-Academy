@@ -1,0 +1,592 @@
+# CHL 228 quiz bank, from the Google Doc "CWA CHL 228 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 40
+@scenarios: 1
+@take: 4
+
+1 C What is a seat, as the word is used in this course?
+A A task which has to be done on every Sunday
+B A title which the Church gives for long service
+C A place in which somebody answers for people
+D A right to speak when the leaders are meeting
+
+2 C In Matthew 9:35-10:1, what comes first after the Lord has said that the labourers are few?
+A He tells the disciples to go to the next town, and afterwards He teaches them to pray
+B He tells the disciples to count the crowd, and afterwards He divides it among the twelve
+C He tells the disciples to pray to the Lord of the harvest, and afterwards He sends them
+D He tells the disciples to choose seventy others, and afterwards He rests with the twelve
+
+3 B What does the sum of 78,600 from Exodus 18 and Exodus 12:37 show us?
+A How many leaders a Church must have today for every thousand of its members
+B How far the feeling of one tired leader can be from what the people really needed
+C How many judges Moses had already appointed before his father in law arrived
+D How greatly the people had sinned by bringing so many matters to one man
+
+4 A According to Numbers 11:16-17, how are the seventy to carry the burden of the people?
+A With Moses, out of the spirit which God takes from that which is upon him
+B After Moses, each of them leading the people in turn until the land is reached
+C Instead of Moses, so that he is free from the people and their complaints
+D Beside Moses, each of them with a direction of their own from the Lord
+
+5 A Which three questions does the Leadership Count put to every chair?
+A Who holds it and what else, will it soon be empty, and which needed chair is missing
+B Who wants it and why, has it been well filled, and which leader ought to be removed
+C Who gave it and when, is it honoured enough, and which chair deserves to be paid
+D Who started it and how, does it cost money, and which chair could be given up
+
+6 D In the sample, 47 seats are held by 38 people. What does the difference of nine tell us?
+A Nine seats have been empty since somebody left the Church last year
+B Nine people are being prepared and will soon be able to take a seat
+C Nine people hold a title although they do not answer for anybody
+D Nine seats are held by somebody who is already holding another one
+
+7 A In which order does the Pastor in the sample close the gaps?
+A First the doubled seats, then those that will soon be empty, then the new ones
+B First the new seats, then the doubled ones, then those that will soon be empty
+C First those that will soon be empty, then the new ones, then the doubled seats
+D First the seats of the heads, then those of the cells, then those of the teams
+
+8 A True or false: In the sample, fewer than half of the twenty-one units had somebody who could carry the unit for three months from tomorrow.
+A True
+B False
+
+9 B True or false: A count shows reliably whether the person in a seat is treating the people well.
+A True
+B False
+
+10 B* The signed plan has a new home for teenagers in it. The only person who could lead it already leads the ushers and a cell. The start is in six weeks. What do you propose to the Pastor?
+A That they begin with all three for a trial, and that you ask them after a few months how it is going
+B That one of the two seats is first taken from them with a date, or that the home waits
+C That they get two helpers for the home, and remain the one who is asked in all three places
+D That the home opens without a leader, so that somebody is moved by the need to step forward
+
+11 A* Your count shows that your Pastor himself holds eleven seats. How do you bring this to him?
+A Alone and with honour, showing him the count and offering to take one seat off him
+B Together with the heads, so that he sees how many of you are worried about his health
+C In writing, with the story of Jethro added, so that he can read it when he has time
+D Not at all, because a count of the leaders must never include the Pastor's own work
+
+12 C* A head of department who is not under you says, "Leave us out of the count. I need nobody." The Pastor has asked you to count the whole house. What do you do?
+A You ask two of his workers for the numbers, and tell the Pastor afterwards how you obtained them
+B You remind him that you come in the Pastor's name, and that he therefore has to answer every question
+C You ask for the seats only, and if he still refuses you note it without comment and tell the Pastor
+D You leave the department out of the sheet, and say nothing to the Pastor so that there is no quarrel
+
+13 A* You want to relieve a faithful woman who holds three seats. With which words do you begin?
+A "I thank God for you. I don't believe it's right of us to leave you sitting on three places."
+B "Some people have been saying that you can't manage it, and I wanted to warn you of it."
+C "You should learn to delegate. I have brought you a list of people who could help you."
+D "You look tired. Rest for a fortnight, and then you can go on with all three as before."
+
+14 C* During the evening of the count somebody mentions that a leader has hurt a child in the class. What happens now?
+A The seat is marked as soon to be empty, and the remark goes to the Pastor together with the half page at the end of the week
+B The group prays about it and agrees to silence, and one of you speaks with the leader alone before anybody else is told of it
+C The count stops, and it goes at once to the Pastor and the safeguarding lead, and where the law requires to the authorities
+D The count goes on, because the evening is only about seats, and whoever mentioned it is asked to take it to the head themselves
+
+@group: Handout 41
+@scenarios: 1
+@take: 4
+
+15 C Fifty-two names came back on the first side of the slips. What did Kalu find when he counted again?
+A That they were thirty-nine people, and that ten of the slips had been left empty
+B That they were fifty-two people, and that nobody had been written down more than once
+C That they were twenty-nine people, and that the same four filled twenty-three of the lines
+D That they were nineteen people, and that the heads had named nobody except themselves
+
+16 A Which question did the leaders answer on the back of the slip?
+A To whom do people go when something is wrong, though that person has no title?
+B Who has served in the unit for the longest time, though nobody has ever thanked them?
+C Who would like to become a leader, though nobody has asked them about it yet?
+D Whom could the unit give away to another unit without noticing the loss?
+
+17 B Why was David not in the room when Samuel came to the house of Jesse?
+A He was with Saul, and his father did not want the prophet to know about it
+B He was keeping the sheep, and it had not occurred to his father to call him
+C He was too young, and the law did not allow him to come to the sacrifice
+D He was afraid of Samuel, and his brothers had told him that he should hide
+
+18 D What does "well reported of" in Lystra and Iconium (Acts 16:2) teach us about looking for leaders?
+A That we choose people who have already led something in another town
+B That we let the people vote before the Pastor has thought about a name
+C That we invite only those of whom nobody has ever said anything critical
+D That we also ask about a person in a second place where people have known them
+
+19 D Which rule holds for everything that is written on the What We Have Seen page?
+A Nothing counts that the head has not felt
+B Nothing counts that is older than a month
+C Nothing counts that the person has not said
+D Nothing counts that nobody has seen
+
+20 D What were Ebun's two errors of the heart?
+A She put first somebody who was related to her, and did not name those who had hurt her
+B She put first somebody whom the Pastor liked, and did not name those who were too young
+C She put first somebody who had given much, and did not name those who could not read well
+D She put first somebody who was like her, and did not name somebody whom she needed
+
+21 A Why was Mariamu not put on the list, although she is known in every row of the Brickfields?
+A Because she has believed for a few months only and is not to be given an office yet
+B Because she is still busy with her fire and has no evening left for the training class
+C Because she speaks another language and could not follow what is taught in the class
+D Because she had told Ebun that she never wished to answer for other people in the Church
+
+22 A True or false: In this handout the invitation is to be trained, and it carries no promise of a place.
+A True
+B False
+
+23 A True or false: A leader who names their own son or daughter writes this beside the name, and somebody else looks at the person.
+A True
+B False
+
+24 D* A cell leader has proposed somebody from the choir. The Pastor would like to see them trained. What comes before you speak with the person?
+A You ask the choir members whether they would be able to manage without the person
+B You announce in the choir that somebody from among them is going to be trained
+C You let the cell leader invite the person, and tell the head of the choir afterwards
+D You speak with the head of the choir, and ask what they themselves have seen in the person
+
+25 B* During the evening over the names everything on a page is good, but you are uneasy about the person. What do you say?
+A "The Lord has shown me something about this person which I can't tell you."
+B "I have nothing that I've seen. Could we wait two weeks and look again?"
+C "I know something, but out of love for this person I would rather not say it."
+D "The page is good, so my feeling must be wrong. Let us invite the person now."
+
+26 D* Somebody whom you have invited to training says, "I don't read quickly." Which answer agrees with the way in which Hannatu was asked?
+A "That's a pity. Learn it first, and then we'll gladly ask you again next year."
+B "That's only an excuse. God has shown us that you are the one who should do it."
+C "That doesn't matter. Say yes today, and we'll surely find an easier place for you."
+D "We'll do most of it with the mouth. Take a week, and talk with those at home."
+
+27 A* A guest has prophesied before everybody that your assistant will be head of your department. How do you act?
+A You receive it with honour, take it to the Pastor to be weighed, and work on with her as before
+B You hand the department over to her in the same week, so that you do not stand in the way of God's word
+C You ask her never to speak of it, and look for another assistant before the matter can grow any larger
+D You explain to the department that such words are no longer given, and that only the page counts here
+
+28 C* A faithful worker has asked to lead, but twice they stayed away without sending word while people were waiting. What do you tell them?
+A You thank them, say that there is no place free at present, and hope that they notice it themselves
+B You thank them, name everything that they still have to improve, and ask them to come back in a year
+C You thank them, name this one thing, say who will help, and fix a day on which you will look again
+D You thank them, give them a small group straight away, and trust that the responsibility will change them
+
+@group: Handout 42
+@scenarios: 2
+@take: 5
+
+29 D In which setting does the Lord speak the words about being faithful in that which is least (Luke 16:10)?
+A After the feeding of a great crowd, when the disciples gather up the fragments
+B After the return of the seventy, when they tell Him how the spirits obeyed them
+C After a quarrel among the disciples about which of them should be the greatest
+D After the story of a steward who is called to give an account of his master's goods
+
+30 B What does the Greek word behind "proved" in 1 Timothy 3:10 show us about a gate?
+A People are weighed as grain is weighed, so that each may be given a mark
+B People are tested as metal is tested, by someone who hopes to find it good
+C People are trained as soldiers are trained, until they obey without asking
+D People are chosen as fruit is chosen, by what the eye can see on one day
+
+31 A In which order are the three things looked at, at every gate and in every unit?
+A Character first, then competence, then capacity
+B Competence first, then capacity, then character
+C Capacity first, then character, then competence
+D Competence first, then character, then capacity
+
+32 C What belongs in the middle column of the One Record?
+A A short judgement on the person, with a mark which shows their progress
+B What the person told their mentor, with the date of the meeting beside it
+C Something which the person did and somebody saw, with the week or the day
+D What the unit hopes the person will become, with the year in which it may be
+
+33 D Where does the step of assistant stand when it is compared with the five stages in How to Run a Local Church?
+A Before Member, as the time in which a visitor learns how the house is ordered and led
+B Between Department Head and Senior Leader, as the time in which a head is helped by others
+C After Senior Leader, as the time in which an older leader rests and gives counsel to all
+D Between Server and Team Leader, as the time in which somebody is proved beside a leader
+
+34 C Which of these may be shortened with the Pastor's word?
+A The safeguarding road, for those whom everybody in the Church has known for years
+B The conversation at home, for those who say that their family will surely agree
+C The training, in those things which somebody already knows from their daily work
+D The time in which character is seen, for those who bring a very good letter
+
+35 C What is the most common blockage which appears when the sheet is filled in for the first time?
+A There are many assistants, and hardly any workers who are still willing to do a task
+B There are many heads, and hardly any departments in which they could be placed
+C There are many workers, and hardly anybody who stands beside a leader as an assistant
+D There are many mentors, and hardly anybody who would like to be walked with
+
+36 A True or false: Each person on the One Record knows that the sheet exists and may see their own line.
+A True
+B False
+
+37 B True or false: In an emergency the step of assistant may be skipped, as long as the person is gifted and the unit is glad.
+A True
+B False
+
+38 D* You discover that three heads have each built their yearly plan on the same worker, and nobody has asked the worker. What do you do first?
+A You divide the worker's week fairly between the three units, and tell the heads which days are theirs
+B You give the worker to the head who asked first, and explain to the other two that they were late
+C You ask the three heads to settle it among themselves, and tell the worker what they have decided
+D You call the heads and the worker to one table, and ask the worker first what they would like
+
+39 C* A head agrees to give up his best assistant to another unit, and says aloud that it will cost him two visits a week. What does this handout advise?
+A Thank him in private, and ask him not to speak of the cost before the other heads
+B Praise him for his sacrifice, and remind him that God will surely send him somebody
+C Thank him before the other heads, and arrange help for those two visits for eight weeks
+D Ask him to keep the assistant for two visits a week until a new one has been found
+
+40 B* You must tell a faithful worker that the next step will not be taken this quarter. Which words fit this handout best?
+A "We've prayed about it and have no peace. Keep serving faithfully as you do, and the Lord will show us His time."
+B "We've seen this good thing. This one thing is missing. Here is a task, who helps you, and when we sit here again."
+C "You are one of our best people. There are several things missing, and your head will tell you some of them later."
+D "There are others who have waited longer than you. When they have been placed, we will surely come to your name."
+
+41 C* A woman who led sixty people in another Church has joined yours, and a cell has just lost its leader. What do you propose to the Pastor?
+A She takes the cell from next week, because her experience has already been proved by another Pastor in another town
+B She takes the cell as acting leader, and nobody mentions a last day so that she doesn't feel that she is being tested
+C She is welcomed, serves beside a leader for a season and is looked at then, while someone experienced covers the cell
+D She waits for two years without a task, so that nobody can say that leaders from elsewhere are preferred in this house
+
+42 B* You, the head and the mentor advised "not yet", and you told the Pastor your one concern. He has heard it, prayed, and appoints the young man. What do you do now?
+A You carry it in silence, and tell only the head and the mentor that it was against your advice
+B You carry it as your own decision, and propose somebody who will stand beside him for twelve weeks
+C You ask the Pastor again each week, until he sees that the three of you had looked more carefully
+D You write your concern on the young man's line, so that it can be seen later who had been right
+
+@group: Handout 43
+@scenarios: 1
+@take: 4
+
+43 A How did all Asia come to hear the Word while Paul stayed in one town (Acts 19:9-10)?
+A People who had heard it in Ephesus carried it home with them, as Epaphras did
+B Paul left the hall every month, and travelled round the province by himself
+C Tyrannus sent written copies of the lessons to every synagogue in the province
+D The crowds of the synagogue followed Paul into the hall, and it was soon too small
+
+44 C What did Mama Rifkatu's slip of paper after the trial evening show Timi?
+A Which of his twenty-four pages were true, and which were not
+B How many people had come, and how many had left before the end
+C How many minutes he had spoken, and how many minutes the others had
+D Which questions he had asked, and who had given the best answer
+
+45 B In which order do the four parts of the ninety minutes stand?
+A The Word, Report, Pray and take away, Practise
+B Report, the Word, Practise, Pray and take away
+C Practise, the Word, Report, Pray and take away
+D The Word, Practise, Pray and take away, Report
+
+46 D Where should a leader begin when choosing what goes into a class plan?
+A With the books and notes which the teachers of the house already have on the shelf
+B With the subjects which the largest Churches in the town are teaching this year
+C With what the learners have enjoyed most in earlier classes, and with whose teaching
+D With what these people will have to do within twelve weeks, and with whom
+
+47 D What marks a good assignment between two sessions?
+A It is a set of three tasks, from which every learner can do as many as they like
+B It is a written answer of one page, which the teacher can mark before the next class
+C It is a surprise for the head of the unit, who hears about it when it has been done
+D It is one small thing done with a real person, and it can be told in two minutes
+
+48 B What do the pairs not do when they lead the evening of a cell?
+A They do not pray with anyone, open a passage or ask after those who are missing
+B They do not decide anything for the cell, promise money or settle a quarrel
+C They do not greet the cell leader, sit among the people or begin on time
+D They do not laugh, tell a story from their own work or let somebody else speak
+
+49 A To which programme of the Academy does the table send heads and assistant heads of a department?
+A The Advanced Diploma in Ministry Practice
+B The Certificate in Ministry Operations
+C The Diploma in Strategic Ministry Leadership
+D The Certificate in Christian Leadership Foundations
+
+50 B True or false: Thirteen people finished the class in week 180, and by finishing it they became leaders of units.
+A True
+B False
+
+51 A True or false: If the same thing has to be corrected in a worker a second time, the Pastor is told first.
+A True
+B False
+
+52 A* A learned and much loved teacher speaks for seventy minutes instead of twenty-five, and the practice is lost. What do you do in the following week?
+A You thank him, ask what the people should be able to do, and make up the exercise next time
+B You take him off the plan without a word, and teach the remaining sessions yourself
+C You let him go on as he is, since people were moved, and drop the practice for good
+D You tell the class that he was too long, and ask them to bear with him next time
+
+53 D* In the Report after two by two, a learner begins to tell before all that a girl of thirteen has confided something about her uncle. What do you do?
+A You let him finish, so that all may learn from it, and then pray together with the whole class for the girl
+B You stop him kindly, and ask him to visit the girl again with his partner in order to find out more about it
+C You hear him alone after the class, and write it down so that the Pastor can read it at the next quarter's look
+D You stop him kindly, hear him alone at once, and go that same hour to the Pastor and the safeguarding lead
+
+54 B* A pair comes back ashamed: four people were there, and there was a long silence. What fits the way in which the Lord received the seventy?
+A You tell them about the best evening of the other pairs, so that they can see how it should be done
+B You hear them to the end, and remind them that their names are written in heaven all the same
+C You say that it was surely the fault of the cell, and that they need not think about it any more
+D You advise them to lead nothing for a year, and to go on listening until they feel quite ready
+
+55 B* A head asks you to help him to train three workers, one of whom reads very slowly. Which advice fits this handout?
+A Give the slow reader a separate class, so that the other two can go through the written pages more quickly
+B Say the passage and the task aloud, let them practise by mouth, and never make anybody read before others
+C Ask the slow reader to read aloud each time, since people only lose their fear by doing what they are afraid of
+D Wait with the slow reader until the next class, and begin now with the two who can take notes for the head
+
+56 A* Two people from your Church study the same programme, and one reads out his quiz answers to the other because she has little time. What do you tell them?
+A Talk about the handouts together, but each answers alone; and we'll take a duty from her so that she has time
+B Go on as you are, since both of you have read the handouts and it is a way of bearing one another's burdens
+C Stop meeting altogether, because students of the same programme should not talk about the handouts at all
+D Let her write the answers in her own words afterwards, and then nobody on the portal will have been misled
+
+@group: Handout 44
+@scenarios: 1
+@take: 4
+
+57 A Which three things does Exodus 33:11 show about Moses and Joshua?
+A Moses speaks with God, he goes back into the camp, and Joshua stays in the tent
+B Moses speaks with God, he names Joshua his heir, and Joshua stays at his side
+C Moses prays for the camp, he rests in the tent, and Joshua carries out his orders
+D Moses leaves the camp for good, he sends Joshua back, and Joshua calms the people
+
+58 B What is the Pastor's place in the mentoring of emerging leaders across the units?
+A He mentors the heads alone, and each head then chooses mentors without asking him
+B He is the first mentor of the house, and he pairs the other mentors, who are his hands
+C He hears about a mentor only when there is trouble, so that people may speak freely
+D He leaves the pairing to the coordinator, and he blesses all the pairs at the year's end
+
+59 A Which rule for pairing stands in the handout?
+A Where possible the mentor is not the person's own head, and nobody mentors more than three
+B The mentor is always the person's own head, so that the work and the counsel stay together
+C The mentor is chosen by the person alone, and the head is told when the time is over
+D The mentor should be of the same age, and a good mentor can take up to ten people at once
+
+60 A What does Elijah do when Elisha asks to take leave at home (1 Kings 19:20)?
+A He puts no chain on him, and lets him go back to the house
+B He reminds him of the mantle, and asks him to decide at once
+C He goes home with him, and explains the call to his parents
+D He takes the mantle back, and waits for him by the Jordan
+
+61 D How is a mentoring meeting of forty-five minutes divided?
+A Pray, teach, correct, give a task, report to the head
+B Report, the Word, practise in threes, pray and take away
+C Greet, read the record, count the faults, teach, bless, close
+D Arrive, look back, listen, one thing, the next step, pray
+
+62 D Which of these belongs on the Mentoring Page?
+A One weakness which the mentor has noticed, and a mark for the progress since last time
+B One thing which was confided, in a few words, so that the mentor can pray about it
+C One sentence on the person's home and health, so that the Pastor understands them better
+D One thing for which both gave thanks, and the next step in the person's own words
+
+63 A What is said to make a mentor's story about his own failure helpful?
+A It is short, it is healed, and it touches what the other person has just said
+B It is long enough to be exact, and it shows how well the mentor came out of it
+C It is still painful, so that the other person can carry some of it with him
+D It names those who were at fault, so that the other person learns to be careful
+
+64 A True or false: a mentor says in the first meeting that danger to a life, harm to a child and crime cannot stay between the two of them.
+A True
+B False
+
+65 B True or false: a mentor may appoint the person to an office once the twelve weeks are over and both agree that the person is ready.
+A True
+B False
+
+66 C* Somebody whom you mentor brings you a quarrel between two members of her team. You know both of them and could settle it with two telephone calls. What do you do first?
+A Ring both of them while she is listening, so that she learns from you how it is done well
+B Tell her that quarrels are not her affair, and ask her to send the two of them to their head
+C Hear the matter, ask what she saw and what she thinks she will do, and then wait in silence
+D Give her three possible answers, and ask her to choose the one which she likes best today
+
+67 B* A head of Youth said to a young leader who has been offered a place at a school in another town, "After everything we've put into you?" He sees that it was wrong. How does he put it right?
+A He waits for the next meeting of leaders, and says there that everybody is always free to go or to stay
+B He goes to her soon, names what he did, gives no excuse, and gives her back the freedom to go or stay
+C He writes her a kind message, and explains to her how hard the year has been for him and for the team
+D He asks her mentor to tell her that he is sorry, and that he will find somebody else for her circle
+
+68 C* You coordinate mentoring for three units. A head says, "You're mentoring him, so tell him that he's always late." What do you answer?
+A "Leave it with me. I'll tell him tonight, and I won't say that it comes from you."
+B "That isn't a matter for a mentor. He'll surely notice it himself as he grows."
+C "Tell him yourself this week. Afterwards I'll ask him how it was, and help him to hear it."
+D "Write down each time he's late, and I'll show him your list at our next meeting."
+
+69 B* A person whom you mentor begins to ring you before every decision, and says, "Only you understand me." What is the right way back?
+A Stop all meetings from that day on, and give them the reason in a letter after some weeks
+B Widen the circle, give back the decisions which are theirs, and tell the one who mentors you
+C Keep to the calls for now, because trust is growing, and mention it at the end of the year
+D Meet more often for a while, so that they learn from you how you would decide such things
+
+70 C* In the third month a young father whom you mentor asks you to lend him the school fees until the end of the month. What do you do?
+A You lend him half of it, and write the sum and the day on the Mentoring Page for both of you
+B You lend it to him this once, and ask him to tell nobody, so that he is not ashamed before others
+C You keep the line of the first meeting, and go with him to those who can help with the need
+D You refuse it, and end the mentoring, because somebody in debt is not ready to lead other people
+
+@group: Handout 45
+@scenarios: 2
+@take: 5
+
+71 B Where does the handout say that placing somebody should begin?
+A At the person: what are their gifts, and where could they be used
+B At the chair: who will come to this place, and what will they need
+C At the calendar: when is the work due, and who is free on that day
+D At the list: who has waited longest, and who would be hurt by a no
+
+72 C What does John Mark's road from Pamphylia to 2 Timothy 4:11 teach about placing?
+A A person who has once gone home should be given no second place until the old team agrees
+B The one who has known a person longest will always judge best where that person should serve
+C The same person can be wrong in one place and right in another, and nobody's file is closed
+D A sharp quarrel between two leaders is the usual way in which God doubles the work of a house
+
+73 B Which are the three possible endings on the Trial Sheet?
+A You are appointed; you are suspended; you are removed, and the unit will be told
+B We'll go on; a little longer; this isn't your place, and we'll find it together
+C You have passed; you have failed; you may try it once more in the coming year
+D The unit keeps you; the unit sends you back; the unit asks for somebody else
+
+74 C Which four questions are asked of everybody on trial, whatever the unit?
+A The gift, the money, the time, the results
+B The past, the plan, the numbers, the faults
+C The people, the work, the team, the walk
+D The home, the hours, the health, the offerings
+
+75 D What does Numbers 8:24-26 show about the Levites from the age of fifty?
+A They hand over the charge, and go home to their own fields and families
+B They take over the oversight, and command those who carry the boards
+C They keep on with the heavy service, as long as their strength allows it
+D They lay down the heavy service, and still minister with their brethren
+
+76 D What stands directly before and after "Lay hands suddenly on no man" in 1 Timothy 5?
+A A list of gifts for leaders before it, and words about how quickly the harvest needs more labourers after it
+B A rule about the age of widows before it, and words about how servants should honour their own masters after it
+C A warning about false teachers before it, and words about how the Church should pray for kings after it
+D A charge against partiality before it, and words about how time brings sins and good works to light after it
+
+77 D Who removes a leader, according to the handout?
+A The head of the unit, once two or three of the team have agreed to it
+B The coordinator, who informs the Pastor after the matter has been settled
+C The unit itself, which decides at the third look whether it still wants them
+D The Pastor alone, by the rules of the house; others bring him the facts
+
+78 A True or false: the unit is told openly, in the person's presence, that a new leader is serving on trial.
+A True
+B False
+
+79 A True or false: when a trial ends because the place does not suit the person, this is not treated as a fall.
+A True
+B False
+
+80 B* You had hoped that a gifted man would lead a new work, and the Pastor has chosen somebody else. He will hear of it soon. What do you do?
+A You wait until he asks, and then you tell him that the others at the table were against him
+B You go to him yourself at once, and tell him face to face who was chosen and the true reason
+C You say nothing about it, but promise him that the next place which falls free will be his
+D You ask the one who was chosen to tell him, so that the two of them can begin in friendship
+
+81 D* At his first look somebody on trial tells you, before you ask, that he promised a lift to five families and left two standing by the road, and that he has been to both. How do you lead on?
+A Remind him of his older mistakes, so that he sees the pattern, and shorten the trial by half
+B Tell him that it does not matter, since three families were helped, and go on to the next point
+C Take the lifts away from him, and give them to somebody else until the trial has come to its end
+D Value that he brought it himself, ask what he will change, and write down a limit for his promises
+
+82 C* A faithful worker on trial with a shift of eight does everything alone and sleeps badly. At the second look he says that he cannot lead a rota. The Pastor agrees to end the trial. What happens next?
+A His name is left off the next rota without a word, so that he is spared a painful moment before the others
+B He is asked to finish the twelve weeks all the same, since a sheet which has been signed has to be kept
+C His head thanks him truthfully before the eight, with him present, and you look with him for his right place
+D His head tells the eight, while he is absent, that he was not strong enough, so that they will understand it
+
+83 C* A cell leader of many years is worn out, and his wife is ill. Everybody knows it, and nobody has said it to him. You oversee the cells. What is the right step?
+A Write him a warm message that his assistant will lead from now on, and that he may come when he likes
+B Wait until he brings it up himself, because a leader of so many years would feel wounded by the question
+C Go to him with the Pastor, name the rest and its time, and say that the people and the honour remain his
+D Announce in the cell that he is resting, so that the thanks of the people make it easier for him to agree
+
+84 A* On the Friday before a commissioning you hear something grave about one of those who are to kneel. You do not know whether it is true. What do you do?
+A Go to the Pastor the same evening, and tell him what you heard, from whom, and what you do not know
+B Ring the person the same evening, and ask them to withdraw quietly so that nobody will be ashamed
+C Wait until the Sunday is over, and look into it in peace, since the guests have already been invited
+D Ask two or three other leaders what they have heard, and bring it to the Pastor if they all agree
+
+@group: Handout 46
+@scenarios: 2
+@take: 4
+
+85 D In which order does the handout name the four circles of a leader's loyalty?
+A God, the trainer who raised them, the Pastor over the house, and their own unit
+B The unit with its head, this Local Church, the Pastor over the house, and God
+C The Pastor over the house, the unit with its head, their family home, and God
+D God, the Pastor over the house, this Local Church, and the unit with its head
+
+86 A How does Paul answer those in Corinth who say, "I am of Paul"?
+A He asks whether Paul was crucified for them, and calls himself a servant
+B He thanks them for their faithfulness, and asks them to win the others too
+C He tells them that Apollos was the better teacher, and sends them to him
+D He asks the elders to put them out until the whole Church agrees again
+
+87 B What does Moses say when Joshua asks him to forbid Eldad and Medad?
+A He praises Joshua for guarding his honour, and sends him to stop the two
+B He asks whether Joshua envies for his sake, and wishes the Spirit on all
+C He tells Joshua to bring them to the tabernacle before they speak again
+D He asks the seventy to judge, since the two had stayed behind in the camp
+
+88 C What had David left undone before Absalom stood at the gate?
+A He had promised Absalom the throne, and then let him wait for two years without any answer
+B He had given the judges of the city too much work, and would not hear how they were paid
+C He was angry about a great wrong and did nothing, and would not see his son's face for two years
+D He had sent Absalom to the war with too few men, and did not thank him when he came home
+
+89 C According to the handout, what separates a faithful helper from one who steals hearts?
+A How warmly they greet people: a faithful helper keeps at a certain distance
+B How early they come to the gate: a faithful helper waits until people are sent
+C Where the heart is carried afterwards: to the one over the house, or kept
+D How many people like them: a faithful helper is known by only a few others
+
+90 B What does the life of King Joash ask of everybody who trains leaders?
+A Whether those we raise began too young, and should have waited longer
+B Whether those we raise are rooted in God, or are only held up by us
+C Whether those we raise have thanked us, and will look after our children
+D Whether those we raise know the history of the house and can tell it well
+
+91 A Which arrangement belongs to those that a house builds in, so that nobody owns anybody?
+A Each new leader reports to the head of their own unit, and not to the trainer
+B Each new leader sends the trainer a copy of every report, for as long as they serve
+C Each new leader keeps the same mentor for life, so that the pair can grow together
+D Each new leader is commissioned by the one who trained them, in front of the class
+
+92 A True or false: An honest disagreement, said with respect to the one who decides, is a part of loyalty.
+A True
+B False
+
+93 B True or false: Because the group "Ebun's Generals" was kindly meant, the handout advises trainers to leave such names and pictures as they are.
+A True
+B False
+
+94 D* A worker from another head's unit comes to you in the evening: "She doesn't understand me. You do." Nobody has been harmed. What do you do?
+A Ring the head at once, explain to her how this worker feels, and ask her to be gentler from now on
+B Tell the worker that one does not speak about a head, and that you will have to report the visit
+C Listen for as long as they need, agree that she is often hard, and keep the whole matter to yourself
+D Ask whether they have told her, help with a first sentence, and go along only as far as her door
+
+95 B* On two Sundays you see that four leaders who speak one language sit apart and fall silent when others come. What is your first step?
+A Gather the leaders who think as you do, and agree with them on how to stop the four in time
+B Pray, write down what you have seen with the days, and tell the Pastor early and briefly
+C Post a verse about unity in the leaders' group, so that the four will know that it is meant for them
+D Say nothing for a year, since people of one language will always sit together and it means no harm
+
+96 D* Your class has collected a large sum for you in secret, and some of them earn very little. They hand it over on the last evening. What do you do?
+A Accept it gladly, since a refusal would hurt them, and thank each giver in a private message
+B Give it back before everybody, and explain to the class how wrong it is to honour a person
+C Keep it for the next class, and tell the Pastor's wife about it when there is an opportunity
+D Thank them, say that it is too great to accept alone, and take it to the Pastor the next day
+
+97 B* A trainee tells you that she must leave for another Church, and has spoken with nobody else. Half of your youth work rests on her. What do you say?
+A "After two years of training, you owe us one more." Then you ask her parents to speak with her
+B "Thank you for telling me. Have you spoken with our Pastor?" Then you help her with honest questions
+C "Go quickly, before the others hear of it." Then you look for somebody to take her place
+D "I shall tell the Pastor that you've decided." Then you take her out of the leaders' group
+
+98 A* The Pastor asks you for the second whom you have trained for three years. He is needed in another work from next month. How do you answer?
+A Tell him openly what it will cost, ask for time if it is needed, and then carry his decision as yours
+B Tell him that the young man himself does not wish it, and hope that he will look for somebody else
+C Agree at once without a word, and tell your team afterwards how little the Pastor knows of the work
+D Ask the young man to refuse, since he will listen to you more readily than he listens to the Pastor
