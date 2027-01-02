@@ -1,0 +1,580 @@
+# EXL 414 quiz bank, from the Google Doc "CWA EXL 414 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 23
+@scenarios: 2
+@take: 4
+
+1 A What is the full thought of the word behind "vision" in Proverbs 29:18?
+A Something shown, a seeing that God gives to His servant
+B Something planned, a picture that leaders draw together
+C Something wished, a dream that a man follows for life
+D Something promised, a prize at the end of the long race
+
+2 A What shows in Acts 26:19 that Paul's vision was more than his own good idea?
+A He says that he was not disobedient to it
+B He says that he had carried it since he was a boy
+C He says that the others voted for it at once
+D He says that it had made him known everywhere
+
+3 B What comes in Habakkuk before "Write the vision, and make it plain"?
+A The prophet calls the elders and hears them out
+B The prophet stands on his watch and waits to see
+C The prophet fasts until the king has sent for him
+D The prophet reads the old visions to the people
+
+4 D Which are the four marks of a good vision sentence?
+A Bold, rhyming, modern, and pleasing to the young
+B Long, exact, complete, and checked by a lawyer
+C Holy, general, hopeful, and fit for any Church
+D Short, plain, specific, and pointing to action
+
+5 A What did David hand over to Solomon in 1 Chronicles 28, and how?
+A The pattern that he had by the Spirit, in writing
+B The gold that he had laid by, in a sealed chest
+C The command to build, in a dream and by night
+D The names of the builders, by word of mouth only
+
+6 C What did Isaac do with the wells of his father Abraham?
+A He left them stopped, and dug new wells in the south
+B He sold them to the Philistines, and moved away in peace
+C He dug them again, and gave them back their old names
+D He dug them again, and named each one after his own sons
+
+7 A According to the handout, a vision nearly always begins with something that hurts, something that one cannot walk past.
+A True
+B False
+
+8 B According to the handout, a new shepherd should take down the old plank in his first year, so that everybody can see who leads now.
+A True
+B False
+
+9 D* A well-known guest lays hands on you before everybody and says, "Within two years you will build a university here!" The next morning three members bring money for it. What do you do?
+A Open an account for it at once, since a word spoken before everybody has to be kept
+B Tell the people on Sunday that the guest was mistaken, and give him no more invitations
+C Ask the three members to decide, because God has moved their hearts before He moved yours
+D Write the word down, keep the envelopes closed, and take it through the six sieves
+
+10 A* Your Church's sentence says, "A tent for the cattle traders." The market moved away nineteen years ago, and there is a bus station now. What do you do first?
+A Ask the old ones what the founder saw in the traders, and go to the bus station with them at night
+B Hold on to the sentence just as it is, because nobody may touch what God once said to a founder
+C Let the media team write a new and modern sentence, and hang it up before the old ones can object
+D Look for the place to which the cattle market has moved, and move the whole Church there after it
+
+11 B* For some months something in you has been silent when you read the vision aloud. In January you are to preach on it again. What do you do?
+A Preach all the more loudly, so that your own heart is carried along
+B Go to the one who is over you this month and tell him exactly that
+C Put a new theme in its place, and explain nothing to the Church
+D Tell the Church in January that the vision was never from God
+
+12 D* Your youth leader has had shirts printed with a vision of his own on them. Nobody asked you, and they are very popular. What is the best beginning?
+A Forbid the shirts on Sunday from the front, so that all the other leaders are warned too
+B Say nothing about it, because what is popular with the young can't really do any harm
+C Have shirts with the Pastor's own sentence printed, and let the people choose between them
+D Ask him what God has shown him about the young, and how it carries the one sentence
+
+@group: Handout 24
+@scenarios: 1
+@take: 4
+
+13 D Why were the four children at the sixth landing stage left waiting?
+A The team had been told to go somewhere else
+B The river was too high for the small boat
+C The parents had asked the team not to come
+D The boat was full of chairs for a feast at home
+
+14 D Which four reasons are given for the leaking of a vision?
+A Poor preaching, little money, bad weather, strong rivals
+B Young leaders, long services, loud music, late meetings
+C Open sin, false teaching, old buildings, angry neighbours
+D New people, old ones who forget, urgent things, success
+
+15 C Where, according to the handout, does a house's real vision stand?
+A Over its door, in the words that visitors can read
+B In its songs, in what the people sing with feeling
+C In its diary, in what always has the right of way
+D In its hall, in the number of seats that are filled
+
+16 D Whose distress is it, when Nehemiah speaks to the people in Jerusalem?
+A "Yours", because they had let the wall lie there
+B "Theirs", because he did not know the people yet
+C "Mine", because God had given it to him alone
+D "Ours", although he had been living in a palace
+
+17 C In Deuteronomy 6, where are the words to be first, and where last?
+A First on the gates, and last in the heart of the child
+B First with the priests, and last with the strangers
+C First in the heart, and last on the posts and gates
+D First on the hand, and last in the house by evening
+
+18 D Where in the building of the wall does the sentence about decayed strength and much rubbish stand?
+A At the beginning, before the first stone had been laid
+B Near the end, when only the gates were still missing
+C After the end, when the people had gone back to their homes
+D In the middle, when half of the height had been reached
+
+19 A According to the handout, the Vision Sunday on Jetty Road was moved so that it comes before the budget is made.
+A True
+B False
+
+20 B According to the handout, the Pastor should write the sentence for each department himself, so that all of them are good.
+A True
+B False
+
+21 D* You find out that people at the far end have been waiting in vain for a team from your Church. They have no telephone. What do you do?
+A Mention it in the next meeting of the team, and hope that it doesn't happen again
+B Send a gift with the next boat, and a printed letter that explains the whole matter
+C Wait until the next planned visit, since by then the children will have forgotten it
+D Go there, ask for forgiveness by name, and make the promised day firm from now on
+
+22 C* A wealthy brother offers you a second boat tomorrow, if it goes first to the place where his cousin has a canteen. What do you answer?
+A "Gladly. Whoever pays for the boat may of course also say where it is to go first"
+B "Keep your boat. Whoever gives with a wish in his hand hasn't got a clean heart"
+C "Thank you. It'll go where the boat goes, in its turn, or else we'll gladly wait"
+D "Agreed, but please don't tell anybody in the Church about the matter of the cousin"
+
+23 D* It is May. Of eleven helpers six still come, the engine is broken, and the leader says that he is the only one who believes in it. What do you do?
+A Preach for three Sundays about people who begin and do not finish
+B End the work until January, because God has clearly closed the door
+C Read out the eleven names on Sunday, so that the five feel ashamed
+D Go along yourself next Saturday, and ask the five what lay in their way
+
+24 D* An elder says of the new vision, "Nobody asked me." You think back, and it is true. What do you do?
+A Tell him that a shepherd does not have to ask anyone
+B Warn the others about him before he can gather people
+C Explain to him that his work never was very important
+D Say that you are sorry, and ask him now what he sees
+
+@group: Handout 25
+@scenarios: 1
+@take: 4
+
+25 A What does a month's absence show, and what does it not show?
+A Whether the work goes on, but not whether the house does
+B Whether the people are loyal, but not whether they pray
+C Whether the money agrees, but not who has been counting
+D Whether the deputy preaches well, but not who likes him
+
+26 D What lay between the forty days of Exodus 32 and the crossing of the Jordan?
+A A new law, a stronger army, and a larger tabernacle
+B Punishment, silence, and a people that was all new
+C Peace with the neighbours, riches, and a crowned king
+D Writing, telling, and others who carried alongside
+
+27 A Which of the eight threads is the thinnest and tears first?
+A The reasons, why one does a thing in this way
+B The friends outside, who only know the founder
+C The name, by which people on the quay call a Church
+D The Yes, for which everybody in the house waits
+
+28 C What does one do with a thread, according to the handout?
+A Cut it off in one day, so that nobody can get used to it
+B Hide it from the others until a successor has been found
+C Lay a second hand on it, and then open one's fingers
+D Tie it to the board, so that no one person holds it again
+
+29 B What three things did Moses do with the law in Deuteronomy 31?
+A Sealed it, buried it, and told only Joshua of the place
+B Wrote it, handed it over, and fixed a time for its reading
+C Shortened it, sang it, and hung it up at the tent's door
+D Read it, explained it, and then left it to each tribe
+
+30 C What makes sheet V 8 of the Legacy File the most precious one?
+A It names the people of whom the next one must beware
+B It lists the founder's victories in their right order
+C It tells the next one honestly what is not finished
+D It gives the orders that hold for the next fifty years
+
+31 B According to the handout, what somebody has confided to the Pastor goes into the file, so that his successor can read it.
+A True
+B False
+
+32 A According to the handout, a custom whose reason is known can be kept better or changed without harm.
+A True
+B False
+
+33 C* You come home after a month. Everything has gone well, and the young people now meet on a day that you would not have chosen. What do you do on the first Sunday?
+A Move the meeting back at once, so that they know you are home again
+B Preach about obedience in absence, without naming the young people
+C Let your deputy lead to the end, and thank people by their names
+D Tell them that the Church would hardly have survived another month
+
+34 C* Your administrator has been there for fifteen years and knows everything. She says with a laugh, "If I ever drop, you'll all be standing in the dark." What do you do?
+A Laugh with her, because a person who is never ill won't be dropping in the near future
+B Look quickly for somebody new, before she can make the whole house depend on her even more
+C Say that it is your fault, and have somebody sit beside her to learn, while she stays
+D Ask her to write everything down alone at home, and to hand in the pages by the end of the month
+
+35 A* In the Church that you have taken over, men and women sit on separate sides. The old ones say that the founder laid it down, and nobody knows why. What do you do?
+A Look for the reason with the oldest, and do not decide it in the first year
+B Abolish it on the first Sunday, because there is no passage for it in the Bible
+C Preach that it is holy, because a founder will have had his reasons for it
+D Let the members vote on it, and then hold to whatever the larger half wants
+
+36 B* Long ago you promised a family by word of mouth that the new hall would be named after their father. Nobody else knows of it, and you will be handing over in a few years. What do you do?
+A Leave it to your successor, because the hall will only be finished in his time in any case
+B Clear it up now with the family and the board, in writing or by taking it back honestly
+C Say nothing at all, because a promise that nobody knows of can't hurt anybody afterwards
+D Tell your successor in secret on the last evening, and ask him not to speak about it again
+
+@group: Handout 26
+@scenarios: 1
+@take: 3
+
+37 B What did John the Baptist know that Saul had forgotten?
+A The younger one will always be the stronger one
+B The people belong to Another, and never to him
+C The crowd comes back if one waits long enough
+D The old ones are never loved by the young ones
+
+38 B What does Moses ask for in Numbers 27:16-17, and whom does he suggest?
+A A council of seventy, and he suggests his two sons
+B One man over the congregation, and he suggests nobody
+C One man over the army, and he suggests the brave Caleb
+D A king over the tribes, and he suggests young Joshua
+
+39 A Who chooses the shepherd, according to the order taught in this course?
+A God chooses, and all the others only find out
+B The board chooses, and the Pastor then agrees to it
+C The people choose, and God then gives His blessing
+D The Pastor chooses, and nobody else needs to be heard
+
+40 A Which three marks carry all the rest?
+A Calling, character, and the home
+B Preaching, learning, and age
+C Loyalty, fame, and strength
+D Voice, family, and patience
+
+41 B Why does the Academy write words, and no figures, beside the marks?
+A Because most Pastors have never learned to work with sums
+B Because a good average can hide the one crack that matters
+C Because figures can be read by the candidate and his family
+D Because the Bible never speaks of any numbers in the Church
+
+42 A What does Elisha say twice to the sons of the prophets on Elijah's last day?
+A "Yea, I know it; hold ye your peace"
+B "Come with me, and see it for yourselves"
+C "It is not so; the LORD will heal him"
+D "Ask him, for he has not told me of it"
+
+43 A According to the handout, the line "I do not know that yet" is allowed to stand on a Page of Seeing.
+A True
+B False
+
+44 B According to the handout, it is best to tell one man secretly that he will be the successor, so that he can prepare himself.
+A True
+B False
+
+45 C* Your assistant preaches so well that something in you wishes that he would lose his place. What do you do?
+A Take him off the list of preachers for a time, until the feeling has gone away of its own accord
+B Tell the elders that he is proud, because God often warns a shepherd by such a feeling
+C Tell God with the name in it, and ring the man up next day about one thing that was good
+D Say nothing about it to God or to man, because a real shepherd never feels anything like that
+
+46 C* In the car one of those whom you are raising asks, "Is it me?" What do you answer?
+A "Yes, but don't tell anybody, not even your wife, until I've spoken to the board"
+B "No, and I'm disappointed that you think about your own future in God's house"
+C "I can't answer that. And if it were somebody else, would you still be here?"
+D "Ask the other two. If they agree with it, then I'll have nothing against it"
+
+47 D* At a conference a guest cries over your assistant, "I see the mantle of this house on you!" Two others whom you are raising are sitting there. What do you do?
+A Lay hands on him at once, because the word was spoken before so many witnesses
+B Contradict the guest before everybody, so that no false hope can grow in the house
+C Wait and say nothing to any of them, because such words are forgotten by themselves
+D Say in public only that you will take it to the Lord, and speak with each of the three soon
+
+48 B* The man at whose name you have always stopped in prayer tells you that God is calling him to a region without a Church. What do you do?
+A Remind him of the eleven years that you have given him, and ask him to stay for your sake
+B Test it with him, and if it is from God, send him with your blessing, people and money
+C Tell him now that he was to be your successor, so that he can choose between the two
+D Let him go without the laying on of hands, because he has given up his real calling
+
+@group: Handout 27
+@scenarios: 2
+@take: 4
+
+49 D What was wrong with the sheet in the sealed envelope on Jetty Road?
+A It held too many names, and nobody knew who came first
+B It held a name that the board had refused two years before
+C It held the right names, but the signature was missing
+D It held one name, and the man named did not know about it
+
+50 A With which of the three doors should a Church begin?
+A With the sudden one, for it may be open tonight
+B With the planned one, for it is the most beautiful
+C With the hard one, for it is the most dangerous
+D With none of them, for God will see to it in time
+
+51 A What is said aloud on the first Sunday about the one who leads in the meantime?
+A His service is not a decision about the next Pastor
+B He will be the next Pastor if nobody speaks against it
+C He may change whatever he thinks is necessary for now
+D He leads only until the members have held an election
+
+52 A What must not be touched while the office is vacant?
+A The constitution, the land, and the leading people
+B The services, the prayers, and the visits to the sick
+C The wages, the school, and the promises to the widow
+D The songs, the chairs, and the rota of the ushers
+
+53 C Who leads the search if a senior Pastor dies without having named anybody?
+A The oldest trustee, with the lawyer, after a vote of the members
+B His widow, with the elders, after the forty days of mourning
+C His covering, with Pastors from outside, after hearing the others
+D The assistant, with the board, after the funeral has taken place
+
+54 B What had David failed to do, according to 1 Kings 1?
+A He had never written the psalms down, nor taught them aloud
+B He had never said No to one son, nor named the other aloud
+C He had never counted the gold, nor told the priests about it
+D He had never forgiven Joab, nor spoken to Nathan about it
+
+55 B According to the handout, fixed years for each step of a handover matter more than the order of the steps.
+A True
+B False
+
+56 A According to the handout, the place of the outgoing Pastor afterwards is settled in writing before the feast.
+A True
+B False
+
+57 C* The founder has died in the night. The women say that his widow must take over, and they want to tell her so at the coffin. What do you do?
+A Let them do it, because the Church needs a shepherd quickly, and she knows all the people
+B Ask her yourself, gently and alone, so that you can announce something on the Sunday
+C Have somebody stay with her, and see to it that nothing is offered or decided in that week
+D Tell the women before everybody that a widow can have no part in the matter at all
+
+58 A* The founder alone could sign at the bank. On the 25th wages are due. Somebody suggests using his card once more. What do you do?
+A Refuse, go to the bank with the chairman and a lawyer, and tell the staff in good time
+B Agree, because the workers have a right to their wages, and it is only this one time
+C Write a cheque with the date of the day before his death, and explain it to the bank later
+D Ask the widow to do it, because the card of her husband surely belongs to her now
+
+59 B* You are the new Pastor. You find out that your predecessor rings up six families every Sunday evening about your sermon. What do you do first?
+A Go to the board, and have him forbidden to telephone members
+B Go to him with something to eat, and tell him how it is for you
+C Go to the six families, and tell them not to pick it up again
+D Go to the pulpit, and preach about those who can't let go
+
+60 D* You have prayed for three years, and your covering and the elders agree. Then the man and his wife say, "We can't." What do you do?
+A Tell them that the matter has already been decided, and that God does not take a No
+B Announce it on Sunday all the same, because the joy of the people will win them over
+C Drop him from every service, because a man who says No to God can't serve any longer
+D Thank God that they said it now, ask about the reason, and give them time without pushing
+
+@group: Handout 28
+@scenarios: 1
+@take: 4
+
+61 C What is the rule about children in two halves?
+A Never let them serve, and never let them leave the house
+B Always prefer them, and always tell the people the reason
+C Never assume that they will succeed, and never rule it out
+D Always test them last, and always give them a title first
+
+62 C What did Eli do wrong, although he had spoken with his sons?
+A He sent them away, and never prayed for them again
+B He told the people everything, and made them ashamed
+C He left them in office, and restrained them not
+D He put them under Samuel, and then died of sorrow
+
+63 C What did Jonathan do when he understood whom God had chosen?
+A He left the land and never saw his father again
+B He asked David for half of the kingdom at once
+C He took off his robe and gave it to David
+D He told his father to hand the crown to David
+
+64 A What did Timothy inherit from his grandmother and his mother?
+A A faith that had first dwelt in them
+B An office that had been in the family
+C A house in which the Church could meet
+D A name that opened every door to him
+
+65 A Who leads the examination if the Pastor's own child may be called to the office?
+A His covering, together with others from outside
+B The Pastor himself, because he knows him best
+C The youngest elders, because they know his friends
+D His mother, because she sees what others miss
+
+66 B What does the wife of a shepherd need to be asked, and when?
+A Who should succeed him, in the first week after his death
+B What she would want to do and not do, while he is still alive
+C Which of his books she wants, at the reading of his will
+D Whether she will lead for a time, on the day of the burial
+
+67 A According to the handout, the same door, the same questions and the same consequences hold for relations of the Pastor as for everybody else.
+A True
+B False
+
+68 A According to the handout, the Pastor tells his children at the table, while all can still ask, what belongs to the Church and what belongs to the family.
+A True
+B False
+
+69 A* An usher leads your grown son to your chair on the platform and calls him "small Pastor". People smile. What do you do afterwards?
+A Talk with your son about it, and ask the Church not to give such names or seats
+B Let it be, because it was meant kindly, and the people will get used to him in time
+C Thank the usher before everybody, because God often speaks through simple people
+D Scold your son for having sat down there, and give him no task for the next months
+
+70 B* At the anniversary you said of your son, overjoyed, "Look at him!" Now he asks when he will take over, and the Church is dividing. Where do you begin?
+A With him: take every task away from him, until he has learned what humility really means
+B With yourself: put it right before those before whom you said it, and he knows beforehand
+C With his friends: have their group forbidden, and let their names be read out on Sunday
+D With the older ministers: promise them that it will certainly never be your son who leads
+
+71 C* Your son, who served for eleven years in a distant Church under others, is being considered for your office. Two elders are against it "because of the talk". What happens now?
+A You withdraw your son, because nobody should follow his father if there might be any talk
+B You decide it yourself that evening, because your son has clearly served for long enough
+C The covering asks them what they have against him himself, while you stay outside the door
+D The two elders are replaced, because whoever is afraid of talk can't be an elder any more
+
+72 A* Your wife's nephew works in the Church's bookshop, and the till has been short three times. The treasurer comes to you with it. What do you do?
+A Hand it to the chairman, and have it dealt with as it would be with anybody else
+B Put the missing money in yourself, and have a quiet word with him in the family
+C Ask the treasurer to wait, until you have heard from your wife what she thinks
+D Dismiss him the same day before all, so that nobody can say you favour your own
+
+@group: Handout 29
+@scenarios: 1
+@take: 4
+
+73 D What was missing in the generation of Judges 2:10?
+A They had neither a tabernacle nor any priests in the land
+B They had neither a law in writing nor anyone to read it
+C They knew neither how to fight nor how to plough the land
+D They knew neither the LORD nor the works He had done
+
+74 C Why did Hezekiah break the brazen serpent, although God had ordered it?
+A Because Moses had made it against God's own will
+B Because the king needed the brass for his weapons
+C Because the people had begun to burn incense to it
+D Because nobody in the land remembered it any more
+
+75 B Which two things marked the men of Issachar?
+A They were the strongest in battle, and the first at the gate
+B They understood the times, and knew what Israel ought to do
+C They knew the law by heart, and taught it to the king's sons
+D They kept the old customs, and warned Israel of every change
+
+76 B How are the seven windows used, according to the handout?
+A Each member fills in a sheet of questions at home
+B An old one and a young one go out to look together
+C The senior Pastor looks alone, and then reports it
+D The young ones look, and the old ones judge of it
+
+77 B What was the measure of the apostles in Acts 15 for what was laid on the Gentiles?
+A Everything to which the older Church was used
+B No greater burden than the necessary things
+C Whatever the larger number of them asked for
+D As little as possible, so that more would come
+
+78 B What could be heard when the foundation of the temple was laid in Ezra 3?
+A First the weeping, and the shouting only the next day
+B Weeping and shouting for joy, as one single sound
+C Only the trumpets, because the people were forbidden to cry
+D The quarrel of the old men with the young men over the stones
+
+79 B According to the handout, one young person alone on a board of older people is enough to bring in the next generation.
+A True
+B False
+
+80 A According to the handout, a trial should have an end fixed beforehand, after which it is over unless one says, "Go on."
+A True
+B False
+
+81 B* Young people from your Church have begun to sing on the early ferry. They did not ask anybody, and an elder finds it unworthy. What do you do first?
+A Forbid it until the council has decided, because order comes before zeal
+B Have somebody go along and look, before anybody is for it or against it
+C Praise it on Sunday before everybody, so that the elder has to give in
+D Leave it alone, because whatever young people begin will soon end anyway
+
+82 B* A song that the young people love says that God loves us because we are so strong. What do you do?
+A Let them sing it, because the melody brings many in
+B Open the Bible with them, and ask whether that is so
+C Forbid all new songs, until each has been examined
+D Preach against it on Sunday, and name who wrote it
+
+83 D* Your worship leader wants to get rid of the old piano. An old widow's husband once carried it in on his back. What do you do?
+A Forbid it, because what the old ones have given may never be moved
+B Have it taken out during the week, so that there's no scene on Sunday
+C Let the musicians vote on it, because they are the ones who have to play
+D Send him to her to ask about it, and then ask him what he would do
+
+84 D* Your head of music, in his post for twenty-four years, walks out of the rehearsal and says, "You don't need me any more." What do you do?
+A Accept it with thanks, because the young ones are ready in any case
+B Tell him that he is indispensable, and take the young ones off the team
+C Wait until he has calmed down, and let somebody else speak with him
+D Go to him today, and look with him for what only he can hand on
+
+@group: Handout 29A
+@scenarios: 1
+@take: 3
+
+85 B Which are the five baskets that a shepherd leaves behind?
+A Halls, schools, books, recordings, and a good name
+B People, a working house, the story, clean hands, a life
+C Members, money, land, branches, and a strong board
+D Sermons, songs, customs, titles, and a long service
+
+86 D When does the Bible say that Solomon's heart was turned away?
+A When he was young
+B When he was crowned
+C When he was poor
+D When he was old
+
+87 D What does Samuel ask the people at the end of his office?
+A Whether they have loved him, and will miss him
+B Who should follow him, and what he is to be paid
+C What they think of Saul, and of his first battles
+D Whose ox he has taken, and whom he has wronged
+
+88 C To whom does Paul commend the elders of Ephesus in Acts 20:32?
+A To Timothy, and to those after him
+B To one another, and to their wives
+C To God, and to the word of His grace
+D To the apostles, and to their letters
+
+89 C What does Paul write about Mark in his last letter?
+A "He hath forsaken me, and loved this world"
+B "He did me much evil: be thou ware of him"
+C "He is profitable to me for the ministry"
+D "He was not with us, and so I sent him away"
+
+90 D What did Joseph's coffin in Egypt say to the children of Israel?
+A "He was the second man in the kingdom"
+B "Stay here, where your fathers had bread"
+C "Do not forget the one who fed you all"
+D "God will surely visit you": it goes on
+
+91 A According to the handout, what God has made out of our work is often something of which we know nothing.
+A True
+B False
+
+92 A According to the handout, if harm to a child comes up in the hour of Samuel, it goes to the safeguarding lead and the authorities at once.
+A True
+B False
+
+93 A* You are seventy-one. Twenty-four years ago you put a young man out of the house because of a lie, and two years later you knew it. What do you do?
+A Go to him, say that you did him wrong, and put it right before those who believed it
+B Leave it with God, because after so many years nobody would understand it any more
+C Write him a letter without your name on it, so that it brings no shame on the Church
+D Ask him to come back to the Church first, and then speak with him about the old matter
+
+94 B* You handed over eighteen months ago. Nobody rings up. You listen to every recording of your successor and find mistakes in all of them. What helps you?
+A Write the mistakes down with their dates, and give the list to the covering once a month
+B Stop listening, tell someone who may correct you, and pray daily for the people and for him
+C Begin a small Bible circle at home for those members who feel the same way as you do
+D Ask the board for one Sunday a month, so that the people hear sound preaching again
+
+95 C* The board wants to put your name over the new hall in large letters, and has already collected for it. What do you do?
+A Refuse it angrily before everybody, because such a wish can only come from the enemy
+B Accept it at once, because one may not hurt people who mean so well by their shepherd
+C Thank them from the heart, and suggest something at which a child hears what God has done
+D Suggest the name of your father instead, because then nobody can call you a proud man
+
+96 A* Something that you once planted and had to give up is now bearing fruit in another Church, and the young Pastor there is praised for it. What do you do?
+A Be glad about the fruit, and take the bitter taste to God
+B Write to him, so that the truth comes out in that Church
+C Tell your own people on Sunday to whom it really belongs
+D Ask him to mention your name when he tells the story

@@ -19,7 +19,7 @@ const srv = await start(0);
 const P = () => get('SELECT * FROM programs WHERE title=?', CHL_TITLE), mods = () => all('SELECT * FROM modules WHERE program_id=? ORDER BY pos', P().id);
 
 test('the handouts read well, and the bank draws what its settings say', () => {
-  assert.deepEqual(CHL_COURSES.map(c => c.handouts.length), [7, 7, 7, 7, 6, 8]); assert.deepEqual(SML_COURSES.map(c => c.handouts.length), [6, 6, 6, 6, 5, 5, 5, 7, 6]); assert.deepEqual(ADO_COURSES.map(c => c.handouts.length), [7, 6, 6, 6, 6, 6, 6, 6, 4, 4]); assert.deepEqual(EXL_COURSES.map(c => c.handouts.length), [7, 8, 8]);
+  assert.deepEqual(CHL_COURSES.map(c => c.handouts.length), [7, 7, 7, 7, 6, 8]); assert.deepEqual(SML_COURSES.map(c => c.handouts.length), [6, 6, 6, 6, 5, 5, 5, 7, 6]); assert.deepEqual(ADO_COURSES.map(c => c.handouts.length), [7, 6, 6, 6, 6, 6, 6, 6, 4, 4]); assert.deepEqual(EXL_COURSES.map(c => c.handouts.length), [7, 8, 8, 8]);
   for (const c of [...CHL_COURSES, ...SML_COURSES, ...ADO_COURSES, ...EXL_COURSES]) {
     for (const h of c.handouts) { assert.ok(h.checkpoints.length === 3 || (c.code.startsWith('EXL') && h.checkpoints.length === 2), h.title); assert.ok(h.reflect_q.length > 40, h.title); assert.doesNotMatch(h.body, /course forum|## Forum|@checkpoint|<[a-z]+|\u2014/, h.title); assert.ok(h.checkpoints.every(k => k.after >= 1 && k.after <= sectionsOf(h.body).length), h.title); }
     if (c.quiz) assert.deepEqual(cleanExam(c.quiz), c.quiz); assert.ok(!(c.quiz || []).some(q => /\*/.test(q.q + q.options.join(''))));
@@ -101,7 +101,7 @@ test('the Executive Diploma in Pastoral Governance grows from six courses to ten
   run('UPDATE programs SET duration=?,about=?,outcomes=? WHERE id=?', EXL_GROW.duration[0], EXL_GROW.swap.map(x => x[0]).join('\n'), EXL_GROW.last, p.id); run("DELETE FROM settings WHERE key LIKE 'exl_%'");
   assert.equal(exlAddCourses(), EXL_COURSES.length); ok(); assert.equal(ep().admission, p.admission); assert.equal(exlAddCourses(), 0);
   // the written case: the decision comes first, and the debrief is the section after it
-  for (const [c, i] of [[0, 4], [0, 5], [1, 3], [1, 5], [2, 2], [2, 6]]) { const h = EXL_COURSES[c].handouts[i], k = h.checkpoints.find(x => x.q.startsWith('Your decision')), secs = h.body.split(/^(?=## )/m).filter(x => x.startsWith('## ')); assert.match(secs[k.after], /^## Debrief/); }
+  for (const [c, i] of [[0, 4], [0, 5], [1, 3], [1, 5], [2, 2], [2, 6], [3, 4], [3, 5]]) { const h = EXL_COURSES[c].handouts[i], k = h.checkpoints.find(x => x.q.startsWith('Your decision')), secs = h.body.split(/^(?=## )/m).filter(x => x.startsWith('## ')); assert.match(secs[k.after], /^## Debrief/); }
 });
 test('the rules settled on 30 December 2026 are on the pages and in the settings, once', async () => {
   const {rules2026} = await import('../lib/db.js'), pg = slug => get('SELECT body FROM pages WHERE slug=?', slug).body, prog = t => get('SELECT * FROM programs WHERE title=?', t);
