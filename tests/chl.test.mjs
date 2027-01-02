@@ -86,7 +86,7 @@ test('the rules settled on 30 December 2026 are on the pages and in the settings
 });
 test('the Day 1 orientation sheets say nothing the site does not do', async () => {
   const {orientation} = await import('../lib/domain.js');
-  for (const t of ['Certificate in Ministry Operations', 'Diploma in Specialized Ministry']) { const b = orientation(t); assert.ok(b.length > 9000); assert.doesNotMatch(b, /forum|\u2014|Nigeria|<[a-z]/i); assert.match(b, /## Day 1 Checklist/); }
-  assert.equal(orientation('Advanced Diploma in Ministry Practice'), null);
+  for (const t of ['Certificate in Ministry Operations', 'Diploma in Specialized Ministry', 'Advanced Diploma in Ministry Practice', 'Certificate in Christian Leadership Foundations']) { const b = orientation(t); assert.ok(b.length > 9000); assert.doesNotMatch(b, /forum|\u2014|Nigeria|<[a-z]/i); assert.match(b, /## Day 1 Checklist/); }
+  assert.equal(orientation('Diploma in Strategic Ministry Leadership'), null);
 });
 test('shutdown', () => { srv.close(); setTimeout(() => process.exit(0), 100); });

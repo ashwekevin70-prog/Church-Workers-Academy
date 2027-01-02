@@ -373,7 +373,7 @@ const stepNote = (m, c, cur) => {
 P.orientation = async id => {
   const o = await api('learn/orientation/' + id);
   view(`<p><a href="#course/${o.id}">&larr; Back to my programme</a></p><p class="eyebrow">Day 1 orientation</p><h1>${esc(o.title)}</h1><div class="prose">${md(o.body)}</div>
-<form class="card" data-form="orientation" data-id="${o.id}"><h3>Your head of department or service mentor</h3><p class="small muted">The leader who will read your work and write a short comment. The Academy keeps this with your record.</p>${fld('mentor_name', 'Their name', {req: 1, val: o.mentor_name})}${fld('mentor_contact', 'Their phone number or email', {req: 1, val: o.mentor_contact})}<button class="btn cta">${o.done ? 'Save' : 'I have read this. Open my handouts'}</button></form>`);
+<form class="card" data-form="orientation" data-id="${o.id}"><h3>${/Advanced Diploma|Leadership Foundations/.test(o.title) ? 'Your Pastor, or the leader your Pastor names' : 'Your head of department or service mentor'}</h3><p class="small muted">${/Advanced Diploma|Leadership Foundations/.test(o.title) ? 'The leader who will see and sign your work.' : 'The leader who will read your work and write a short comment.'} The Academy keeps this with your record.</p>${fld('mentor_name', 'Their name', {req: 1, val: o.mentor_name})}${fld('mentor_contact', 'Their phone number or email', {req: 1, val: o.mentor_contact})}<button class="btn cta">${o.done ? 'Save' : 'I have read this. Open my handouts'}</button></form>`);
 };
 F.orientation = async (d, f) => { await api('learn/orientation/' + f.dataset.id, 'POST', d); toast('Saved. You are ready to begin.'); go('course/' + f.dataset.id); };
 P.course = async id => {

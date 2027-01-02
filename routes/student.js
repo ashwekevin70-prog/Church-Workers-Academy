@@ -305,7 +305,7 @@ export default function (r) {
   r('GET', 'learn/orientation/:id', 'any', c => { const e = orientEnr(c); return {id: e.id, title: e.title, body: orientation(e.title), mentor_name: e.mentor_name || '', mentor_contact: e.mentor_contact || '', done: !!e.oriented_at}; });
   r('POST', 'learn/orientation/:id', 'any', c => {
     const e = orientEnr(c), name = String(c.b.mentor_name || '').trim().slice(0, 120), contact = String(c.b.mentor_contact || '').trim().slice(0, 160);
-    if (name.length < 3) bad('Write the name of your head of department or service mentor'); if (contact.length < 5) bad('Write a phone number or an email address for them');
+    if (name.length < 3) bad('Write the name of the leader'); if (contact.length < 5) bad('Write a phone number or an email address for them');
     run('UPDATE enrollments SET mentor_name=?,mentor_contact=?,oriented_at=CASE WHEN oriented_at IS NULL OR oriented_at=\'\' THEN ? ELSE oriented_at END WHERE id=?', name, contact, now(), e.id);
     if (!e.oriented_at) logEvent(c.u, 'orientation', e.title, {ref: 'enr:' + e.id, ip: c.ip}); return {ok: true};
   });
