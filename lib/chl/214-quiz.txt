@@ -1,0 +1,592 @@
+# CHL 214 quiz bank, from the Google Doc "CWA CHL 214 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 22
+@scenarios: 1
+@take: 4
+
+1 C What is the first call, which belongs to every believer?
+A The call to preach, which is given to every believer on the day of baptism
+B The call to leave daily work, which most believers are too afraid to answer
+C The call to Christ Himself, which comes before any work that He gives us to do
+D The call to join a department, which the Pastor gives after the first year
+
+2 B How did the call to leadership come to Nehemiah?
+A Through an angel, who met him while he was threshing wheat in a hidden place
+B Through bad news from home, which made him weep, fast and pray for a long time
+C Through an older man of God, who wanted to take him along on his next journey
+D Through a voice in the night, which he thought at first was the voice of the king
+
+3 D When Jeremiah said, "I cannot speak: for I am a child" (Jeremiah 1:6), how did God answer him?
+A He told him that he was in truth a far better speaker than he thought
+B He agreed with him, and told him to come back when he was older
+C He gave him an older priest, who would speak to the people in his place
+D He pointed to who was sending him, and promised to be with him
+
+4 B What changed when Moses reached his fifth excuse?
+A He had at last found a good reason, and God agreed to send Aaron in his place instead
+B He was no longer afraid of something; he simply did not want to go, and God was angry
+C He had begun to trust his own ability, and God took away the signs that He had given
+D He had asked for more signs than God allowed, and God left him alone for forty years
+
+5 D What do Acts 13:3 and 13:4 show when we read them together?
+A The leaders chose Barnabas and Saul, and the Holy Ghost agreed to it afterwards
+B Barnabas and Saul went on their own, and the leaders heard about it much later
+C The whole Church voted for Barnabas and Saul, and the leaders took them to the ship
+D The Holy Ghost sent Barnabas and Saul, and the praying leaders released them
+
+6 D In Zechariah 4:6, what is the meaning of the word chayil, "might"?
+A The strength of one person's own body and will, which grows with use
+B The strength that comes upon a prophet while he is seeing a vision
+C The strength of a wall which has been built with large cut stones
+D The strength that many have together, such as an army or great wealth
+
+7 D Which of the seven witnesses to a call is never overruled by any of the others?
+A The settled peace which I feel in my own heart
+B The witness of time, when the wish has lasted for years
+C The need, when there are people whom nobody cares for
+D The Word of God, which we have in the Scriptures
+
+8 A True or false: A leader who was asked because there was a need, and who never had a dream or heard a voice, may still be truly called by God.
+A True
+B False
+
+9 B True or false: If we depend on the Holy Spirit for a meeting, we should not prepare for it beforehand, since our preparation leaves Him no room.
+A True
+B False
+
+10 A* At a prayer meeting a visitor says to you before everyone, "God says you must leave your job this week, or you will lose His blessing." What do you do first?
+A Thank him, write the words down with the date, and take them to your Pastor
+B Tell him before everyone that he is wrong, since God no longer speaks in this way
+C Give your notice that week, and ask the Pastor to bless what you have decided
+D Ask your group to vote on it, since many people can judge better than one can
+
+11 D* A student in your cell says that a preacher on the internet has told him by prophecy to leave school at once and join him. He begs you to tell nobody. What do you say?
+A "I'll keep it between us, and we shall fast about it until the end of the term."
+B "That is foolish talk. Go back to your books, and don't mention it to me again."
+C "If you have peace about it, then go, and we shall pray for you in the cell."
+D "I won't tell the cell, but we'll take this to the Pastor together tomorrow."
+
+12 D* The Pastor asks you to hand over the children's class, which you love, and to serve in welfare. You have always said that God called you to children. What is the wisest response?
+A Explain to him that God's call is above his decision, and stay with the class
+B Hand over at once, and serve nowhere until the children's class is free again
+C Ask the parents to speak to him, since they know best how good you are with them
+D Tell him respectfully that it is hard, hand over well, and go on serving God there
+
+13 C* Your media operator is very skilled, but has missed the unit's prayer for two months. "Everything is working," they say. What do you do first?
+A Let it go, since a person with so clear a gift doesn't need the prayers that the others need
+B Take the desk from them that day, and tell the whole unit that it is because of the prayer
+C Thank them for the work, and ask with real interest how things are between them and God
+D Send a message to the whole unit which says that gifted people are often far from God
+
+14 A* An usher tells the others that God has shown him he is to lead your unit, and that you are only keeping the seat for him. What do you do?
+A Listen to him alone, and ask him to come with you and tell it to the Pastor
+B Step down the same week, so that you are not found to be fighting against God
+C Tell the unit at the next meeting how long you have served, and let them compare
+D Say nothing to anybody, and give him the hardest duties until he gives it up
+
+@group: Handout 23
+@scenarios: 1
+@take: 4
+
+15 D James 1:5 says that God gives wisdom and "upbraideth not". What does that mean?
+A He does not give wisdom to a person who asks Him twice
+B He does not explain to us why He gives it to one person
+C He does not take it back from those who have used it badly
+D He does not scold the person who comes to Him and asks for help
+
+16 B Solomon asked God for an "understanding heart" (1 Kings 3:9). What does the Hebrew, leb shomea, mean?
+A A fearless heart, one which doesn't care what people may say
+B A hearing heart, one which can listen to God and to people
+C A quick heart, one which has its answer ready before the others
+D A large heart, one which finds room for both sides to be right
+
+17 D What is a Ring 2 decision?
+A One that I make alone within my own work, and then mention in my usual report to my leader
+B One that I settle with my group by a show of hands, and then pass on to my coordinator
+C One that I carry to the Pastor at once, without finding out anything about it on the way
+D One that I think through and recommend, and then wait for the answer before I announce it
+
+18 C What was wrong in the way that Rehoboam took counsel in 1 Kings 12?
+A He asked nobody at all, and gave the people his answer on the day that they came
+B He asked so many people that he couldn't remember what the first ones had told him
+C He left the old men's advice, and asked until somebody gave the answer he wanted
+D He did what the old men advised, although his own friends had warned him against it
+
+19 B At the council in Acts 15, how was the matter brought to an end?
+A After a long dispute, the apostles cast lots between the two opinions
+B After everyone had been heard, James gave his sentence from Scripture
+C After a vote of the whole Church, the larger side told the smaller one
+D After Paul had spoken, the others went home and each Church did as it liked
+
+20 C What did the men of Israel leave undone when the Gibeonites came to them (Joshua 9:14)?
+A They did not look at the bread and the shoes which the men had brought
+B They did not ask the visitors who they were or from where they had come
+C They did not ask counsel of the LORD before they made a treaty with the strangers
+D They did not keep their oath when they found out that it was a trick
+
+21 A In Colossians 3:15 the peace of God is to "rule". What picture is in the Greek word brabeuo?
+A An umpire, who gives the decision in a contest
+B A king, who sends his soldiers to guard the gate
+C A shepherd, who walks in front of the whole flock
+D A teacher, who marks the work of the children
+
+22 A True or false: When something is called free, a leader should still ask who will be paying for it in some other way.
+A True
+B False
+
+23 A True or false: A group may be of one mind about a thing, and yet be doing it in a way that is not according to God's order.
+A True
+B False
+
+24 A* A cell member offers a new meeting place in the middle of the meeting. Everybody cheers and looks at you. What do you say?
+A "Thank you. That's generous. Let me come back to you about it next Tuesday."
+B "Thank you. We'll move there next week, and I'll let the coordinator know."
+C "Thank you, but no. Only the Pastor may speak about where a cell should meet."
+D "Thank you. Let those who are in favour raise their hands, and we'll settle it."
+
+25 A* You want counsel about changing the time of the children's class. Which question will help people to tell you the truth?
+A "I haven't decided yet. Who do you think would find this hard, and hasn't said so?"
+B "Don't you think that the new time would be much better for everybody?"
+C "The others have all agreed to it already. Are you with us on this or not?"
+D "I have prayed about it for a week. Would you like to hear what God has said?"
+
+26 D* A bus owner rings at night: if you pay a deposit from your own pocket now, the youth outing will cost half. The Pastor has only asked you to look into it. What do you do?
+A Pay the deposit yourself, since the Church will be glad of what you have saved
+B Ring the young people that same night, and collect the deposit from them quickly
+C Agree with him by phone, and tell him that the Pastor will send the money tomorrow
+D Tell him that you can't agree tonight, find out more, and take it to the Pastor
+
+27 D* With your head's permission you changed a class time, but you hadn't asked the parents, and three families have stopped coming. What do you do first?
+A Tell the families that you had prayed about it, and that they will soon get used to the time
+B Wait until the end of the term, since a leader who changes his mind loses people's respect
+C Change it back the same day, and tell the parents that your head hadn't understood the matter
+D Tell your head that it was your mistake, and ask the families what the change did to them
+
+28 D* A member says, "You hear from God. Tell me whether to take the work in the other city, and I'll do it." What is the wisest answer?
+A "Give me three days of fasting, and I'll tell you exactly what God has decided."
+B "That has nothing to do with the Church. You must settle such things by yourself."
+C "Take it, for an open door with good pay is the surest sign that God is leading."
+D "I won't decide it for you, but I'll walk through the steps with you and pray."
+
+@group: Handout 24
+@scenarios: 2
+@take: 5
+
+29 C What is the evil day, as the handout explains Ephesians 6:13?
+A A day in the last times, when the Church will be taken away from every kind of trouble
+B A day on which God punishes a believer for sins that were hidden from the Church
+C A time when pressure gathers from several sides and leans on a believer's faith and calling
+D A fixed day in each month, when the spirits are stronger and nobody ought to travel
+
+30 C According to Colossians 2:14-15, what did Christ do with the writing that was against us?
+A He left it in the hands of the priests until the day when it can be paid
+B He handed it to the angels, who keep it sealed until the last judgment
+C He blotted it out and took it out of the way, nailing it to His cross
+D He shortened it, and left us a smaller part which we must work off
+
+31 B What does the word "wiles" (methodeias) in Ephesians 6:11 tell us about the devil?
+A He works by sheer strength, and no believer can resist
+B He works by schemes, in a crafty and planned way
+C He works only at night, when the mind is at its weakest
+D He works only through people who have never believed
+
+32 A In Luke 22:31-32 the KJV has first "you" and then "thee". What does this show us?
+A Satan had asked for the whole team, and Jesus had prayed for Peter by name
+B Satan had asked for Peter alone, and Jesus had prayed for the other ten
+C Jesus was speaking first to the crowd outside, and then to Judas at the table
+D Satan had asked for the priests and scribes, and Jesus was warning Peter about them
+
+33 C What is the setting of Paul's words about "casting down imaginations" in 2 Corinthians 10?
+A Soldiers in Corinth had arrested him, and he was waiting there for his trial
+B Believers in Corinth were seeing visions, and had asked him what they meant
+C People in Corinth were measuring him by his appearance and calling him weak
+D Idol makers in Corinth had lost their trade, and were stirring up the whole city
+
+34 B What did the devil leave out when he quoted Psalm 91 to Jesus on the pinnacle of the temple?
+A The words about the angels and their charge
+B The words "to keep thee in all thy ways"
+C The words about dashing a foot against a stone
+D The words about being carried in their hands
+
+35 C In which order does James 4:7 put our part in the fight?
+A First resist the devil, and then submit to God
+B First wait until he flees, and then draw near to God
+C First submit to God, and then resist the devil
+D First find out the spirit's name, and then resist it
+
+36 B True or false: a wicked thought that comes into a leader's mind during prayer is already a sin, even if they refuse it at once.
+A True
+B False
+
+37 A True or false: the evil day often comes to people who are doing right, and it is not by itself a sign that God is punishing them.
+A True
+B False
+
+38 B* A cell leader tells you, "The devil is attacking me." His roof leaks, his son has a fever, he owes a friend money, and he lies awake thinking that God has left him. What is the best first help?
+A Ask him to fast and to rebuke the spirit behind the roof, the fever and the debt until all three of them leave
+B Write the list with him, call each thing by its name, decide what each one needs, and pray over all of it
+C Tell him that nothing here is spiritual, and that he should see to the roof and stop thinking about the rest
+D Ask him which neighbour or relative has been jealous, so that the group will know how to pray against it
+
+39 C* At one in the morning a choir leader hears in her mind, "You're a fraud, give it up." She has nothing unconfessed. Which answer follows the four moves?
+A She lies quite still, keeps the sentence out of her mind by force, and promises God that she will do better for Him in the new month
+B She gets up and sends a message to the whole section, asking each of them to say honestly whether they think that she is a fraud
+C She says what the sentence is, calls it an accusation, brings it to Christ, answers it aloud with a verse, and does the next right thing
+D She thinks back over the last year, finds everything which might have caused it, and decides in the morning whether to give it up
+
+40 A* A man in your unit says that he has thrown away his blood pressure tablets because you all prayed for him. What do you say?
+A "We have prayed, and God heals. Let your doctor test you and say when to stop. Please go today."
+B "We have prayed, so don't look back. If you take even one of them again, you'll lose your healing."
+C "That is between you and God. I lead the unit, and I have no right to say anything about tablets."
+D "Keep them in the house for a month. If you feel dizzy, take two, and then tell us how it went."
+
+41 B* A media desk leader keeps falling into hours of videos after midnight. He prays against it each morning, and the phone still sleeps on his pillow. What would Nehemiah 4:9 teach him to add?
+A A vow: he promises God that he will give up the media desk if he falls into it again
+B A watch: the phone stays in another room, and one person knows and asks him about it
+C A longer prayer: he rebukes the phone by name for an hour before he goes to his bed
+D A rest: he gives up praying about it for a month, so that he won't think of it so much
+
+42 D* Two deaths in one month have shaken your ushers' unit, and someone whispers that a certain old woman is behind it. What do you do as the leader?
+A Let everyone say what they have heard about her, so that the unit can pray against the right person with one mind
+B Say nothing at all about the deaths or the whisper, and carry on with the duty list as if it were an ordinary week
+C Visit the old woman with two strong ushers, and ask her to swear before them that she had no hand in the deaths
+D Say calmly that we shan't guess or blame, read Scripture and pray, see who needs help, and tell your head the same day
+
+@group: Handout 25
+@scenarios: 1
+@take: 4
+
+43 B The word for "take care of" in 1 Timothy 3:5 (epimeleomai) is also used in the Gospel of Luke. Where?
+A Of the shepherd, who carried the lost sheep home on his shoulders
+B Of the Samaritan, who took care of the wounded man on the road and at the inn
+C Of Martha, who was busy with much serving when Jesus came to her
+D Of Simeon, who took the child Jesus up in his arms in the temple
+
+44 A What does proistemi ("ruleth") in 1 Timothy 3:4 mean in the life of a house?
+A To stand in front, and so to lead and to look after
+B To sit above the others, and so to be served first by them
+C To stay outside, and so to leave each one free to choose
+D To keep accounts, and so to know what everyone has spent
+
+45 C What was wrong with the custom called Corban in Mark 7:9-13?
+A People gave their gifts to the priests, and told nobody in the family how much it was
+B People brought gifts to God from a neighbour's field and called them their own
+C People used a gift to God as a reason for not helping their father and mother
+D People promised a gift to their father and mother, and then gave it to strangers
+
+46 A What did God find wrong in Eli, according to 1 Samuel 3:13?
+A He knew what his sons were doing, and he restrained them not
+B He had heard nothing of it, and he accused his sons falsely
+C He sent his sons away too early, and they never learned the law
+D He was so hard with his sons that they lost heart and ran away
+
+47 A How did Joshua speak to the people at Shechem about serving the LORD (Joshua 24:15)?
+A He told them to choose, and spoke for himself and his own house without waiting for them
+B He told them to wait, and said that his house would follow when most of the tribes had chosen
+C He chose for all the tribes, and said that no house in Israel would be asked about it again
+D He asked the elders to choose, and promised that he and his house would accept their answer
+
+48 A Which three things do the words of Ephesians 6:4 show that children need?
+A To be fed, to be trained, and to be talked to
+B To be praised, to be left free, and to be paid
+C To be tested, to be compared, and to be warned
+D To be hidden, to be taught, and to be sent out
+
+49 A What does the handout say about a faithful leader whose grown child has left the faith?
+A It doesn't by itself prove that the parent failed, and the Pastor weighs the matter
+B It proves that the parent was like Eli, and the leader has to resign on the same day
+C It is a private matter of the family, and the Pastor has no need to hear about it
+D It shows that the child was never loved, and the parent should say so in the Church
+
+50 A True or false: a single leader has a whole household before God, and can set a closing hour, a time of rest and a time of prayer in it.
+A True
+B False
+
+51 B True or false: in the order of love, "God first" means that every Church meeting comes before the husband or wife and the children.
+A True
+B False
+
+52 B* You ask your husband, "What is it like, being married to the leader of the alto section?" He says, "I hear everything last." What do you do?
+A Explain kindly how full your month has been, so that he understands why it couldn't be done differently
+B Say back what you heard, thank him, ask what he misses most, and change one thing within the week
+C Ask him to put it in writing for your head, and wait until you have both heard what the head decides
+D Tell him that you hear things last from him as well, and agree that the two of you are now even
+
+53 D* A member rings you on your home evening and wants to talk about the seating for next month's programme. What is the best answer?
+A "I'm with my family, but go on," and you take the phone outside for half an hour
+B "You should know better than to ring me now," and you put the phone in the basket
+C You let it ring, and when you meet on Sunday you don't mention that you saw it
+D "I'm with my family. May I ring you at ten tomorrow?" and then you ring at ten
+
+54 C* A woman in your unit tells you in private that her husband hits her, and she asks you to pray and tell nobody. What do you do?
+A Pray with her, and promise to keep it between you until she feels strong enough to speak of it
+B Visit the husband that evening with two elders, and ask the couple to settle it in front of you
+C Help her to reach a safe place, and take it to the Pastor or the safeguarding lead the same day
+D Advise her to submit more gladly for a month, and to come back to you if he has not changed
+
+55 B* A cell leader's husband is not a believer, and he has begun to say, "Choose between them and me." What is the wisest counsel?
+A Let her go on with every meeting, since nobody may stand between a believer and the work which God has given
+B Let her ask him what it is like for him, change something at home at once, and take it to the Pastor this week
+C Let her stop telling him where she goes, so that there is peace at home and the cell doesn't suffer from it
+D Let her give up the cell tonight and come to no meeting at all until he has become a believer like herself
+
+56 B* You are planning next week with your wife, who works changing shifts, so that no fixed evening is ever free. What does the handout suggest?
+A Keep the same evening every week, and hold it with the children alone when she is at work
+B Fix the time when you plan together each week, and choose the home evening from her new shifts
+C Give up the idea of a home evening, and take a long holiday together at the end of the year
+D Ask her to refuse the shifts that fall on your free evening, since the home must come first
+
+@group: Handout 26
+@scenarios: 1
+@take: 4
+
+57 C How did Nehemiah answer the mocking of Sanballat and Tobiah in chapter 4?
+A He came down from the wall, and reasoned with the two of them in the plain
+B He wrote to the king at once, and had both of the men sent out of the land
+C He turned to God in prayer, and the people went on building the wall
+D He stopped the work for a time, until the two men had grown tired of it
+
+58 B In Nehemiah 5, what did he do when the poor families cried out against their own brethren?
+A He answered them in one sentence, and sent every one of them back to the wall
+B He listened, took time to think, and changed things, starting with his own house
+C He told them to wait until the wall was finished, and then to bring their case
+D He found out who had begun the complaint, and put them away from the work
+
+59 D What is the second of the three sieves through which we pour a hard word?
+A Who else has heard it?
+B How rudely was it said?
+C What did it cost me?
+D What in it is true?
+
+60 B In what order did David act at Ziklag, after the weeping?
+A He set out after the enemy at once, and asked for direction when he came to the brook
+B He strengthened himself in the LORD, he asked for direction, and then he set out
+C He punished those who spoke of stoning him, and then he called for the priest
+D He asked the six hundred what they wished, and then he strengthened himself
+
+61 C What did David decide about the two hundred men who were too faint to cross the brook?
+A They should have their families back, but no share of what had been taken
+B They should have a small share, since they had at least watched the baggage
+C They should have the same share as the men who had gone down to the battle
+D They should go home first, and have their share when they were strong again
+
+62 C What is special about the "fire of coals" in John 21:9?
+A The same Greek word is used for the fire which fell on Elijah's altar at Mount Carmel
+B It is the only meal in the Gospels which the Lord is said to have eaten with them
+C The same Greek word is used for the fire where Peter stood when he denied the Lord
+D It was lit by Peter himself, to show the Lord that he was sorry for what he had done
+
+63 B According to the handout, what does a neglect ask for, such as a promise that I forgot?
+A That I rest for some weeks, and let another person lead the group
+B That I say sorry, mend it, and change the habit which let it happen
+C That I explain how busy I was, so that the other can understand it
+D That I give up the work, since a leader must never forget a promise
+
+64 A True or false: A hard word may be said roughly, or by somebody who doesn't love me, and still have something true in it.
+A True
+B False
+
+65 A True or false: To be forgiven by God and to be put back at once into an office are not the same; after serious sin the Pastor weighs when and where somebody serves again.
+A True
+B False
+
+66 A* After the meeting an older member says to you, "Your lessons have become thin. I go home hungry." You feel the heat rise in your face. What is the best thing to say first?
+A "Thank you for telling me. I want to think about it. May I come to you tomorrow?"
+B "The new people can't follow deep things. You should be patient with them for now."
+C "Nobody else has said so. Who have you been talking to about my lessons this week?"
+D "Then perhaps you should teach next Tuesday, and we shall all see how it is done."
+
+67 A* You promised to drive a widow in your cell to an office, and you forgot. She waited for two hours. You are now at her door. What do you say?
+A "I said that I would come, and I didn't. You waited for two hours. I'm sorry."
+B "I'm sorry, but you can't imagine what kind of morning I had at my workplace."
+C "I'm sorry if you were upset. I hope that somebody else was able to take you."
+D "I feel so bad about it that I've decided to stop leading the cell altogether."
+
+68 A* A friend tells you that somebody at the junction is making jokes about your leadership, and offers to go and "teach him a lesson". What do you do?
+A Calm your friend, ask whether there is any truth in it, and go on with your work
+B Let your friend go, as long as he promises you that he'll only speak to the man
+C Go to the junction yourself, and answer the jokes before everybody who heard them
+D Teach your group on Tuesday about mockers, so that the joker's relatives will hear
+
+69 D* The morning after a bad failure a young leader comes to you and says, "Give my work to somebody else. I'm useless." What is the wisest answer?
+A "It was nothing at all. Everybody does it, and you should forget it by tonight."
+B "I accept it. A leader who knows that he's useless has at least become humble."
+C "You can't leave now. Who do you think will lead those people if you go away?"
+D "You did wrong, and it can be mended. Let's see about leaving in two weeks' time."
+
+70 A* Your rent is due, your child's fees are late, and you have begun to snap at the young helper in your unit. What should you do about the helper?
+A Say, "I'm worried about something at home. It isn't you. Tell me if I'm short with you."
+B Say nothing, and keep away from the helper until the whole trouble at home has passed
+C Tell the helper every amount that you owe, so that they will understand and pity you
+D Give the helper more to do, so that you have time to find the money which you need
+
+@group: Handout 27
+@scenarios: 2
+@take: 5
+
+71 D In 1 Kings 19, what did God do for Elijah first, under the juniper tree?
+A He showed him a wind, an earthquake and a fire upon the mountain
+B He told him to stand up, and to go back to the king without fear
+C He told him how many in Israel had not bowed their knees to Baal
+D He let him sleep, and sent him warm bread and water by an angel
+
+72 C Which of these did God give to Elijah near the end, after He had listened to him twice?
+A A long fast, and a strong warning about his fear
+B A new altar, and a second fire from heaven on it
+C A smaller load, and Elisha to help him with it
+D A safe house, and leave to lay down his calling
+
+73 A How did Paul treat Epaphroditus, who had nearly died in the work?
+A He sent him home, and asked the Church to receive him with gladness and honour
+B He kept him at his side, and told the Church that he would soon be at work again
+C He sent another man in his place, and asked the Church to choose more carefully
+D He hid the illness from the Church, so that nobody's faith would be troubled by it
+
+74 D What reason for the day of rest is given in Deuteronomy 5:15?
+A They had grown rich in Canaan, and had to learn not to be proud
+B They had made the golden calf, and had to be kept from idols
+C They had walked forty years, and their feet had begun to fail
+D They had been servants in Egypt, and God had brought them out
+
+75 D In Mark 6, what did Jesus do about the rest which the crowd had broken into?
+A He turned the crowd away at the shore, so that His disciples could eat in peace
+B He gave up the thought of rest, since the needs of the people always come first
+C He left the crowd to His disciples, while He went on alone to the other side
+D He was kind to the crowd, sent the people away later, and then went apart to pray
+
+76 C How does the handout explain the word "easy" in "my yoke is easy"?
+A It means empty, like a yoke from which the plough has been taken away
+B It means short, like a yoke that is only worn until the evening comes
+C It means good or kind, like a yoke that fits and doesn't rub the neck
+D It means cheap, like a yoke that even a poor farmer is able to pay for
+
+77 D What are the four steps when a leader needs to be away from the work for a time?
+A Pray, fast, wait, and then tell the group
+B Stop, sleep, eat, and then send a message
+C Finish, count, report, and then lie down
+D Ask, hand over, go, and come back slowly
+
+78 B True or false: If a believer is worn out or ill for weeks, it shows that their faith is weak, and prayer should take the place of a doctor.
+A True
+B False
+
+79 A True or false: For a Christian the day of rest is a wise gift of God, and not a law by which we judge another believer who keeps a different day.
+A True
+B False
+
+80 B* You have been sleeping badly for weeks, your head aches every evening, and you have begun to dread the day of your meeting. What is the right thing to do now?
+A Say nothing to anyone, and add an hour of prayer every night until it has passed
+B Tell your coordinator, take real time off, and see a doctor or a health worker
+C Stop coming for some weeks, and explain it to the group when you feel strong again
+D Keep going until the next big programme is over, and then think about your health
+
+81 C* On your day of rest a member rings to ask which song they should prepare for next week. What do you do?
+A Settle it at once, and then look through the other messages while you are there
+B Tell them that they have no respect for the day of rest, and end the call quickly
+C Answer kindly that it can wait until tomorrow, and go on with your day of rest
+D Give up your rest for that day, since a leader should always be ready to answer
+
+82 C* A woman in your cell has stopped eating and sleeping since a burial, and her sister tells you that she said, "I only want to follow him." What do you do?
+A Wait until the next meeting, and ask the whole cell to pray for her by name there
+B Tell her sister to watch her for a week, and to let you know if it becomes worse
+C Go to her today, stay with her, and get the Pastor and a hospital to help at once
+D Send her some verses about joy, and remind her that believers don't grieve so long
+
+83 B* You are resting for two Tuesdays and somebody else is leading your cell. At eight o'clock you are longing to know how it went. What is best?
+A Ring at once, and point out small mistakes while everybody still remembers them
+B Don't ring, and tell God about the longing; you'll hear how it went in good time
+C Walk past the house, and look in for a moment, so that they know that you care
+D Send a message to one member, and ask them to tell you privately what was wrong
+
+84 D* You lead a unit in which the same two people set out, serve and lock up every week, while others do nothing. Both of the two look worn out. What is the best step?
+A Praise the two before the whole unit, so that the others will feel ashamed and help
+B Leave it as it is, since those who love the work would be hurt if you took it away
+C Do all the work yourself for a month, so that the whole unit may rest at one time
+D Write down who does what, and share out the work so that the two have free Sundays
+
+@group: Handout 28
+@scenarios: 2
+@take: 4
+
+85 D How did Saul drift away from God, according to the handout?
+A By one great sin on a single day, after which there was no way back at all
+B By the bad advice of Samuel, who had grown old and no longer heard God
+C By the loss of a battle, after which the people refused to follow him
+D By a row of small wrong turnings, at each of which he could have turned back
+
+86 C Which three things did Deuteronomy 17 forbid the king to multiply, all of which Solomon did?
+A Soldiers, servants, and high towers
+B Fields, cattle, and men of counsel
+C Horses, wives, and silver and gold
+D Songs, feasts, and days of fasting
+
+87 A What does 2 Timothy 4:8-10 show us about Demas, in the Greek word that is used twice?
+A He still loved, but what he loved was this present world, not the Lord's appearing
+B He had stopped believing, and he went to Thessalonica to teach against Paul
+C He had grown tired, and he went home to rest until he could come back to Paul
+D He was afraid, and he hid from the soldiers until the winter had passed by
+
+88 B What does Paul do for the elders of Ephesus at the end of his talk at Miletus?
+A He commends them to Timothy and to his own letters, and sails that night
+B He commends them to God and to the word of His grace, and prays with them
+C He chooses one of them to travel with him, and sends the others back home
+D He asks them for a gift for his journey, and promises to return in spring
+
+89 A What is the difference between "every weight" and "the sin" in Hebrews 12:1?
+A A weight may be good in itself, and yet it slows the runner down badly
+B A weight is a sin that others can see, and the other one is secret
+C A weight is sent by God, and so the runner mustn't lay it aside
+D A weight is a trouble in the body, and the other is in the mind
+
+90 A Which two truths about our keeping does the handout put into our two hands?
+A God is able to keep us from falling, and we are to take heed and to watch
+B God keeps those who are strong, and the weak must be carried by the others
+C God began the work in us, and it is left to us alone to bring it to an end
+D God forgives every fall, and so a leader needn't think about it beforehand
+
+91 A What three marks does a good commitment have?
+A It is small, it can be seen, and somebody asks about it
+B It is large, it costs much, and nobody else knows of it
+C It is new, it is written well, and it covers every fault
+D It is strict, it has a penalty, and it lasts for one year
+
+92 B True or false: If a leader breaks one of the commitments in a Finishing Well Covenant, they have lost God's love and should tear up the covenant.
+A True
+B False
+
+93 A True or false: John Mark once left the work, and at the end Paul asked for him because he was profitable to him for the ministry.
+A True
+B False
+
+94 B* The Pastor moves you from a cell which you love, and a new leader takes over. After two weeks a member rings you to complain that everything is different now. What do you do?
+A Listen to all of it, and then ring the new leader to explain how it ought to be done
+B Ask, "Have you told your leader?", speak well of the new leader, and then leave it there
+C Agree that it was better before, and invite the member to meet with you now and then
+D Write to the Pastor at once, and tell him that the new leader isn't ready for the work
+
+95 C* You lead the prayer team and everybody praises you, but you haven't prayed alone for weeks. Nobody knows it. What is the wisest step today?
+A Say nothing about it, since the team would lose heart if they ever heard such a thing
+B Announce a long season of prayer for the whole team, so that you'll be drawn along too
+C Tell your accountability partner plainly, and sit with God for ten minutes tomorrow
+D Wait until you feel the desire again, since prayer without feeling has no value to God
+
+96 B* You are leaving your unit at the end of the month. Two days before, you are still angry about something which one member did last year. What belongs in your handing over?
+A The list, the keys, and a clear warning about that member, so that nobody is surprised
+B The list, the keys, and what helps each person, without the story of my quarrel
+C The list only, and the keys later on, when I see that the new leader can be trusted
+D Nothing in writing, because the new leader should find out everything on their own
+
+97 B* A man of sixty-three, who has been a believer for two years, tells you that it's too late for him to finish anything for God. How do you answer him?
+A Tell him that God looks only at the heart, and that he has now earned a quiet old age
+B Read with him of the labourers hired at the eleventh hour, and give him a real task
+C Agree that it's late, and ask him to pray for the young people who have more time left
+D Remind him that he wasted many years, so that he will work twice as hard from now on
+
+98 C* In your covenant you wrote, "I'll always put my family first." Your accountability partner says that it's too misty. Which change is the best one?
+A "I'll love my family with all my strength until the last day of my life."
+B "I'll try to be at home more often, as far as the work will allow me to."
+C "I keep Thursday evening at home, and my son ticks it on the calendar."
+D "I'll never again let any meeting, call or visitor take me from my home."
