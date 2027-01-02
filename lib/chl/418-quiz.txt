@@ -1,0 +1,564 @@
+# EXL 418 quiz bank, from the Google Doc "CWA EXL 418 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 43
+@scenarios: 2
+@take: 6
+
+1 A In one sentence, what will a Pastor be asked about on the day of reckoning, according to Handout 43?
+A What his people were given to believe while they were in his care
+B What his people made of all the sermons that he preached to them
+C How many people joined the Church in the years of his ministry
+D Whether his board had agreed to everything that he was teaching
+
+2 D Which three things does Titus 1:9 show about the one who leads God's house?
+A He finds what is new, shares it with the elders, and lets the members decide about it
+B He studies for himself, warns other Churches, and keeps a list of all false teachers
+C He manages the house, guards the accounts, and sets aside money for the next year
+D He holds what he received, feeds people with it, and answers those who speak against it
+
+3 C What reason does Hebrews 13:17 give for following those who lead the Church?
+A They have studied longer than all the other members have
+B They were elected by the members, who can also recall them
+C They watch for your souls, as they that must give account
+D They have given more to the house than anybody else in it
+
+4 D Which part of guarding the faith can a senior Pastor share, and which not?
+A He can share the word at the end, but never the teaching or the watching
+B He can share all of it, as long as the board keeps a record in its minutes
+C He can share none of it, for only he may notice that something is wrong
+D He can share teaching, watching and weighing, but not the word at the end
+
+5 C What part does the board have in doctrine, in this programme's teaching?
+A It approves each sermon before Sunday, and may send one back to be changed
+B It decides by majority which doctrines are taught in the house in that year
+C It protects the framework in which he teaches, and does not vote on doctrine
+D It has no part in it at all, and need not even know what the Church believes
+
+6 C In 1 Timothy 4:16, what is a Pastor to take heed to, and in which order?
+A First to the doctrine, and then to himself
+B First to the flock, and then to the board
+C First to himself, and then to the doctrine
+D First to the errors, and then to the truth
+
+7 A Which pencil comes first when a Pastor tests a booklet, and why?
+A The blue one: it is honest, it shows what people hungered for, and it opens ears
+B The red one: danger must be marked before anybody can see something good in it
+C The red one: it saves time, for one mistake settles the matter of the whole book
+D The blue one: the red one is only used if the writer is not known to the Church
+
+8 D What was wrong with page nineteen of The Open Door?
+A It said that God runs to meet us, and the Scriptures do not teach that
+B It was written by a member who had no training and no office at all
+C It was printed on paper that the Church had not agreed to pay for yet
+D It said that the cross was never a price, and so took its heart away
+
+9 B How did Aquila and Priscilla deal with Apollos, who taught with something missing?
+A They stood up in the synagogue and warned the people about his teaching
+B They took him to themselves and explained the way of God more perfectly
+C They wrote to the other Churches that he was not to be received by them
+D They waited in silence until he should find out the rest for himself
+
+10 A According to Handout 43, a Pastor who finds that he has taught something false should take it back before the people who heard it.
+A True
+B False
+
+11 B According to Handout 43, a good shepherd tells his members to listen to nobody but him.
+A True
+B False
+
+12 A In Handout 43, the preached sermon is only one of several wells from which people drink what they believe.
+A True
+B False
+
+13 A* An elder lays a beautifully written booklet on your table. "It's going round in three groups. Is that what we believe?" Everybody is looking at you, and you have not read it. What do you say?
+A "I don't know yet. Nobody passes it on, and nobody throws it away. Give me two days."
+B "If it has no name on it, then it's false. Collect all of them, and burn them tonight."
+C "It did you good, so it must be from God. Let people go on reading what helps them."
+D "Let's vote on it now. If most of us have a good feeling, then it may be handed out."
+
+14 C* You have found out who wrote a tract that is wrong about the cross: a quiet man from the left side of the hall. What do you do first?
+A Name him on Sunday, so that everybody knows from whom the error has come
+B Take him off the register until he has apologised before the whole Church
+C Visit him, show him what is good in it, and ask how he came to write it
+D Ask the elders to watch him, and say nothing to him about it for a while
+
+15 A* A man whose father presented him with a bill for his childhood says, "There was never a bill with God. Love doesn't write bills." What is the best answer?
+A "There was one, and it was true. God took it away and nailed it to the cross."
+B "You're right. The cross only shows us how far God's love would go for us."
+C "God does keep a bill, and you'll go on paying it off as long as you live."
+D "We can't know that. It's enough that each of us feels loved in his own way."
+
+16 A* The choir has a new song that the young people love. In the chorus it says, "I don't need Your blood, I only need Your love." How do you deal with it?
+A Ask the leader what she loves in it, read 1 John 4:10 with her, and say that the line can't be sung
+B Forbid the song from the pulpit on Sunday, and give the choir to somebody else from the next week
+C Let it be sung, since nobody listens to the words as long as the tune brings young people to Church
+D Let the young people vote, because songs belong to those who sing them and not to the one who preaches
+
+17 D* On Monday forty members forward a voice message: whoever doesn't fast on Thursday will lose a child this year. Mothers are ringing you up in tears. What do you do?
+A Wait until Thursday has passed, so that everybody can see that the message wasn't from God
+B Go through all seven steps with two pencils first, and give your answer at the end of the week
+C Call the whole Church to fast on Thursday, just to be on the safe side, and then speak about it
+D Send word at once in your own voice that God blackmails no mother, and teach on it on Sunday
+
+18 B* Your associate has corrected from the pulpit, three Sundays running, what you taught last year. He never spoke to you about it, and in the matter he is half right. What do you do?
+A Correct him from the pulpit on the next Sunday, so that the Church knows who is in charge here
+B See him alone: first that it can't happen again, and then ask him to show you what he found
+C Say nothing to him, because he's half right and the truth matters more than order in the house
+D Take the matter to the board and let its members decide which of the two of you is to be believed
+
+19 A* You notice that in six months you have preached on duty, order and giving, and on hardly anything that shows who God is. A strange booklet on the Father's love is being read everywhere. What do you learn from it?
+A Your people were hungry, so you begin to feed them with what was missing
+B Your people are disloyal, so you preach on obedience for some weeks
+C Your people read too much, so you ask them to bring you all their books
+D Your people like change, so you invite a guest who can entertain them
+
+@group: Handout 44
+@scenarios: 2
+@take: 6
+
+20 B What does the "form of sound words" in 2 Timothy 1:13 mean?
+A A secret saying that only the one who leads the Church is allowed to hand on
+B An outline of healthy words that one has heard and holds fast in faith and love
+C A new revelation which every Pastor has to find for his own time and place
+D A legal text that the authorities need before they will register a Church
+
+21 C Twelve people in the net store each wrote five sentences of faith. What alarmed them?
+A None of them had written that Jesus had died for our sins
+B Most of them had copied their sentences from the old sheet
+C Only one of them had written down that Jesus rose from the dead
+D Only one of them believed what the Church has always taught
+
+22 C Which things belong in a statement of faith?
+A What the gospel stands on, and every custom that the older members hold dear
+B Only what all the Churches in the town have agreed on with each other so far
+C What the gospel stands on, and what the house must agree on to walk together
+D Whatever the Pastor and the elders are worried about in that particular year
+
+23 D What goes on the second sheet, How We Live Together?
+A Doctrines about which the elders could not agree when the first sheet was written
+B The names of members who have not yet been able to say all twelve of the sentences
+C Everything in the Bible that is too difficult for children and for new believers
+D What is dear to the house but is not doctrine, such as how it gives and when it fasts
+
+24 D What is the first step on the road to a new statement of faith?
+A The board appoints a committee of twenty
+B The members vote on a list of suggestions
+C The lawyer sends a model from another land
+D The senior Pastor takes up the pen himself
+
+25 A Who were the three testers of every sentence on Jetty Road, and why?
+A A child, an old woman and a lawyer: clear, easy to carry, fit to be attached
+B A scholar, a banker and a printer: learned, affordable, and pleasant to look at
+C Three elders who had been there longest: so that nothing old would be changed
+D Three members who were known to disagree: so that every quarrel came out early
+
+26 C What does the sample Article 4 say about voting on the statement of faith?
+A The members may change it at any time if two thirds of them want to
+B The board votes on it once a year, in January, before the promise
+C Neither board nor members vote on it, and its meaning is not changed
+D Only the founding members may vote on it, and only while they live
+
+27 A Which three things are looked for in somebody who wants to become a member?
+A He trusts in Christ, knows what the house teaches, and won't work against it while he asks
+B He can say all twelve sentences, has spoken in tongues, and has given for a whole year
+C He has served in a department, has two witnesses, and signs the promise of the teachers
+D He has left his old Church in peace, lives nearby, and comes to all the weekly meetings
+
+28 B Who signs the Teacher's Promise first?
+A The newest teacher, before the whole Church
+B The senior Pastor, before the one who is over him
+C The chairman of the board, before the lawyer
+D The leaders of the groups, before their members
+
+29 A According to Handout 44, the Scriptures stand above the statement of faith and can correct it.
+A True
+B False
+
+30 B According to Handout 44, somebody who has signed the Teacher's Promise must not report harm if it concerns a leader.
+A True
+B False
+
+31 A On number six, the teachers' sheet says that believers differ, holds on to John 10, and sends a troubled person to the Pastor.
+A True
+B False
+
+32 D* A visitor asks for one page that says what you believe. In the cabinet you find a sheet copied long ago, with a mistake in it that nobody has noticed. What is the best thing to do?
+A Give him the sheet and say nothing of the mistake, since hardly anybody reads such things
+B Tell him that a true Church has the Bible and needs no page that says what it believes
+C Cross out the mistake with a pen, and file the sheet again without telling anybody of it
+D Tell him honestly that it has to be put right, and then write one that people can say
+
+33 D* On the sixth evening a lorry driver says, "I can say ten. I can't say number eight, I've never seen it." He trusts in Christ and doesn't argue. What does the Pastor say?
+A "Then you can't belong here until you can say all twelve of them by heart."
+B "Then say it all the same. The feeling will come later if you only repeat it."
+C "Then we'll take number eight out, so that nobody has to stumble over it."
+D "Then say ten, and keep asking. Only don't teach against it while you do."
+
+34 D* A faithful teacher of young men brings you the promise unsigned. For two years he has been unsure about one of the sentences. How do you answer him?
+A Ask him to sign it anyway, since nobody would have noticed and the young men need him there
+B Tell the young men which sentence he doubts, so that they can protect themselves from it in time
+C Let him go on teaching as before, for a doubt is a private matter and concerns nobody but him
+D Honour his honesty, talk it through, and let him lay the task down in peace if he can't say it
+
+35 C* A man who has paid for the new roof wants to join. He says that Jesus was a great prophet and that more can't be known. What do you do?
+A Enter him in the register now, for he'll learn the rest in time and the roof has shown his heart
+B Give him back the money for the roof, and ask him not to come on Sundays until he has changed
+C Welcome him, offer to read John with him, and say that he can't be entered in the register yet
+D Ask the board to decide whether in such a case the third sentence could be read a little wider
+
+36 A* A member of the board proposes putting the word "only" in brackets where it says that Christ is the only way. Six of nine nod. What do you do?
+A Say that this is not voted on, hold no vote, and talk with each of the six afterwards
+B Hold the vote quickly, since you are sure that you can still win it with a good speech
+C Agree to it for one year, and look at the effect on the neighbours before you decide
+D Leave the matter to the lawyer, since it is his task to say what the sentence means
+
+37 A* The leader of the singing won't sign the promise. She believes all twelve sentences, but, "I don't sign things. My word must be enough." What is wise?
+A Ask what lies behind it, explain that the Pastor signs first, and let her say it before two people
+B Take the singing away from her at once, for whoever won't sign has something to hide from the house
+C Sign it for her yourself and put it in the file, so that the matter causes no trouble in the choir
+D Let everybody choose from now on whether to sign, so that nobody in the house feels watched by it
+
+38 C* A quarrel about one doctrine is going on in your Church just now. Somebody says, "Let's write a new statement of faith, then it's settled." What do you answer?
+A "Good. We'll write it this week, while everybody still feels strongly about it."
+B "Good. Each side writes its own, and then the members choose between the two."
+C "First we settle the matter itself. We'll write when half a year has gone by."
+D "We'll never write one, because such sheets are the cause of all our quarrels."
+
+@group: Handout 45
+@scenarios: 2
+@take: 6
+
+39 A Which four commands does 1 Thessalonians 5:19-21 put side by side?
+A Quench not, despise not, prove all things, hold fast that which is good
+B Speak often, be silent, believe all things, and forget that which is past
+C Wait for a sign, ask the elders, vote on all things, and do what is easy
+D Seek visions, fear prophets, write all things down, and tell it to everybody
+
+40 B What is prophecy for, according to 1 Corinthians 14:3?
+A To uncover, to frighten and to correct
+B To build up, to encourage and to comfort
+C To foretell, to decide and to command
+D To collect, to promise and to multiply
+
+41 A What follows from "the spirits of the prophets are subject to the prophets"?
+A Somebody with a word from God can wait, and can speak in order
+B Somebody with a word from God can't stop until it is all said
+C Only an appointed prophet may judge what other prophets say
+D A prophet has to obey every other prophet who is in the room
+
+42 B When is one clear "no" enough to put a word aside, in the seven questions?
+A When it comes at the last of the seven questions
+B When it comes at any of the first four questions
+C When all seven of them have been answered with no
+D When the person who spoke agrees with the answer
+
+43 B What does Deuteronomy 13:1-4 teach about a sign that really comes to pass?
+A It proves that the one who gave it was sent by God
+B It is not followed if it leads away from the Lord
+C It must be followed, even if the teaching is strange
+D It shows that the sign was only a trick of the man
+
+44 D What does the house rule say about a word on marriage, moving, money or leaving?
+A It is given at the microphone, so that many can pray about it
+B It is obeyed at once, for a delay would be a lack of faith
+C It is told only to the family, and the Pastor isn't troubled
+D Nobody acts on one word; it goes to the Pastor and is weighed
+
+45 B On which three occasions does the one who leads stand up while a guest is still speaking?
+A The time is over, a joke was clumsy, or somebody has left the hall
+B The gospel is denied, a person is exposed, or fear is being sold
+C A date was wrong, the sermon is dull, or the children are restless
+D He sees a small matter differently, is tired, or praises himself
+
+46 A To whom is "Touch not mine anointed" said in Psalm 105, and for whose sake?
+A To kings, for the sake of a handful of strangers
+B To members, for the sake of their own preacher
+C To prophets, for the sake of the one who is king
+D To strangers, for the sake of the priests in office
+
+47 D What makes the difference between the guest in 3 John and the one in 2 John?
+A Whether he was invited by letter beforehand
+B Whether he is well known in other Churches
+C Whether he asks for the costs of his journey
+D Whether he abides in the doctrine of Christ
+
+48 A According to Handout 45, somebody who brought a word in good faith and was wrong should be helped to see what she received and what she added.
+A True
+B False
+
+49 B According to Handout 45, only the one who preaches the sermon is teaching, so testimonies and songs need no care.
+A True
+B False
+
+50 A In the sample policy, the page on preaching also holds for the senior Pastor himself.
+A True
+B False
+
+51 B* At the early prayer a shy cleaner says, "I think the Lord has given me something, and I'm afraid of it." What does a wise Pastor do?
+A Calls her a prophetess, and asks her to speak in the service on next Sunday
+B Gives her a stool, asks only for what she received, and lets others weigh it
+C Thanks her kindly, and tells her that God speaks through the Pastor in here
+D Asks her what it means and whom it is for, until she has found an answer
+
+52 B* A young woman writes to you, "The ferry must not sail on Friday." It sails, and nothing happens. She comes to you, ashamed. What do you say?
+A Tell her that her prayers have surely turned the accident away from the ferry
+B Ask what she saw and what she added, and praise her for coming to you with it
+C Tell her not to speak of such things again until she has been properly trained
+D Tell the Church about it on Sunday, so that everybody can learn from her mistake
+
+53 C* A visitor stands up in the service and calls out, "God will replace the leadership of this house by December!" What do you do?
+A Let him finish, for it would look as though you were afraid of losing your own position
+B Have him carried out by the ushers, and forbid all prophecy in the Church from that day
+C Stop him kindly, have an elder listen to him, and tell the people what you hold of it
+D Announce a fast until December, so that the Church can find out whether it will come true
+
+54 C* A guest tells a father before everybody that his child will die this year unless he brings seven thousand tonight. He is running home for the money. What does the Pastor do first?
+A Waits until the offering has been counted, and then speaks with the guest in the back room
+B Prays silently in his chair that the father won't find the money when he gets to his house
+C Goes up now, takes the microphone, and says that no child dies because a father hasn't paid
+D Gives the seven thousand himself, so that the family is safe and the guest isn't put to shame
+
+55 A* The same guest has hinted before everybody that a wife is hiding something from her husband. She ran out. Who goes to her that night, and with which question?
+A Two women whom she can trust, who ask only whether she is safe at home tonight
+B The Pastor by himself, who asks what it is that she has been hiding from them
+C Her husband and an elder, who ask her to come back and say it at the altar
+D Nobody, because it's best not to speak about it and to let her sleep on it
+
+56 B* A famous preacher would like to come. He brings his own team, takes the offering himself and "doesn't fill in forms". How do you answer?
+A With an open door: for such a name one may lay the page aside for one weekend
+B Friendly and in writing: he is welcome on the same conditions as every guest
+C With a public warning: you tell the other Pastors in the town what he is like
+D With silence: you don't answer the letter and hope that he won't write again
+
+57 B* Three days before the event you learn that two Pastors who know your guest well hesitated for a long time before saying anything about him. Nothing has been announced. What is the wise step?
+A Go ahead, since nobody has said anything against him and the hall is booked
+B Ask them plainly whether they'd have him again, and wait if you're not sure
+C Go ahead, but have the offering counted before he gets up to preach at all
+D Ask the members on Sunday whether any of them have heard bad things of him
+
+@group: Handout 46
+@scenarios: 2
+@take: 6
+
+58 B Which four things does Handout 46 keep apart?
+A A doubt, a dream, a word from the Lord, and a decision of the elders
+B A slip, an error, a false teaching that is spreading, and a heresy
+C A joke, a custom, a difference in taste, and a change in the liturgy
+D A member, a visitor, a teacher from outside, and an enemy of the town
+
+59 D How does one recognise a heresy in the full sense?
+A A member asks a hard question about a truth of the faith and isn't satisfied at once
+B A teacher belongs to another Church and explains a passage differently from the Pastor
+C A new word is used in a house group that the older members have never heard before
+D A truth the gospel stands on is denied, after admonition, and people are gathered round it
+
+60 C Which two questions must not be mixed up when somebody has taught wrongly?
+A How long the sermon was, and how many people were listening
+B What the members think of it, and what the board will decide
+C How deep the teaching goes, and what is in the person's heart
+D Where he studied for it, and which books he has on his shelf
+
+61 B From which two directions does Paul expect danger in Acts 20:29-30?
+A From the rulers, and from the merchants
+B From outside, and from among themselves
+C From the young, and from the newcomers
+D From the poor, and from the rich members
+
+62 A What does Hebrews 10:12 show to somebody who thinks he must cover himself with the blood anew each morning?
+A Christ offered one sacrifice for ever, and has sat down
+B Christ offers Himself again whenever we get up to pray
+C Christ waits to see who will be awake at five o'clock
+D Christ covers only those who are in the hall with others
+
+63 D How does 2 Timothy 2:24-25 describe the one who corrects?
+A Strict, quick to answer, loud, and sure of his victory
+B Silent, careful, and never saying what the error is
+C Learned, famous, and supported by most of the members
+D Gentle, apt to teach, patient, instructing in meekness
+
+64 A What does "mark them" in Romans 16:17 mean?
+A To watch carefully, as a pilot watches a sandbank
+B To give them a bad name taken from the Scriptures
+C To put their picture and their story on the internet
+D To write their names up on a board in the entrance
+
+65 D Who decides that somebody is to be "avoided", and when?
+A Every house group for itself, as soon as somebody becomes awkward
+B The board by a majority, before the Pastor has talked to the person
+C The families who were hurt by it, without having to tell anybody else
+D The Church under the senior Pastor, after the road has been walked
+
+66 C Why was 1 John 2:27, "ye need not that any man teach you", written?
+A To show that after conversion a believer has no more need of any Pastor
+B To encourage every believer to start a meeting of his own in his house
+C To protect believers from people who claimed some special new knowledge
+D To tell the teachers of the Church that they should stop writing letters
+
+67 A According to Handout 46, the false sentence is answered publicly if it is spreading, while the person is dealt with in private.
+A True
+B False
+
+68 B According to Handout 46, somebody who uses a Bible evening to get an old woman's savings is first given two admonitions.
+A True
+B False
+
+69 A In 2 Thessalonians 3:15, the one with whom the Church has no company is still to be admonished as a brother.
+A True
+B False
+
+70 D* A minister of a daughter Church teaches that whoever misses the five o'clock prayer is "without the blood" all day. Since then the hall is full. How do you begin with him?
+A Write to the whole daughter Church that their minister has become a heretic and that he has to leave
+B Praise him for the full hall, and hope that the sentence will disappear by itself when the year is over
+C Send him a message with five verses, and ask him to answer each of them in writing by the next evening
+D Go there and hear it yourself, and then ask him how long he has been doing this and how he came to it
+
+71 A* During the talk he jumps up. "How many have you got at your prayer? I'm fighting for souls here!" What is the wise answer?
+A "You are. I'm only asking you not to say that one sentence until we've met again."
+B "Nobody speaks to me like that. From tomorrow on somebody else will lead here."
+C "You're right. Whoever has more people at prayer knows better what is true here."
+D "Then let the members decide on Sunday which of the two of us they'd rather hear."
+
+72 D* An old member brings you an exercise book. In her cell it's being taught that whoever hears God needs no Pastor. "I don't hear anything. Am I not saved?" What comes first?
+A Take the book and drive to the leader at once, for the old lady can wait until later
+B Ask her to go on writing secretly for three more months, so that there is more proof
+C Tell her that she should trust the leader, since so many people have come through her
+D Answer her from John 10, take her home, and thank her, before you go to the leader
+
+73 C* The leader of that cell has brought many people to Christ. You have not visited her cell for fourteen months, and in February you did not even look up when she wanted something. How do you open the talk?
+A Show her 1 John 2 straight away, so that she sees her mistake before she can explain
+B Tell her that everybody is upset, and that she should explain herself to the elders
+C Ask her to forgive you for that, and then ask her to tell you what she is teaching
+D Say nothing about February, for it would weaken your position before you've begun
+
+74 D* She listens, sees it in the text, and is ashamed. What is the best next step for the cell?
+A You close the cell for good and divide its members among the others without saying why
+B You put it right for her from the pulpit, with her name, so that nobody can misunderstand it
+C She says nothing to the cell about it, since it would only unsettle the people who trust her
+D She puts it right there in her own words, with you beside her, and later leads on with help
+
+75 A* A man who left two years ago with nine people stands in front of you. "I was wrong. Is there anywhere here where I could sit?" What do you do?
+A Receive him today, and talk over the weeks about what he understood and whom he owes a visit
+B Tell him that he can come back when he has brought the other nine with him to the Church door
+C Give him his old group back on the same Sunday, for whoever has been forgiven is as he was before
+D Let him stand at the back for one year, so that the others can see what happens to such a person
+
+76 B* An elder comes to you, shaking. "Pastor, I can't find in the Bible what you said about the dead on Sunday." What do you do?
+A Remind him of his promise, and ask him to speak to nobody about it from now on
+B Thank him, look it up with him, and put it right before the people if he is right
+C Tell him that an elder's task is to carry the Pastor and not to check his sermons
+D Ask the other elders whether he has been unhappy with your leading for some time
+
+@group: Handout 47
+@scenarios: 2
+@take: 6
+
+77 D What did the sixty-six corks on the old net show?
+A How many people had come to faith through the sermons of the last five years
+B Which members had been in Church on every Sunday, and who had stayed away
+C How many guests had preached in the house, and from which towns they came
+D From how many books of the Bible he had preached, and where the holes were
+
+78 C What does "all the counsel of God" in Acts 20:27 mean?
+A Every single verse of the Bible, preached in order within three years
+B All the advice that the elders of a Church give to the one who leads
+C God's whole plan in Christ, with nothing kept back that is profitable
+D Only those parts of the Bible which speak to the needs of the hearers
+
+79 C Which are among the six reasons why a good Pastor shrinks back from parts of it?
+A Order, prayer, patience and courage
+B Unity, honour, loyalty and kindness
+C Fear, taste, ignorance and weariness
+D Poverty, distance, weather and noise
+
+80 D Which three things did they do in Nehemiah 8:8?
+A Read quickly, told a story, and sent the people to their fields again
+B Sang a psalm, took an offering, and chose new leaders for the people
+C Fasted together, asked for a sign, and wrote down what each one saw
+D Read distinctly, gave the sense, and caused the people to understand
+
+81 A What is the goal of Paul's teaching in Colossians 1:28?
+A To present every man perfect, that is grown-up, in Christ Jesus
+B To present a large Church that is known in all the other towns
+C To present a few gifted people who can take over the teaching
+D To present a people who can list all the books of the Bible
+
+82 A What are the "big beams" in the plan for a year?
+A A few books of the Bible that are preached through in order
+B Three large events to which the whole town can be invited
+C The four Sundays on giving and the Sunday on the vision
+D The guests who are asked to preach at the three feasts
+
+83 B Why does the plan for a year leave some Sundays free?
+A So that the Pastor can be away on one Sunday in every month
+B So that there is room when God speaks or when something happens
+C So that the members can choose the text by a show of hands
+D So that there is enough time for all of the announcements
+
+84 C What do the house groups on Jetty Road study?
+A A booklet that each leader chooses by himself
+B A programme that is different in every group
+C The text of last Sunday, with three questions
+D The sermon of a well known preacher on video
+
+85 B Which class does the senior Pastor keep in his own hands?
+A The one for the choir and the musicians
+B The one for those who will teach others
+C The one for the newest visitors on Sunday
+D The one for the youngest of the children
+
+86 A According to Handout 47, a yearly plan may be changed when God speaks clearly or when a disaster strikes.
+A True
+B False
+
+87 B According to Handout 47, the board has to approve the teaching plan before the Church may see it.
+A True
+B False
+
+88 A According to Handout 47, children are the first step of the stairway, and not people to be kept busy until they are older.
+A True
+B False
+
+89 B* A history teacher shows you, with a red face, that in five years you have not preached from thirty-eight books, and only six times on who God is. What do you do with it?
+A Explain to him that nobody else could have done any better
+B Bear it, thank him, and let the gap shape next year's plan
+C Ask him to burn the exercise books before others see them
+D Preach from all thirty-eight of them in the next ten months
+
+90 D* An intercessor says, "You can't plan what God is going to say. We've always been led by the Spirit." How do you answer?
+A The plan is fixed now and can't be altered, for God is a God of order and not of sudden changes
+B You're right, so from now on nobody prepares anything, and we'll see on Sunday who has a word
+C The Spirit leads only in the prayer meeting, while the sermons are a matter of study and of order
+D The plan is made on one's knees, in pencil, with free Sundays, and it gives way when God speaks
+
+91 C* According to the plan it's "The joy of giving" on Sunday. On Thursday a bus with eleven people from your area drives into the river. What do you do?
+A Keep to the plan, since a Church has to learn that order holds even in hard times
+B Preach on giving after all, and take a special offering for the families that day
+C Lay the plan aside, mourn with the people, and speak of the hope of the resurrection
+D Cancel the service, for on such a day nobody is able to listen to a sermon at all
+
+92 C* You're preaching through First Corinthians. In two weeks it's the chapter that touches what is known to have happened in a family in the third row. What is right?
+A Leave out the chapter quietly, and go on with the next one as though it weren't in the letter
+B Preach it, and look over to the third row now and then so that they know whom it is meant for
+C Visit them beforehand, tell them that it's coming and not because of them, and preach it straight
+D Invite a guest for that Sunday, so that the family can't be angry with you about it afterwards
+
+93 C* A beloved teacher has led the foundation class for nineteen years from yellowed sheets. Two things in them are not right. How do you go about it?
+A Correct the two things from the pulpit, so that all those she has taught can hear it
+B Say nothing, since nineteen years of faithfulness weigh more than two small mistakes
+C Honour her, sit in on it, write the sheets afresh with her, and give her somebody to train
+D Give the class to somebody younger at the end of the month, and thank her in a letter
+
+94 B* On a Sunday you time it: fifty-one minutes pass before the Bible is opened, fourteen of them with announcements. What do you change?
+A Make the sermon shorter, so that the people can still get home at the time they are used to
+B Put the announcements on a sheet, have three of them read out, and move the rest to the yard
+C Leave it as it is, for announcements show how much life there is in the Church at the moment
+D Move the sermon to an evening in the week, when there's nothing to announce to the people
+
+95 B* It's going well: the series, the order, the full boxes in the plan. In August you notice that you haven't wept over a text for weeks. What do you do?
+A Add two more series to the plan, so that there is something new to look forward to
+B Keep a free Sunday unprepared, and go back to where you first understood the Word
+C Ask a guest to preach until Christmas, and use the time for the building accounts
+D Tell nobody, and go on, since feelings have nothing to do with a faithful ministry
