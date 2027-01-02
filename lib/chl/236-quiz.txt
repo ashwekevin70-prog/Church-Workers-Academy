@@ -1,0 +1,580 @@
+# CHL 236 quiz bank, from the Google Doc "CWA CHL 236 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 26
+@scenarios: 2
+@take: 5
+
+1 C In the council of week 316, what did the seven do with what they really thought about the Pastor's three months?
+A They wrote it to him in a letter the next day
+B They had Kalu put it into the minutes for him
+C They said it to each other in the yard afterwards
+D They asked Brother Luka to bring it up for them all
+
+2 C Which question did Bitrus, the night watchman, put to Terfa at the gate?
+A "Is he ill?"
+B "Who decided?"
+C "Does he know?"
+D "Did you vote?"
+
+3 C What does "First the tent, then your tents" mean, taken from Numbers 11:16-17?
+A A leader first puts his own department in order, and then he helps the others
+B A leader first looks after his family's home, and then takes an office in the house
+C A leader belongs first to the team beside the Pastor, then to the one he leads
+D A leader first builds the place of worship, and then the houses of the members
+
+4 D How does an "ambassador" at the council table speak?
+A He carries the burden of the whole house, and asks what would serve it best
+B He keeps silent about his area so that nobody feels left out by him
+C He brings greetings from other Churches and invites them to come
+D He stands up for his own area and reports at home what he got for it
+
+5 D What were the five men at Antioch doing when the Holy Ghost spoke (Acts 13:2)?
+A They were counting votes on a new missionary
+B They were writing a long letter to the Churches
+C They were settling a quarrel in the house
+D They were ministering to the Lord and fasting
+
+6 C What are the three kinds of sentence that the Pastor now names before he speaks in the council?
+A Teaching, correcting and consoling
+B Praying, planning and reporting back
+C Telling, asking and thinking aloud
+D Praising, warning and giving thanks
+
+7 D What is the fourth of the six steps from seven opinions to one mind?
+A The same vote: we raise hands and count
+B The same friends: we meet outside as well
+C The same reward: each area gets its own fair share
+D The same quiet: we ask God, and stop talking
+
+8 A How does the handout answer the claim that Acts 13 shows a Church led by several equals?
+A Luke tells of gifts, not of five men ruling; God sets one Pastor over a house
+B Antioch was an exception, because there was no Pastor anywhere at that time
+C Those five took turns in ruling, and each of them had the final word for a year
+D Acts 13 is no help for us, because the Church at Antioch came to an early end
+
+9 B True or false: According to the handout, "one mind" means that all the members of a senior team hold the same opinion on every question.
+A True
+B False
+
+10 A True or false: When the Pastor says, "I'm telling you something," the matter is settled, and the council asks how it can help.
+A True
+B False
+
+11 C* You told your Pastor in the council, "You know best," although you thought otherwise. What do you do on Monday?
+A Go to him, and tell him what each of the others had said out in the yard
+B Say nothing more, since the minutes already show that nobody objected
+C Go to him, correct your own sentence, and leave what the others think to them
+D Ask somebody older to tell him in such a way that your name is left out
+
+12 B* You are to lead for three months people who were your equals until now. What do you do first?
+A Wait until the first day, and then explain the new rules to all of them at once
+B Visit each, and ask what they need, what they fear, and how they will tell you
+C Keep a quiet list of how punctual each one is, so that you can be fair to them
+D Tell them that nothing at all has changed, so that nobody feels uncomfortable
+
+13 A* Your area has lost the free Saturday to another department. Your people ask you how it came about. What do you say?
+A "We gave it to the children this time. Here's why, and I stand by it"
+B "I did all I could for you, but the others were too strong for me"
+C "Ask the Pastor about it. I would rather not say anything just now"
+D "It was decided, and you know that we have no say in such things"
+
+14 A* Somebody new sits at your council table and has said nothing for three meetings. What helps most?
+A Let them speak first on an open question, and tell them afterwards it was good
+B Leave them alone, since people who have something to say will surely say it
+C Tell them in front of all that the council expects more of them from now on
+D Give their seat to somebody else who is used to speaking up in a large group
+
+15 D* A branch Pastor has made a mistake, and his people are standing around him. You come from the centre. What do you do?
+A Correct him at once in his own yard, so that his people hear the right thing
+B Say nothing to him, and report him to the council at its next meeting instead
+C Ask his people quietly what else he has got wrong since he first came there
+D Protect his authority before his people, and speak honestly with him when alone
+
+16 C* The Pastor says something in passing about moving the kitchen. Two directors want to begin at once. What do you ask him?
+A "Pastor, how much are we allowed to spend on it, and by when?"
+B "Pastor, shall we vote on it, so that everybody is behind it?"
+C "Pastor, are you telling us this, or asking us, or thinking aloud?"
+D "Pastor, which one of us two do you want to have in charge of it?"
+
+@group: Handout 27
+@scenarios: 1
+@take: 5
+
+17 B What did Kalu find when he counted a year of minutes?
+A Of 118 matters, nearly all had been settled well
+B Of 118 matters, 21 had really needed the council
+C Of 118 matters, 49 had really needed the council
+D Of 118 matters, 37 had led to an open quarrel
+
+18 A The Hebrew word for "counsel" in Proverbs 11:14 is related to what?
+A To the ropes with which a ship is steered
+B To the coins with which a tax is paid
+C To the lamp with which a room is lit
+D To the scales with which corn is weighed
+
+19 D What does the talebearer of Proverbs 11:13 carry out of the house, going by the Hebrew word "sod"?
+A The money that had been laid by for the poor
+B The good name of the strangers at the gate
+C The tools which belonged to the whole family
+D The close circle of trust, and what was said in it
+
+20 A What changed in week 322 about the way in which the council was led?
+A Terfa led the conversation, while the Pastor listened and decided
+B The council voted first, and the Pastor then announced the result
+C The Pastor left the room, and the seven settled the matter alone
+D Kalu led the conversation, while the others wrote the minutes
+
+21 C On what ground does somebody belong to the Leaders' Council in the terms of reference?
+A Because of the years they have been a member
+B Because of a vote that is held every January
+C Because of the chair they hold, and not for life
+D Because of the gifts they bring to the house
+
+22 B What makes line 4 of the council paper from Ebun and Brother Nuhu a mark of honesty?
+A Those who dislike the plan are named there one after another
+B Those who want the plan write down what speaks against it
+C Those who wrote the plan leave out how sure they are of it
+D Those who pay for the plan give their opinion before others
+
+23 A What are the only three words allowed in the last column of the Open Page?
+A Done, stuck, we let it go
+B Begun, in progress, nearly
+C Good, better, best of all
+D Urgent, normal, can wait
+
+24 A What do the minutes of a council never write down?
+A Who wept, who was angry, and who was against it
+B Who does what, and by which day it will be done
+C What was decided, and the reason that was given
+D When the council will look at the matter again
+
+25 A True or false: If a council learns that a child is being harmed, confidentiality does not hold, and the matter goes at once to the right people.
+A True
+B False
+
+26 B True or false: The one who decides must also be the one who leads the conversation, or his authority grows smaller.
+A True
+B False
+
+27 B* At the meeting somebody brings up a new matter without a page. Nobody would be harmed by waiting. What does the one who leads say?
+A "We have no time for that tonight. You should have thought of it earlier"
+B "Please write it on one page by Monday week. I want us to do it justice"
+C "Let us settle it quickly now, so that we do not have to come back to it"
+D "Tell it to the Pastor alone, and then the council need not hear about it"
+
+28 B* On your agenda stands "Youth work". How do you turn it into something that the council can answer?
+A "Youth work: what there is to say, and any other business"
+B "Who leads the Friday group from August, and who helps them?"
+C "Youth work: a longer report by the leader on the whole year"
+D "Youth work: everybody may say whatever comes to their mind"
+
+29 C* A decision of last month has not been carried out. Ladi has to say so in front of everybody. What do you ask her?
+A "Why didn't you do it?"
+B "Who else is to blame?"
+C "What do you need?"
+D "Shall we take it away?"
+
+30 B* You let something slip about a decision that the Pastor wanted to tell somebody himself. What do you do?
+A Ask your friend not to tell anybody, and hope that it goes no further
+B Go to the Pastor the same day, and tell him what you said and to whom
+C Wait to see whether anybody speaks of it, and then explain it to them
+D Tell the person concerned at once yourself, so that they hear it gently
+
+31 A* Your wife or husband sees after the council that something is weighing on you, and asks. What is a good answer?
+A "It was hard tonight. It isn't mine to tell. Will you pray for me?"
+B "I'll tell you, but you must promise me not to tell anybody at all"
+C "There is nothing the matter. Why do you always have to ask me that?"
+D "I can't tell you, but you would be shocked if you knew who it was"
+
+32 A* Two members say, "We settled item four with the Pastor by telephone yesterday." The others had prepared for it. What does the one who leads say?
+A "Then we're telling. Pastor, would you say what you've settled, and why?"
+B "Then we'll begin again from the start, as if nobody had telephoned at all"
+C "Then item four is off the card, and there is no need to speak about it"
+D "Then the two of you were wrong, and the council will decide it tonight"
+
+@group: Handout 28
+@scenarios: 2
+@take: 5
+
+33 C Why did Paul speak to Peter "before them all" (Galatians 2:11-14)?
+A It was about the hour of the service, and nobody could agree on it
+B It was about the journey with Mark, and Barnabas had asked him to
+C It was about the truth of the gospel, and others were being drawn in
+D It was about the gifts for the poor, and the money had gone astray
+
+34 B What does Peter's later letter show about how he took that correction?
+A He never mentions Paul's name again
+B He calls Paul "our beloved brother"
+C He asks the Churches to avoid Paul
+D He complains about what Paul wrote
+
+35 B The Greek word for the sharp "contention" in Acts 15:39 stands in one other place. What does it mean there?
+A To drive false teachers out of the assembly
+B To provoke one another to love and good works
+C To beat the air without ever hitting a thing
+D To shake the dust off one's feet and go on
+
+36 D Into which four kinds does the handout sort what lies on the table?
+A Money, time, people and buildings
+B Old, new, borrowed and forbidden
+C Small, large, urgent and hopeless
+D Truth, the way, taste and honour
+
+37 C What did the Pastor decide about Saturday at five in week 326?
+A Every Saturday, and the same four people go on serving
+B No more Saturdays, and all are invited to come on Sunday
+C Three times a month, and new people take over the work
+D Once a month, and Sunday Services takes charge of it all
+
+38 B What does "one voice" outside not mean?
+A That all of them walk the same way together now
+B That one tells a lie about how hard it was
+C That one gives the reason which was agreed
+D That one says who will be told, and when
+
+39 D What does Paul do in Philippians 4:2-3 for two women who no longer go the same way?
+A He names the guilty one, and has her removed from the gospel work
+B He tells both to be silent, and gives their work to two other people
+C He asks the Church to vote on which of the two of them was right
+D He beseeches each of them, honours both, and asks a third to help
+
+40 B What stands on a page of deeds such as the one Araba wrote about Ekow?
+A A name from the Bible that fits what he has done
+B Days, what was said and done, and how she knows it
+C What all the others think about his heart and motives
+D How many years he has served, and what he earned
+
+41 B True or false: The handout takes Galatians 2 as permission for any worker to correct the Pastor in front of the congregation.
+A True
+B False
+
+42 A True or false: If a decision would harm somebody or break the law, a council member does not carry it, not even for one day.
+A True
+B False
+
+43 C* You lost the argument in the council. At the gate one of your people asks, "And?" What do you say?
+A "I fought for you. I really did, but more was not to be had"
+B "I was against it, but please don't tell anybody I said that"
+C "We've decided. Here's the reason, and here's what it'll cost us"
+D "Ask the Pastor about it. It certainly wasn't my idea at all"
+
+44 B* Two members of the council are arguing, and each answers what the other did not say. You are leading. What do you do?
+A Have both leave the room until they have calmed down a little
+B Have each put the other's case until they say, "Yes, that's it"
+C Take a vote, so that the quarrel comes to an end at long last
+D Split the matter down the middle, so that each has got half
+
+45 D* On the day after the decision you remember an important fact which nobody had mentioned. What do you do?
+A Keep it to yourself, because the matter has been settled
+B Tell your team, so that they know that you had been right
+C Carry out the decision slowly until somebody else sees it
+D Go back to the Pastor once, and tell him the new fact
+
+46 D* A director agreed in the room and then told branch Pastors by telephone to go slowly. It is the first time you have proof. What do you do?
+A Read the page aloud at the next meeting of the directors
+B Ring all the branches to find out what else he has said
+C Call him an Absalom, so that everybody is warned in time
+D Write down the deeds, go to him alone, and hear him first
+
+47 D* You have spoken with him, and after seven weeks it happens again. What comes next?
+A Speak to him a second time, and then a third time
+B Take his office away from him yourself, and today
+C Ask the other directors to vote on his removal
+D Tell the Pastor before there is a second conversation
+
+48 D* A council member has serious facts about hidden sin on the part of the Pastor. Where does he go?
+A To the council, so that it can sit in judgement on the Pastor
+B To a few trusted members, so that he is not alone with the facts
+C To the congregation, so that everybody hears the truth at once
+D To those whom the constitution names, and the safeguarding lead
+
+@group: Handout 29
+@scenarios: 2
+@take: 5
+
+49 A What did David do with the water from the well of Bethlehem?
+A He poured it out unto the LORD
+B He shared it with all the army
+C He drank it, and praised the three
+D He sent it back to Bethlehem
+
+50 A What did the Pastor do with the window that Godwin and Danladi had cut for him?
+A He gave the room to the children in the afternoons
+B He had it closed up again before the next Sunday
+C He moved his desk, and kept the room for himself
+D He had the two men pay for the glass themselves
+
+51 A What did Aaron and Hur not do in Exodus 17:12?
+A They did not take the rod out of Moses' hand
+B They did not go up to the top of the hill
+C They did not look for a stone for him to sit on
+D They did not stay until the sun went down
+
+52 D What are the four services which a senior team owes its Pastor?
+A Praise, obey, defend, and keep him happy
+B Plan, count, report, and keep the books
+C Preach, teach, baptise, and keep the keys
+D Carry, advise, protect, and keep his heart
+
+53 B To what in Jonathan did his armourbearer say, "I am with thee according to thy heart"?
+A To his wish to become king of Israel in the place of his father Saul
+B To his trust that the LORD would work, which he then put to the test
+C To his anger with the men who had stayed behind under the tree
+D To his plan to make peace with the garrison before the battle began
+
+54 C What does Paul praise in Timothy (Philippians 2:20-22)?
+A That he carries Paul's bag faithfully
+B That he defends Paul against his critics
+C That he naturally cares for the people
+D That he always agrees with what Paul says
+
+55 D Why was Jesus "much displeased" with His disciples in Mark 10:13-14?
+A They had fallen asleep while He was praying in the garden
+B They argued about who would sit at His right hand one day
+C They had forgotten to take bread with them in the boat
+D They kept children away from Him, wanting to protect Him
+
+56 B What happens to the Pastor's chair at the council while he is away?
+A Terfa sits on it until the Pastor is back
+B It stays where it is, and it stays empty
+C It is put in the store until he comes back
+D The council members take turns to sit on it
+
+57 A True or false: In a young Church with few hands it is right that everybody takes hold of several tasks, and later the tasks are handed on as people are added.
+A True
+B False
+
+58 B True or false: The handout teaches that a loyal helper does everything his leader wants, as Joab did with the letter about Uriah.
+A True
+B False
+
+59 B* Your Pastor says while passing, "It'd be lovely to have a lamp over that door." It would cost the Church money. What do you ask?
+A "Pastor, how many lamps do you want?"
+B "Pastor, was that a sigh or a task?"
+C "Pastor, shall we do it as a surprise?"
+D "Pastor, whose fault is it that it's dark?"
+
+60 C* You would like the ushers to use the other door. It is your own idea. What do you tell Grace?
+A "The Pastor wants them to use the other door from Sunday on."
+B "The council has settled it that they use the other door now."
+C "I would like them to use the other door. What do you think?"
+D "Everybody thinks that they ought to be using the other door."
+
+61 D* You have noticed something that the Pastor does not see about himself. It is small, but it hurts a young man. How do you tell him?
+A In the council, so that the others can confirm what you have observed
+B After a year, when several such things have come together on your list
+C Through his wife, because she will find better words for it than you
+D Alone, soon, one thing only, with a day, and then leave it with him
+
+62 C* A list at the study door is meant to keep the Pastor free. How do you find out whether it has become a wall?
+A Ask the directors whether they are still able to get to him
+B Count how many people ask for an appointment in each month
+C Ask those who clean and watch when they last spoke with him
+D Ask the office whether the list has been saving them trouble
+
+63 B* The Pastor is away for three months. Somebody says, "Now that he's away, we could finally change the order of service." What do you do?
+A Try it out for a month, and tell him about it afterwards
+B Put it on the list of things that are being kept for him
+C Ask the congregation to decide it by a show of hands
+D Do it, since the council has the full power at present
+
+64 B* Your Pastor, under pressure, asks you to write that 400 came to the festival, when it was 260. What do you do?
+A Write 400, because it is his decision and he will answer for it
+B Say kindly that you can't, and bring him a good letter that is true
+C Write 330, because that lies half way between the two numbers
+D Refuse, and tell the council at once what he has asked you to do
+
+@group: Handout 30
+@scenarios: 1
+@take: 5
+
+65 B How had the nine plates under the cloth come about?
+A Out of a decision of the council about the rights of its members
+B Out of love, at the time when the leaders worked through the meal
+C Out of fear, because the leaders had complained about the queue
+D Out of a gift that a builder had made to the council every year
+
+66 D What does Samuel add in 1 Samuel 12:3 after his questions about ox, ass and bribe?
+A "And I will judge you for it"
+B "And I will leave you today"
+C "And my sons will answer you"
+D "And I will restore it you"
+
+67 D Why did Nehemiah not take the bread of the governor?
+A Because it was forbidden to him by the king of Persia
+B Because the governors before him had already eaten it
+C Because he wished to shame the priests in Jerusalem
+D Because he feared God, and the people's load was heavy
+
+68 C Into which three heaps does one sort what comes because of the chair?
+A What is mine, what is yours, and what belongs to the builders
+B What is cheap, what is costly, and what nobody can pay for now
+C What the work needs, what is honour, and what has simply grown
+D What is old, what is new, and what will be needed next year
+
+69 B With what does Gehazi's road begin in 2 Kings 5:20?
+A He lies to his master about the road
+B He counts what his master has let go
+C He hides two bags of silver at home
+D He asks his master for higher wages
+
+70 D What does 1 Peter 5:3 put in the place of "being lords over God's heritage"?
+A "Being servants of the king"
+B "Being strangers in the land"
+C "Being teachers of the nations"
+D "Being ensamples to the flock"
+
+71 A What did Mama Talatu say about the plate for the Pastor?
+A She puts it there herself, and nobody is to take that from her
+B It should go to the youngest child in the queue from now on
+C It had only ever been meant for the years of the new roof
+D The council ought to vote each year on who is to receive it
+
+72 C Which two roads does a senior team need besides the seven hard questions among equals?
+A One that leads to the press, and one to the authorities
+B One for the men's complaints, and one for the women's
+C One that asks from below, and one that leads upwards
+D One that counts the money, and one that counts people
+
+73 B True or false: The handout uses Nehemiah to teach that a Church should not give its Pastor a living or gifts of honour.
+A True
+B False
+
+74 A True or false: Firm, Spirit-led leadership is a gift of God; what is wrong is manipulation and serving oneself.
+A True
+B False
+
+75 A* You have given the hall to your cousin and told somebody from the stores that it may be needed. How do you test your decision?
+A Change the names round, and ask whether it is still a good decision
+B Ask your cousin whether he would mind if the other man were angry
+C Look up which of the two of them has been a member for more years
+D Wait and see whether the man from the stores makes a complaint
+
+76 B* A builder who hopes for a contract has secretly paid your son's school fees. You have a say in the contract. What do you do?
+A Thank him in private, and take care to be fair when you decide on it
+B Tell the Pastor and finance, pay it back, and give up your say in it
+C Keep quiet, since you cannot be quite certain that it came from him
+D Give him the contract, and ask him to lower his price by the fees
+
+77 C* The Church gives the Pastor a suitcase and an envelope in front of everybody, and it is entered in the gift book. What does he do?
+A He sends it back, so that nobody may think he serves for money
+B He takes it, and says that it would really not have been necessary
+C He receives it with joy, and thanks God for those who gave it
+D He gives it to the council, so that it is shared out among them
+
+78 A* A brother once kept back festival money. He has repented and paid it back. He is the best builder in town. What do you offer him for the new hall?
+A To look at every wall, while somebody else has bills and signatures
+B To lead the whole committee, because we do believe in forgiveness
+C To stay away from the building, because nobody can trust him again
+D To hold the purse with a second person, so that he can prove himself
+
+79 D* Your young assistant fetches your dry cleaning, looks after your children, and always says, "Of course, sir." What do you do?
+A Ask her once more whether she minds, and go on if she says she does not
+B Praise her in front of everybody for how willingly she always serves
+C Give her a better title, so that the extra duties are worth her while
+D Write down her work, pay what is owed, and stop asking for the rest
+
+80 B* A generous giver asks that her son should lead the choir while the Pastor is away. What is the right answer?
+A Say yes until the Pastor is back, because the school needs her money
+B Thank her, say no to the office, and invite her son to sing along
+C Say nothing, and hope that she has forgotten about it by September
+D Read her letter aloud in the council, so that she feels ashamed of it
+
+@group: Handout 31
+@scenarios: 2
+@take: 5
+
+81 A What did the Pastor ask Terfa after he had read the fourteen pages?
+A How long it would take him to notice if the Lord did not come along
+B How long it had taken him to write all of it down after his work
+C Why he had not asked the other six before he wrote all of it down
+D Whether he could make it shorter, so that it fitted on one page
+
+82 A What was missing from God's offer in Exodus 33:1-3?
+A That He Himself would go up in their midst
+B That an angel would go before them on the way
+C That they would drive out all their enemies
+D That the land would flow with milk and honey
+
+83 C What did God promise Moses in Exodus 33:14?
+A "Thy people shall fear thee, and I will give thee silver"
+B "Mine angel shall serve thee, and I will give thee sleep"
+C "My presence shall go with thee, and I will give thee rest"
+D "Thy staff shall bud again, and I will give thee a crown"
+
+84 A Which two things does David want to do in the house of the LORD (Psalm 27:4)?
+A To behold His beauty, and to enquire
+B To offer bullocks, and to build a wall
+C To hide from Saul, and to sharpen swords
+D To count the people, and to give laws
+
+85 A What did Jesus know after the morning in Mark 1:35-38, although all men were seeking for Him?
+A Which work was His: the next towns also
+B That He ought to stay longer in Capernaum
+C That His disciples should take His place
+D That the time of preaching was now over
+
+86 A Which four parts belong to a rule of life in this handout?
+A Prayer, the Word, rest and accountability
+B Worship, giving, visiting and singing aloud
+C Sleep, food, exercise and friendship
+D Planning, meetings, reports and review
+
+87 C What had the leaders of Israel left out in Joshua 9:14, although they had checked the bread?
+A They had not asked where the men had bought the bread
+B They had not told Joshua that the men had come to them
+C They had not asked counsel at the mouth of the LORD
+D They had not taken a vote among the princes of the people
+
+88 C Why did it go wrong the first time the ark was brought up, though everybody was in favour (1 Chronicles 13 and 15:13)?
+A They had not asked all the leaders of Israel
+B They had not brought enough people with them
+C They had not sought God after the due order
+D They had not waited until the harvest was in
+
+89 A True or false: The test of a rule of life is whether one could keep it in one's worst week too.
+A True
+B False
+
+90 B True or false: According to the handout, seeking the kingdom of God first means that a servant of God has no need of a day of rest.
+A True
+B False
+
+91 D* Your department is flourishing, and you notice that you have not prayed alone for two months. What do you do tomorrow morning?
+A Draw up a great plan with an hour of prayer a day, and announce it to all
+B Give up your office, since somebody like you may not lead a department
+C Wait until something goes wrong, for then prayer will come back by itself
+D Be with God for ten minutes with nothing in your hand, and tell one person
+
+92 A* You help to lead a Church that is four years old. There are few hands, and you have three tasks. What does the handout advise?
+A Serve gladly, keep a short time with God and one evening free, hand on tasks later
+B Give back all three of the tasks at once, until the Church has found enough people
+C Leave out prayer and rest until the Church has grown, because the work comes first
+D Hold on to all three tasks for good, because nobody else will do them as well as you
+
+93 C* In your council all the facts are clear and everybody is in favour. The Pastor asks whether anything is missing. What do you suggest?
+A Settle it quickly, since agreement is the surest sign of God's will
+B Ask God to bless what has been decided, and close with a song of praise
+C Look up what the Word says about it, and be quiet before God together
+D Look for somebody who is against it, so that there is at least a debate
+
+94 B* A member of the council says, "I think the Lord showed me a woman with two jugs, one not hers. I don't understand it." What do you do?
+A Ask her not to bring such things into a meeting where decisions are made
+B Lay it down to be tested, ask those it may concern, and the Pastor decides
+C Act on it at once, because a picture from God may not be questioned by men
+D Explain to her straight away what it means, so that nobody is left unsure
+
+95 D* The Pastor calls the Church to a day of fasting. A member takes medicine every day. What is right for her?
+A To fast like all the others, because God will protect her health
+B To stop the medicine for that day, so that her fast is complete
+C To keep away from the prayers, because she cannot really join in
+D To ask her doctor first, and give up something other than food
+
+96 D* It is the second week of your new rule of life, and you feel nothing when you pray. What do you do?
+A Double the time until you begin to feel something in prayer again
+B Speak more strongly in the meetings, so that nobody will notice it
+C Give up the rule, because God only hears what comes from feeling
+D Keep going to your place, don't act it, and tell somebody if it lasts
