@@ -124,7 +124,7 @@ export default function (r) {
     if (cp.kind === 'choice') {
       const o = opts(cp), k = Number(c.b.answer); if (!Number.isInteger(k) || k < 0 || k >= o.length) bad('Choose one answer');
       answer = String(k); correct = cp.answer < 0 ? 1 : (k === cp.answer ? 1 : 0);
-    } else { answer = v(c.b.answer, 2000); if (words(answer) < 3) bad('Write your answer in a sentence or two'); }
+    } else { answer = v(c.b.answer, 8000); if (words(answer) < 3) bad('Write your answer in a sentence or two'); }
     run(`INSERT INTO cp_answers(enrollment_id,checkpoint_id,answer,correct,tries,at) VALUES(?,?,?,?,1,?)
       ON CONFLICT(enrollment_id,checkpoint_id) DO UPDATE SET answer=excluded.answer,correct=excluded.correct,tries=cp_answers.tries+1,at=excluded.at`, e.id, cp.id, answer, correct, now());
     return {correct: correct !== 0, handout: handoutView(e, h, false)};

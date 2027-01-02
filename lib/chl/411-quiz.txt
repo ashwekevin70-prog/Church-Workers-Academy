@@ -1,0 +1,592 @@
+# EXL 411 quiz bank, from the Google Doc "CWA EXL 411 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 1
+@scenarios: 1
+@take: 4
+
+1 D What are the two charges that God lays on the senior Pastor, as Handout 1 names them?
+A The pulpit and the finances
+B The visits and the meetings
+C The vision and the buildings
+D The altar and the oversight
+
+2 A In Exodus 18:19-20, what does Jethro tell Moses to do before he speaks of able men?
+A To stand for the people to God-ward, and to teach them the way
+B To choose seventy elders, and to give each of them a tribe
+C To rest for a season, and to let Aaron judge in his place
+D To hear the great matters first, and the small ones at night
+
+3 C Which daily weight does Paul name after his stripes, prisons and shipwrecks (2 Corinthians 11:28)?
+A The thorn that was in his flesh
+B The hunger and the thirst by day
+C The care of all the churches
+D The false brethren in Jerusalem
+
+4 D What did the twelve refuse in Acts 6?
+A To listen to the complaint about the widows
+B To let the multitude look out the seven men
+C To take any part in how the food was shared
+D To leave the word of God and serve tables
+
+5 D Which matters belong in the first row of the Gate Page?
+A Those which have cost the Church the most money that year
+B Those which somebody has asked him about more than twice
+C Those which nobody else in the house is willing to carry
+D Those for which the Pastor himself must answer before God
+
+6 A What can a senior Pastor never hand over to anybody else?
+A The account that he will give for the souls in his care
+B The weekly work of setting services and events in order
+C The preaching on any Sunday on which he is in the house
+D The visiting of the sick and of those who are in prison
+
+7 C What did Samuel build in Ramah, the town where he judged Israel (1 Samuel 7:17)?
+A A house for the elders
+B A school for the priests
+C An altar unto the LORD
+D A wall about the gate
+
+8 A In Acts 6 the same word for ministry (diakonia) stands over the bread for the widows and over the ministry of the Word.
+A True
+B False
+
+9 B Handout 1 teaches that a faithful Pastor must keep a fixed number of hours in prayer each morning.
+A True
+B False
+
+10 C* It is Thursday, eight in the morning, and the Pastor is at prayer. A woman stands at the office door and says only, "I have to see him." What should the one who keeps the door say?
+A "Nobody disturbs the Pastor in the morning. Come back on Monday."
+B "Write down what it's about, and he'll read it on Tuesday afternoon."
+C "He's praying until ten. Is anybody in danger? Then I'll knock now."
+D "Tell me all about it first, and I'll judge whether it's for him."
+
+11 A* A faithful older worker is hurt because the order of the offering baskets is now settled with a younger head of ushers, and no longer with you. What is the best way?
+A Visit him yourself, listen, thank him, ask him to teach the young man, and leave the baskets where they are
+B Take the baskets back for one year, so that he sees that he has not been forgotten by his own Pastor
+C Send the head of the ushers to explain the new page to him, since the matter now belongs in row three
+D Mention from the pulpit that those who have served long should be glad when younger people are trusted
+
+12 B* Your able administrator has appointed two heads of departments and told a daughter Church's minister what to preach, to spare you the trouble. What do you do?
+A Let it stand, since the work is running well and you have twice as much time for prayer as you had before
+B Thank him, take those two things back in private as your own charge, and look at each appointment yourself
+C Dismiss him from the office the same week, so that nobody in the house will ever do such a thing again
+D Announce to the whole Church that no decision of his will count from now on without your own signature
+
+13 A* Your Pastor prays much, but a youth leader's treatment of girls has been raised, and he says, "I'm carrying it before the Lord." You sit on the board. What do you do?
+A Tell the safeguarding lead the same day, and the authorities where there may be a crime, and tell the Pastor so
+B Wait until he has finished praying about it, since God may still show him what the truth of the matter is
+C Ask two or three members to watch the youth leader quietly for a month, and report to the board after that
+D Speak to the youth leader yourself first, so that the matter may be settled without hurting the Church
+
+14 B* A General Overseer with nine daughter Churches knows their attendance and their buildings, but cannot say how any of the nine ministers' homes are. What does Handout 1 say of him?
+A He is right to keep a distance, for a minister's home is no concern of the one who is over him
+B He is overseeing buildings, for the ministers are now his sheep and belong in his first row
+C He should hand the ministers over to his administrator, and keep only the finances for himself
+D He should call a yearly conference for the nine, so that each of them can hand in a report
+
+@group: Handout 2
+@scenarios: 1
+@take: 4
+
+15 B Which three words does the New Testament use for one and the same office?
+A Apostle, prophet and teacher
+B Elder, overseer and shepherd
+C Deacon, elder and evangelist
+D Bishop, deacon and steward
+
+16 C Whom does Paul call to Miletus in Acts 20:17, before he tells them that they are overseers who are to feed the Church?
+A The deacons of the church at Corinth
+B The apostles who were at Jerusalem
+C The elders of the church at Ephesus
+D The brethren from the towns of Crete
+
+17 D What did God promise in Jeremiah 3:15?
+A Kings out of David's house, who would rule the people in righteousness
+B Prophets in every city, who would warn the people before the evil day
+C Priests without blemish, who would keep the fire on the altar burning
+D Pastors according to His heart, who would feed the people with knowledge
+
+18 B What are the three witnesses of a sound call?
+A A voice in the night, a prophecy, and a certificate of the school
+B God in the heart, those who know the life, and fruit over time
+C The wish of the people, a strong gift, and an open door for it
+D The board of the Church, the family, and a large first meeting
+
+19 B What did Moses ask God for in Numbers 27:16-17?
+A That He would set seventy men over the congregation, who would take it in turns to lead the people
+B That He would set a man over the congregation, so that it would not be as sheep without a shepherd
+C That He would let him live until the people had gone over Jordan and every tribe had its own land
+D That He would choose one of his own sons, so that the people might go on hearing the same voice
+
+20 D Which mark belongs to an inward call, according to Handout 2?
+A A great need that nobody else has yet seen
+B A father who was himself a well-known Pastor
+C A word spoken over somebody in a large crowd
+D A desire for the work, and not for the chair
+
+21 C From whom does God protect His anointed when He says "Touch not mine anointed" (Psalm 105:15)?
+A From members who ask a question about the accounts of the house
+B From prophets who would speak against the rulers of the people
+C From kings, when Abraham, Isaac and Jacob were few and strangers
+D From younger leaders who would like to have a part in the work
+
+22 A Paul calls for the elders in Acts 20:17, and tells the same people in verse 28 that the Holy Ghost has made them overseers.
+A True
+B False
+
+23 A A senior Pastor who has final oversight of a house is himself under the Word, the Chief Shepherd, and a covering.
+A True
+B False
+
+24 C* A body in another country, which has never met you, offers to consecrate you as a bishop at a hotel, for a price. Which question helps most to begin with?
+A "How many other Pastors in this town have a higher title than mine, and since when have they had it?"
+B "Would the board be willing to pay the price for me, if I were to preach for that body every year?"
+C "Which of a bishop's works would I do then that I don't do now, and who of them knows my life?"
+D "Could we hold it quietly on a weekday, so that the members do not begin to talk about what it costs?"
+
+25 A* A visiting preacher tells your youth leader before nine hundred people that within a year he will have a ministry of his own. On Monday he asks for his release. What do you do?
+A Weigh it with him, tell him truthfully what you see, give him real work, and set a day to look at it again
+B Release him at once with a blessing, since nobody may stand in the way of what God has said in public
+C Tell him that prophecy belongs to the time of the apostles, and that he should forget what he has heard
+D Ordain him in the coming month, so that he will not go off and found something without your covering
+
+26 C* At a meeting forty-eight members vote that you should stay, and twelve that you should go. Your friends are jubilant. What is the right next step?
+A Ask the twelve to look for another Church, where they will be able to follow gladly again
+B Hold a service of thanksgiving, for God has now shown whom He has set over this house
+C Visit the twelve as your own sheep, and ask the forty-eight to treat nobody as an enemy
+D Publish the two numbers, so that everybody will know who has stood by their Pastor
+
+27 D* A treasurer asks the Pastor about a missing receipt. The Pastor answers, "God called me, not you." What is wrong with this answer?
+A Nothing is wrong, for a called Pastor does not have to explain himself to those who serve under him
+B It is wrong only because he said it aloud; he should have left the question unanswered and prayed
+C It is wrong because a treasurer is over the Pastor in all matters that have to do with the money
+D It may be true, but it uses the call as a shield against a fair question, which he owes an answer
+
+28 C* A colleague rings you at night: "I became a Pastor because my father wanted it. I'm in the wrong coat." What do you do first?
+A Help him to write his letter of resignation, so that he can hand it in the next morning
+B Tell him that God's gifts and calling are without repentance, and that he must carry on
+C Stay with him, ask how he is sleeping and eating, and let nothing be decided at midnight
+D Ring his board the same night, so that they can begin to look for another shepherd
+
+@group: Handout 3
+@scenarios: 2
+@take: 5
+
+29 C What is ordination, in the definition of Handout 3?
+A The act by which a Church makes a minister out of a member who has served it for many years
+B The reward that is given to a faithful worker in front of the people to whom he has been kind
+C The open recognition and charging of somebody whom God has called and the Church has proved
+D The right to preach and to lead in any Church, which a certificate gives to the one who holds it
+
+30 D What does Paul say of the one who lays hands on somebody suddenly (1 Timothy 5:22)?
+A He will have to lay down his own office
+B He takes the honour of God unto himself
+C He shall be judged before all the people
+D He may become a partaker of other men's sins
+
+31 B Why does time help in both directions, according to 1 Timothy 5:24-25?
+A Some people grow rich in time, and others lose what they had
+B Some sins follow after, and some good works are seen only later
+C Some gifts fade with the years, and others can be learnt anew
+D Some elders grow old, and the younger ones are ready by then
+
+32 C How many of the points in the list for an overseer in 1 Timothy 3:2-7 are a skill?
+A None of them at all
+B About half of the list
+C One: apt to teach
+D Three: rule, teach, give
+
+33 C In which four "weathers" should a candidate have been seen?
+A In prayer, in preaching, in the office, and out on the street
+B As a child, as a worker, as a husband, and as a new believer
+C Praised, corrected, passed over, and when nobody was looking
+D In the rains, at harvest, at Christmas, and at the convention
+
+34 A What did Opubo do when Perewari's letter about the cylinder block came?
+A He went upriver himself with the money, and was reconciled with him
+B He wrote that after nine years the matter was no longer of any weight
+C He asked the Church to pay it, since he was soon to be their minister
+D He laid down his work on the island and did not go on with the road
+
+35 C What did God tell Moses to do with Joshua before all the congregation (Numbers 27:18-19)?
+A Anoint him with oil, and give him the rod that had budded
+B Send him up into the mount, and wait for him forty days
+C Lay his hand upon him, and give him a charge in their sight
+D Let the tribes cast lots, and set him over those who agreed
+
+36 A At the examination on Jetty Road the council gave counsel, and the senior Pastor made the decision and carried it.
+A True
+B False
+
+37 B If an ordination has been announced and the hall is booked, a candidate who is not ready should be ordained with the others.
+A True
+B False
+
+38 A* A gifted preacher has been with you for eight months, draws forty young people, and asks to be ordained in May. Another house would do it at once. What do you say?
+A "I can't yet, for I don't know you well enough. Here is the road, and we can begin it this week."
+B "I'll ordain you in May, for I don't want the forty young people to leave the Church because of it."
+C "Your gift is a danger to the house. Please don't preach here again until I send for you myself."
+D "Go to the other house and be ordained there, and then come back here as one of our ministers."
+
+39 D* A business man who paid for the roof asks in private to be made an elder. His workers have been waiting for their wages since the new year. What is the best answer?
+A Make him an elder on trial for one year, and hope that the office will teach him to treat his workers better
+B Tell him that the list of elders is full just now, and that you will think of him when there is a place free
+C Ask him to pay for the floor as well, so that nobody can say that his service to the house is unfinished
+D Thank him again for the roof, and say that an elder needs a good report of those outside, and his workers are waiting
+
+40 B* You visit a candidate's wife alone with your own wife, and to the question "Do you want this?" she looks at the floor and says nothing. What does Handout 3 advise?
+A Her silence is taken as a yes, since she would have spoken up if she had been against it
+B Somebody sits down with her again in peace, and the road rests until she has been heard
+C Her husband is asked to talk with her at home, and to report back what she really thinks
+D The road goes on, because the call was given to him and a wife has no part in this matter
+
+41 C* A minister is moving to your town with a warm letter from his last Church. Before you begin the road with him, what do you do?
+A Let him preach on three Sundays, and judge by what the people say about him when they go home afterwards
+B Accept the letter, since to ask anything further would show that you do not trust a brother in the ministry
+C Ring his former Pastor and ask plainly whether he would ordain him, and whether there was ever a complaint
+D Ask him to tell you himself whether there is anything in his past that you would not be glad to hear about
+
+42 C* Two years after an ordination it turns out that a good man simply cannot do the work of a Pastor. Nobody has been harmed. What is right?
+A Move him to a smaller Church far away, where his weakness will do less harm to the work
+B Wait until he gives up by himself, so that nobody has to take the blame for a wrong choice
+C Tell him kindly that you laid it on him too early, and look with him for the work that fits
+D Withdraw his ordination before the people, and name the reasons so that others may fear
+
+@group: Handout 4
+@scenarios: 1
+@take: 4
+
+43 C What did Jesus do when the multitudes came "so much the more" (Luke 5:15-16)?
+A He sent the twelve among them, and taught on
+B He went over to the other side with His disciples
+C He withdrew Himself into the wilderness, and prayed
+D He stayed with them until the sun had gone down
+
+44 D What does Handout 4 mean by the child's table?
+A The hour in which he teaches the children of his own household
+B The place where he prepares the simpler part of his sermon
+C The meeting at which new believers are taught the first things
+D The time in which the Pastor is fed by God's Word for himself
+
+45 C What did Joshua and the men of Israel leave out before they made peace with the men of Gibeon (Joshua 9:14)?
+A They did not taste the bread that was shown them
+B They did not ask for the names of their elders
+C They asked not counsel at the mouth of the LORD
+D They took no oath, and wrote nothing down of it
+
+46 B What did Aaron bear upon his heart when he went in unto the holy place (Exodus 28:29)?
+A The law that was given to Moses
+B The names of the children of Israel
+C The blood of the morning offering
+D The bread for the seventh day
+
+47 C In which order did Ezra set his heart (Ezra 7:10)?
+A To teach the law, to do it, and to seek it
+B To write the law, to read it, and to keep it
+C To seek the law, to do it, and to teach it
+D To do the law, to teach it, and to write it
+
+48 B In what way did the letter of the council in Acts 15 describe its decision?
+A "It was shown to us all in a vision by night"
+B "It seemed good to the Holy Ghost, and to us"
+C "It was agreed upon by the greater part of us"
+D "It was written so in the book of the prophets"
+
+49 A Which place does peace have among the five questions for testing a leading?
+A It comes last, after the Word, the wisdom, the facts and those who pray
+B It comes first, and if it is there the other four need not be asked
+C It does not belong there at all, since feelings have no place in it
+D It comes second, directly after what the board has found by voting
+
+50 A On Paul's second journey the Holy Spirit twice said no to good plans, and Scripture gives no reason for it (Acts 16:6-7).
+A True
+B False
+
+51 A Handout 4 sets no length for a fast, and tells those with a health condition to ask a doctor or a nurse first.
+A True
+B False
+
+52 A* All the papers for a piece of land are in order and the board says yes, but after days of prayer the Pastor is not easy and can give no reason. What is a faithful way to speak?
+A "I can find no fault in it, but I'm not easy. I'm asking for seven days to pray and to ask further."
+B "God has told me no, and so there is nothing for this board to talk about any more this evening."
+C "I have a bad feeling about it, but a feeling is nothing, so let us sign the agreement tonight."
+D "You have decided it without me, and if it goes wrong I will remind every one of you of it later."
+
+53 A* A respected sister says in the prayer meeting, "Thus says the Lord, Buy the bus." There is no money, and her brother-in-law sells vehicles. What do you do?
+A Thank her, weigh it by the five questions, speak with her alone about the brother-in-law, and answer the people
+B Buy the bus on credit, because a word that was spoken in the prayer meeting must not be put to the test
+C Correct her at once in front of everybody, since it is plain that she only wants to help her own family
+D Say nothing about it, and hope that the people will have forgotten the matter by the next prayer meeting
+
+54 D* Your guarded mornings have collapsed after a conference, a funeral and a fever. Three weeks have gone by. What does Handout 4 advise?
+A Keep a long fast, so that the lost time with God may be made good before Sunday
+B Wait for the first day of the new month, and then start with double the time at once
+C Tell the Church about it, so that the shame will help you to keep it from now on
+D Begin again tomorrow with something very small, and do not try to pay it all back
+
+55 A* The most gifted of your ministers tells you, "I haven't really prayed for a year." What do you do first?
+A Thank him for saying it, ask how he is sleeping and what has happened, and kneel down with him
+B Take him off the list of preachers and tell the others the reason, so that they will be warned
+C Give him a book about prayer, and ask him to hand in a report about it at the end of the month
+D Tell him that no minister of God has any right to preach while his prayer life is in that state
+
+56 A* Your council asks God about a new branch, but the launch has already been announced and nobody would accept a no. Which story in Jeremiah does this resemble?
+A The people who asked Jeremiah to pray, when they had already made up their minds to go to Egypt
+B The king who burned the roll in the fire, when it was read out to him in his winter house
+C The prophet who bought the field in Anathoth, when the city was already being besieged
+D The potter who made the vessel again, when it had been marred in his hand upon the wheel
+
+@group: Handout 5
+@scenarios: 1
+@take: 4
+
+57 B What does Paul tell the Corinthians about his trouble in Asia (2 Corinthians 1:8)?
+A That he had felt no fear at all, since the Lord stood with him
+B That he was pressed above strength, and despaired even of life
+C That he would rather not speak of it, lest they be troubled
+D That it came upon him because of a sin that was not confessed
+
+58 D Which four things does Handout 5 tell apart?
+A Laziness, sadness, unbelief and temptation
+B Hunger, poverty, loneliness and persecution
+C Anger, envy, disappointment and bitterness
+D Weariness, grief, discouragement and illness
+
+59 B What did Elijah do at Beer-sheba, before he went on alone into the wilderness (1 Kings 19:3)?
+A He built an altar of stones
+B He left his servant there
+C He asked the king for bread
+D He wrote to the prophets
+
+60 D What did the men of David swear to him when he had waxed faint in battle (2 Samuel 21:17)?
+A That they would crown his son in Hebron before the next war with the Philistines came
+B That they would hide his weakness from the people, so that nobody would lose heart
+C That he should rest for seven years, and that Joab would be king in his place until then
+D That he should go no more out with them, so that the light of Israel would not be quenched
+
+61 A How did Paul tell the Philippians to receive Epaphroditus, who had been sick nigh unto death (Philippians 2:29)?
+A With all gladness, and to hold such in reputation
+B With patience, until he could finish his task again
+C With care, for he had not trusted God in his illness
+D With silence, so that he would not be put to shame
+
+62 A Which are the five chairs of Handout 5?
+A Above me, beside me, at home, in the house, and the physician's
+B The board's, the elders', the youth's, the women's, and the choir's
+C Before me, behind me, on my right, on my left, and God's own chair
+D My father's, my mother's, my brother's, my wife's, and my child's
+
+63 A By whose coming did God comfort Paul when he was cast down in Macedonia (2 Corinthians 7:6)?
+A By the coming of Titus
+B By the coming of Silas
+C By the coming of Apollos
+D By the coming of Barnabas
+
+64 A To ask somebody plainly whether they are thinking of ending their life does not put the thought into their head.
+A True
+B False
+
+65 B A believer who takes medicine for depression should stop taking it as soon as somebody has prayed for them.
+A True
+B False
+
+66 D* Your own brother has died. The family and the Church expect you to conduct the funeral and to preach on Sunday as always. What does Handout 5 advise?
+A Conduct it and preach as always, so that the people will see how strong your faith is
+B Conduct it, but ask the people not to speak to you about your brother for a few weeks
+C Leave the town until the family has finished mourning, and come back when it is over
+D Let somebody else conduct it and preach on the next Sundays, and be a brother on that day
+
+67 A* A minister says to you, "Sometimes I think that they'd all be better off without me." What do you do?
+A Ask plainly whether he is thinking of ending his life, stay with him, and get help now if he says yes or is silent
+B Tell him how many people love him, pray with him at the door, and promise to look in on him again next week
+C Promise him that nobody will ever hear of it from you, so that he will go on trusting you with such thoughts
+D Remind him of his ordination charge, and ask him to think of the shame that it would bring on the Church
+
+68 C* Your Pastor has been sleepless, without appetite and joyless for more than three weeks. An elder says, "It's a spirit. Cast it out, and keep him away from doctors." What is right?
+A Follow the elder, and call the doctor only if nothing has changed after forty days of prayer
+B Leave it to the Pastor, since a man of God will know by himself what is the matter with him
+C Pray for him, and go with him to a doctor now, for nobody may withhold treatment from one who is ill
+D Ask him to preach on joy, because what somebody says aloud will soon be true of him as well
+
+69 B* Your Pastor waxes faint. One board member sees a chance to take from him a decision that he had long wanted for himself. What should the board do?
+A Use the weeks to alter the constitution, so that the board will in future stand above the senior Pastor
+B Put itself between him and the battle, carry the work for a time, and leave his charge where God laid it
+C Say nothing to him, but let the town know that the Church will soon be needing a new and younger man
+D Ask him to sign a letter handing over his office, in case he should not be quite well again by the new year
+
+70 B* In the case of Pastor Cyprian, the vice-chairman wants to fetch him out of hospital on the Monday so that he can open the convention. What is the wisest course?
+A He is fetched for the opening evening only, and is taken back to the hospital as soon as it is over
+B He stays until the doctor lets him go, and the work of God goes on through others in a smaller form
+C He speaks to the convention by telephone from his bed, so that nobody will notice that he is ill
+D The convention is held as planned, and the people are told that he has gone away on a conference
+
+@group: Handout 6
+@scenarios: 2
+@take: 5
+
+71 B Which rule stands at the head of the page on conduct at Jetty Road?
+A What the senior Pastor does is known to God, and need not be asked
+B What is asked of a cleaner here is asked of the senior Pastor first
+C What the board has agreed on holds for all except for the founders
+D What is not forbidden in the constitution is allowed to the leaders
+
+72 D What did Gehazi do when Elisha had refused Naaman's gift (2 Kings 5:20-25)?
+A He asked his master for leave, and brought the gift to the sons of the prophets
+B He followed him to Syria, and served in his house until the day of his death
+C He told Naaman that the gift must be brought to the temple that is in Jerusalem
+D He ran after him, took silver and garments by a lie, and hid it from his master
+
+73 C What becomes of a small gift from the heart, and what of a gift from a supplier?
+A Both are received with thanks, if the giver is a member of the Church
+B The small one goes back; the supplier's is handed over to the Church
+C The small one is received with thanks; the supplier's goes back the same day
+D Both go back on the same day, so that nobody can be treated differently
+
+74 C How does Handout 6 distinguish godly leading from manipulation?
+A Godly leading never says no to anybody; manipulation is every kind of firm decision
+B Godly leading asks the people to vote; manipulation is when one person has the last word
+C Godly leading says openly what it wants; manipulation works with fear, guilt or secrets
+D Godly leading only gives advice; manipulation is when a Pastor corrects somebody openly
+
+75 B What did Samson not know when he awoke and shook himself as at other times (Judges 16:20)?
+A That the Philistines were upon him
+B That the LORD was departed from him
+C That his hair had been cut off him
+D That Delilah had taken the silver
+
+76 A To whom does a story belong that a Pastor has heard through his office?
+A To the one who told it to him
+B To the Church, if no name is said
+C To him, when a year has gone by
+D To all those who pray for it
+
+77 A What does somebody do who has an interest in a decision?
+A He writes it in the register, and leaves the room while it is decided
+B He keeps silent about it, so that nobody will be made uneasy by it
+C He decides it himself, since he knows more about it than the others
+D He asks his relative to withdraw, and then votes along with the rest
+
+78 A Somebody who took Church money may be forgiven and may serve elsewhere, but never again with money.
+A True
+B False
+
+79 B If a shepherd takes for himself a woman who came to him for help, both of them carry half of the guilt.
+A True
+B False
+
+80 D* The leadership discovers that a worker has been taking money from the offering for some months. What does Handout 6 say should happen?
+A The one who discovered it goes to the police the same hour, before the Pastor or anybody in the leadership has been told
+B It is settled quietly between the worker and the head of the ushers, so that the senior Pastor is not burdened with it
+C The worker is asked to pay it back in secret, and then goes on counting, so that he will learn how to be faithful again
+D It goes at once to the senior Pastor and the leadership, finance is told, and they decide by the Church's rules what follows
+
+81 B* You used a woman's story in a sermon without her name, and she got up and went out. What do you do?
+A Wait until she comes to you herself, since you did not say anything by which she was named
+B Go to her that day, say what you did without explaining it away, and ask what you can do
+C Explain to her that it was meant to honour her, and that many people were helped through it
+D Tell the people on the next Sunday who it was, so that they can honour her for her faith
+
+82 D* A young widow whom you counsel, with your wife present, writes at eleven at night: "You're the only one who understands me." What is the first right step?
+A Answer kindly at once, so that she will not feel rejected in her hour of grief
+B Delete the message, and behave at the next meeting as if it had never been sent
+C Tell the leaders at once that they should keep an eye on her from now on
+D Show the message to your wife now, and answer together with her in the morning
+
+83 D* A wealthy board member has been harassing a nineteen-year-old in the office. Two others ask you to settle it quietly for the sake of the building. What do you do?
+A Speak with him and her together, so that each of them can forgive the other before Sunday comes
+B Let the board vote on it, since he is one of them and the matter touches the whole of the building
+C Move her to another office with better pay, and ask him to keep away from her until it is forgotten
+D Put her safety first, take him out of his office today, and ask a lawyer whether it must be reported
+
+84 A* A contractor who is bidding for your new auditorium gives you a car in thanks for your prayers. Your finance officer says, "Give it to the Church, then it's clean." What is the trouble with that?
+A The Church is the one that awards the contract, so the gift would still be lying with those who decide
+B A Church may not own a car, because Scripture says that a minister should live by faith from day to day
+C The contractor might be offended, and a Pastor should never refuse anything that is given with tears
+D There is no trouble, for whatever has been handed over to the Church has thereby been made holy
+
+@group: Handout 7
+@scenarios: 2
+@take: 4
+
+85 D What three things could Paul say at the end (2 Timothy 4:7)?
+A He had planted many Churches, baptised many, and written to them all
+B He had seen the Lord, healed the sick, and owed nobody anything
+C He had run well, won the crown, and been honoured by every Church
+D He had fought a good fight, finished his course, and kept the faith
+
+86 B What had the husband of the widow in 2 Kings 4:1, a man who feared the LORD, left behind him?
+A A house, which his brothers had already divided among them
+B Debts, for which the creditor wanted to take her two sons
+C A vow, which his two sons were now no longer willing to keep
+D A field, which the king had taken from her after the funeral
+
+87 C What happened to the Levites at the age of fifty (Numbers 8:25-26)?
+A They were sent back to their cities, and had no more part in the tabernacle
+B They were made judges in the gate, and received a double part of the tithe
+C They ceased from the heavy service, but went on ministering with their brethren
+D They laid their hands on their sons, who then took over their names and tents
+
+88 D What did Caleb ask for when he was eighty-five years old (Joshua 14:12)?
+A "Give me rest in my days"
+B "Give my sons a portion"
+C "Give me leave to go home"
+D "Give me this mountain"
+
+89 A Which are Nengi's first two questions about the years after the ministry?
+A Where shall we sleep, and what shall we live on?
+B Who will preach, and who will have the office key?
+C How much is there, and in which bank is it lying?
+D Who will visit us, and what will people say of us?
+
+90 B What does the risen Lord tell the Church at Ephesus to do, which has left its first love (Revelation 2:5)?
+A To fast, to weep, and to call a solemn assembly
+B To remember, to repent, and to do the first works
+C To rest, to wait, and to look for a new teacher
+D To build, to plant, and to send out new workers
+
+91 B What does Handout 7 say about the Church's part in the Pastor's old age?
+A It is a favour, which a Church may show him when he has asked for it humbly enough
+B To pay him fairly and to think of his old age and his widow is a duty, not a favour
+C It has no part in it, because a man of God has to trust in the Lord alone for that
+D It begins only in the year in which he lays down his office before the whole people
+
+92 B Handout 7 names a particular investment which it recommends to Pastors for their old age.
+A True
+B False
+
+93 A John wished for Gaius that he might be in health, even as his soul prospered (3 John 2).
+A True
+B False
+
+94 B* On the evening before a great service you have had pressure in your chest for an hour, going into your arm, and you are sweating. What do you do?
+A Lie down, and go to a doctor on Monday if it has not passed by then
+B Have yourself taken to hospital, or ring the emergency number, at once
+C Ask the intercessors to pray, and wait until after the service to decide
+D Drive yourself to the chemist's, and take something against the pain
+
+95 A* A brother Pastor offers you an investment with sure gain, which has paid him twice already, and he needs your answer by Friday. What is the wisest answer?
+A "I won't do it, and I'm worried about you. Let's go through these questions together, today."
+B "I'll put in only a little of my own, and we'll see after three months whether it's reliable."
+C "I won't do it myself, but you're welcome to present it to our leaders after the service."
+D "If it has already paid you twice, then it's from God, and we ought to put the Church's money in."
+
+96 B* Your Pastor is fifty-nine and has never spoken of his old age. On the board somebody says, "He's never complained. He has faith." What should the treasurer suggest?
+A That the board wait until he asks for it himself, since it would be a lack of respect to bring it up without him
+B That it be put on the agenda every year, that two of them ask the Pastor and his wife, and that something small begin now
+C That a large collection be held in the year of his farewell, so that the people can show him what he has meant to them
+D That he be told to look for an investment of his own, since the Church cannot be responsible for what comes after
+
+97 D* You owe money to three people, and your wife does not know of it. What does the road out of debt in Handout 7 put first?
+A To borrow from a member of the Church whom you can trust to be silent
+B To pay the largest of the three at once, out of the Church's own cash
+C To ask the three for silence, until something has come in at Christmas
+D To say all of it to your wife this evening, and then to write it down
+
+98 D* The eighty-four-year-old founder sits in the front row and tells people after every service what he would have done differently. Three leaders go to him first. How do you begin?
+A Ask him in front of the three leaders to sit further back and to keep his opinions to himself
+B Let it go on without a word, since he will not be with us for many more years in any case
+C Forbid the three leaders to visit him, and have the door of the office watched for a while
+D Go to him, honour him truthfully, ask him to send them to you, and give him a real task

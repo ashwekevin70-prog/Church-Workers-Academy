@@ -8,22 +8,23 @@ import path from 'node:path';
 process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'cwa-chl-'));
 delete process.env.SEED_SAMPLE;
 const {start} = await import('../server.js');
-const {all, get, run, chlAddCourses, smlAddCourses, adoAddCourses} = await import('../lib/db.js');
+const {all, get, run, chlAddCourses, smlAddCourses, adoAddCourses, exlAddCourses} = await import('../lib/db.js');
 const {CHL_COURSES, CHL_TITLE, CHL_WAS} = await import('../lib/chl-course.js');
 const {SML_COURSES, SML_TITLE, SML_GROW} = await import('../lib/sml-course.js');
 const {ADO_COURSES, ADO_TITLE, ADO_GROW} = await import('../lib/ado-course.js');
+const {EXL_COURSES, EXL_TITLE, EXL_GROW} = await import('../lib/exl-course.js');
 const {drawExam, sectionsOf} = await import('../lib/checks.js');
 const {cleanExam} = await import('../lib/exams.js');
 const srv = await start(0);
 const P = () => get('SELECT * FROM programs WHERE title=?', CHL_TITLE), mods = () => all('SELECT * FROM modules WHERE program_id=? ORDER BY pos', P().id);
 
 test('the handouts read well, and the bank draws what its settings say', () => {
-  assert.deepEqual(CHL_COURSES.map(c => c.handouts.length), [7, 7, 7, 7, 6, 8]); assert.deepEqual(SML_COURSES.map(c => c.handouts.length), [6, 6, 6, 6, 5, 5, 5, 7, 6]); assert.deepEqual(ADO_COURSES.map(c => c.handouts.length), [7, 6, 6, 6, 6, 6, 6, 6, 4, 4]);
-  for (const c of [...CHL_COURSES, ...SML_COURSES, ...ADO_COURSES]) {
-    for (const h of c.handouts) { assert.equal(h.checkpoints.length, 3, h.title); assert.ok(h.reflect_q.length > 40, h.title); assert.doesNotMatch(h.body, /course forum|## Forum|@checkpoint|<[a-z]+|\u2014/, h.title); assert.ok(h.checkpoints.every(k => k.after >= 1 && k.after <= sectionsOf(h.body).length), h.title); }
+  assert.deepEqual(CHL_COURSES.map(c => c.handouts.length), [7, 7, 7, 7, 6, 8]); assert.deepEqual(SML_COURSES.map(c => c.handouts.length), [6, 6, 6, 6, 5, 5, 5, 7, 6]); assert.deepEqual(ADO_COURSES.map(c => c.handouts.length), [7, 6, 6, 6, 6, 6, 6, 6, 4, 4]); assert.deepEqual(EXL_COURSES.map(c => c.handouts.length), [7]);
+  for (const c of [...CHL_COURSES, ...SML_COURSES, ...ADO_COURSES, ...EXL_COURSES]) {
+    for (const h of c.handouts) { assert.ok(h.checkpoints.length === 3 || (c.code.startsWith('EXL') && h.checkpoints.length === 2), h.title); assert.ok(h.reflect_q.length > 40, h.title); assert.doesNotMatch(h.body, /course forum|## Forum|@checkpoint|<[a-z]+|\u2014/, h.title); assert.ok(h.checkpoints.every(k => k.after >= 1 && k.after <= sectionsOf(h.body).length), h.title); }
     if (c.quiz) assert.deepEqual(cleanExam(c.quiz), c.quiz); assert.ok(!(c.quiz || []).some(q => /\*/.test(q.q + q.options.join(''))));
   }
-  for (const c of [...CHL_COURSES, ...SML_COURSES, ...ADO_COURSES].filter(c => c.quiz)) { const groups = [...new Set(c.quiz.map(q => q.g))]; assert.ok(c.quiz.length >= 80 && c.quiz.length <= 98); assert.equal(groups.length, c.handouts.length);
+  for (const c of [...CHL_COURSES, ...SML_COURSES, ...ADO_COURSES, ...EXL_COURSES].filter(c => c.quiz)) { const groups = [...new Set(c.quiz.map(q => q.g))]; assert.ok(c.quiz.length >= 80 && c.quiz.length <= 98); assert.equal(groups.length, c.handouts.length);
   for (let i = 0; i < 20; i++) { const x = drawExam(c.quiz, 30, a => [...a].sort(() => Math.random() - 0.5)); assert.equal(x.length, 30); assert.equal(x.filter(q => q.s).length, 10); assert.ok(groups.every(g => x.filter(q => q.g === g).length >= 3)); } }
 });
 const right = () => {
@@ -85,6 +86,22 @@ test('the Advanced Diploma in Organizational Leadership grows from five courses 
   const {textFixes} = await import('../lib/db.js'), mid = am()[2].id, one = () => get('SELECT * FROM handouts WHERE module_id=? ORDER BY pos LIMIT 1', mid), again = () => { run("DELETE FROM settings WHERE key='drive_2027_01_02e'"); return textFixes(); };
   run("UPDATE handouts SET body='old' WHERE id=?", one().id); assert.equal(again(), 1); assert.equal(one().body, ADO_COURSES[2].handouts[0].body); ok(); assert.equal(get('SELECT COUNT(*) AS n FROM checkpoints WHERE handout_id=?', one().id).n, 3); assert.equal(textFixes(), 0);
   run("UPDATE handouts SET body='old' WHERE id=?", one().id); run("INSERT INTO handout_state(enrollment_id,handout_id,opened_at) VALUES(99,?,'x')", one().id); assert.equal(again(), 0); assert.equal(one().body, 'old');
+});
+test('the Executive Diploma in Pastoral Governance grows from six courses to ten once, with the capstone last, and stays closed', () => {
+  const ep = () => get('SELECT * FROM programs WHERE title=?', EXL_TITLE), em = () => all('SELECT * FROM modules WHERE program_id=? ORDER BY pos', ep().id);
+  const ok = () => {
+    const p = ep(), m = em(); assert.equal(p.duration, '21 days, 10 courses, 36 credit units'); assert.match(p.about, /EXL 411-420/); assert.match(p.about, /all 10 courses \(36 credit units\)/); for (const o of EXL_GROW.more) assert.ok((p.about + p.outcomes).includes(o));
+    assert.deepEqual(m.map(x => x.title.slice(4, 7)), ['411', '412', '413', '414', '415', '417', '418', '419', '420', '416']); assert.deepEqual(m.map(x => x.credits), [3, 4, 3, 3, 3, 3, 3, 3, 3, 8]);
+    EXL_COURSES.forEach((c, i) => { assert.equal(m[i].title, c.title); assert.equal(all('SELECT 1 FROM handouts WHERE module_id=?', m[i].id).length, c.handouts.length); assert.equal(JSON.parse(m[i].quiz).length, c.quiz.length); assert.match(m[i].notes, /## The Course Assignment: /); });
+    assert.match(m[3].notes, /8\. Legacy and Finishing Well at the Top/); assert.match(m[9].notes, /It has no quiz/); assert.equal(JSON.parse(p.lc_rules).per_day, 5);
+  };
+  ok(); const p = ep(), m = em();
+  for (const x of m.slice(5, 9)) run('DELETE FROM modules WHERE id=?', x.id);
+  for (const x of [...m.slice(0, 5), m[9]]) { for (const h of all('SELECT id FROM handouts WHERE module_id=?', x.id)) run('DELETE FROM checkpoints WHERE handout_id=?', h.id); run('DELETE FROM handouts WHERE module_id=?', x.id); run("UPDATE modules SET notes=?,credits=3,quiz='',assignments='',reflect_prompt='',exam_src='' WHERE id=?", '## Sessions\n' + EXL_GROW.was[x.title.slice(0, 7)], x.id); }
+  run('UPDATE programs SET duration=?,about=?,outcomes=? WHERE id=?', EXL_GROW.duration[0], EXL_GROW.swap.map(x => x[0]).join('\n'), EXL_GROW.last, p.id); run("DELETE FROM settings WHERE key LIKE 'exl_%'");
+  assert.equal(exlAddCourses(), EXL_COURSES.length); ok(); assert.equal(ep().admission, p.admission); assert.equal(exlAddCourses(), 0);
+  // the written case: the decision comes first, and the debrief is the section after it
+  for (const i of [4, 5]) { const h = EXL_COURSES[0].handouts[i], k = h.checkpoints.find(x => x.q.startsWith('Your decision')), secs = h.body.split(/^(?=## )/m).filter(x => x.startsWith('## ')); assert.match(secs[k.after], /^## Debrief/); }
 });
 test('the rules settled on 30 December 2026 are on the pages and in the settings, once', async () => {
   const {rules2026} = await import('../lib/db.js'), pg = slug => get('SELECT body FROM pages WHERE slug=?', slug).body, prog = t => get('SELECT * FROM programs WHERE title=?', t);

@@ -95,7 +95,7 @@ Write down what he says in *his* words, and read it back to him. If he says no t
 
 Open **Capstone Guide 1** today. It shows you how a complaint becomes a problem that one can see and count. Bring your Pastor up to three. By tomorrow evening your proposal, one page, is approved on your capstone page on the portal. Until Day 7 you only look and count. Nothing is changed, and nothing is announced, before he has said yes to it.
 
-*Abuse, a crime or danger to somebody is never a topic for your capstone or for any other piece of work. It goes at once to your Pastor and the safeguarding lead, and to the authorities where somebody is in danger or the law requires it. If it is about one of these two, go to the other, or directly to the authorities. Then choose something else, and ring your tutor if you need more time.*
+*Abuse, a crime or danger to somebody is never a topic for your capstone or for any other piece of work. It goes at once to your Pastor and the safeguarding lead (the one your Church has named to help keep children and vulnerable people safe from abuse and harm, and to receive any such concern), and to the authorities where somebody is in danger or the law requires it. If it is about one of these two, go to the other, or directly to the authorities. Then choose something else, and ring your tutor if you need more time.*
 
 ### 3. Show him the nine sittings
 

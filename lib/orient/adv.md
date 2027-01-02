@@ -157,7 +157,7 @@ You are not marked on how large your project is, or on whether everything went a
 
 - Before you choose: what a practicum project must never be
 - A case about a person. Correction belongs in private, with your Pastor.
-- Anything that touches abuse, harm or crime. Tell your Pastor or the safeguarding lead the same day, and write nothing of it in any form.
+- Anything that touches abuse, harm or crime. Tell your Pastor or the safeguarding lead (the one your Church has named to help keep children and vulnerable people safe from abuse and harm, and to receive any such concern) the same day, and write nothing of it in any form.
 - Counting or keeping money.
 - Collecting new private details about people.
 - A way of pressing your Pastor to agree to something that has been refused.

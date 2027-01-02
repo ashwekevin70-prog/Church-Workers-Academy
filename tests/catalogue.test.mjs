@@ -12,13 +12,13 @@ const {all, get} = await import('../lib/db.js');
 const srv = await start(0);
 (await import('../lib/core.js')).setSetting('admissions_auto', '1'); // these tests apply as signed-in students and expect the place at once
 
-test('the real catalogue: 11 programmes, 73 courses, five levels', () => {
+test('the real catalogue: 11 programmes, 77 courses, five levels', () => {
   const progs = all('SELECT * FROM programs WHERE fee>0 ORDER BY pos,id');
   assert.equal(progs.length, 11, 'eleven main programmes');
   const mods = progs.flatMap(p => all('SELECT * FROM modules WHERE program_id=? ORDER BY pos', p.id).map(m => ({...m, programme: p.title})));
-  assert.equal(mods.length, 73, 'seventy-three courses (the CMO has twelve, the Diploma five, the Advanced Diploma seven, Leadership Foundations six, Strategic Leadership nine, Organizational Leadership ten)');
+  assert.equal(mods.length, 77, 'seventy-seven courses (the CMO has twelve, the Diploma five, the Advanced Diploma seven, Leadership Foundations six, Strategic Leadership nine, Organizational Leadership ten)');
   assert.ok(progs.every(p => all('SELECT 1 FROM modules WHERE program_id=?', p.id).length >= 3), 'every programme has at least three courses');
-  const codes = mods.map(m => (/^[A-Z]{3} \d{3}/.exec(m.title) || [])[0]); assert.ok(codes.every(Boolean), 'every course title starts with a course code'); assert.equal(new Set(codes).size, 73, 'course codes are unique');
+  const codes = mods.map(m => (/^[A-Z]{3} \d{3}/.exec(m.title) || [])[0]); assert.ok(codes.every(Boolean), 'every course title starts with a course code'); assert.equal(new Set(codes).size, 77, 'course codes are unique');
   assert.deepEqual(mods.filter(m => m.programme === 'Diploma in Specialized Ministry').map(m => m.title.slice(0, 7)), ['CWS 125', 'CWS 126', 'CWS 127', 'CWS 128', 'CWS 129'], 'the Diploma is CWS 125-129, so the CMO can use CWS 121 and 122');
   assert.deepEqual(all('SELECT d.name,COUNT(*) AS n FROM programs p JOIN departments d ON d.id=p.department_id WHERE p.fee>0 GROUP BY d.name ORDER BY d.name').map(x => x.name), ['Church Growth', 'Church Leaders', 'Church Workers', 'Executive Leadership', 'Pastors'], 'the five levels');
   assert.equal(get("SELECT COUNT(*) AS n FROM programs WHERE grading='exam_only'").n, 1, 'one free course');
@@ -44,7 +44,7 @@ test('Level 300 (Pastors) has a Certificate, a Diploma and an Advanced Diploma; 
   assert.deepEqual(chain.map(p => p.level), ['certificate', 'diploma', 'advanced diploma', 'executive diploma']);
   assert.equal(chain[0].prereq_id, t('Advanced Diploma in Organizational Leadership').id, 'the track starts after the Church Leaders track');
   for (let i = 1; i < 4; i++) assert.equal(chain[i].prereq_id, chain[i - 1].id, 'each step needs the one before');
-  assert.deepEqual(chain.map(p => all('SELECT 1 FROM modules WHERE program_id=?', p.id).length), [3, 4, 5, 6]);
+  assert.deepEqual(chain.map(p => all('SELECT 1 FROM modules WHERE program_id=?', p.id).length), [3, 4, 5, 10]);
   assert.deepEqual(chain.map(p => all('SELECT title FROM modules WHERE program_id=? ORDER BY pos', p.id)[0].title.slice(0, 7)), ['PAS 311', 'PAS 321', 'PAS 331', 'EXL 411'], 'codes follow the level pattern');
   const dept = p => get('SELECT d.name FROM departments d WHERE d.id=?', p.department_id).name;
   assert.deepEqual(chain.map(dept), ['Pastors', 'Pastors', 'Pastors', 'Executive Leadership']);
@@ -166,7 +166,7 @@ test('a school made before the Pastors track is upgraded in place without losing
   const ids = all("SELECT id,title FROM programs WHERE title IN ('Certificate in Pastoral Ministry Foundations','Diploma in Pastoral Leadership and Care','Advanced Diploma in Pastoral Administration')");
   assert.equal(ids.length, 3, 'three new programmes, once each');
   assert.equal(get('SELECT prereq_id FROM programs WHERE id=?', exec.id).prereq_id, ids.find(x => /^Advanced/.test(x.title)).id, 'the Executive Diploma now sits on top');
-  assert.ok(all('SELECT title FROM modules WHERE program_id=?', exec.id).every(m => /^EXL 41\d/.test(m.title)), 'its courses are renumbered');
+  assert.ok(all('SELECT title FROM modules WHERE program_id=?', exec.id).every(m => /^EXL 4[12]\d/.test(m.title)), 'its courses are renumbered');
   assert.equal(get('SELECT status FROM enrollments WHERE id=?', enr).status, 'active', 'an existing student keeps their place');
   assert.ok(get('SELECT pos FROM programs WHERE id=?', exec.id).pos > get('SELECT pos FROM programs WHERE id=?', ids.find(x => /^Advanced/.test(x.title)).id).pos, 'the Executive Diploma is listed after the Advanced Diploma');
   assert.equal(all("SELECT id FROM programs WHERE title='Executive Diploma in Church Growth'").length, 1, 'Level 500 exists once');
