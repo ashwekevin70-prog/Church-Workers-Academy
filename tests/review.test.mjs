@@ -136,8 +136,9 @@ test('students in every country: names are stored one way, greeted as they ask, 
     assert.equal(R.runState(e).state, 'open', 'the last day is not cut short for students west of Nigeria');
     const {openUntil} = R; assert.equal(openUntil() < '2027-05-01', true, 'the hourly closing job waits for Honolulu too');
     Date.now = () => Date.parse('2027-05-01T12:30:00Z'); assert.equal(R.runState(e).state, 'ended');
-    Date.now = () => Date.parse('2027-03-31T11:00:00Z'); // 1 April has begun in Auckland
-    assert.equal(R.runState(e).state, 'open', 'students east of Nigeria start on their own first day');
+    Date.now = () => Date.parse('2027-04-01T03:30:00Z'); // 04:30 in Lagos on 1 April
+    assert.equal(R.runState(e).state, 'before'); assert.equal(R.todayISO(), '2027-03-31');
+    Date.now = () => Date.parse('2027-04-01T04:00:00Z'); assert.equal(R.runState(e).state, 'open', 'Day 1 opens at 5:00 a.m. Lagos time, for everyone'); assert.equal(R.todayISO(), '2027-04-01');
   } finally { Date.now = real; }
 });
 

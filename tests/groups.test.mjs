@@ -49,17 +49,17 @@ test('the free course is by application: admitted at once when approval is autom
   assert.equal(get('SELECT activated FROM enrollments WHERE id=?', e.id).activated.slice(0, 10), new Date().toISOString().slice(0, 10));
 });
 
-test('a free course started just after midnight in Nigeria keeps all of its 7 days', async () => {
+test('a free course started just after the day opens, at 5 a.m. in Lagos, keeps all of its 7 days', async () => {
   const {windowEnd, canOpen, handoutsOfProgram} = await import('../lib/checks.js'), {windowOf} = await import('../routes/growth.js');
-  assert.equal(R.dayOf('2026-12-28T23:30:00.000Z'), '2026-12-29'); assert.equal(R.dayOf('2026-12-28 23:30:00'), '2026-12-29');
-  assert.equal(R.dayOf('2026-12-28T22:59:00.000Z'), '2026-12-28'); assert.equal(R.dayOf('2026-12-28'), '2026-12-28'); assert.equal(R.dayOf(''), ''); assert.equal(R.dayOf('soon'), '');
+  assert.equal(R.dayOf('2027-02-10T04:30:00.000Z'), '2027-02-10'); assert.equal(R.dayOf('2027-02-10 04:30:00'), '2027-02-10');
+  assert.equal(R.dayOf('2027-02-10T03:59:00.000Z'), '2027-02-09', 'before 5 a.m. in Lagos it is still the day before'); assert.equal(R.dayOf('2027-02-09'), '2027-02-09'); assert.equal(R.dayOf(''), ''); assert.equal(R.dayOf('2026-12-28T23:30:00.000Z'), '2026-12-29', 'a time from before the 5 a.m. rule keeps its old day'); assert.equal(R.dayOf('soon'), '');
   const f = form(); await client()('POST', 'admissions/apply', f);
   const id = get('SELECT e.id FROM enrollments e JOIN users u ON u.id=e.user_id WHERE u.email=?', f.email).id, list = handoutsOfProgram(FREE.id);
-  for (const at of ['2026-12-28T23:30:00.000Z', '2026-12-29T08:00:00.000Z']) { // 00:30 and 09:00 on 29 December in Nigeria: the same first day
+  for (const at of ['2027-02-10T04:30:00.000Z', '2027-02-10T20:00:00.000Z']) { // 05:30 and 21:00 on 10 February in Lagos: the same first day
     run('UPDATE enrollments SET activated=? WHERE id=?', at, id); const e = get('SELECT * FROM enrollments WHERE id=?', id);
-    assert.equal(windowEnd(e), '2027-01-04', at); assert.deepEqual([windowOf(e).start, windowOf(e).end], ['2026-12-29', '2027-01-04'], at);
+    assert.equal(windowEnd(e), '2027-02-16', at); assert.deepEqual([windowOf(e).start, windowOf(e).end], ['2027-02-10', '2027-02-16'], at);
     run('DELETE FROM handout_state WHERE enrollment_id=?', id);
-    assert.equal(canOpen(e, list[0], list, '2027-01-04').ok, true, 'the seventh day is open'); assert.equal(canOpen(e, list[0], list, '2027-01-05').wait, 'closed');
+    assert.equal(canOpen(e, list[0], list, '2027-02-16').ok, true, 'the seventh day is open'); assert.equal(canOpen(e, list[0], list, '2027-02-17').wait, 'closed');
   }
 });
 

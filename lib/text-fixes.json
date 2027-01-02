@@ -165,5 +165,24 @@
     "Handouts that are already open wait for you, and you may catch up at up to four handouts a day."
    ]
   ]
+ },
+ "dayopens_2027_01_02": {
+  "site": [
+   [
+    "calendar",
+    "## Your own time zone",
+    "## When each day opens"
+   ],
+   [
+    "calendar",
+    "Each day of an intake is counted in your own time zone: your lessons open on the first morning of your intake where you live, and close at the end of its last day where you live.",
+    "Each day opens at 5:00 a.m. Lagos time (West Africa Time), for every student. If you live in another country, the portal shows you that time in your own zone. Day 1 of your intake opens at that hour, and so does every day after it."
+   ],
+   [
+    "faq",
+    "Your own. Each day of an intake is counted where you live.",
+    "Each day of an intake opens at 5:00 a.m. Lagos time (West Africa Time), for every student. If you live in another country, the portal shows you that time in your own zone."
+   ]
+  ]
  }
 }

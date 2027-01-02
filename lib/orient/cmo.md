@@ -61,7 +61,7 @@ Read and accept the Student Rules and Regulations on the portal. They cover hone
 
 ## How the 21 Days Run
 
-**Three handouts a day.** Three handouts open each day from Day 1 to Day 18. Each handout opens only when you have submitted the daily response of the handout before it. If you fall behind, the handouts already open wait for you, and you may catch up at up to four a day. Each day is counted in your own time zone.
+**Three handouts a day.** Three handouts open each day from Day 1 to Day 18. Each handout opens only when you have submitted the daily response of the handout before it. If you fall behind, the handouts already open wait for you, and you may catch up at up to four a day. Each day opens at 5:00 a.m. Lagos time (West Africa Time); students in other countries see the time in their own zone on the portal.
 
 | Days | Course |
 | --- | --- |

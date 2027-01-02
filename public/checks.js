@@ -6,6 +6,8 @@ const {P, A, F, esc, fdate, md, api, view, toast, modal, closeModal, fld, sel, c
 const $ = s => document.querySelector(s), U = () => window.CWA.user();
 const S = {};
 const plural = (n, w) => `${n} ${w}${n == 1 ? '' : 's'}`;
+// Days open at 5:00 a.m. Lagos time (04:00 UTC). A student in another zone is shown what that is where they are.
+const myTime = s => String(s || '').replace(/(tomorrow )?at 5:00 a\.m\. Lagos time/, m => { const d = new Date(); d.setUTCHours(4, 0, 0, 0); return d.getTimezoneOffset() === -60 ? m : `${m.replace('tomorrow ', '')} (${d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'})} where you are)`; });
 const words = s => (String(s || '').trim().match(/\S+/g) || []).length;
 const secs = n => n >= 60 ? `${Math.floor(n / 60)} min ${n % 60} s` : `${n} s`;
 const mins = m => m < 1 ? 'under a minute' : `${Math.round(m)} min`;
@@ -37,7 +39,7 @@ wrap('course', async id => {
     h += `<ol class="lclist">${l.handouts.map(x => {
       const st = x.read && x.response ? `<span class="tag green">Done</span>${x.response === 'not_done' ? ' <span class="tag red">Redo response</span>' : ''}` : x.opened ? '<span class="tag amber">In progress</span>' : x.can_open ? '<span class="tag">Ready</span>' : '<span class="tag">Locked</span>';
       const btn = x.opened || x.can_open ? `<a class="btn sm ${x.read && x.response ? 'alt' : ''}" href="#handout/${x.id}">${x.opened ? (x.read && x.response ? 'Read again' : 'Continue') : 'Open'}</a>` : '';
-      return `<li><div class="row sp"><span>${esc(x.title)} ${st}</span>${btn}</div>${!x.opened && !x.can_open && x === next ? `<p class="small muted">${esc(x.why)}</p>` : ''}</li>`;
+      return `<li><div class="row sp"><span>${esc(x.title)} ${st}</span>${btn}</div>${!x.opened && !x.can_open && x === next ? `<p class="small muted">${esc(myTime(x.why))}</p>` : ''}</li>`;
     }).join('')}</ol></div>`;
     if (l.reflect !== false) h += reflectionBox(m, c);
     const exam = box.querySelector('.card'); if (exam) exam.insertAdjacentHTML('beforebegin', h); else box.insertAdjacentHTML('afterbegin', h);
@@ -75,7 +77,7 @@ function showHandout(h) {
     const r = h.response;
     if (r && r.status !== 'not_done') end = `<div class="card"><h3>Your daily response</h3><p class="small muted">${esc(h.reflect_q)}</p><div class="small" style="white-space:pre-wrap">${esc(r.body)}</div><p class="small">${plural(r.words, 'word')}, sent ${when(r.created)} ${stTag(r.status)}</p>${replyList(r.replies)}</div>`;
     else if (!h.review) end = `<form class="card" data-form="lcresp" data-id="${h.id}"><h3>Daily response</h3>${r && r.note ? `<p class="small err"><b>Your tutor asked you to redo this:</b> ${esc(r.note)}</p>` : ''}<p><b>${esc(h.reflect_q)}</b></p>${fld('body', `Your response (at least ${h.min_words} words)`, {area: 1, rows: 8, req: 1, val: r ? r.body : ''})}<p class="small muted" id="lcwc">0 words</p><p><button class="btn">Send my response</button></p></form>`;
-    if (r && r.status !== 'not_done' && h.next) end += h.next.ok ? `<p><a class="btn" href="#handout/${h.next.id}">Next handout: ${esc(h.next.title)}</a></p>` : `<div class="note">${esc(h.next.why)}</div>`;
+    if (r && r.status !== 'not_done' && h.next) end += h.next.ok ? `<p><a class="btn" href="#handout/${h.next.id}">Next handout: ${esc(h.next.title)}</a></p>` : `<div class="note">${esc(myTime(h.next.why))}</div>`;
     else if (r && !h.next) end += '<div class="note">This was the last handout of the programme.</div>';
   }
   const reps = (h.replies || []).length ? `<div class="card"><h3>Replies to your checkpoint answers</h3>${h.replies.map(a => `<p class="small"><b>${esc(a.q)}</b></p><div class="small muted" style="white-space:pre-wrap">${esc(a.answer)}</div>${replyList(a.replies)}`).join('')}</div>` : '';
