@@ -226,7 +226,7 @@ test('search engines and AI assistants: feeds, llms.txt, plain text, robots, str
   const full = await get('/llms-full.txt'); assert.match(full.t, /Text two\./);
   const robots = (await get('/robots.txt')).t; assert.match(robots, /GPTBot/); assert.match(robots, /ClaudeBot/); assert.match(robots, /PerplexityBot/); assert.match(robots, /Sitemap: /); assert.match(robots, /Disallow: \/api\//);
   assert.match((await get('/sitemap.xml')).t, /order-in-the-house<\/loc><lastmod>/);
-  const home = (await get('/')).t; assert.match(home, /<link rel="canonical" href="http/); assert.match(home, /application\/ld\+json/); assert.match(home, /EducationalOrganization/); assert.match(home, /<noscript><section>/); assert.match(home, /\/blog\/order-in-the-house/);
+  const home = (await get('/')).t; assert.match(home, /<link rel="canonical" href="http/); assert.match(home, /application\/ld\+json/); assert.match(home, /EducationalOrganization/); assert.match(home, /<section class="pre"><h1>/); assert.ok(!home.includes('<noscript>'), 'the real words are in the page itself'); assert.match(home, /<nav id="nav"[^>]*><a href="\/info\/about"/); assert.match(home, /href="\/info\/privacy" data-h="#page\/privacy"/); assert.match(home, /\/blog\/order-in-the-house/);
   // verification codes: a whole pasted tag is reduced to its code, and the tag then appears on every page
   assert.equal((await client()('PUT', 'admin/seo', {google_verify: 'x'})).s, 401);
   const v = await a('PUT', 'admin/seo', {google_verify: '<meta name="google-site-verification" content="abc_DEF-123" />', bing_verify: 'B1C2D3"><script>'}); assert.equal(v.s, 200, JSON.stringify(v.j));
@@ -411,18 +411,9 @@ test('public pages for testimonies, faculty and contact; FAQ markup; share pictu
   assert.match(get("SELECT body FROM pages WHERE slug='privacy'").body, /Visitor counts/);
 });
 
-test('visitor numbers: real visits counted, robots and signed-in users not', async () => {
-  run('DELETE FROM visits');
-  const ua = {'user-agent': 'Mozilla/5.0 (Windows NT 10.0) Chrome/130 Safari/537'};
-  await fetch(base + '/programmes?utm_source=whatsapp', {headers: ua});
-  await fetch(base + '/programmes', {headers: {...ua, referer: 'https://www.google.com/'}});
-  await fetch(base + '/programmes', {headers: {'user-agent': 'Googlebot/2.1'}});
-  await fetch(base + '/api/hit', {method: 'POST', headers: {...ua, 'x-cwa': '1', 'content-type': 'application/json'}, body: JSON.stringify({p: '#apply', r: 'https://m.facebook.com/'})});
-  await adminC('POST', 'hit', {p: '#apply'}); // signed in: not counted
-  const d = await adminC('GET', 'admin/visits?days=7'); assert.equal(d.s, 200);
-  assert.equal(d.j.visitors, 1); assert.equal(d.j.views, 3);
-  assert.deepEqual(d.j.sources.map(x => x.src).sort(), ['facebook.com', 'google.com', 'whatsapp']);
-  assert.ok(d.j.pages.some(x => x.page === '/#apply')); assert.ok(d.j.pages.some(x => x.page === '/programmes'));
+test('the older visitor counts can still be read by the admin', async () => {
+  run('DELETE FROM visits'); run("INSERT INTO visits(day,page,src,country,vid,n) VALUES(date('now'),'/programmes','google.com','','a',2)");
+  const d = await adminC('GET', 'admin/visits?days=7'); assert.equal(d.s, 200); assert.equal(d.j.visitors, 1); assert.equal(d.j.views, 2);
   assert.equal((await client()('GET', 'admin/visits')).s >= 400, true);
 });
 

@@ -7,9 +7,10 @@ import {socialsOut, contactInfo} from './site.js';
 import {bust} from './auth.js';
 
 const ADMIN = ['admin'];
-const code = s => String(s || '').trim().replace(/^.*content=["']?([^"'\s>]+).*$/s, '$1').replace(/[^A-Za-z0-9_\-:.]/g, '').slice(0, 120);
+// a whole pasted tag, or the DNS form google-site-verification=CODE, is reduced to the code
+const code = s => String(s || '').trim().replace(/^.*content=["']?([^"'\s>]+).*$/s, '$1').replace(/^google-site-verification\s*[=:]?\s*/i, '').replace(/[^A-Za-z0-9_\-:.]/g, '').slice(0, 120);
 export const verifyMeta = () => {
-  const g = setting('google_verify', ''), b = setting('bing_verify', '');
+  const g = code(setting('google_verify', '')), b = setting('bing_verify', '');
   return (g ? `<meta name="google-site-verification" content="${g}">` : '') + (b ? `<meta name="msvalidate.01" content="${b}">` : '');
 };
 export const DESCRIPTION = 'Church Workers Academy trains the people who serve the local Church: Church workers, ministry leaders and Pastors. It is the flagship online campus of The School of the Local Church. The training covers ministry operations, Christian leadership, pastoral ministry, Church administration and governance, in 21-day programmes that are biblical, practical and assessed. New students can begin with a free 7-day course.';

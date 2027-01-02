@@ -477,3 +477,12 @@ h1.htitle{color:var(--hblue-ink)}
 @media(max-width:640px){.founder{grid-template-columns:1fr;gap:18px;padding:18px}.founder img{max-width:200px}}
 .forp{max-width:46em}.forp .eyebrow{font-weight:700;color:var(--muted,inherit);margin:0 0 4px}.psteps{padding-left:1.3em}.psteps li{margin:10px 0}#pstart{scroll-margin-top:90px}.pf{margin-top:32px}
 .ldbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 14px}.ldbar i{display:block;height:100%;background:var(--pri2)}
+
+/* analytics */
+.anf{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 10px}.an .grid{margin-bottom:14px}
+.anb{list-style:none;margin:0;padding:0}.anb li{margin:0;padding:10px 0}.anb li>div{display:flex;justify-content:space-between;gap:14px;align-items:baseline}.anb li>div>:first-child{min-width:0;overflow-wrap:anywhere}.anb i{display:block;height:6px;margin:5px 0 3px;background:var(--accent);border-radius:0 3px 3px 0}.anb small{display:block}
+button.lk{background:none;border:0;padding:2px 0;min-height:0;font:inherit;color:var(--link,var(--accent));text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer;overflow-wrap:anywhere}
+.anv button{flex:1;min-width:0;max-width:40px;height:100%;padding:0;border:0;background:none;display:flex;align-items:flex-end;justify-content:center;cursor:pointer}.anv button span{width:100%;flex:none}.anv button:hover span,.anv button:focus-visible span{opacity:1;background:var(--ink)}.anh{height:90px}
+.anp summary{cursor:pointer;line-height:1.55}.ans ol{margin:12px 0 0;padding-left:20px}.ans li{margin:0 0 6px}.anch{margin:2px 0 0}
+/* the home page's words for readers without the app: kept out of sight for the moment the app needs, and shown if it never comes */
+.pre{opacity:0;animation:preshow .01s 5s forwards}@keyframes preshow{to{opacity:1}}

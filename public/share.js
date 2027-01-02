@@ -28,7 +28,7 @@
         const h = {'Content-Type': 'application/json', 'x-cwa': '1', 'x-form-ms': String(Date.now() - t0)}; if (f.cwa_trap.value) h['x-form-hp'] = '1';
         const r = await fetch('/api/subscribe', {method: 'POST', headers: h, body: JSON.stringify({email})}), j = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(j.error || 'We could not sign you up just now. Please try again.');
-        msg.className = 'small ok'; msg.textContent = j.message; f.email.value = '';
+        if (window.CWASEE) window.CWASEE.done('subscribe'); msg.className = 'small ok'; msg.textContent = j.message; f.email.value = '';
       } catch (x) { msg.className = 'small err'; msg.textContent = x.message; } finally { btn.disabled = false; }
     });
   }

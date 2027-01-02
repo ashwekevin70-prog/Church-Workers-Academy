@@ -34,6 +34,7 @@ async function api(p, m = 'GET', b) {
   const j = (r.headers.get('content-type') || '').includes('json') ? await r.json() : await r.text();
   if (m === 'GET' && tag !== navSeq) return new Promise(() => {});
   if (!r.ok) { if (r.status === 401 && user) { user = null; chrome(); } throw Object.assign(new Error((j && j.error) || 'Something went wrong'), {status: r.status}); }
+  if (m === 'POST' && window.CWASEE) window.CWASEE.done(p, j);
   return j;
 }
 // spam guard: every form gets a hidden field only robots fill in, and remembers when it was shown. Both go with the request.
@@ -96,7 +97,7 @@ const tag = (s, txt) => { const x = STAT[s] || [s, '']; return `<span class="tag
 const table = (head, rows) => `<div class="scroll"><table><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${head.length}" class="muted">Nothing here yet.</td></tr>`}</table></div>`;
 Object.assign(CWA, {humanBox, humanLoad, api, view, toast, modal, closeModal, fld, sel, chk, go, tag, table, STAT, ST});
 
-const STAFFP = new Set(['staff', 'applications', 'students', 'student', 'grading', 'announce', 'manage', 'lecturers', 'academic', 'runs', 'readiness', 'backups', 'content', 'payments', 'settings', 'audit', 'inbox', 'questions', 'codes', 'scholarships', 'behind', 'tmadmin', 'director', 'exams', 'exam', 'site', 'shop', 'donations', 'studentact', 'blogadmin', 'waitlistadmin', 'reviewsadmin', 'suggestadmin', 'visitors', 'lcadmin', 'lcmod', 'lcrecord', 'lccourses', 'lcview', 'assistadmin', 'leads', 'lead']);
+const STAFFP = new Set(['staff', 'applications', 'students', 'student', 'grading', 'announce', 'manage', 'lecturers', 'academic', 'runs', 'readiness', 'backups', 'content', 'payments', 'settings', 'audit', 'inbox', 'questions', 'codes', 'scholarships', 'behind', 'tmadmin', 'director', 'exams', 'exam', 'site', 'shop', 'donations', 'studentact', 'blogadmin', 'waitlistadmin', 'reviewsadmin', 'suggestadmin', 'visitors', 'analytics', 'lcadmin', 'lcmod', 'lcrecord', 'lccourses', 'lcview', 'assistadmin', 'leads', 'lead']);
 let staffReady = null;
 const loadStaff = () => staffReady || (staffReady = new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/staff.js'; s.onload = ok; s.onerror = () => no(new Error('Could not load the staff tools')); document.head.appendChild(s); }));
 A.pvback = async () => { try { await api('preview/back', 'POST'); } catch (e) { toast(e.message, true); await refreshMe(); location.hash = '#login'; return; } await refreshMe(); location.hash = '#lccourses'; };
@@ -118,7 +119,7 @@ function chrome(cur) {
     items = [['director', 'Dashboard'], ['exams', 'Exams'], ['readiness', 'Readiness'], ['students', 'Students'], ['board', 'Board'], ['profile', 'Profile']];
   } else if (isStaff()) {
     items = [['staff', 'Dashboard'], ['students', 'Students'], ['grading', 'Grading'], ['questions', 'Questions']];
-    if (user.role === 'admin') items.push(['applications', 'Applications'], ['leads', 'Leads'], G('Academics', [['lccourses', 'Courses'], ['manage', 'Programmes'], ['waitlistadmin', 'Open and closed'], ['reviewsadmin', 'Video reviews'], ['lcadmin', 'Learning checks'], ['suggestadmin', 'Suggestions'], ['runs', 'Intakes'], ['academic', 'Academic'], ['exams', 'Exams'], ['readiness', 'Readiness'], ['behind', 'Pace'], ['lecturers', 'Lecturers'], ['announce', 'Announce']]), G('Finance', [['payments', 'Payments'], ['scholarships', 'Scholarships'], ['codes', 'Codes'], ['donations', 'Donations']]), G('Site', [['visitors', 'Visitors'], ['blogadmin', 'Blog'], ['content', 'Content'], ['site', 'Site'], ['tmadmin', 'Testimonies'], ['inbox', 'Inbox'], ['assistadmin', 'Help assistant'], ['settings', 'Settings'], ['backups', 'Backups'], ['audit', 'Audit'], ['director', 'Director view']]));
+    if (user.role === 'admin') items.push(['applications', 'Applications'], ['leads', 'Leads'], G('Academics', [['lccourses', 'Courses'], ['manage', 'Programmes'], ['waitlistadmin', 'Open and closed'], ['reviewsadmin', 'Video reviews'], ['lcadmin', 'Learning checks'], ['suggestadmin', 'Suggestions'], ['runs', 'Intakes'], ['academic', 'Academic'], ['exams', 'Exams'], ['readiness', 'Readiness'], ['behind', 'Pace'], ['lecturers', 'Lecturers'], ['announce', 'Announce']]), G('Finance', [['payments', 'Payments'], ['scholarships', 'Scholarships'], ['codes', 'Codes'], ['donations', 'Donations']]), G('Site', [['analytics', 'Analytics'], ['blogadmin', 'Blog'], ['content', 'Content'], ['site', 'Site'], ['tmadmin', 'Testimonies'], ['inbox', 'Inbox'], ['assistadmin', 'Help assistant'], ['settings', 'Settings'], ['backups', 'Backups'], ['audit', 'Audit'], ['director', 'Director view']]));
     else items.push(G('Teaching', [['lccourses', 'Courses'], ['applications', 'Applications'], ['announce', 'Announce'], ['manage', 'Programmes'], ['lcadmin', 'Learning checks'], ['behind', 'Pace']]));
     items.push(['board', 'Board'], ['forum', 'Forum'], ['profile', 'Profile']);
   } else if (user) {
@@ -144,13 +145,8 @@ function chrome(cur) {
   $('#banner').innerHTML = (user && !user.email_verified ? '<div class="note">Please confirm your email address. We sent you a link. <button class="btn sm" data-act="resend">Resend link</button></div>' : '') + (isStaff() && !user.totp_on ? '<div class="note">Protect your account: turn on 2-step login in <a href="#profile">your profile</a>.</div>' : '');
 }
 
-// visitor numbers (no cookies): which public page was opened, and on the first page the site that sent the visitor
-let firstHit = true;
-function countVisit(name, arg) {
-  const p = '#' + name + (['post', 'p', 'apply', 'author'].includes(name) && arg ? '/' + arg : ''), b = {p};
-  if (firstHit) { firstHit = false; b.r = document.referrer || ''; b.utm = new URLSearchParams(location.search).get('utm_source') || ''; }
-  fetch('/api/hit', {method: 'POST', headers: {'Content-Type': 'application/json', 'x-cwa': '1'}, body: JSON.stringify(b), keepalive: true}).catch(() => {});
-}
+// how the public pages are used (public/track.js): nothing is sent for anyone who is signed in
+const countVisit = () => { if (window.CWASEE) window.CWASEE.page('/' + location.hash); };
 async function render(keep) {
   navSeq++;
   const opens = keep ? [...document.querySelectorAll('details.mod[open]')].map(d => d.dataset.id) : [], y = window.scrollY;
@@ -158,7 +154,7 @@ async function render(keep) {
   chrome(name);
   try { if (STAFFP.has(name)) { if (!isStaff()) { if (need()) view('<div class="card"><p class="err">That page is for staff only.</p></div>'); return; } await loadStaff(); } await (P[name] || P.home)(arg); }
   catch (x) { if (user && /2-step login/.test(x.message)) { toast(x.message, true); if (location.hash !== '#profile') location.hash = 'profile'; return; } view(`<div class="card"><p class="err">${esc(x.message)}</p></div>`); }
-  if (!keep && !user) countVisit(name, arg);
+  if (user) { if (window.CWASEE) window.CWASEE.stop(); } else if (!keep) { if (window.CWASEE) window.CWASEE.off = false; countVisit(); }
   if (keep) { opens.forEach(id => { const d = document.querySelector(`details.mod[data-id="${id}"]`); if (d) d.open = true; }); window.scrollTo(0, y); } else window.scrollTo(0, 0);
 }
 CWA.render = render;
@@ -601,6 +597,7 @@ F.tfoff = async d => { await api('2fa/disable', 'POST', d); closeModal(); toast(
 
 // ---------- start ----------
 (async () => {
+  for (const a of document.querySelectorAll('a[data-h]')) a.setAttribute('href', a.dataset.h); // search engines get real addresses; inside the app the same links stay in the app
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
   if (window.matchMedia('(max-width:759px)').matches) for (const d of document.querySelectorAll('footer details')) d.removeAttribute('open'); // folded on phones, open on wider screens
   try { cfg = await api('config'); } catch {}
