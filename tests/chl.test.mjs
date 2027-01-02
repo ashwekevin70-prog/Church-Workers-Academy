@@ -17,7 +17,7 @@ const srv = await start(0);
 const P = () => get('SELECT * FROM programs WHERE title=?', CHL_TITLE), mods = () => all('SELECT * FROM modules WHERE program_id=? ORDER BY pos', P().id);
 
 test('the handouts read well, and the bank draws what its settings say', () => {
-  assert.deepEqual(CHL_COURSES.map(c => c.handouts.length), [7, 7, 7, 7, 6, 8]); assert.deepEqual(SML_COURSES.map(c => c.handouts.length), [6, 6, 6, 6, 5, 5, 5, 7]);
+  assert.deepEqual(CHL_COURSES.map(c => c.handouts.length), [7, 7, 7, 7, 6, 8]); assert.deepEqual(SML_COURSES.map(c => c.handouts.length), [6, 6, 6, 6, 5, 5, 5, 7, 6]);
   for (const c of [...CHL_COURSES, ...SML_COURSES]) {
     for (const h of c.handouts) { assert.equal(h.checkpoints.length, 3, h.title); assert.ok(h.reflect_q.length > 40, h.title); assert.doesNotMatch(h.body, /course forum|## Forum|@checkpoint|<[a-z]+|\u2014/, h.title); assert.ok(h.checkpoints.every(k => k.after >= 1 && k.after <= sectionsOf(h.body).length), h.title); }
     assert.deepEqual(cleanExam(c.quiz), c.quiz); assert.ok(!c.quiz.some(q => /\*/.test(q.q + q.options.join(''))));
@@ -86,7 +86,7 @@ test('the rules settled on 30 December 2026 are on the pages and in the settings
 });
 test('the Day 1 orientation sheets say nothing the site does not do', async () => {
   const {orientation} = await import('../lib/domain.js');
-  for (const t of ['Certificate in Ministry Operations', 'Diploma in Specialized Ministry', 'Advanced Diploma in Ministry Practice', 'Certificate in Christian Leadership Foundations']) { const b = orientation(t); assert.ok(b.length > 9000); assert.doesNotMatch(b, /forum|\u2014|Nigeria|<[a-z]/i); assert.match(b, /## Day 1 Checklist/); }
-  assert.equal(orientation('Diploma in Strategic Ministry Leadership'), null);
+  for (const t of ['Certificate in Ministry Operations', 'Diploma in Specialized Ministry', 'Advanced Diploma in Ministry Practice', 'Certificate in Christian Leadership Foundations', 'Diploma in Strategic Ministry Leadership']) { const b = orientation(t); assert.ok(b.length > 9000); assert.doesNotMatch(b, /forum|\u2014|Nigeria|<[a-z]/i); assert.match(b, /## Day 1 Checklist/); }
+  assert.equal(orientation('Executive Diploma in Church Growth'), null);
 });
 test('shutdown', () => { srv.close(); setTimeout(() => process.exit(0), 100); });

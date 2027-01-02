@@ -166,7 +166,7 @@ You are not marked on how large your project is, or on whether everything went a
 
 - Your practicum video: how it is kept
 - It is kept for marking only. Your tutor, the panel of two and your supervisor may see it, and nobody else.
-- It is deleted once your diploma is issued.
+- It is deleted once your diploma is issued. If you do not receive the diploma, it is deleted when your intake, and any deferral or appeal, has closed.
 - It is never shown publicly without a new written yes from you and from everyone who is seen, heard or named in it.
 - It goes on the portal and nowhere else. Do not post it on your page, in a group or on your status.
 - No child is seen, heard or named in it, even if a parent would agree.
@@ -203,7 +203,7 @@ The learning checks are there because the goal of this Academy is not that you p
 | CWS 137 | Practicum Report 60, recorded presentation 25, and supervisor's sign-off 15. No quiz |
 | All seven courses | Handout completion, checkpoints and daily responses are required and carry no marks. So are the voice notes of CWS 131 to CWS 136. They are marked done or not done |
 
-**Pass mark.** 85 percent for each course quiz, 85 percent for every course, and 85 percent overall. The grades are Distinction, Credit and Pass.
+**Pass mark.** 85 percent for each course quiz, 85 percent for every course, and 85 percent overall. Pass is 85 to 91 percent, Credit 92 to 94, Distinction 95 and above.
 
 **Your supervisor can be completely honest.** The 15 marks for the sign-off are for a real conversation, for facts confirmed or corrected, and for agreeing who keeps the work afterwards. What your supervisor writes about how you led carries no marks. It is there to help you grow.
 

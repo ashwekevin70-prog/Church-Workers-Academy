@@ -8,7 +8,7 @@ import {bad, v, BASE, Raw, audit, saveStream, rid, intOr, setting} from '../lib/
 import {notify} from '../lib/mail.js';
 import {canProg, assignmentsOf} from '../lib/domain.js';
 import {isProject} from '../lib/checks.js';
-import {todayISO} from '../lib/runs.js';
+import {todayISO, addDays} from '../lib/runs.js';
 
 const STAFF = ['admin', 'lecturer'], ADMIN = ['admin'], DIR = path.join(ROOT, 'storage', 'practicum');
 const CHUNK = 8 * 1024 * 1024, MAX = 400 * 1024 * 1024;
@@ -54,10 +54,12 @@ function videoType(f) {
   if (b.slice(0, 4).equals(Buffer.from([0x1a, 0x45, 0xdf, 0xa3]))) return ['webm', 'video/webm'];
   return null;
 }
-// The presentation is kept for marking only: once the diploma is issued the video is deleted from the server.
+// The presentation is kept for marking only: once the diploma is issued the video is deleted from the server. For a student who
+// does not receive the diploma it goes 44 days after the intake closes (30 days to appeal and 14 for the answer); moving to a later
+// intake moves that day too. A video still waiting to be marked, or a finished programme waiting for its diploma, is kept.
 export function sweepPracticumVideos() {
   let n = 0;
-  for (const x of all("SELECT p.enrollment_id,p.video_file FROM practicum p JOIN certificates c ON c.enrollment_id=p.enrollment_id WHERE p.video_file<>'' AND c.status='valid'")) {
+  for (const x of all("SELECT p.enrollment_id,p.video_file FROM practicum p JOIN certificates c ON c.enrollment_id=p.enrollment_id WHERE p.video_file<>'' AND c.status='valid' UNION SELECT p.enrollment_id,p.video_file FROM practicum p JOIN enrollments e ON e.id=p.enrollment_id WHERE p.video_file<>'' AND e.status<>'completed' AND e.run_end<>'' AND e.run_end<? AND NOT EXISTS(SELECT 1 FROM submissions s WHERE s.enrollment_id=e.id AND s.score IS NULL)", addDays(todayISO(), -44))) {
     fs.unlink(path.join(DIR, path.basename(x.video_file)), () => {}); run("UPDATE practicum SET video_file='',video_mime='' WHERE enrollment_id=?", x.enrollment_id); n++;
   }
   return n;

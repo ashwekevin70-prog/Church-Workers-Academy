@@ -154,7 +154,7 @@ The learning checks are there because the goal of this Academy is not that you p
 | End-of-course quizzes | 60% | One quiz for each course on the portal: 30 questions, about a third of them "what would you do?" scenario questions from real Church and department life, plus 2 short written answers, in 45 minutes |
 | Course assignments and supervised service | 40% | A practical assignment for each course, applied in your own Local Church, including your supervised service and your head of department's evaluation in CWS 128 |
 
-**Pass mark.** 85 percent for each course quiz, and 85 percent overall. The grades are Distinction, Credit and Pass.
+**Pass mark.** 85 percent for each course quiz, and 85 percent overall. Pass is 85 to 91 percent, Credit 92 to 94, Distinction 95 and above.
 
 **Voice notes.** At the end of each course you record a 2 to 3 minute voice note on what God dealt with in you and what you are changing, and upload it before that course's quiz closes.
 

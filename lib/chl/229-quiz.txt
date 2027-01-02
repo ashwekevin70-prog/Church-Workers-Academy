@@ -1,0 +1,580 @@
+# CHL 229 quiz bank, from the Google Doc "CWA CHL 229 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 47
+@scenarios: 2
+@take: 5
+
+1 C Which three short sentences does How to Run a Local Church use for structure, system and the Spirit?
+A Structure tells people when, system tells them where, and the Spirit tells them why
+B Structure is for the Pastor, system is for the heads, and the Spirit is for the members
+C Structure tells people who, system tells them how, and the Spirit gives them life
+D Structure comes first, system comes later, and the Spirit comes when both are finished
+
+2 B What does the master in Mark 13:34 do before he goes on his far journey?
+A He locks the house, takes the keys along, and tells the servants on which day he returns
+B He gives authority to his servants, gives every man his work, and has the porter watch
+C He chooses the strongest servant, and leaves him to do the work of all the others
+D He sends the servants home to rest, and asks a neighbour to look after the gate
+
+3 C What does Jethro promise in Exodus 18:23 if the work is ordered well?
+A Moses will be honoured by the nations, and the people will be feared by them
+B Moses will have no more hard causes, and the people will judge themselves
+C Moses will be able to endure, and the people will go to their place in peace
+D Moses will see the promised land, and the people will follow him into it
+
+4 B According to the handout, why were the widows in Acts 6 overlooked?
+A The apostles had grown cold, and no longer wished to care for the poor
+B The number had grown, and nobody had yet been given charge of the bread
+C The Hebrews had decided in secret that the Grecians should have less
+D The Church had run out of money after people had sold their fields
+
+5 A Which five things, says the handout, go home with one person?
+A The key, the know-how, the number, the yes and the eyes
+B The title, the office, the salary, the car and the phone
+C The vision, the sermon, the prayer, the song and the offering
+D The table, the chairs, the lamp, the book and the register
+
+6 C In which order do you ask what is missing when something fails again and again?
+A First the life, then the hands, then the how, and then the who
+B First the hands, then the life, then the who, and then the how
+C First the who, then the how, then the hands, and then the life
+D First the how, then the life, then the hands, and then the who
+
+7 A What reason does Paul give for "one by one" in 1 Corinthians 14:31?
+A That all may learn, and all may be comforted
+B That the meeting may end before it gets dark
+C That only the elders may speak in the Church
+D That the gifts may slowly come to an end there
+
+8 B What does the handout learn from David, who put off Saul's armour?
+A A young leader should refuse any help from an older one
+B A house should not wear the structure of a much larger one
+C A Church should trust God, and do without any structure
+D A leader should always begin with what costs the least
+
+9 A True or false: On the Wednesday of week 189 the handout finds that nobody had done wrong; what was missing was the who and the how.
+A True
+B False
+
+10 B True or false: The handout advises a leader to prepare a page of procedures for every task in the area before the first one is used.
+A True
+B False
+
+11 C* You want to do the Wednesday Test on the work of a woman who has carried it for nine years. What do you do first?
+A Do the test with the others first, and show her the finished sheet later
+B Announce it at the meeting, so that she hears it together with everybody
+C Speak with her alone, tell her why you are asking, and ask for her help
+D Write the page yourself at home, so that she isn't burdened with any of it
+
+12 D* The choir has been twenty minutes late for months. The leader has preached about it twice. Which question do you ask first?
+A "Which of the singers has lost their first love for the house of God?"
+B "Shall we call a fast for the choir, and see whether it gets better?"
+C "Would a fine for each late singer help us to begin at the right time?"
+D "Who opens the room, and does everybody know that it is that person?"
+
+13 D* An old member says, "If you write everything down, we'll lose the Holy Spirit." How do you answer?
+A Say that they don't understand administration, and that the Church of today cannot work without papers
+B Say that you will stop at once, since an older member must never be made uneasy by anything that is new
+C Say nothing, go on writing in the evenings, and hope that they'll get used to it once it is all finished
+D Say that it can happen, show Acts 6, and ask them to tell you if the page is ever served instead of people
+
+14 A* For the midweek service nearly everything hangs on your Pastor. How do you raise it?
+A Go to him alone in a good hour, speak of the people, and offer to take one or two things from him
+B Read the whole list out at the leaders' meeting, so that the others can help him to let go of it
+C Have a second key made without telling him, and surprise him when he is ill the next time
+D Ask the board to take the midweek service out of his hands until he has written it all down
+
+15 C* You inherit a thick folder with thirty-one procedures, and no worker has ever seen it. What is wise?
+A Have all thirty-one copied, and let every worker sign that they have read them before Sunday
+B Write a thirty-second one which explains to the workers how the folder ought to be used
+C Ask the workers how they really do their five most important things, and compare it with the folder
+D Throw the folder away at once, and tell the workers that from now on they're free of it
+
+16 D* You have to choose the system for your final project. Which of these fits best?
+A How the yearly convention is prepared, which is the largest task of the whole Church and comes in August
+B How the offering is counted, for which you would like to bring in a better way than the finance team has
+C How two heads who have stopped greeting each other are to share the hall on Saturday afternoons
+D How those who were missing on Sunday are rung, which happens every week and hangs on two people
+
+@group: Handout 48
+@scenarios: 1
+@take: 5
+
+17 C What does a solid line on the drawing of a house say?
+A These two are friends, and may use each other's workers when they like
+B This one is holier than that one, and has been longer in the Church
+C This one answers to that one, and news, questions and needs go up on it
+D These two have the same work, and share one title between the two of them
+
+18 C What does a dotted line say?
+A This line is being tried out, and becomes solid after a year
+B These two have quarrelled, and speak only through the Pastor
+C These two work together, and neither gives orders to the other
+D This one may give orders to the other, but only now and then
+
+19 D To which two people does Paul speak in 1 Corinthians 12:15-21, as the handout reads it?
+A The one who gives much to the poor, and the one who only counts the offering
+B The one who prays in tongues, and the one who keeps silence in the Church
+C The one who has left the Church, and the one who would like to lead it alone
+D The one who thinks little of their place, and the one who thinks too much of it
+
+20 B What gave the centurion's word its weight, according to Matthew 8:9?
+A He had more soldiers than any other captain in Capernaum
+B He himself stood under authority, and had soldiers under him
+C He had built a synagogue, and the elders spoke well of him
+D He never gave an order which he had not carried out himself
+
+21 B What is the short rule for everything that touches another unit?
+A Tell across, ask upward
+B Ask across, tell upward
+C Ask the worker, not the head
+D Ask the Pastor, tell the rest
+
+22 D What two things does Paul rejoice to see in Colossians 2:5?
+A Their number, and the greatness of their gifts to the poor
+B Their courage, and the speed with which they had built
+C Their elders, and the peace which they had with the city
+D Their order, and the stedfastness of their faith in Christ
+
+23 B Why does God want every one of Kohath's sons appointed "to his service and to his burden"?
+A That the sons of Gershon may see who has received the greater honour
+B That they may live, and not die, when they come near to the holy things
+C That the camp may set out earlier in the morning than the other nations
+D That Moses may know whom to blame if something has been left behind
+
+24 D What belongs in the seventh line of My Place on One Page?
+A What I would do if I were the head of the department
+B What I have done so far, with the years in which I did it
+C What I expect from my Pastor in the year which is to come
+D What people think that I do, and who really does it
+
+25 A True or false: In a house where everybody has one line upward, every worker may still speak with the Pastor.
+A True
+B False
+
+26 B True or false: If a child may be in danger, a worker first asks across and then waits for the answer of their own head.
+A True
+B False
+
+27 C* You need two women from the kitchen on Saturday, and one of them is standing beside you. What do you do?
+A Ask the woman beside you, since she is a grown person and can tell her head about it herself
+B Ask the Pastor to send a message to the kitchen, so that nobody will be able to say no to you
+C Ask the head of the kitchen whether she can spare two, and tell your own head in one line
+D Ask both women in private, and tell the head of the kitchen afterwards how well it all went
+
+28 A* After the service the Pastor gives you an instruction that touches a promise of your head, which he may not know about. What do you say?
+A "Yes, sir. May I tell you what Brother Terfa has promised? Shall I fetch him?"
+B "Yes, sir," and you wait until your head notices on Sunday that it has changed
+C "I'm sorry, sir, I only take instructions from Brother Terfa in this matter"
+D "Yes, sir," and you tell the team that the Pastor has overruled Brother Terfa
+
+29 C* A worker from another department is in tears. Her head has passed over her, and she wants to come to you. Nobody has been harmed. What do you do?
+A Take her in from Sunday, since her head has clearly shown that she doesn't need her
+B Tell her head how many people are complaining, and advise her to change her manner
+C Ask whether her head knows that it hurt, offer to go along, and promise her nothing
+D Tell her that workers don't judge their heads, and that she should pray and be silent
+
+30 A* You notice that you and another head are pulling at the same helper. What is the best next step?
+A Take one thing off her today, then sit down with the other head and agree on one line for her
+B Ask her in front of you both with whom she would rather serve, so that she decides it freely
+C Say nothing, and ask her a little earlier each week, so that you are always the first one
+D Tell her that she must learn to say no, and that you hope she will begin with the other head
+
+31 A* Until now you reported to the Pastor. From next month you'll report to an area leader. People ask whether you have been pushed down. What do you say?
+A "The Pastor has given us somebody who'll have more time for us. I'll work with her"
+B "I don't understand it either, but we'll see how long it lasts before he changes it"
+C "It's only on paper. In important matters we'll go on speaking with him directly"
+D "Ask the Pastor. I'd rather not say in public what I think about decisions like this"
+
+32 C* Your head is away for three weeks, and you stand in. A helper suggests a new programme which your head turned down in March. What do you do?
+A Start it in a small way, since the one who stands in may decide whatever seems right to them
+B Ring your head every evening, until they have given in about this and all the other questions
+C Leave it as it is, write it on the sheet for your head's return, and do the work as they would
+D Put it to the vote of the team, so that the decision is not yours but that of all the helpers
+
+@group: Handout 49
+@scenarios: 2
+@take: 5
+
+33 D Hannatu said that she did five things. What does Kalu's list of thirty-one teach?
+A One should never trust what a worker says about the work that they are doing
+B One should write every single thing down, so that the page becomes complete
+C One should give the work to several people, since it is too much for only one
+D One begins by watching what really happens, and not by writing how it should be
+
+34 A What comes first in Exodus 25:8-9?
+A What the sanctuary is for, "that I may dwell among them", and then the pattern
+B The names of the craftsmen, and then the price which each of them is to be paid
+C The length of every curtain, and only at the very end what it was all for
+D The day on which the tent must be finished, and then who is going to carry it
+
+35 C Which four things did David give to Solomon, as the handout counts them?
+A The crown, the army, the treasure, and a list of those who were his enemies
+B The stones, the timber, the gold, and a house in which he could rest awhile
+C The pattern in writing, where it came from, the people for it, and courage
+D The throne, a wise wife, the law of Moses, and a promise of long life
+
+36 B Onto which four heaps do you sort what you have watched?
+A Urgent, important, later, and never at all
+B Steps, eyes, ready, and the person's own way
+C Old, new, borrowed, and still to be bought
+D Prayer, people, money, and things to carry
+
+37 D What is the one task of the person who sits with a pencil at the first try?
+A To help quickly, so that nobody who is there feels ashamed
+B To write down who was slow, so that they can be replaced
+C To read the page aloud to them again after each single step
+D To put a cross wherever somebody stops, and not to help
+
+38 A What are the three first times when a system is brought to a team?
+A With me, beside me, without me
+B Before me, behind me, above me
+C By letter, by phone, by meeting
+D In January, in June, in December
+
+39 A When a system is meant for many units, what are its "bones"?
+A What must be the same everywhere, because safety, money or the truth hangs on it
+B What the first unit happened to do, because the others must copy it exactly so
+C What nobody understands yet, because it will only be explained after one year
+D What costs the most, because it has to be settled by the board before the rest
+
+40 A Why was Baba Daudu's "Come. Open. Kneel." already a real system?
+A More than one person knew it, and it went on when he wasn't there
+B It had been approved by the board, and it hung framed in the office
+C It was so short that nobody else had ever needed to be told about it
+D It had been his alone for many years, and nobody had ever changed it
+
+41 A True or false: When the page is tested, those who know the work best stay away, or sit where they can't be asked.
+A True
+B False
+
+42 B True or false: The handout says that a system which has never been written down can't be a real one.
+A True
+B False
+
+43 A* You write a page for a team in which some read slowly and don't tell you. What do you do?
+A Have it read aloud together each time, and put small pictures beside the most important lines
+B Ask in the meeting who can't read well, so that you can give these people an easier task
+C Write a longer page with every detail, so that they'll be able to take it home and study it
+D Leave them out of the team on the day, until they have learned the page by heart at home
+
+44 A* Which of these lines would a stranger be able to follow?
+A "3:50. Two people open the benches. The left one slants, away from the sun"
+B "Benches are to be set up appropriately and in good time by those responsible"
+C "Ensure at all times that a warm and welcoming seating arrangement is in place"
+D "Seating as usual. In case of doubt the experienced members should be consulted"
+
+45 C* At the first real use two helpers do step six quite differently, and it works better. Nobody is less safe. What do you do?
+A Stop them at once, since a page which the Pastor has signed may not be questioned by anybody
+B Let it pass without a word, and leave the page as it is, since pages are only there for beginners
+C Say nothing until the end, ask why they moved it, thank them, and change the page with them
+D Praise them before all, and tell the team that from now on each one may do it in their own way
+
+46 B* It is Day 18, your Pastor has a funeral and then a journey, and your team meets tomorrow. What is right?
+A Begin without him, and write in the project that he would surely have agreed with it all
+B Send him three lines and ask for a yes to one trial, or ask whom he names to look at it
+C Ask the board chairman to sign it, since a signature is a signature for the Academy's portal
+D Give the project up, since without a full hour with the Pastor no system may be written down
+
+47 B* An older head puts your page down unread: "Are we now to be told how one says good morning?" What do you do?
+A Explain to him that times have changed, and that even he will have to keep to the new page
+B Say that you came to him too late, leave it with him and a pencil, and ask what isn't in it
+C Take the page to the Pastor, and ask him to order the head to use it from the next Sunday on
+D Withdraw it, and write another one for the younger workers, which he needn't hear about
+
+48 A* A zonal leader likes your page and wants to send it to all twelve cells tonight. What do you suggest?
+A Begin with one cell that wants it, let it run there, and then let that cell tell the next one
+B Send it to all of them tonight, and collect the complaints in one list after about six months
+C Begin with the weakest cell, and tell it that it was chosen because it needs the page the most
+D Send it only to the cells whose leaders you like, and let the others find out about it later
+
+@group: Handout 50
+@scenarios: 2
+@take: 5
+
+49 B For nine days the Pastor didn't hear of Baba Sule. What three things were lacking, according to the handout?
+A Nobody had a telephone, nobody had the time, and nobody knew in which ward he was lying
+B Nobody knew that it was theirs to tell, it was addressed to nobody, and the road was full
+C Nobody cared for him, nobody had visited him, and nobody had prayed for him on Wednesday
+D Nobody had asked the head, nobody had written a report, and nobody had filled in a form
+
+50 A What did Luke do before he wrote "in order" to Theophilus?
+A He followed the matters carefully from the first, from those who were eyewitnesses
+B He waited until nobody was left who could contradict what he was going to write
+C He wrote down quickly what he had dreamed, and asked nobody else about any of it
+D He collected what people were saying, and left it to Theophilus to sort it all out
+
+51 B Which of these belongs to the speed "at once"?
+A A worker has been missing for three Sundays
+B A child says that she is afraid to go home
+C The choir needs new folders before Easter
+D First-time guests were fewer than last month
+
+52 A When is a piece of news really passed on?
+A When the other person has said, "I have it"
+B When it has been seen by all in the group
+C When it has been sent to at least five people
+D When the one who sent it has written it down
+
+53 B What did Ahimaaz do before King David?
+A He told the king the whole truth, and wept with him between the two gates
+B He said, "All is well," and left out the one thing which he had been told
+C He blamed the Cushite, and asked the king for a reward for having run so fast
+D He came too late, because he had lost his way on the road through the plain
+
+54 B Which three things does the Pastor look for when he has Ebun's page in his hand?
+A Who was late, who was absent, and who has not yet paid for the camp
+B Where he has to go, whom he has to thank, and what he has to decide
+C How many came, how much was given, and how it was the year before
+D What was planned, what it cost, and who was responsible for the delay
+
+55 D What happened in Nehemiah 7:64 to those priests whose register was not found?
+A They were sent back to Babylon, to look for the book in which their names stood
+B They were given two witnesses, and then served beside the others as if nothing was wrong
+C They were fined by the nobles, and had to rebuild a part of the wall with their sons
+D They were put from the priesthood, since nobody could say whether they were priests
+
+56 B How did the Lord answer when the apostles told Him all that they had done?
+A He sent them out again at once, since the harvest is great
+B He called them apart into a desert place, to rest a while
+C He asked them for the number of those who had been healed
+D He told them to write it down, so that it might be read later
+
+57 A True or false: A report that has something hard in it can refresh the soul of the one who receives it, if the messenger is faithful.
+A True
+B False
+
+58 A True or false: What somebody has confided to you stays with you, unless that person or somebody else is in danger.
+A True
+B False
+
+59 C* In the yard somebody tells you that a member has been in hospital since Monday and is asking for the Pastor. "I think he knows," they add. What do you do?
+A Put it into the workers' group, so that whoever is nearest to the Pastor can let him know
+B Leave it, since it would be awkward for him to hear the same thing from several people
+C Ring the Pastor today to make sure, and say who it is, where they are and what they ask for
+D Note it for the monthly page, where there is a line for those whom he may need to visit
+
+60 D* One of your heads writes each month, "All good. God is faithful." What helps her most to report better?
+A Send her page back to her with a red mark, and ask for at least eleven columns by next Friday
+B Read her sentence aloud at the meeting, so that the others can show her how it should be done
+C Thank her warmly, since a short report with no trouble in it is what every busy leader wishes for
+D Ring her, ask about one person who gladdened her and one who worries her, and call that the report
+
+61 C* A woman begins to tell you something about herself and says, "Promise me that you'll tell nobody." What do you say?
+A "I promise it, whatever it is. You can rely on me completely, and not even the Pastor will hear of it"
+B "Then please don't tell me. I have to pass everything on to my head, whether it is important or not"
+C "I'll keep it. Only if you or somebody else is in danger must I fetch help, and then I'd tell you first"
+D "I can't promise anything at all. Whatever is said to me goes on the monthly page with the other things"
+
+62 D* Your secretary's notebook with the visiting list was left on a bench overnight. Beside some names there are private notes. What is right?
+A Say nothing to anybody, since it was found again and nobody seems to have read what was in it
+B Take the notebook from your secretary, and tell the team in the meeting what was written in it
+C Copy the notes into your own telephone, so that nothing of it will be lost if it happens again
+D Take out and destroy the notes, tell those people yourselves, and change how the list is kept
+
+63 C* Nanfa's evening of songs and Tabitha's training are in the same hall on the same Saturday, and each has it in her own calendar. What prevents it next time?
+A A rule that the choir always has the hall on Saturdays, and the cells have it on weekdays
+B A calendar for every department, and a copy of each that goes to all the others at Easter
+C One calendar with one keeper: first ask, then write it in, and only then invite people
+D A rule that whoever has printed a flyer first gets the hall, and the other one must wait
+
+64 D* For the third month you have written in your report that the railing at the children's stairs is loose. What should you have seen sooner?
+A That reports are never read by anybody, and that it is no use writing down what is broken or loose
+B That it was not your department, and that you should have left it to the head of the children's work
+C That the report was too polite, and that the fourth one should be sent to all the parents as well
+D That it was a danger, and belonged to "at once": close the stairs, and ring whoever is in charge
+
+@group: Handout 51
+@scenarios: 1
+@take: 5
+
+65 A What stands at the beginning, before the feasts are named in Exodus 23?
+A Rest, for the land, for the ox and for the son of the handmaid
+B War, against the nations that lived round about the land
+C Tax, for the tent, for the priests and for the judges there
+D Work, for every man, for his sons and for his hired servants
+
+66 D What does God promise in Exodus 34:24 for the days when Israel goes up to Him?
+A That their harvest will be twice as large in the next year
+B That none of them will be tired on the way up or back
+C That their neighbours will look after the animals for them
+D That no man will desire their land while they are away
+
+67 C What warning does the handout draw from Luke 2:44?
+A One should never take a child of twelve along to a feast in a large city
+B One should not travel with relatives, since everybody relies on the others
+C One can keep every custom, and only suppose that Jesus is in the company
+D One should stop keeping yearly customs, since they only lead us away from God
+
+68 B Whom should a planner look for, according to the story in 1 Samuel 1:3-7?
+A The one who has the strongest voice to lead the singing at the feast
+B The one for whom the yearly feast is the hardest week of the year
+C The one who can pay for the journey of all the others to the feast
+D The one who has been going up to the feast for the most years of all
+
+69 D With which question does a unit's review evening begin?
+A "What has cost us too much?"
+B "Who did not do their work?"
+C "What do we want to buy next?"
+D "What has God done among us?"
+
+70 D How many systems does How to Run a Local Church tell a leadership team to choose for a year?
+A Seven, one for each of the days of the week
+B Ten, so that every department has its own one
+C Twelve, so that each month has its own theme
+D Three, since a team can carry three things well
+
+71 C What are the six links from the sentence of the year to a Tuesday?
+A The song, the prayer, the sermon, the offering, the tea and the thanks
+B The problem, the cause, the blame, the change, the cost and the report
+C The sentence, our part, the step, the person, the date and the means
+D The Pastor, the board, the heads, the cells, the workers and the members
+
+72 C "The plan comes first. The calendar serves the plan." What happens if one begins with the calendar?
+A It becomes too short, and the workers don't know what to do on their free evenings
+B It has to be approved twice, and the board loses sight of what has been spent so far
+C It fills with what has always been there, and the sentence is squeezed in between
+D It pleases everybody, and the sentence comes true by itself in the course of the year
+
+73 A True or false: A rest week stands in the calendar with a date, and during it the sick are still visited.
+A True
+B False
+
+74 B True or false: At the unit's yearly evening, one person's failing should be talked through at the table, so that all can learn from it.
+A True
+B False
+
+75 D* In three units out of three the yearly page says that somebody is worn out. What do you do with this before the retreat?
+A Keep it for the retreat, so that it strikes the leaders and the Pastor with its full force there
+B Write to the three heads that they should have noticed it earlier, and ask them for an explanation
+C Leave it out, since a retreat should begin with something that gives the people fresh courage
+D Take it to your Pastor on half a page, so that he knows it before he stands in front of everybody
+
+76 D* The retreat is about to end a breakfast which the head beside you founded. He says nothing, and his ears are red. What do you do?
+A Say at the table that somebody is hurt, and ask the others to vote for the breakfast after all
+B Wait until it is decided, and then tell him in the car that you had been against it all along
+C Remind him before the others that a faithful leader is glad when his own work comes to an end
+D Go out to him in the break, ask what he would wish, and tell the Pastor what you learn from him
+
+77 A* You come home from the retreat with a good plan, and hear that the budget was passed weeks ago. What is the wise step?
+A Do what costs nothing, ask your Pastor once about the rest, and bring your page in time for the next one
+B Collect the money among your own people, since the plan came from God and can't wait for the board
+C Put the plan away until the next year of accounts, since nothing at all can be done without a line
+D Ask the finance officer to move a little from another department, and to mention it to nobody yet
+
+78 A* One of your leaders writes as her wish for next year, "I want to sleep." After a talk it is clear that she's very tired, and not in danger. What do you do?
+A Have her second lead for the next four weeks, arrange it tonight, and let her come and sit at the back
+B Tell her to let you know if she needs anything, and remember her in prayer until the year is over
+C Ask her to hold on until Christmas, since it would look bad if she stopped so soon before the end
+D Take her work from her for good, and announce on Sunday that she's no longer able to carry it on
+
+79 C* In June God opens a door to a school, and it stands in no plan. What do you do?
+A Turn it down, since what was not decided at the retreat can't be from God in this year
+B Begin at once with those who are willing, and tell the Pastor when the first month is over
+C Thank Him, go to your Pastor with it, and ask what you'll lay down if you take this on
+D Take it on as well, since those who are already serving will surely find a few more hours
+
+80 C* Your Pastor does no yearly planning and says, "We're led by the Spirit here." You lead two units. What serves him best?
+A Write a plan for the whole Church, and ask the other heads to sign it before you take it in to show him
+B Teach the workers from Habakkuk 2:2 that a Church which has no plan isn't obeying the Word of God at all
+C Review and pray with your own two units, and bring him one page: "Is the Lord showing you anything different?"
+D Do nothing, and tell your people that they shouldn't be surprised if the next year turns out like the last
+
+@group: Handout 52
+@scenarios: 2
+@take: 5
+
+81 B What do the two halves of Mark 2:27-28 say, as the handout reads them?
+A The Sabbath was a mistake, and each man may now do as he thinks best
+B The Sabbath was given for man's good, and the Son of man is Lord of it
+C The Sabbath was for Israel only, and the Church needs no rest any more
+D The Sabbath was made by the Pharisees, and the Lord Jesus abolished it
+
+82 A What is a "railing" in the sense of Deuteronomy 22:8?
+A A rule that protects somebody who can't protect themselves, and so doesn't bend
+B A rule that holds for new workers only, and ends when they have proved themselves
+C A rule that was made for a year, and is taken away when nobody has fallen down
+D A rule that a leader has made in anger, and is ashamed of on the following day
+
+83 B What did the apostles lay upon the Gentile believers in Acts 15:28?
+A The whole law of Moses, but without the fines
+B No greater burden than these necessary things
+C Only what each of them was willing to accept
+D One new rule for each of the twelve apostles
+
+84 B What is "the letter" that kills in 2 Corinthians 3:6?
+A Any written plan or list that is used in a Church office
+B The old covenant's law, which condemns but can't give life
+C The letter which false teachers had sent round in Corinth
+D The Scriptures, when they are read without any music to them
+
+85 D What does the wood on the altar in Leviticus 6:12-13 show about a good system?
+A It makes the fire by itself, and so the priest may sleep as long as he likes in the morning
+B It's only needed once, on the day on which the altar is dedicated to God before all the people
+C It's a danger to the fire, and so a Church which is on fire for God has no need of any wood
+D It doesn't make the fire, and it's brought every morning so that the fire isn't left to go out
+
+86 D Of what, according to the handout, do most systems die?
+A Of being used by too many people
+B Of being written in simple words
+C Of being read aloud too often
+D Of nobody looking at them any more
+
+87 B "He had seen. We concluded." What does Acts 16:10 teach about being led?
+A Paul kept it to himself, and the others had to follow him without being told the reason
+B Paul told the others what he had seen, and together they understood what God was saying
+C Paul asked the others to vote, and sailed when most of them had raised their hands for it
+D Paul waited until each of the others had had the same dream, and only then did he set out
+
+88 C Who was sitting by the river at Philippi when Paul came?
+A Soldiers who guarded the gate of the city, the jailer among them
+B Fishermen who had been told about Jesus, Luke's brother among them
+C Women who kept a usual place and time of prayer, Lydia among them
+D Merchants who were waiting for a ship, a man of Macedonia among them
+
+89 A True or false: A system which the Pastor has approved isn't changed or ended behind his back.
+A True
+B False
+
+90 A True or false: In the handout a truthful page about a system which didn't work yet can receive full marks.
+A True
+B False
+
+91 B* A bereaved family needs forty chairs today. The form asks for three signatures, and nobody who may sign is there. What would the handout have a helper do?
+A Ask the family to come back tomorrow, since a form that isn't kept today is soon worth nothing
+B Ring the one in charge, and if nobody answers, give out the chairs and say so the same day
+C Give out the chairs, and say nothing about it, so that no one gets into trouble over the form
+D Sign the form with the names of the three, since they would surely have agreed if asked
+
+92 D* A grandmother who has been in the Church for thirty years isn't on the list, and wants to fetch her grandson from the class. What do you do?
+A Let her have the boy, since everybody knows her and a rule is made for man and not for paper
+B Send her away, and tell her that she ought to have read the notice beside the door last week
+C Ask the boy whether it's his grandmother, and let him go with her if he takes her by the hand
+D Give her a chair, ring the mother at once, and wait with the two of them until she has said yes
+
+93 A* On Friday somebody says in the meeting, "The Lord has shown me that we should stop going to the prison." On Sunday the men expect you. What do you do?
+A Ask what she saw, take it to the Pastor to be proved, and keep your word to the men on Sunday
+B Stop at once, since nobody who loves the Lord may argue with a word that has come from Him
+C Tell her before the team that feelings are not from God, and go on as if she had said nothing
+D Let the team vote, and go on Sunday only if more than half of those who are there want to go
+
+94 A* At the review it turns out that nobody uses your own system except when you are there, and that they were afraid to tell you. What do you say?
+A "Thank you for telling me. What do you do instead?" And you listen to the whole answer
+B "Then from now on I shall come every week, so that it is done in the way it was agreed"
+C "Who was the first to leave it out?" And you speak with that person before the others
+D "Then we'll end everything which I've started." And you take the page down from the wall
+
+95 B* After a mishap a worker suggests a new form with nine lines, which everybody is to fill in every week. What do you ask first?
+A "Who was to blame? And shall we put their name above the form?"
+B "For whom is it? And what could go, if this is really necessary?"
+C "How soon can it be printed? And who will collect it every week?"
+D "Couldn't it be twelve lines? And shouldn't each one be signed twice?"
+
+96 D* You review your system. Who ought to be at the table besides those who do the work?
+A Only the head of the area, since the others would be ashamed to speak about mistakes
+B A visitor from another Church, since only a stranger can say whether it is a good one
+C All the members of the Church, since each of them has a right to decide how it goes on
+D At least one person for whom it is done, since they know where somebody has to wait

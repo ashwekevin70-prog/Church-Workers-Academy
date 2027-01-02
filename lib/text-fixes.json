@@ -198,5 +198,54 @@
     "Your result for the questions the system marks is shown **immediately after each exam**. Where a quiz has written answers, a tutor marks them within 5 working days, and your full result shows on your course page and comes to you by email. Until then the written answers count as 0, so the quiz is not yet passed. Your course grades and your transcript update at once."
    ]
   ]
+ },
+ "drive_2027_01_02d": {
+  "handouts": [
+   [
+    "CWS 137",
+    "The Academy keeps it for marking only, and deletes it once your diploma is issued.",
+    "The Academy keeps it for marking only, and deletes it once your diploma is issued. If you do not receive the diploma, it is deleted when your intake, and any deferral or appeal, has closed."
+   ],
+   [
+    "CWS 137",
+    "The Academy keeps it for marking only, and deletes it once my diploma is issued.",
+    "The Academy keeps it for marking only, and deletes it once my diploma is issued. If I do not receive the diploma, it is deleted when my intake, and any deferral or appeal, has closed."
+   ],
+   [
+    "CWS 137",
+    "where it is kept for marking only and deleted once the diploma is issued.",
+    "where it is kept for marking only and deleted once the diploma is issued or, for a student who does not receive it, when their intake, and any deferral or appeal, has closed."
+   ],
+   [
+    "CHL 227",
+    "PAS 334 Church Planting, Branches and Multiplication (Advanced Diploma in Pastoral Administration) for planting Churches.",
+    "PAS 334 Church Planting, Branches and Multiplication (Advanced Diploma in Pastoral Administration) for planting Churches; CGR 511 to CGR 519 (Executive Diploma in Church Growth) for the growth of the whole Church in full depth."
+   ]
+  ],
+  "pages": [
+   [
+    "CWS 137",
+    "and deleted once the student's diploma is issued.",
+    "and deleted once the student's diploma is issued. If the student does not receive the diploma, it is deleted when their intake, and any deferral or appeal, has closed."
+   ],
+   [
+    "CWS 137",
+    "It is kept for marking only, deleted once the diploma is issued, and never shown publicly without a new written yes from the student and from everyone who is seen, heard or named in it.",
+    "It is kept for marking only, deleted once the diploma is issued, and never shown publicly without a new written yes from the student and from everyone who is seen, heard or named in it. The video of a student who does not receive the diploma is deleted when their intake, and any deferral or appeal, has closed."
+   ]
+  ],
+  "site": [
+   [
+    "examination-policy",
+    "In the Certificate, Diploma and Advanced Diploma programmes each course quiz ends with **2 short written answers**, drawn for you from the course and marked by a tutor.",
+    "In the Certificate in Ministry Operations, the Diploma in Specialized Ministry and the Advanced Diploma in Ministry Practice, each quiz also has **2 short written answers**, drawn for you from the course and marked by a tutor.\n\nCWS 137 Ministry Practicum has no quiz. It is marked on the practicum report (60 percent), the recorded presentation (25 percent) and the supervisor's sign-off (15 percent)."
+   ]
+  ],
+  "banks": [
+   [
+    "CHL 225",
+    "chl/225-quiz.txt"
+   ]
+  ]
  }
 }

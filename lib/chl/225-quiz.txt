@@ -99,6 +99,18 @@ B Send the head your mandate, so that it is clear that you had the right
 C Ask the Pastor to explain to the head why your project had to go first
 D Wait until the project is over, and then thank the whole department
 
+81 C Which option does the handout want on every decision page, described with respect?
+A Last year's plan again, with what it brought in and what it cost
+B The largest plan of all, with what it might become in a few years
+C Doing nothing, or not now, with what it would give and what it would cost
+D The cheapest plan of all, with what it would save and what it would lose
+
+82 A In 1 Chronicles 15 David came back to the ark. How did he speak of the first attempt?
+A He said "we", and named the due order that had been missing
+B He said "they", and named the men who had built the new cart
+C He said "he", and named Uzza as the one who was at fault
+D He said nothing of it, and told the Levites to begin afresh
+
 @group: Handout 26
 @scenarios: 2
 @take: 6
@@ -194,6 +206,18 @@ A Who keeps it, what the first sign of a relapse would be, and when we look agai
 B Who deserves the praise for it, and on which Sunday the Church should be told
 C Who was to blame for the old delay, so that it can be written into the record
 D Which other departments must take over the same hour before the month is out
+
+83 D There was death in the pot. What was Elisha's first word about, as the handout points out?
+A The man: he asked who had gone out and gathered the gourds
+B The stew: he told them to pour all of it out on the ground
+C The famine: he asked the Lord how much longer it would last
+D The pot: he told them to bring meal, and blamed nobody
+
+84 B On their visits Timi's team did not invite anybody to come back. Why not?
+A The Pastor wanted to invite each one of them himself later on
+B The questions would then have looked as if they were only bait
+C The ushers were not ready yet to receive so many on one Sunday
+D The visits would have taken far longer than the team could give
 
 @group: Handout 27
 @scenarios: 2
@@ -291,6 +315,18 @@ B "I said it to our Pastor, and he has decided. I'm going with him. Come with me
 C "I thank you for your trust. Let us wait for a month and see if it goes wrong"
 D "I've nothing more to do with it. You must each do what your conscience says"
 
+85 C What does the handout tell a leader to write down before writing what will change?
+A Who is likely to object
+B What the change will cost
+C What is going to stay
+D When it will be announced
+
+86 D A change meets silence, or the words "Whatever you people want." According to the handout's table, what may stand behind this, and what helps?
+A Pride, and it helps to give them a post in the new work
+B Loss, and it helps to speak at once of what will be gained
+C Rebellion, and it helps to have them corrected in public
+D Tiredness, and it helps to take something off them first
+
 @group: Handout 28
 @scenarios: 2
 @take: 6
@@ -387,6 +423,18 @@ B Leave it out of the log, but tell the Pastor about it by mouth when the child 
 C Write it down, and let the head of cooking explain to the parents why it was forgotten
 D Leave it out for her sake, and make sure that the rope is there at the next event
 
+87 B In the handout's order of what matters in a crisis, what comes last?
+A The truth about what happened
+B The good name of the Church
+C The work that was planned
+D The people who are there
+
+88 C What does a good plan B look like, as the handout describes it?
+A It is as large as the first plan, and prepared with the same care
+B It is known to the leader alone, so that the team keeps its courage
+C It is small, and can be put in place in an hour with those present
+D It is left open, so that the leader may choose freely on the day
+
 @group: Handout 29
 @scenarios: 2
 @take: 6
@@ -482,3 +530,15 @@ A Change the order of it at once, for a new head is listened to best in the firs
 B Ask the youngest worker to lead it from now on, and tell the older ones afterwards
 C Wait three months before you change it, and ask yourself first whether you are only bored
 D Stop it for a quarter, and see whether anyone comes to ask you why it is not held
+
+89 A What is mostly lacking when a struggling work is "given another chance"?
+A Real work on it, a date, and an agreed next step if it fails
+B More workers, more money, and a better place to hold it in
+C A new name, a new leader, and a new hour in the week
+D Patience, kind words, and the good wishes of the members
+
+90 D Which of these does the handout name as a sign that a work is probably alive?
+A Those who lead it speak of how long it has been going
+B People come to it because their names are on the rota
+C The same three people have carried it for nine years
+D Somebody asks why, when it has had to be cancelled

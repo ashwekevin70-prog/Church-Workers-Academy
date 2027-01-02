@@ -109,6 +109,12 @@ test('the presentation is uploaded in parts, handed in as the assignment, played
   assert.equal((await s('PUT', `practicum/${e.id}/video?part=0&parts=1&size=300000`, undefined, Buffer.alloc(300000, 1))).s, 400, 'not a video');
   assert.equal(all('SELECT * FROM submissions WHERE enrollment_id=?', e.id).length, 1, 'a new upload before marking does not hand in twice');
   assert.equal(sweepPracticumVideos(), 0);
+  // a student with no diploma: the video goes 44 days after the intake closes, never while work still waits to be marked
+  const keep = get('SELECT run_end FROM enrollments WHERE id=?', e.id).run_end, px = get('SELECT * FROM practicum WHERE enrollment_id=?', e.id), day = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  run('UPDATE submissions SET score=NULL WHERE enrollment_id=?', e.id); run("UPDATE enrollments SET run_end=?,status='active' WHERE id=?", day(-60), e.id); assert.equal(sweepPracticumVideos(), 0, 'still waiting to be marked');
+  run('UPDATE submissions SET score=10 WHERE enrollment_id=?', e.id); run('UPDATE enrollments SET run_end=? WHERE id=?', day(-40), e.id); assert.equal(sweepPracticumVideos(), 0, 'an appeal may still come');
+  run('UPDATE practicum SET video_file=? WHERE enrollment_id=?', 'gone.mp4', e.id); run('UPDATE enrollments SET run_end=? WHERE id=?', day(-60), e.id); assert.equal(sweepPracticumVideos(), 1); assert.equal(get('SELECT video_file v FROM practicum WHERE enrollment_id=?', e.id).v, '');
+  run('UPDATE practicum SET video_file=?,video_mime=? WHERE enrollment_id=?', px.video_file, px.video_mime, e.id); run('UPDATE enrollments SET run_end=? WHERE id=?', keep, e.id);
   run("INSERT INTO certificates(enrollment_id,user_id,program_id,serial,issued,status) VALUES(?,?,?,?,?,'valid')", e.id, e.user_id, PROG.id, 'T-' + e.id, new Date().toISOString());
   assert.equal(sweepPracticumVideos(), 1); assert.equal((await admin('GET', `staff/practicum/${e.id}/video`)).s, 404);
 });

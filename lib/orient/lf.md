@@ -160,7 +160,7 @@ The goal of this Academy is not that you pass, but that you are truly taught and
 | End-of-course quizzes | 60% | One quiz for each course: 30 questions in 45 minutes. About a third of them put you into a real situation and ask what you would do |
 | Course projects | 40% | One project for each course, done in your own life and your own Church |
 
-**Pass mark.** 85 percent for each course quiz, 85 percent for every course, and 85 percent overall. The grades are Distinction, Credit and Pass.
+**Pass mark.** 85 percent for each course quiz, 85 percent for every course, and 85 percent overall. Pass is 85 to 91 percent, Credit 92 to 94, Distinction 95 and above.
 
 **Voice notes.** At the end of each course you record a voice note of 2 to 3 minutes and upload it before that course's quiz closes. Speak as you would to a friend, do not read from a page, name nobody, and tell no private sin.
 
