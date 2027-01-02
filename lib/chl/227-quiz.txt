@@ -1,0 +1,544 @@
+# CHL 227 quiz bank, from the Google Doc "CWA CHL 227 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 35
+@scenarios: 2
+@take: 6
+
+1 C What stands first in Luke's report in Acts 6:7, before the number of the disciples is mentioned?
+A That the apostles were free
+B That the priests believed
+C That the word of God increased
+D That the widows gave thanks
+
+2 B What does the handout point out about the order of things in Acts 9:31?
+A They were multiplied first, and then they were given teachers
+B They were built up and walked with God, and "were multiplied" comes last
+C They had rest because they were many and could not be attacked
+D They walked in fear until their growing number comforted them
+
+3 D What moved Nehemiah to have the people reckoned after the wall was finished?
+A The king had asked for a list of all those who could pay the yearly tribute
+B The nobles wished to know which of the families had built the longest piece
+C The enemies had said that there were too few men to guard the new gates
+D God put it into his heart, for the people in the large city were few
+
+4 A Why did Grace count 288 and Yakubu 331 at the same service?
+A Nobody had ever said who is to be counted
+B Yakubu began before Grace was there
+C Grace could not see the whole hall
+D Many people had come in after Grace had finished
+
+5 D What does line 6 of the sample counting rule say about a mistake in the book?
+A It is rubbed out on the same day, and the right figure is written in pencil
+B It is left as it stands, and the head is told of it at the end of the month
+C It is carried over to the next Sunday, so that the total comes out right again
+D It is struck through once and the right figure is set beside it with initials
+
+6 B Why are 31 of the 134 visitors taken off before one asks who stayed?
+A They had not filled in the whole of the visitor's card
+B They were passing through or belong to another Church
+C They had come before every newcomer was given a friend
+D They had come only once and were not seen again after it
+
+7 B In the year's sum of the sample, what do the 54 stand for?
+A Visitors who came for the first time and did not return after that
+B Adults who were ours a year ago and are no longer with us today
+C Adults who belong to us but are absent on an ordinary Sunday morning
+D Members who have neither a cell nor a place of service in the Church
+
+8 A 187 adults are in a cell, 164 serve in a department and 71 do both. How many have a place where they would be missed?
+A 280
+B 351
+C 422
+D 209
+
+9 B What did Kalu notice when he looked at the years beside the sixteen circles?
+A Most of the sixteen had come in during the last year
+B None of the sixteen had come in the last two years
+C All of the sixteen had once been in the same home cell
+D Eleven of the sixteen had never finished the class
+
+10 D What does God's answer to Elijah in 1 Kings 19:18 teach the one who reads a Church?
+A A faithful leader is always left alone in the end and must accept it
+B A leader should count only those who have never once bowed to an idol
+C A tired leader ought to leave the counting of people to the next leader
+D A worn-out leader may count far fewer faithful people than there are
+
+11 A True or false: On the page for the Pastor, what the figures do not say and what nobody knows are written down as well.
+A True
+B False
+
+12 A True or false: In the sample, the Pastor wished neither the good figures nor the bad ones to be read out on Sunday.
+A True
+B False
+
+13 A* You are joining the figures of nine departments into one page. The line of the teenagers' class has fallen, and its head does not report to you. What do you do first?
+A Go to the head alone with the sheet, and ask whether the figure is right
+B Write the figure on the page, and let the Pastor speak with the head of it
+C Read the figure out at the heads' meeting, so that all of them can help
+D Ask the parents of the teenagers what they think of the way the class is led
+
+14 B* At an evening of names somebody begins to explain why a certain couple no longer comes, and it is a painful story. You are leading the evening. What do you say?
+A "Thank you. Tell us all of it now, so that we can pray for them with understanding."
+B "Thank you. Are they ours, and who saw them last? The rest belongs to them."
+C "Thank you. Kalu, write that beside their names, so that the visitor will know it."
+D "Thank you. Does anybody else here know more about it, and has it been confirmed?"
+
+15 D* A member of your planning team proposes a column in which cell leaders mark each member as good, fair or poor in the spirit. How do you answer?
+A We let the cell leaders mark it, and only the Pastor will see the marks
+B We let each member mark themselves, so that nobody else is judging them
+C We mark it only for those who serve, since workers are to be an example
+D We write down the steps which can be seen, and we give nobody a grade
+
+16 C* Your page shows that those who came since March are still here in greater number than those who came a year ago. What is the honest way to write it?
+A It has become better, and the friends are the cause of it
+B It cannot be compared, so the line should be left empty
+C It looks better, and the newer ones have had less time to leave us
+D It looks better, and in a year all of the newer ones will be here
+
+17 B* You lead a unit in a Church of sixty which has never kept records, and you are asked to read the last twelve months. How do you go about it?
+A Take the figures of a Church of the same size in the next town, and say where they came from
+B Gather three people with long memories, go month by month, and write that it is from memory
+C Ask the Pastor for his own estimate, and write it in the book as the count of every month
+D Explain that it cannot be done, and begin the reading when a full year has been counted
+
+18 C* In your reading, people stay and finish the class, and then half of them belong to no cell. A colleague says, "They lack commitment." What do you do?
+A Write it down as the cause, marked as your view
+B Ask the teachers to preach on commitment to the class
+C Speak with three of them before you write down any cause
+D Let the cell leaders invite all of them again by message
+
+@group: Handout 36
+@scenarios: 2
+@take: 6
+
+19 A What stands before the map of places in Acts 1:8?
+A The promise that they shall receive power when the Holy Ghost is come
+B The command that they shall leave Jerusalem without delay
+C The warning that they shall be scattered by their enemies
+D The answer to their question about the time of the kingdom
+
+20 C What does the handout point out about Samaria on that map?
+A It lay far off, and few people had seen it
+B It was the city where their Lord had died
+C It lay close by, and people went round it
+D It was their home, and they longed for it
+
+21 C What did the apostles in Jerusalem do when they heard what had happened in Samaria (Acts 8:14)?
+A They called Philip back to give an account
+B They waited until the persecution had ended
+C They sent Peter and John to the people there
+D They wrote a letter and praised Philip in it
+
+22 C Which two things did the Lord settle about the seventy before they went (Luke 10:1)?
+A That they went in secret, and by which road
+B That they went by lot, and on which days
+C That they went in pairs, and to which places
+D That they went with money, and for how long
+
+23 C What could the heads see on the right wall which none of them could have seen alone?
+A That five plans waited for the same Saturday
+B That most plans had come from only one unit
+C That nobody from the Church went beyond the railway line
+D That the town had grown since the map was drawn
+
+24 D Which question does the handout put before "Whom shall we send?" when a white place is found on the map?
+A Who of us has the best voice for it?
+B Who has never yet been sent out by us?
+C Who will give the money for the work?
+D Who of us is there already, every day?
+
+25 D Thirty-four people could each take one newcomer by the hand. Why were only about eight of them free for something new?
+A About 26 of the thirty-four had been asked by their cell leaders and had not yet said yes
+B About 26 of the friends were needed in each quarter for the three groups at the hospital
+C About 26 of the friends already belonged to the pairs that visit along Station Road
+D About 26 newcomers come in each quarter on ordinary Sundays, and they need a friend too
+
+26 B What does the handout count as a true receiving line?
+A A promise from Follow-Up, the number of cards to be printed, and the date on which they are given out
+B A name and a second, how many they can take, until when, and that they themselves have said yes
+C A table at the door, two people who write clearly, and a list of all those who would like a visit
+D A list of every cell in the Church, with the free chairs in each one and the evening on which it meets
+
+27 B Why does the One Plan carry no number of converts?
+A A number would have to be agreed upon with the other Churches in the town
+B New birth is God's work, and the plan states what we will do faithfully
+C The number of the year before was not known well enough to be compared with
+D Such a number belongs to the yearly report and not on the wall of a meeting room
+
+28 A What did Paul and those with him do after the night at Troas (Acts 16:10)?
+A They put together what had happened, and set out at once
+B They asked for a second sign, and waited until it was given
+C They went back to the churches to ask who would go with them
+D They kept to the plan, and went into Bithynia
+
+29 B True or false: The keeper of a Church-wide outreach plan must personally lead every line that stands on it.
+A True
+B False
+
+30 A True or false: In the sample, the women's fellowship leads the joined hospital team, and its leader set the rule of twenty minutes.
+A True
+B False
+
+31 D* You are joining the plans of all units. One group has visited the hospital for eleven years, and two others are now to go with it. What do you do before the plan is put up?
+A Put the plan up first, so that all hear of it at the same hour and nobody is preferred
+B Invite all three leaders to one meeting, and let them vote on who is to lead the team
+C Write its leader a letter of thanks, and say in it from what date the others will come
+D See that its leader hears of it face to face, at home, and is asked what must not be lost
+
+32 B* A head brings a slip for a large outing and says of those who may respond, "Follow-Up will see to them." What do you answer?
+A "Good. Then please tell them on the morning of the outing how many to expect."
+B "Who exactly, how many can they take, and have they said yes to this date?"
+C "Then let us halve the number of tracts, so that fewer people will respond to it."
+D "Then your own team must keep them all, for Follow-Up has enough to do already."
+
+33 A* A team comes home on Saturday evening with forty cards and no receiving line. You coordinate the plan. What is your first step with them?
+A Be glad with them, and find out together who truly asked for a visit
+B Explain the rule to them at once, so that it does not happen a second time
+C Take the cards from them, and share out all forty among the heads tonight
+D Keep the cards safe until forty friends are free for them
+
+34 C* A teacher offers to open the school hall for your Youth on Wednesday and asks you not to tell the head teacher. What do you do?
+A Accept once, and write to the head teacher afterwards
+B Accept, if the teacher stays in the hall with the young people all the time
+C Decline kindly, and write to the head teacher in the Church's name
+D Decline, and ask another teacher at the school who has more influence
+
+35 A* An evangelist from another town offers you a crusade without cost in the week of Friend Sunday, and wants an answer by tomorrow. What do you do?
+A Bring the offer and that week's plan to the Pastor, and promise nothing
+B Accept it, since it costs no money and the receivers can be found later
+C Refuse it at once, so that the plan which the Pastor signed is protected
+D Ask the heads to decide this evening, and give their answer in the morning
+
+36 B* In your quarter's look a head says for the third time, "We need more training before we can go." The reasons change, and no date is ever set. How do you lead this head?
+A Take the line off the plan, and give it to a more zealous unit
+B Agree on one small outing for which there are people now, and set the date
+C Leave it for this year, since nobody may be pressed to go before feeling ready
+D Ask for a full training plan, and look at the date again when it has been done
+
+@group: Handout 37
+@scenarios: 2
+@take: 6
+
+37 B What does the handout mean by assimilation?
+A Teaching a person until they speak and dress as we do
+B Taking a person in until they belong and would be missed
+C Visiting a person until they agree to join a department
+D Writing a person's name on the lists of all the units
+
+38 D What does the Greek word paroikoi, translated "foreigners" in Ephesians 2:19, describe?
+A People who have left the house and wish to return to it
+B People who own the house and have let it to others
+C People who pass the house on a journey and never stop
+D People who live beside the house and have no share in it
+
+39 A According to the Rule of Two Hands, when is a handover finished?
+A When the receiver has said, "I have them," and the giver has seen the two together
+B When the giver has sent the name in writing, and the office has put it on the list
+C When the newcomer has been told where to go, and has promised to go there soon
+D When the receiver has read the message, and the Pastor has been told about it
+
+40 A In the sample, what was found at the joint between member and serving?
+A Seven of the nineteen forms in the tray had been answered
+B Eleven of the nineteen forms had been sent to the wrong head
+C Nineteen forms had been answered, and seven had been refused
+D Twelve of the nineteen forms had been answered within seven days
+
+41 B What change did line 4 of the Joint Page bring at the joint between class and cell?
+A The class leader chooses the cell before the first lesson is held
+B The first visit to the cell takes place before the class has ended
+C The newcomer finds a cell alone in the month after the last lesson
+D The cell leader writes to the office when the class has ended
+
+42 A What does the letter for Phebe (Romans 16:1-2) tell about her that we usually tell only by half?
+A Both what she needs and what she has been to others
+B Both where she was born and who first baptised her
+C Both what she has given and what she is still owed
+D Both why she left and when she is going to return
+
+43 A Which one question stands over the monthly Between List meeting?
+A Who is between two hands tonight?
+B Who has not come since last month?
+C Who is still missing from a department?
+D Who forgot to hand in a list tonight?
+
+44 C Who was sent to each of the sixteen people at whose names it had been quiet?
+A The head in the house who had the most time
+B The visitor who lived nearest to their street
+C The one in the house who had known them best
+D The officer who kept the members' book
+
+45 A Why had Danladi stopped coming to the Church?
+A A new rota gave away his work with the windows, and nobody had told him
+B A new usher had told him before others that the windows were not his work
+C He had asked for a badge like the others, and the head had refused him one
+D He had moved to another town for work, and nobody had asked for his address
+
+46 B What should happen when somebody has offered to serve in a department?
+A They begin within seven days, and the talk is held later in the month
+B They receive an answer within seven days, even if it is not yet a yes
+C They wait until the department has a place, and then they are told of it
+D They are asked to fill in the form again, so that their zeal can be tested
+
+47 B True or false: The gate to work with children may be shortened for a faithful person whom the Church has kept waiting too long.
+A True
+B False
+
+48 A True or false: In the record of the sixteen, the endings in which people did not come back are written down as well.
+A True
+B False
+
+49 A* You lead the class leaders. One of them tells you, "I've sent her name to the cell, so that's done." The cell leader hasn't answered. What do you say?
+A "Then you still have her. Ring her this week, and ask the cell leader again."
+B "Then the cell has her. Ring me in a month, and tell me whether she went."
+C "Then the office has her. Ask them to put her name on the list for next year."
+D "Then she must decide. Tell her the address, and let her go when she is ready."
+
+50 D* A newcomer has told her friend, under a promise of silence, that a child at home is being harmed. The friend asks you what to do. What is right?
+A Put the name on the Between List, so that one person and one day can be given to it
+B Keep the promise for now, and ask the newcomer next week whether she'll tell it herself
+C Visit the home together with the friend, and ask the family kindly whether it is true
+D Tell the Pastor and the safeguarding lead tonight, and say that the promise can't be kept
+
+51 C* You visit somebody who hasn't been seen for eight months. They say, "Nobody asked after me." How do you answer?
+A "That's true, but our leaders were very busy," and then you explain
+B "We did miss you, so when will you come?" and then you name a Sunday
+C "That's true, and I'm sorry," and then you are quiet and listen
+D "You could have rung us as well," and then you pray with them
+
+52 A* You learn that one of your heads is the reason why a faithful member left. The hurt was not grave, and the member isn't afraid of the head. What do you do?
+A Tell the head in private what you've heard, and ask, "What will you do?"
+B Go to the member in the head's place, and carry the head's apology to them
+C Speak of it before all your heads, so that each of them may learn from it
+D Ask the member to forgive, and leave the head in peace about the matter
+
+53 D* Two heads both want a gifted young man from the class, and he has begun to avoid them. Neither of them reports to you. What do you suggest?
+A That both invite him to the same evening, and then each explains what he is offered
+B That he serve four weeks with each of them, and then the two heads choose for him
+C That the head with the greater lack receive him, and then the other one be thanked
+D That both leave him for four weeks, and then one person asks him what he'd like
+
+54 D* A cell leader under you leaves newcomers alone at the door, and nobody in the cell speaks with them. Three people have just finished the class. What do you do?
+A Send all three there together, so that they can warm the group and help one another
+B Send nobody there for now, and let the leader notice in time that no one is coming
+C Send one of them there first, and ask them to report to you how they were received
+D Send nobody there for now, tell the leader why, and come to see what the group needs
+
+@group: Handout 38
+@scenarios: 2
+@take: 6
+
+55 A What is the reason for multiplying a group, according to the handout?
+A So that nobody sits in it unseen, and a chair is ready for the next person
+B So that the Church has more cells, and its yearly report shows that it is growing
+C So that every leader has led a cell, and nobody has to remain an assistant
+D So that meetings become shorter, and each leader has a lighter evening
+
+56 C What do the sons of the prophets do before they go to Jordan (2 Kings 6:1-3)?
+A They choose a new master, borrow an axe, and tell Elisha when the house is ready
+B They wait in silence until Elisha himself has noticed how narrow the place is
+C They name the need, bring a plan, ask Elisha's leave and ask him to come along
+D They send half of the company away to Jordan, and ask Elisha to bless those who remain
+
+57 D What did the Pastor do before anybody spoke to Ladi about a new cell?
+A He asked her to choose between leading the cell and resting for a year
+B He read out a new list in Church and explained to all why the first had failed
+C He sent Josiah to her with the plan and asked him to win her for it
+D He went to her and asked forgiveness for the list which he had read out
+
+58 A On Tabitha's sheet, what do the five healthy cells without a ready second person need?
+A That each leader chooses one person and takes them along everywhere
+B That each of them is joined to one of the three cells which can send
+C That each leader rests for six weeks while somebody else leads
+D That each of them sends out a small group, so that a leader appears
+
+59 B Which three things were still missing in Josiah?
+A He had not led a whole evening, had no house of his own, and felt that his wife was against it
+B He had not visited a sick person alone, had nobody under him, and felt he couldn't do it like Ladi
+C He had not finished the Foundation Class, had few friends in the cell, and felt he was too young
+D He had not borne a complaint, had little time in the week, and felt the Pastor did not trust him
+
+60 C Why did Ladi go into the kitchen in weeks 146 and 147?
+A As long as the old leader is in the room, the food cannot be ready in time
+B The new leader had asked her not to hear the complaints about his evenings
+C As long as the old leader is in the room, people look to her for the answer
+D The new group needed the sitting room, and there was no chair left for her
+
+61 C How were the fourteen who went with Josiah found?
+A Everybody drew a slip on the last evening, and nobody was told beforehand
+B Tabitha made a list by streets, and everybody was asked to agree with it
+C Everybody was asked alone, by street and by heart, and nobody was assigned
+D Josiah invited those whom he knew best, and Ladi released them afterwards
+
+62 B What does the Greek word behind "confirming" the souls of the disciples (Acts 14:22) mean?
+A To count or write down, as one enters a name in a family book
+B To strengthen or prop up, as one gives a support to a young tree
+C To test or try, as one puts metal in the fire to see what it is
+D To send or release, as one lets a ship go out from the harbour
+
+63 D Which unit in the sample is not divided at all, and why?
+A The ushers, because they have only one head
+B The youth, because they want to be many
+C The children, because they are easily afraid
+D The choir, because it has to sound as one
+
+64 C What does "lengthen thy cords, and strengthen thy stakes" (Isaiah 54:2) teach us when we borrow the picture?
+A New groups should be begun before their leaders can be found
+B New groups should meet in the houses of the strongest members
+C New groups should grow no faster than the leaders who hold them
+D New groups should be held together by far stricter rules than before
+
+65 A True or false: In the sample, ten of the sixteen weeks of the sending plan lie before the last evening together.
+A True
+B False
+
+66 A True or false: After a sending, the leader who stays behind should be visited as well as the one who has gone.
+A True
+B False
+
+67 B* Two people in a cell of twenty can't get on, and the leader suggests, "Let's make two cells, then it will be quiet." What do you answer?
+A "Let us do it soon, and put each of the two into a different cell."
+B "Let us first seek peace between the two, and speak of a second cell later."
+C "Let us ask the cell to vote, and do what most of the members wish."
+D "Let us move one of them to another cell, and say nothing about the reason."
+
+68 C* A member who has just buried his mother is on your slip of people to be asked whether they'd go with the new cell. What do you do?
+A You ask him first of all, since a new beginning will help him to forget
+B You put him with the new cell, since smaller groups can comfort better
+C You don't ask him now, and tell him that everything stays as it is for him
+D You ask his wife in his place, and let the two of them go separately
+
+69 B* After a sending, a member of the new cell tells you, the old leader, "It was always warmer with you." What do you say?
+A "Come back for a few weeks, and I'll speak with your new leader about it."
+B "Have you told your new leader? Speak with him, he'll be glad to hear it."
+C "I've heard that from others. What else is going wrong in the new house?"
+D "You mustn't think such things. You ought to be thankful for a new cell."
+
+70 C* In week four of your plan you learn that the coming leader has been meeting privately with eight members of the cell. What do you do first?
+A Tell the whole cell about it on Thursday, so that the eight are openly corrected
+B Say nothing until the last evening, so that the sending isn't disturbed
+C Go to him alone that week, say what you've heard, and let him explain it
+D Give him the eight at once, since they have already chosen their leader
+
+71 D* In week six the wife of a new cell leader tells you that he has been unfaithful, and begs you to tell nobody. What do you answer?
+A "I'll keep it between us, and speak with your husband myself when the week is over."
+B "I'll ask the cell to pray for you both, and we won't say what it is about."
+C "I'll wait until you're ready, and until then he can go on leading the evenings."
+D "I'm with you, and I have to tell the Pastor today, for your sake and for his."
+
+72 C* Your Pastor tells you he'd like ten new cells by Christmas. You have three people who could be ready. How do you act?
+A You begin all ten of them now, and tell your cell leaders that the plan was not your own idea
+B You tell him before the others at once that ten cells are impossible this year
+C You show him privately, on one page, whom you have, and what could be done well by then
+D You begin three, and let him discover at Christmas that there are no others
+
+@group: Handout 39
+@scenarios: 2
+@take: 6
+
+73 D Which two dangers does the handout call the two ditches beside the road of good works?
+A Bread for members, and bread for strangers
+B Bread without a budget, and bread without a report
+C Bread given too early, and bread given too late
+D Bread as bait, and bread without the Name
+
+74 C Matthew 5:16 wants our good works to be seen, and Matthew 6:1 warns against it. How does the handout hold the two together?
+A The one speaks to those who lead, and the other to those who serve
+B The one speaks of gifts of money, and the other of gifts of time
+C In the one the Father is praised, and in the other the giver is
+D The one is meant for the town, and the other for the members
+
+75 A What does the handout say about the word "seek" in "seek the peace of the city" (Jeremiah 29:7)?
+A The same word is used in verse 13 for searching for God
+B The same word is used in verse 5 for building houses
+C It is a word for watching from a distance until things change
+D It is a word for asking the king's officers for their protection
+
+76 B What do the widows in the upper room at Joppa show to Peter (Acts 9:39)?
+A The list of those whom Dorcas had helped since she came to the town
+B The coats and garments which Dorcas had made while she was with them
+C The oil and the bread which Dorcas had stored up for the poor
+D The cloth and the needles which Dorcas had left to the disciples
+
+77 D By what does one recognise a need, as against a wish or our own idea?
+A It comes first: it is said on the first afternoon, before people begin to think
+B It comes from above: the head of the place names it when he is asked for leave
+C It comes with a plan: people already know what it costs and who ought to pay
+D It comes back: several people tell it with a story, without having spoken together
+
+78 D What did nine of the fourteen women in the Brickfields name first as the hardest thing?
+A That the second borehole has been broken for so long
+B That there is no health post which they could reach
+C That their children have no clothes to wear to school
+D That nobody at the hospital understands what they say
+
+79 D Which of these is one of the five questions for choosing one work?
+A Can we show it to the town within a month?
+B Will it bring new people into our services?
+C Will a partner agree to pay for all of it?
+D Can we keep it up for a year, with names?
+
+80 A What became of the eleven sacks of clothes?
+A The women of the Brickfields sold them and decided about the money
+B The women's fellowship gave them out on the first day of the bench
+C The women's fellowship sold them and paid for the blood pressure machine
+D The women of the Brickfields shared them out among the poorest homes
+
+81 A What was agreed with the Pastor of the small Church under the tin roof?
+A Those who come to faith there and wish to worship near home go to him
+B Those who come to faith there are to choose after nine evenings of class
+C His twenty-six people join the cell which is nearest to the railway line
+D His Church leads the bench, and the larger Church pays for what it costs
+
+82 A Which line of the Partnership Page does the handout say is most often forgotten, and costs the most when it is missing?
+A How the partnership ends, and who then cares for the people
+B How the partnership began, and who was the first to ask
+C Whose name stands on the sheet, and in which language
+D Which goods each side brings, and on what day they come
+
+83 B True or false: Somebody who wants to be helped at the bench has to listen to a short message about Jesus first.
+A True
+B False
+
+84 A True or false: Partnerships with bodies outside the Church are decided by the Pastor, and the coordinator prepares the page for him.
+A True
+B False
+
+85 B* On the first afternoon of listening, a woman asks you, "And what will you bring us?" You have no plan yet. What do you say?
+A "Tell me what you need most, and I'll see to it that our Church brings it to you."
+B "For now, nothing. In eight weeks I'll come back and tell you what we've heard."
+C "Our Church is large. Whatever you ask of us today, something good will come of it."
+D "That depends on how many of you come and visit us on the Sundays from now on."
+
+86 C* An organisation offers equipment if nothing is said of Jesus. You learn that it is afraid of sick people being pressed. What do you suggest to your Pastor?
+A To accept the condition for one year, and to speak of Jesus when the year is over
+B To refuse at once, since a Church cannot talk with people who set conditions
+C To promise in writing that nobody is pressed, and to keep the Name on the sheet
+D To accept the condition in writing, and to let the team speak of Him privately
+
+87 B* A young worker slips tracts into people's hands while the nurse is measuring, although it was agreed that nobody is pressed. What do you do first?
+A You let him go on, since the Word of God may be offered at any time and place
+B You take him aside the same afternoon and tell him that we gave our word
+C You correct him before the people there, so that they know it was not agreed
+D You wait for the next heads' meeting and bring it up there as a general matter
+
+88 C* A partner who has given good things for a year asks for the names and telephone numbers of all who were helped. What do you answer?
+A You send the names without the telephone numbers, and mark them as private
+B You send the list this once, and ask the partner to destroy it after the report
+C You decline, and offer the number of days, rough totals and the nurse's view
+D You ask the people at the bench to sign a list before they are measured again
+
+89 D* After eight months of cooking, a tired leader wants to feed only those who also come on Sunday. What is your counsel?
+A Keep the help free, but give those who come on Sunday the first places in line
+B Close the kitchen for three months, so that people learn to value what they had
+C Ask for Sunday attendance once a month only, so that the burden remains small
+D Keep the help free, let some of them cook with you, and sit down with them
+
+90 D* At the bench the nurse sees old and new marks on a woman's arm, and her husband stands nearby. You are the coordinator. What do you do?
+A You ask the two of them together how the marks came about
+B You send two elders home with the couple to settle the matter
+C You ask the team to stand around her and pray for her aloud
+D You keep him talking while the nurse speaks with her alone inside
