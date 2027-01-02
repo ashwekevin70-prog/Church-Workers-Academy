@@ -1,0 +1,580 @@
+# EXL 413 quiz bank, from the Google Doc "CWA EXL 413 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 16
+@scenarios: 2
+@take: 4
+
+1 A In Genesis 14, in what order do the blessing and the tithe come?
+A Melchizedek blesses Abram first, and then Abram gives him tithes of all
+B Abram gives his tithes first, and then Melchizedek blesses him for it
+C Abram is commanded to give his tithes, and then he receives a blessing
+D Melchizedek asks for the tithes, and Abram promises them for later on
+
+2 D To whom does God speak first in the book of Malachi, before He says anything about the people's tithes?
+A To the widows, who had given more than they could do without
+B To the farmers, who had kept back the best of their harvests
+C To the king, who had taken the treasure out of God's house
+D To the priests, who had let blind and lame animals onto the altar
+
+3 A What are the three teeth of the fork that is thrust into people's pockets today as well?
+A Fear, greed and shame
+B Pride, anger and envy
+C Doubt, sloth and hurry
+D Debt, gossip and quarrel
+
+4 D What does the handout say about the curse in Malachi 3 and a child of God?
+A It applies to him until the day on which he has made up every tithe that he once missed
+B It applies to members only, because Pastors and their families are not under that chapter
+C It was lifted for Israel alone, so the whole chapter has nothing to say to us any longer
+D Christ has redeemed us from the curse of the law, so nobody may threaten him with it
+
+5 C What belongs to the basket of firstfruits in Deuteronomy 26?
+A A vow that the giver signs, before the priest
+B A list of what the giver will bring next year
+C A story that the giver tells, and rejoicing
+D A fixed sum that every house has to pay in
+
+6 A What do the one who counts and the one who records do with what they know about somebody's giving?
+A They tell nobody; whoever talks is released from this service on the same day
+B They tell the heads of department, so that nobody is given an office too soon
+C They tell the giver's family, so that husband and wife can speak about it
+D They tell the prayer group, without naming any sums, so that it can intercede
+
+7 A According to the handout, a guest preacher's honorarium is settled before he comes, whatever the offerings bring in.
+A True
+B False
+
+8 B According to the handout, a testimony evening about giving should only have people on it for whom God answered by the promised day.
+A True
+B False
+
+9 C* Mrs. Timipre lays an empty envelope on the table with the words "school fees, 2nd term". The money was counted, signed for and banked nine years ago. What does the Church on Jetty Road do?
+A It leaves the matter alone, since the money was properly counted and has long since been spent
+B It gives the money back in secret, so that nobody in the Church hears that something went wrong
+C It asks for forgiveness, gives back what it took, and writes down how money is asked for from now on
+D It asks the mother to sign that she gave it gladly, and then thanks her before the whole Church
+
+10 A* On the last evening your guest starts naming a sum that God is supposed to have shown him, and people reach for envelopes. What do you do?
+A Go up to him, thank him, close with a prayer, and say that no offering is being taken this evening
+B Let him finish, and speak to him about it the next morning when nobody else can hear the two of you
+C Stand up and call him a deceiver before the people, so that they never listen to a man like him again
+D Leave quietly by the side door, so that nobody can say later on that you were sitting there and agreed
+
+11 C* At a burial the eldest son asks to see in your book what his father gave. What do you answer?
+A That you will let him see the page, since the book of a dead man belongs to those who inherit from him
+B That he should be ashamed to speak about money at the graveside, and that the matter is closed for good
+C That the Church tells nobody what another gave, and that you'll sit down with him and his sister
+D That you will read the sum aloud to the whole family, so that the quarrel between them comes to an end
+
+12 D* You asked for windows for the children's rooms, and twice as much has come in. Your treasurer wants to buy the sound system with the rest. What do you do?
+A Buy the sound system at once, since the children will be hearing better through it as well as the others
+B Say nothing about it from the front, and lay the rest aside for whatever turns out to be most urgent next
+C Go on collecting for the windows for as long as people are giving so gladly, and decide at the year's end
+D Tell the people that it's enough, and ask them, or keep to what was said beforehand, about the rest
+
+@group: Handout 17
+@scenarios: 1
+@take: 4
+
+13 C Where do ships run aground, according to Mr. Wokoma?
+A On the rocks, far out in the open sea
+B In the harbour, when the tide is out
+C On the bar, where the river meets the sea
+D Up the river, where the big trees begin
+
+14 B What does 2 Kings 12:6 say about the priests in the twenty-third year of king Jehoash?
+A They had stolen the money of the house of God
+B They had not repaired the breaches of the house
+C They had given all of the money to the poor
+D They had refused to take any money from people
+
+15 A What was the sin of Ananias?
+A He wrote "the whole" on a part, and lied to God
+B He owned a plot of land while others had nothing
+C He sold his land without asking the apostles first
+D He gave less than the tenth that the law demanded
+
+16 C What does the rule of the same day say about Church money that has reached your telephone by mistake?
+A It stays where it is until the next meeting of the whole board
+B It may be spent on the work, if you write down what you bought
+C It goes into the chest the same day, with a list and a receipt
+D It is sent back to the giver, who then has to bring it himself
+
+17 A "The channel determines the classification." What does that mean in plain words?
+A Which door a gift came in by decides whose it is
+B Which bank a gift lies in decides how safe it is
+C How large a gift is decides who has to hear of it
+D Who counts a gift decides what it may be used for
+
+18 C What does Samuel do in 1 Samuel 12:3?
+A He tells the people how much he has given them in all those years
+B He asks the people to trust him, since he has grown old among them
+C He asks the people whose ox he has taken, and offers to restore it
+D He tells the people to bring him an ox, because he served them well
+
+19 B The Church should lend its Pastor money if he promises to pay it back by the end of the month.
+A True
+B False
+
+20 A A Pastor may own a field that he has bought with his own money, and he does well to have the papers in his folder.
+A True
+B False
+
+21 C* Five weeks' worth of gifts for the Church have come to your private telephone. For some of them you don't know whether they were meant for you. What do you do with those?
+A Count them all as tithes, since most people who send something without a word mean it for the Church
+B Keep them all as gifts, since they were sent to your own number and nobody has asked about them since
+C Ask each giver, "Was it for the house of God, or was it for me?", and leave them untouched until then
+D Divide them in half between the Church and yourself, and tell the treasurer that this is the fairest way
+
+22 B* The water pump breaks at ten at night, and you pay the man out of your own pocket. You would like to give it to the Church. What is the best way?
+A Say nothing about it to anybody, since your left hand should not know what your right hand is doing
+B Hand in the receipt, and write on the slip that you are giving it, so that the book shows both things
+C Take the same sum out of Sunday's basket, before the count, so that nobody has any writing to do
+D Tell the board about it in a year's time, when it is talking about your pay and wants to raise it
+
+23 C* You founded your Church, and for years you paid its bills. Nobody has ever written it down. What do you do?
+A Write the sums down by yourself, and lay the list in a drawer for your children to find some day
+B Wait until the board asks, because a founder who begins with it looks as if he wanted the money
+C Sit down with the board, list what went each way, and mark each line gift, loan or don't know
+D Take it back little by little out of the offering, until you feel that the two of you are quits
+
+24 C* Your daughter is a trained accountant without work, and your Church needs somebody for the books. What do you decide?
+A At the money, because nobody is as sure to be honest with God's house as your own child is
+B At the money, as long as she is paid less than others, so that nobody in the Church can complain
+C Not at the money; if she suits another post, the board decides on it and her pay without you
+D Nowhere in the Church, because the family of a Pastor may not do any work in it for a wage
+
+@group: Handout 18
+@scenarios: 1
+@take: 4
+
+25 B What does Mama Ebiere say to her Pastor in the rain?
+A They are not talking about what he eats, but about what he is worth
+B They are not talking about what he is worth, but about what he eats
+C They are talking about his money because they do not trust him any more
+D They are talking too loudly for anybody to be able to pray beside them
+
+26 C What has the Lord ordained, according to 1 Corinthians 9:14?
+A That they which preach the gospel should make tents by night
+B That they which hear the gospel should sell all that they have
+C That they which preach the gospel should live of the gospel
+D That they which serve the altar should take nothing for it
+
+27 B Why does the senior Pastor leave the room when his pay is decided?
+A The board is above him in everything that has to do with money
+B Nobody is a judge in his own cause, and it protects him most of all
+C A shepherd ought not to know what he receives from his own flock
+D The constitution forbids him to take part in any talk about money
+
+28 B Which of these is one of the three measures against which the pay is held?
+A What the largest Church in the capital city pays its own Pastor
+B What somebody in the town with a similar responsibility receives
+C What the richest member of the Church earns with his business
+D What the offerings of the best month of the year have brought in
+
+29 D Under what heading do fuel for visits and hospitality for guests of the Church belong?
+A Part of his pay, so that everyone can see how much he gets
+B Gifts from the people, which nobody has to write down
+C His private affairs, which he settles out of his own pocket
+D Costs of the work, with a receipt, and not part of his pay
+
+30 A What three things had Paul done or had in mind when he waived his right to support?
+A He had taught the right; he did it for the gospel; and he did it himself
+B He had been told to by the board; he was rich; and he had no family at all
+C He had never heard of the right; he was proud; and he wanted to shame others
+D He had lost the right; he was in prison; and nobody had anything to give him
+
+31 B Gifts that people bring their Pastor at Christmas should be deducted from what the Church pays him.
+A True
+B False
+
+32 A According to the handout, a sum may be confidential, but how it is set, and by whom, must never be a secret.
+A True
+B False
+
+33 B* Your board finds that the Pastor's pay hasn't been looked at for nine years, and that the household has been living on his wife's wages. What does it do first?
+A It raises the pay that same evening by a round sum, so that nobody has to speak of it again
+B It admits this to both of them, and then asks the one who divides up the money what is short
+C It asks the Pastor to preach on Galatians 6:6, so that the members begin to bring him more
+D It thanks his wife before the Church for her sacrifice, and asks her to go on a while longer
+
+34 C* In the case of Pastor Mwamba a picture of his new house goes round with the words "Our tithes at work". The house was paid for with an inheritance, savings and a loan. What does he lay before the board?
+A Nothing at all, because what a Pastor buys with clean money is nobody's business but his own
+B Every bank statement of the last ten years, his wife's too, so that nobody can doubt him again
+C The papers that explain the house, gladly, but not ten years of his wife's bank statements
+D The name of the young man who sent the picture round, so that he can be put out of the Church
+
+35 A* In the same case, for seventeen years the treasurer has written "Balance to Pastor" and given him an envelope. What is right from Thursday on?
+A No more envelopes: a sum for the meantime through the account, and then the board sets his pay
+B Envelopes as before, but from now on with two signatures and a receipt for every single one
+C No pay at all for a year, until the members have calmed down and the offerings have recovered
+D A larger envelope than before, since the people have now seen how little he sometimes received
+
+36 B* "Just give me half of it in an envelope, then it doesn't all go off to the office," your Pastor says to you as treasurer, and winks. What do you do?
+A Do it this once, because he is your spiritual father and it was meant as a joke between you
+B Refuse kindly; if he insists, go to the chairman, and ask the accountant what is lawful
+C Do it, but write a note about it, so that you can show later that the idea wasn't yours
+D Report it to everybody at the next meeting, so that he's ashamed and never asks it again
+
+@group: Handout 18A
+@scenarios: 1
+@take: 3
+
+37 D What was the sheet of paper beside the door of the pilot station called?
+A If the Ship Does Not Come In Today
+B What Every Pilot Owes His Captain
+C Where the Pilots Are to Be Buried
+D If the Pilot Does Not Come Back
+
+38 A What does God call the portion of the Levites and their households in Numbers 18:31?
+A The reward for their service in the tabernacle
+B A gift for the poorest among the twelve tribes
+C A loan until they have some land of their own
+D The price for which they sold their birthright
+
+39 A With whom does Nehemiah contend when the Levites and singers have fled to their fields?
+A With the rulers, who should have seen to their portions
+B With the singers, because they had forsaken God's house
+C With the farmers, who had let them work on their land
+D With the widows, who had received the tithe instead of them
+
+40 B What are the four doors through which a shepherd can go out of his work?
+A Poverty, quarrels, fear, and being called to a much larger Church
+B Long illness, old age, death, and leaving the office in another way
+C Long travels, writing books, teaching, and being chosen as a bishop
+D Marriage, children, a second job, and moving to a different country
+
+41 B Where does the money for a Pastor's old age belong?
+A In the Church's account, in the name of the treasurer
+B With a body that is licensed for it, in his own name
+C With a member who has a good opportunity to offer him
+D In the building fund, until he himself should need it
+
+42 D What has to be settled about a house of the Church in which the Pastor lives?
+A How much the house would bring if it were sold tomorrow
+B Which of his children will be given it when he has died
+C How often the members may come in to look at the rooms
+D Where he and his wife will sleep when he no longer serves
+
+43 A The same page of promises should exist for the other ministers and workers too, if need be a shorter one.
+A True
+B False
+
+44 B A secret agreement between the founder and his chairman about his old age is a good form of provision.
+A True
+B False
+
+45 A* Your Pastor has died in the night. You are the chairman. What do you take to his widow on the second day?
+A Four sentences: you are staying here, the money goes on, the children stay at school, the rest later
+B A list of the things in the house that belong to the Church, and the day on which they'll be fetched
+C The name of the new Pastor, so that she can begin to talk with his wife about when she should move out
+D The plan for the funeral, with the speakers and the coffin, so that she only needs to agree with it
+
+46 D* Your Pastor is fifty-nine and has nothing for his old age. A member offers a scheme in which the money will be "four times as much in three years". What do you do?
+A Put in half of it only, so that the loss would not be quite so bad if the scheme should fail after all
+B Put it in, because at fifty-nine there is not enough time left for him to go about it in a slow way
+C Decline, and then leave the matter alone, since it is too late at his age to do anything about it
+D Decline with thanks, and in the same month begin something slow with a licensed body, in his name
+
+47 C* "My God has never failed me. If you write that down, you're planning my funeral," says your Pastor of sixty-three, and pushes the sheet back. What do you do?
+A Tear up the sheet before his eyes, and never speak of it again, since he is the one it is about
+B Tell the Church on Sunday that he refused it, so that later on nobody can blame the board for it
+C Ask whether his wife would like to have it, and decide what the board can decide without him
+D Make him sign that the Church owes his family nothing, since it was he who did not want anything
+
+48 D* You are the new Pastor and live with your family in one room, while your predecessor's widow still has five months in the house. What is right?
+A Move into half of the house with your family, so that both of you have a roof over your heads
+B Ask the widow kindly whether she could be ready in two months, since you have a small baby
+C Let the elders tell the widow how hard it is for you, so that she decides to go of her own accord
+D Ask the board to rent something for you, and never let the widow feel that you are waiting
+
+@group: Handout 19
+@scenarios: 2
+@take: 4
+
+49 C What does Alatoru have his pupils look at, instead of a king's speech?
+A His coat of arms
+B His battle plans
+C His shopping list
+D His family tree
+
+50 D What does Jesus ask His disciples before He feeds the five thousand?
+A "Who among these has something to sell us?"
+B "How much money will all these people give?"
+C "Why have ye not bought bread in the town?"
+D "How many loaves have ye? go and see"
+
+51 A With which column does one begin to fill in the Loaves Page?
+A With what God has laid upon us
+B With what is there in the bank
+C With what was spent last year
+D With what each department wants
+
+52 D Where does that which the Church believes God for, but cannot yet pay for, stand?
+A On the front of the budget, as income that will surely come in by June
+B In the minutes only, so that nobody is disappointed if it doesn't come
+C Nowhere at all, because a budget has nothing to do with faith or hope
+D On the back of the budget, in order, with what each thing would cost
+
+53 B When is the order decided in which things are cut if there is not enough?
+A In June, when one can see how large the hole really is
+B In September, before anyone knows the sum or is frightened
+C In December, when everybody has already spent his share
+D On the day on which the first wage can no longer be paid
+
+54 D What does the rule "recurring costs need recurring income" forbid?
+A Paying a caretaker every month from the tithe
+B Laying something by in a month that was good
+C Buying fuel in the months when power is poor
+D Hanging a monthly wage on a single large gift
+
+55 A According to the page of limits, the senior Pastor too has a sum above which he does not approve something on his own.
+A True
+B False
+
+56 B If there is not enough, the gospel and the poor are cut first, so that the running costs can be paid in full.
+A True
+B False
+
+57 B* The budget is almost ready. At the prayer night somebody has the impression that God will double the income. Half of the board wants to write everything twice as large. What do you do?
+A Double the front, since to leave it as it is would show that you do not believe the word
+B Weigh the word, leave the front as it is, and put in order on the back what would come next
+C Double the income on the front, but leave the spending as it was, so that there is a surplus
+D Tell the one who spoke that such words have no place in a Church that plans its year properly
+
+58 B* A young man has bought a sound desk for three times his limit and had it split into three invoices. On Sunday it sounded wonderful. What is right?
+A Praise him from the front for his zeal, and raise his limit, so that it does not happen again
+B Speak with him alone, fill in the change slip with the real date, and give him a smaller limit
+C Let him pay for it out of his own pocket, and take him out of the team before everyone's eyes
+D Leave it as it is, because each of the three invoices on its own was below what he may spend
+
+59 B* At the members' meeting somebody holds up a slip: "There's so much in the bank! And you say there's nothing for the youth camp?" How do you answer?
+A Say that the bank is a matter for the board, and that members have no right to such slips
+B Show three lines: what is in the bank, what of it is tied, and what of it is really ours
+C Promise the youth camp at once, so that the meeting does not break up in an angry mood
+D Say that the slip must be wrong, and that you'll look into it once the meeting is over
+
+60 D* The largest employer in your town stands still, and since March much less has been coming in. It is April. What does a good board do?
+A Wait until July, because God may turn it round and nobody ought to be frightened too soon
+B Pay the wages a little later each month, until the people have found some work once again
+C Take what is missing out of the building fund for now, and put it back when things are better
+D Say it early, cut according to the list from September, and leave wages and tied money alone
+
+@group: Handout 20
+@scenarios: 1
+@take: 4
+
+61 B What saved Brother Boloere when the sums did not agree?
+A The trust of the whole Church, which never left his side
+B Three sheets of paper that could be compared with the bank
+C A new roof, which he could prove that he had paid for
+D A word from the Pastor, who spoke up for him on Sunday
+
+62 C What was wrong with the two signatures on his sheets?
+A The second one had signed in pencil instead of in ink
+B The second one was his own brother from the same house
+C The second one had signed without counting for himself
+D The second one had signed before the service had begun
+
+63 B What does Ezra do with the twelve priests to whom he says, "Ye are holy unto the LORD"?
+A He lets them take the silver without weighing it
+B He weighs the silver and the gold into their hands
+C He has them swear that they'll take nothing of it
+D He sends soldiers along to keep an eye on them
+
+64 A Which control does How to Run a Local Church call the single most important one?
+A The monthly check of the book against the bank
+B The seal on the bag in which the money is taken
+C The lock on the door of the room where one counts
+D The second signature on every single cheque
+
+65 D Why is nothing paid out of the basket before the money has gone to the bank?
+A Otherwise the people who give would see what it is being used for
+B Otherwise the bank would ask for a higher fee on the smaller sum
+C Otherwise the guest would receive less than he had been promised
+D Otherwise the count, the bank and the book can never agree again
+
+66 A What does a good second signature have that a painted-on one does not?
+A A question in it, and the right to say no
+B A stamp beside it, and a date in red ink
+C A higher office than the first one has
+D A promise to sign whatever is laid before it
+
+67 A The one who checks the book against the bank should get the statement straight from the bank.
+A True
+B False
+
+68 B According to the handout, somebody who took Church money may count again after one year if he has repented.
+A True
+B False
+
+69 B* A supplier whom you know writes, with the right logo, that he has a new bank account and that it's urgent. What do you do?
+A Pay at once, since the logo and the greeting are right and he has always been honest
+B Ring him up on a number that you had before, and pay nothing until he has confirmed it
+C Answer the message, and ask in it whether the new account number is really the right one
+D Pay half of it to the old account and half to the new one, until the matter is cleared up
+
+70 D* Three Mondays running there is less in the bag than on the sheet, and it is always the same counter. In the choir people are already whispering. What comes first?
+A Ask the counter before the Church whether he has anything that he would like to confess
+B Take him off the counting at once, and tell the choir that the matter is being dealt with
+C Wait for another month, so that there is enough proof before anybody speaks with him
+D Secure the papers, say no name, and look for the honest mistake before anything else
+
+71 A* Your best counter is the mother of your best bookkeeper. Both are free of reproach. What do you do?
+A Give one of them another place, and explain to both that it protects each of them
+B Leave it as it is, because two such honest women are not to be found a second time
+C Let both of them go, and say from the front that families may not handle any money
+D Let them change places every month, so that neither of them does the same for too long
+
+72 B* On a Saturday evening your Pastor rings: a family is stranded, can you release some money quickly? What do you do?
+A Release it on your own at once, since it is the Pastor and somebody is in trouble
+B Ring him back on the number you have, get the second yes, pay, and write it down
+C Say that nothing can be done until Monday, because the office is closed at weekends
+D Send it from your own account, and take it back out of the basket on Sunday morning
+
+@group: Handout 21
+@scenarios: 1
+@take: 4
+
+73 A Who chose the brother who was to travel with Paul and the collection (2 Corinthians 8:19)?
+A The Churches
+B Paul himself
+C The governor
+D The priests
+
+74 A What was wrong with Mr. Tamuno's fourteen years of "Examined and found in order"?
+A He had given his blessing, but he had never really looked
+B He had taken money for it, and had told nobody about it
+C He had found mistakes, and had kept them from the board
+D He had been sent by the bank, and wanted to sell a loan
+
+75 C What decides first which kind of examination a Church needs?
+A What the neighbouring Church has
+B What the treasurer would prefer
+C What the law of its country demands
+D What costs the least of all three
+
+76 D Who may untie money that somebody gave for a particular purpose?
+A The whole board
+B The treasurer
+C The senior Pastor
+D Only the giver
+
+77 A What is the difference between the examiner's letter and the sheet that the board writes?
+A The letter says what is, and the sheet says what will be
+B The letter is for the members, the sheet for the state
+C The letter names the guilty, and the sheet forgives them
+D The letter is secret, and the sheet is read by nobody
+
+78 C What was Ebizimo's Corner before it was opened again?
+A A store for onions that the Church had once rented
+B A prayer room that the flood in December had ruined
+C A clinic corner whose money had been used for chairs
+D A library whose books had been sold to pay the wages
+
+79 A Money that the board itself has set aside for a new boat may be used for something else by a new resolution, openly made.
+A True
+B False
+
+80 B The treasurer is the best person to choose who examines the accounts, because she knows them best.
+A True
+B False
+
+81 B* In the case of Pastor Amoako nine months' wages were taken out of the building fund on his spoken word. Somebody defends it with David and the shewbread. What do you answer?
+A David did wrong, and so hungry teachers ought not to have been helped with the money of the Church
+B David asked the priest; the people should have been helped, but in the light, by asking the givers
+C David was a king, and a Pastor has no right to take for himself what was allowed to a king in need
+D David is right, and so the matter is settled, for mercy always comes before every promise to a giver
+
+82 D* In the same case, how does the money get back into the building fund?
+A Pastor Amoako and the treasurer pay it back, half each, out of their own savings
+B The eleven teachers pay it back little by little, since it was they who received it
+C Nobody puts it back; the board simply lowers the target for the building by that sum
+D The Church puts it back, by a fixed line in the budget, before anything new is begun
+
+83 B* Your examiner takes you, the senior Pastor, aside: "There's one matter about your travel expenses. I'd rather not put it in the letter." What do you say?
+A "Thank you," and then you put the matter right quietly on the very same day
+B "Please put it in," and then you ring the chairman before the letter arrives
+C "What does it cost to leave it out?", so that you know whether he is honest
+D "Write that it was the treasurer," since it was she who paid you the money
+
+84 D* Three years ago you collected for a minibus for the old people. Now you no longer need one. What do you do with the money?
+A Use it for the youth, since the board agreed on it unanimously and the young are the future
+B Leave it lying there without a word, until somebody in the Church happens to ask about it
+C Move it to the general account, and mention it in the small print of the next yearly report
+D Propose something close to what was wanted, give people time, and give back what is asked for
+
+@group: Handout 22
+@scenarios: 1
+@take: 3
+
+85 A What are the three shelves of the rack for?
+A When nothing is caught, when something breaks, for something that's coming
+B For the Pastor's old age, for the poor, and for the building of a new hall
+C For the tithes, for the offerings, and for the firstfruits of every new year
+D For gifts with a purpose, for loans to members, and for the yearly feast
+
+86 A What does the man in Luke 12 do differently from Joseph?
+A He gathers for himself, and no longer asks anyone
+B He builds barns, while Joseph built no storehouses
+C He gathers in thin years, and not in the fat ones
+D He gives away everything, and so has none for himself
+
+87 C What does the man in 2 Kings 6 cry when the axe head falls into the water?
+A "Alas, master! for it was of pure gold"
+B "Alas, master! for we shall not finish"
+C "Alas, master! for it was borrowed"
+D "Alas, master! for it was my father's"
+
+88 D Where should one draw lines in a building plan?
+A Where the first loan runs out and the next one begins
+B Where the neighbouring Church stopped with its building
+C Where the walls stand, but the roof isn't on them yet
+D Where the building can lie still and already be of use
+
+89 C In what order do they give in 1 Chronicles 29?
+A The people first, then the princes, and last of all David
+B The richest first, then the others by rows and by sums
+C David first, then the princes, and the people rejoice
+D The priests first, then the poor, and the king not at all
+
+90 B What may money from the reserve never be used for?
+A To pay wages in months when far less has come in
+B To be put into somebody's business so that it grows
+C To repair a roof that a storm has carried away
+D To buy a plot for which the board has been saving
+
+91 B According to the handout, a loan may be taken out to pay wages if the offerings are expected to rise soon.
+A True
+B False
+
+92 A A builder is paid in steps, for what is already standing, and part of the last payment is kept back for a time.
+A True
+B False
+
+93 C* A plot is offered to you. You have a third of the price. A friendly man from the bank holds out a pen: the house in which you worship is to be the pledge. What do you do?
+A Sign at once, because a good plot and a ready loan together are surely an open door from God
+B Sign, but ask the senior Pastor to pledge his own house instead of the one that you worship in
+C Give the pen back, and look for a third road, such as payment in parts under a proper contract
+D Give up the plot, because a Church that hasn't got the whole price has clearly not heard from God
+
+94 C* Your senior Pastor wants to begin digging in May for a hall for five thousand. You are three hundred and fifty. You sit on the board and love him. What do you say?
+A "You're the Pastor. If you've seen it, then we'll dig, and we'll look for the money later"
+B "The board forbids it. A vision like that is pride, and you ought to ask for forgiveness"
+C "I want to see it standing. Where could we stop on the way, and already be using it?"
+D "Let's dig secretly, so that the people won't laugh at us if it should come to nothing"
+
+95 D* Your Church is deep in debt with several people. What belongs at the beginning of the road out?
+A One larger loan to pay off all the others, and only then a talk about what has to change
+B A special offering with a vow, so that the whole debt is gone before anybody hears of it
+C Silence towards the creditors, until the income has recovered and you can pay it all at once
+D Everything on the table, no new loan, and two of you go to each creditor before he comes
+
+96 D* A chief gives your Church some land before everybody, with drums. At the edge stands an old man who isn't dancing. What do you do?
+A Begin with a fence the next morning, before somebody else can lay claim to the land
+B Refuse the gift before the people, because land from a chief always comes with a string
+C Ask the chief to send the old man away, so that the joy of the day is not spoiled by him
+D Thank the chief, ask the old man what is the matter, and build nothing until all is clear

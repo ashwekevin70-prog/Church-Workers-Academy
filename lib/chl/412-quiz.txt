@@ -1,0 +1,580 @@
+# EXL 412 quiz bank, from the Google Doc "CWA EXL 412 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 8
+@scenarios: 2
+@take: 4
+
+1 B What is the order of the two sentences with which Mama Ebiere answers the ministry's question?
+A First, the paper is enclosed; then a word about the Lord is added to it
+B First, the Church belongs to the Lord Jesus; then the paper is enclosed
+C First, the Church belongs to her founders; then to her present trustees
+D First, the land belongs to the Pastor; then he lends it to his members
+
+2 D What did Belema find when she compared the certificate, the signboard and the bank?
+A Three Churches that had been using the one name
+B One name, but with three different addresses on it
+C One name, written by three different secretaries
+D Three different names for one and the same Church
+
+3 D In Mr. Wokoma's picture of the ship, what are the wind and what are the papers?
+A The wind is the giving of the people; the papers are the accounts
+B The wind is the vision of the Pastor; the papers are his sermons
+C The wind is trouble from outside; the papers are our defence
+D The wind is the Spirit of God; the papers are the legal body
+
+4 B What did the governor ask the builders of the Temple in Ezra 5:3-4?
+A How much silver they had spent, and who had given it to them for the work
+B Who had commanded them to build, and what the names of the men were
+C Why they were building on his land, and when they would be leaving it
+D Which God they were serving, and whether He had spoken by a prophet
+
+5 C Why did our Lord pay the Temple tax, according to Matthew 17:27?
+A Because He was afraid of them
+B Since the law was about to end
+C Lest we should offend them
+D So that Peter would be honoured
+
+6 A Which sentence says how the legal form and the spiritual order belong together?
+A It is one house with one shepherd, and the legal form serves the spiritual order
+B There are two houses: the Pastor rules in the one, and the trustees in the other
+C The legal form comes first, and the spiritual order is fitted into what it allows
+D The spiritual order is enough, and a faithful Church has no need of a legal form
+
+7 A A flock that has not been able to register is still a Church before God.
+A True
+B False
+
+8 B Because Christ said that we should render to Caesar what is Caesar's, a Pastor must submit his sermons whenever the state asks for them.
+A True
+B False
+
+9 D* Your Church's land stands in your own name, because there was no certificate when it was bought. A lawyer says that the transfer will take five months. What do you do tonight?
+A Say nothing to anybody until the transfer is finished, so that no one becomes uneasy about it
+B Announce from the pulpit on Sunday that the land is mine, but that I shall never make use of it
+C Put the land into the name of my eldest son, since he is young and will live longer than I do
+D Tell my family that it is not ours, and write a signed statement to that effect, before witnesses
+
+10 C* A letter arrives with a stamp, demanding that an urgent fee be paid today to a person's telephone number. What is the first thing to do?
+A Ring the number in the letter and ask whether the fee could be made smaller
+B Pay it today, for it is written that we should render to all their dues
+C Look up the office's own number and ask there whether the letter is genuine
+D Put it into the drawer, because the Church is not of this world anyway
+
+11 B* The ministry wants the list of trustees in two weeks. You discover that one is dead and one has moved abroad. What do you write?
+A The list as it stands in the register, without mentioning that anything in it has changed since
+B A short, true letter: we are bringing our list up to date, and will answer fully by a fixed day
+C The list with two new names on it, for we can hold the meeting to appoint them afterwards
+D Nothing at all until everything has been put in order, even if the two weeks go by meanwhile
+
+12 C* An elder who has prayed in the house for thirty years says that papers will drive out the Spirit. How do you answer him best?
+A Tell him that he is old-fashioned, and that a modern Church can no longer be led in such a way
+B Give up the work on the papers, for it is better to be at peace than to be right about a folder
+C Honour his concern, ask him to pray with us each time, and tell him what can happen without papers
+D Let the younger leaders outvote him, and give him a place of honour in the front row instead
+
+@group: Handout 9
+@scenarios: 1
+@take: 4
+
+13 D What do the passages with "elders" in the plural show, and what do they not show?
+A They show that each Church was led by a vote; they do not show who had called for it
+B They show that no Church had a single leader; they do not show how many elders it had
+C They show that elders chose the Pastor; they do not show how long he could then serve
+D They show that there were several; they do not show that they were equal and had no head
+
+14 D In Titus 1:5, to whom is it said that he should set in order what is wanting and ordain elders?
+A To all the believers of every city in Crete
+B To the elders, who were to ordain one another
+C To Timothy, who was then living in Ephesus
+D To one man, Titus, whom Paul had left in Crete
+
+15 D According to Numbers 11:17, what does God do so that Moses does not bear the burden alone?
+A He takes the burden from Moses and gives it to Joshua and to Aaron
+B He makes the seventy equal to Moses, and lets them all decide by lot
+C He sends the people back to their tents, and gives Moses a year of rest
+D He takes of the spirit that is upon Moses and puts it upon the seventy
+
+16 D With which words did James give the decision in Jerusalem (Acts 15:13-19)?
+A "Let us now cast the lot"
+B "Let the elders count us"
+C "Let each Church decide"
+D "Wherefore my sentence is"
+
+17 D What is John's remedy for Diotrephes in 3 John 9-10?
+A The Church is to be led by several elders of equal rank from now on
+B The brethren are to leave the Church and gather in another house
+C The people are to keep silent, and to wait until he has grown old
+D Somebody who stands over him will come and remember his deeds
+
+18 B Which pair of words describes the difference between godly control and manipulation?
+A Gentle and without any instructions; firm and with clear instructions for every member
+B Open and for the good of the one who is led; hidden and for the good of the one who leads
+C Decided by everybody together; decided by one person after he has heard all the others
+D Used only in an emergency; used every day in the ordinary life and work of the Church
+
+19 A Acts 14:23 says that Paul and Barnabas ordained elders in the Churches; it does not say that the Churches had elected them as equals.
+A True
+B False
+
+20 A A senior Pastor who may be asked about his decisions stands more firmly than one whom nobody may ask.
+A True
+B False
+
+21 A* A young board member asks you, after the others have gone, why one person should have the final oversight, and shows you passages about elders. What do you do?
+A Thank him for asking, take time, and read all the passages with him, his own as well as mine
+B Preach about Korah on the following Sunday, so that he will understand what he has been doing
+C Tell him that such questions come from books, and that he had better stop reading them for now
+D Let the board vote on his question, so that he can see that the majority is of another opinion
+
+22 A* You had to refuse something to a team. The decision was right, but you said, "I thought that you were serving the Lord." They are hurt. What is the best way?
+A Let the decision stand, and ask for forgiveness for the sentence that made them feel guilty
+B Take back the decision, since a leader must never leave anybody hurt by what he has decided
+C Say nothing about the sentence, because an apology would weaken the decision and the office
+D Explain to them that God Himself told you to say it, so that they will no longer be offended
+
+23 C* A woman is offered work in another town. She is afraid that something will happen to her if she moves without your permission. What does she hear from you?
+A "Stay here. Outside this covering I cannot promise you that nothing will happen."
+B "You may go for one year, and after that you must return to your place with us here."
+C "God goes with you. Let us pray, and I will help you to find a good Church there."
+D "Ask the board. They will vote on whether you can be released from the Church or not."
+
+24 C* Your country's law demands a "governing body" for every registered Church. What do you do?
+A Hand over the spiritual oversight to this body, since the law speaks of it as of one that governs
+B Put the names of relatives on the form, and go on as before, without telling them anything about it
+C Read what it really demands, and describe in the constitution what this body does and what it does not
+D Refuse to register at all, because a word such as that does not stand anywhere in the New Testament
+
+@group: Handout 10
+@scenarios: 1
+@take: 4
+
+25 A Why did Jeremiah have the deed put into an earthen vessel (Jeremiah 32:14)?
+A That it might continue many days
+B That nobody would find it again
+C That the king could not read it
+D That it might be sold at once
+
+26 A Where was the decree of Cyrus found in the end (Ezra 6:1-2)?
+A At Achmetha, in another palace than the one where they had first searched
+B In the Temple at Jerusalem, under the foundation that had been laid before
+C In the house of the governor, who had kept it back from the elders of the Jews
+D In Babylon, in the house of the rolls, on the very first day of the search
+
+27 C Which of these does a registration NOT give to a Church?
+A A name that stands in a public book
+B One body that can sign and that can own
+C Ownership of the land on which she worships
+D A life that goes on when trustees change
+
+28 D What is the least number of trustees for incorporated trustees in Nigeria, as the Commission's own page gave it when the handout was written?
+A One
+B Six
+C Ten
+D Two
+
+29 D What are the three lives of every important document in the Legal File?
+A The original at the lawyer's, a copy at the bank, and one with the Pastor
+B The draft in the office, the original at the registry, and a copy at the door
+C The original with the chairman, one with a deacon, and one with the founder
+D The original in the box, a working copy, and a picture kept in another place
+
+30 C Why does the box of the Church on Jetty Road have two locks?
+A So that the Pastor always has a key to spare
+B So that one still works if the other rusts
+C So that no single person can open it alone
+D So that it is heavy enough not to be stolen
+
+31 B A Church that has missed her yearly returns may write minutes now with the dates of those years, as long as she means it honestly.
+A True
+B False
+
+32 A Until a change of name has been approved, a Church writes both names on her letters, so that nobody is misled.
+A True
+B False
+
+33 D* Your agent says, "Give me any two names as trustees by tomorrow. You can change them later." What do you answer?
+A "Take my driver and my cousin. We will tell them about it as soon as the certificate has come."
+B "Take the names of two founders who have died. Nobody can have anything against those two men."
+C "Put your own name down for now, since you know the office better than any one of us does."
+D "Then it will be next month. Nobody's name goes in until he has been chosen, asked and has agreed."
+
+34 C* The minister of a daughter Church asks whether his people should have a certificate of their own. What do you ask him first?
+A Who put this thought into his head, and when that happened
+B Whether he knows what becomes of those who break away
+C What makes the thought attractive to him and to his people
+D How soon he would be able to pay for the whole procedure
+
+35 A* The registry sends a query: your constitution does not say how trustees are replaced. A leader calls it spiritual opposition. What do you do?
+A See whether the officer is right, put it in order properly, and answer in time with thanks
+B Call three days of prayer against the office, and leave the query unanswered until then
+C Write back that the Church has never had any trouble with her trustees up to this day
+D Ask a relative who works there to push the application through without the missing part
+
+36 A* An official hints that your certificate will come faster if there is something in the envelope. How do you act?
+A I ask for the official fee and the receipt, and I am willing to wait longer
+B I give a small sum and enter it in the books under travelling expenses
+C I let the agent do it, so that the Church herself has had no part in it
+D I give it as a love gift, since a gift to one person harms nobody else
+
+@group: Handout 11
+@scenarios: 1
+@take: 3
+
+37 D What did Mr. Wariso insist on when he handed over the envelope after eighteen years?
+A That his name be read out from the pulpit on the following Sunday
+B That the Church pay him something for the years of safe keeping
+C That he be allowed to keep the original of the survey plan himself
+D That every sheet be counted and written down, and that they sign for it
+
+38 C What do the twelve priests in Ezra 8 do with what was weighed into their hands?
+A They divide it among the families, since it had been given as a freewill offering
+B They use half of it for the journey, and bring the other half to Jerusalem
+C They watch and keep it until it is weighed again in the house of the LORD
+D They lend it to the king's treasurers, and receive it back with an increase
+
+39 B For which two reasons did Nehemiah give Hananiah charge over Jerusalem (Nehemiah 7:2)?
+A He was a wealthy man, and he had built the most of all
+B He was a faithful man, and he feared God above many
+C He was a learned man, and he knew the law of the king
+D He was a friend of the nobles, and he was well spoken of
+
+40 A What is the Yearly Weighing?
+A An evening on which the trustees compare everything in the box with the index, and sign
+B A meeting at which the trustees are judged, and the weakest of them is then released
+C A Sunday on which the members bring their gifts, and the trustees weigh them in public
+D A visit by the lawyer, who examines whether the Church still has to have any trustees
+
+41 B What happens on the last day of a trustee's office, even if something is still in dispute?
+A He keeps the papers until the dispute has been settled by a court or by the members
+B He hands over everything that belongs to the Church, by list and against a receipt
+C He hands over the copies, and keeps the originals for the safety of both the sides
+D He hands everything over to his eldest child, who then takes his place on the list
+
+42 A In which relation does a trustee stand to the senior Pastor?
+A He serves under him, and what he signs he answers for before God and the law himself
+B He stands over him in everything that costs money, and under him only in the prayers
+C He signs whatever the Pastor lays before him, since the Pastor alone has to answer
+D He is independent of him, and has to report to nobody but the registry of the state
+
+43 A When trustees change, the change should be made properly and also reported to the registry as the law requires.
+A True
+B False
+
+44 A In 2 Kings 12 two people counted the money before the workmen, who dealt faithfully, received it.
+A True
+B False
+
+45 C* A trustee with the title deed in his house has put a lock on the gate after a dispute. Young men want to break it open tonight. What is right?
+A They may open it, for the house belongs to God, and nobody has the right to lock Him out of it
+B We call out his name in the service tomorrow, so that the whole Church knows who has done it
+C Nobody touches the lock; tonight we secure the land through the lawyer, and then I go to see him
+D We wait quietly until he has calmed down, even if strangers are already measuring the plot
+
+46 C* In the case of Mr. Baraka it turns out that he was never thanked for what he had given. How does Pastor Daudi begin?
+A With the letter from the lawyer; the apology will follow when the deed is back
+B With the offer of a place on the board, if he brings the title deed along today
+C With an honest apology for this; only after that does he come to the title deed
+D With the verses against those who trouble the Church; then he asks for the deed
+
+47 B* You are a trustee. You are asked to sign a loan this evening, with a plot of the Church as security. "The Pastor wants it," they say. You know of no resolution. What do you do?
+A Sign, because a trustee who asks questions is showing his Pastor no respect
+B Ask for the minute, and ring the Pastor myself before I sign anything at all
+C Sign, but write beside my name that I had not known anything about it before
+D Refuse, and tell the members of the Church that the Pastor is hiding something
+
+48 B* A well-to-do supplier of cement, who gives generously, would like to become a trustee. You are building. What is the wisest answer?
+A Appoint him, for he will then give the cement to the Church at half of the price
+B Thank him for his gifts, and choose somebody who is not on both sides of the table
+C Appoint him for one year only, and see whether his giving grows larger in that time
+D Turn down his gifts from now on, because a giver always wants something in return
+
+@group: Handout 12
+@scenarios: 2
+@take: 4
+
+49 A For whom does one write a constitution, according to Handout 12?
+A For somebody who was not there, and who has to know what we meant
+B For the registry, which files it and never has to read it through
+C For the founders, so that their names and wishes are not forgotten
+D For the young people, so that they learn how to obey their elders
+
+50 D On which shelf does the sentence belong, "No individual ever has a share in the property of the Church"?
+A In the bylaws only
+B In a money policy
+C In a house custom
+D In the constitution
+
+51 B Why was the king of Israel to write out his own copy of the law (Deuteronomy 17:18-20)?
+A That the priests might be spared the hard labour
+B That his heart be not lifted up above his brethren
+C That he might alter it when the times had changed
+D That his sons might sell it in a year of famine
+
+52 B How did David receive the pattern of the house of God, according to 1 Chronicles 28:12 and 19?
+A By counsel, and by a vote
+B By the Spirit, and in writing
+C By a dream, and in a song
+D By Nathan, and in a temple
+
+53 C Which two questions test the article on the senior Pastor?
+A Whether the article can be read aloud in less than a minute, and whether the lawyer is satisfied with its language
+B Whether the board can dismiss him within a short time, and whether the members can choose another one by a vote
+C Whether a wolf on the board could chase away a good shepherd, and whether anyone could stop a wolf in his chair
+D Whether it names him by his full name, and whether it says plainly that no one may ever change what it contains
+
+54 C By which rules is an old constitution changed?
+A By the rules of the new one, since it is the better of the two
+B By the word of the founder, as long as he is still among the living
+C By the rules that the old constitution itself lays down, and by the law
+D By the wish of the younger members, for they must live with it longest
+
+55 A The door by which a constitution is changed should be hard to open: never in the heat, never for one person, and never while the office of senior Pastor is vacant.
+A True
+B False
+
+56 B Once a constitution has been properly adopted, the senior Pastor may set an article aside if it hinders him.
+A True
+B False
+
+57 A* Three weeks after the founder's funeral two leaders bring "just one sentence": the board shall appoint the Pastor from now on. The meeting is to be in two weeks. What do you say?
+A Not now. We follow what the constitution says about a vacancy, and look at this when a shepherd is there again
+B Yes, for a Church without a Pastor is in danger, and one sentence can always be taken out again a little later
+C Yes, if all the members of the board sign it first, for then nobody will be able to say that it was done in haste
+D No. Nothing in a constitution may ever be altered after the founder who wrote it has gone home to the Lord
+
+58 D* You find in a model constitution, "The Board of Elders is the supreme governing body of the Church." You hold to what this Academy teaches. What do you write instead?
+A "The senior Pastor is accountable to God alone, and to no human being at all."
+B "The general meeting is the supreme governing body of this Church at all times."
+C "The elders and the senior Pastor each have one vote, and the majority decides."
+D "The elders carry and counsel under the final oversight of the senior Pastor."
+
+59 D* A member points out that the yearly general meeting has not been held for six years, although the constitution demands it. He is right. What do you do?
+A Tell him that the constitution is only a form, and that the Church has been living in peace without it
+B Write minutes for the six missing years, so that the file is complete before anybody else asks for it
+C Remove him from the list of members, because he is causing trouble by means of a mere piece of paper
+D Admit it, ask the lawyer what follows from it, call a proper meeting, and lay the accounts on the table
+
+60 B* At the evening with questions a father asks why the constitution says that a concern about the Pastor's conduct with a child goes to the authorities at once. How do you answer?
+A "The lawyer wanted that sentence. With us such a thing would first be settled in the house."
+B "Because it holds for everybody, for me as well. With a child nobody waits for a meeting."
+C "We can take it out if it makes people uneasy. Everybody here knows what sort of man I am."
+D "It is there only for strangers who work here. For a Pastor two or three witnesses are needed."
+
+@group: Handout 13
+@scenarios: 1
+@take: 4
+
+61 C Which question does Pastor Sokari put to his board?
+A Which of you would like to do my work for a year?
+B How many of you are satisfied with what I preach?
+C What could I do today without any of you noticing?
+D What would you do if I gave up my office today?
+
+62 D What does a lock on the Page of Locks look like?
+A It has one key, which the chairman keeps, and from which the Pastor can borrow it
+B It has seven keys, so that each member of the board has to agree before it is opened
+C It has no key at all, for nobody in the Church may open this door at any time
+D It has two keys: one stays with the Pastor, and the other with somebody who is named
+
+63 D What did Azariah and the eighty priests do when Uzziah wanted to burn incense (2 Chronicles 26:16-18)?
+A They took the throne away from him and governed in his place
+B They kept silent, and prayed for him secretly in the temple
+C They burned the incense for him and let him have the honour
+D They withstood him and told him that this was not his office
+
+64 C At which three doors does a board never stand guard?
+A The accounts, the land and the staff
+B The offices, the vehicles and the keys
+C The altar, the pulpit and the direction
+D The budget, the loans and the minutes
+
+65 A What does the second of the three baskets contain?
+A Decisions before which the Pastor has to hear the board, and which he then makes
+B Decisions that the Pastor makes, and of which the board need never hear anything
+C Decisions that the board makes, and which the Pastor then has to carry out for it
+D Decisions that are made only when the board, or the trustees, have agreed to them
+
+66 B Why do "final oversight" and "only together" not contradict one another in the matter of land?
+A Land does not belong to God's house, and so a shepherd has nothing to do with it in any case
+B He has promised it in the constitution himself, and it is about tables, not about the altar
+C The board is above the Pastor in everything that costs money, and below him in all the rest
+D He can take his promise back at any time if the Lord should show him another way to go on
+
+67 A If the board counselled otherwise and the Pastor has decided, its members still say outside, "We have decided."
+A True
+B False
+
+68 B A grave concern about the senior Pastor should first be brought to him, so that he can look into it himself.
+A True
+B False
+
+69 B* In the case of Pastor Elikem five members want the final say for the board, two years after he bought a plot alone and lost the money. What comes first in the meeting?
+A He reads Numbers 16 aloud, so that they see what happened to Korah and his men
+B He asks their forgiveness for the plot, before he says a word about the draft
+C He asks them to resign, because they gathered signatures behind his back
+D He agrees to the draft, since after such a mistake he has lost his right to lead
+
+70 A* The five want doctrine to need the approval of the board. What is the right answer?
+A No: teaching is tested by the Word; the elders ask, and the covering comes if he goes astray
+B Yes: then nobody in the Church will be able to blame the Pastor alone for what is preached
+C Yes, but only for new teaching, and only if two thirds of the members of the board are there
+D No: what a Pastor teaches is a matter between him and God, and nobody has to hear about it
+
+71 D* Your board stands three to three on a loan. Everybody looks at you: "Pastor, you have the last word." According to your constitution loans are decided only together. What do you do?
+A Use the last word, for a house in which nobody decides will never be able to build anything
+B Draw lots for it after a prayer, as the apostles did when they had to replace one of the twelve
+C Ask the three who are against it to stay away from the next meeting, so that it can be passed
+D Put it off, hear the three who are uneasy, and have somebody from outside look at the figures
+
+72 B* A wealthy brother offers to pay for the roof if he is given a seat on the board. How do you reply?
+A Give him the seat for the time of the building, for he will look after his own money with care
+B Thank him, promise him a report like every giver, and say that a seat cannot be had for a roof
+C Give him a seat without a vote, so that he is content and the board can decide as it did before
+D Refuse the gift with sharp words before the Church, so that nobody else has such a thought again
+
+@group: Handout 14
+@scenarios: 1
+@take: 4
+
+73 B What was wrong with the resolution "that the matter be looked into as discussed"?
+A It had been passed by everybody, and a resolution needs somebody against it
+B It did not say what was to be done, or by when, or who would ask about it
+C It had been written by hand, and the registry only accepts what is typed
+D It had been signed by the chairman, and not by the senior Pastor himself
+
+74 C What saved Mordecai on the night on which the king could not sleep (Esther 6:1-3)?
+A A letter that the queen had sent to the king in secret
+B A dream that the king's servants were able to explain
+C A true entry in the book of records of the chronicles
+D A witness who came forward at the gate of the palace
+
+75 C What do the letters D, C and I on an agenda stand for?
+A Discipline, care, instruction
+B Doctrine, conduct, interests
+C Decision, counsel, information
+D Delay, continue, interrupt
+
+76 A Which four things make a "lawful assembly" out of a crowd?
+A Properly called, with a purpose, enough people, written down
+B Opened with a song, led by a man, finished by nine, blessed
+C Held in the Church, on a weekday, with guests, and with a meal
+D Called by the members, without papers, by a vote, in secret
+
+77 A How is a mistake in the minutes corrected?
+A It is struck through so that it can still be read, with the right word, the date and initials beside it
+B The page is taken out and written anew, so that the book remains clean and easy for everybody to read
+C It is painted over in white, and the secretary tells the chairman about it after the next meeting
+D It is left as it is, because what has once been written in a minute book may never be touched at all
+
+78 B Where does the seal of a Church belong, and when is it used?
+A With the senior Pastor; whenever he writes a letter of some importance in God's name
+B In the box; only after a resolution, with two people there, and entered in the seal book
+C With the secretary, at home; whenever a document has to be finished before the morning
+D In the vestry; whenever a member asks to have something confirmed for an authority
+
+79 B Four thumbs up in the board's telephone group are as good as a resolution if all four are entitled to vote.
+A True
+B False
+
+80 A If a decision is changed later, a new resolution is passed, and the old one stays in the book.
+A True
+B False
+
+81 C* Somebody from the bank asks you for a minute with the date of March. You did talk about the matter in March, but nothing was resolved. What do you do?
+A I write it with the date of March, for we did talk about it, after all
+B I write it with the date of March, and add a small note in pencil to it
+C The board can confirm it today, and the minute will bear today's date
+D I send him the agenda of March, and let him think that it was resolved
+
+82 B* Before signing, the chairman changes "The board advises" into "The board resolves". He calls it a small thing. What does the secretary do?
+A Leave it as he wants it, since the one in the chair is responsible for what the minutes say
+B Tell him kindly that my notes say "advises", and put it to everybody at the next meeting
+C Change it back secretly after he has signed, so that there is no quarrel between the two of us
+D Write both of the words in, so that each reader can choose the one that seems right to him
+
+83 A* At the board meeting it is reported that a young woman has been harassed by a worker. What goes into the records?
+A The date on which we heard of it, and that it was passed on the same day to the safeguarding lead and, as the law demands, the authorities
+B Nothing at all, because confidential matters must never leave a trace in writing that a stranger might be able to find one day
+C Her name and everything that she said, in the ordinary minute book, so that every one of the members can form a picture of it
+D Only that "a personal matter was discussed", and the question of reporting it is put off until the meeting of the following month
+
+84 B* Four members are present, and the quorum is five. The fifth writes, "I agree with whatever you decide." A loan has to be decided by tomorrow. What is right?
+A We decide, for his message counts as his presence, and the offer from the bank runs out tomorrow
+B We do not decide; nobody can agree to what he does not know, and we ask the bank for more time
+C We decide, and write in the minutes that five were there, since in his heart he was with us
+D We let the secretary vote in his place, because she has heard everything and knows him well
+
+@group: Handout 15
+@scenarios: 1
+@take: 3
+
+85 D What did Mr. Wokoma find on the wall on the morning after the flood?
+A The policy of the insurance, which had run out without anybody having noticed it
+B The plan of the building, on which the wrong height of the floor had been entered
+C The letter from the council, in which the Church had been warned about the river in spring
+D The tide table, on which the highest tide of the year had been printed since January
+
+86 A What does God command in Deuteronomy 22:8 for a new house?
+A A battlement for the roof, that nobody may fall from it
+B A lamp in the window, that the stranger may find it
+C A watchman at the gate, that no thief may enter it
+D A store under the floor, that the poor may eat of it
+
+87 A Which three dates does everything on the Tide Table get?
+A When it is due, when it is prepared, and when somebody asks about it
+B When it was invented, when it was approved, and when it will be over
+C When it was forgotten, when it was noticed, and when it was paid for
+D When the Pastor hears of it, when the board does, and when the people do
+
+88 A What does the law look at when it asks whether somebody is employed by the Church?
+A Whether he works regularly as he is told, and is regularly paid for it
+B Whether the Church calls him a volunteer or calls him a worker
+C Whether he is a member, and for how many years he has been one
+D Whether he himself feels that he belongs to the house or not
+
+89 C In which order does a Church that cannot insure everything think about insurance?
+A First the instruments, then the vehicles, and then whatever the people themselves ask for
+B First what was bought last, then what is oldest, and then whatever is the cheapest to insure
+C First people, then what would be the end of the Church, then what would throw her back
+D First the buildings, then the sound desk, and people only if some money has been left over
+
+90 C What always stands at the top of the board's Chart, even if it will hardly ever happen?
+A Whatever would cost the most money
+B Whatever the newspapers might write
+C Whatever could hurt a human being
+D Whatever the neighbours have noticed
+
+91 A Nehemiah's people prayed and also set a watch; provision and trust in God belong together.
+A True
+B False
+
+92 B Since a Church does not pay tax on everything that she receives, she need not deduct anything from her staff's wages.
+A True
+B False
+
+93 B* During the service you see that the side door has been locked with a chain "because of thieves". The hall is full. What do you do?
+A Wait until the service is over, for otherwise the people would be disturbed while worshipping
+B Have it unlocked at once and quietly, and look for another way to deal with the thieves later
+C Pray silently for protection, and bring the matter before the board at the next meeting
+D Put an usher beside the door, and have him look for the key if a fire should really break out
+
+94 B* A seller offers you a plot for half the price, "but only until Friday". You feel peace about it. What is right?
+A I sign, and tell the board on Monday, because God's open doors do not wait for a meeting
+B We take the time for the register, the survey and the resolutions, even if somebody else buys it
+C I pay a part of it in cash, so that the seller waits, and have the papers looked at afterwards
+D I buy it in my own name for the time being, and the Church takes it over from me next year
+
+95 D* A cleaner without a letter falls from a ladder of the Church and breaks her wrist. She says that it was her own fault. What do you do?
+A Pray with her, and accept gratefully that she does not want to make any trouble for us
+B Give her a love gift, and ask her to sign that she will make no further claims on us
+C Find somebody else for the cleaning, and pay her up to the day on which she fell down
+D Pay for her treatment and her wages, ask the lawyer what she is entitled to, and tell her
+
+96 A* Your treasurer confesses that tax deducted from the staff's wages was used for the rent for seven months. What is the first thing that has to happen?
+A It stops now; the chairman, the accountant and the lawyer are told, and we go to the tax office ourselves
+B It remains between the two of us, and he puts it back little by little before anybody notices anything
+C He is put out of the Church, for somebody who touches the wages of the poor can no longer be one of us
+D We wait until the tax office writes to us, because it might be that nobody there will ever ask about it
