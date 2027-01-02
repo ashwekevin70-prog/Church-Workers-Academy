@@ -1,0 +1,580 @@
+# CHL 233 quiz bank, from the Google Doc "CWA CHL 233 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 14
+@scenarios: 2
+@take: 5
+
+1 C What did Mr. Gado ask each of the sixteen key roles at Station Road?
+A Who could do your work if it were really needed?
+B Who would you like best to have as your deputy?
+C Who has done your work for a whole week, alone?
+D Who in your team has been serving the longest?
+
+2 D Of the sixteen key roles in week 263, where was there nobody at all who had done the work or been named?
+A Mostly in the kitchen and at the sound desk
+B Mostly at the gate and beside the hospital bed
+C Mostly in the departments which were quite new
+D Mostly beside the highest chairs of the house
+
+3 B What did Moses do well before he went up into the mount in Exodus 24?
+A He told the people the exact day on which he would come down again
+B He named two people in public and gave the people a way to them
+C He wrote down for Aaron what he was not allowed to give away to them
+D He left Joshua behind in the camp to lead the people in his place
+
+4 D Where did Aaron fail when the crowd came to him?
+A He had been given no authority, and so nobody in the camp listened to him
+B He had been chosen in secret, and so the people did not know who he was
+C He had been left without food or money, and so he had to sell the gold
+D He had been given authority, and did not say, "This is not mine to give"
+
+5 C On what does Paul rest his hope that the Philippians will obey "much more in my absence"?
+A That their elders are very strict
+B That he will soon be back again
+C That it is God who works in them
+D That Timothy is staying with them
+
+6 A What did Titus receive when Paul left him in Crete?
+A A place, a work, and a measure by which to do it
+B A share in the rule of the Church beside Paul
+C A free hand to decide whatever he thought best
+D A letter for the elders, and then a journey home
+
+7 C Which three reasons for ringing the Pastor stood on his handover note?
+A A broken machine, a missing key, an unpaid bill from a tradesman
+B A quarrel in the choir, a guest preacher, an empty seat on Sunday
+C Death or grave illness, a serious accusation or harm, danger to people
+D A question about the budget, a new idea, a message from the board
+
+8 B What was the rule on an Empty-Chair Sunday?
+A The leader stays at home, and nobody in the team is told about it beforehand
+B The leader sits in the hall and makes no signs, while another does the work alone
+C The leader stands beside the other and corrects each mistake as soon as it happens
+D The leader takes over a different department, and another leader takes over theirs
+
+9 A True or false: To decide for the whole house and to preach are two different things, so the Pastor may name one person for the first and others for the second.
+A True
+B False
+
+10 B True or false: When a leader comes back from an absence, the best first step is to put right at once, in front of the team, whatever was done differently.
+A True
+B False
+
+11 A* While you stand in for your Pastor, eleven members press you to open the pulpit to a well-known preacher tonight. He is not one of the three who were named. What do you say?
+A "That isn't mine to give. I'll write it down, and the Pastor will read it."
+B "If all eleven of you will sign for it, then I think that I may say yes."
+C "I'll allow it for one night, and then we'll ask the Pastor about the rest."
+D "The man is surely a false prophet, and you ought to be ashamed of this."
+
+12 D* The wages can't be paid today because two of the three who sign are away. Somebody suggests taking the cash from another box "just until Monday". What do you do?
+A Take the cash from the box, and write a note to say that it will be put back soon
+B Say nothing to the workers, so that they don't worry, and wait until Tuesday comes
+C Sign for the one who is away, since everybody knows that he would have agreed to it
+D Leave the box shut, tell each person face to face, and go to the one who can sign
+
+13 A* You are on leave. On the second day your deputy rings to ask how the chairs should be set. What is the most helpful answer?
+A "What does it say on the page, and what would you do? Good. Do that."
+B "Put them in rows of eight, and leave the middle aisle open, please."
+C "Don't ring me about such things. You ought to know that by yourself."
+D "Leave the chairs until I'm back, and hold the meeting standing up."
+
+14 D* After your month away many people tell you how well your deputy did it, a little more often than you can bear. What do you do?
+A Thank her in private, and take back the whole work on the same day
+B Tell the people that she only followed what you had prepared for her
+C Mention her two mistakes, so that the people get a balanced picture
+D Say it yourself before all, and give her one of the things to keep
+
+15 B* You are standing in for your area leader when a girl tells a helper that an uncle, who serves among the children, has harmed her. What now?
+A Wait for the area leader, since such a thing is not written on your page
+B See that she is safe, and go at once to the safeguarding lead and the Pastor
+C Ask the uncle about it first, quietly, so that nobody is accused unjustly
+D Promise the girl that nobody will ever hear of it, so that she trusts you
+
+16 C* Your Pastor has not had a free Sunday for seven years, and you are worried. Which way serves him best?
+A Show him in front of the council what the Bible teaches about a day of rest
+B Ask the board to send him away, and tell him when it has all been arranged
+C Offer to carry one Sunday while he sits among you, with a name and a date
+D Speak with several members about it, until he hears it from different sides
+
+@group: Handout 15
+@scenarios: 1
+@take: 5
+
+17 A Why did a piece of wood lie in the stone doorstep of the hall?
+A It came from the shed in which the first ones had knelt to pray
+B It covered a crack which the mason had made while building it
+C It was put there in order to keep the rain away from the door
+D It marked the spot where the first stone of the hall was laid
+
+18 A Which four things does a house forget, each of which needs a book of its own?
+A Where we come from, why we decided, what we promised, what one person carries
+B How we sing, how we cook, how we count the money, and how we lock the building
+C Who gave most, who came first, who led the longest, and who left us in anger
+D What we believe, what we preach, what we pray, and what we read in the service
+
+19 A What did Moses do with the book when he had finished writing it?
+A He gave it to priests and elders, gave it a place, and had it read aloud
+B He hid it in his own tent, and told only Joshua where it could be found
+C He had it copied for every family, so that it need not be read aloud
+D He read it aloud once himself, and then it was buried on the mountain
+
+20 A For what purpose does Psalm 78 want the works of God told to the children?
+A That they might set their hope in God
+B That they might be proud of their fathers
+C That they might keep each custom unchanged
+D That they might know the years by heart
+
+21 D What does the history record ask about each year above all else?
+A How many guests came
+B Who led each team
+C What we spent money on
+D What God did here
+
+22 A In the minutes of a decision, which line is the treasure that is usually missing?
+A Why it was decided
+B Who was in the room
+C When the meeting ended
+D How each one voted
+
+23 A What does the story of Saul and the Gibeonites teach about promises?
+A God holds a house to a word which its present leaders may never have heard
+B God releases a house from a word as soon as the one who gave it has died
+C God is concerned with promises between believers, and not with outsiders
+D God wants a house to make no promises at all to the people who live near
+
+24 C Which of these does not belong in a handover file?
+A What you would do differently today
+B What may be changed without hesitation
+C What somebody has confided to you
+D What nearly went wrong in your years
+
+25 B True or false: The hard chapters of a Church's history are best left out, because they only open old wounds.
+A True
+B False
+
+26 A True or false: The best time to begin a handover file is when nobody is thinking of leaving.
+A True
+B False
+
+27 A* Two founding members tell you about the first evening. One says it rained and eight were there, the other says the sun shone and there were twelve. What do you write?
+A That there were between eight and twelve, and that we no longer agree about the rain
+B The version of the older one, since he is likely to remember it better than the other
+C Nothing at all about that evening, since a record may hold only what is fully certain
+D Ten people and light rain, so that both of them will find a part of their story in it
+
+28 B* You want to close a path across the yard, for good reasons. The administrator says, "We promised." It is written nowhere. What do you do?
+A Close it, since a promise which nobody wrote down does not bind a Church
+B Stop, find out what was promised, write it down, and look for another way
+C Close it for a month, and see whether anybody comes to complain about it
+D Ask the administrator why he had never told anyone, and then close it all
+
+29 B* You write the history of a year in which a leader was removed for a serious wrong. His children still come to the Church. What goes into the book?
+A The whole matter, with his name, since the Bible does not hide David's sin either
+B After asking the Pastor, perhaps one sentence on what was learned, and no name
+C Nothing about that year at all, so that people will think that no record was kept
+D A hint which those who were there will understand, and others may ask them about
+
+30 D* An experienced leader won't write anything down. "If you put my contacts in a book, anybody can use them," he says. What is a good first step?
+A Tell him that he is only afraid that we could do without him from now on
+B Let it be, for somebody with his experience will know what he is doing
+C Have someone else write down his contacts without telling him about it
+D Ask what he wants to protect, and begin with what would harm people first
+
+31 B* You find an old letter. A leader who left long ago promised a member that her loan would be "made good one day". It never was. What do you do?
+A Pay her from your own pocket, so that the Church's name will not be hurt
+B Take it to the Pastor and those responsible for finance, and then go to her
+C Put the letter back, since she has never said a word about it in all those years
+D Tell her at once that she will get it all back with something added on top
+
+32 C* You have taken over a department. In the file that was left to you, the section "What nearly went wrong" says, "Nothing special." What do you do?
+A Be glad of it, since it shows that the department has always been run well
+B Report to the Pastor that your predecessor has been hiding something from you
+C Ask your predecessor when they would say "Careful!" if they stood beside you
+D Leave the section as it is, since only the one who left can have filled it in
+
+@group: Handout 16
+@scenarios: 2
+@take: 5
+
+33 B Why did the Pastor lay the pencils on the window sill on the first evening?
+A So that nothing of what was said could ever be used against anybody
+B So that they would look at the chairs before anybody spoke a name
+C So that Ebun would not write down more names than the others did
+D So that they would have more time for praying than for discussing
+
+34 C A role counts as a key role when at least two of five sentences are true. Which of these is one of them?
+A It can be seen from the front by everybody in the hall
+B It has been held by the same person for a long time
+C It carries a trust which one cannot give to just anybody
+D It belongs to somebody who sits on the Leaders' Council
+
+35 C What belongs in the basket "It must be there already"?
+A Knowledge of all the procedures and papers of the office
+B The habits and the style of the one who holds the chair now
+C Proved faith, a clean life and faithfulness in small things
+D Skill in leading a meeting and in speaking before a crowd
+
+36 A Moses has just heard that he will die. What does he ask God for in Numbers 27?
+A A shepherd for the congregation, and he leaves the name to God
+B A longer life, so that he might finish the work he had begun
+C A great tomb, so that the people would remember what he did
+D A place for his own sons among those who would lead Israel
+
+37 A In Acts 1, what did the disciples do before they prayed over the two men?
+A They asked what Scripture and the work required, and put forward two
+B They held a vote among all who were there, and counted the hands twice
+C They asked each man to speak for himself, and then compared the two
+D They sent for Peter's closest friend, and laid their hands upon him
+
+38 B Why does the handout describe readiness in words and not in marks out of five?
+A A figure takes more time to work out than a whole sentence would need
+B A figure looks exact, hides more than it says, and sticks to a person
+C A figure can be read by everybody, and words only by those who know
+D A figure is always too low, and so it takes away a person's courage
+
+39 D Sixteen chairs have thirty-two lines. At Station Road eight chairs had two names, five had one and three had none. How many lines were filled?
+A Thirty-two
+B Seventeen
+C Twenty-nine
+D Twenty-one
+
+40 C Which four questions are put to an empty line?
+A Who is free? Who is near? Who is cheapest? Who will say yes?
+B Who wants it? Who had it before? Who is next? Who is oldest?
+C Right place? Right shape of the chair? Too heavy? Not yet shown?
+D What does it cost? How long? How many people? By which Sunday?
+
+41 B True or false: Somebody who stands in well for a leader for three weeks is for that reason also the one who will come after them.
+A True
+B False
+
+42 A True or false: A successor may be older than the one who is leading now.
+A True
+B False
+
+43 A* The head of Finance puts forward her own daughter as a possible successor. How do you deal with the name?
+A Use the same measure as for everybody, with others looking, and ask the daughter
+B Take it, since nobody can know the daughter's gifts better than her own mother
+C Strike it out at once, since people will talk as soon as a family name comes up
+D Ask for twice as much from her as from others, so that no one can complain of it
+
+44 C* You are to tell somebody that they will be prepared for a key role. Which sentence must not be missing?
+A "You're our first choice, so please say nothing about it to the others."
+B "The place is as good as yours, if you don't make any big mistakes now."
+C "It's an invitation to learn, and not a promise that you'll have it."
+D "Please tell me today, because we've got somebody else waiting for it."
+
+45 A* A gifted woman is the only name for a role. In two months she was missing four times when people were waiting for her. What do you do?
+A Tell her what has happened and ask what is going on, and leave the line open
+B Put her name down all the same, since a gift like hers is not found every day
+C Strike her out without a word, since faithfulness can't be learnt by anybody
+D Write "unfaithful" beside her initials, so that the others will know about it
+
+46 D* You have put forward a name for your directorate. After ten days the Pastor says, "I don't have peace about that." What is right?
+A Ask the council to support your name, since you know this directorate better than he
+B Tell the person that you wanted them, so that they know who stood up for them there
+C Put the same name forward again every month, until he has got used to the idea of it
+D Tell him alone what he may not know yet, and then let it go without telling the person
+
+47 D* A man tells you after the service that he would like to lead Security, for he was a sergeant for eleven years. What do you answer?
+A "Somebody who offers himself for an office has shown that he isn't ready for it at all."
+B "Eleven years are enough for us. You can take it over from the first of next month on."
+C "I'll put you on the list, and then you'll hear from us when the next place is free."
+D "Thank you. We'd like to get to know you at work. Would you take the back gate on Sunday?"
+
+48 A* On your list you have a name for every line. For three of them everybody in the circle knows that they don't really fit. What now?
+A Empty the three lines, write a prayer and a date there, and look again
+B Leave them, since a list with gaps would make the Pastor worry too much
+C Exchange the three with one another, and see whether they fit better then
+D Ask the three whether they would be willing to fill the gap for a while
+
+@group: Handout 17
+@scenarios: 2
+@take: 5
+
+49 D "They were already choosing, and nobody had told them that there was anything to choose." Where do camps come from, according to the handout?
+A From young people who want to lead too early
+B From leaders who train more than one person
+C From members who have too little work to do
+D From a question in the air which nobody answers
+
+50 D What does 1 Kings 1:6 say about David and Adonijah?
+A His father had promised him the throne while he was ill
+B His father had sent him away because of his fifty runners
+C His father had warned him many times before the people
+D His father had never asked him, "Why hast thou done so?"
+
+51 B What ended Adonijah's feast?
+A A battle in the city, in which most of his fifty men were lost
+B One clear and public word from David about who was to follow
+C A secret message from Nathan to each of the guests at the table
+D A long talk between the two brothers in their mother's house
+
+52 C What did Saul begin to do after the women's song?
+A He gave David his own robe
+B He asked Samuel for his counsel
+C He eyed David from that day on
+D He sent the women out of the city
+
+53 B God refuses Moses the land. What does He command him to do next in Deuteronomy 3:28?
+A To withdraw to the mountain and not to speak with Joshua
+B To charge Joshua, to encourage him and to strengthen him
+C To test Joshua once more before the whole congregation
+D To choose a second man who could watch over Joshua's work
+
+54 B "He must increase, but I must decrease." To whom does this apply in a handover?
+A Only to the one who goes, for the one who comes must become greater
+B To the one who goes and to the one who comes, for the bride is Christ's
+C Only to the one who comes, for the one who goes has already been proved
+D To neither of them, for John said it about his own disciples and no others
+
+55 D What are the five steps by which a person grows into a piece of work?
+A Read, write, take a test, wait for a year, be given a title
+B Apply, be interviewed, be chosen, be announced, be thanked
+C Carry, clean, count, sing, and at the very end stand in front
+D Watch, together, under my eyes, out of my sight, pass it on
+
+56 A What does one say to the person who is not chosen, and when?
+A The truth, alone, from the Pastor, and before everybody else hears it
+B Nothing at first, until they come by themselves and ask about it
+C That they were just as good, in the same service as the announcement
+D That a friend will explain it to them when the excitement is over
+
+57 B True or false: If several people are being prepared for one chair, it is kinder not to tell them about one another.
+A True
+B False
+
+58 A True or false: People can accept that something is confidential, as long as one says openly that one is not telling it.
+A True
+B False
+
+59 A* Somebody says to the young woman you are training, "With you it's so much better than with him!" Which answer have you practised with her?
+A "I'm standing on what he built. He taught me that last week."
+B "Thank you. I've noticed myself that people like it better now."
+C "Please say that to the Pastor, so that he can take note of it."
+D "You mustn't speak like that about a man who is so much older."
+
+60 C* You notice that in the evenings you write your successor's letters again, although nothing was wrong with them. What do you do?
+A Go on, but only with those letters that are for important people
+B Tell them that their letters have to improve before they go out
+C Stop it, tell them, and say clearly that the letters are now theirs
+D Ask somebody else to write them again, so that you need not do it
+
+61 D* On Thursdays the older ones and the younger ones now kneel in two groups. Nobody has quarrelled. What is the best first step?
+A Preach on Sunday about unity, and look at both groups while you do it
+B Draw up a seating plan, so that each group has to change its place
+C Wait for now, since nothing bad has happened between the two sides yet
+D Kneel in the middle, and give the two sides a work that needs both
+
+62 B* A well-to-do member gives one of your two candidates an envelope: "I've always said that you're the right one." What should the candidate do?
+A Take it, and share it fairly with the other candidate as soon as they next meet
+B Thank them, accept nothing outside the office, and tell the Pastor the same day
+C Take it, since refusing a gift from an older person would be very rude with us
+D Refuse it, and then keep it to themselves so that the giver is not put to shame
+
+63 B* Your successor would like to change the thing of which you are proudest. It is against neither the Word nor what the Pastor has laid down. What do you say?
+A "Wait until I'm gone. Then you can do with it whatever you think to be right."
+B "I'd have done it differently. Try it for a quarter, and tell me what you've learned."
+C "If you change that, then you've not understood anything that I've taught you."
+D "Do it, but the people should know that it was not my idea and that I warned you."
+
+64 D* You are being trained. A friend tells you that your leader has said, "Nice, but he'll never be able to do it." What do you do?
+A Ask two or three others whether he has said the same thing to them as well
+B Tell the Pastor that your leader praises you in public and runs you down
+C Withdraw from the training, since somebody who speaks like that can't help
+D Go to him alone, and ask whether there is something you need to work at
+
+@group: Handout 18
+@scenarios: 1
+@take: 5
+
+65 D "Thou shalt put some of thine honour upon him." What can only the one who is leaving give?
+A All of his honour, so that nobody will look to him from now on
+B A list of the mistakes which the people have made in his years
+C The right to choose those who will one day follow after Joshua
+D Some of his own standing with the people, while he is still there
+
+66 A What changes from one part of a handover season to the next?
+A Who sits in front, and who sits beside them
+B Who pays for it, and who checks the sums
+C Which room is used, and who has the keys
+D How many people are told that it is going on
+
+67 B With what does David begin when he charges Solomon in 1 Kings 2?
+A With the list of his many enemies
+B With walking in the ways of the LORD
+C With the plans for the new temple
+D With the wealth of the royal house
+
+68 D What is the order of the four words for somebody who takes over a work?
+A Change, explain, ask, listen to all
+B Ask, decide, announce, keep watch
+C Keep, wait, hope, change everything
+D Listen, keep, ask, change one thing
+
+69 C In what order does one think when something has happened suddenly?
+A The money, the keys, the public, then the person
+B The public, the danger, the person, then the money
+C The person, the danger, the day, then everything else
+D The day, everything else, the danger, the person
+
+70 C Why did Gloria sign nothing, although it was an emergency and everybody trusted her?
+A The bank does not accept a woman's signature when the account is a Church's
+B The board did not yet know her, and had its doubts about how she would do it
+C The rule about two people stands above all when everything is upside down
+D The head of Finance had asked for it because she was afraid for her own chair
+
+71 A What three things does one say aloud on the first day of a cover?
+A For how long, for what, and that nothing has been decided by it
+B Who was to blame, what it will cost, and who will pay for it
+C Which illness it is, in which hospital, and when to visit there
+D Who will follow, from which day, and why the others were not chosen
+
+72 D Israel wept for Moses for thirty days, and then the days were ended. What do the two halves teach together?
+A A house should weep only for those who led it until the end
+B A house should be working again on the day after the burial
+C A house may begin nothing new until a full year has gone by
+D A house must be allowed to weep, and it must also rise again
+
+73 B True or false: It is kind to leave open what a leader who has handed over will do from now on, so that they can help wherever they like.
+A True
+B False
+
+74 A True or false: If something serious about money or people comes to light when you take over a work, it goes to the Pastor on the same day and to nobody else first.
+A True
+B False
+
+75 D* You took over Ushering eight weeks ago. People still go to your predecessor, and he helps them. What is the best first step?
+A Tell the people from the front that from now on they must come only to you
+B Ask the Pastor to give him a seat in another part of the hall for a year
+C Wait, since people will get used to it as soon as he has grown tired of it
+D Thank him, and ask him to bring them over to you and stand beside you
+
+76 B* Nine days after taking over the kitchen a young leader has changed the menu, the rota and the place of the pot. Three women have stayed at home. What do you do?
+A Take the kitchen away from her, and give it back to the one who led it before her
+B Help her to keep one change, take two back, and go to the women with a question
+C Tell the three women that a new leader has the right to arrange things as she likes
+D Let her go on, since every new beginning costs a house a few of its older workers
+
+77 D* The head of Finance has fallen and is in hospital. It is Tuesday, and the wages are due on Friday. What happens in the first hour?
+A Somebody asks her for the password, before the doctors give her something
+B Somebody takes her bag to the office and looks through it alone for papers
+C Somebody rings the workers and tells them that there will be no pay this week
+D Somebody is with her, her family and the Pastor are told, and people pray
+
+78 C* In the fourth week a board member says to the one who is covering, "You can really stay straight away." What would be a good answer?
+A "I'd be glad to, if you'd put in a word for me with him."
+B "Then please tell her so before she gets her hopes up."
+C "I'm keeping her chair warm for her. I'm not sitting in it."
+D "I've been thinking that too, but I didn't dare to say it."
+
+79 A* The leader of the building team has died. The deeds of a plot of land are probably in his bedroom. How does the Church get them?
+A After the first days the Pastor and one who was close to them ask the widow kindly
+B On the day of his death two leaders go there, before relatives clear out the room
+C At the burial somebody takes the widow aside and asks her where the papers might be
+D The Church writes the widow a letter with a date by which she must hand them over
+
+80 B* Somebody was to cover a role "for a short time". That was fourteen months ago, and nobody has spoken of it since. What do you do?
+A Leave it as it is, since she does it well and has never complained about it to you
+B Apologise, ask her what she would like, and bring it to the Pastor within the week
+C Give her the title on Sunday as a surprise, so that she feels honoured before all
+D Tell her that she may stop at the end of the month, if she finds somebody herself
+
+@group: Handout 19
+@scenarios: 2
+@take: 5
+
+81 C According to Judges 2, what did the generation after the elders not know?
+A The land, nor the borders of their tribes
+B The law, nor the names of their fathers
+C The LORD, nor the works which He had done
+D The wars, nor the weapons of their enemies
+
+82 B What does How to Run a Local Church point out about Joshua, who was prepared so well himself?
+A Scripture says that he had refused to hand over
+B Scripture records no successor prepared by him
+C Scripture says that his own sons followed after him
+D Scripture records that he had named three at once
+
+83 B How many generations stand in 2 Timothy 2:2?
+A Two
+B Four
+C Three
+D Seven
+
+84 D What does Paul say of the faith of Lois and Eunice?
+A It was loud, and the whole town heard it
+B It was learned, and they had taught schools
+C It was new, and it began with Timothy
+D It was unfeigned, and it dwelt in them
+
+85 C In Titus 2, who is to teach the young women?
+A Titus himself
+B The young men
+C The aged women
+D The aged men
+
+86 B By what road does Paul want Timothy to win respect in spite of his youth?
+A By insisting on the rights which his office had given to him
+B By being an example in how he speaks, lives, loves and believes
+C By waiting until he had grown older and people were used to him
+D By gathering the other young people of Ephesus behind himself
+
+87 C Elisha asks for "a double portion" of Elijah's spirit. What does that mean?
+A Twice as many miracles as his master had ever done before
+B Two different gifts, one for himself and one for Israel
+C The share of a firstborn son in what his father leaves
+D Twice as long a life as the one his master had been given
+
+88 C What was Rehoboam's mistake with the old men and the young men?
+A He asked the young men at all, for they know nothing
+B He let both groups decide for him without a word
+C He heard them apart, and chose the answer he liked
+D He asked the old men first, and not the young men
+
+89 A True or false: How long the sermon is, and with which instruments we sing, belongs to what may change; that we preach Christ from the Scriptures must stay.
+A True
+B False
+
+90 B True or false: The best way to honour those over seventy is to give them a chair in the front row and to expect nothing more of them.
+A True
+B False
+
+91 C* You want to give a seventeen-year-old real work in the sound team. Which offer passes the test?
+A "You may sit beside us and watch, and in two years we'll see how far you've come."
+B "You may do it on Youth Sunday, and for the rest of the year we'll do it ourselves."
+C "You lead the desk in the second service. Godwin is near. Afterwards we'll talk."
+D "You do it all from now on. We're all going home, and here is the key to the hall."
+
+92 B* A boy of fifteen helps at the Church every day until late, and one of the leaders sometimes drives him home alone. Everybody is delighted with him. What do you do?
+A Give him a title and a small wage, since he does as much as any of the grown-ups do
+B Speak with the safeguarding lead today, and set clear times and rules for everybody
+C Say nothing, since a boy from a difficult home needs every friend that he can find
+D Forbid him to come during the week, so that the Church will not be blamed for anything
+
+93 B* The young would like a drum in the early service, and seven older people say that they will stay at home. They come to you. What is a good first step?
+A Put it to the vote, and then ask the smaller group to accept the result
+B Bring both to one table, and let each say what they are afraid of losing
+C Give the young the evening service, so that each group has one of its own
+D Allow the drum every other Sunday, and tell nobody beforehand when it is
+
+94 D* A man of twenty-two runs the sound desk better than the one who did it for fifteen years and who now sits silently beside him. What do you do?
+A Thank the older one before all, and send him into a well-earned retirement
+B Ask the young one to do it less well for a while, out of respect for him
+C Let each do it on alternate Sundays, so that the people can compare them
+D Ask the older one what the young one can't do yet, and have him teach it
+
+95 C* A women's group of twenty-six years has nobody under fifty-eight. "When we're gone, it's over," they say. What do you ask first?
+A "Why have you never taken in any younger women before now?"
+B "Could we close the group this year and give you a party?"
+C "What has God done in you here that mustn't die with you?"
+D "Who of you will go and fetch ten young women by Easter?"
+
+96 A* An older leader begins every contribution with "In my day...", and the young roll their eyes. What helps both sides?
+A Give him a place to tell of it, and teach the young a question to ask him
+B Ask him to speak last from now on, when most of it has been decided
+C Tell the young ones in front of him that they have no manners at all
+D Move the meeting to a time when he is usually not able to be there
