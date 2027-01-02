@@ -112,11 +112,10 @@ test('the assignment needs its files, keeps them private, and a mark out of 100 
   assert.equal((await admin('POST', 'staff/grade', {id: s.id, score: 101})).s, 400); assert.equal((await admin('POST', 'staff/grade', {id: s.id, score: 87})).s, 200);
   assert.equal(get('SELECT score FROM submissions WHERE id=?', s.id).score, 34.8);
 });
-test('any Diploma student can add 5 days once, near the end; the school can give them after the intake has ended', async () => {
-  assert.equal((await A.s('POST', 'learn/extra-days/' + A.id, {})).s, 409, 'too early');
-  run('UPDATE enrollments SET run_end=? WHERE id=?', plus(3), A.id);
+test('any Diploma student can add 5 days once, at any time in the intake; the school can give them after the intake has ended', async () => {
+  run('UPDATE enrollments SET run_end=? WHERE id=?', plus(18), A.id);
   assert.equal((await B.s('POST', 'learn/extra-days/' + A.id, {})).s, 404);
-  const r = await A.s('POST', 'learn/extra-days/' + A.id, {}); assert.equal(r.s, 200); assert.equal(A.row().run_end, plus(8));
+  const r = await A.s('POST', 'learn/extra-days/' + A.id, {}); assert.equal(r.s, 200); assert.equal(A.row().run_end, plus(23));
   assert.equal((await A.s('POST', 'learn/extra-days/' + A.id, {})).s, 409, 'once only'); assert.equal((await admin('POST', `admin/enrollments/${A.id}/extra-days`, {})).s, 409);
   run("UPDATE enrollments SET run_end=?,status='repeat' WHERE id=?", plus(-6), B.id);
   assert.equal((await B.s('POST', 'learn/extra-days/' + B.id, {})).s, 409);
