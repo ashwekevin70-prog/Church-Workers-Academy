@@ -1,0 +1,580 @@
+# CHL 238 quiz bank, from the Google Doc "CWA CHL 238 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 38
+@scenarios: 2
+@take: 5
+
+1 D What did Bitrus tell the Pastor first when he rang in the night?
+A That the minute book was lost, and that he would fetch it
+B That he had seen somebody running away over the back fence
+C That the fire service was late, and that Oche was to blame
+D That the low house was burning, and that nobody was in it
+
+2 D What three things belong to a crisis, as the handout defines it?
+A Somebody is guilty, everybody is talking, and the newspapers want an answer
+B Money is missing, a leader is away, and the members have begun to complain
+C The building is damaged, the service is cancelled, and the Pastor is asked
+D Something that matters is in danger, time is short, the usual way is not enough
+
+3 A Through which door did the trouble in Acts 6:1 enter the Church?
+A Growth: there were more people than the order could carry
+B Strife: the twelve could not agree about who should preach
+C Pressure: the rulers had forbidden them to feed the widows
+D Loss: a fire had destroyed the store in which the food lay
+
+4 D At which level does the handout place life in danger, harm to a child or a fire in the building?
+A Level 1, minor: the head of the department deals with it
+B Level 2, serious: it is enough if he hears by the evening
+C No level, until the council has met and has voted on it
+D Level 3, severe: the Pastor at once, and those he calls
+
+5 B Which of the four questions is asked first when something has gone badly wrong?
+A Is it an attack of the enemy on the work of this house?
+B Is there something in it that we did, or left undone?
+C Is God closing this road, so that we have to turn back?
+D Is it a hard thing, such as happens in a fallen world?
+
+6 D Why could the library of Station Road not be read from the computer after the fire?
+A Somebody had deleted the folder by mistake in January
+B Kalu had never been allowed to copy the pages on to it
+C The password had been lost when Mr. Gado left the office
+D The computer had been standing one metre from the cupboard
+
+7 B What did Peter ask for as soon as he was free (Acts 12:17)?
+A That Rhoda should be sent away for her error
+B That James and the brethren should be told
+C That the Church should leave Jerusalem at once
+D That the soldiers should be forgiven by Herod
+
+8 C What does Psalm 127:1 say about the watchman?
+A He may go home, because the LORD needs no helpers
+B He is to be blamed if anything happens in the night
+C Without the LORD keeping the city he wakes in vain
+D He is worth more than the one who builds the house
+
+9 A True or false: Where life is in danger, or a crime has been committed, whoever sees it calls for help first and tells their leader afterwards.
+A True
+B False
+
+10 B True or false: If a house has been struck by a disaster, this shows that there must have been sin in it.
+A True
+B False
+
+11 C* The office is burning, and everybody is out. Your secretary knows exactly in which drawer the minute book lies, and needs "only ten seconds". What do you do?
+A Let them go, if somebody waits at the door and counts to ten
+B Go in yourself, because a leader must not send anybody else
+C Hold them back: a book can be written again, a person cannot
+D Send the youngest and quickest one, with a wet cloth on them
+
+12 B* On the day after a fire a good man says in front of everybody, "This is the enemy. Anybody can see that." What is the wise answer?
+A "You're right, and we must now find out whom he has been using"
+B "We don't know yet how it began. We pray, and we look into it"
+C "There is no enemy, so please stop frightening people with him"
+D "If you had prayed more, then it would not have happened to us"
+
+13 A* Within a year a Church has grown by a third. Three new families have stopped coming, and a worker says, "They weren't committed." What do you do?
+A Visit them, ask what it was like, and look for whom no list has carried
+B Be glad that only those who are truly faithful have remained with you
+C Write to them that they have to decide for or against this Church now
+D Wait for a year, since growing Churches always lose some of the people
+
+14 B* You are asked in the council whether the records are safe. They lie on a computer, with a copy on a small box beside it. What do you answer?
+A "Yes. We have two copies, and the computer makes a new one every single night"
+B "I'll tell you next week, when I've tried out what is left if the room is gone"
+C "Yes. Nothing has ever happened in this office in all the years I have been in it"
+D "No. We should go back to paper, and keep all of it in the cupboard in the office"
+
+15 D* Your sister Church across the town has lost its hall. Your worship leader says, "Let's invite their people to us. Perhaps some will stay." What do you suggest to your Pastor?
+A Invite them to our service, and give each of them a card on which they can become members
+B Send them some money, and say nothing to our own people, so that nobody feels embarrassed
+C Wait until they ask for help, because one should not force oneself upon another Church
+D Offer them our hall for their own service, with their own Pastor, and ask what they need
+
+16 C* A respected member says in the prayer meeting that God has shown him "hidden sin in the choir", and that this is why the wall fell. You are leading. What do you do?
+A Ask the choir to stand up, so that whoever is guilty can confess it before everybody
+B Ask him to name the person now, because God does not reveal anything without a reason
+C Ask him kindly to tell the Pastor alone tomorrow, and pray for those who were hit
+D Close the meeting, and tell him that he is not allowed to pray in this Church any more
+
+@group: Handout 39
+@scenarios: 1
+@take: 5
+
+17 A What separates the prudent man from the simple in Proverbs 22:3?
+A He sees the evil coming, and he does something about it
+B He is braver, and goes out to meet the evil in the road
+C He has more faith, and so no evil can ever come near him
+D He is richer, and can pay others to carry it in his place
+
+18 D Why did the bread in Exodus 16:20 stink, and that in Exodus 16:24 not?
+A The first was made of poorer flour than the bread of the sixth day was
+B The people had prayed over the second, and had forgotten to do so before
+C The first lay in the sun, and the second in the shade of the tabernacle
+D God had forbidden the keeping of it once, and commanded it the other time
+
+19 C What did Joseph do when the famine was over all the face of the earth (Genesis 41:56)?
+A He locked the storehouses up
+B He sent the hungry to Canaan
+C He opened all the storehouses
+D He built a new, larger barn
+
+20 C How many lines should the risk register have at the most, and who stands behind each of them?
+A Sixty, and the council for each line
+B Three, and the Pastor for each line
+C Twelve, and one name for each line
+D As many as possible, without a name
+
+21 B Which question does the handout recommend for putting the risks in order?
+A Which of these would cost the Church the most money to repair?
+B Which of these would we be most ashamed of having known about?
+C Which of these has never happened in any Church in the country?
+D Which of these could we most easily keep from the newspapers?
+
+22 C What was wrong with the insurance of Station Road?
+A Nobody had paid for it since the Church was founded there
+B The company had closed down only a few weeks before the fire broke out
+C It described the house as it had been before it was enlarged
+D It had been taken out in the name of the Pastor's brother
+
+23 B What is the rule about important papers that Kalu thought out?
+A One strong cupboard, to which nobody but the secretary has a key
+B Two places that cannot burn, flood or be robbed on the same day
+C Three copies, which lie one above the other in the same strong box
+D One copy for each member, so that everybody can look after it well
+
+24 A To whom does a grave concern about the senior Pastor himself go, on the page of the crisis team?
+A To those whom the constitution names for it, and the safeguarding lead
+B To the senior Pastor, who then decides what is to be done about it
+C To the whole Church, which hears about it on the following Sunday
+D To the crisis team, which then chooses a new Pastor on the same day
+
+25 A True or false: If a children's group needs two adults and only one has come, then the group does not begin, and the children sit with their parents.
+A True
+B False
+
+26 B True or false: A copy of the records which nobody has ever tried to open is as good as one that has been tried out.
+A True
+B False
+
+27 A* One of those who sign at the bank is travelling for two weeks, and offers to sign three empty forms beforehand. What do you say?
+A "Thank you, but no. We'll ask the third one, or we'll wait"
+B "That's kind of you. Please lock them up in the cupboard"
+C "Sign only two of them, and then nothing can go wrong"
+D "Good, but don't tell the board about it until you're back"
+
+28 A* A faithful elder is afraid that a list of dangers will "open the door" to them. How do you answer him?
+A Honour his concern, show him Joseph and the ant, and ask him to pray over the list
+B Tell him that fear is a sin, and that he had better stay away from the next meeting
+C Leave the list unwritten, so that no one's faith in the house is troubled by it
+D Write the list in secret, and let him find out about it when something has happened
+
+29 A* There is money in the pot "for the storm". Some want to use nearly all of it for a good plot of land. What do you advise?
+A Give the land a way of its own, and ask the Pastor what we do if the roof goes in March
+B Buy it quickly, because the pot is full and nobody can remember any storm in this town
+C Refuse for ever, since money that has once been saved may never be touched by anybody
+D Lend it to a member who will buy the land, and who will give it back to us one day
+
+30 C* A young man whom all the children love is offended by the form that asks for two references. "After four years?" What is right?
+A Let him go on, and ask for the form again when he has calmed down in a year or two
+B Give up the form for all those who have been in the Church for longer than three years
+C Explain that everybody is asked, and keep to it: he does not serve until it is done
+D Ask the children in front of him whether any of them has ever had a problem with him
+
+31 D* You ring the second person for "Care" on your crisis page. She says, "Am I? Since when?" What do you do?
+A Cross her out at once, because she ought to have known it without being told
+B Leave it as it is, since in an emergency everybody finds out what to do anyway
+C Put three more names beside hers, so that one of them will surely be at home
+D Ask her whether she is willing, have the first one show her, and tell the Pastor
+
+32 A* Your council wants to practise an emergency for the first time. Which plan is the best?
+A Something ordinary, half an hour, with a log, and then, "Where did it go quiet?"
+B Something terrible, by surprise, so that one sees who loses their nerve first
+C A message to the whole Church at night, without saying that it is a practice
+D A lecture about emergencies, after which everybody signs that they were there
+
+@group: Handout 40
+@scenarios: 2
+@take: 5
+
+33 D What did the Pastor ask first when the team had come together in the tent?
+A Who is to blame, and who will have to answer for it?
+B Who has told the newspapers about it, and what have they said?
+C Who can preach tomorrow, if we are all still up by then?
+D Who is in danger, and what are we doing for them now?
+
+34 D What does Jehoshaphat say before the whole people (2 Chronicles 20:12)?
+A The battle is ours, for we are more than they are
+B Let every man flee to his house until the morning
+C The LORD has forsaken us because of our fathers
+D Neither know we what to do: but our eyes are upon thee
+
+35 A When may something cross from "we don't know" to "we know"?
+A When somebody has seen it, or the authorities confirm it
+B When at least three people in the yard are saying it
+C When it has been on the internet for much more than an hour
+D When the one who tells it is a well-respected member
+
+36 B Why did Ebun have to hand over the Voice to Brother Nuhu?
+A She had made a mistake in the first message
+B Her niece was on the bus that was missing
+C She had arrived later than all the others had
+D Her voice could not be heard in the large hall
+
+37 B What did Paul do in the fourteenth night, after he had spoken (Acts 27:35)?
+A He wrote a letter to the emperor about the captain
+B He took bread, gave thanks before them all, and ate
+C He let down the boat, and brought the soldiers ashore
+D He fasted for another day, and told them to do the same
+
+38 B Who was "the thirty-first"?
+A The young Pastor of Kirani
+B The driver, who stood on no list
+C A child from the first bus
+D An official from the police
+
+39 A What did Salome do until help came?
+A She called out the names of all the thirty, again and again
+B She walked to the village all alone, with her leg broken, to get help
+C She took pictures of everything for the police
+D She sent the older ones off in different directions
+
+40 A What does not belong in the first twenty-four hours?
+A Naming a guilty person, or making a new rule out of fear
+B Giving thanks by name for those who have been helping
+C Sending half of the team to bed, and the others later
+D Telling the families that one does not know anything yet
+
+41 A True or false: The call to the emergency number comes before the team's prayer, and the prayer comes before the first decision.
+A True
+B False
+
+42 A True or false: If the Pastor drives to the hospital, then it must first be clear who leads at home while he cannot be reached.
+A True
+B False
+
+43 A* Your bus is an hour late, and the driver cannot be reached. You do not want to wake anybody for nothing. What is right?
+A Ring the emergency telephone now; if it was for nothing, we shall laugh about it
+B Wait at the gate for another hour, so that nobody is frightened unnecessarily
+C Write in the group, and ask whether anybody has perhaps seen the bus somewhere
+D Drive out to meet it by yourself, without telling anybody, and with a full tank
+
+44 D* You do not know yet where the missing young people are. Somebody says, "Let's not ring the families until we know something." What do you do?
+A Wait, for a family that knows nothing cannot be afraid of anything either
+B Send them a short message in writing, so that nobody has to hear them weeping
+C Tell them that there is a small delay, and that there is no need to worry
+D Ring them now, say what we know and do not know, and when we shall ring again
+
+45 D* At midnight a hundred and forty people are standing in the yard and want to help. What helps most?
+A Let them all stay here, because in an hour like this nobody ought to be sent away
+B Ask them all to ring somebody, so that we can find out more, and more quickly
+C Send them all to the hospital, so that the injured can see how loved they are
+D Say what we know, send those with a place to it, and the others home until six
+
+46 A* In the village a very kind family offers to take two of the rescued children home for the night. What do you say?
+A "Thank you. They're staying together with us until their parents have them"
+B "Thank you. Please write down your address, and bring them back tomorrow"
+C "Yes, if the two of them would like to go along with you for the night"
+D "Yes, for you have helped us so much that we can trust you with anything"
+
+47 D* For two days your deputy has been holding everything together. Now he is snapping at people, and he will not lie down. What do you do?
+A Tell him in front of the others that he is no longer of any use, and take away his telephone
+B Let him go on, since he is doing God's work, and the Lord will surely give him new strength
+C Say nothing to him, but quietly undo in the night whatever he has decided during the day
+D Go through his list with him, take it over until six in the morning, and have him driven home
+
+48 C* Three hours after the accident somebody offers a great deal of money, for a picture of the injured children with a sign. What do you answer?
+A Yes, as long as one cannot see the faces of more than two of the children clearly
+B Yes, because with this money we could pay for the hospital and for a new bus too
+C No pictures; but here is the name of the one who can tell you how you may help
+D Ask the children first, and if they all agree to it, then one picture will be enough
+
+@group: Handout 41
+@scenarios: 2
+@take: 5
+
+49 A What had Kande meant when she wrote, "We're all home!"?
+A Only her own bus; she had forgotten that there was another
+B Both of the buses, because Terfa had told her so at the gate
+C The choir alone, since the young people were really not her business
+D Nothing in particular; she had sent it off by mistake
+
+50 C What did Ahimaaz do when the king asked him about Absalom (2 Samuel 18:29)?
+A He told the king gently, and remained with him until the evening came
+B He said that it was not his task, and that the king should ask Joab
+C He said that he had seen a great tumult, and did not know what it was
+D He told the king that Absalom had escaped, and was on his way home
+
+51 B What is the rule of the house in Handout 41?
+A Much prayer, few words, no names, and nothing at all in writing
+B One truth, one voice, those affected first, and when we speak again
+C Everything to everybody, at the same time, and by every road
+D First the newspapers, then the members, and the families last of all of them
+
+52 D Which part of a holding statement creates the trust?
+A The one that says how hard it is for us
+B The one that explains why God allowed it
+C The one that says who was responsible
+D The one that says what we do not know yet
+
+53 C How does the handout tell rightful confidence from hiding?
+A What is true we keep to ourselves; what is doubtful we say
+B What concerns leaders we keep; what concerns members we say
+C What protects a person we keep; what protects only us we say
+D What is old we keep to ourselves; what is new we say
+
+54 C By which road does a correction travel?
+A Only by word of mouth, to those who have noticed it
+B By a small note in the next yearly report of the whole house
+C By the same road as the mistake, and just as large
+D By the lawyer, and to those alone who have complained
+
+55 B What was sent along with the letter from Jerusalem (Acts 15:27)?
+A A copy of the law, and a gift for those in Antioch
+B Judas and Silas, who told the same things by mouth
+C A list of those who had troubled them, with names
+D Nothing at all, because the letter spoke for itself
+
+56 C When did the Lord Jesus keep silent before His accusers, and when did He speak?
+A Silent before the poor; He spoke up before the rulers
+B Silent in the temple; He spoke up only in the garden
+C Silent when it was about Him; He spoke up for others
+D Silent when He was right; He spoke when they were right
+
+57 A True or false: The families of those affected should hear the news by voice, before it goes out to the whole Church.
+A True
+B False
+
+58 B True or false: It is right to pay a family's hospital bill on condition that they promise in writing to say nothing about what happened.
+A True
+B False
+
+59 A* A journalist rings, and you are the one who makes the tea. What do you say?
+A "What's your name, for whom do you write, and by when do you need it?"
+B "No comment. And please do not ring this number again, thank you"
+C "I'm really not allowed to say anything, but it was pretty terrible"
+D "Nobody here knows anything about it. You must have been misinformed"
+
+60 C* In the second message you wrote that all the families had been told. In the morning you find out that one had been forgotten. Nobody has complained. What do you do?
+A Go to her, and ask her kindly not to speak about it with the others
+B Say nothing, because it would only make people uneasy about all of the rest
+C Go to her, and then correct it openly in the same group and in the service
+D Delete the message, and send a new one in which the sentence is missing
+
+61 B* A leader is resting from his service while a complaint is being looked into. Somebody suggests, "Let's say that he's ill." What do you propose to your Pastor?
+A "He is ill, and we ask you to pray that he may soon be with us again"
+B "He isn't serving while a matter is cleared up. Please pray, and don't guess"
+C "He has gone on a long journey, and has asked us to greet all of you"
+D "He has been accused, and here is what people are saying about it"
+
+62 C* A local page reports seven dead. All are alive. Three young men offer to flood the page with comments. What is best?
+A Let them do it, but ask them to leave out the name of the Church
+B A letter from a lawyer that threatens the page with a large fine
+C One personal, friendly message with the facts, a name and a number
+D Say nothing to anybody, because the truth always wins in the end
+
+63 C* Under your Church's picture somebody has written harshly that nobody visited his mother in hospital. It is true. How do you answer, if you speak for the house?
+A Delete it, since something so unkind does not belong on our page
+B "Our visiting team does its best, but your mother never told us"
+C "You're right. We ought to have known. I'm sorry. May I ring you?"
+D "We don't discuss such matters here. Please come to the office"
+
+64 D* After the service a worker begins to pray at the microphone for a sister, and is about to name her illness. You are standing beside her. What do you do?
+A Let her finish, because nobody may interrupt a prayer, and say nothing about it later
+B Take the microphone away from her, and explain to everybody what she has done wrong
+C Ask the Church to forget what it has just heard, and tell the sister about it in a year
+D Lay a hand on her arm, pray briefly for the sister yourself, and ring the sister today
+
+@group: Handout 42
+@scenarios: 1
+@take: 5
+
+65 A How does "misused trust" differ from a leader's own sin?
+A The other person was under his care, looked for help, or depended on him
+B It was seen by two or three witnesses, and nobody can deny it any longer
+C It happened outside the Church building, and so does not concern the Church
+D It has been forgiven by the other person, and is therefore settled already
+
+66 B Where does any harm to a child go, as Handout 42 teaches it?
+A To the council, at its next meeting, with witnesses
+B To the authorities and the safeguarding lead, at once
+C To the parents of the one who is said to have done it
+D To the prayer team, and after that to the senior Pastor
+
+67 B What are the two or three witnesses of 1 Timothy 5:19 for?
+A For the listening, before anybody is allowed to complain
+B For the judgement, before a leader is rebuked before all
+C For the protection, before somebody is kept from the weak
+D For the authorities, before a crime may be reported to them
+
+68 B What does Deuteronomy 22:25-27 show about the young woman in the field?
+A She had to bring two witnesses before she was heard
+B She had no witness, and the law lays no guilt on her
+C She was told to forgive him and to keep her peace
+D She was sent to the elders to prove her own case
+
+69 A What did David answer when Nathan said, "Thou art the man"?
+A I have sinned against the LORD
+B The woman is to blame as well
+C Saul did far worse than this
+D Who has told thee this thing
+
+70 B Whose house comes first when a leader has misused somebody's trust?
+A The house of the one who has fallen
+B The house of the one who was harmed
+C The house of his wife and children
+D The house of his closest friends
+
+71 D What does the handout say about the time until somebody who has fallen can serve again?
+A Two years for a leader, and one year for everybody else
+B As soon as he has wept in front of the whole Church
+C Never, for whoever has fallen once may serve nowhere
+D No number holds for everybody; the senior Pastor decides
+
+72 D Which chair is never given back, however sincere the repentance?
+A A place at the table of the Lord, to somebody who lied
+B The carrying of water, to somebody who had led others
+C A seat in the front row, to somebody who was corrected
+D The care of children, to somebody who has harmed a child
+
+73 A True or false: Keeping somebody away from their service until a grave matter has been looked into is not yet a judgement on them.
+A True
+B False
+
+74 B True or false: The Church should first find out for itself whether a child's story is true, and only then tell the authorities.
+A True
+B False
+
+75 C* A child says quietly to you that it does not want to go along with a certain helper any more, and why. What do you say?
+A "Are you quite sure of that? He's been helping here for years. Tell me again exactly what happened"
+B "I promise you that I won't tell anybody. It'll stay our secret, and I'll speak with him myself"
+C "Thank you for telling me. You haven't done anything wrong. I'll tell the one who can help"
+D "Let's fetch him over here, and then you can say it once more while both of us are listening"
+
+76 C* On the day of a great thanksgiving the safeguarding lead is about to ring the authorities. Somebody asks her to wait until the evening. What is right?
+A She waits, because the good name of the Lord is at stake today
+B She rings after the service, when the guests from outside have left
+C She rings now; the child's safety does not wait for a celebration
+D She asks the council whether it agrees with her ringing them today
+
+77 A* A branch Pastor, your old friend, tells you over dinner that he has been "close" with his secretary, and asks you to keep it to yourself. What do you do?
+A Let him ring the senior Pastor now, or do it yourself tonight; and somebody thinks of her today
+B Promise it, since he has confessed it to a friend, and has already ended the whole matter
+C Tell two other branch Pastors about it, so that they can pray, and name no names while doing so
+D Ring his wife this same evening, because she has the first right to hear about it from you
+
+78 B* At a meeting a girl of sixteen has "forgiven" a youth leader before the whole group. The youth Pastor wants to leave it at that. What do you do?
+A Leave it, since she has forgiven him of her own free will, and everybody was deeply touched
+B Take it to the safeguarding lead and the authorities today; he serves no longer from now on
+C Ask the girl to say it once more, this time in writing, so that nobody can doubt it later on
+D Move the leader to another branch, where the young people do not know anything about the story
+
+79 D* Another Church would like to have a former leader of yours for its counselling. He had misused his trust with you. They ask you for your opinion. What do you do?
+A Say that he was with you for many years, and that everybody was very fond of him
+B Say nothing of it, because he has repented, and the past has been forgiven him
+C Refuse to speak with them at all, and hope that they will notice it by themselves
+D Answer truthfully that there is something, in the way that the lawyer has advised
+
+80 B* Somebody has raised a concern about you, and you know that there was nothing. Your Pastor asks you to stay away from the young people meanwhile. How do you answer?
+A "Who said that? I've got a right to speak with this person before I agree to anything here"
+B "You're right. I'd have done the same." Then write down what you remember, and get advice
+C "Then I'm leaving the Church today, and I'll tell everybody why, so that they know about it"
+D "I'll stay away, but I'll write to all the parents tonight to let them know that it's a lie"
+
+@group: Handout 43
+@scenarios: 2
+@take: 5
+
+81 C What stood in Bitrus's night book in the month of May?
+A That Yakubu had been in the office very late at night
+B That somebody from the Brickfields was at the back fence
+C That there had been a smell in the corridor, like hot dust
+D That the electrician had come, and had found nothing wrong
+
+82 B What did Nehemiah do before he spoke with anybody in Jerusalem about building?
+A He collected money, and bought timber from the king
+B He wept and prayed, and looked at the walls by night
+C He removed the old leaders, and put in new ones
+D He wrote down twenty-three new rules for the city
+
+83 B What is striking about Nehemiah's prayer in Nehemiah 1:6?
+A He asks God to punish those who had been to blame for it
+B He says "we have sinned", although he had not been there
+C He thanks God that his own family had kept the law
+D He promises God a new wall if the king agrees to it
+
+84 A Who stands in the middle one of Ladi's three rings, and is most easily forgotten?
+A Those who waited or helped, because they look so efficient
+B Those who were injured, because they are in the hospital
+C Those who were looking on, since nobody knows their names
+D Those who were to blame, because everybody avoids them
+
+85 D What does Paul fear for the man who has repented (2 Corinthians 2:7)?
+A That he may become a leader again far too quickly
+B That he may go over to another Church in Corinth
+C That he may tell others what had been said to him
+D That he may be swallowed up with overmuch sorrow
+
+86 A Which four questions does the review ask?
+A What went well, what went wrong, what we missed, what we will change
+B Who was it, who knew of it, who kept quiet, and who will pay for it
+C What did it cost, who pays for it, what is left, and what do we sell
+D Who was there, who was not there, who came late, and who went early
+
+87 C Which change from the line in May does the handout call the best one of the whole year?
+A A new lock on the office, to which only Terfa has the key
+B A rule that nobody may pray in the corridor by themselves
+C Five minutes each Thursday, in which those who notice things meet
+D A camera above the cupboard, which Oche watches at night
+
+88 B What does "Hitherto" mean on Samuel's stone (1 Samuel 7:12)?
+A From here on nothing more can happen to us
+B Up to this point the LORD has helped us
+C Nobody may ever build on this place again
+D The enemy will not return from this day on
+
+89 A True or false: A review asks what made a mistake possible before it asks who made it; but somebody who did harm on purpose goes another way.
+A True
+B False
+
+90 A True or false: Trust comes back by what people can see over a time, and no leader can restore it by asking for it from the front.
+A True
+B False
+
+91 C* After an accident a worker who made a well-meant mistake no longer comes. Everybody says, "Nobody blames her." What helps her most?
+A Leave her in peace, since she will come by herself when she is ready
+B Write in the group that everybody has forgiven her for what she did
+C Go there, name it once, say that it is enough, and bring her a task
+D Send her a list of what she could do differently the next time round
+
+92 C* In the week after an accident on the road somebody moves that the young people should never travel to the village Churches again. What do you ask?
+A Would it be cheaper, and could we then use the money for the new hall instead?
+B Would the parents all agree, and may we put it to the vote on the coming Sunday?
+C Would it have helped on that day, and does it forbid what the Lord has told us to do?
+D Would it look good in the newspaper, and would the insurer perhaps praise us for it?
+
+93 A* The draft of the review contains twenty-three changes. What do you advise?
+A Choose the five at most that would have helped, and give each of them a name
+B Adopt all of them at once, so that nobody can reproach us with anything later
+C Adopt none of them, because rules only show that one does not trust in God
+D Put them all into a folder, and look at them again when something has happened
+
+94 D* A young man ran back into the burning house for a guitar, and is to be honoured for it on Sunday. What do you suggest to the Pastor?
+A Honour him in front of the children, so that they too may learn to be so brave
+B Make him pay for the guitar, because he put others in danger by what he did
+C Say nothing at all about it, neither to him nor to the Church, and carry on
+D Thank God that he is alive, and honour those who counted and kept the road free
+
+95 D* Six weeks after something grave that was handled badly, somebody says, "Forgetting those things which are behind. Let's look forward." How do you answer?
+A "You're right. Whoever still speaks about it has not forgiven yet"
+B "No. We'll go on speaking about it until the guilty one has left"
+C "Let's ask for a vote. If most are tired of it, then it is over"
+D "I'd like that too. May we look back for one evening, so that we can?"
+
+96 D* In the third month somebody who was in the accident tells you that he still has bad nights, and that he is ashamed of it. What do you say?
+A That the others have got over it, and that he ought to pray about it more firmly
+B That it will pass by itself, if he does not think of it, and keeps himself busy
+C That he should tell it to the whole Church on Sunday, so that it leaves him
+D That it is not too little faith, and that you will go along with him to a doctor

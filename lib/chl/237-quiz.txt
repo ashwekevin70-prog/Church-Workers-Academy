@@ -1,0 +1,580 @@
+# CHL 237 quiz bank, from the Google Doc "CWA CHL 237 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 32
+@scenarios: 2
+@take: 5
+
+1 A Why could the council at Station Road not answer the letter from the Brickfields in July?
+A The matter belonged to the Pastor, and he was away
+B The letter had been sent to the wrong house
+C The finance team had not yet counted the cost
+D The board had already decided against a branch
+
+2 D What did Peter and John do when they came to Samaria (Acts 8:14-17)?
+A They examined Philip, and sent him back to Jerusalem
+B They collected an offering for the poor in Jerusalem
+C They appointed seven men to serve at the tables there
+D They prayed for the believers, who received the Holy Ghost
+
+3 D What did Barnabas do first when he had seen the grace of God in Antioch (Acts 11:23)?
+A He wrote a list of all that was different from Jerusalem
+B He called the prophets together, and asked for a report
+C He told them to keep the customs of the older Church
+D He was glad, and exhorted them to cleave unto the Lord
+
+4 C Who helps whom with bread in Acts 11:29-30?
+A The older Church in Jerusalem helps the poor in Antioch
+B The Churches in Galatia help the brethren in Samaria
+C The younger Church in Antioch helps the brethren in Judaea
+D The Church in Colosse helps the brethren in Laodicea
+
+5 D What does Paul ask the Church at Colosse to do with his letter (Colossians 4:16)?
+A To keep it among the elders, and not read it aloud
+B To send it back to him with an answer on the same day
+C To copy it seven times for the seven Churches of Asia
+D To have it read in the Church of the Laodiceans as well
+
+6 A Which picture does the handout choose for a house with branches?
+A A family with more than one house
+B An army with more than one camp
+C A shop with more than one counter
+D A tree with more than one root
+
+7 B What do the seven candlesticks in Revelation 1 teach about a branch?
+A It gives light only as long as the mother Church does
+B It is a lamp of its own, and Christ walks in the midst
+C It needs no shepherd, because Christ Himself is there
+D It is the seventh part of a Church, until it has grown
+
+8 A Who has the final oversight in all three patterns, as long as the branch belongs to the house?
+A The senior Pastor
+B The branch council
+C The oldest member
+D The finance board
+
+9 A True or false: The page called the Two-Way Road should have about as many lines for what the centre owes as for what the branch owes.
+A True
+B False
+
+10 B True or false: When a branch says, "We want our own Church," it nearly always means that it wants to leave the house.
+A True
+B False
+
+11 A* A cell zone writes to you, "When will we be a Church of our own?" What do you do first?
+A Go there without an answer, and ask what would be different on the next morning
+B Write back at once that they may begin as soon as they are big enough for it
+C Remind them kindly of everything that the mother Church has already done for them
+D Ask the council to vote on the letter, and send them the result within the week
+
+12 D* You are the resident Pastor, and learn from a member's telephone on Saturday night that all services start earlier tomorrow. What is right?
+A Keep the old time on Sunday, because nobody has told you anything officially
+B Write to all the other branch Pastors, and ask whether they knew about it
+C Tell the people on Sunday how badly the centre treats those who are far away
+D Carry it out on Sunday without complaining, and ring your overseer on Monday
+
+13 B* You find that your mother Church's notices only ever "remind" the branches of something. What is the best first step?
+A Write a notice that reminds everybody to be friendlier to the branches
+B Ring the smallest branch, and tell on Sunday what God has done there
+C Stop sending any notices to the branches for the next three months
+D Ask the branches to send in a complaint if they feel badly treated
+
+14 D* A fellow student belongs to a body in which the bishop appoints those who lead branches. How do you deal with that?
+A Explain to the student that the Church must change its constitution first
+B Advise the student to leave, since only one order can be a right one
+C Tell the student to skip the handout, as none of it holds for that Church
+D Honour the constitution of that Church, and learn together what serves both
+
+15 B* An overseer and a branch Pastor are writing the page of what each owes the other. Who should write which column?
+A The overseer writes both of them, and the branch Pastor signs it
+B Each writes what they need from the other, and then they exchange
+C Each writes only what they themselves have to offer the other one
+D The branch Pastor writes both, and the overseer corrects the page
+
+16 B* For five years a branch has caused no trouble. A young member there does not know the senior Pastor's name. What do you suggest?
+A Leave it as it is, because a branch without any trouble is a branch in good health
+B Invite some of them to your table, and bring the senior Pastor on an ordinary Sunday
+C Send a framed picture of the senior Pastor, to be hung up in the hall of the branch
+D Hold a test on the history of the Church for everybody who serves in that branch
+
+@group: Handout 33
+@scenarios: 1
+@take: 5
+
+17 C Which reason did the Pastor write down for a branch in the Brickfields?
+A The hall at Station Road is too full on Sundays, and there are too few chairs
+B The people had written him such a fine letter with so many names beneath it
+C People pray there, and nobody lives among them who watches over them
+D Another Church was about to open a branch in the same part of the town
+
+18 B What does the handout say about a branch and a problem in the mother Church?
+A A branch brings new wind, so it is often the best cure for tiredness
+B A branch copies what is there, so it never solves a problem at home
+C A branch gives a restless leader room, so the quarrel comes to rest
+D A branch draws new people, so those who have left are soon replaced
+
+19 A What did Paul and his companions conclude from two closed doors and one vision (Acts 16:6-10)?
+A That the Lord had called them to preach in Macedonia
+B That they should return to Antioch and wait for a letter
+C That the Spirit wanted no new places in that whole year
+D That each of them should now go to a town of his own
+
+20 D Where did Paul begin in Philippi (Acts 16:13)?
+A In a hall, which a merchant had let to him
+B At the gate, where the judges used to sit
+C In the market, where the crowd was large
+D By a river, where people were already praying
+
+21 A What does Luke 14:28 say that a builder does before he builds a tower?
+A He sits down first, and counts the cost
+B He calls his friends and lays a stone
+C He digs deep and looks for the rock
+D He goes to the king and asks leave
+
+22 D Why may the nine answers not be added up?
+A The figures would be different in every country and in every year
+B Only the board is allowed to see the result before it is announced
+C Nine is an odd number, so there might be no clear majority at the end
+D A single gap at the heart is not made good by eight good answers
+
+23 B What is the second sum, the one that makes branches die?
+A What it costs on one day to celebrate the opening
+B What it costs month by month to keep the door open
+C What it costs to buy benches, a lock and a drum
+D What it costs to invite a guest preacher each year
+
+24 C What promise was made with old Pastor Ishaya, who had been there first?
+A His people will all join the new branch in time
+B He will preach in the shed every first Sunday
+C Nobody invites people who already have a shepherd
+D The branch will move away if he asks it to
+
+25 A True or false: "Not yet" is an honourable answer if the gaps, the names and the weeks are told as well.
+A True
+B False
+
+26 A True or false: The lease for the shed was made out in the name of the Church and not in Bako's name, and that protects both of them.
+A True
+B False
+
+27 C* Two weeks before the opening you find that the second way out is blocked. The letters have already been printed. What do you do?
+A Open all the same, and have the way cleared in the week after the first service
+B Open, but ask the parents to keep their children on the side of the front door
+C Say no to the day, have it put right in writing, and write the letters again
+D Leave the decision to the guests, and ask them whether they would still come
+
+28 A* A gifted preacher is pressing for "something of his own", and somebody suggests giving him a branch. What is the wise way?
+A The Pastor speaks with him, and goes through the nine questions with him
+B He is given a branch quickly, so that the house does not lose such a gift
+C He is told that somebody who asks for a branch can never be given one
+D He is left without an answer, until he has grown quiet of his own accord
+
+29 B* You would like somebody to lead a branch, and he says, "No." What do you say?
+A "Somebody who refuses such a call will have to answer to God for it"
+B "Don't say no to me. Ask the Lord, and ask your wife what she thinks"
+C "Then I'll announce it on Sunday, and you'll see how glad they all are"
+D "Then I'll never ask you again, for a shepherd does not hesitate so long"
+
+30 A* Seven of your eleven children's workers live near the new branch, and all want to go there at once. What do you propose?
+A Let them go by turns, each when somebody has been trained in their place
+B Forbid all seven to go, because the children at home need them far more
+C Let all seven go on the first Sunday, and trust that others will be found
+D Draw lots, so that three may go, and the other four have to stay for good
+
+31 A* A businessman offers a hall free of charge, if his brother-in-law becomes the Pastor there. What do you answer?
+A "Thank you for the hall. But who leads is not decided by a gift"
+B "Thank you. We'll take the hall, and look for a reason afterwards"
+C "Your relative may preach, if the hall is made larger for us first"
+D "We accept, for God has clearly answered our prayer through you"
+
+32 B* You are planning the opening. How do you find out what has to happen by when?
+A Begin with whatever is easiest, and let the day of the opening grow out of it
+B Hang up the day of the opening, and ask backwards what must be true before it
+C Take the plan of another Church, and keep exactly to the same number of weeks
+D Invite the guests first, because then everybody will work all the harder for it
+
+@group: Handout 34
+@scenarios: 2
+@take: 5
+
+33 B What was Timothy to do in Corinth (1 Corinthians 4:17)?
+A Count the members, and bring Paul a report on each of the houses
+B Remind them of Paul's ways in Christ, as he taught them everywhere
+C Gather the offering for Jerusalem, and take it there by himself
+D Judge between the parties, and choose a new leader for the Church
+
+34 C What does Paul "ordain in all churches" in 1 Corinthians 7:17?
+A That each should be circumcised like the Jews
+B That each should give the same share of his money
+C That each should walk as the Lord has called him
+D That each should sing the same psalms on Sunday
+
+35 A How many things did the letter from Jerusalem lay upon the Churches as "necessary" (Acts 15:28-29)?
+A Four
+B Seven
+C Ten
+D Forty
+
+36 C What does the railing in Deuteronomy 22:8 stand for in this handout?
+A What divides the centre from the branches, so that each stays on its side
+B What every branch builds last of all, when the rooms have been finished
+C What protects people, the truth and the money, the same in every house
+D What only large Churches need, because they have a great many visitors
+
+37 D Into which basket went the benches, the sashes and the songs?
+A The basket for the railing
+B The basket for the same aim
+C The basket for what goes back
+D The basket for your own room
+
+38 A Why had the tribes beyond Jordan built an altar (Joshua 22:24-27)?
+A As a witness that they too had a part in the LORD
+B As a place for sacrifices of their own to the LORD
+C As a sign that they wanted a king of their own
+D As a border that nobody from Israel should pass
+
+39 A What makes the Harbour Church's page of eleven things so useful?
+A Beside each thing it says what it is there for
+B Beside each thing it says who will be punished
+C Beside each thing it says what other Churches do
+D Beside each thing it says how much it has cost
+
+40 D How did Aquila and Priscilla deal with Apollos, who was missing something (Acts 18:26)?
+A They stood up in the synagogue, and corrected him before everybody
+B They wrote to Jerusalem, and waited until an answer had been sent
+C They asked him to be silent, until he had been baptised once more
+D They took him to them, and explained the way of God more exactly
+
+41 A True or false: A sincere question about what is taught, brought to the right person, is not rebellion.
+A True
+B False
+
+42 A True or false: The further away a branch is, the fewer the things that can really be kept the same, so the list of them should stay short.
+A True
+B False
+
+43 A* An unknown preacher stands at the door of your branch and wants to preach at once. What do you do?
+A Welcome him warmly as a guest, but do not give him the pulpit
+B Let him preach, because one does not send away a man of God
+C Close the door quickly, before the people have noticed him
+D Let him preach, if he shares the offering with the branch
+
+44 C* A branch has put up its own sign, with the Church's name in very small letters. What is the best first step?
+A Have the sign taken down overnight, and send them a new one
+B Write to all the branches that such signs are now forbidden
+C Go there, say what you were afraid of when you saw it, and ask
+D Say nothing about it, as a sign is only a matter of taste
+
+45 D* In a branch they mourn with the family for three nights and sing. You do not know this custom. How do you judge it?
+A Forbid it at once, because nothing of that kind is done at the mother Church
+B Allow all of it without a question, because every custom belongs to their room
+C Ask the youngest in the branch to write a report on it for the next council
+D Sit with them, and ask with them what is good and what speaks to others than God
+
+46 A* The senior Pastor's brother-in-law works with children in a branch, and has never been checked. What is right?
+A He stops until the check is done, and the senior Pastor is told the same day
+B He goes on, because the family of the Pastor has been known for many years
+C The branch Pastor watches him secretly for some months, and then decides
+D He goes on for the time being, but only on those Sundays when many are there
+
+47 C* You have written a page for the Branch Book. How do you find out whether it is any good?
+A Read it aloud to the council, and ask them whether it sounds good
+B Make it as long as you can, so that nothing at all can be missing
+C Give it to somebody who does not know it, and watch where they stop
+D Put it in the cupboard for a year, and see whether anybody asks for it
+
+48 C* In a branch a popular song promises that whoever gives will be rich within the year. What do you do?
+A Leave it, because songs belong to the branch's own room and to nobody else's
+B Forbid the branch to sing any songs that were not written at the centre
+C Open the Bible with the one who leads the singing, and let him find a new verse
+D Preach against the branch at the mother Church, so that others are warned
+
+@group: Handout 35
+@scenarios: 2
+@take: 5
+
+49 C What was missing when the Pastor answered Bako's page, "Everything is well"?
+A He had answered too late, and not on the same day
+B He had not checked whether the figures were right
+C He had asked on a form, and had not really asked
+D He had not read the page aloud to the whole council
+
+50 A In which order was Joseph to look when his father sent him (Genesis 37:14)?
+A First the brethren, and then the flocks
+B First the flocks, and then the brethren
+C First the wells, and then the servants
+D First the land, and then the harvest
+
+51 C Why did Paul send Timothy to Philippi (Philippians 2:19-20)?
+A Nobody else could preach so well and so long as he did
+B Nobody else knew the road to Philippi as well as he did
+C Nobody else would care so genuinely for how they were
+D Nobody else was strict enough to put the Church in order
+
+52 D Which two things does Paul tell the leaders from Ephesus to take heed to, in this order (Acts 20:28)?
+A The flock, and then the town
+B The wolves, and then the money
+C The houses, and then the roads
+D Themselves, and all the flock
+
+53 C What is the "quiet person" among the five threads?
+A Somebody in the branch who quietly reports to the centre each month
+B Somebody who preaches there when the branch Pastor is on his leave
+C Somebody outside the line to whom the branch Pastor can say everything
+D Somebody at the centre who keeps the reports and answers none of them
+
+54 B What belongs in a visitor's letter under "What I'm taking home with me"?
+A Everything that the branch has to put right before the next visit
+B Something that the visitor himself has learned there or has to do
+C The names of all those who have complained about the branch Pastor
+D The offering of that Sunday, with the two signatures beneath it
+
+55 A Why did Paul at first write to Corinth, and not go there (2 Corinthians 1:23; 2:1-4)?
+A To spare them, as he did not want to come in heaviness
+B To show them that he had more important Churches to visit
+C To keep the matter secret from Titus and from Timothy
+D To save the cost of the journey for the poor in Judaea
+
+56 D What has to happen before an overseer corrects a branch Pastor a second time about the same thing?
+A The whole branch is told of it
+B The branch's money is held back
+C The other branches are warned
+D The senior Pastor is told of it
+
+57 A True or false: The husband or wife of a branch Pastor is not employed along with him, and may say no to a task.
+A True
+B False
+
+58 B True or false: If a child in a branch may have been harmed, the overseer first has a private talk with the branch Pastor, and only then decides whether to tell anybody.
+A True
+B False
+
+59 C* A branch Pastor took money from the tin at night for a sick child's clinic, and told nobody for four days. What do you say to him?
+A "You did everything right," since the child is alive and nothing else matters
+B "You may never touch any money again," because he opened the tin by himself
+C "The money was right, the silence was wrong," and then you put it right together
+D "I'll say nothing about it," so that the two who counted do not learn of it
+
+60 B* A branch Pastor writes, "Eleven fewer came this month." Which answer keeps the door open?
+A "We expect a written explanation by Friday noon"
+B "Thank you for telling me now. Whom do you miss?"
+C "The other branches are growing. What is wrong?"
+D "Please check your figures, and send them again"
+
+61 B* For three weeks a branch Pastor has not answered your calls, and his page is missing. What do you do?
+A Send a third reminder, with a copy to all the other branch Pastors in the house
+B Ask gently whether he is all right, go there, and leave the page out of it at first
+C Wait until he gets in touch, because a grown man knows when he needs some help
+D Announce that somebody else will be leading the branch from next Sunday onwards
+
+62 B* A branch Pastor confides in you that he has borrowed a large sum from a member. "Don't tell the senior Pastor." What do you answer?
+A "You can rely on me. Nobody is ever going to hear about it from me"
+B "I can't keep that to myself. We'll go to him together on Thursday"
+C "I'll lend you the money myself, and then the matter is settled"
+D "Ask the member to keep quiet as well, until you've paid it back"
+
+63 D* You are to spend a day in a branch. How do you make it a visit and not an inspection?
+A Arrive without a word, look through the books first, and leave before the meal begins
+B Preach twice, shake everybody's hand, and send a list of nine mistakes the week after
+C Let the children sing for you, accept a present, and praise everything that you were shown
+D Stay overnight, eat with the family, tell him all that you will write, and be prayed for
+
+64 B* Two people at the centre have given a branch Pastor two orders that do not fit together. What should he do?
+A Do what the friendlier of the two has said, and not mention the other order
+B Write to both in one letter, and ask them to settle it with each other by a day
+C Do neither of the two things, until one of them comes to the branch himself
+D Ask the members on Sunday which of the two orders they would rather follow
+
+@group: Handout 36
+@scenarios: 1
+@take: 5
+
+65 C What had Habila said about his offering in the shed?
+A That he no longer wanted to give because he was poor
+B That it ought to be counted by members of his family
+C That nobody had ever told him what was done with it
+D That the Church asked for far too much every Sunday
+
+66 D By whose hands did the relief go from Antioch to Judaea (Acts 11:30)?
+A By the hands of Peter and John
+B By the hands of Judas and Silas
+C By the hands of Agabus alone
+D By the hands of Barnabas and Saul
+
+67 A Why did Paul have others travel with him when he carried the gift (2 Corinthians 8:18-21)?
+A So that nobody could blame them, in the sight of men as well
+B So that the robbers on the road would be afraid of so many
+C So that he himself could stay behind and write more letters
+D So that each Church could take back its own part of the gift
+
+68 D Why did Ezra weigh the silver into the hands of the priests, and out again (Ezra 8:28-34)?
+A He had caught two of them stealing on an earlier journey
+B The king of Persia had threatened them with a heavy fine
+C He wanted to find out which of the twelve was strongest
+D They were holy, and nobody should be able to doubt them
+
+69 A What does the handout say about the share that a branch hands on to the centre?
+A It is settled early and in writing, and no figure holds for everybody
+B It is a tenth in every Church, because the Bible lays it down so
+C It is fixed anew every month, according to how the branch behaves
+D It is paid only when the branch is satisfied with the centre's work
+
+70 A Why did the plot at the Junction have to be put into the name of the Church, although Fiifi was honest?
+A He will die one day, and others know only what the paper says
+B He had already tried to sell a part of it to one of his brothers
+C The branch had become too small to need a hall of its own there
+D The members had complained to the police about him several times
+
+71 B What does "Where we were wrong" on the centre's yearly page show?
+A That the centre has to pay a fine to each one of the five branches
+B That the centre gives an account as well, and not only the branches
+C That the branches are allowed to keep their part back from then on
+D That the centre wants to hand over the books to somebody outside
+
+72 D Who may look at the books of a house in a sister-branch review?
+A A relative of the treasurer
+B Only the branch Pastor
+C The one who counted them
+D Somebody from another house
+
+73 A True or false: A monthly report in which a missing slip is openly named can be trusted more than one in which nothing is ever missing.
+A True
+B False
+
+74 B True or false: Questions about land and registration can be settled with a sample from another Church, so a lawyer is needed only if there is a dispute.
+A True
+B False
+
+75 C* A member wants to give land to the branch Pastor personally, "because I trust you, not the centre". What should the branch Pastor say?
+A "Thank you. I'll keep it in my name, and leave it to the Church in my will one day"
+B "I may not accept any gifts at all, so please sell the land to somebody else"
+C "Give it to the Church. And I'll see that you hear each year what has become of it"
+D "Let us put it in both our names, and say nothing about it to those at the centre"
+
+76 B* You find a deed in which a branch Pastor's own name stands for land that the Church has paid for. What do you do first?
+A Take the deed home with you at once, and keep it safe
+B Tell the senior Pastor the same day, and accuse nobody
+C Ask the branch whether they trust their Pastor or not
+D Write the Church's name over it, and have it stamped
+
+77 D* For months a branch has handed nothing on, "since the centre bought new chairs". How do you deal with it?
+A Cut off all help to the branch, until every single coin has been paid
+B Let it pass, because a branch may hold back money when it is offended
+C Sell the new chairs, and share the money out among all the branches
+D Help with the shortage, and hear the complaint as a thing by itself
+
+78 B* A treasurer tells you, trembling, that there is less in the bank than on the slips. The branch Pastor takes the money there alone. What is right?
+A Ask her to watch him in secret for a few more weeks, and to collect better proof
+B Thank her, tell the senior Pastor the same day, and have two people go to the bank
+C Send her back to ask the branch Pastor about it herself, with two of her friends
+D Tell her that one does not suspect a shepherd, and that she should pray for him
+
+79 C* The mother Church is short of money, and a branch has saved for its own roof for four years. What may you do?
+A Move the money across, because everything belongs to the same house
+B Borrow it quietly, and put it back before anybody has looked at it
+C Ask the branch openly for a written loan, and accept a no
+D Tell the branch that a roof may not be built before the centre agrees
+
+80 C* In a small branch the Pastor, his wife and his son are the only ones who sign. The books are clean. What do you propose?
+A Leave it as it is, because there is nothing missing, and the son writes so well
+B Take the books away from the family on the same day, and keep them at the centre
+C Praise the books, and choose one person outside the family, whom the son teaches
+D Ask the three of them to sign a promise that they will always remain honest
+
+@group: Handout 37
+@scenarios: 2
+@take: 5
+
+81 C Which three steps does the Lord show Ephesus in Revelation 2:5?
+A Gather, count, and choose new leaders
+B Fast, weep, and wait for a new vision
+C Remember, repent, and do the first works
+D Close, rest, and begin in another town
+
+82 D What did the Lord blame in the letter to Philadelphia, which had "a little strength" (Revelation 3:8)?
+A Its size. He told it to join with Sardis
+B Its fear. He told it to leave the town
+C Its works. He told it to do many more
+D Nothing. He set before it an open door
+
+83 A What was the cause when the Ferry branch grew small?
+A The bridge was built, and the people moved to the other side
+B The branch Pastor had preached a gospel that was not sound
+C The members had quarrelled about the money for the new roof
+D The mother Church had sent nobody there for nineteen years
+
+84 B What does John say that he will remember when he comes (3 John 10)?
+A The family from which he comes
+B The deeds which Diotrephes does
+C The thoughts that he may have had
+D The gifts that he once received
+
+85 B Why should nobody call a brother "an Absalom"?
+A The name is too difficult for people who cannot read the Bible
+B Once he has the name, one stops asking what he has really done
+C The story of Absalom has nothing to teach leaders in our time
+D The brother might be proud to be compared with the son of a king
+
+86 C What did Kweku find when he looked into the Harbour Church's own folders?
+A Three receipts that Fiifi had signed with a wrong name
+B Three warnings that Fiifi had been given in writing
+C Three letters from Fiifi that nobody had ever answered
+D Three reports in which Fiifi had made up the figures
+
+87 A What did Abram do when he and Lot could no longer live together (Genesis 13:8-9)?
+A He spoke of brothers, and let Lot choose the land first
+B He called on the kings, and had them draw a border line
+C He sent Lot back to Ur, and kept all the herds for himself
+D He waited until Lot had gone by night with half of the herds
+
+88 C What did Jacob and Laban do beside the heap of stones (Genesis 31:46-54)?
+A They cast lots for the sheep
+B They wrote down all their debts
+C They ate bread together by it
+D They built a house for the LORD
+
+89 A True or false: Closing a branch well can honour God more than keeping a weak one open for the sake of appearance.
+A True
+B False
+
+90 B True or false: When members want to leave with a group, a shepherd may warn them that accidents will happen to those who leave his house.
+A True
+B False
+
+91 D* A branch has dwindled in two years without any quarrel. "We've become tired of ourselves." What do you suggest?
+A Send a new branch Pastor at once, and a loudspeaker that can be heard in every street
+B Close the branch within the month, because a house without a quarrel cannot be healed
+C Draw up a programme at the centre, and ask the branch for a report on it every week
+D Ask those of the first year what they did, and take some of it up with them again
+
+92 B* At the directors' table somebody says of a branch Pastor, "He's been a rebel for years." What do you answer?
+A "Then we ought to take the branch away from him today"
+B "What has he done, and when? And what has he done well?"
+C "Then let us warn the other branch Pastors about him"
+D "Then let us wait until he shows everybody what he is"
+
+93 C* On Sunday evening a branch Pastor declares in a large group that the branch is independent from now on. What do you do that night?
+A Answer him in the group, so that everybody reads the truth too
+B Count who has agreed with him, and take their tasks from them
+C Write nothing into the group, and ring the senior Pastor at once
+D Have the locks of the hall changed before the sun comes up
+
+94 B* You lead a branch, and have sensed for a year that God may be calling you elsewhere. A friend says, "Begin first, then tell your Pastor." What do you do?
+A Ask the leaders of your cells which of them would come along with you if you went
+B Go to your Pastor first, before anybody else has heard of it, and ask for prayer
+C Begin quietly in the new town, and tell your Pastor when the first fruit can be seen
+D Say nothing to anybody, and wait until the Pastor himself notices that you are unhappy
+
+95 D* A branch is to become a Church of its own, with the senior Pastor's blessing. What about the land and the money?
+A It is left open, because brothers who love one another do not need any pieces of paper
+B It all stays with the mother Church, so that the daughter learns what independence costs
+C It is shared out among the members, each according to what they have given over the years
+D It is settled generously and in writing, with a lawyer, as the law and constitution allow
+
+96 D* Two small branches are being joined. An old man says, "I was married here. You want to take my Church away." What helps him most?
+A Explain all the reasons to him once more, with the figures of the last years
+B Tell him that the building is not the Church, and that he should be thankful
+C Promise him that the old house will stay open for as long as he is still alive
+D Ask him about the wedding, and what should come along so that it is still his
