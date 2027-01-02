@@ -1,0 +1,580 @@
+# CHL 223 quiz bank, from the Google Doc "CWA CHL 223 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 13
+@scenarios: 2
+@take: 5
+
+1 D What do the words "as much as lieth in you" in Romans 12:18 lay upon a leader?
+A The duty to keep their team quiet, even when an honest matter is left unspoken
+B The duty to win the other person's agreement before they can rest from trying
+C The freedom to stop seeking peace as soon as the other person has been unkind
+D The whole of their own half of the work of making peace, though never the half that is the other's
+
+2 C Which mark shows that a quarrel over the store room is a muddle, whatever else may be in it?
+A Two friends of the quarrelling people have begun to avoid each other too
+B Two people in the quarrel have both asked the leader to decide for them
+C Two other people put into the same places would quarrel in the same way
+D Two people in the quarrel have raised their voices more than once this month
+
+3 C In what order does the handout tell a leader to ask the five sorting questions, and why?
+A From disagreement downward, so that a mild answer is tried before a harder one
+B From offence outward, so that feelings are calmed before the facts are collected
+C From danger upward, so that a person at risk is protected before anything else
+D From muddle onward, so that the work is running again before people are heard
+
+4 D What does the picture of the stain and the hole teach about a quarrel?
+A What people shout about will usually dry up if it is left alone
+B What people hide from a leader is always worse than what they say
+C What people complain of should be repaired first and explained later
+D What people shout about is often some way from the place where it began
+
+5 A What does James 4:1-2 uncover about the wars and fightings among us?
+A They rise from desires within us, and often we have never asked for what we want
+B They rise from the faults of others, and we must be patient until these are changed
+C They rise from unclear orders, and a leader must write down what each one should do
+D They rise from poverty among us, and sharing our goods will bring the fighting to an end
+
+6 A What does the handout say that Paul and Barnabas did NOT part from in Acts 15:36-41?
+A From the faith or the Church, and neither drew followers away against the other
+B From the journey, the road by sea, or the company that each of them wanted
+C From the opinion each held about Mark, or the plan each had made for him
+D From the cities of Syria and Cilicia, or the island from which Barnabas came
+
+7 A What is "storing it up", as one of the four habits that turn a spark into a fire?
+A Swallowing small hurts one after another until a tiny matter brings them all down
+B Writing down small hurts one after another so that the Pastor can read them later
+C Telling small hurts to one friend after another until the whole team has heard them
+D Forgiving small hurts one after another and never bringing them out again afterwards
+
+8 C What do the three columns of the first day keep apart?
+A What he did, what I did, and what the others did about it
+B What is urgent, what can wait, and what should be forgotten
+C What I know, what I have been told, and what I tell myself
+D What I feel, what I want, and what I'll ask the Pastor for
+
+9 B True or false: When two right-hearted leaders disagree sharply about a helper, as Paul and Barnabas did, we may conclude that one of them must have sinned.
+A True
+B False
+
+10 A True or false: After the Pastor has decided, a leader who finds a new and real danger should carry it back up to him rather than down to the team.
+A True
+B False
+
+11 A* You coordinate a convention. The choir and the ushers have quarrelled over the side room on three Sundays, each time with different people in the quarrel. What do you do first?
+A Sit with both heads and settle who has the room, and at what hours
+B Call the people who quarrelled together and ask them to forgive one another
+C Ask the Pastor to preach on love before the convention begins
+D Tell both teams that the room is closed until they can behave
+
+12 B* A worker in tears tells you that the head of another unit despises her. You haven't heard him. Which answer fits the first day?
+A "I'm sorry that you're hurt. I know how he is, and others have told me the same."
+B "I'm sorry that you're hurt. What did you see and hear yourself, and on which day?"
+C "I'm sorry that you're hurt. I'll tell the Pastor tonight, and he will deal with him."
+D "I'm sorry that you're hurt. Forget about it now, for he surely didn't mean any harm."
+
+13 B* You lead four units. In the committee you want to know honestly what could go wrong with the new plan for the harvest thanksgiving. How do you open the matter?
+A Explain your own view fully, and then ask whether anybody is against it
+B Ask each one to name a possible difficulty, beginning with the youngest or newest member
+C Ask the most senior member to speak for everyone and save the others' time
+D Invite anyone who has doubts to ring you privately during the coming week
+
+14 B* Two of your helpers are angry with each other. You discover that on Sunday you gave a task to one, and on Tuesday gave it to the other. How do you begin when they sit before you?
+A Say that good workers check with each other before they begin a task
+B Say openly that you gave the same work to both, and that you are sorry
+C Say that the task matters little, and that peace matters far more
+D Say that you'll do the task yourself, so that neither of them has lost
+
+15 D* A helper at your youth camp says that a girl has been frightened at night by one of the men serving there. What is your next step?
+A Ask the man for his side of the story before you trouble anyone else
+B Bring the girl and the man together so that each can hear the other
+C Watch the man for two nights so that you have facts to put in writing
+D See that the girl is safe and report it at once to those named for it
+
+16 B* A fellow head has hardly spoken to you for weeks. You want to pray about the enemy's work in this. How does the handout teach you to pray, and to act?
+A Resist the enemy in the man himself, and wait until his behaviour has changed
+B Resist the enemy, bless the man by name, and then go and speak with him
+C Ask your whole team to pray about him, and tell them what he has done to you
+D Ask God to convince him in prayer, and take this as a reason not to visit him
+
+@group: Handout 14
+@scenarios: 1
+@take: 5
+
+17 A In Matthew 5:23-24, who is told to leave his gift at the altar and go?
+A The one who remembers that his brother has something against him
+B The one who remembers that his brother has sinned against him badly
+C The one who has been asked by the priest to settle an old quarrel
+D The one who has already tried two times to be heard by his brother
+
+18 A Matthew 18:15-17 stands between two stories. What do they teach about the steps?
+A They belong to a shepherd who seeks the lost and to people who have been forgiven much
+B They belong to a judge who weighs the facts and to people who must pay all that they owe
+C They belong to a father who divides his goods and to sons who have to share them fairly
+D They belong to a king who sends out his army and to servants who obey without a question
+
+19 C When is the first step of Matthew 18 truly done?
+A When the words have been said once, whatever mood the speaker was in
+B When he has given one cool answer and has not apologised before evening
+C When he has heard and it is mended, or when it is plain that he won't hear
+D When three days have gone by, whether or not anything has been answered
+
+20 B Which matter may a leader NOT cover in love?
+A A wrong done to themselves, for which the other was later sorry
+B A wrong done to somebody in their care, which others have also seen
+C A tired word from a friend, which has never been spoken before
+D A small slight to themselves, which they have told to nobody
+
+21 C For whose protection did the law in Deuteronomy 19:15 require two or three witnesses?
+A For the judge, so that he could pass on the blame for a hard decision
+B For the accuser, so that he would have friends beside him while he spoke
+C For the accused, so that nobody would be condemned on one person's word
+D For the priests, so that quarrels would be kept away from the sanctuary
+
+22 C How does the handout explain "Rebuke not an elder, but intreat him as a father" in 1 Timothy 5:1?
+A Respect means that a younger leader hints at the matter and lets the elder guess the rest
+B Respect means that only somebody older than the elder may ever speak to him about a wrong
+C Respect changes the manner in which the truth is brought, and the truth is still told whole
+D Respect means that the matter is first told to his family, who will then carry it to him
+
+23 D What does "as an heathen man and a publican" mean in the light of how Jesus treated publicans?
+A We may warn our own friends about him and keep him out of our homes
+B We must act as though nothing had happened until he comes back himself
+C We should count him as an enemy until the whole Church has forgiven him
+D We can't go on as if all were well, yet he is still sought and greeted
+
+24 B How do forgiveness and the steps of Matthew 18 stand beside each other?
+A I forgive when the third step is over, and until then I keep my heart closed to him
+B I forgive at once from the heart, and the steps go on for his sake and for others
+C I forgive at once from the heart, and so no further step may be taken against him
+D I forgive when he has asked for it three times, and the steps help him to count them
+
+25 B True or false: A younger worker who is afraid of the leader who shouted at them must go to him alone first, or else drop the matter.
+A True
+B False
+
+26 A True or false: When two honest accounts can't be brought together, a leader may say openly that they don't know, and still settle how things will be done from now on.
+A True
+B False
+
+27 C* You've spoken alone with one of your team leaders about shouting at helpers. He refused to hear you, and on Sunday he did it again. What is your next step?
+A Take two strong deacons with you tomorrow, and tell the Pastor how it went
+B Remove him from Sunday's rota quietly, and explain it if he asks you why
+C Tell the Pastor in five lines, and wait for his answer before you go again
+D Speak with him alone a third and a fourth time, so that nobody is troubled
+
+28 B* You need a witness for the second talk with the leader of your car park team, and the Pastor has left the choice to you. Whom do you take?
+A Your assistant, who was there and has been angry about it for some weeks
+B An older worker he respects, who would also tell you if you were unfair
+C Your closest friend, who will support you if the man begins to raise his voice
+D Three heads of department, so that he sees how seriously the matter is taken
+
+29 A* In the witnessed talk the man tells you that he lost his job months ago and has told nobody. He had insulted two young helpers. What do you say?
+A That his trouble is heavy and he'll be helped, and that the words were still wrong
+B That his trouble explains it all, and the young helpers will be told to forget it
+C That his trouble is no concern of this meeting, which has come about the insults
+D That his trouble will be shared with the team, so that they can understand him better
+
+30 D* The Pastor has rested one of your workers from duty. A member of the team asks you, "But what did he do?" How do you answer?
+A Say that he insulted a young helper, and ask that it go no further
+B Say that you don't agree with everything, but that the Pastor decided
+C Say that nothing much happened, and that he only asked for some rest
+D Say that you've passed on all that you have to tell, and ask for prayer
+
+31 C* A helper reports that a man in the work has been sending a girl of fourteen messages at night. His friend says to you, "Matthew 18! Did you go to him alone first?" What is right?
+A Ask the man privately for his side, and report it if he admits that it is so
+B Ask the girl's helper to go with a witness, and report it after the second step
+C Say that this verse isn't for a child's safety, and report it the same day
+D Say that the friend has a point, and arrange for the girl and the man to meet
+
+32 A* You told two colleagues how a fellow leader had hurt you. Since then you've gone to him, and he has heard you and put it right. What is still left to do?
+A Go back to the two and tell them that it's mended between you and him
+B Ask him to go to the two and explain to them why he behaved as he did
+C Write down what he did and keep it ready in case he ever does it again
+D Tell the heads' group that he has apologised, so that everybody knows it
+
+@group: Handout 15
+@scenarios: 2
+@take: 5
+
+33 D In Joshua 22, why had the tribes beyond the Jordan built the great altar?
+A They wanted a nearer place where they could bring their burnt offerings
+B They meant to mark the land which Joshua had promised to their children
+C They hoped to show the other tribes how strong they had become in the war
+D They feared that one day their children would be told they did not belong
+
+34 D What does Job's picture of a daysman teach a mediator?
+A A day is fixed on which the guilty one must answer
+B A hand is laid on the weaker one, who needs it far more
+C A price is named which both of them have to pay
+D A hand is laid on both, with the same weight on each
+
+35 B Which of these may a mediator NOT say when hearing one side alone?
+A "The Pastor will see what the two of you agree"
+B "Anything that you tell me is safe with me"
+C "I'm going to ask her the same four questions"
+D "If she should hear it, I'll ask you to tell her"
+
+36 B In the handout's three layers, what is meant by the Fence?
+A The distance that two leaders keep until they have both calmed down
+B The order that was missing, such as who answers for which task
+C The visible thing that they ran into each other on, such as an hour
+D The hurt that one of them has carried for longer than the quarrel
+
+37 B What happened in Acts 15 after there had been much disputing and all had been heard?
+A Peter divided the matter into parts, and each side was given the part it had asked for
+B James spoke last, from Scripture, and gave his sentence, which was then written
+C The elders voted, and the larger number decided what Antioch should be told
+D Paul and Barnabas gave way, and returned to Antioch with a spoken message
+
+38 C What do the seven ewe lambs in Genesis 21 show about an agreement between two leaders?
+A Something costly should be paid by the one whose servants did wrong
+B Something holy should be offered before any well is spoken about
+C Something visible should stand afterwards, which both can point to
+D Something equal should be given by both, so that neither is ashamed
+
+39 B How does the handout say a good line in a written agreement can be recognised?
+A Both units are named in it, so that they carry the task together in love
+B A stranger could see whether it is being kept, and one person answers for it
+C It explains how the quarrel began, so that the next leader can understand it
+D It is wide enough to cover later cases, so that it need not be changed again
+
+40 B Why was Kalu not asked to write at the meeting between Ebun and Desmond?
+A He is the youngest of them, so Desmond would not speak freely before him
+B He is Ebun's secretary, so it would not be fair to him or to Desmond
+C He had heard the voice note, so he already knew one side of the matter
+D He writes down all that is said, so nothing could have stayed private
+
+41 A True or false: Mediation is never used to bring a person who has been harmed into a room with the one who harmed them, or to persuade them to take back a report.
+A True
+B False
+
+42 A True or false: If your own department is one of the two units in a quarrel, you are a party to it and should not preside over the mediation.
+A True
+B False
+
+43 D* You coordinate a harvest thanksgiving. The heads of Hospitality and Protocol have stopped speaking, and a worker begs you to sit with them. Nobody above them has asked you. What do you do first?
+A Call both heads to your house that evening, before the Pastor needs to be troubled with it
+B Hear the worker's whole account first, so that you can bring the Pastor a clear judgement
+C Ask each head to send you one worker, and let those two settle the matter for their units
+D Go to the one who is over both, say what you have seen, and ask whether he wants to send you
+
+44 D* You are hearing a head of department alone. He tells you that he once spoke against the other head before three people, and that she does not know. What do you say?
+A "I'll prepare her for it, so it won't come as a shock."
+B "Leave it out. She'd only be hurt by it now."
+C "I'll have to open the meeting with that, in fairness."
+D "I won't carry that to her. Will you tell her yourself?"
+
+45 B* Two heads weep, embrace and forgive each other at the end of a good evening. Nobody has written anything, and both units still use the hall at the same hour. What should the mediator see?
+A The matter is at an end, for where hearts have been healed the hours will look after themselves
+B The Wound has been cared for, but the Fence is still missing, and the clash will come again
+C The peace is not real, for people who have truly forgiven would have settled the hall first
+D The Path was treated too early, and the meeting has to be held again from the beginning
+
+46 A* After fifty minutes two zonal leaders still disagree about who should lead a new outreach. Both are tired and the next outreach is on Saturday. How do you close?
+A Write both views in words each calls fair, settle what holds until the Pastor decides, and take it to him
+B Choose the better plan yourself, since both of them agreed to have you, and tell the Pastor what was decided
+C Keep them until midnight, since a quarrel between leaders should never be carried into another day
+D Let each tell their own zone what they think, and see by Saturday which plan the workers prefer
+
+47 C* The Pastor has given the hall to another unit on the evening for which you had asked. Your team looks at you to see how you take it. What do you tell them?
+A "I fought hard for you, but you know how these things go. Let's use the classroom for now."
+B "It's his decision, so I won't comment. Let's see how long it lasts before they need us."
+C "He heard what we need, and he's decided. We'll use the classroom, and we'll do it well."
+D "They asked before we did, that's all. Next time we'll speak to him earlier than they do."
+
+48 C* Five weeks after an agreement, you sit down with the two heads. Three lines have been kept. The line about ringing within two days has been broken by both. What is the wisest step?
+A Take the whole agreement to the Pastor as broken, and ask him to correct both heads for it
+B Write a second and stricter page with more lines, and have both of them sign it the same day
+C Thank them for what has held, ask why that line fails, and change it to something they can do
+D Pass over it in silence, since three good lines are enough and the matter might start again
+
+@group: Handout 16
+@scenarios: 2
+@take: 5
+
+49 C How does the handout say that words such as "divisive" and "rebellious" are to be used?
+A As names for a kind of person, which a leader learns to recognise in time
+B As names for an evil spirit, which has to be addressed before the person
+C As names for something a person is doing, which can be seen and described
+D As names for a record, which should be written down after a second offence
+
+50 C What made Clement's hurt a real one, although it did not excuse what he did?
+A His cell had been divided into three, and nobody had asked his opinion
+B His gifts for the roof had been used, and nobody had given him a receipt
+C An empty seat on the board was filled, and nobody told him anything
+D His name had been read in the members' meeting, and then struck out
+
+51 A In the Rebellion or Disagreement Test, what should a leader do when the facts for one question are missing?
+A Write "not known yet", and come back to it after hearing the person
+B Leave that question out, and judge by the seven which are clear
+C Ask members of the unit what they believe, and write down the majority
+D Answer it from the person's past, since a pattern seldom changes much
+
+52 D What does the handout mean by gossip?
+A Telling something untrue about an absent person to somebody who will surely pass it on
+B Telling a leader something about an absent person before one has any written proof of it
+C Telling something hard about an absent person, even to the Pastor who has to deal with it
+D Telling something about an absent person to somebody who can neither help nor needs to know
+
+53 D What does the Greek word behind "mark them" in Romans 16:17 ask of the Church?
+A To write the names in a list for the leaders
+B To speak the names openly in the meeting
+C To set the persons outside without delay
+D To look attentively, as a watchman does
+
+54 B What can a leader learn from the fifth deed of Diotrephes in 3 John 1:10?
+A That a leader may put people out, once he has spoken with them three times
+B That a leader who puts people out on his own word is doing what he did
+C That people who oppose a leader will in the end go out of the Church alone
+D That travelling preachers should be received only when a leader knows them
+
+55 D What did Moses do on the morning after Korah's death, when the people accused him and a plague began?
+A He went to the tents of the elders to ask who had accused him
+B He withdrew from the camp until the people had humbled themselves
+C He called the tribes together and explained what Korah had done
+D He sent Aaron running with a censer to make atonement for them
+
+56 B Which of these belongs to the Pastor's hands and not to the leader who goes first?
+A Gathering facts and using the eight questions
+B Taking a person out of duty or off a platform
+C Comforting the members who were drawn in
+D Asking the person for two definite changes
+
+57 A True or false: Before a leader gives a second admonition, the Pastor is told, and he says who goes and what will follow.
+A True
+B False
+
+58 B True or false: When a worker asks openly and a little rudely where project money went, the leader should first deal with the manner and hear the question only after an apology.
+A True
+B False
+
+59 A* You lead the convention's welfare team. A member tells you quietly that "people are asking" why the food money ran out. The account hangs in the office. What is your best first answer?
+A "Have you asked the one who keeps it? Come, I'll walk there with you now."
+B "Who's asking? Give me their names, and I'll speak with each of them."
+C "That's how trouble starts in a Church. Please don't repeat it to anyone."
+D "I've wondered about that too. Let's keep our ears open and see what comes."
+
+60 A* You have five facts about a cell leader's closed group. One harsh sentence in it was written by somebody else, and the cell leader did not answer it. How do you put it on your page?
+A Record that another person wrote it, and that he did not answer
+B Record it among his own words, since the group is under his hand
+C Leave it out completely, since it could only make him look worse
+D Record it as what the whole group thinks, since nobody objected
+
+61 A* At a first admonition a cell leader says, "Nobody even told me that the seat was filled." It is true. He has also spread a false story about money. What do you say?
+A "That was wrong, and I'll tell the Pastor so. And the figure was on the board, and you knew it."
+B "That was wrong, and I'm so sorry. Let's forget what was written, for you've carried a great deal."
+C "I hear that, but it has nothing to do with this. Let's stay with the story which you spread."
+D "You may be right, but a mature leader wouldn't have needed telling. Let's speak about the money."
+
+62 B* A worker in your unit was in a side group which has now been closed. They come to you, ashamed, and ask whether they are in trouble. What serves them best?
+A Ask them for a list of who wrote what, so that the others can be visited before Sunday
+B Thank them for coming, ask what had worried them, and see that it gets an honest answer
+C Tell them that it is forgotten, and that it would be better never to speak of it again
+D Give them a rest from their duty for some weeks, until their loyalty has become clear
+
+63 A* In your zone a cell leader invites a guest minister to a monthly prayer night. The Pastor has never heard of it, and people say that they are being helped. What do you do first?
+A Ask him whether the Pastor knows, and send him to the Pastor before the next one
+B Attend one of the nights quietly, and write down what the guest teaches there
+C Tell his members to stay at home until the Pastor's office has given an answer
+D Let it continue while there is good fruit, and mention it in the yearly report
+
+64 B* The Pastor has relieved a cell leader, and you are sent for the keys, the register and the telephone group. What is the right way to do it?
+A Go with several leaders, so that he sees that the whole Church is agreed on it
+B Go soon and kindly, list what you receive, and have both of you sign for it
+C Remove him from the group first, and then ring him to explain why it was done
+D Wait until he offers them himself, so that he isn't shamed before his family
+
+@group: Handout 17
+@scenarios: 1
+@take: 5
+
+65 C What does Solomon do, after he has seen the thorns and the broken wall in Proverbs 24:30-34, that a leader should copy?
+A He sends for the owner and warns him of the coming poverty
+B He asks the neighbours how long the field has looked like this
+C He thinks it over carefully and takes a lesson from it for himself
+D He has the wall built again and then speaks with the owner
+
+66 B Why does the handout ask a leader not to call a worker lazy, even privately in the mind?
+A Once the word has been thought, the worker will sooner or later hear it from the leader's own assistants
+B Once the person has been given the name, the leader stops looking at what they really do
+C The Bible keeps such words for people outside the Church and never uses them of believers
+D A word like that may only be used by the Pastor, after two witnesses have been heard
+
+67 A To which people does Paul's sentence "if any would not work, neither should he eat" (2 Thessalonians 3:10) apply?
+A To those who are able to work and are not willing to
+B To those who have no work and live on the Church's help
+C To those who serve in the Church without being paid for it
+D To those who are too weak to work and too proud to say so
+
+68 D What does the verb in the elder brother's words, "these many years do I serve thee" (Luke 15:29), show about him?
+A He had been managing the whole estate since his brother went away
+B He had been serving at the feast when the younger son came home
+C He had been hoping that his father would soon make him a partner
+D He had been living in his father's house like a slave and not as a son
+
+69 B What does 1 Kings 1:6 tell us about how Adonijah had been brought up?
+A His father had promised him the throne and had then given it to Solomon
+B His father had never once displeased him by asking why he had done something
+C His father had sent him away from the palace after the death of his brother Absalom
+D His father had punished him so often that he no longer listened to anyone's correction
+
+70 D What marks Nehemiah's replies to the messages asking him to come down to the plain of Ono?
+A He gave a new reason each time so that they would see his patience
+B He gave no reply at all until the fifth message had come
+C He gave them a later day on which he would be free to meet them
+D He gave the same true reason each time and didn't add to it
+
+71 C According to the handout, what is the clearest difference between godly control and manipulation?
+A Godly control makes requests only; manipulation sets times, rules and limits
+B Godly control waits until all agree; manipulation decides before all have spoken
+C Godly control says openly what it wants and why; manipulation hides its aim
+D Godly control speaks gently at all times; manipulation is heard in a raised voice
+
+72 D In Nanfa's way of dealing with a small hurt, what does she do when the same thread has come off three times?
+A She goes to the person alone and tells them the fault, as in Matthew 18:15
+B She takes it as a sign that the person means it, and informs the Pastor at once
+C She cuts it again and forgives it, because love keeps no account of small things
+D She asks for the arrangement itself to be mended, such as the list for changes
+
+73 A True or false: When somebody says during a hard talk that they no longer want to live, the leader believes it, gets help at once and leaves the disputed question for another day.
+A True
+B False
+
+74 A True or false: A volunteer of many years who has nothing more to give should be thanked and released on a known day, and the handout finds a pattern for this in the service of the Levites.
+A True
+B False
+
+75 A* You lead the technical team for a convention. A young man has twice left the sound cases unlocked overnight. You've asked about his health, home, work and training, and you find no hindrance. What is the best next step?
+A Tell him what happened and what it cost, and give him one task for four weeks with a day to look at it
+B Tell him kindly that he's not right for this team, and give his place to somebody more careful
+C Give him all his duties back with a clear warning, and tell him that the next time will be the last one
+D Speak to the whole team about faithfulness with the Church's goods, so that he can hear it without shame
+
+76 C* A woman has read the lesson at every harvest thanksgiving for twelve years. The Pastor has agreed that a younger reader should do it this year. You coordinate the programme. What should you do?
+A Announce it at the workers' meeting with warm thanks to her, so that everybody can honour her together
+B Visit her to ask whether she would agree to it, and keep her on the programme if she is hurt by the idea
+C Visit her before anyone else hears, thank her for exact things, and tell her the decision, which stands
+D Print the new name in the programme, and go to see her afterwards if you hear that she has taken it badly
+
+77 D* You're planning a youth camp. A parent who has offered to pay for the bus says to you, "Of course, my son will be one of the group leaders." The son hasn't been chosen. What do you do?
+A Accept the bus, since the children need it, and explain about the son when the camp is over
+B Tell him firmly that he is trying to buy a place, and that the Church won't take his money
+C Ask the other group leaders whether they could take the son in, so that no one is offended
+D Thank him, promise nothing, and take the offer with its condition to the Pastor the same day
+
+78 D* In the planning meeting for a retreat, a respected member says, "God has told me that we must change the speaker." As coordinator, what should you answer?
+A "Thank you. If God has spoken, we have no right to discuss it, so I'll write to the speaker and cancel tonight."
+B "Please don't bring such things into a planning meeting. God speaks to us through the Pastor and not through members."
+C "Thank you. Let's pray now and vote on it together, and whatever the greater number feels will be our decision."
+D "Thank you. Please write it down and take it to the Pastor, so that it can be weighed. Until then the plan stands."
+
+79 B* A choir member was left off the list for a rehearsal. She's silent and cold for two weeks, and says that you despise her. You find that her name was simply forgotten when the list was typed. How do you answer her?
+A Tell her that she's too easily hurt, and that a grown Christian should be able to pass over a thing like this
+B Say sorry for the missing name, tell her how it happened, and correct the list without treating it as contempt
+C Say nothing about it, be extra kind to her for some weeks, and ask the others to be careful with what they say
+D Say sorry for having despised her, and offer her a solo at the next service so that she can see she's valued
+
+80 C* You tell the heads of your five units, "I've carried you all this year, and this is how you thank me?" They all come early the next day. Later it troubles you. What does the handout want you to see and do?
+A You were only honest about your feelings; explain to them why you were tired, and ask them to be more thoughtful
+B You spoke too sharply; say nothing more about it, and make sure that somebody else sends the messages next time
+C You moved them by guilt; tell them so, and next time say what is needed, by when, and that they may say no
+D You got the right result in the wrong tone; keep the same message, and send it in the morning when you're rested
+
+@group: Handout 18
+@scenarios: 2
+@take: 5
+
+81 D What does the Greek word behind "restore" in Galatians 6:1 mean, as it is used of James and John in their boat?
+A To wash something soiled so that no one can see what happened to it
+B To buy back something lost by paying the price which is owed on it
+C To return something borrowed to the owner who has a right to it
+D To mend something torn so that it can be used again for its purpose
+
+82 C Galatians 6:2 says that we bear one another's burdens and 6:5 that every man bears his own. How does the handout explain it?
+A We share the burdens of believers; those outside the Church must carry their own by themselves
+B We share a burden for a season; afterwards each person must learn to carry it alone
+C We share the crushing weight; each person carries their own pack, such as the apology
+D We share burdens in prayer; the practical side of things remains each person's own affair
+
+83 D Which statement agrees with the handout's table on what is given to somebody who has repented?
+A Forgiveness and the old place of service are given together, so that the person knows it is real
+B Forgiveness is given in stages, and a place of service returns when the team feels ready for it
+C Forgiveness is given at once, and a place of service as soon as the one who was hurt agrees to it
+D Forgiveness is given at once, and a place of service in stages by the Pastor's word, if at all
+
+84 D According to 2 Corinthians 7:10 as the handout explains it, how can godly sorrow be known from the sorrow of the world?
+A It weeps openly before the Church, and asks for prayer
+B It grieves in silence, and waits until others notice it
+C It feels the loss of the position, and works to regain it
+D It grieves over what was done, and goes to put it right
+
+85 A What is remarkable about the last thing that Paul writes about Mark in 2 Timothy 4:11?
+A The one who had once refused to take him now asks for him as useful in the work
+B The one who had once sent him home now explains why Mark had to leave at Perga
+C The one who had once quarrelled over him now tells Barnabas that he was right
+D The one who had once trained him now gives him charge of the whole Church at Colosse
+
+86 C Why was the workshop which Yakubu had lost left out of Terfa's written record?
+A It was not certain; Terfa had only heard it from others and wasn't able to prove it on paper
+B It was an excuse; putting it in writing would have weakened the case against Yakubu
+C It was Yakubu's own to tell; Terfa wrote only that he had spoken of it and needed help
+D It was of no importance; the Pastor had asked only for the dates and the words spoken
+
+87 D What should be done when a sentence in a record turns out to be wrong?
+A Take out the page, write it again correctly, and destroy the old one at once
+B Leave it as it stands, and tell the Pastor about the mistake when he next asks
+C Cover the wrong words so that nobody can read them, and write over the place
+D Draw one line through it, write the right one beside it, then sign and date it
+
+88 A What does the handout point out about the order of thoughts in Matthew 18?
+A Jesus speaks of little ones who must not be harmed before He speaks of a brother's trespass
+B Jesus speaks of telling the Church first, and only then of going to the brother alone
+C Jesus speaks of the brother's trespass first, and applies the same steps to little ones after it
+D Jesus speaks of forgiving seventy times seven before He gives any steps for correcting a brother
+
+89 A True or false: A person who was hurt should be asked what they need before the one who hurt them returns to service, and may refuse to serve beside them.
+A True
+B False
+
+90 B True or false: Because 1 Timothy 5:19 asks for two or three witnesses, a leader should wait for a second witness before reporting that a child may have been harmed.
+A True
+B False
+
+91 A* You lead the youth work. After practice a boy of thirteen begins to tell you that an adult helper has been touching him. What do you do?
+A Thank him, tell him he has done no wrong and that you can't keep it secret, and go at once to the safeguarding lead
+B Thank him, promise him that it will stay between the two of you, and ask the Pastor for advice in a general way
+C Ask him carefully for the place, the days and the details, so that you can bring the Pastor a complete report
+D Ring the helper the same evening and hear his side, because Matthew 18:15 tells us to go to a brother alone first
+
+92 C* An usher who was rested for shouting at people is to serve again from next Sunday, as the Pastor has decided. You head the ushers. What should you tell the team?
+A That he has repented of his shouting, what he said in his apology, and that they should now forgive him
+B Nothing beforehand, so that there's no talk, and that they'll see for themselves on Sunday who is at the gate
+C That he'll serve at the gate from Sunday, in the words the Pastor gave, and that they should greet him as usual
+D That he is on trial for some weeks, and that each of them should report to you whatever they notice in him
+
+93 A* You coordinate a borehole project. On Friday evening the treasurer of the project tells you that part of the Church's money for it is missing. What is right?
+A Tell the Pastor himself the same day, with what you know and what you've only been told
+B Put it into your monthly report, so that the Pastor can see it beside the other figures
+C Call the committee together on Sunday, and ask whether anyone knows where the money is
+D Give the treasurer two weeks to find it, so that no good name is damaged without need
+
+94 A* A worker who was corrected and rested asks you, as head, "When will I get my position back?" You don't know what the Pastor has in mind. What do you answer?
+A "I don't know, and it's the Pastor who decides. You're ours meanwhile, and I'll greet you every Sunday."
+B "Very soon, I think. Keep your head down and be patient, and I'll put in a good word for you with the Pastor."
+C "Anyone who asks that question hasn't repented yet. We'll talk about it when you've stopped asking for it."
+D "As soon as the others in the team have forgiven you. Go and speak with each of them, and then come to me."
+
+95 B* You must write a record about a cell leader who has refused an instruction twice. Which of these belongs on the page?
+A "Since June she has been proud and bitter, and it's plain to all of us that she wants my place."
+B "On 4 June I asked her for the register. She said, 'I answer to God alone.' I heard it myself."
+C "Many of the members have told me that she's difficult, and the other leaders feel it as well."
+D "She won't submit, which is probably because of the trouble that she is having in her marriage."
+
+96 C* Months after a bitter quarrel, a former leader who left your zone sends a message: "My son is in hospital." There is no apology in it. What is the best response?
+A Visit the son, and use the hour to settle what was left open
+B Answer kindly that you'll come when the quarrel has been settled
+C Pray for the son, arrange a visit, and don't bring up the quarrel
+D Share the message with the leaders as a sign that he's softening

@@ -17,7 +17,7 @@ const srv = await start(0);
 const P = () => get('SELECT * FROM programs WHERE title=?', CHL_TITLE), mods = () => all('SELECT * FROM modules WHERE program_id=? ORDER BY pos', P().id);
 
 test('the handouts read well, and the bank draws what its settings say', () => {
-  assert.deepEqual(CHL_COURSES.map(c => c.handouts.length), [7, 7, 7, 7, 6, 8]); assert.deepEqual(SML_COURSES.map(c => c.handouts.length), [6]);
+  assert.deepEqual(CHL_COURSES.map(c => c.handouts.length), [7, 7, 7, 7, 6, 8]); assert.deepEqual(SML_COURSES.map(c => c.handouts.length), [6, 6, 6]);
   for (const c of [...CHL_COURSES, ...SML_COURSES]) {
     for (const h of c.handouts) { assert.equal(h.checkpoints.length, 3, h.title); assert.ok(h.reflect_q.length > 40, h.title); assert.doesNotMatch(h.body, /course forum|## Forum|@checkpoint|<[a-z]+|\u2014/, h.title); assert.ok(h.checkpoints.every(k => k.after >= 1 && k.after <= sectionsOf(h.body).length), h.title); }
     assert.deepEqual(cleanExam(c.quiz), c.quiz); assert.ok(!c.quiz.some(q => /\*/.test(q.q + q.options.join(''))));
@@ -60,7 +60,11 @@ test('the Diploma in Strategic Ministry Leadership grows from four courses to ni
   for (const x of m.slice(0, 4)) { for (const h of all('SELECT id FROM handouts WHERE module_id=?', x.id)) run('DELETE FROM checkpoints WHERE handout_id=?', h.id); run('DELETE FROM handouts WHERE module_id=?', x.id); run("UPDATE modules SET notes=?,quiz='',assignments='',reflect_prompt='',exam_src='' WHERE id=?", '## Sessions\n' + SML_GROW.was[x.title.slice(0, 7)], x.id); }
   run('UPDATE programs SET duration=?,about=?,outcomes=? WHERE id=?', SML_GROW.duration[0], SML_GROW.swap.map(x => x[0]).join('\n'), SML_GROW.last, p.id);
   run("DELETE FROM settings WHERE key LIKE 'sml_%'");
-  assert.equal(smlAddCourses(), SML_COURSES.length); ok(); assert.equal(sp().admission, p.admission); assert.match(sm()[1].notes, /The Fear of God With Ministry Money/);
+  assert.equal(smlAddCourses(), SML_COURSES.length); ok(); assert.equal(sp().admission, p.admission); assert.match(sm()[3].notes, /Vision Made Plain/);
   assert.equal(smlAddCourses(), 0);
+  // on a school already on the nine-course plan, a new course takes the place of its new outline
+  const two = sm()[1]; for (const h of all('SELECT id FROM handouts WHERE module_id=?', two.id)) run('DELETE FROM checkpoints WHERE handout_id=?', h.id); run('DELETE FROM handouts WHERE module_id=?', two.id);
+  run("UPDATE modules SET notes='## Sessions\n1. The Fear of God With Ministry Money\n2. Building and Defending a Budget',quiz='',assignments='',reflect_prompt='',exam_src='' WHERE id=?", two.id); run("DELETE FROM settings WHERE key='sml_course_CHL 222'");
+  assert.equal(smlAddCourses(), 1); ok();
 });
 test('shutdown', () => { srv.close(); setTimeout(() => process.exit(0), 100); });

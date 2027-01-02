@@ -1,0 +1,580 @@
+# CHL 222 quiz bank, from the Google Doc "CWA CHL 222 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 7
+@scenarios: 2
+@take: 5
+
+1 C How does the handout explain the fear of God when Church money is in a leader's hand?
+A Dread of an audit which keeps a leader careful every month
+B Worry about one's good name which makes the papers complete
+C Reverence before God which makes the heart hate what He hates
+D Terror of sudden judgement which keeps the hand from taking
+
+2 C What is remarkable about the second man whom Paul sent with the gift in 2 Corinthians 8:18-19?
+A He had been trained by Paul to keep written accounts
+B He had been sent from Jerusalem to receive the money
+C He had been chosen by the Churches which were giving
+D He had been the largest giver among the Churches there
+
+3 C What does the Greek word behind "Providing" in 2 Corinthians 8:21 tell us about Paul?
+A He answered a charge already made in Corinth, and then showed his accounts
+B He supplied from his own purse what the Churches had failed to send
+C He thought beforehand about what could be said, and arranged things openly
+D He gave each of the three companions a written share of the whole offering
+
+4 A Where exactly did the sin of Ananias and Sapphira lie?
+A They brought a part of the price and let it be taken for the whole
+B They kept a field which the apostles had asked them for
+C They sold land which belonged to the whole congregation
+D They gave less than the other landowners had been giving
+
+5 B What does the handout want a leader to notice in Joshua 7:10, where the LORD says, "Get thee up"?
+A When a battle has been lost, a leader should attack again before people lose heart
+B When something is wrong in the camp, prayer must be followed by orderly action
+C When a leader is grieving, the elders should take his place until he is strong again
+D When God is angry, prayer has no more use until all the guilty have been punished
+
+6 D Which pair shows the difference between transparency and accountability as the handout uses the words?
+A Everybody may see everything; I answer to God alone for what I did with the money
+B The members see all the figures; the Pastor sees them only when something is wrong
+C My heart is clean before God; my papers are complete whenever an auditor is coming
+D Those with a right to see can see; I answer to a named person at a named time
+
+7 C Which of the four slopes describes a worker who keeps paying for things from their own pocket and tells nobody?
+A Hardship, because the worker has too little money left for the home
+B Habit, because nobody in the department has ever asked about it
+C Heroics, because the true cost stays hidden and resentment can grow
+D Haste, because the worker had no time to fetch an advance first
+
+8 D What is said about a person who took Church money and has truly repented?
+A They can be restored to the same work once the whole sum has been repaid
+B They can be forgiven by God, but should not serve in the Church any more
+C They can handle money again after a year, if two others are always present
+D They can be restored to fellowship and serve elsewhere, but never handle money again
+
+9 A True or false: In the handout, a thing that is clean before the Lord may still need to be done in another way, because honest people who saw it would be troubled.
+A True
+B False
+
+10 B True or false: If a leader finds a Church gift which was forgotten for four days, the receipt should carry the day on which it was given and say nothing of the delay.
+A True
+B False
+
+11 D* You coordinate a youth camp. At a helpers' meeting your registrar says proudly that all the fees are safe in the registrar's own account, and shows that nothing is missing. What do you do first?
+A Leave the sum where it is until the camp is over, and ask the registrar for a weekly written balance
+B Thank the registrar before the whole team, and ask two other helpers to check the account every Friday
+C Relieve the registrar of the work at once, and explain to the helpers how serious the matter has become
+D Have the whole sum moved to the Church account today, and go with the registrar to the finance office
+
+12 D* You lead the harvest thanksgiving. Two of you count the food-ticket money and find 86 where the sheet says 106. One helper whispers a name to you. What is your next step?
+A Call the person who was named into a quiet room, and ask for a full explanation today
+B Put in the missing 20 yourself for now, and watch that helper closely at the next event
+C Ask each of the other helpers what they have noticed, and go to the Pastor after Sunday
+D Write down what you counted and when, leave all as it is, and tell the Pastor today
+
+13 B* One of your most faithful workers receives the money at your project's table. You know that their work has stopped and that there is little food at home. Nothing is missing. What is wise?
+A Say nothing to them about it, and quietly check the table yourself after each of the sessions
+B Offer them privately another task for now, and help the home through the Church's proper way
+C Allow them a small loan from the table, written down clearly and returned by the month's end
+D Explain to the team why they are being moved, so that nobody thinks they have done wrong
+
+14 A* Your Pastor telephones you: "Take 15 from the camp money for the family whose house burned down." The parents paid that money for the camp. What do you say?
+A "They must be helped today. May I ring the finance officer, so that it comes from welfare?"
+B "I can't do that, sir. The camp money is not yours, and the parents would be very angry."
+C "Yes, sir, at once. I'll take it out now, and we can explain it to the parents afterwards."
+D "Yes, sir. I'll lend it from my own pocket, and nobody else needs to hear about it at all."
+
+15 C* You are a zonal leader. One cell Pastor's offering always comes days late, and always as a round figure. Another leader says, "We all know what that means." How do you begin?
+A Report the cell Pastor for theft at once, since late and round figures are proof enough of it
+B Ask the members of that cell, one after another, how much each of them has given in recent weeks
+C Visit the cell, and ask the cell Pastor privately how the offering is handled from basket to table
+D Send a general message to all the cells, warning that somebody has been careless with offerings
+
+16 C* Six weeks before a marriage seminar nobody in your team has done anything wrong with money. When and how do you open the subject with the helpers?
+A Later, as soon as something has gone wrong, so that they can see why the rules are needed
+B Now, in a written warning to each helper, with the punishments for every kind of misuse
+C Now, in ten minutes, with a Scripture, a small story of your own, and three plain rules
+D Later, at the closing review, so that nobody feels suspected while the work is going on
+
+@group: Handout 8
+@scenarios: 1
+@take: 5
+
+17 D What does the handout draw from the last verse of Proverbs 27:23-27 for a Church budget?
+A A good plan provides for the leaders first, and for the servants afterwards
+B A good plan keeps the largest part of the income aside for the coming year
+C A good plan spends most on the field, because land keeps its value longest
+D A good plan provides for the whole household, down to the youngest servant
+
+18 D What does the limit "unto an hundred talents" in Ezra 7:22 show about an approved line?
+A It says how much one must spend before the year ends
+B It says how little one should ask for in the next year
+C It says how much may be carried about by the leader
+D It says how far one may go, and need not be used up
+
+19 D What is the right order of the five stations from people to price?
+A Price, how many, why, what they need, people
+B What they need, price, people, why, how many
+C Why, price, how many, people, what they need
+D People, what they need, how many, price, why
+
+20 A What was Timi's base count for the year?
+A 312 visits, which is six a week for 52 weeks
+B 420 visits, which is 35 a month for the year
+C 126 compounds, each one visited twice a year
+D 74 families, each one visited every quarter
+
+21 B Why would a twelfth of 420 set aside each month have failed Timi?
+A By the end of month 2 he needed 70 and would have had 47
+B By the end of month 2 he needed 100 and would have had 70
+C By the end of the year he would have been 60 short of his total
+D By the end of month 5 he would have spent the whole year's margin
+
+22 B How did Timi keep the return visits after the Open Saturday from being counted twice?
+A He added them to the 312 visits and raised the bus fare a little
+B He gave them their own line, outside the 312, ending with month 3
+C He wrote them in the yearly budget and also in the project account
+D He left them out of his budget and told the visitors to pay for them
+
+23 C What makes a note beside a figure strong?
+A It says how long the leader has prayed and how certain they are that God has spoken
+B It says how important the department is and how faithfully its workers have served
+C It says what the amount is made of, who gave the price and what it means for people
+D It says what other Churches of the same size are giving to the same department
+
+24 C Why should something that is given free still be written in the budget?
+A It makes the total larger, so that a cut will do less harm to the work
+B It lets the giver ask for the money back if the project ends with a surplus
+C It shows the true cost, thanks the giver, and warns next year's leader
+D It proves to the board that the department deserves a larger share next year
+
+25 A True or false: A cost that comes back every month should be carried by income that comes back, and not by a gift which came once.
+A True
+B False
+
+26 B True or false: To defend a budget, as the handout teaches it, is to keep its weak places out of sight until someone finds them.
+A True
+B False
+
+27 D* You are head of the youth department. Last year 90 came to camp; you are believing for 150. A larger hall must be booked now. How do you write the budget?
+A Build it on 150, since a smaller number on paper would weaken the faith of the young people
+B Build it on 120, halfway between the two, and tell nobody how you arrived at that number
+C Build it on 150, and ask the finance office to hold back enough for the empty places in the hall
+D Build it on 90, tell the Pastor of your hope for more, and write down what you would do if more came
+
+28 D* In the budget meeting a member of the finance team asks what the printing cost last year. You have a number in your head, but you are not sure of it. What do you say?
+A "It was about 40, I think. Please put 40 down, and we can always correct it afterwards."
+B "It was more or less what we ask for now, so I don't think that the difference matters."
+C "I'd have to ask my assistant, who keeps those papers. Perhaps we could go on to the next line."
+D "I have a figure in mind, but I don't trust it. I'll check and send it to you tomorrow."
+
+29 A* The finance officer asks you, as head of a department, "And if we can give you only half?" Which answer shows that you have prepared?
+A "Then these two lines stay whole, this one is done once a year, and the training waits."
+B "Then we would take half off every one of the lines, so that no part of the work feels left out."
+C "Then the newcomers will go to other Churches, and the Lord will surely ask us why."
+D "Then it can't be done at all, and I'd rather we left the whole department for this year."
+
+30 B* Your department asked for 480 and received 420. Your team is waiting to hear. What do you tell them?
+A What was refused, who spoke against it, and that you did everything you could to prevent it
+B What was given, what now changes because of it, and that concerns go through you to the Pastor
+C That all is well, and then you mention each of the cuts as it comes up during the year
+D That the figure is not final, and that they should speak to the board members they know
+
+31 D* You coordinate eight cells and gather their budgets. One cell Pastor writes that the cell needs nothing. You know that the rent and the tea are paid from that home. What do you do?
+A Accept the page as it is, for the cell Pastor has chosen this sacrifice freely before the Lord
+B Write an amount for the cell yourself, and tell the cell Pastor only after it has been approved
+C Read the page to the other seven, so that they may learn from it to ask for less than they do
+D Visit, honour what was given, count the true cost together, and have it paid or recorded as a gift
+
+32 C* The night before the board meets you find that you left the children's care, 40, out of a seminar budget which your Pastor has already praised. What now?
+A Take it out of the margin when the time comes, since margins are meant for this
+B Add it to the food line tonight, and explain it when the account is made later
+C Tell the Pastor at once that it was your mistake, and offer him a corrected page
+D Wait for the board's decision, and ask for the 40 in writing some weeks later
+
+@group: Handout 9
+@scenarios: 2
+@take: 5
+
+33 D What did Ezra do at the river Ahava after the fast, before the journey to Jerusalem began?
+A He sent the silver and gold ahead with a band of the king's own horsemen
+B He divided the silver and gold equally among all the families in the camp
+C He sealed the silver and gold, and told the people not to ask about them
+D He weighed the silver and gold into the hands of twelve chosen priests
+
+34 B By the twenty-third year of King Jehoash the house of the LORD had still not been repaired. How did the king answer this?
+A He dismissed Jehoiada, and appointed younger priests over the repairs
+B He asked why, accused nobody, and changed the way the money travelled
+C He told the people to give much more, since the chest had stayed empty
+D He charged the priests with theft, and made them pay back what was lost
+
+35 A Nobody reckoned with the faithful overseers in 2 Kings 12:15 and 22:7. What does the handout say about these verses?
+A Others honoured tried men, after the money had been counted by two offices
+B Faithful men may refuse an account, since God alone has seen what they spent
+C Overseers were too busy with building, so the accounts were written years later
+D The money was too little to be counted, and so nobody thought of reckoning it
+
+36 B In what order do the five papers of a payment come?
+A Order or advance, receipt or voucher, request, approval, account
+B Request, approval, order or advance, receipt or voucher, account
+C Request, order or advance, approval, account, receipt or voucher
+D Approval, request, receipt or voucher, order or advance, account
+
+37 D Which two pairs of acts should never be joined in one hand, even where a Church has few people?
+A Asking and writing down, and buying and paying
+B Seeing and asking, and receiving and writing down
+C Counting and receiving, and approving and telling
+D Asking and approving, and spending and checking
+
+38 C A Church keeps a petty cash float of 20. The slips in the tin come to 13. What should the cash in the tin come to on that afternoon?
+A 20, since the float must always be complete in cash
+B 13, since cash and slips must be equal to each other
+C 7, since cash and slips together must equal the float
+D 33, since the slips are added on top of the full float
+
+39 C Why did Ebun not sign Efosa's receipt for a cable at 12, although he had really paid out 12?
+A The cable was bought on a Saturday, when no purchase may be paid for
+B The cable had cost 12, but nobody had given him leave to buy it then
+C The cable had cost 10, so the paper said something which wasn't true
+D The cable was the wrong kind, so the shop ought to have taken it back
+
+40 B What belongs in the one-page monthly report to the Pastor, beside the figures?
+A The names of those in need, and what each was given
+B What was done, what went wrong, and one thing asked for
+C Every slip of the month, pinned in order of its date
+D A promise of better figures, and a word about giving
+
+41 A True or false: In this course a screenshot of a transfer isn't accepted as a receipt, because it doesn't show that the money reached the Church's account.
+A True
+B False
+
+42 A True or false: When an emergency forces a quick payment, the yes is asked for by telephone first, and the written approval is added as soon as possible.
+A True
+B False
+
+43 D* You lead the youth work. A driver brings forty benches for the camp, says the delivery paper is in order, and holds out a pen. You count thirty-six. What do you do?
+A Sign for forty, and ask the driver to bring the other four before Friday
+B Refuse all the benches, and ring another firm while the driver is waiting
+C Sign for forty, and tell the finance office about the four by word of mouth
+D Write "thirty-six received", sign for that, and let the driver sign too
+
+44 A* You coordinate a harvest thanksgiving. Your cook must buy vegetables in a market where no seller gives receipts, and she doesn't write. She has an advance. What do you arrange?
+A A witness goes along and writes a slip at each stall, and she puts her mark on it
+B She buys alone as always, and you write up the slips from memory in the evening
+C She asks one shop with a receipt book to put the whole market sum on a single bill
+D She buys from her own purse, and is given a round sum once the harvest is over
+
+45 B* You lead seven cells. After registration for your camp, the two receivers have receipts for 173 and count 175 in cash, twice. They look to you. What do you tell them?
+A Put the 2 aside for the cooks, for it can't belong to anybody any more
+B Write on the slip "2 more than the receipts", and hand it all over today
+C Write one more receipt for 2, so that the slip and the cash will agree
+D Keep the envelope at home tonight, and count once more in the morning
+
+46 A* You introduce a voucher book to all your units. Your oldest and most faithful buyer lays down the keys and says, "After twenty-two years you don't trust me." What is the best way to go on?
+A Thank them with real details, show your own slips, and ask them to be first after you
+B Free them from the book for their long service, and ask only the younger ones to use it
+C Say it's only a formality from the office, and promise it will soon be forgotten again
+D Take the keys at once, and tell the units that those who refuse have something to hide
+
+47 D* Your painter has waited two weeks for payment. The request is with the finance office, and the camp fees are lying there counted. A helper says, "Pay from the fees and put it back later." What do you do?
+A Use the camp fees this once, and write a slip so the money can be put back later
+B Pay the painter from your own purse, and say nothing about it to the finance desk
+C Ask the Pastor between two services to sign it, before the officer can see the paper
+D Go to the finance desk yourself, learn the date of payment, and tell the painter
+
+48 A* At eleven at night a message comes from your Pastor's number: send money at once to a new account, and tell nobody. You are the head of a department with fees to hand in. What do you do?
+A Send nothing, and ring the Pastor at once on the number you've always had
+B Send half at once, and ask in the message what the money is for
+C Send it at once, for a word from the Pastor must never be delayed
+D Send nothing, and ask the other heads if they had such a message
+
+@group: Handout 10
+@scenarios: 2
+@take: 5
+
+49 A Why did the Lord have the broken pieces gathered up in John 6:12, although He could have made more bread?
+A What the Father has given is honoured, and nothing of it is to be lost
+B The disciples were to sell what was left, and pay back what the meal had cost
+C The crowd had complained that the portions were too small for so many people
+D The bread was to last for the next day, since there wouldn't be another miracle
+
+50 C What is the parable of the talents in Matthew 25:14-30 first of all about?
+A Our natural abilities, and the ways in which we may discover them
+B Money lenders in Israel, and the interest which they were allowed
+C Christ's return, and servants who live with His goods until He comes
+D The offering of a Church, and how it is shared among its departments
+
+51 B What was unfaithful about the servant who gave his one talent back whole?
+A He had lent it to a friend, who had never returned it
+B He had buried it out of fear, and it had served nobody
+C He had spent a part of it, and kept quiet about the rest
+D He had traded with it, and lost all that he had gained
+
+52 A Which store in the Five Stores holds the trust of neighbours and what people know how to do?
+A The Name, which is noticed last and is hardest to fill again
+B The Clock, which is filled each week by the willing workers
+C The Shelf, which has one keeper, one place and a service date
+D The Roof, which is shared by all through a single calendar
+
+53 C How many hours does a meeting of twelve people take out of their lives if it lasts two hours?
+A Two, since all of the twelve sat there at one time
+B Twelve, since half of the time would be lost anyway
+C Twenty-four, since each of the twelve has given two
+D Fourteen, since the leader's own two are added to it
+
+54 A What went wrong with the chamber in Nehemiah 13:4-9?
+A A priest gave a relative a room set apart for the offerings
+B A priest sold the vessels so as to pay the singers their due
+C A scribe lost the key, so that the offerings were spoiled
+D A governor kept the tithes of the corn for his own table
+
+55 D Three chairs are offered: 300 that last 3 years, 380 that last 5 years, 480 that last 6 years. Which costs least for each year of use?
+A The one at 300, at 60 for each year
+B The one at 480, at 70 for each year
+C The one at 300, at 75 for each year
+D The one at 380, at 76 for each year
+
+56 C What did Jummai settle with the cooks before the day of the meal?
+A They would take home the raw food left, and share out the cooked plates among the guests
+B They would be paid in rice for the day, and eat nothing until the last guest had gone
+C They would eat their own plates sitting down, and the raw food left would go to the store
+D They would sell whatever was left at the gate, and bring the money to the finance office
+
+57 B True or false: A conflict of interest is already a sin, and so a leader with a relative in business should never tell the committee about it.
+A True
+B False
+
+58 A True or false: If a shop gives a discount for the Church, it should stand on the bill as full price, discount and amount to be paid.
+A True
+B False
+
+59 B* You coordinate a marriage seminar. The cheapest of three caterers is your own sister-in-law, and the committee is about to choose. What do you do?
+A Keep silent until they have chosen, and mention afterwards that she happens to be family
+B Say aloud that she's family, answer questions of fact, and leave the room while they decide
+C Ask her to withdraw her offer, and tell the committee that she has no time on that day
+D Stay and speak for her offer, since hers is the cheapest and everybody knows you're honest
+
+60 B* You lead four youth units. A faithful worker asks you on Wednesday for sixty Church chairs for a family wedding. You hold the key to the store. What is the right answer?
+A Lend them the chairs yourself this once, and ask them not to speak about it at all
+B Go with them to the office, and ask under the one rule which holds for everybody
+C Refuse them at once, for a member may never be lent anything that the Church owns
+D Lend them the chairs, and let them give you something for the use of the youth units
+
+61 B* Your Hours Sheet shows that one sound helper has given fifteen hours a week for three weeks, and a new member nothing. What do you do first?
+A Praise the helper before the whole team, and wait for the new member to come forward
+B Free the helper from an evening with thanks, and ask the new member what they can do
+C Ask the helper for one more month, since a new member would only slow down the work
+D Divide all the hours equally from Sunday on, and announce it to the team by message
+
+62 A* Somebody in the queue after the service says that a leader's in-law is "eating" the project's money. You have three written offers and the reason for the choice. What is the best response?
+A Lay the papers before those who are repeating it, and let them read for themselves
+B Ask the Pastor to preach on gossip next Sunday, and name the people who began it
+C Cancel the order at once, and take another supplier so that the talk may die down
+D Tell the leader to answer it in front of the queue, since the in-law is their family
+
+63 D* You discover that a leader under you has recommended a printer for two years without saying that it's a family firm. The prices seem fair. What do you do?
+A Say nothing for now, because the prices were fair and nobody has complained
+B Tell the other leaders first, so that they can watch the printing from now on
+C Settle it between the two of you, if they promise to change the printer soon
+D Speak with them in private, and go to the Pastor with them on the same day
+
+64 C* Your team wants two new loudspeakers because the last rows can't hear. What do you ask them before you look for prices?
+A Which make the neighbouring Church has bought, and whether we could get something still bigger
+B How much is left in the line for this year, and whether it could all be spent before it closes
+C What must be possible afterwards, and whether the Church already has something that would do it
+D Who among us has a friend in the trade, and whether we could have them here before Sunday
+
+@group: Handout 11
+@scenarios: 1
+@take: 5
+
+65 C What did the congregation do directly after Moses had made the need for the tabernacle known in Exodus 35?
+A They stood in line by tribes and named the gifts they would bring
+B They asked Aaron to collect the gold from every family
+C They went back to their tents before they brought anything
+D They waited with Moses until the offering was complete
+
+66 B Why does the handout set the gold for the calf beside the gold for the tabernacle?
+A To show that gold should never be asked for in the house of God
+B To show that a large amount doesn't prove that an offering is right
+C To show that the people of Israel gave only when they were afraid
+D To show that a leader must collect quickly while the feelings are warm
+
+67 A Nanfa had scolded nobody about the cloth. What was it that put pressure on the singers?
+A An open list in the group, where everybody could see who had not yet paid
+B A rule from the Pastor that all singers must be dressed alike
+C A letter to the parents in which the full cost had been named
+D A prayer meeting at which each of the singers was called by name
+
+68 A In 2 Corinthians 9:5 Paul sent brothers ahead to Corinth. What does the handout draw from this?
+A People should have time to get ready, so that a gift can be a blessing
+B People should be visited at home first, so that no family at all is left out
+C People should be counted first, so that each one pays the same
+D People should be surprised, so that they have no time to worry
+
+69 A Which two questions does the handout put to every sentence of an appeal?
+A Is it true, and does it leave them free?
+B Is it short, and does it move the hearers?
+C Is it new, and does it name a clear sum?
+D Is it polite, and will it bring in enough?
+
+70 B How should the finance office deal with a pledge that has not been paid when the date has passed?
+A Read the name out once only, and then pray for the family in the service
+B Send one private and gentle reminder, and after that release it with a blessing
+C Ask the cell leader to visit every week, until the family has paid the whole of it
+D Count it as money received, and then order the materials on the strength of it
+
+71 A What does the handout say about David naming the sum of his own gift in 1 Chronicles 29?
+A He spoke as a king handing over treasure; we say that we gave, not how much
+B He set the rule for every leader; we name our sum before we ask the people
+C He was proud in his old age; we should leave that chapter out of our teaching
+D He meant it as a loan to Solomon; we give only what the Church will pay back
+
+72 D Why does the appeal sheet for the roof say that nobody should give money to Dooshima?
+A She had once lost a gift, so the board no longer trusted her with any
+B She works as a teacher, so she has no time to count on a Sunday morning
+C She is not on the board, so the law doesn't allow her to speak of money
+D She leads the appeal, so two others receive the money and write the receipts
+
+73 A True or false: A Pastor who openly calls the people to give sacrificially, and leaves each one to settle it with God, is not manipulating them.
+A True
+B False
+
+74 A True or false: If more comes in than was needed, and the sheet said nothing about it, the surplus waits until the Pastor and the board have decided.
+A True
+B False
+
+75 C* A head of department under you has opened a collection for a farewell gift, with a fixed sum for each worker. The Pastor knows nothing of it. What do you do first?
+A Let it run to the end, and tell the Pastor afterwards how much the workers gave
+B Lower the fixed sum, and ask the head to keep the list out of everybody's sight
+C Have it paused the same day, and take the matter to the Pastor for his decision
+D Write to all the workers yourself, and name the head who started it without leave
+
+76 C* A travelling fundraiser offers your project the whole sum in one Sunday for a third of it. The need is urgent and your team is for it. What do you tell them?
+A We could accept it this once, if he lowers his share and stays for the whole month
+B We could accept it if he speaks only to visitors, and leaves our own members alone
+C We don't pay a share of what God's people give, or promise what God hasn't said
+D We don't need him, since one of us can call out the amounts just as well as he can
+
+77 B* A couple offers to pay for your whole camp if their son may lead the youth choir. Your helpers are already rejoicing. How do you answer?
+A Thank them, take the money now, and promise to speak for their son after the camp
+B Thank them, leave the money with them, and take them and their wish to the Pastor
+C Thank them, take half of the money, and give the son a smaller place in the choir
+D Refuse them, tell the parents of the camp why, and warn other departments about them
+
+78 C* On the third Sunday of your appeal the finance officer tells you that the full sum has already come in. People are still holding envelopes. What is right?
+A Say nothing until Monday, so that no one who has come prepared is disappointed
+B Name a second need straight away, because the people are ready to give this morning
+C Tell the Pastor at once, so that the people hear today that there is enough for the work
+D Say that it is nearly enough, so that there is something in hand for a later project
+
+79 A* You take over a department whose bus fund was never accounted for. People look at the floor when you mention money. Where do you begin?
+A Ask the Pastor for leave to find out what came in, what went out and what is left
+B Hold a larger appeal soon, so that a new success can make people forget the old one
+C Announce from the platform which of the former leaders had charge of the bus money
+D Use what is left of the fund for loudspeakers, so that people can see some result
+
+80 B* One of your helpers tells the congregation that those who love this house will know what to give. You are sitting in the second row. What do you do?
+A Stand up at once, and correct the sentence so that nobody goes home under pressure
+B Speak with the helper alone the same day, and agree on better words for next Sunday
+C Let it pass, because the helper meant well and the need of the children is a real one
+D Ask another helper to speak next Sunday, and leave the first one to work out the reason
+
+@group: Handout 12
+@scenarios: 2
+@take: 5
+
+81 D At the end of week 12 the telephone said 1,540 and Kalu's sheet said 1,095. What explains the difference?
+A 445 had been paid and was never written down
+B 445 had been given back to the finance office
+C 445 had been lost when the price of meat went up
+D 445 had already been promised, and was not yet paid
+
+82 C How is the figure under Left worked out on the tracking sheet?
+A Approved, less what is paid, and with the margin added
+B Paid, less what is promised, less the last month's bills
+C Approved, less what is paid, and less what is promised
+D Promised, less what is paid, and with any gifts added
+
+83 B Which question does the Look Ahead add to the question of what is left?
+A What did we pay for the same things last year?
+B What will we still need before the work is done?
+C Who was it that gave the money for this project?
+D How much have the other departments received?
+
+84 B What does the handout say first about the steward in Luke 16:1-8?
+A He had been accused falsely, and his master had to restore him
+B He saw that the day of account was coming, and he acted on it at once
+C He was praised for lowering the debts, which was a just thing to do
+D He had kept such careful books that his master trusted him again
+
+85 D Why can a line that is under its budget be a bad sign?
+A The finance office may have to return the money to the givers
+B The amount may be so little that nobody can write a report on it
+C The leader may have had to work harder than the other leaders did
+D The work for which the money was given may not have been done
+
+86 A What happened to the 54 that was not spent on the Open Gate Weekend?
+A It went back, with one line asking the board to think of Follow-Up
+B It was spent on shirts, with the name of the weekend printed on them
+C It was kept for a clinic, which Ebun hoped to hold the following year
+D It was added to the envelope of 15, and saved for the next open meal
+
+87 A Terfa's signature was missing on the voucher for the chairs. How was this put right?
+A He wrote that it had not been signed on the day, and he added today's date
+B He signed it with the date of the Saturday, since he had been there himself
+C Mrs. Inyang signed in his place, and told the accountant about it afterwards
+D The voucher was taken out, and a new one was written for the chairs
+
+88 B What does the handout teach about the judgement seat of Christ and the believer?
+A The believer's salvation stays open until every account has been examined
+B The believer's work is tried there, but salvation was settled at the cross
+C The believer's mistakes are read out there, so that others learn from them
+D The believer who kept good records doesn't have to stand there with others
+
+89 A True or false: When a payment has been approved by telephone on a Saturday and the paper is written on Monday, the paper should bear Monday's date.
+A True
+B False
+
+90 B True or false: A leader who has overspent should quietly pay the difference from their own pocket, because then the account of the Church is correct.
+A True
+B False
+
+91 D* In week 10 your transport line shows 60 left, but the units tell you that they still need 85. Your margin holds 40. What do you do?
+A Wait until the line is empty, since the prices may still come down before the last week
+B Let the units spend as they need, and ask for the margin when all the bills are together
+C Move 25 from a line which has not been used yet, and mention it in the closing report
+D Ask now in writing for 25 from the margin, and say what you will do if the answer is no
+
+92 A* A camp coordinator under you paid the bus from an envelope given for the building, and has since put the money back. What is your next step?
+A Go with them to the finance office and the Pastor, and have both matters written down truly
+B Thank them for putting it back, and treat the matter as closed since nothing is missing now
+C Tell them to write the envelope in with today's date, and leave out what happened to the bus
+D Take the camp away from them at once, and tell the other coordinators the reason for doing so
+
+93 D* A supplier has not sent the second half of the bill, three weeks after your event. Your closing report is ready. What do you do?
+A Close the account now, and keep the sum in the department in case they ask
+B Close the account now, and report the sum as money which your team has saved
+C Wait for one year, and then ask the board whether the bill still has to be paid
+D Ring to say that you still owe the money, and close the account when it is paid
+
+94 A* One unit leader's account agrees with the budget to the last coin, but you saw somebody fetch extra food on the day. How do you begin?
+A Sit down together, mention what you saw, and ask where it stands in the account
+B Send it back with the remark that it is false, and ask for the true one by Friday
+C Accept it as it is, because a report which agrees will please the board the most
+D Correct the food line yourself, and hand it in without troubling the unit leader
+
+95 C* You take over a department and find a shoe box of old receipts and a letter from a printer who has not been paid. What comes first?
+A Sort the receipts by yourself for some weeks, until you can explain them all
+B Pay the printer from the new budget, so that the department has a good name
+C Write down with the finance office what you found on that day, and both sign it
+D Ask the whole team in a meeting what the head before you did with the money
+
+96 B* You and a second person have looked twice, and your account still doesn't agree by 4. What do you write?
+A That sundries came to 4, so that the page agrees and nobody is troubled by the matter
+B That there is a difference of 4, when you looked for it, and that you can't explain it
+C That food cost 4 more than it did, since food is the line in which small sums get lost
+D Nothing about it, after you have laid 4 of your own money with the rest of the cash
