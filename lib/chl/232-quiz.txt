@@ -1,0 +1,580 @@
+# CHL 232 quiz bank, from the Google Doc "CWA CHL 232 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 8
+@scenarios: 2
+@take: 5
+
+1 A How does Pastor Kevin Ashwe define the culture of a Church in How to Run a Local Church?
+A It is what people do repeatedly without being told
+B It is what the leaders teach on the first Sunday of a year
+C It is what a Church writes down as its official set of values
+D It is what visitors say about a Church after they have left
+
+2 C Eleven people stood for nine minutes beneath the sentence of the house. What was missing at Station Road?
+A A team of ushers who were trained to be polite to guests
+B A sentence on the wall that had been taken from Scripture
+C A habit, shared by everybody, that the nearest person goes
+D A cleaner who was willing to help outside her own task
+
+3 C In what order does Deuteronomy 6:6-9 bring God's words into a house?
+A Gateposts first, then the hand, and at the very end the heart
+B Children first, then the fathers, and after them the gateposts
+C Heart first, then teaching and talk, and the gateposts last
+D Festivals first, then the daily meal, and last of all the road
+
+4 D Which five mechanisms build a culture?
+A Vision, budget, training, reporting and a yearly retreat
+B Prayer, preaching, giving, serving and a monthly review
+C Slogans, posters, uniforms, prizes and a welcome team
+D Standards, examples, repetition, correction and celebration
+
+5 A What does 1 Corinthians 11:1 set as the measure for copying a leader?
+A One follows the leader so far as that leader is following Christ
+B One follows the leader in everything, because he has authority
+C One follows the leader only when the council has approved it
+D One follows the leader for as long as the department is growing
+
+6 A Why did the Pastor tell Mama Talatu's story from the pulpit in such exact detail?
+A So that even a child would be able to copy what she did
+B So that the thirty-four others would be ashamed of it
+C So that she would receive a prize from the council
+D So that the new families could be pointed out to all
+
+7 A What should a house do with a tradition of men that sets aside the Word of God?
+A Remove it, however old it may be and however much people love it
+B Review it once a year, and keep it if most people still want it
+C Guard it, because whatever has been handed down is apostolic
+D Explain it better, so that the younger ones will keep it as well
+
+8 B "You can do that here. Nobody says anything." Which mechanism is missing when people talk like this?
+A Clear standards
+B Loving correction
+C Steady repetition
+D Joyful celebration
+
+9 A True or false: As long as somebody has to remind people of a habit every time, it has not yet become culture.
+A True
+B False
+
+10 A True or false: A house that wants to become punctual, warm, clean and generous does well to take one of these values at a time.
+A True
+B False
+
+11 D* After a guest was overlooked, your council wants a rota of two welcomers for the yard. The Pastor wants it to become everybody's habit. What serves him best?
+A A longer rota with ten names, so that somebody is always there on a Sunday
+B A strong sermon on hospitality, and a banner at the gate to go along with it
+C A new department for welcome, with a budget and a head who will answer for it
+D One short line that anybody can keep, with the leaders seen doing it first
+
+12 D* A media worker walked past an old lady because he was carrying a cable. You are his head. Which opening follows Efosa's example?
+A "Everybody saw you walk past her. You ought to be ashamed of yourself."
+B "Don't worry about it. The ushers are there for people of that kind."
+C "I'll have to write this down. Next time it goes straight to the Pastor."
+D "I've taught you that the cable comes first. From today it can be late."
+
+13 A* A good habit began well in February. In May somebody says, "Oh yes, we had that once." What would you look at first?
+A Where in our ordinary week the habit is still said and done again
+B Who was the first to stop, so that an example can be made of them
+C Whether a new and more exciting value should be announced instead
+D How large the banner is, and whether everybody is able to read it
+
+14 C* Your most gifted musician comes late every time, and people excuse it. You have just begun to work on faithfulness in time. What now?
+A You wait for a few months, because such a gift is hard to find a second time
+B You mention it in front of the choir, so that everyone can see that you are fair
+C You speak with the musician alone, before the next rehearsal, and own your part
+D You leave the musician out of the next services without giving any reason for it
+
+15 C* The council likes your worksheet, and somebody says, "Let's first print the values on a banner." What is a wise answer?
+A "No. Banners are worldly, and we don't need them in a Church."
+B "Yes, and when it's hanging there, our work on this is done."
+C "Gladly, on the day when a child can tell us what it means."
+D "Let's vote on it, and the majority can choose the values too."
+
+16 D* A new leader says, "I don't want to influence anybody. People should be left free." How do you answer from this handout?
+A That is humble; a true shepherd leaves the ways of the house to grow by themselves
+B Influence belongs to the Pastor only, and no other leader should ever set an example
+C That is wise; standards and correction always end in control, and control is a sin
+D Godly influence is right; what is wrong is manipulation, which makes people afraid
+
+@group: Handout 9
+@scenarios: 1
+@take: 5
+
+17 B Why did the Pastor choose one who remembers, one who comes from outside and one who is new to read the house?
+A Those who built the house had refused to do it once more
+B Those who built the house together can no longer see it
+C Those who are new are always more spiritual than the others
+D Those who lead are not allowed to see what is going wrong
+
+18 A In the letter to Ephesus, what comes first, before Christ says what He has against a Church?
+A He knows its works, and He names the good exactly
+B He warns it that its candlestick has been removed
+C He compares it with a neighbour that is doing better
+D He asks it to send Him a full report on its works
+
+19 D Which two Churches were better off than people would have thought?
+A Sardis and Laodicea
+B Ephesus and Thyatira
+C Laodicea and Ephesus
+D Smyrna and Philadelphia
+
+20 B Which of the four looks says the most about the culture of a house?
+A What it says on its wall and website
+B What it lets pass again and again
+C What it sings in its second service
+D What it plans for the coming year
+
+21 B Of 31 thanks from the front in twelve weeks, 26 were for something on a stage or at an event. What did this show?
+A The house had too many events and ought to end them
+B The house honoured what can be seen from the front
+C The house should stop thanking people in the services
+D The house had more musicians than any other workers
+
+22 C On statement 16, 17 of 24 leaders and 6 of 24 others wrote a 4 or a 5. How is this to be read?
+A The leaders have lied, and somebody should find out who
+B The others are bitter, so their sheets should be left out
+C The two groups live in one house and experience it differently
+D The statement is unclear, and the numbers mean nothing
+
+23 A What had put the good custom of inviting strangers home to sleep?
+A A kitchen team which from then on took care of every guest
+B A decision of the council in the third year to end it
+C A quarrel between two families about the Sunday meal
+D A sermon that had warned people against strangers
+
+24 D What does "ask for the old paths, where is the good way" teach in Jeremiah 6:16?
+A To keep everything that is old, because age makes it holy
+B To leave the old behind, because God does only new things
+C To ask the elders first, and then to let the youth decide
+D To look for what was good once, and to walk in it again
+
+25 B True or false: With fewer than about twelve people, the sheets of those who lead and those who do not should be kept apart, so that the result is more exact.
+A True
+B False
+
+26 A True or false: Before something is taken into the report, it should have been heard at least three times from people who are not connected with one another.
+A True
+B False
+
+27 B* You have read your house for four weeks and have forty observations. What do you bring to your Pastor?
+A All forty, in order of importance, so that nothing can be overlooked later
+B One page with much that is good, a few things against it, and a first step
+C Only the good ones, and the others when he asks for them on his own accord
+D A list of the people who ought to change, with an example beside each name
+
+28 D* A director reads your page and asks, going red, "Who said that about our meetings?" What do you say?
+A "It was somebody from your own department, if you must know."
+B "I'll ask them whether they'd like to come and tell you."
+C "Forget about it. I'm sure that they didn't really mean it."
+D "I promised not to tell. Three people said it, separately."
+
+29 D* During a talk for your report, somebody tells you that a child is being harmed. What do you do?
+A Write it under "What we let pass", so that the council will deal with it soon
+B Wait until three people have said it, as the rule for the report requires
+C Go and speak with the person who has been accused, to hear their side first
+D Stop there, and take it the same day to the Pastor and the safeguarding lead
+
+30 C* Somebody has kept the same seat for nineteen years, with a cushion on it, and strangers turn away. What is the best first step?
+A Put up a notice which says that seats in the hall may not be kept any more
+B Take the cushion away during the week, and say nothing about it on Sunday
+C Go to them, and ask for their help: would they keep a seat there for a stranger?
+D Tell the story in the next service, so that everyone with a seat will hear it
+
+31 D* Your Pastor reads the page, passes over the good, and says, "So that's what fifteen years have come to." What do you do?
+A Tell him that it isn't so bad, and that other Churches have worse findings
+B Begin at once with the repairs, so that he can see that there is a solution
+C Take the page back, and tell the council that he cannot bear the truth yet
+D Read him the good half aloud, slowly, and leave the rest until next week
+
+32 D* On your sheets both groups have written high numbers nearly everywhere, and someone wants to announce it on Sunday. What first?
+A Announce it, because people who have worked hard need to be encouraged now
+B Give out the sheets again, until some lower numbers appear as they should
+C Put the numbers on a banner beside the sentence over the door of the Church
+D Ask who was not asked, and listen to three people at the edge of the house
+
+@group: Handout 10
+@scenarios: 2
+@take: 5
+
+33 B Nanfa no longer asked each department how many minutes it needed. What did she ask instead?
+A Which of them had been in the Church the longest
+B Where each of them had to be at which minute
+C Which of them was willing to give up its work
+D How each of them would vote on the ten minutes
+
+34 D In Numbers 2, with what were the tribes lined up?
+A With the tribe that stood next to them
+B With the largest and strongest of them
+C With the road which lay before them
+D With the tabernacle in the midst of them
+
+35 B What does "every man by his own standard" show about alignment?
+A Each should give up its flag, so that all look the same
+B Each keeps its own character and place around one centre
+C Each may choose its own direction, if it tells the others
+D Each should copy the way of the tribe that leads the march
+
+36 B Ephesians 4:16 speaks of "that which every joint supplieth". Where does this handout look for the joints of a house?
+A At the meetings in which the council settles the budget
+B At the places where one department hands over to another
+C At the homes of the workers who serve in the background
+D At the doors and gates that the security team looks after
+
+37 C Which of these is a true shared goal in the sense of this handout?
+A The choir learns eight new hymns before the end of the coming November
+B Forty people are saved through the outreach of three of our departments
+C Nobody who comes for the first time goes home without our knowing their name
+D Every department keeps its own room clean and its own cupboard in order
+
+38 A What did the count of the forty people bring to light about the six events on one Saturday?
+A The same few workers were needed in nearly all of them
+B There were too few events for so many willing people
+C The departments had planned them in order to compete
+D Most of those workers came from a different Church
+
+39 A What does Nehemiah do about the fact that his people are "separated upon the wall, one far from another"?
+A He gives them one trumpet, at which everybody comes
+B He rebukes them, and brings them to one side of it
+C He shortens the wall, so that they can see each other
+D He lets each family defend only its own piece of it
+
+40 B The two and a half tribes already had their land. What does Joshua 1:14-15 ask of them?
+A To stay at home and to pray for those who are still fighting
+B To go over with their brethren until they have rest as well
+C To give up their land, so that it can be divided once again
+D To send gifts to their brethren after the fighting is over
+
+41 A True or false: In the rules for the string, whoever brings something new also says what comes off for it.
+A True
+B False
+
+42 A True or false: In the joint report each leader tells the council what a neighbouring department has given, and not what their own has achieved.
+A True
+B False
+
+43 B* Your department heads have each handed in dates, and the office has typed them in one list. What is still missing before it can be called a calendar?
+A Adding the phone numbers of the heads, and printing it in two colours
+B Laying them side by side, looking at the people, and letting some go
+C Asking every department to add one more event, so that it looks full
+D Sending it out quickly, so that nobody has the time to change a date
+
+44 A* In the first round of a give-and-ask talk nobody wants to begin. You are leading it. What do you do?
+A Give something of your own first that truly costs you something
+B Ask the quietest department for something which it could give
+C Read out which departments have given the least in the past year
+D Begin with your own requests, so that the others will feel free
+
+45 A* In June your Pastor says that he has it on his heart to hold a week of prayer in August. Two events are on the string in that week. What do you do?
+A Show him what hangs there, and ask which is to be moved or taken down
+B Remind him of the rule that nothing may be added after the calendar is out
+C Say yes, and leave it to the two departments to find out about the clash
+D Suggest next year, because the workers have already made all their plans
+
+46 B* Rhoda promised the songs by Thursday evening, and asked Efosa to remind her. On Friday morning they have not come. What does he do?
+A He tells Nanfa first, because she is over the two of them
+B He asks her early and kindly, and says what depends on it
+C He chooses other songs himself, and lets her find it out
+D He waits until the next council, and reports it there
+
+47 A* Two departments want the same hall at the same hour, and both have good reasons. They have found no third way. What comes next?
+A They bring it together, on one page with both reasons, to the one who decides
+B The one that has been in the Church longer takes it, as is right in God's house
+C Each speaks to the Pastor alone, so that he can hear the whole truth from both
+D They draw lots, because the council should not be troubled with such questions
+
+48 A* A leader says yes to everything in the meeting, and afterwards nothing happens. What question helps the most, at the moment of the promise?
+A "What will you leave undone in order to do it?"
+B "Why didn't you do what you promised last time?"
+C "Shall I write down that you've failed us again?"
+D "Could you please say it louder, for the minutes?"
+
+@group: Handout 11
+@scenarios: 2
+@take: 5
+
+49 C What did Terfa learn from the slip on the inside of the choir's cupboard?
+A The choir had bought its microphones with stolen money
+B The choir had more equipment than all the others together
+C Behind the lock lay an old hurt that nobody had healed
+D The lock was too weak and would have to be replaced soon
+
+50 B Which question comes first when you want to know whether a wall is a good wall or a silo?
+A Who has built it?
+B Whom does it protect?
+C How old is it now?
+D What did it cost?
+
+51 C Which of these walls should stay?
+A Only one person in Media knows how the sound desk is turned on
+B Only its own members know what the Youth has in its cupboard
+C Only named people may fetch a child from the children's room
+D Only the leader knows that two workers would like to change
+
+52 A How did Paul deal with those in Corinth who said, "I am of Paul"?
+A He broke up the party that carried his own name as well
+B He thanked them, since they had remained faithful to him
+C He told Apollos to leave the city until there was peace
+D He said nothing, because it was not a matter of doctrine
+
+53 D What did Gideon give up when he answered the men of Ephraim in Judges 8:1-3?
+A The truth about what had really happened
+B The land that his own tribe had been given
+C The command which God had laid upon him
+D The honour of having done the greater thing
+
+54 C Jephthah had his facts in order. What does his answer in Judges 12 teach a leader?
+A One should never answer people who are angry with us
+B One must always let the stronger tribe have its way
+C One can be in the right and still lose one's brethren
+D One wins peace by naming the faults of the others
+
+55 C Why does this handout advise against a cup for the most cooperative department?
+A It would cost money that is needed elsewhere
+B It would be won by the largest department only
+C It would again make one winner and many losers
+D It would have to be given by the whole board
+
+56 B How did John the Baptist answer when his disciples said that all men were going to Jesus?
+A I have planted, and Apollos has watered
+B He must increase, but I must decrease
+C Forbid him, for he is not one of us
+D Saul has thousands, David ten thousands
+
+57 B True or false: To take down silos, a house should agree that from now on there are no more secrets between its departments.
+A True
+B False
+
+58 A True or false: At Station Road whoever needs a worker from another department speaks with that worker's leader first.
+A True
+B False
+
+59 A* Your people come to you, indignant: "Another department has announced its evening before ours!" What is the best answer?
+A "Did people come? Then thank God. What can we lend them?"
+B "I've seen it too, and I'll bring it up with the Pastor."
+C "Next time we'll announce ours four weeks before theirs."
+D "They always do that. Just let them, and say nothing."
+
+60 C* Dooshima has kept five children back, although the page on handing over has been signed. You lead the area. How do you begin?
+A "You've signed this page."
+B "Bring them by Saturday."
+C "Tell me about the five."
+D "Desmond is very upset."
+
+61 C* The leader of the evangelists is furious, because you forgot to thank his team. What do you say first, when he has finished?
+A That the kitchen has been forgotten much more often than they
+B That thanks should not matter to people who serve the Lord
+C What his people truly did, as exactly as you have seen it
+D That it was Kalu who wrote the list, and that he left them out
+
+62 B* The choir has taken the Youth's drummer without a word to the leader of the Youth. What would be a fair way forward?
+A Send the drummer back at once, and forbid the choir to ask for anyone this year
+B Hear the drummer alone, then let both leaders settle it by the shared rules
+C Let the choir keep him, since the music in the main service matters the most
+D Ask the whole Church to pray about it, and wait to see where he will turn up
+
+63 A* You have offered your empty room to another team on Wednesdays. Your own people ask, "Did you stand up for us?" What builds no wall?
+A "I offered it to them. Who'll be there to welcome them?"
+B "I fought for it, but the Pastor was against us again."
+C "It wasn't my idea, and I don't like it any more than you."
+D "It's only for a while. We'll get it back, I promise you."
+
+64 D* You want to take down one silo: equipment locked up in three cupboards. Which first step fits this handout?
+A Collect the three keys in the next council, and give them to the office the same day
+B Preach on unity, and trust that the cupboards will be opened in the following week
+C Buy new equipment for the department that has none, and leave the cupboards closed
+D Describe what can be seen, and ask how it came about, before you propose anything
+
+@group: Handout 12
+@scenarios: 1
+@take: 5
+
+65 D According to Proverbs 24:3-4, by what are the chambers of a house filled?
+A By offerings
+B By numbers
+C By labour
+D By knowledge
+
+66 B Which line of a lane page prevents more trouble than all the others together?
+A What we are here for, in one sentence
+B What is not ours, and whose it is
+C What we own, and where we keep it
+D What we hope to do in the next year
+
+67 D "The nearest one goes" and "every department has its lane." How do the two fit together?
+A On Sundays the nearest one goes; during the week only the lane counts now
+B New workers follow the lane; leaders may go wherever they would like to go
+C The lane replaces the older rule, because it is written down and was signed
+D For people the nearest one goes; for work the lane says who answers for it
+
+68 C What does the shared scorecard at Station Road follow?
+A One department's work from the first Sunday to the last in a quarter
+B One leader's promises from the council until they have all been kept
+C One person's road from the gate until somebody is waiting for them
+D One Sunday's offering from the hall until it has reached the bank
+
+69 B Why do two names stand under each column of the shared scorecard?
+A Because one of them might be away on a Sunday
+B Because it takes two to hand something over
+C Because the second one watches the first one
+D Because every area must be named on it once
+
+70 A What is the lesson of 2 Kings 22:8, where the book of the law was found in the temple?
+A A house can lose what matters most without noticing it
+B A house should keep its books outside, where it is safer
+C A house needs a new book in every generation of leaders
+D A house that is repaired will no longer need any books
+
+71 D Which two questions does the pot-book way ask?
+A "Who taught you?" and "How long have you done it?"
+B "Why so slowly?" and "Could it be done more cheaply?"
+C "Who helps you?" and "What would you like to change?"
+D "And then?" and "How do you know that it's right?"
+
+72 C What does a leader do on hearing, "Everybody knows that"?
+A Go on to the next matter, for it has been settled long ago
+B Praise the team, for its knowledge has now become culture
+C Take out a pencil, for perhaps only one person knows it
+D Take it out of the book, for it will only make it longer
+
+73 B True or false: The names of the people behind the numbers should hang beside the shared scorecard, so that everybody can pray for them.
+A True
+B False
+
+74 A True or false: In a good library some shelves are open to every worker and others are locked.
+A True
+B False
+
+75 B* A faithful worker has led the baptisms for thirty years and says, "It's all in my head." How do you begin?
+A Give him a form, and ask that it be on your desk, filled in, by the end of the month
+B Ask whether you may stand beside him next time, while he tells you what he is doing
+C Appoint somebody younger, before it is too late, and tell him that it is time to rest
+D Leave it as it is, because it would hurt him if anybody asked about how he does it
+
+76 C* Jummai comes back, sees that everything went well without her, and says, "So you didn't need me." What answer honours her?
+A "That's right, and now you can finally take a proper rest."
+B "We did, but we didn't want to trouble you with it all."
+C "We needed the book every ten minutes, and the book is you."
+D "Nobody's irreplaceable in God's house, not even you or I."
+
+77 B* The hospital team and a cell each thought that the other was visiting a sick woman, and nobody came. What do you mend, after you have been to see her?
+A The duty list, so that in future both of them will visit on the same day
+B The handover, in two sentences: "She's yours now" and "I have her"
+C The leaders, by replacing the one who was less careful in this matter
+D The budget, so that the hospital team is able to pay for more journeys
+
+78 D* On the shared scorecard last month's number has fallen by half, and two heads look at each other. What do you say first?
+A "Which of you two has let it slip this month?"
+B "We'd better leave this sheet out on Thursday."
+C "From now on I'd like to see it every morning."
+D "Who can tell me what happened to one of them?"
+
+79 C* While tidying, you find a folder with what members once told a leader in confidence, with names. What do you do?
+A Read it through, so that you can tell the Pastor exactly what is in it
+B Put it on the leaders' shelf, where only the council can go and look
+C Close it, and take it to the Pastor the same day without reading on
+D Burn it at once, and tell nobody that you have ever seen such a thing
+
+80 D* A department has written 110 pages of procedures, and nobody opens them. What would help on Sunday?
+A A test on all of the pages, with a mark for each worker at the end of it
+B A second folder, in which the pages are explained a little more fully
+C A rule that nobody may ask in the corridor what can be found in a book
+D One page with the three things new workers ask, hung where they ask them
+
+@group: Handout 13
+@scenarios: 2
+@take: 5
+
+81 C Why was nobody from the Brickfields on the help-in-need list?
+A The committee had decided to help only the old families
+B The people there had told the Pastor they needed nothing
+C Names came only from the cells, and there was no cell there
+D Mrs. Bassey had lost the page on which they were written
+
+82 A What did the twelve do when they heard the murmuring in Acts 6?
+A They called all the disciples together and mended the matter
+B They asked who had begun it and spoke to those people first
+C They explained that the list had always been a fair one
+D They took over the serving of the tables with their own hands
+
+83 C In Acts 6:3-6, how did the seven come into their task?
+A The apostles chose them, and told the people afterwards
+B The people elected them, and the apostles were not asked
+C The people looked them out, the apostles appointed
+D The widows named them, and each one began the same day
+
+84 A What does "neither Jew nor Greek" in Galatians 3:28 mean, according to this handout?
+A Nobody stands nearer to God, or is worth more, by origin
+B Nobody may speak their mother tongue in the house of God
+C Nobody has a people any more after having been baptised
+D Nobody should mention the nation from which they have come
+
+85 A What does Revelation 7:9 add to this?
+A Peoples and tongues can still be told apart there
+B Peoples and tongues will have disappeared before the throne
+C Peoples will stand before the throne at different hours
+D Only one tongue will be allowed in the worship of heaven
+
+86 B How can one tell a friendship from a clique?
+A By whether the friends are of the same age
+B By whether a stranger finds an empty chair
+C By how long the friends have known each other
+D By whether they serve in one department
+
+87 A Two people count the money, and things begin at the hour. On which of the three piles do these belong?
+A The way of our house
+B The way of our home
+C The gospel itself
+D None of the three
+
+88 D Why did Paul withstand Peter at Antioch (Galatians 2:11-14)?
+A Peter had preached a false doctrine to those at Antioch
+B Peter had eaten food that was forbidden to a believer
+C Peter had refused to give Paul the first place at table
+D Peter's change of table did not fit the truth of the gospel
+
+89 B True or false: To guard against tribalism, a leader should be given an office mainly so that his or her group is represented.
+A True
+B False
+
+90 A True or false: What we took for coldness in another people may be their way of showing respect.
+A True
+B False
+
+91 C* Somebody makes a joke about the way another group speaks, and everyone laughs, also somebody from that group. What do you do at once?
+A Laugh along, and bring it up in the council when it meets
+B Ask the one from that group aloud whether it hurt them
+C Say briefly and kindly that we do not speak like that here
+D Stop the meeting, and ask the joker to leave the room now
+
+92 B* A leader has hurt a man with a joke. You want to put it right. Which step comes first?
+A Ask the leader to apologise before the whole congregation
+B Ask the man who was hurt, in private, what would help him
+C Ask the department to vote on what should now be done
+D Ask both of them to forget it, for the sake of the unity
+
+93 C* A deacon suggests a separate service in a small hall for newcomers who speak another language. What is the first thing to do?
+A Arrange it for next Sunday, because it is a generous idea
+B Refuse it, because a Church may have only one language
+C Ask the newcomers, and ask honestly why we want it
+D Ask the other deacons whether the small hall is free then
+
+94 B* You are looking for a new head, and all the names on your sheet come from one language group. What do you ask yourself?
+A "How can I explain this well to the other groups?"
+B "Where have I looked, and where haven't I looked?"
+C "Which other group has complained the most of late?"
+D "Who would be offended if I left one of them out?"
+
+95 D* A member says to you in confidence, "Our people won't be led by somebody from there." What is a faithful answer?
+A "I'll tell the Pastor that the people don't want him."
+B "Give him a few months. Perhaps he'll leave by himself."
+C "I understand you. Keep it to yourself, and I will too."
+D "The Pastor has appointed him, and I stand beside him."
+
+96 D* At a shared meal nobody has touched the dish that a new family brought. You have noticed it. What do you do?
+A Thank them for it from the front, so that others will try it
+B Tell the kitchen to put a label on each dish the next time
+C Take the dish away quietly, so that they will not notice it
+D Take a good plateful, sit down with them, and ask about it

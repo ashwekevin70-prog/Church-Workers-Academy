@@ -1,0 +1,592 @@
+# CHL 231 quiz bank, from the Google Doc "CWA CHL 231 Course Quiz: Question Bank and Answer Key".
+# Each question: "number answer-letter question", then its choices (four, or two for true or false). A star marks a scenario question.
+# "@group:" starts the questions of one handout; "@take:" is how many each sitting takes from it, when the handouts differ;
+# "@scenarios:" is exactly how many of those are scenarios.
+
+@group: Handout 1
+@scenarios: 1
+@take: 4
+
+1 D In the week of the fever forty-one things waited for the Pastor. What did his red pencil show?
+A All of them needed him, and he made up his mind never to be away from home again
+B None of them needed him, and Mr. Gado had written down far more than was good
+C Half of them had been forgotten, and nobody could say any more who had asked
+D Fourteen needed him or the board, and somebody else could have settled the rest
+
+2 D What did the three see from the water tower that nobody had told them about?
+A A second Church which was being built behind the market without their knowing
+B A hole in the roof through which it had been raining for more than six years
+C A crowd at the front gate that was waiting to be let in by the security team
+D A trodden path from the Brickfields that ends at a fence without a gate
+
+3 C What is striking about Ephesians 2:21 and 4:16 when one reads them side by side?
+A The building is for the Jews, and the body is for the Gentiles who were far off
+B The building comes first, and the body only comes into being when it is finished
+C The building grows, and the body is fitly framed, so that the two pictures belong together
+D The building is an outward thing, and Paul warns the Ephesians against it
+
+4 C According to Colossians 2:19, how does nourishment reach the body?
+A From the strong parts, by turns
+B From each part, to itself alone
+C From the Head, by joints and bands
+D From above, without any joints
+
+5 D What did God have in view when He tempered the body together (1 Corinthians 12:24)?
+A The comely part, from which all the others are to learn order
+B The strongest part, which has to carry the rest of the body
+C The newest part, which does not know its own place as yet
+D The part which lacked, to which He gave more abundant honour
+
+6 B What did the Lord see in the well-ordered Church of Ephesus that no chart would have shown?
+A It had too many teachers
+B It had left its first love
+C It had no elders any more
+D It had refused to labour
+
+7 B Which are the six windows of the Whole-House View?
+A The hall, the office, the kitchen, the children's room, the yard and the car park
+B The Head and the altar, the purpose, the parts, the joints, the loads and the edges
+C The Pastor, the board, the heads, the workers, the members and those who are new
+D The money, the people, the building, the programme, the music and the preaching
+
+8 B True or false: Every growth plateau is a question of structure, and a better organogram will end it.
+A True
+B False
+
+9 A True or false: What somebody finds when looking at the whole house belongs first to the one whom God has set over it.
+A True
+B False
+
+10 A* You have been on the council for three weeks, and in front of everybody you ask why the Church has been the same size for nine years. It goes quiet. What is your next step?
+A Go to the Pastor alone, say that you ought to have come to him first, and offer to carry the notebook
+B Ask it again at the next meeting, and bring the figures of five years along so that nobody can look away
+C Write to the board about it, since the Pastor did not answer, and ask them to have the matter examined
+D Say nothing more about it to anybody, and decide that questions of this kind are not welcome in the house
+
+11 B* Your Pastor says of ninety people whom nobody can find any more, "These things are spiritual. We'll call a fast." What do you answer?
+A "With respect, sir, fasting won't bring them back. What we need is a new department for following people up."
+B "Yes, sir. I'll fast with you. May the twelve cell leaders each ring seven or eight of the names in the same week?"
+C "Yes, sir." You fast, and you tell the other leaders that he does not see where the real trouble lies in this.
+D "Then we needn't ring anybody, sir. If it's spiritual, the Lord will bring back those who are meant to come."
+
+12 C* A branch sends a full report every month with every box ticked. At its gate a woman tells you that there has been no water since March. What do you do?
+A Tell the branch Pastor in front of his workers that his reports are no longer going to be believed
+B Write down the water as a fault of the branch Pastor, and take it with you to the next council meeting
+C Look at the tap, see to the water, and add a line to the form that asks what people have to walk round
+D Thank the woman, and tell her that she should bring such things to her own branch and not to you
+
+13 A* At the fourth window it turns out that most newcomers are lost where your own department hands over. You have led it for eight years. What helps the work most?
+A To say aloud that it is yours, and to ask one of the others to look through this window without you
+B To explain to the others how it came about, so that they will not write down anything that is unfair
+C To leave this window out of the report, and to put it right quietly before the Pastor hears about it
+D To show that the cells lose even more people, so that the two findings can stand beside each other
+
+14 B* You would like to look at your whole Church for your project. Nobody has asked you to. How do you begin?
+A Begin quietly with a few conversations, and go to the Pastor as soon as you have something to show
+B Go to the Pastor, offer it, and promise that he sees everything first and decides what comes of it
+C Ask the council for its leave, because the Pastor might feel that he himself is being examined
+D Announce it in the workers' group, so that everybody knows why you are going about with a notebook
+
+@group: Handout 2
+@scenarios: 1
+@take: 4
+
+15 A What does Genesis 18:21 teach somebody who is about to examine a house?
+A God Himself goes down and sees, before He acts upon a cry that has come to Him
+B God acts upon a cry at once, and He sends somebody to look at the place later on
+C God leaves it to Abraham to find out what is true about the cities of the plain
+D God tells Abraham that it is of no use to look into what is already decided
+
+16 A Why did Nehemiah tell nobody what he was doing during his first nights in Jerusalem?
+A As long as nothing was certain, nobody needed to be afraid or to hope for something
+B He did not trust the priests, and had been warned against them by the king's men
+C He had been forbidden by the king to speak of the wall before the timber came
+D He wished to have the honour for himself, and repented of this a little later
+
+17 B Which three things do not wait until the report is finished?
+A A quarrel between heads, a poor sermon, and an empty office
+B Danger to people, money that is not right, and a debt to a worker
+C A missing chart, a late report, and a committee that is asleep
+D A complaint about music, a broken chair, and an old notice
+
+18 C What are the four ways of looking?
+A To count, to compare, to judge and to warn
+B To ask, to answer, to decide and to report
+C To walk, to listen, to read and to follow
+D To pray, to wait, to write and to announce
+
+19 D What did Jethro name when he said, "The thing that thou doest is not good" (Exodus 18:17)?
+A The pride of Moses, his son-in-law
+B The sin of those who stood there
+C The laziness of the other elders
+D The arrangement, and not the man
+
+20 A Something has been arranged, and it does not hold. Which kind of trouble is this, and what is asked first?
+A A breakdown: one finds out why it does not hold
+B A gap: one looks for somebody to give it to
+C An overlap: one asks which of the two will stop
+D A bottleneck: one asks who else may decide it
+
+21 C Where did the hole in the bag come from in Haggai 1?
+A The people had been idle, and had sown far too little in the years before this
+B The Persians had raised the taxes, and had taken away most of the harvest again
+C God had blown upon it, because His house lay waste while each ran to his own
+D The leaders had divided the work badly, and there was no one head over the whole
+
+22 A True or false: A good finding says what is so, and leaves out who is to blame and what ought to be done.
+A True
+B False
+
+23 B True or false: One clear and honest voice is enough to put a finding into the report.
+A True
+B False
+
+24 C* On a night walk you find the way out behind the children's room blocked by broken chairs. You have promised not to mend anything until the report is finished. What do you do?
+A Write it down as finding number one, and hand in the report a few days earlier than planned
+B Find out who put the chairs there, and ask that person to clear them away before Sunday
+C Clear the passage that same night, because danger to people does not wait for a report
+D Ring the Pastor the next morning, and leave everything as it is until he has given leave
+
+25 B* Out of thirty conversations, eleven say that in one unit nobody dares to open their mouth. All mean the same leader. Where does it belong?
+A On the page, with the number eleven beside it, but without the name of the unit or of the leader concerned
+B With the Pastor alone, and not on the page; if somebody has been harmed, also with the safeguarding lead today
+C With the leader concerned, whom you tell in confidence what eleven people have been saying about them
+D Nowhere at all, because a structural report deals with arrangements, and this has to do with a person
+
+26 A* A worker has slept badly. She asks you to take out what she told you about the money for a trip, because everybody will know that it was she. What do you do?
+A Take it out while she watches, thank her, and if it matters, find it out by following a request yourself
+B Leave it in, but change a few words, so that only somebody who was there at the time can recognise her
+C Explain to her that the truth will make her free, and that the Pastor has a right to know who said it
+D Take it out, and tell the Pastor privately what she said, and that she was the one from whom you heard it
+
+27 B* Your Pastor reads four lines of the page, puts it aside and says, "You people have no idea how much I've done for this house." What is a wise answer?
+A "We know it, sir, but that isn't what this page is about. May we go on with line five?"
+B "No, sir, we don't. Would you tell us?" And you leave the page lying where it is
+C "Then perhaps we should take it to the board, sir, since it is hard for you to read it."
+D "You are right, sir." And you take the page home with you, and do not mention it again
+
+28 B* Somebody writes, "The Youth don't care about the children who turn thirteen." How would you put it?
+A "The head of Youth ought to fetch the children himself from the day on which they turn thirteen"
+B "Children who turn thirteen are not handed over; of eleven in two years we cannot account for four"
+C "Nobody in this Church has a heart for teenagers, and the parents have noticed it for a long time"
+D "We need a new department for those between twelve and fourteen, with a head and a room of its own"
+
+@group: Handout 3
+@scenarios: 2
+@take: 5
+
+29 B Why did nobody say a name on the evening with the strips of paper?
+A So that Mr. Gado would not notice that the office was going to be taken away from him that evening
+B So that the structure would be built round the work, and not round the people whom they happened to have
+C So that nobody outside the kitchen could find out which leaders were going to lose their departments
+D So that the Pastor would not be able to blame any of the three for a name that turned out to be wrong
+
+30 D What was Eleazar's office according to Numbers 3:32?
+A Captain over the host of Israel
+B Keeper of the wagons and the oxen
+C Judge between the twelve tribes
+D Chief over the chief of the Levites
+
+31 C Why did the sons of Kohath receive no wagon (Numbers 7:9)?
+A They had asked for theirs later than the other families
+B They had fewer men than the families of Gershon and Merari
+C They were to bear the holy things upon their shoulders
+D They had murmured against the order which Moses had given
+
+32 C What can an overseer of branches learn from 1 Chronicles 26:29-32?
+A The tribes beyond Jordan were to come to Jerusalem each month to give account of their work
+B The outward business was given to those Levites who were not able to sing or to keep a gate
+C The far side of Jordan had its own head too, for the things of God and the affairs of the king
+D The regions were led by three brothers, who decided everything in common and without a head
+
+33 C By which question does the handout ask you to group the work first?
+A Who has known each other longest in this Church?
+B Which departments are about the same size today?
+C What is handed over from one to the other every week?
+D Who would be offended if they were not put together?
+
+34 A A branch youth leader has a line to the branch Pastor and one to the youth director. How are they usually drawn?
+A Solid to the branch Pastor, dotted to the director
+B Solid to both of them, so that neither is offended
+C Dotted to both of them, so that the youth is free
+D Solid to whichever of the two has more experience
+
+35 C Which three duties usually have a line of their own to the Pastor?
+A Music, media and ushering
+B Youth, children and teaching
+C Finance, safeguarding and prayer
+D Office, buildings and transport
+
+36 B True or false: There is one fixed number of people that every leader in every Church can carry.
+A True
+B False
+
+37 A True or false: An empty box may stay empty, and should be marked as empty.
+A True
+B False
+
+38 D* You push a groundnut for a new member through your drawing, and it gets stuck between two areas, exactly where people are being lost today. What do you do?
+A Ask the two areas to love one another more, and leave the drawing as it is for the time being
+B Draw a second solid line, so that the same worker answers to both of the areas from now on
+C Put it down to the new member, who ought to have asked somebody where they were to go next
+D Lay both sides of this joint under one head, even if your own area becomes smaller by it
+
+39 B* The director for Services and the director for Outreach both want Media. On Sunday seven things pass between Media and Music; with Outreach it is two a month. What do you propose?
+A A solid line to each of the directors, and the head of Media decides every week whose turn it is
+B A solid line to Services, and a dotted one to Outreach that says what it may ask for and by when
+C A separate area for Media alone, so that neither of the two directors has lost to the other one
+D A line straight to the Pastor, so that he can settle every clash between the two directors himself
+
+40 A* The Pastor says, "We need something for Brother Mensah. He's been here from the start." He is seventy-four, and there is no work on the table that he could carry. What do you say?
+A "What would honour him, sir? A box without any work in it he'd notice within a month."
+B "Certainly, sir. I'll call him Senior Coordinator, and he needn't do anything for it."
+C "That isn't possible, sir. He's too old, and he would only be in the younger ones' way."
+D "I'll put him in charge of Buildings, sir. Somebody else can do the work in his name."
+
+41 A* Your organogram has 104 boxes. A cell leader looks at it and asks politely, "And where am I?" What do you learn from it?
+A Each area needs its own sheet, on which everybody can find themselves at once
+B Cell leaders ought to be taught to read a chart before one is shown to them
+C The sheet must be printed larger, and somebody has to stand there and explain it
+D Cells do not belong on an organogram, since they are fellowship and not work
+
+42 A* You oversee a branch of sixty people. Its leader has copied the mother Church and drawn twelve departments. What do you advise?
+A A few boxes, each with several pieces of work; only the staff lines and the one teaching book stay the same
+B Keep all twelve, so that the branch will be ready on the day on which it has grown as large as the mother
+C Take away the chart altogether, for a branch of sixty needs no structure as long as everybody is friendly
+D Fill the twelve with workers from the mother Church, until there are enough people of its own in the branch
+
+@group: Handout 4
+@scenarios: 1
+@take: 4
+
+43 D What did the Pastor want to say with the story of his Easter coat?
+A A structure ought to be made as large as possible, so that it will not have to be changed again soon
+B A structure is a matter of taste, and every Pastor should be allowed to choose the one which he likes
+C A structure costs money, and a poor Church should be content with the one it has had from its parents
+D A structure has to fit the house as it is now, with a little to spare, and not as it may be one day
+
+44 A What did the twelve add to the order of the Church in Acts 6?
+A One thing: seven men over one business
+B Seven departments, each with a head
+C A council of elders from each synagogue
+D A second assembly for the Grecians alone
+
+45 A What pattern can be seen in the growth of the Church in Jerusalem?
+A The life came first, and the order followed it close behind
+B The order was complete first, and then the life came into it
+C The order was only added once the crowd had gone away again
+D The life and the order were always brought in on the same day
+
+46 B Who ordained the elders in Lystra, and who was to do it in Crete?
+A The elders themselves, by a vote in both of the places
+B Paul and Barnabas in the one, and Titus in the other
+C Peter and John in the one, and James in the other place
+D The whole congregation, after three days of fasting
+
+47 D How does the handout answer somebody who would like a Church to be led by several equals?
+A Elders were only meant for the first century, and no Church should have any elders at all today
+B Elders may lead together as equals, as long as they decide everything with one voice every time
+C Elders stand above the Pastor, who preaches for them and carries out what they have decided on
+D Elders serve under the one whom God has set over the house, as they did with James in Jerusalem
+
+48 C What reason does God give in Exodus 23:29-30 for driving out the nations "by little and little"?
+A Otherwise Israel would grow proud, and would forget the LORD its God
+B Otherwise the nations would come back with a far greater army than before
+C Otherwise the land would become desolate, and the beasts would multiply
+D Otherwise the priests would not be able to offer up enough sacrifices
+
+49 C Which three things must be true before a new tier is put in between?
+A The budget allows it, the board has voted for it, and the other Churches in the town have one as well
+B The number has passed five hundred, the chart has room for it, and the heads have asked for a title
+C Somebody is not being carried, somebody is there who can carry people, and the one above lets go
+D Somebody has to be honoured, somebody has to be moved, and the year is coming to an end anyway
+
+50 B True or false: The size of a Church alone tells you which structure it needs.
+A True
+B False
+
+51 A True or false: A house which has become smaller may take a tier away without having failed.
+A True
+B False
+
+52 D* A member who has come back from abroad shows you the organogram of a Church of eight thousand with eleven directors. Yours has two hundred and ten people. What do you do with it?
+A Bring in all eleven, and let each of your present heads have two or three of the directors' titles
+B Tell him kindly that large Churches have nothing to teach a small one that lives from the Word of God
+C Keep it in a drawer, and take it out again on the day on which your Church has passed eight thousand
+D Try it on with him: for which of the eleven have we somebody with time, and who is going short without it?
+
+53 D* The Pastor presses you to put Sister Comfort into an area that has been empty for a year. She is willing for everything, and already stands in three boxes. What do you say?
+A "Yes, sir." And you write her name into the box, since it is he who decides
+B "No, sir. She isn't able to lead, and everybody in the Church knows about it"
+C "Then I'll have to tell the council, sir, that you do not listen to counsel"
+D "She'd do it, sir, and that worries me. May I show you where she is already?"
+
+54 C* After the new zone leader has begun, an old brother says to you, "I've rung you every Saturday for nine years. Now a young man rings me. He's nice. But he's not you." What is a good answer?
+A "That's how it is on the new chart, Papa. Please ring him and not me, otherwise it will not work."
+B "Then just go on ringing me on Saturdays, Papa, and we won't say anything about it to the young man."
+C "I miss it too, Papa." And you give him something that fits the new house, such as a visit each quarter
+D "You ought to be glad, Papa. Other people in this Church have nobody at all who rings them up."
+
+55 B* In the corridor of a Church which has shrunk from six hundred to two hundred hangs a chart with forty-four names. Seventeen have died or left. Nobody speaks of it. What do you suggest to the Pastor?
+A To take it down one night, so that nobody is reminded any more of the years that are over now
+B An evening on which the names are read out with thanks, and then a new, smaller sheet beside it
+C To leave it there, so that the members can see every Sunday what this Church once used to be
+D To fill the seventeen places with new names, whether these people have been asked about it or not
+
+56 D* You would like to recognise in good time when the next step in the structure is due. What do you do now, while it is quiet?
+A Appoint people for the next three steps already, so that everything is ready when growth comes
+B Wait until it hurts somewhere, because only then will everybody agree that a step is really needed
+C Fix the exact number of members at which every Church should have to change its structure again
+D Write down by which visible sign you will take the step, which step it is, and who watches for it
+
+@group: Handout 5
+@scenarios: 1
+@take: 4
+
+57 C According to Deuteronomy 1:17, which matter is to be brought to Moses?
+A The cause of a rich or an honoured man
+B The cause that touches the priests alone
+C The cause that is too hard for the judges
+D The cause in which much money is at stake
+
+58 D What does "the small as well as the great" in Deuteronomy 1:17 refer to?
+A To the sums: small and large amounts are counted in the same book
+B To the tribes: Benjamin has the same number of judges as Judah
+C To the sins: small and great ones receive the same punishment
+D To the people: poor and honoured are heard at the same table
+
+59 D What did Moses do when the daughters of Zelophehad brought him a matter for which there was no law?
+A He sent them back to the rulers of tens
+B He decided it by himself on the same day
+C He asked the seventy elders to vote on it
+D He brought their cause before the LORD
+
+60 A What is the one rule by which the Decision Rights Chart lives?
+A In the column "decides" there stands exactly one
+B In every row there stand at least two who decide
+C In the column "hears of it" there stands nobody
+D In every row it is the Pastor who decides at last
+
+61 A Which four words describe good delegation in the Policy Manual quoted in the handout?
+A Written, specific, time-bound where appropriate, and revocable
+B Spoken, general, lasting for life, and known to the two alone
+C Public, generous, without any limits, and free from all reports
+D Secret, careful, given for one day, and never to be taken back
+
+62 D What did James do at the council in Acts 15, after there had been much disputing?
+A He counted the hands, and announced what most wanted
+B He sent both of the parties home to fast for a month
+C He left it to every Church to do what it thought good
+D He laid the Scripture upon it, and gave his sentence
+
+63 C What is the difference between a council and a committee?
+A A council is for the older ones, and a committee is there for the younger ones
+B A council does the work itself, and a committee only watches whether it is done
+C A council gives counsel to one who decides; a committee has one task and an end
+D A council has an end, and a committee stays as long as there are people for it
+
+64 B True or false: A leader who has decided on the right rung should be punished if it turns out badly.
+A True
+B False
+
+65 A True or false: When somebody may have been harmed, it is not weighed up on any rung but reported at once.
+A True
+B False
+
+66 B* On Tuesday morning a man comes to the office. His mother has died, and the Pastor is ill. Your chart gives the yes for a burial to you, as leader of People and Care. What do you do?
+A Ask him to sit down, and wait until the Pastor is well enough to be asked about it in person
+B Say yes in the same hour, see that somebody goes along with him, and tell the Pastor afterwards
+C Call the council together for the evening, so that you do not have to answer for it by yourself
+D Say yes, but ask him not to tell anybody until the Pastor has given his own yes to it as well
+
+67 B* Your head of Buildings had the gutter mended cheaply, as he was entitled to. It has come down. In the council somebody says, "He ought to have asked." Everybody looks at you. What do you say?
+A "You're right. From today on he'll have to ask me about every repair before he begins."
+B "It was his decision, and it was on the right rung. I gave it to him, so it is mine too."
+C "I had told him to be careful. I can't be standing beside him with every single gutter."
+D "Let's not talk about it here. These things happen, and the gutter was an old one anyway."
+
+68 C* The sister of a board member would like the hall on a Saturday which the Youth has had since February. She has rung the Pastor at home, and he said, "I'm sure that'll be possible." You decide on rooms. What comes first?
+A Give her the hall, and ask the Youth to pray somewhere else, since the Pastor has promised it
+B Tell her that the Pastor has no say in rooms, and that she will have to stand in line like others
+C Ring the Pastor, tell him about the Youth, and say what you would like to offer her instead
+D Let the two of them settle it with each other, and see on Saturday who has come to the hall first
+
+69 D* A worker comes to you about something that his own leader decides. Nobody is in danger. What do you answer?
+A "I'll settle it for you quickly. You needn't tell him that you have been here to see me."
+B "You aren't allowed to come to me. Please keep to the line that is drawn on the new chart."
+C "What do the others in your team think of him? Tell me everything from the beginning on."
+D "Have you told him? He decides that. If it still weighs on you, come again, both of you."
+
+70 D* For the third time the council has talked about the hour of the second service, and it ends again with, "Let's pray about it some more." What helps?
+A To take a vote at once, so that the matter is over and nobody has to speak about it at the next meeting
+B To form a committee for the second service that will bring a proposal at some time in the coming year
+C To change the hour quietly for one Sunday, and to see whether anybody in the congregation notices it
+D To ask, "Who decides this?", and to give the Pastor one sentence of counsel each that same evening
+
+@group: Handout 6
+@scenarios: 2
+@take: 5
+
+71 B Where was the book of the law found in the days of Josiah (2 Kings 22:8)?
+A In Babylon, among the treasures which had been carried off
+B In the house of the LORD, while it was being repaired
+C In a cave near Jericho, where the priests had hidden it
+D In the king's own library, next to the book of Samuel
+
+72 A How does David speak of the pattern of the temple in 1 Chronicles 28:12 and 28:19?
+A He had it "by the spirit", and the LORD made him understand it "in writing"
+B He had it from his fathers, and Nathan the prophet had written it down for him
+C He had it from Hiram of Tyre, and the priests had changed it where it was needed
+D He had it by heart, and forbade Solomon to write any of it down for the workmen
+
+73 C Why could the porters stay at every gate in Josiah's passover (2 Chronicles 35:15)?
+A They had been fasting since the evening before
+B They were paid for it out of the king's treasury
+C Their brethren the Levites prepared for them
+D They had sent their sons home to fetch their food
+
+74 D Which four kinds of pages does the handout tell apart?
+A A letter, a list, a prayer and a plan
+B A vision, a budget, a chart and a song
+C A report, a promise, a map and a minute
+D A rule, a role, a road and a form
+
+75 C By which three tests is it decided what is written first?
+A Length, beauty and agreement
+B Age, cost and number of readers
+C Risk, frequency and confusion
+D Honour, speed and convenience
+
+76 A The same thing goes wrong again and again with different people. Which page is probably missing?
+A A road, which says step by step how it is done
+B A form, on which those who did it are written down
+C A rule, which says what the punishment for it is
+D A role, which gives one of them a better title
+
+77 B What was the king of Israel to do with the law according to Deuteronomy 17:18-20?
+A Have it read aloud to the people once a year by the priests, while he himself sat on the throne
+B Write a copy for himself, and read in it all his days, so that his heart be not lifted up
+C Keep it locked up in the treasury, so that no stranger should ever be able to see what is in it
+D Add to it whatever was needed in his own days, and seal it with the king's ring before witnesses
+
+78 A True or false: The same eight parts hold for the page of an area leader and for the page of a night watchman.
+A True
+B False
+
+79 B True or false: Once a manual has been written, it brings life into the house by itself.
+A True
+B False
+
+80 D* In your box lie four different rules about the use of the big hall, and each of them is still hanging somewhere. What do you do with them?
+A Choose the best one yourself, and take the other three down before anybody has noticed it
+B Write a fifth one that joins together all four, and hang it up at each of the four places
+C Leave all four of them hanging, because each one was surely meant well in its own year
+D Lay them side by side, and take them to the one who has the right to decide on one of them
+
+81 B* A sister has led the kitchen for sixteen years and keeps putting off writing down how she plans a big meal. You sense that she is afraid of being replaced. What helps?
+A To tell her that the page is due on Friday, and that the Pastor is waiting for it as well
+B To say what you sense, and to stand beside her with a pencil at the next meal and learn
+C To write it yourself from what you remember, and to show it to her when it is hanging up
+D To leave it, because a person who cooks that well should not be troubled with any paper
+
+82 D* The page for closing up said, "Lock the side door at nine." A new worker did so, and an old man who was praying in the chapel was locked in. What do you do about the page and the worker?
+A Correct the worker in front of the team, so that everybody will use their heads the next time
+B Do away with the page, because it has now been proved that written order makes people careless
+C Ask the old man to pray at home in future, and leave the page as it is, for it is a clear one
+D Go to the old man first, stand by the worker who obeyed it, and mend the page with the pencil
+
+83 A* Somebody says, "I'm here for God, and not for paper." How do you answer with the help of Scripture?
+A "So am I. Asaph's singers were too, and somebody had written down who would bring the porters their food."
+B "Then you have not understood that God is a God of order, and you ought to think about your place here."
+C "You are right. I'll leave your department out of it, and we'll see how things go with the others first."
+D "Paper is only for those who aren't led by the Spirit, and you would of course not need any of it at all."
+
+84 B* You visit a branch. Money, children and teaching are well kept, and people are warmly received, but hardly anything runs as it stands in your manual. What do you do?
+A Go through the manual with them page by page, until everything is done as in the mother Church
+B Check what has to be the same everywhere, say that it holds, and learn from what they do better
+C Close the manual, and tell them that a branch which is so warm does not need any rules at all
+D Write in your report that the branch is not yet ready, and send them somebody who will lead it
+
+@group: Handout 7
+@scenarios: 2
+@take: 4
+
+85 B Why were the Levites no longer to carry the tabernacle (1 Chronicles 23:25-26)?
+A They had grown careless in carrying it
+B The LORD had given rest to His people
+C The ark had been lost to the Philistines
+D The king wished to use them as soldiers
+
+86 C What were those who had carried to do from now on, among other things (1 Chronicles 23:30)?
+A Go home to their fields, and come up to Jerusalem once in every year
+B Judge the quarrels of the people in the gate from morning until evening
+C Stand every morning to thank and praise the LORD, and likewise at even
+D Teach the sons of Aaron how the ark had been carried in the wilderness
+
+87 B Who is told first when a new structure is brought in?
+A Those who will be pleased with it
+B Those who lose the most by it
+C Those who have been there longest
+D Those who are asking the loudest
+
+88 D What is remarkable about the names of the seven in Acts 6:5?
+A They are names of priests, for only priests were permitted to serve at tables
+B They are names from Galilee, because the twelve wished to have their own people
+C They are names of rich men, who were able to feed the widows from their own means
+D They are Greek names, and it was the Grecian widows who had been passed over
+
+89 D How did people answer when the foundation of the second temple was laid (Ezra 3:12-13)?
+A The young wept, because they would have to build for so many years to come
+B All were silent, because the prophet had forbidden any noise on that day
+C The old men rejoiced, and rebuked the young ones who had begun to weep
+D Some wept and some shouted for joy, and nobody could tell the two apart
+
+90 C Why did Nehemiah give Hananiah charge over Jerusalem (Nehemiah 7:2)?
+A He was the oldest of the nobles, and lived by the gate
+B He was rich, and had paid for the doors of the gates
+C He was a faithful man, and feared God above many
+D He was the strongest, and had guarded the wall by night
+
+91 B Why does "Nothing new" stand in the plan for week 232?
+A So that the Pastor can think over whether it was right to begin
+B So that the first step can stand firm before the next one comes
+C So that those who are against it have time to gather their reasons
+D So that the board can vote on whether the second step is allowed
+
+92 B True or false: Most resistance to a change in the Church is rebellion and should be treated as such.
+A True
+B False
+
+93 A True or false: No leader should hear of a change that touches them for the first time from the pulpit.
+A True
+B False
+
+94 A* A faithful head who never complains hears of his new place from a stranger at the gate, three days before the Pastor was to tell him. The next day he does not come. You had put him last on the list. What do you do?
+A Go to him the same night, say that it was your doing, and ask the Pastor to go to him as well
+B Wait for the day that was fixed, because the Pastor can explain it to him better than you can
+C Send him a friendly message, in which you ask him not to listen to what strangers are saying
+D Find out who told the stranger about it, and speak with that person before anything else is done
+
+95 A* You have to tell somebody that the work which she built up now goes to another. How do you begin?
+A Go to her, say within three minutes what changes, and say exactly what you have seen in her work
+B Ask her to your office, talk about her family for half an hour, and let her guess what it is about
+C Send her the new chart beforehand, so that she can get used to it before the two of you talk about it
+D Tell her that the Lord has shown you that her time is over, and that she ought to be thankful for it
+
+96 A* A man nods in the conversation. "Of course, Pastor." From then on he sits in the last row and leaves during the blessing. He says, "Everything's fine." What is a good next step?
+A Somebody who loves him goes to him and asks how it was when he began the work
+B Leave him in peace, for he has said himself that everything is fine with him
+C Remind him that he agreed to it, and that a leader keeps to what he has said
+D Ask the others whether he has been saying anything against the Pastor lately
+
+97 A* In the council somebody says with a small smile about a leader who has lost his direct line to the Pastor, "Well, now he'll finally have to listen to somebody too." Two others laugh. What do you say?
+A "I didn't find that funny. He carried it for nine years," and then one true, good sentence about him
+B Nothing, because it was only a joke, and it would spoil the good mood in which the council has been so far
+C "You had better be careful, or you'll be the next one," so that everybody notices how it feels
+D Nothing in the council, but on the same evening you tell the leader concerned what has been said about him
+
+98 C* Ten weeks after the start you see that the joining of two departments, for which you had argued, does not work. Two people gave something up for it. What do you do?
+A Wait another year, because every change needs time and people would lose their trust in you
+B Undo it quietly, a little every week, so that nobody has to speak about it in front of others
+C Tell the Pastor plainly that you were wrong here, and go along when those two are told first
+D Explain in the council that the two departments have not tried hard enough to work together
