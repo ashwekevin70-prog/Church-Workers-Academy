@@ -8,7 +8,7 @@ import {bad, v, setting, setSetting, saveStream, sniff, rid, now, Raw, intOr, au
 import {notify} from '../lib/mail.js';
 import {activeEnr, canProg, examLive, hasAccess, assignmentsOf, writtenOf} from '../lib/domain.js';
 import {handoutText} from '../lib/exams.js';
-import {LC, words, lcOn, sectionsOf, sectionTitle, handoutsOfModule, handoutsOfProgram, handoutNo, checkpointsOf, opts, readState, stateRow, responseOf, reflectionOf, canOpen, courseChecks, quizGate, windowEnd, drawForStudent, tracksOf, trackModule, trackLocked} from '../lib/checks.js';
+import {LC, words, lcOn, sectionsOf, sectionTitle, handoutsOfModule, handoutsOfProgram, handoutNo, releaseOrder, checkpointsOf, opts, readState, stateRow, responseOf, reflectionOf, canOpen, courseChecks, quizGate, windowEnd, drawForStudent, tracksOf, trackModule, trackLocked} from '../lib/checks.js';
 import {todayISO} from '../lib/runs.js';
 import {logEvent} from '../lib/activity.js';
 
@@ -90,7 +90,7 @@ export default function (r) {
   const handoutView = (e, h, review) => {
     const s = LC({id: e.program_id}), rs = readState(e.id, h), st = stateRow(e.id, h.id), resp = responseOf(e.id, h.id);
     if (!review && rs.done_reading && st && !st.finished_at) run('UPDATE handout_state SET finished_at=? WHERE enrollment_id=? AND handout_id=?', now(), e.id, h.id);
-    const upto = review ? rs.sections.length : rs.reached, list = handoutsOfProgram(e.program_id, e.track || ''), i = list.findIndex(x => x.id === h.id), next = list[i + 1];
+    const upto = review ? rs.sections.length : rs.reached, list = handoutsOfProgram(e.program_id, e.track || ''), order = releaseOrder(list), next = order[order.findIndex(x => x.id === h.id) + 1];
     const answered = Object.values(rs.ans);
     // what the blue band at the top of the handout shows: programme, course, session in the course, handout number
     const inMod = list.filter(x => x.module_id === h.module_id), pg = get('SELECT title FROM programs WHERE id=?', e.program_id);

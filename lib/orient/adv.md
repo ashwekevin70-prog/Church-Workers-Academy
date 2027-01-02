@@ -52,7 +52,7 @@ Your supervisor is **your Pastor, or a leader your Pastor names**. Your Pastor's
 - **If your supervisor is away when you need them,** the assistant they name, or your Pastor, may act.
 - **Nobody ever signs for another person,** and you never fill in your supervisor's part yourself.
 
-Your supervisor approves your practicum brief by Day 3. Your Pastor, or the leader your Pastor names, also sits with you over each of your six assignments. It may be the same person all the way through. Those conversations are where much of the learning happens, so ask for them now and not in the last week.
+Your supervisor approves your practicum brief by Day 3, on a private page which the portal sends them. They do not need an account. You write the brief, keep your Practicum Log and upload your presentation on your practicum page, which opens from CWS 137 on your programme page. Your Pastor, or the leader your Pastor names, also sits with you over each of your six assignments. It may be the same person all the way through. Those conversations are where much of the learning happens, so ask for them now and not in the last week.
 
 | When | What you will ask for | How long |
 | --- | --- | --- |

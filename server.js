@@ -30,6 +30,7 @@ import analyticsRoutes from './routes/analytics.js';
 import {recordRobot, pruneAnalytics} from './lib/analytics.js';
 import {dailySearch} from './lib/searchdata.js';
 import standingRoutes, {publicVideos} from './routes/standing.js';
+import practicumRoutes, {practicumSetup, sweepPracticumVideos} from './routes/practicum.js';
 import checkRoutes from './routes/checks.js';
 import groupRoutes from './routes/groups.js';
 import assistantRoutes from './routes/assistant.js';
@@ -50,7 +51,7 @@ const PUB = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 // ---------- routing ----------
 const R = [];
 const r = (method, pat, roles, h, opt = {}) => { checkRoute(method, pat, roles, h); R.push({method, re: new RegExp('^/api/' + pat.replace(/:id/g, '(\\d+)').replace(/:s/g, '([^/]+)') + '$'), roles, h, opt}); };
-authRoutes(r); studentRoutes(r); staffRoutes(r); extraRoutes(r); growthRoutes(r); examRoutes(r); activityRoutes(r); siteRoutes(r); directorRoutes(r); academicRoutes(r); admissionRoutes(r); blogRoutes(r); waitlistRoutes(r); seoRoutes(r); standingRoutes(r); checkRoutes(r); groupRoutes(r); assistantRoutes(r); visitRoutes(r); analyticsRoutes(r, () => sitePaths()); leadRoutes(r);
+authRoutes(r); studentRoutes(r); staffRoutes(r); extraRoutes(r); growthRoutes(r); examRoutes(r); activityRoutes(r); siteRoutes(r); directorRoutes(r); academicRoutes(r); admissionRoutes(r); blogRoutes(r); waitlistRoutes(r); seoRoutes(r); standingRoutes(r); practicumRoutes(r); checkRoutes(r); groupRoutes(r); assistantRoutes(r); visitRoutes(r); analyticsRoutes(r, () => sitePaths()); leadRoutes(r);
 
 const TS = process.env.TURNSTILE_SITEKEY ? ' https://challenges.cloudflare.com' : '';
 const SEC = {
@@ -469,10 +470,11 @@ export async function start(port = PORT) {
   if (big.length) console.warn(`WARNING: ${big.length} programme fee(s) look like naira, not US dollars (for example "${big[0].title}": ${big[0].fee}). Fees are charged in US dollars. Fix them in Admin > Programmes before taking payments.`);
   const wanted = (process.env.ADMIN_EMAIL || '').toLowerCase();
   if (wanted && !admins.some(a => a.email === wanted)) console.warn(`WARNING: ADMIN_EMAIL is ${wanted}, but this database already has a different admin (${admins.map(a => a.email).join(', ') || 'none active'}). ADMIN_EMAIL and ADMIN_PASSWORD are only used the first time, on an empty database. Check that DATA_DIR points at the right data.`);
-  ensureFreeCourse(); if (PROD) { freeChecksOn(); freeCheckpointsOn(); } freeV2(); freeAddCourses(); ensurePastorTrack(); ensureLevels(); tidyProgrammes(); ensureCourseNotes(); cmoAddCourses(); dipAddCourses(); updates2027(); await privacyAnalytics(); advAddCourses(); chlAddCourses(); smlAddCourses(); textFixes(); rules2026(); loadWritten(); ensureStructure(); ensureFirstPost();
+  ensureFreeCourse(); if (PROD) { freeChecksOn(); freeCheckpointsOn(); } freeV2(); freeAddCourses(); ensurePastorTrack(); ensureLevels(); tidyProgrammes(); ensureCourseNotes(); cmoAddCourses(); dipAddCourses(); updates2027(); await privacyAnalytics(); advAddCourses(); chlAddCourses(); smlAddCourses(); textFixes(); rules2026(); loadWritten(); practicumSetup(); ensureStructure(); ensureFirstPost();
   // the first time the site runs with this version, tell search engines about its main pages and articles
   if (setting('indexnow_seeded', '') !== BASE) { announce(['/', '/blog', '/programmes', ...publishedPosts(50).map(x => '/blog/' + x.slug)]); setSetting('indexnow_seeded', BASE); }
   startMailWorker(); startBackups();
+  try { sweepPracticumVideos(); } catch {} setInterval(() => { try { sweepPracticumVideos(); } catch (e) { console.error('sweepPracticumVideos', e.message); } }, 6 * 3600e3).unref();
   closeEndedRuns(); setInterval(() => { try { closeEndedRuns(); } catch (e) { console.error('closeEndedRuns', e.message); } }, 3600e3).unref();
   backup(); setInterval(() => { backup(); }, 6 * 3600e3).unref(); startNudges(); pruneActivity(); setInterval(pruneActivity, 24 * 3600e3).unref();
   setInterval(() => { try { run('DELETE FROM tokens WHERE expires<?', Date.now() - 864e5); } catch {} }, 3600e3).unref();

@@ -42,6 +42,7 @@ wrap('course', async id => {
       return `<li><div class="row sp"><span>${esc(x.title)} ${st}</span>${btn}</div>${!x.opened && !x.can_open && x === next ? `<p class="small muted">${esc(myTime(x.why))}</p>` : ''}</li>`;
     }).join('')}</ol></div>`;
     if (l.reflect !== false) h += reflectionBox(m, c);
+    if (m.project) h += `<div class="card substep" style="margin:10px 0"><h4>Your practicum page</h4><p class="small">Write your Project Brief and send it to your supervisor for approval by Day 3. Keep your Practicum Log. Upload your recorded presentation.</p><p><a class="btn" href="#practicum/${c.id}">Open my practicum</a></p></div>`;
     const exam = box.querySelector('.card'); if (exam) exam.insertAdjacentHTML('beforebegin', h); else box.insertAdjacentHTML('afterbegin', h);
   }
 });
@@ -212,7 +213,7 @@ P.pastor = async token => {
 // ================= staff: review lists, flags and settings =================
 P.lcadmin = async () => {
   const tab = S.tab || 'answers', st = S.st || 'pending', admin = U().role === 'admin';
-  const tabs = [['answers', 'Checkpoint answers'], ['responses', 'Daily responses'], ['reflections', 'Reflections'], ['written', 'Quiz written answers'], ['flags', 'Flags']].concat(admin ? [['settings', 'Settings']] : []);
+  const tabs = [['answers', 'Checkpoint answers'], ['responses', 'Daily responses'], ['reflections', 'Reflections'], ['written', 'Quiz written answers'], ['practicum', 'Practicum'], ['flags', 'Flags']].concat(admin ? [['settings', 'Settings']] : []);
   const bar = `<div class="chips" style="margin-bottom:12px">${tabs.map(x => `<button class="${x[0] === tab ? 'on' : ''}" data-act="lctab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`;
   const stbar = counts => `<div class="chips" style="margin-bottom:12px">${[['pending', 'To review'], ['done', 'Done'], ['not_done', 'Not done']].map(x => `<button class="${x[0] === st ? 'on' : ''}" data-act="lcst" data-v="${x[0]}">${x[1]} (${(counts || {})[x[0]] || 0})</button>`).join('')}</div>`;
   const head = `<h1>Learning checks</h1>${bar}`;
@@ -233,6 +234,12 @@ P.lcadmin = async () => {
     const wst = st === 'pending' ? 'pending' : 'marked', r = await api('staff/lc/written?status=' + wst);
     const wbar = `<div class="chips" style="margin-bottom:12px">${[['pending', 'To mark'], ['done', 'Marked']].map(x => `<button class="${(x[0] === 'pending') === (wst === 'pending') ? 'on' : ''}" data-act="lcst" data-v="${x[0]}">${x[1]} (${r.counts[x[0] === 'pending' ? 'pending' : 'marked'] || 0})</button>`).join('')}</div>`;
     return view(head + `<p class="small muted">The two written answers at the end of a course quiz. Read each answer against its marking guide and give it a mark. The student's quiz result is worked out when you save.</p>` + wbar + (r.items.map(x => `<form class="card" data-form="lcwmark" data-id="${x.id}"><div class="row sp"><b><a href="#lcrecord/${x.enrollment_id}">${esc(x.name)}</a></b><span class="small muted">${when(x.created)}</span></div><p class="small muted">${esc(x.programme)} | ${esc(x.course)} | Other questions: ${x.obj} of ${x.obj_n}${x.w_status === 'marked' ? ` | Result: ${x.pct}%` : ''}</p>${x.how ? `<details><summary class="small">How to mark</summary><p class="small">${esc(x.how)}</p></details>` : ''}${x.written.map((w, i) => `<div style="margin:14px 0"><p><b>${i + 1}. ${esc(w.q)}</b></p><div style="white-space:pre-wrap">${w.answer ? esc(w.answer) : '<span class="muted">No answer was written.</span>'}</div><p class="small muted">${plural(w.words || 0, 'word')}</p><details open><summary class="small">Marking guide (${w.marks} marks)</summary><ul class="small">${w.guide.map(g => `<li>${esc(g)}</li>`).join('')}</ul></details>${sel('m' + i, `Mark for answer ${i + 1}`, [['', 'Choose a mark']].concat(Array.from({length: w.marks + 1}, (_, k) => [String(k), `${k} out of ${w.marks}`])), w.got != null ? String(w.got) : (w.answer ? '' : '0'))}</div>`).join('')}${fld('note', 'A word to the student (optional)', {area: 1, rows: 3, val: x.w_note || ''})}<p><button class="btn sm">${x.w_status === 'marked' ? 'Save the marks again' : 'Save the marks'}</button></p></form>`).join('') || '<p class="muted">Nothing here.</p>'));
+  }
+  if (tab === 'practicum') {
+    const r = await api('staff/practicum');
+    return view(head + `<p class="small muted">Each Advanced Diploma student's practicum: the Project Brief and the supervisor's answer, the Practicum Log, and the recorded presentation. The report and the sign-off are marked with the other assignments.</p>` + (r.items.map(x => { const a = ANS[x.answer]; return `<details class="card"><summary><b>${esc(x.name)}</b> <span class="small muted">${esc(x.student_no || '')}${x.day > 0 ? `, Day ${x.day}` : ''}</span> ${a ? `<span class="tag ${a[1]}">Brief: ${a[0]}</span>` : x.sent_at ? '<span class="tag amber">Brief with supervisor</span>' : '<span class="tag">No brief sent</span>'} <span class="tag">${plural(x.log.length, 'log line')}</span> ${x.video ? '<span class="tag green">Video in</span>' : ''}</summary>
+<h3>Project Brief</h3>${x.brief.title ? briefRead(x.lines, x.brief) : '<p class="muted small">Not written yet.</p>'}<p class="small"><b>Supervisor:</b> ${esc(x.supervisor.name || 'not named')}${x.supervisor.role ? ', ' + esc(x.supervisor.role) : ''}${x.supervisor.email ? ', ' + esc(x.supervisor.email) : ''}</p>${x.answer ? `<p class="small"><b>${esc(x.answer_name)}</b>, ${fdate(x.answer_at)}: ${esc(x.answer_word)}. <span style="white-space:pre-wrap">${esc(x.answer_note)}</span>${x.answer_hold ? ` <b>Not to touch:</b> ${esc(x.answer_hold)}` : ''}</p>` : ''}${admin && x.brief.title && !x.approved ? `<p><button class="btn alt sm" data-act="pstaffok" data-id="${x.enrollment_id}">Record the supervisor's approval</button></p>` : ''}
+<h3>Practicum Log</h3>${logRead(x.log)}<h3>Recorded presentation</h3>${x.video ? `<video controls playsinline preload="none" src="${x.video.url}" style="width:100%;max-height:360px;background:#000;border-radius:6px"></video><p class="small muted">Uploaded ${fdate(x.video.at)}, ${mb(x.video.size)}.</p>` : '<p class="muted small">Not uploaded yet.</p>'}</details>`; }).join('') || '<p class="muted">No students in the practicum yet.</p>'));
   }
   if (tab === 'flags') {
     const r = await api('staff/lc/flags');
@@ -324,4 +331,91 @@ F.lccp2 = async (d, f) => {
 A.lccpmove = async t => { S.openH = +t.dataset.h; await api(`staff/lc/checkpoints/${t.dataset.id}/move`, 'POST', {dir: t.dataset.v}); render(); };
 A.lccpdel = async t => { if (!confirm('Delete this checkpoint? Students\u2019 answers to it are removed too.')) return; S.openH = +t.dataset.h; await api('staff/lc/checkpoints/' + t.dataset.id, 'DELETE'); render(); };
 F.lcmodset = async (d, f) => { await api('staff/lc/modules/' + f.dataset.id, 'PUT', {quiz_draw: +d.quiz_draw || 0, quiz_minutes: +d.quiz_minutes || 0, reflect_prompt: d.reflect_prompt}); toast('Saved.'); };
+// ================= the practicum (CWS 137): the brief, the supervisor's answer, the log and the presentation =================
+const ANS = {approved: ['Approved', 'green'], changes: ['Approved with changes', 'green'], no: ['Not this one', 'red']};
+const briefRead = (lines, b) => `<dl class="brief">${lines.map(([k, label]) => b[k] ? `<dt><b>${esc(label)}</b></dt><dd style="white-space:pre-wrap;margin:0 0 12px">${esc(b[k])}</dd>` : '').join('')}</dl>${b.measures.some(m => m.m) ? table(['Measure', 'Before', 'Target'], b.measures.filter(m => m.m).map(m => [esc(m.m), esc(m.before), esc(m.target)])) : ''}`;
+const logRead = log => log.length ? table(['Day', 'What was done', 'Who (by number)', 'What I learned'], log.map(x => [`Day ${x.day}${x.late ? '<br><span class="tag amber">Written later</span>' : ''}`, esc(x.done), esc(x.who), esc(x.learned)])) : '<p class="muted small">No lines yet.</p>';
+const mb = n => n >= 1048576 ? `${Math.round(n / 1048576)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
+P.practicum = async id => {
+  if (!U()) return go('login');
+  const r = await api('practicum/' + Number(id)), b = r.brief, a = ANS[r.answer];
+  const status = a ? `<span class="tag ${a[1]}">${a[0]}</span>` : r.sent_at ? '<span class="tag amber">With your supervisor</span>' : '<span class="tag">Not sent yet</span>';
+  let h = `<p class="small"><a href="#course/${r.enrollment_id}">Back to my programme</a></p><h1>My practicum</h1><p class="lede">${esc(r.course || r.title)}${r.day > 0 ? `. Today is Day ${r.day} of your intake.` : ''}</p>`;
+  // 1. the brief
+  h += `<div class="card"><div class="row sp"><h2 style="margin:0">1. Project Brief</h2>${status}</div><p class="small muted">Form 1. One page, approved by your supervisor by Day 3. Workers are numbered, never named. Handout 31 teaches each line.</p>`;
+  if (r.answer) h += `<div class="note"><b>${esc(r.answer_name)}</b> answered on ${fdate(r.answer_at)}: <b>${esc(r.answer_word)}</b>.${r.answer_note ? `<br><span style="white-space:pre-wrap">${esc(r.answer_note)}</span>` : ''}${r.answer_hold ? `<br><b>Please do not touch:</b> <span style="white-space:pre-wrap">${esc(r.answer_hold)}</span>` : ''}</div>`;
+  if (r.can_edit && r.status === 'active') {
+    h += `<form data-form="pbrief" data-id="${r.enrollment_id}">${r.lines.map(([k, label, must]) => fld(k, label, k === 'department' || k === 'title' ? {val: b[k], req: must} : {area: 1, rows: 3, val: b[k], req: must})).join('')}
+<h3>Your measures</h3><p class="small muted">What you will count, how it stands before you begin, and your target. One measure is enough. Three is the most.</p>${b.measures.map((m, i) => `<fieldset style="border:0;padding:0;margin:0 0 10px"><legend class="small"><b>Measure ${i + 1}${i ? ' (if there is one)' : ''}</b></legend>${fld('m' + i, 'What you will count', {val: m.m})}<div class="grid2">${fld('b' + i, 'Before', {val: m.before})}${fld('t' + i, 'Target', {val: m.target})}</div></fieldset>`).join('')}
+<p class="row"><button type="button" class="btn alt" data-act="pbsave">Save my brief</button></p>
+<h3>Send it to your supervisor</h3><p class="small muted">Your supervisor is your Pastor, or a leader your Pastor names. They read the brief on a private page and answer there. They do not need an account. Nobody approves for another person.</p>
+${fld('sup_name', "Supervisor's name", {val: r.supervisor.name})}${fld('sup_role', 'Their role, and who named them', {val: r.supervisor.role, ph: 'Head of ushering, named by Pastor ...'})}${fld('sup_email', 'Their email address (leave it empty to send them the link yourself)', {val: r.supervisor.email, type: 'email'})}
+<p class="row"><button class="btn cta">${r.sent_at ? 'Save and send it again' : 'Save and send for approval'}</button></p></form>`;
+  } else h += briefRead(r.lines, b);
+  if (r.link && !r.approved) h += `<p class="small"><b>Your supervisor's private link:</b><br><span style="word-break:break-all">${esc(r.link)}</span><br><button class="btn alt sm" data-act="pcopy" data-v="${esc(r.link)}">Copy the link</button> Send it to them by WhatsApp or text if they do not use email.</p>`;
+  h += '</div>';
+  // 2. the log
+  h += `<div class="card"><h2 style="margin-top:0">2. Practicum Log</h2><p class="small muted">Form 2. Days 3 to 19. Write on the same day as the work. A line about an earlier day is marked "Written later", and that is honest. A line cannot be changed once it is saved.</p>`;
+  if (!r.approved) h += '<p class="small">Your log opens when your supervisor has approved your brief.</p>';
+  else {
+    h += logRead(r.log);
+    if (r.status === 'active') h += `<form data-form="plog" data-id="${r.enrollment_id}"><h3>Add a line</h3>${fld('day', 'Day of your intake', {type: 'number', val: r.day > 0 ? Math.min(r.day, 26) : 3})}${fld('done', 'What was done', {area: 1, rows: 3, req: 1})}${fld('who', 'Who (by number: Worker 1, Worker 2)', {})}${fld('learned', 'What I learned', {area: 1, rows: 3})}<p><button class="btn">Add this line</button></p></form>`;
+  }
+  h += '</div>';
+  // 3. the presentation
+  h += `<div class="card"><h2 style="margin-top:0">3. Recorded presentation</h2><p class="small muted">10 to 12 minutes, in your own voice, by Day 20 and no later than Day 21. No child may be seen, heard or named. Every adult seen, heard or named must first say a clear yes on Form 6. The video stays on the portal for marking only, and is deleted once your diploma is issued.</p>`;
+  if (r.video) h += `<video controls playsinline preload="metadata" src="${r.video.url}" style="width:100%;max-height:360px;background:#000;border-radius:6px"></video><p class="small muted">Uploaded ${fdate(r.video.at)}, ${mb(r.video.size)}. It has been handed in for marking.</p>`;
+  if (r.status === 'active') h += `<p><label for="pvideo"><b>${r.video ? 'Upload a new video in its place' : 'Choose your video'}</b></label><input type="file" id="pvideo" accept="video/mp4,video/quicktime,video/webm,video/*" data-id="${r.enrollment_id}" data-max="${r.max_mb}" data-chunk="${r.chunk}"></p><p class="small muted">MP4 or MOV, up to ${r.max_mb} MB. Record at 480p or 720p so that the file is small enough. Keep this page open until the upload is finished.</p><p id="pvbar" class="small muted" role="status" hidden></p><p><button class="btn" data-act="pvsend">Upload my presentation</button></p>`;
+  h += `</div><p class="small muted">Your Practicum Report (Form 5), Progress Reports and your supervisor's sign-off (Form 7) are handed in on your programme page, under CWS 137.</p>`;
+  view(h);
+};
+const briefOf = f => { const brief = {measures: [0, 1, 2].map(i => ({m: f.elements['m' + i].value, before: f.elements['b' + i].value, target: f.elements['t' + i].value}))}; for (const el of f.elements) if (el.name && !/^(m|b|t)\d$|^sup_/.test(el.name)) brief[el.name] = el.value; return brief; };
+A.pbsave = async t => { const f = t.closest('form'); await api('practicum/' + f.dataset.id, 'PUT', {brief: briefOf(f)}); toast('Your brief is saved.'); };
+F.pbrief = async (d, f) => {
+  const id = f.dataset.id; await api('practicum/' + id, 'PUT', {brief: briefOf(f)});
+  if (!String(d.sup_name || '').trim()) throw new Error("Your brief is saved. Write your supervisor's name to send it.");
+  if (!confirm('Send this brief to your supervisor now? You cannot change it until they answer.')) return;
+  const r = await api('practicum/' + id + '/send', 'POST', {name: d.sup_name, role: d.sup_role, email: d.sup_email});
+  toast(r.supervisor.email ? 'Sent. Your supervisor has an email with the link.' : 'Saved. Now send your supervisor the private link on this page.'); P.practicum(id);
+};
+F.plog = async (d, f) => { await api('practicum/' + f.dataset.id + '/log', 'POST', {day: +d.day, done: d.done, who: d.who, learned: d.learned}); toast('Added to your log.'); P.practicum(f.dataset.id); };
+A.pcopy = async t => { try { await navigator.clipboard.writeText(t.dataset.v); toast('Link copied.'); } catch { toast('Press and hold the link to copy it.', true); } };
+A.pvsend = async t => {
+  const inp = $('#pvideo'), file = inp && inp.files[0], bar = $('#pvbar'); if (!file) return toast('Choose your video first', true);
+  const max = +inp.dataset.max * 1048576, chunk = +inp.dataset.chunk, id = inp.dataset.id, parts = Math.max(1, Math.ceil(file.size / chunk));
+  if (file.size > max) return toast(`That video is ${mb(file.size)}. The most is ${inp.dataset.max} MB. Record at a lower quality and try again.`, true);
+  t.disabled = true; bar.hidden = false; bar.textContent = 'Uploading: 0%';
+  try {
+    for (let i = 0; i < parts; i++) {
+      let done = false, tries = 0, last;
+      while (!done) {
+        try {
+          const res = await fetch(`/api/practicum/${id}/video?part=${i}&parts=${parts}&size=${file.size}`, {method: 'PUT', headers: {'x-cwa': '1', 'content-type': 'application/octet-stream'}, body: file.slice(i * chunk, (i + 1) * chunk), credentials: 'same-origin'});
+          const j = await res.json().catch(() => ({})); if (!res.ok) { const e = new Error(j.error || 'The upload failed'); e.final = res.status < 500; throw e; }
+          done = true;
+        } catch (x) { last = x; if (x.final || ++tries >= 4) throw last; bar.textContent = 'The connection dropped. Trying again...'; await new Promise(ok => setTimeout(ok, 3000 * tries)); }
+      }
+      bar.textContent = `Uploading: ${Math.round((i + 1) / parts * 100)}%`;
+    }
+    toast('Your presentation is uploaded and handed in.'); P.practicum(id);
+  } catch (x) { t.disabled = false; bar.hidden = true; toast(x.message || 'The upload failed. Please try again.', true); }
+};
+// the supervisor's page, by private link: no account is needed
+P.brief = async key => {
+  const r = await api('practicum-brief/' + encodeURIComponent(key));
+  view(`<h1>Practicum project brief</h1><p class="lede">${esc(r.student)}${r.church ? ', ' + esc(r.church) : ''}</p><p>${esc(r.student)} is studying <b>${esc(r.title)}</b> at Church Workers Academy and has named you as the supervisor of their practicum: one real project in their own department, led over about three weeks. Please read the brief and give your answer. The student is marked on seeing a real need, planning with care, leading people well and telling the truth about the result, not on the size of the project.</p>
+<div class="card">${briefRead(r.lines, r.brief)}</div>
+${r.answer === 'approved' ? `<div class="note">This brief was approved on ${fdate(r.answer_at)}. Thank you, and God bless you.</div>` : `${r.answer ? `<div class="note">Your last answer was: <b>${esc(r.answer_word)}</b>. The student may have changed the brief since. You may answer again.</div>` : ''}<form class="card" data-form="pbanswer" data-key="${esc(key)}"><h2 style="margin-top:0">Your answer</h2>
+<label class="chk"><input type="radio" name="answer" value="approved" required> <span>Approved</span></label><label class="chk"><input type="radio" name="answer" value="changes"> <span>Approved with these changes</span></label><label class="chk"><input type="radio" name="answer" value="no"> <span>Not this one</span></label>
+${fld('note', 'The changes, or the reason (or a word to the student)', {area: 1, rows: 4})}${fld('hold', 'Anything which you ask the student not to touch', {area: 1, rows: 2})}${fld('name', 'Your name and role', {req: 1, val: r.supervisor || ''})}<p><button class="btn cta">Send my answer</button></p><p class="small muted">Only you should answer on this page. The Academy records the answer with its date.</p></form>`}`);
+};
+F.pbanswer = async (d, f) => {
+  if (!d.answer) throw new Error('Choose your answer');
+  const r = await api('practicum-brief/' + encodeURIComponent(f.dataset.key), 'POST', {answer: d.answer, note: d.note, hold: d.hold, name: d.name});
+  view(`<div class="card"><h1>Thank you</h1><p>${r.answer === 'no' ? 'The Academy has told the student, who will sit with you and choose again.' : 'Your answer is recorded and the Academy has told the student. Near the end of the project the student will ask you for a sign-off conversation of about thirty minutes.'} God bless you and your Church.</p></div>`);
+};
+A.pstaffok = async t => {
+  const name = prompt("The supervisor's name and role"); if (!name) return; const note = prompt('How did they approve it? For example: By phone on 3 March'); if (!note) return;
+  await api(`staff/practicum/${t.dataset.id}/approve`, 'POST', {name, note}); toast('Recorded.'); render();
+};
 })();
